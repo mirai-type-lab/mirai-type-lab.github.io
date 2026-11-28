@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>タイマー・ストップウォッチ｜無料で音が鳴るキッチンタイマー・ラップ計測・ポモドーロ</title>
+<meta name="description" content="開いてすぐ使える無料のタイマー。1分・3分・5分などのワンタッチ、時・分・秒の指定、終わったら音とバイブで知らせます。ラップ付きのストップウォッチ、作業25分・休憩5分のポモドーロタイマーも。登録なし・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/timer/">
+<meta property="og:title" content="タイマー・ストップウォッチ｜音が鳴る・ラップ・ポモドーロ">
+<meta property="og:description" content="ワンタッチで3分・5分。終わったら音とバイブ。ラップ付きストップウォッチとポモドーロも。登録なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/timer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"タイマー・ストップウォッチ","url":"https://mirai-type-lab.github.io/timer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"画面を閉じても時間は合っている？","acceptedAnswer":{"@type":"Answer","text":"時間は始めた時刻から計算しているので、別のタブを見ていても残り時間はずれません。ただし、スマホで画面を消したりブラウザを閉じたりすると音が鳴らないことがあります。鳴らしたいときは画面をつけたままにしてください。"}},{"@type":"Question","name":"音が鳴らないときは？","acceptedAnswer":{"@type":"Answer","text":"スマホのマナーモード・消音や音量を確かめてください。iPhoneでは一度ボタンを押してからでないと音が出ない決まりがあるため、「スタート」を押したときに音の準備をしています。「音を試す」で鳴るか確かめられます。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"タイマー・ストップウォッチ","item":"https://mirai-type-lab.github.io/timer/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.disp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(44px,15vw,76px);font-weight:700;text-align:center;letter-spacing:.02em;line-height:1.2;margin:8px 0;font-variant-numeric:tabular-nums}
+.disp.end{color:#d33;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.25}}
+.lab{text-align:center;font-size:14px;color:#555;min-height:1.6em}
+.prog{height:6px;border-radius:3px;background:#e3e7ef;overflow:hidden;margin:4px 0 10px}
+.prog i{display:block;height:100%;width:0;background:#2a5bd7}
+.pre{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.pre button,.sm{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.hms{display:flex;justify-content:center;align-items:center;gap:4px;margin:8px 0;font-size:14px;flex-wrap:wrap}
+.hms input{width:64px;font-size:18px;padding:4px 6px;border:1px solid #ccc;border-radius:6px;text-align:center}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btns button{padding:12px;font-size:15px;font-weight:700;border:none;border-radius:8px;cursor:pointer;font-family:inherit}
+.go{background:#2a5bd7;color:#fff}
+.sub2{background:#e9edf5;color:#222}
+.laps{list-style:none;margin-top:10px;max-height:260px;overflow:auto}
+.laps li{display:flex;justify-content:space-between;border-bottom:1px solid #eef1f6;padding:4px 2px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap;font-size:14px}
+.row input[type=number]{width:64px;font-size:16px;padding:4px 6px;border:1px solid #ccc;border-radius:6px}
+.opt{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:10px;justify-content:center}
+.opt label{display:flex;align-items:center;gap:4px}
+.ex{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.ex th,.ex td{border:1px solid #e3e7ef;padding:4px 8px;text-align:left}
+.ex th{background:#f3f6fb}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>タイマー・ストップウォッチ</h1>
+<p class="sub">開いてすぐ使えます。終わったら音とバイブでお知らせ。登録なし・保存なし。</p>
+
+<div class="card">
+<div class="tabs" role="tablist">
+<button id="t-tm" class="on" data-m="tm">タイマー</button>
+<button id="t-sw" data-m="sw">ストップウォッチ</button>
+<button id="t-po" data-m="po">ポモドーロ</button>
+</div>
+
+<!-- タイマー -->
+<div id="p-tm">
+<div class="disp" id="tmd">03:00</div>
+<div class="prog"><i id="tmb"></i></div>
+<div class="pre" id="pre">
+<button data-s="60">1分</button><button data-s="180">3分</button><button data-s="300">5分</button><button data-s="600">10分</button>
+<button data-s="900">15分</button><button data-s="1800">30分</button><button data-s="3600">1時間</button><button data-s="30">30秒</button>
+</div>
+<div class="hms"><input id="ih" type="number" min="0" max="99" value="0" inputmode="numeric" aria-label="時間">時間<input id="im" type="number" min="0" max="59" value="3" inputmode="numeric" aria-label="分">分<input id="is" type="number" min="0" max="59" value="0" inputmode="numeric" aria-label="秒">秒</div>
+<div class="btns"><button class="go" id="tmgo">スタート</button><button class="sub2" id="tmrs">リセット</button></div>
+<p class="lab" id="tmend"></p>
+</div>
+
+<!-- ストップウォッチ -->
+<div id="p-sw" class="hide">
+<div class="disp" id="swd">00:00.00</div>
+<div class="btns"><button class="go" id="swgo">スタート</button><button class="sub2" id="swlap">ラップ</button></div>
+<div class="btns" style="grid-template-columns:1fr"><button class="sub2" id="swrs">リセット</button></div>
+<ul class="laps" id="laps"></ul>
+<p class="note" id="swcp" style="text-align:right"></p>
+</div>
+
+<!-- ポモドーロ -->
+<div id="p-po" class="hide">
+<p class="lab" id="pol">作業</p>
+<div class="disp" id="pod">25:00</div>
+<div class="prog"><i id="pob"></i></div>
+<div class="row">作業<input id="pw" type="number" min="1" max="120" value="25">分　休憩<input id="pb" type="number" min="1" max="60" value="5">分</div>
+<div class="row">長い休憩<input id="plb" type="number" min="1" max="60" value="15">分（<input id="pn" type="number" min="2" max="10" value="4">回ごと）</div>
+<div class="btns"><button class="go" id="pogo">スタート</button><button class="sub2" id="pors">リセット</button></div>
+<p class="lab" id="pocnt">終わった作業：0回</p>
+</div>
+
+<div class="opt">
+<label><input type="checkbox" id="snd" checked>音を鳴らす</label>
+<label><input type="checkbox" id="vib" checked>バイブ（対応端末）</label>
+<button class="sm" id="test">音を試す</button>
+</div>
+<p class="note">別のタブを見ていても時間はずれません。スマホは画面を消すと音が鳴らないことがあるので、鳴らしたいときは画面をつけたままにしてください（対応端末では動いている間、画面が消えないようにします）。</p>
+</div>
+
+<h2>よく使う時間の目安</h2>
+<table class="ex">
+<tr><th>時間</th><th>よくある使い方</th></tr>
+<tr><td>30秒・1分</td><td>歯みがきの区切り、スピーチ・自己紹介の練習、ストレッチ</td></tr>
+<tr><td>3分</td><td>カップ麺、紅茶を蒸らす、うがい・手洗いの見直し</td></tr>
+<tr><td>5分</td><td>カップ麺（太麺）、短い休憩、片づけの5分</td></tr>
+<tr><td>10分・15分</td><td>昼寝、ゆで時間、小テスト・暗記の区切り</td></tr>
+<tr><td>25分＋5分</td><td>ポモドーロ（25分集中して5分休む、4回ごとに長めの休憩）</td></tr>
+<tr><td>30分・1時間</td><td>勉強・作業の区切り、洗たく・オーブンの待ち時間、ゲームの時間決め</td></tr>
+</table>
+<p class="note">ゆで時間・調理時間は、食品の袋や取扱説明書の表示に合わせてください。</p>
+
+<h2>よくある質問</h2>
+<div class="card">
+<dl class="faq">
+<dt>画面を閉じても時間は合っている？</dt><dd>時間は始めた時刻から計算しているので、別のタブを見ていても残り時間はずれません。ただし、スマホで画面を消したりブラウザを閉じたりすると音が鳴らないことがあります。</dd>
+<dt>音が鳴らないときは？</dt><dd>マナーモード・消音や音量を確かめてください。iPhoneでは一度ボタンを押してからでないと音が出ない決まりがあるため、「スタート」を押したときに音の準備をしています。「音を試す」で鳴るか確かめられます。</dd>
+<dt>止めるには？</dt><dd>鳴っているときは「止める」を押してください。何もしなくても約1分で鳴りやみます。</dd>
+<dt>ポモドーロとは？</dt><dd>25分作業して5分休む、をくり返す時間の使い方です。4回ごとに15分ほど長めに休みます。時間は自分に合わせて変えられます。</dd>
+<dt>記録は残る？</dt><dd>時間やラップはこのページの中だけで数え、どこにも送らず保存もしません。ページを閉じると消えます。</dd>
+</dl>
+</div>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/jikan/?utm_source=timer&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=timer&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/keiryo/?utm_source=timer&amp;utm_medium=site&amp;utm_campaign=keiryo">計量換算（大さじ・g）</a><a href="https://mirai-type-lab.github.io/kuji/?utm_source=timer&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き・抽選</a><a href="https://mirai-type-lab.github.io/jisa/?utm_source=timer&amp;utm_medium=site&amp;utm_campaign=jisa">時差計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=timer&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／時間はこのページの中だけで数え、送信・保存はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const pad=(n,w=2)=>String(n).padStart(w,'0');
+const ev=(n,p)=>{try{gtag('event',n,p||{});}catch(e){}};
+function fmt(ms,cs){ms=Math.max(0,ms);const t=cs?Math.floor(ms/10):Math.ceil(ms/1000);let s,h,m,c='';if(cs){c='.'+pad(t%100);s=Math.floor(t/100);}else s=t;h=Math.floor(s/3600);m=Math.floor(s%3600/60);s=s%60;return (h?h+':'+pad(m):pad(m))+':'+pad(s)+c;}
+/* 音 */
+let ac=null,ring=null,ringEnd=0;const T0=document.title;
+function unlock(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A();}if(ac&&ac.state==='suspended')ac.resume();}catch(e){}}
+function beep(){if(!ac||!$('snd').checked)return;const t=ac.currentTime;[0,0.25,0.5].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(0.4,t+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.18);o.connect(g);g.connect(ac.destination);o.start(t+d);o.stop(t+d+0.2);});}
+function alarm(msg,onStop){stopAlarm();beep();if($('vib').checked&&navigator.vibrate)navigator.vibrate([300,150,300,150,300]);ringEnd=Date.now()+60000;ring=setInterval(()=>{if(Date.now()>ringEnd){stopAlarm();return;}beep();if($('vib').checked&&navigator.vibrate)navigator.vibrate([300,150,300]);document.title=(document.title.startsWith('⏰')?'　':'⏰ ')+msg;},1200);alarm.onStop=onStop;}
+function stopAlarm(){if(ring){clearInterval(ring);ring=null;}if(navigator.vibrate)navigator.vibrate(0);document.title=T0;}
+$('test').onclick=()=>{unlock();beep();if($('vib').checked&&navigator.vibrate)navigator.vibrate(200);};
+/* 画面を消さない */
+let wl=null;async function wake(on){try{if(on&&'wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;});}else if(!on&&wl){await wl.release();wl=null;}}catch(e){}}
+function anyRun(){return tm.run||sw.run||po.run;}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&anyRun())wake(true);});
+/* タブ */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['tm','sw','po'].forEach(m=>$('p-'+m).classList.toggle('hide',m!==b.dataset.m));});
+/* タイマー */
+const tm={run:false,total:180000,left:180000,end:0,ringing:false};
+function tmSet(sec){if(tm.run)return;stopAlarm();tm.ringing=false;$('tmd').classList.remove('end');tm.total=tm.left=sec*1000;$('ih').value=Math.floor(sec/3600);$('im').value=Math.floor(sec%3600/60);$('is').value=sec%60;$('tmend').textContent='';tmDraw();}
+function tmFromInput(){const h=Math.min(99,Math.max(0,+$('ih').value||0)),m=Math.min(59,Math.max(0,+$('im').value||0)),s=Math.min(59,Math.max(0,+$('is').value||0));return h*3600+m*60+s;}
+['ih','im','is'].forEach(i=>$(i).addEventListener('input',()=>{if(!tm.run){const s=tmFromInput();tm.total=tm.left=s*1000;$('tmend').textContent='';tmDraw();}}));
+document.querySelectorAll('#pre button').forEach(b=>b.onclick=()=>{tmSet(+b.dataset.s);ev('timer_preset',{sec:+b.dataset.s});});
+function tmDraw(){const l=tm.run?tm.end-Date.now():tm.left;$('tmd').textContent=fmt(l);$('tmb').style.width=(tm.total?100*(1-Math.max(0,l)/tm.total):0)+'%';if(tm.run)document.title=fmt(l)+'｜タイマー';}
+function tmBtn(){$('tmgo').textContent=tm.ringing?'止める':tm.run?'一時停止':(tm.left<tm.total&&tm.left>0?'再開':'スタート');}
+$('tmgo').onclick=()=>{unlock();if(tm.ringing){stopAlarm();tm.ringing=false;$('tmd').classList.remove('end');tm.left=tm.total;tmDraw();tmBtn();return;}
+ if(tm.run){tm.left=tm.end-Date.now();tm.run=false;document.title=T0;}else{if(tm.left<=0||tm.left===tm.total){const s=tmFromInput();if(!s){$('tmend').textContent='時間を入れてください';return;}tm.total=tm.left=s*1000;}tm.end=Date.now()+tm.left;tm.run=true;const e=new Date(tm.end);$('tmend').textContent=pad(e.getHours())+':'+pad(e.getMinutes())+':'+pad(e.getSeconds())+' に終わります';ev('timer_start',{sec:Math.round(tm.total/1000)});}
+ wake(anyRun());tmBtn();};
+$('tmrs').onclick=()=>{stopAlarm();tm.ringing=false;tm.run=false;$('tmd').classList.remove('end');tm.total=tm.left=tmFromInput()*1000;$('tmend').textContent='';document.title=T0;tmDraw();tmBtn();wake(anyRun());};
+/* ストップウォッチ */
+const sw={run:false,acc:0,st:0,laps:[],lastLap:0};
+function swNow(){return sw.acc+(sw.run?performance.now()-sw.st:0);}
+$('swgo').onclick=()=>{if(sw.run){sw.acc=swNow();sw.run=false;}else{sw.st=performance.now();sw.run=true;ev('stopwatch_start');}$('swgo').textContent=sw.run?'ストップ':(sw.acc?'再開':'スタート');$('swlap').textContent=sw.run?'ラップ':'ラップ';wake(anyRun());};
+$('swlap').onclick=()=>{if(!sw.run&&!sw.acc)return;const n=swNow();sw.laps.push([n-sw.lastLap,n]);sw.lastLap=n;const li=document.createElement('li');li.innerHTML='<span>ラップ'+sw.laps.length+'　'+fmt(sw.laps.at(-1)[0],1)+'</span><span>'+fmt(n,1)+'</span>';$('laps').prepend(li);$('swcp').innerHTML='<button class="sm" id="cp">ラップをコピー</button>';$('cp').onclick=()=>{const t=sw.laps.map((l,i)=>'ラップ'+(i+1)+'\t'+fmt(l[0],1)+'\t'+fmt(l[1],1)).join('\n');if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{$('cp').textContent='コピーしました';});};};
+$('swrs').onclick=()=>{sw.run=false;sw.acc=0;sw.laps=[];sw.lastLap=0;$('laps').innerHTML='';$('swcp').innerHTML='';$('swgo').textContent='スタート';$('swd').textContent='00:00.00';wake(anyRun());};
+/* ポモドーロ */
+const po={run:false,phase:'w',left:0,end:0,total:0,done:0};
+function poLen(ph){return 60000*Math.max(1,+$(ph==='w'?'pw':ph==='b'?'pb':'plb').value||1);}
+function poName(ph){return ph==='w'?'作業':ph==='b'?'休憩':'長い休憩';}
+function poReset(){po.run=false;po.phase='w';po.total=po.left=poLen('w');po.done=0;$('pocnt').textContent='終わった作業：0回';poDraw();$('pogo').textContent='スタート';}
+function poDraw(){const l=po.run?po.end-Date.now():po.left;$('pod').textContent=fmt(l);$('pol').textContent=poName(po.phase);$('pob').style.width=(po.total?100*(1-Math.max(0,l)/po.total):0)+'%';$('pob').style.background=po.phase==='w'?'#2a5bd7':'#1a7f37';if(po.run&&!tm.run)document.title=fmt(l)+'｜'+poName(po.phase);}
+['pw','pb','plb'].forEach(i=>$(i).addEventListener('input',()=>{if(!po.run&&po.left===po.total){po.total=po.left=poLen(po.phase);poDraw();}}));
+$('pogo').onclick=()=>{unlock();stopAlarm();if(po.run){po.left=po.end-Date.now();po.run=false;document.title=T0;}else{po.end=Date.now()+po.left;po.run=true;ev('pomodoro_start');}$('pogo').textContent=po.run?'一時停止':'再開';wake(anyRun());};
+$('pors').onclick=()=>{stopAlarm();poReset();document.title=T0;wake(anyRun());};
+function poNext(){if(po.phase==='w'){po.done++;$('pocnt').textContent='終わった作業：'+po.done+'回';const n=Math.max(2,+$('pn').value||4);po.phase=po.done%n===0?'l':'b';}else po.phase='w';po.total=po.left=poLen(po.phase);po.end=Date.now()+po.left;alarm(poName(po.phase)+'の時間');setTimeout(stopAlarm,4000);}
+/* まわす */
+function tick(){if(tm.run){if(tm.end-Date.now()<=0){tm.run=false;tm.left=0;tm.ringing=true;$('tmd').classList.add('end');$('tmend').textContent='時間です！';tmDraw();tmBtn();alarm('時間です');ev('timer_end',{sec:Math.round(tm.total/1000)});wake(anyRun());}else tmDraw();}
+ if(sw.run)$('swd').textContent=fmt(swNow(),1);
+ if(po.run){if(po.end-Date.now()<=0)poNext();poDraw();}
+ requestAnimationFrame(tick);}
+setInterval(()=>{if(document.hidden){if(tm.run&&tm.end-Date.now()<=0||po.run&&po.end-Date.now()<=0)tick0();}},1000);
+function tick0(){if(tm.run&&tm.end-Date.now()<=0){tm.run=false;tm.left=0;tm.ringing=true;$('tmd').classList.add('end');$('tmend').textContent='時間です！';tmDraw();tmBtn();alarm('時間です');}if(po.run&&po.end-Date.now()<=0)poNext();}
+/* ?t=180 で秒を指定して開ける */
+const q=new URLSearchParams(location.search).get('t');if(q&&/^\d{1,5}$/.test(q)&&+q>0&&+q<360000)tmSet(+q);else tmDraw();
+poReset();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
