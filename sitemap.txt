@@ -29,6 +29,11 @@ https://mirai-type-lab.github.io/news/c/keizai/
 https://mirai-type-lab.github.io/news/c/seiji/
 https://mirai-type-lab.github.io/news/c/odekake/
 https://mirai-type-lab.github.io/news/c/kagaku/
+https://mirai-type-lab.github.io/news/flu-46w/
+https://mirai-type-lab.github.io/news/shohizei-1pct-1127/
+https://mirai-type-lab.github.io/news/kubu-bukka-1127/
+https://mirai-type-lab.github.io/news/shaver-recall-1127/
+https://mirai-type-lab.github.io/news/fuyugata-1129/
 https://mirai-type-lab.github.io/news/juyo-tochi-1126/
 https://mirai-type-lab.github.io/news/service-kakaku-1126/
 https://mirai-type-lab.github.io/news/doyou-ame-1126/
@@ -46,7 +51,6 @@ https://mirai-type-lab.github.io/news/ame-1124/
 https://mirai-type-lab.github.io/news/fukushima-yuki/
 https://mirai-type-lab.github.io/news/maebashi-kuma/
 https://mirai-type-lab.github.io/news/aichi-tori-flu/
-https://mirai-type-lab.github.io/news/flu-46w/
 https://mirai-type-lab.github.io/news/rokkatei-card/
 https://mirai-type-lab.github.io/news/anker-recall/
 https://mirai-type-lab.github.io/news/rainbow-ride/
