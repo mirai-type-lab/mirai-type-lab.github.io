@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>パスワード生成｜長さ・記号を選んで安全なパスワードを作る（保存・送信なし）</title>
+<meta name="description" content="長さと使う文字（大文字・小文字・数字・記号）を選ぶだけで、ランダムなパスワードを作ります。まぎらわしい文字（0とO、1とlなど）を外す、数字だけの暗証番号、覚えやすい単語つなぎにも対応。作ったパスワードはどこにも送らず、保存もしません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/password/">
+<meta property="og:title" content="パスワード生成｜長さ・記号を選んで安全なパスワード">
+<meta property="og:description" content="長さと文字の種類を選ぶだけ。まぎらわしい文字を外す・暗証番号・単語つなぎも。作ったパスワードは送りません。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/password/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"パスワード生成","url":"https://mirai-type-lab.github.io/password/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"作ったパスワードは保存される？","acceptedAnswer":{"@type":"Answer","text":"パスワードはこのページの中（お使いのブラウザ）だけで作り、どこにも送らず保存もしません。ページを閉じると消えます。"}},{"@type":"Question","name":"何文字にすればいい？","acceptedAnswer":{"@type":"Answer","text":"使えるなら長いほど破られにくくなります。このページでは12文字以上を、ログインに使う大事なパスワードは16文字以上をすすめています。サイトごとに違うパスワードにすることも大切です。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"パスワード生成","item":"https://mirai-type-lab.github.io/password/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap;font-size:14px}
+.row input[type=range]{flex:1;min-width:140px}
+.row input[type=number]{width:70px;font-size:16px;padding:4px 6px;border:1px solid #ccc;border-radius:6px}
+.chk{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;font-size:14px;margin:6px 0}
+.chk label{display:flex;align-items:center;gap:6px}
+.main{display:block;width:100%;margin:12px 0 6px;padding:12px;font-size:15px;font-weight:700;border:none;border-radius:8px;background:#2a5bd7;color:#fff;cursor:pointer}
+.list{list-style:none;margin-top:6px}
+.list li{display:flex;align-items:center;gap:8px;border:1px solid #e3e7ef;border-radius:8px;padding:8px 10px;margin-top:6px;background:#fbfcfe}
+.list code{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;word-break:break-all;letter-spacing:.03em}
+.small{font-size:12px;padding:4px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;white-space:nowrap}
+.meter{font-size:13px;margin-top:8px}
+.bar{height:8px;border-radius:4px;background:#e3e7ef;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:#d33}
+.done{font-size:12px;color:#1a7f37;min-height:1.4em}
+.ex{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.ex th,.ex td{border:1px solid #e3e7ef;padding:4px 8px;text-align:left}
+.ex th{background:#f3f6fb}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.tips li{font-size:13px;margin-left:1.2em}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>パスワード生成</h1>
+<p class="sub">選んでボタンを押すだけ。作ったパスワードはどこにも送らず、保存もしません。</p>
+
+<div class="card">
+<div class="tabs" role="tablist">
+<button type="button" class="on" data-m="mix">英数字・記号</button>
+<button type="button" data-m="pin">数字だけ（暗証番号）</button>
+<button type="button" data-m="word">覚えやすい単語つなぎ</button>
+</div>
+
+<div id="pMix">
+<div class="row"><span>長さ</span><input type="range" id="len" min="6" max="64" value="16" aria-label="長さ"><input type="number" id="lenN" min="4" max="128" value="16" aria-label="長さ（数字）"><span>文字</span></div>
+<div class="chk">
+<label><input type="checkbox" id="cU" checked>大文字 A〜Z</label>
+<label><input type="checkbox" id="cL" checked>小文字 a〜z</label>
+<label><input type="checkbox" id="cD" checked>数字 0〜9</label>
+<label><input type="checkbox" id="cS">記号 !#$%&amp;…</label>
+<label><input type="checkbox" id="cA" checked>まぎらわしい字を外す</label>
+<label><input type="checkbox" id="cE" checked>選んだ種類を必ず1つ入れる</label>
+</div>
+<div class="row" id="symRow" style="display:none"><span>使う記号</span><input type="text" id="sym" value="!#$%&amp;*+-=?@_" style="flex:1;font-size:16px;padding:4px 6px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,monospace" aria-label="使う記号"></div>
+</div>
+
+<div id="pPin" style="display:none">
+<div class="row"><span>けた数</span><input type="number" id="pinN" min="4" max="12" value="4" aria-label="けた数"><span>けた</span></div>
+<div class="chk"><label><input type="checkbox" id="pinW" checked>0000・1234・1111 のような番号を外す</label></div>
+</div>
+
+<div id="pWord" style="display:none">
+<div class="row"><span>単語の数</span><input type="number" id="wN" min="3" max="10" value="6" aria-label="単語の数"><span>つなぎ</span><select id="wSep" style="font-size:15px;padding:3px"><option value="-">-</option><option value="_">_</option><option value=".">.</option><option value="">なし</option></select></div>
+<div class="chk"><label><input type="checkbox" id="wCap" checked>頭を大文字に</label><label><input type="checkbox" id="wNum" checked>最後に数字2けた</label></div>
+<p class="note">ローマ字の短い単語（sakura・kumo など）をランダムにつなぎます。覚えやすく打ちやすい形ですが、同じ長さの英数字・記号より弱くなります。大事なログインには「英数字・記号」の16文字以上をすすめます。</p>
+</div>
+
+<div class="row"><span>いくつ作る</span><select id="cnt" style="font-size:15px;padding:3px"><option>1</option><option selected>5</option><option>10</option></select></div>
+<button class="main" id="go" type="button">パスワードを作る</button>
+<div class="meter" id="meter"></div>
+<div class="bar"><i id="barI"></i></div>
+<ul class="list" id="out"></ul>
+<p class="done" id="msg"></p>
+<p class="note">乱数はブラウザの暗号用の乱数（crypto.getRandomValues）を使い、かたよりが出ない選び方をしています。</p>
+</div>
+
+<h2>パスワードを強くするコツ</h2>
+<ul class="tips">
+<li>長いほど破られにくい。使えるなら12文字以上、大事なログインは16文字以上。</li>
+<li>サイトごとに別のパスワードに。同じ物を使い回すと、1つもれただけで他も危なくなります。</li>
+<li>名前・誕生日・電話番号・「password」「1234」のような言葉は使わない。</li>
+<li>二段階認証（ログインの確認コード）が使えるサービスは、あわせて設定すると安心です。</li>
+<li>覚えきれないときは、スマホやブラウザのパスワード管理の機能にまかせるのも手です。</li>
+</ul>
+
+<h2>長さと文字の種類で、どれくらい強い？</h2>
+<table class="ex">
+<tr><th>使う文字</th><th>8文字</th><th>12文字</th><th>16文字</th></tr>
+<tr><td>数字だけ（10種）</td><td>約27ビット</td><td>約40ビット</td><td>約53ビット</td></tr>
+<tr><td>小文字だけ（26種）</td><td>約38ビット</td><td>約56ビット</td><td>約75ビット</td></tr>
+<tr><td>大小英字＋数字（62種）</td><td>約48ビット</td><td>約71ビット</td><td>約95ビット</td></tr>
+<tr><td>＋記号（約74種）</td><td>約50ビット</td><td>約75ビット</td><td>約99ビット</td></tr>
+</table>
+<p class="note">ビットは「総当たりで何通り試せば必ず当たるか」の目安（2のビット乗通り）。ランダムに作った場合の数字で、人が考えた言葉はこれよりずっと弱くなります。このページでは60ビット未満を「弱め」、60〜80を「ふつう」、80以上を「強い」と表示します。</p>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>作ったパスワードは保存される？</dt><dd>パスワードはこのページの中（お使いのブラウザ）だけで作り、どこにも送らず保存もしません。ページを閉じると消えます。コピーしたあとは、使う場所かパスワード管理の機能にすぐ入れてください。</dd>
+<dt>「まぎらわしい字を外す」とは？</dt><dd>見まちがえやすい 0（ゼロ）と O（オー）、1 と l（エル）と I（アイ）、5 と S、2 と Z、8 と B などを使わないようにします。紙に書く・人に読み上げるパスワードに向いています。</dd>
+<dt>記号が使えないサイトでは？</dt><dd>「記号」のチェックを外すか、「使う記号」の欄をそのサイトで使える記号だけにしてください。記号なしでも、長さを2〜3文字ふやせば同じくらいの強さになります。</dd>
+<dt>暗証番号に「0000」などを外すのはなぜ？</dt><dd>同じ数字のくり返しや 1234・9876 のような並びは、最初に試されやすいからです。チェックを入れると、こうした番号が出たときは作り直します。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/kuji/?utm_source=password&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き・抽選</a><a href="https://mirai-type-lab.github.io/henkan/?utm_source=password&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=password&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/sonae/?utm_source=password&amp;utm_medium=site&amp;utm_campaign=sonae">家のそなえチェック</a><a href="https://mirai-type-lab.github.io/news/?utm_source=password&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／パスワードはこのページの中だけで作り、送信・保存はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const UP='ABCDEFGHIJKLMNOPQRSTUVWXYZ',LO='abcdefghijklmnopqrstuvwxyz',DG='0123456789',AMB='0O1lI5S2Z8BoQD|';
+const WORDS='sakura kumo umi yama hoshi tsuki sora kaze hana mori kawa niji yuki ame taiyo neko inu tori sakana kitsune tanuki usagi kame panda ringo mikan momo budo ichigo suika remon pan kome miso nori tofu ocha koohii kasa kutsu boshi kagi hon pen isu tsukue mado doa ie machi eki densha basu fune hikoki jitensha kuruma michi hashi niwa ike shima oka tani nami suna ishi iwa ki ha eda tane mame kinoko daikon ninjin negi tamago kani ebi tako ika same kujira iruka zou kirin raion tora kuma saru shika uma ushi hitsuji yagi buta niwatori hato kamome tsubame hotaru semi chou hachi ari kumo2 shiro kuro aka ao midori kiiro murasaki pinku haiiro cha gin kin dou tetsu garasu kami nuno ito hari fue taiko suzu kane hata uta odori asobi tabi yume egao genki yuuki kibou hikari kage oto koe kotoba namae tegami shashin chizu tokei kagami makura futon heya kaidan yane kabe yuka mon kado saka nohara hatake mura toshi minato kuko sakaba tenki haru natsu aki fuyu asa hiru yoru yugata'.split(' ').filter(w=>!/\d/.test(w));
+function rnd(n){const max=Math.floor(4294967296/n)*n,a=new Uint32Array(1);let x;do{crypto.getRandomValues(a);x=a[0];}while(x>=max);return x%n;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+let mode='mix';
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));$('pMix').style.display=mode==='mix'?'':'none';$('pPin').style.display=mode==='pin'?'':'none';$('pWord').style.display=mode==='word'?'':'none';gen();});
+$('len').oninput=()=>{$('lenN').value=$('len').value;gen();};
+$('lenN').oninput=()=>{const v=+$('lenN').value;if(v>=6&&v<=64)$('len').value=v;gen();};
+$('cS').onchange=()=>{$('symRow').style.display=$('cS').checked?'':'none';gen();};
+['cU','cL','cD','cA','cE','sym','pinN','pinW','wN','wSep','wCap','wNum','cnt'].forEach(id=>$(id).addEventListener('change',gen));
+function sets(){const amb=$('cA').checked,f=s=>amb?[...s].filter(c=>!AMB.includes(c)).join(''):s;const r=[];if($('cU').checked)r.push(f(UP));if($('cL').checked)r.push(f(LO));if($('cD').checked)r.push(f(DG));if($('cS').checked){const s=[...new Set([...$('sym').value].filter(c=>c>' '&&c<='~'&&!/[A-Za-z0-9]/.test(c)))].join('');if(s)r.push(f(s));}return r.filter(s=>s.length);}
+function mix(){const ss=sets();if(!ss.length)return{err:'使う文字を1つ以上選んでください。'};let n=Math.max(4,Math.min(128,Math.floor(+$('lenN').value)||16));const all=ss.join('');const need=$('cE').checked&&n>=ss.length;const ch=[];if(need)ss.forEach(s=>ch.push(s[rnd(s.length)]));while(ch.length<n)ch.push(all[rnd(all.length)]);return{pw:(need?shuffle(ch):ch).join(''),bits:n*Math.log2(all.length)};}
+function weakPin(p){if(/^(\d)\1+$/.test(p))return true;let up=true,dn=true;for(let i=1;i<p.length;i++){const d=p.charCodeAt(i)-p.charCodeAt(i-1);if(d!==1&&d!==-9)up=false;if(d!==-1&&d!==9)dn=false;}if(up||dn)return true;if(p.length%2===0&&/^(\d\d)\1+$/.test(p))return true;if(/^(19|20)\d\d$/.test(p))return true;return false;}
+function pin(){const n=Math.max(4,Math.min(12,Math.floor(+$('pinN').value)||4));let p;do{p='';for(let i=0;i<n;i++)p+=DG[rnd(10)];}while($('pinW').checked&&weakPin(p));return{pw:p,bits:n*Math.log2(10)};}
+function word(){const n=Math.max(3,Math.min(10,Math.floor(+$('wN').value)||6));const w=[];for(let i=0;i<n;i++){let x=WORDS[rnd(WORDS.length)];if($('wCap').checked)x=x[0].toUpperCase()+x.slice(1);w.push(x);}let p=w.join($('wSep').value),b=n*Math.log2(WORDS.length);if($('wNum').checked){p+=$('wSep').value+DG[rnd(10)]+DG[rnd(10)];b+=Math.log2(100);}return{pw:p,bits:b};}
+let sent=false;
+function gen(){const k=+$('cnt').value,ul=$('out');ul.innerHTML='';$('msg').textContent='';let bits=0;for(let i=0;i<k;i++){const r=mode==='mix'?mix():mode==='pin'?pin():word();if(r.err){$('meter').textContent=r.err;$('barI').style.width='0';return;}bits=r.bits;const li=document.createElement('li'),c=document.createElement('code'),b=document.createElement('button');c.textContent=r.pw;b.className='small';b.type='button';b.textContent='コピー';b.onclick=()=>copy(r.pw);li.append(c,b);ul.append(li);}
+ const lv=bits>=80?['強い','#1a7f37']:bits>=60?['ふつう','#c98a00']:['弱め','#d33'];$('meter').innerHTML='強さの目安：<b style="color:'+lv[1]+'">'+lv[0]+'</b>（約'+Math.round(bits)+'ビット）'+(mode==='pin'?'　※暗証番号は回数制限のある所（カード・スマホのロック）向けです。':'');$('barI').style.width=Math.min(100,bits/128*100)+'%';$('barI').style.background=lv[1];
+ if(!sent){sent=true;}}
+function copy(t){const ok=()=>{$('msg').textContent='コピーしました';try{gtag('event','password_copy',{mode:mode});}catch(e){}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>fb(t,ok));else fb(t,ok);}
+function fb(t,ok){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');ok();}catch(e){$('msg').textContent='コピーできませんでした。長押しで選んでください。';}a.remove();}
+$('go').onclick=()=>{gen();try{gtag('event','password_run',{mode:mode});}catch(e){}};
+gen();
+</script>
+</body>
+</html>
