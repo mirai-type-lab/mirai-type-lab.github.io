@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全角半角変換｜英数字・カタカナ・スペースをまとめて全角⇔半角、ひらがな⇔カタカナも</title>
+<meta name="description" content="貼りつけてボタンを押すだけで、英数字・記号・カタカナ・スペースを全角⇔半角に変換。ひらがな⇔カタカナ、大文字⇔小文字、改行・空白の削除、申込フォーム向けの「英数字は半角・カナは全角」の整え方も1回で。入れた文章はどこにも送りません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/henkan/">
+<meta property="og:title" content="全角半角変換｜英数字・カナ・スペースをまとめて変換">
+<meta property="og:description" content="英数字・カタカナ・スペースの全角⇔半角、ひらがな⇔カタカナ、改行の削除をボタン1つで。文章は送りません。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/henkan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"全角半角変換","url":"https://mirai-type-lab.github.io/henkan/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"半角カタカナの濁点はどうなる？","acceptedAnswer":{"@type":"Answer","text":"半角の「ｶﾞ」のように2文字に分かれた濁点・半濁点は、全角にするとき「ガ」の1文字にまとめます。全角から半角にするときは「ｶﾞ」の2文字に分けます。"}},{"@type":"Question","name":"申込フォームで「半角で入力してください」と出たら？","acceptedAnswer":{"@type":"Answer","text":"「フォーム向けに整える」を押すと、英数字・記号・スペースを半角に、カタカナを全角にそろえます。電話番号や郵便番号のハイフン（ー・－・‐）も半角の-にそろえます。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"全角半角変換","item":"https://mirai-type-lab.github.io/henkan/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+textarea{width:100%;min-height:140px;font-size:16px;line-height:1.7;padding:10px;border:1px solid #ccc;border-radius:8px;resize:vertical;font-family:inherit}
+.lab{font-size:13px;color:#555;margin:10px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.main{display:block;width:100%;margin:10px 0 4px;padding:12px;font-size:15px;font-weight:700;border:none;border-radius:8px;background:#2a5bd7;color:#fff;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}
+.grid button,.small{font-size:13px;padding:8px 6px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.small{padding:4px 10px;background:#fff}
+.grp{font-size:12px;color:#777;margin-top:10px}
+.done{font-size:12px;color:#1a7f37;min-height:1.4em}
+.ex{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.ex th,.ex td{border:1px solid #e3e7ef;padding:4px 8px;text-align:left}
+.ex th{background:#f3f6fb}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>全角半角変換</h1>
+<p class="sub">貼りつけてボタンを押すだけ。文章はどこにも送りません。</p>
+
+<div class="card">
+<div class="lab"><span>変換する文章</span><span><button class="small" id="cl" type="button">消す</button></span></div>
+<textarea id="t" placeholder="例：ＴＥＬ　０３－１２３４－５６７８　ｶﾌﾞｼｷｶﾞｲｼｬ" aria-label="変換する文章"></textarea>
+<button class="main" id="form" type="button">フォーム向けに整える（英数字・記号・スペースは半角、カナは全角）</button>
+<p class="grp">英数字・記号</p>
+<div class="grid">
+<button data-f="anHalf" type="button">英数字・記号 → 半角</button>
+<button data-f="anFull" type="button">英数字・記号 → 全角</button>
+</div>
+<p class="grp">カタカナ</p>
+<div class="grid">
+<button data-f="kanaFull" type="button">半角カナ → 全角カナ</button>
+<button data-f="kanaHalf" type="button">全角カナ → 半角カナ</button>
+<button data-f="hira2kata" type="button">ひらがな → カタカナ</button>
+<button data-f="kata2hira" type="button">カタカナ → ひらがな</button>
+</div>
+<p class="grp">大文字・小文字</p>
+<div class="grid">
+<button data-f="upper" type="button">ABC 大文字に</button>
+<button data-f="lower" type="button">abc 小文字に</button>
+</div>
+<p class="grp">スペース・改行</p>
+<div class="grid">
+<button data-f="spHalf" type="button">全角スペース → 半角</button>
+<button data-f="spNone" type="button">スペースを全部消す</button>
+<button data-f="nlNone" type="button">改行を消して1行に</button>
+<button data-f="trim" type="button">行の前後の空白・空行を消す</button>
+</div>
+<div class="lab"><span>変換後 <span class="done" id="msg"></span></span><span><button class="small" id="cp" type="button">コピー</button><button class="small" id="back" type="button">変換後をもう一度変換</button></span></div>
+<textarea id="o" readonly aria-label="変換後の文章"></textarea>
+<p class="note">ボタンは何回でも押せます。いくつか続けてかけたいときは「変換後をもう一度変換」で上に戻してから押してください。</p>
+</div>
+
+<h2>変換の例</h2>
+<table class="ex">
+<tr><th>ボタン</th><th>前</th><th>後</th></tr>
+<tr><td>フォーム向け</td><td>ＴＥＬ　０３－１２３４－５６７８</td><td>TEL 03-1234-5678</td></tr>
+<tr><td>半角カナ → 全角</td><td>ｶﾌﾞｼｷｶﾞｲｼｬ ﾊﾟﾝ</td><td>カブシキガイシャ パン</td></tr>
+<tr><td>ひらがな → カタカナ</td><td>やまだ たろう</td><td>ヤマダ タロウ</td></tr>
+<tr><td>英数字 → 全角</td><td>ABC-123</td><td>ＡＢＣ－１２３</td></tr>
+</table>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>半角カタカナの濁点（ﾞ・ﾟ）はどうなる？</dt><dd>半角の「ｶﾞ」「ﾊﾟ」のように2文字に分かれた濁点・半濁点は、全角にするとき「ガ」「パ」の1文字にまとめます。全角から半角にするときは2文字に分けます。「ヴ」も同じです。</dd>
+<dt>申込フォームで「半角で入力してください」と出たら？</dt><dd>「フォーム向けに整える」を押すと、英数字・記号・スペースを半角に、カタカナを全角にそろえます。電話番号・郵便番号によく混ざる長音（ー）や全角のハイフン（－・‐）は、数字にはさまれているときだけ半角の「-」にします。「カナは半角で」と指定されたときは、続けて「全角カナ → 半角カナ」を押してください。</dd>
+<dt>漢字やひらがなは半角になる？</dt><dd>漢字・ひらがなには半角の字がないので、そのままです。ひらがなを半角にしたいときは「ひらがな → カタカナ」→「全角カナ → 半角カナ」の順にかけます。</dd>
+<dt>「￥」や「〜」はどうなる？</dt><dd>全角の英数字・記号（！〜～の範囲）は半角の同じ記号にします。「￥」は「\」に、「〜（波ダッシュ）」「～」は「~」にします。円マークを残したいときは変換後に直してください。</dd>
+<dt>入れた文章は保存される？</dt><dd>変換はこのページの中だけで行い、文章を送ったり保存したりはしません。ページを閉じると消えます。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=henkan&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/kuji/?utm_source=henkan&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き・抽選</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=henkan&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢早見表</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=henkan&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=henkan&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=henkan&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／変換はこのページの中だけで行い、入れた文章は送りません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const HK='ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ｡｢｣､･';
+const FK='ヲァィゥェォャュョッーアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン。「」、・';
+const DAK='ガギグゲゴザジズゼゾダヂヅデドバビブベボ',DAKB='カキクケコサシスセソタチツテトハヒフヘホ';
+const HAN='パピプペポ',HANB='ハヒフヘホ';
+const F={
+ anHalf:s=>s.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[〜]/g,'~').replace(/[”“]/g,'"').replace(/[’‘]/g,"'"),
+ anFull:s=>s.replace(/[!-~]/g,c=>String.fromCharCode(c.charCodeAt(0)+0xFEE0)),
+ kanaFull:s=>{
+  s=s.replace(/([ｶ-ﾄﾊ-ﾎｳ])ﾞ/g,(m,a)=>{const f=FK[HK.indexOf(a)];if(f==='ウ')return 'ヴ';const i=DAKB.indexOf(f);return i>=0?DAK[i]:m;})
+     .replace(/([ﾊ-ﾎ])ﾟ/g,(m,a)=>{const i=HANB.indexOf(FK[HK.indexOf(a)]);return i>=0?HAN[i]:m;});
+  return s.replace(/[ｦ-ﾝ｡-･]/g,c=>{const i=HK.indexOf(c);return i>=0?FK[i]:c;}).replace(/ﾞ/g,'゛').replace(/ﾟ/g,'゜');
+ },
+ kanaHalf:s=>s.replace(/ヴ/g,'ｳﾞ').replace(/[ガ-ボ]/g,c=>{let i=DAK.indexOf(c);if(i>=0)return HK[FK.indexOf(DAKB[i])]+'ﾞ';i=HAN.indexOf(c);if(i>=0)return HK[FK.indexOf(HANB[i])]+'ﾟ';return c;})
+   .replace(/[ァ-ン。「」、・ー]/g,c=>{const i=FK.indexOf(c);return i>=0?HK[i]:c;}).replace(/゛/g,'ﾞ').replace(/゜/g,'ﾟ'),
+ hira2kata:s=>s.replace(/[ぁ-ゖゝゞ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)),
+ kata2hira:s=>s.replace(/[ァ-ヶヽヾ]/g,c=>{const h=String.fromCharCode(c.charCodeAt(0)-0x60);return c==='ヷ'||c==='ヸ'||c==='ヹ'||c==='ヺ'?c:h;}),
+ upper:s=>s.replace(/[a-zａ-ｚ]/g,c=>c.toUpperCase()),
+ lower:s=>s.replace(/[A-ZＡ-Ｚ]/g,c=>c.toLowerCase()),
+ spHalf:s=>s.replace(/　/g,' '),
+ spNone:s=>s.replace(/[ 　\t]/g,''),
+ nlNone:s=>s.replace(/\r?\n/g,''),
+ trim:s=>s.replace(/\r\n?/g,'\n').split('\n').map(l=>l.replace(/^[ 　\t]+|[ 　\t]+$/g,'')).filter(l=>l!=='').join('\n'),
+};
+F.form=s=>{
+ s=F.kanaFull(s);
+ s=s.replace(/([0-9０-９])[ー－‐―−–—]+(?=[0-9０-９])/g,'$1-');
+ s=F.anHalf(s);s=F.spHalf(s);return s;
+};
+const NAME={form:'フォーム向けに整えました',anHalf:'英数字・記号を半角にしました',anFull:'英数字・記号を全角にしました',kanaFull:'カナを全角にしました',kanaHalf:'カナを半角にしました',hira2kata:'カタカナにしました',kata2hira:'ひらがなにしました',upper:'大文字にしました',lower:'小文字にしました',spHalf:'スペースを半角にしました',spNone:'スペースを消しました',nlNone:'改行を消しました',trim:'前後の空白・空行を消しました'};
+let sent=false;
+function go(k){
+ const s=$('t').value;$('o').value=F[k](s);
+ const n=(s===$('o').value)?'（変わった所はありません）':'';
+ $('msg').textContent=NAME[k]+n;
+ if(!sent&&s){sent=true;try{gtag('event','henkan_run',{kind:k});}catch(e){}}
+}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>go(b.dataset.f));
+$('form').onclick=()=>go('form');
+$('cl').onclick=()=>{$('t').value='';$('o').value='';$('msg').textContent='';$('t').focus();};
+$('back').onclick=()=>{$('t').value=$('o').value;$('o').value='';$('msg').textContent='上に戻しました';};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('o').value);$('cp').textContent='コピーしました';setTimeout(()=>$('cp').textContent='コピー',1500);}catch(e){$('o').select();}};
+</script>
+</body>
+</html>
