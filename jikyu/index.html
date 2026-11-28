@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>時給・月給・年収の換算｜時給いくらで月いくら・年いくら</title>
+<meta name="description" content="時給・日給・月給・年収を、1日の時間と週の日数から相互に換算。時給1,200円で週5日8時間なら月いくら・年いくら、年収400万円は時給いくら、を入れるそばから計算。残業代の目安（1.25倍）と時給ごとの早見表つき。手取りではなく額面の目安。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jikyu/">
+<meta property="og:title" content="時給・月給・年収の換算｜時給いくらで月いくら・年いくら">
+<meta property="og:description" content="時給⇔日給⇔月給⇔年収を、働く時間と日数から換算。早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jikyu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"時給・月給・年収の換算","url":"https://mirai-type-lab.github.io/jikyu/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"時給1,200円で週5日・1日8時間働くと月いくら？","acceptedAnswer":{"@type":"Answer","text":"1年を52.14週として、1か月は約4.35週。1,200円×8時間×5日×4.35週で、月およそ208,600円（額面）、年およそ2,503,000円です。"}},{"@type":"Question","name":"年収400万円は時給いくら？","acceptedAnswer":{"@type":"Answer","text":"週5日・1日8時間（年およそ2,086時間）なら、4,000,000÷2,086で時給およそ1,918円（額面）です。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"時給・月給・年収の換算","item":"https://mirai-type-lab.github.io/jikyu/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:6px 0}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:8em}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.grid label{background:#f3f6fb;border-radius:8px;padding:8px 10px;font-size:12px;color:#555;min-width:0;display:block}
+.grid label.on{background:#e6efff;outline:2px solid #4a7bd8}
+.grid input{display:block;width:100%;font-size:18px;font-weight:700;margin-top:2px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>時給・月給・年収の換算</h1>
+<p class="sub">どれか1つを入れると、ほかの3つが出ます（額面の目安）。</p>
+
+<h2>働き方</h2>
+<div class="card">
+<div class="row">1日 <input type="number" id="h" value="8" min="0.25" max="24" step="0.25" inputmode="decimal" style="width:5em" aria-label="1日の時間"> 時間　週 <input type="number" id="d" value="5" min="0.5" max="7" step="0.5" inputmode="decimal" style="width:5em" aria-label="週の日数"> 日</div>
+<p class="note" id="hn"></p>
+<div class="grid">
+<label id="Lw">時給（円）<input type="number" id="w" value="1200" min="0" step="any" inputmode="decimal"></label>
+<label id="Ld">日給（円）<input type="number" id="dy" min="0" step="any" inputmode="decimal"></label>
+<label id="Lm">月給（円）<input type="number" id="m" min="0" step="any" inputmode="decimal"></label>
+<label id="Ly">年収（円）<input type="number" id="y" min="0" step="any" inputmode="decimal"></label>
+</div>
+<p class="note">1年＝365÷7＝約52.14週、1か月＝その12分の1（約4.35週）で計算します。祝日・有給・ボーナスは入れていません。</p>
+</div>
+
+<h2>残業代の目安</h2>
+<div class="card">
+<div class="row">残業 月 <input type="number" id="ot" value="10" min="0" step="any" inputmode="decimal" style="width:5em" aria-label="残業時間"> 時間　割増 <select id="or" aria-label="割増率"><option value="1.25">1.25倍（時間外）</option><option value="1.5">1.5倍（月60時間を超えた分など）</option><option value="1.35">1.35倍（休日）</option></select></div>
+<div class="row">残業代 <b id="oo" style="font-size:18px">-</b>　足した月給 <b id="om" style="font-size:18px">-</b></div>
+<p class="note">割増率は労働基準法の最低ラインです。深夜（22時〜5時）はさらに0.25倍が加わります。実際の率は会社の決まりで確かめてください。</p>
+</div>
+
+<h2>時給ごとの早見表</h2>
+<div class="card tw">
+<table id="hy"><thead><tr><th>時給</th><th>日給</th><th>月給</th><th>年収</th></tr></thead><tbody></tbody></table>
+<p class="note" id="hyn"></p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>手取りはいくらになる？</dt><dd>このページは額面（税金・社会保険料をひく前）の目安です。手取りは住んでいる所や年齢、扶養などで変わるので、給与明細や会社で確かめてください。</dd>
+<dt>1か月は何時間で計算している？</dt><dd>1日の時間×週の日数×約4.35週です。1日8時間・週5日なら月およそ173.8時間、年およそ2,086時間になります。</dd>
+<dt>正社員の月給を時給にすると？</dt><dd>月給の欄に入れると時給が出ます。会社の「1か月の平均所定労働時間」で割る決まりなら、その時間を1日・週の日数に合わせて入れてください。</dd>
+<dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/jikan/?utm_source=jikyu&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算（勤務時間）</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=jikyu&amp;utm_medium=site&amp;utm_campaign=hiwari">日割り計算</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=jikyu&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=jikyu&amp;utm_medium=site&amp;utm_campaign=wariai">割合計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=jikyu&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／計算はこのページの中だけで行います。額面の目安で、実際の給料は契約・就業規則で確かめてください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','jikyu_'+t);}catch(e){}}}
+const WK=365/7;
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+function hrs(){const h=parseFloat($('h').value),d=parseFloat($('d').value);return{h:isFinite(h)&&h>0?Math.min(h,24):8,d:isFinite(d)&&d>0?Math.min(d,7):5};}
+let src='w';
+const F={w:1,dy:0,m:0,y:0};
+function toWage(k,v,h,d){if(k==='w')return v;if(k==='dy')return v/h;if(k==='m')return v/(h*d*WK/12);return v/(h*d*WK);}
+function calc(){
+ const {h,d}=hrs(),v=parseFloat($(src).value);
+ $('hn').textContent='1か月およそ'+(h*d*WK/12).toFixed(1)+'時間、1年およそ'+Math.round(h*d*WK).toLocaleString('ja-JP')+'時間。';
+ ['w','dy','m','y'].forEach(k=>$('L'+({w:'w',dy:'d',m:'m',y:'y'})[k]).classList.toggle('on',k===src));
+ if(!isFinite(v)||v<0){['w','dy','m','y'].filter(k=>k!==src).forEach(k=>$(k).value='');ot(NaN);return;}
+ const w=toWage(src,v,h,d),out={w:w,dy:w*h,m:w*h*d*WK/12,y:w*h*d*WK};
+ ['w','dy','m','y'].forEach(k=>{if(k!==src)$(k).value=Math.round(out[k]);});
+ ot(w,out.m);tbl(h,d);ev('calc');
+}
+function ot(w,m){
+ const t=parseFloat($('ot').value),r=+$('or').value;
+ if(!isFinite(w)||!isFinite(t)||t<0){$('oo').textContent='-';$('om').textContent='-';return;}
+ const o=w*r*t;$('oo').textContent=yen(o);$('om').textContent=yen(m+o);
+}
+function tbl(h,d){
+ $('hy').tBodies[0].innerHTML=[1000,1100,1200,1300,1500,1800,2000,2500,3000].map(w=>'<tr><td>'+w.toLocaleString('ja-JP')+'円</td><td>'+yen(w*h)+'</td><td>'+yen(w*h*d*WK/12)+'</td><td>'+yen(w*h*d*WK)+'</td></tr>').join('');
+ $('hyn').textContent='1日'+h+'時間・週'+d+'日のとき（額面）。';
+}
+['w','dy','m','y'].forEach(k=>$(k).addEventListener('input',()=>{src=k;calc();}));
+['h','d','ot','or'].forEach(k=>$(k).addEventListener('input',calc));
+try{const q=new URLSearchParams(location.search);for(const k of ['w','m','y']){const v=parseFloat(q.get(k));if(isFinite(v)&&v>0){$(k).value=v;src=k;}}}catch(e){}
+calc();for(const k in sent)delete sent[k];
+</script>
+</body>
+</html>
