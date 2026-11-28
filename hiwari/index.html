@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日割り計算｜家賃・月額料金・給料を日数で割る（入居日・退去日から）</title>
+<meta name="description" content="家賃・管理費・月額サービス・給料の日割りを計算。入居日・退去日・入社日などの期間を入れると、月ごとの日数（28〜31日）・30日・365日の3つの割り方で金額を出します。端数の切り捨て・四捨五入・切り上げ、月額の早見表つき。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hiwari/">
+<meta property="og:title" content="日割り計算｜家賃・月額料金・給料を日数で割る">
+<meta property="og:description" content="入居日・退去日・入社日から日割りの額。月の日数・30日・365日の3通りで比べられる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hiwari/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"日割り計算","url":"https://mirai-type-lab.github.io/hiwari/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"家賃の日割りはどう計算する？","acceptedAnswer":{"@type":"Answer","text":"よく使われるのは「月額÷その月の日数×住む日数」です。30日で割る、年額を365日で割るという決め方もあり、どれを使うかは契約書や管理会社の決まりによります。"}},{"@type":"Question","name":"家賃8万円で15日から入居したら日割りはいくら？","acceptedAnswer":{"@type":"Answer","text":"30日の月なら15日〜30日の16日分で、80,000÷30×16＝42,666円（1円未満切り捨て）です。31日の月なら17日分で43,870円です。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"日割り計算","item":"https://mirai-type-lab.github.io/hiwari/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:6px 0}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:8em}
+.btns button{font-size:13px;padding:6px 10px;border:1px solid #ccc;border-radius:6px;background:#fff;font-family:inherit;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.grid div{background:#f3f6fb;border-radius:8px;padding:8px 10px;font-size:12px;color:#555;min-width:0}
+.grid div.on{background:#e6efff;outline:2px solid #4a7bd8}
+.grid b{display:block;font-size:18px;color:#222;word-break:break-all}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>日割り計算</h1>
+<p class="sub">家賃・月額料金・給料を、使った日数ぶんだけに。入れるそばから計算。</p>
+
+<h2>期間の日割り（入居・退去・解約・入社など）</h2>
+<div class="card">
+<div class="row">月額 <input type="number" id="a" value="80000" min="0" step="any" inputmode="decimal" aria-label="月額（円）"> 円</div>
+<div class="row">はじめ <input type="date" id="s" aria-label="はじめの日"> 〜 おわり <input type="date" id="e" aria-label="おわりの日">（両方の日を含む）</div>
+<div class="row btns"><button type="button" data-k="in">今日から月末まで</button><button type="button" data-k="out">今月1日から今日まで</button></div>
+<div class="row">端数 <select id="r" aria-label="1円未満の端数"><option value="f">1円未満切り捨て</option><option value="h">四捨五入</option><option value="c">切り上げ</option></select></div>
+<div class="grid" id="g3">
+<div data-m="cal">月の日数で割る<b id="o1">-</b></div>
+<div data-m="30">30日で割る<b id="o2">-</b></div>
+<div data-m="365">年額÷365日<b id="o3">-</b></div>
+</div>
+<p class="note" id="oN"></p>
+<div class="tw"><table id="tb"><thead><tr><th>月</th><th>日数</th><th>月の日数で割る</th></tr></thead><tbody></tbody></table></div>
+<p class="note">「月の日数で割る」は月ごとに（月額÷その月の日数×使った日数）を出して足します。1か月まるごとの月は月額のまま。「30日で割る」は月額÷30×日数（まるごとの月は月額）、「365日」は月額×12÷365×日数です。</p>
+</div>
+
+<h2>給料の日割り（入社月・退職月・欠勤）</h2>
+<div class="card">
+<div class="row">月給 <input type="number" id="p" value="250000" min="0" step="any" inputmode="decimal" aria-label="月給（円）"> 円</div>
+<div class="row">割る日数 <select id="pb" aria-label="割る日数の決め方"><option value="w">その月の働く日（所定労働日）</option><option value="c">その月の暦の日数</option><option value="30">30日</option></select> <input type="number" id="pw" value="21" min="1" max="31" step="1" inputmode="numeric" style="width:4em" aria-label="所定労働日数"> 日</div>
+<div class="row">働いた日（または欠勤の日） <input type="number" id="pd" value="10" min="0" max="31" step="any" inputmode="decimal" style="width:4em" aria-label="日数"> 日　その月の暦の日数 <select id="pc" aria-label="暦の日数"><option>28</option><option>29</option><option selected>30</option><option>31</option></select></div>
+<div class="grid">
+<div>1日あたり<b id="q1">-</b></div>
+<div>働いた日ぶん<b id="q2">-</b></div>
+<div>欠勤ならひかれる額<b id="q3">-</b></div>
+</div>
+<p class="note">会社ごとの就業規則で決め方がちがいます（1日あたりを1円未満切り捨てにする会社もあります）。手当や社会保険料・税金は入れていない、日割りの目安です。</p>
+</div>
+
+<h2>月額ごとの1日あたり早見表</h2>
+<div class="card tw">
+<table id="hy"><thead><tr><th>月額</th><th>28日の月</th><th>30日の月</th><th>31日の月</th><th>365日割り</th></tr></thead><tbody></tbody></table>
+<p class="note">1日あたりの額（1円未満切り捨て）。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>家賃の日割りはどの割り方が正しい？</dt><dd>決まった1つの方法はなく、契約書や管理会社の決まりによります。よく使われるのは「その月の日数で割る」で、「30日で割る」「年額を365日で割る」もあります。3つを並べて出しているので、契約書の書き方に合わせて見てください。</dd>
+<dt>入居日・退去日は数に入る？</dt><dd>このページでは、はじめの日とおわりの日の両方を数に入れます（15日入居で30日の月なら16日分）。</dd>
+<dt>月をまたぐときは？</dt><dd>「月の日数で割る」は、月ごとにその月の日数で割って足します。1か月まるごとの月は月額そのままです。</dd>
+<dt>うるう年は？</dt><dd>2月の日数は、うるう年なら29日、それ以外は28日として自動で数えます。</dd>
+<dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/nissu/?utm_source=hiwari&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=hiwari&amp;utm_medium=site&amp;utm_campaign=zeikomi">消費税計算</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=hiwari&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘計算</a><a href="https://mirai-type-lab.github.io/jikan/?utm_source=hiwari&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=hiwari&amp;utm_medium=site&amp;utm_campaign=hirosa">広さ換算</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=hiwari&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=hiwari&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／計算はこのページの中だけで行います。実際の請求額は契約書・就業規則で確かめてください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','hiwari_'+t);}catch(e){}}}
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0;};
+function rd(n){const m=$('r').value,x=n+1e-9;return m==='c'?Math.ceil(n-1e-9):m==='h'?Math.round(n):Math.floor(x);}
+const yen=n=>n.toLocaleString('ja-JP')+'円';
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function pd(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+const today=new Date();
+function setIn(){const t=new Date(today.getFullYear(),today.getMonth(),Math.min(15,today.getDate()));$('s').value=iso(t);$('e').value=iso(new Date(t.getFullYear(),t.getMonth()+1,0));}
+setIn();
+function main(){
+ const A=num('a'),S=pd($('s').value),E=pd($('e').value),tb=$('tb').tBodies[0];
+ if(!S||!E||E<S||A<=0){['o1','o2','o3'].forEach(x=>$(x).textContent='-');tb.innerHTML='';$('oN').textContent=(S&&E&&E<S)?'おわりの日がはじめの日より前です。':'';return;}
+ let y=S.getFullYear(),m=S.getMonth(),t1=0,t2=0,days=0,rows='';
+ while(y<E.getFullYear()||(y===E.getFullYear()&&m<=E.getMonth())){
+  const n=dim(y,m),a=(y===S.getFullYear()&&m===S.getMonth())?S.getDate():1,b=(y===E.getFullYear()&&m===E.getMonth())?E.getDate():n,d=b-a+1;
+  const full=d===n,v1=full?A:rd(A/n*d),v2=full?A:rd(A/30*d);
+  t1+=v1;t2+=v2;days+=d;rows+='<tr><td>'+y+'年'+(m+1)+'月</td><td>'+d+'日/'+n+'日</td><td>'+yen(v1)+'</td></tr>';
+  m++;if(m>11){m=0;y++;}
+  if(days>40000)break;
+ }
+ const t3=rd(A*12/365*days);
+ $('o1').textContent=yen(t1);$('o2').textContent=yen(t2);$('o3').textContent=yen(t3);
+ tb.innerHTML=rows;$('oN').textContent='期間は'+days+'日（はじめとおわりの日を含む）。';ev('calc');
+}
+function pay(){
+ const P=num('p'),b=$('pb').value,w=Math.max(1,num('pw')),c=+$('pc').value,d=num('pd');
+ $('pw').style.display=b==='w'?'':'none';
+ const base=b==='w'?w:b==='c'?c:30;
+ if(P<=0){['q1','q2','q3'].forEach(x=>$(x).textContent='-');return;}
+ const per=P/base;
+ $('q1').textContent=Math.floor(per+1e-9).toLocaleString('ja-JP')+'円';
+ $('q2').textContent=yen(Math.min(P,Math.floor(per*d+1e-9)));
+ $('q3').textContent=yen(Math.min(P,Math.floor(per*d+1e-9)));
+ ev('pay');
+}
+document.querySelectorAll('.btns button').forEach(bt=>bt.addEventListener('click',()=>{
+ const y=today.getFullYear(),mo=today.getMonth();
+ if(bt.dataset.k==='in'){$('s').value=iso(today);$('e').value=iso(new Date(y,mo+1,0));}
+ else{$('s').value=iso(new Date(y,mo,1));$('e').value=iso(today);}
+ main();}));
+['a','s','e','r'].forEach(x=>$(x).addEventListener('input',main));
+['p','pb','pw','pd','pc'].forEach(x=>$(x).addEventListener('input',pay));
+$('hy').tBodies[0].innerHTML=[30000,50000,60000,70000,80000,100000,120000,150000,200000].map(a=>'<tr><td>'+a.toLocaleString('ja-JP')+'円</td>'+[28,30,31].map(n=>'<td>'+Math.floor(a/n).toLocaleString('ja-JP')+'円</td>').join('')+'<td>'+Math.floor(a*12/365).toLocaleString('ja-JP')+'円</td></tr>').join('');
+main();pay();for(const k in sent)delete sent[k];
+</script>
+</body>
+</html>
