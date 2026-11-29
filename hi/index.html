@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>比の計算｜比例式のxを求める・比を簡単にする・比で分ける・縦横比</title>
+<meta name="description" content="a:b＝c:x の x を求める比例式、12:18→2:3のように比を簡単にする（小数・3つの比もOK）、金額や量を2:3などの比で分ける（比例配分）、画面・写真の縦横比（16:9・4:3）と比を保った拡大縮小。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hi/">
+<meta property="og:title" content="比の計算｜比例式・比を簡単に・比で分ける・縦横比">
+<meta property="og:description" content="a:b＝c:xのx、比を簡単に、比例配分、16:9などの縦横比。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "比の計算", "url": "https://mirai-type-lab.github.io/hi/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "比例式 a:b＝c:x の x の出し方は？", "acceptedAnswer": {"@type": "Answer", "text": "内側どうし・外側どうしをかけた数が等しくなります（a×x＝b×c）。x＝b×c÷a です。2:3＝8:x なら x＝3×8÷2＝12。"}}, {"@type": "Question", "name": "比を簡単にするには？", "acceptedAnswer": {"@type": "Answer", "text": "全部の数を同じ数（最大公約数）で割ります。12:18 は6で割って 2:3。小数の比は10倍・100倍して整数にしてから割ります（0.6:1.5 → 6:15 → 2:5）。"}}, {"@type": "Question", "name": "3000円を2:3で分けると？", "acceptedAnswer": {"@type": "Answer", "text": "全体を2＋3＝5に分けて、3000÷5＝600円が1つ分。600×2＝1200円と600×3＝1800円です。"}}, {"@type": "Question", "name": "16:9 の画面で横1920なら縦は？", "acceptedAnswer": {"@type": "Answer", "text": "1920×9÷16＝1080 です。縦横比を保ったまま大きさを変えるときは、変える前と同じ比になるように計算します。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+textarea{width:100%;min-height:110px;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px}
+.g2 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.w{width:100%}
+.err{color:#c0392b;font-size:13px}
+.tabs{grid-template-columns:repeat(2,1fr)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>比の計算</h1>
+<p class="sub">比例式のx・比を簡単に・比で分ける・縦横比／保存・送信なし</p>
+<div class="card">
+<div class="tabs"><button data-m="shiki" class="on">比例式（xを求める）</button><button data-m="kantan">比を簡単にする</button><button data-m="bunpai">比で分ける</button><button data-m="tateyoko">縦横比</button></div>
+<div id="m-shiki">
+<p class="note">1つだけ空にすると、そこを計算します。</p>
+<div class="row"><input id="a" class="n2" inputmode="decimal" value="2"> ： <input id="b" class="n2" inputmode="decimal" value="3"> ＝ <input id="c" class="n2" inputmode="decimal" value="8"> ： <input id="d" class="n2" inputmode="decimal" value="" placeholder="x"></div>
+</div>
+<div id="m-kantan" class="hide">
+<div class="row"><span class="k">比</span><input id="k1" class="w" inputmode="decimal" value="12:18" placeholder="例 12:18 / 0.6:1.5 / 4:6:10"></div>
+<p class="note">「:」「：」「，」「 」のどれで区切ってもかまいません。分数（1/2:1/3）も入れられます。</p>
+</div>
+<div id="m-bunpai" class="hide">
+<div class="row"><span class="k">全体</span><input id="t1" type="number" inputmode="decimal" value="3000" style="width:7em"></div>
+<div class="row"><span class="k">比</span><input id="r1" class="w" inputmode="decimal" value="2:3"></div>
+<div class="row"><span class="k">端数</span><select id="rd"><option value="1">1の位まで（円）</option><option value="0.1">小数第1位</option><option value="0.01">小数第2位</option><option value="10">10の位</option><option value="100">100の位</option></select></div>
+</div>
+<div id="m-tateyoko" class="hide">
+<div class="row"><span class="k">横</span><input id="w1" type="number" inputmode="decimal" value="1920" style="width:6em"> <span class="k">縦</span><input id="h1" type="number" inputmode="decimal" value="1080" style="width:6em"></div>
+<div class="pre" id="ar"><button data-r="1920:1080">16:9</button><button data-r="1440:1080">4:3</button><button data-r="1620:1080">3:2</button><button data-r="1080:1080">1:1</button><button data-r="1080:1920">9:16（縦長）</button><button data-r="1080:1350">4:5</button><button data-r="2560:1080">21:9</button></div>
+<div class="row"><span class="k">新しい横</span><input id="w2" type="number" inputmode="decimal" placeholder="どちらか" style="width:6em"> <span class="k">新しい縦</span><input id="h2" type="number" inputmode="decimal" placeholder="どちらか" style="width:6em"></div>
+</div>
+<div class="res" id="out"></div>
+</div>
+<h2>よく使う比</h2>
+<div class="card"><div class="tw"><table><thead><tr><th>比</th><th>横÷縦</th><th>よく使う所</th></tr></thead><tbody>
+<tr><td>16:9</td><td>1.778</td><td>テレビ・パソコン・YouTube（1920×1080）</td></tr>
+<tr><td>9:16</td><td>0.5625</td><td>スマホのたて動画・ストーリー（1080×1920）</td></tr>
+<tr><td>4:3</td><td>1.333</td><td>昔のテレビ・iPad・スマホのカメラ</td></tr>
+<tr><td>3:2</td><td>1.5</td><td>一眼カメラ・L判写真に近い</td></tr>
+<tr><td>4:5</td><td>0.8</td><td>Instagram のたて投稿（1080×1350）</td></tr>
+<tr><td>1:1</td><td>1</td><td>正方形・アイコン</td></tr>
+<tr><td>1:√2（約1:1.414）</td><td>0.707</td><td>白銀比。A4・B5など紙の大きさ</td></tr>
+<tr><td>1:1.618</td><td>0.618</td><td>黄金比</td></tr>
+</tbody></table></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>比例式 a:b＝c:x の x の出し方は？</dt><dd>内側どうし・外側どうしをかけた数が等しくなります（a×x＝b×c）。x＝b×c÷a です。2:3＝8:x なら x＝3×8÷2＝12。</dd><dt>比を簡単にするには？</dt><dd>全部の数を同じ数（最大公約数）で割ります。12:18 は6で割って 2:3。小数の比は10倍・100倍して整数にしてから割ります（0.6:1.5 → 6:15 → 2:5）。</dd><dt>3000円を2:3で分けると？</dt><dd>全体を2＋3＝5に分けて、3000÷5＝600円が1つ分。600×2＝1200円と600×3＝1800円です。</dd><dt>16:9 の画面で横1920なら縦は？</dt><dd>1920×9÷16＝1080 です。縦横比を保ったまま大きさを変えるときは、変える前と同じ比になるように計算します。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/wariai/?utm_source=hi&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/kishaku/?utm_source=hi&amp;utm_medium=site&amp;utm_campaign=kishaku">希釈計算</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=hi&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=hi&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値計算</a><a href="https://mirai-type-lab.github.io/gazou/?utm_source=hi&amp;utm_medium=site&amp;utm_campaign=gazou">画像縮小・圧縮</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=hi&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=hi&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/news/?utm_source=hi&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','hi_'+t);}catch(e){}}}
+const $=id=>document.getElementById(id);
+function z2h(v){return String(v).replace(/[０-９．／－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).trim();}
+function num(v){v=z2h(v);if(v==='')return NaN;let m=v.match(/^(-?[0-9.]+)\/([0-9.]+)$/);if(m){const p=parseFloat(m[1]),q=parseFloat(m[2]);return q?p/q:NaN;}if(!/^-?[0-9]*\.?[0-9]+$/.test(v))return NaN;return parseFloat(v);}
+function f(x,d){if(!isFinite(x))return '−';d=d==null?4:d;return x.toLocaleString('ja-JP',{maximumFractionDigits:d});}
+function pc(x){return f(x,2)+'％';}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;}
+// 分数を保ったまま整数比へ：各項を 分子/分母 の整数にする
+function frac(s){s=z2h(s);let m=s.match(/^([0-9]+)\/([0-9]+)$/);if(m){const p=+m[1],q=+m[2];return q?[p,q]:null;}if(!/^[0-9]*\.?[0-9]+$/.test(s))return null;const dot=s.indexOf('.');const k=dot<0?0:s.length-dot-1;if(k>9)return null;const q=Math.pow(10,k);return [Math.round(parseFloat(s)*q),q];}
+function split(s){return z2h(s).split(/[:：,，、\s]+/).filter(x=>x!=='');}
+function simplify(parts){const fr=parts.map(frac);if(fr.some(x=>!x)||fr.length<2)return null;let L=1;fr.forEach(([p,q])=>{L=L/gcd(L,q)*q;});let ints=fr.map(([p,q])=>p*(L/q));if(ints.every(x=>x===0))return null;let g=ints.reduce((a,b)=>gcd(a,b));return ints.map(x=>x/g);}
+let mode='shiki';
+function calc(){let s='';
+ if(mode==='shiki'){const ids=['a','b','c','d'];const v=ids.map(i=>num($(i).value));const empty=ids.filter((i,k)=>$(i).value.trim()==='');
+  if(empty.length!==1)s='<p class="err">4つのうち1つだけ空にしてください。</p>';
+  else{const e=empty[0];const [a,b,c,d]=v;let x;
+   if(e==='d')x=b*c/a;if(e==='c')x=a*d/b;if(e==='b')x=a*d/c;if(e==='a')x=b*c/d;
+   const o=ids.filter(i=>i!==e).map(i=>num($(i).value));
+   if(o.some(t=>!isFinite(t))||!isFinite(x))s='<p class="err">数字を入れてください（0で割る形は計算できません）。</p>';
+   else{const r=ids.map(i=>i===e?'<b>'+f(x)+'</b>':f(num($(i).value)));s='<p>答え</p><p class="big">'+f(x)+'</p><p>'+r[0]+' : '+r[1]+' ＝ '+r[2]+' : '+r[3]+'</p><p class="note">内側どうし・外側どうしをかけると等しい（'+(e==='a'||e==='d'?'a×d＝b×c':'b×c＝a×d')+'）。</p>';ev('shiki');}}}
+ if(mode==='kantan'){const p=split($('k1').value);const r=simplify(p);
+  if(!r)s='<p class="err">「12:18」のように、0以上の数を2つ以上入れてください。</p>';
+  else{const tot=r.reduce((a,b)=>a+b,0);s='<p>いちばん簡単な比</p><p class="big">'+r.join(' : ')+'</p>'+(r[0]>0&&r.length===2?'<p>'+r[0]+'を1とすると 1 : '+f(r[1]/r[0])+'　／　'+r[1]+'を1とすると '+f(r[0]/r[1])+' : 1</p>':'')+'<p>全体を'+tot+'とした割合：'+r.map(x=>pc(x/tot*100)).join('・')+'</p>';ev('kantan');}}
+ if(mode==='bunpai'){const T=num($('t1').value);const p=split($('r1').value).map(num);const u=parseFloat($('rd').value);
+  if(!isFinite(T)||p.length<2||p.some(x=>!(x>=0))||p.reduce((a,b)=>a+b,0)<=0)s='<p class="err">全体の数と、「2:3」のような比を入れてください。</p>';
+  else{const tot=p.reduce((a,b)=>a+b,0);const raw=p.map(x=>T*x/tot);const rd=raw.map(x=>Math.round(x/u)*u);const diff=T-rd.reduce((a,b)=>a+b,0);
+   s='<table><thead><tr><th>比</th><th>分けた量</th><th>割合</th></tr></thead><tbody>'+p.map((x,i)=>'<tr><td>'+f(x)+'</td><td><b>'+f(Math.round(rd[i]/u)*u)+'</b></td><td>'+f(x/tot*100)+'％</td></tr>').join('')+'</tbody></table><p class="note">1つ分＝'+f(T)+'÷'+f(tot)+'＝'+f(T/tot)+'。'+(Math.abs(diff)>1e-9?'端数をまるめたため、合計が全体と '+f(diff)+' ずれます（どこかに足し引きしてください）。':'合計はちょうど '+f(T)+' です。')+'</p>';ev('bunpai');}}
+ if(mode==='tateyoko'){const W=num($('w1').value),H=num($('h1').value);
+  if(!(W>0&&H>0))s='<p class="err">横と縦を入れてください。</p>';
+  else{const r=simplify([z2h($('w1').value),z2h($('h1').value)]);const rs=r&&r[0]<=10000?r.join(':'):'';
+   let near='';const L=[[16,9],[9,16],[4,3],[3,4],[3,2],[2,3],[4,5],[5,4],[1,1],[21,9],[1,1.4142],[1.4142,1]];let best=null;L.forEach(([a,b])=>{const d=Math.abs(W/H-a/b)/(a/b);if(!best||d<best[0])best=[d,a,b];});
+   if(best&&best[0]<0.02)near='<p>近い比：<b>'+(best[1]===1.4142?'√2:1':best[2]===1.4142?'1:√2':best[1]+':'+best[2])+'</b>'+(best[0]>0.0005?'（ほぼ）':'')+'</p>';
+   const W2=num($('w2').value),H2=num($('h2').value);let rz='';
+   if(W2>0&&!(H2>0))rz='<p>横 '+f(W2)+' なら縦 <b>'+f(W2*H/W)+'</b></p>';else if(H2>0&&!(W2>0))rz='<p>縦 '+f(H2)+' なら横 <b>'+f(H2*W/H)+'</b></p>';else if(W2>0&&H2>0)rz='<p class="note">新しい横か縦のどちらか一方だけ入れると、もう一方を計算します。</p>';
+   s='<p>縦横比</p><p class="big">'+(rs||f(W/H)+' : 1')+'</p><p>横÷縦＝'+f(W/H)+'（'+f(W/H)+' : 1）</p>'+near+rz;ev('tateyoko');}}
+ $('out').innerHTML=s;
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['shiki','kantan','bunpai','tateyoko'].forEach(m=>$('m-'+m).classList.toggle('hide',m!==mode));calc();ev('tab_'+mode);}));
+document.querySelectorAll('#ar button').forEach(b=>b.addEventListener('click',()=>{const [a,c]=b.dataset.r.split(':').map(Number);$('w1').value=a;$('h1').value=c;calc();}));
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
