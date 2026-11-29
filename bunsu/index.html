@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分数の計算｜帯分数・約分つきで足し算・引き算・かけ算・わり算（途中式つき）</title>
+<meta name="description" content="分数の式を入れるだけで計算（1/2＋2と1/3×3/4 など、かっこ・小数・帯分数も可）。答えを約分した分数・帯分数・小数で、通分の途中式つき。小数⇔分数（循環小数 0.(3)＝1/3 も）、分数の大小くらべ。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bunsu/">
+<meta property="og:title" content="分数の計算（帯分数・約分・途中式つき）">
+<meta property="og:description" content="分数の四則計算・小数⇔分数・循環小数・大小くらべを一度に。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bunsu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"分数の計算","url":"https://mirai-type-lab.github.io/bunsu/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"分数の足し算・引き算のやり方は？","acceptedAnswer":{"@type":"Answer","text":"分母を最小公倍数にそろえて（通分）、分子どうしを足し引きし、最後に約分します。例：1/4＋1/6＝3/12＋2/12＝5/12。"}},{"@type":"Question","name":"分数のわり算のやり方は？","acceptedAnswer":{"@type":"Answer","text":"わる数の分母と分子を入れかえて（逆数にして）かけ算にします。例：2/3÷4/5＝2/3×5/4＝10/12＝5/6。"}},{"@type":"Question","name":"帯分数を仮分数にするには？","acceptedAnswer":{"@type":"Answer","text":"整数部分×分母＋分子を新しい分子にします。例：2と1/3＝(2×3＋1)/3＝7/3。"}},{"@type":"Question","name":"0.333…を分数にすると？","acceptedAnswer":{"@type":"Answer","text":"1/3です。くり返す部分が1けたなら、くり返す数を9で割ります。0.(27)のように2けたなら99で割り、27/99＝3/11です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.shapes button{font-size:13px;padding:7px 2px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;color:#222;font-family:inherit}
+.shapes button.on{border-color:#2a5bd7;background:#e6efff;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15em}
+.fr span:first-child{border-bottom:2px solid currentColor}
+.fr span{padding:0 .2em}
+.keys{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.keys button{font-size:15px;min-width:2.4em;padding:5px 6px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>分数の計算</h1>
+<p class="sub">足し算・引き算・かけ算・わり算／帯分数・約分・途中式つき</p>
+<div class="card">
+<div class="tabs"><button class="on" data-m="c">分数の計算</button><button data-m="d">小数→分数</button><button data-m="e">分数→小数</button><button data-m="s">大小くらべ</button></div>
+<div id="m-c"><div class="row"><input id="cx" value="1/2 + 2と1/3 × 3/4" style="width:100%" aria-label="式"></div>
+<div class="keys" id="ck"><button>+</button><button>−</button><button>×</button><button>÷</button><button>/</button><button>と</button><button>(</button><button>)</button><button data-c="1">消す</button></div>
+<p class="note">分数は「3/4」、帯分数は「2と1/3」か「2 1/3」、小数・かっこ・マイナスも使えます。× ÷ は + − より先に計算します。</p><div id="co"></div></div>
+<div id="m-d" class="hide"><div class="row"><input id="dx" value="0.125" style="width:12em" aria-label="小数"></div><p class="note">くり返す小数はくり返す部分をかっこで：0.(3)＝0.333…、1.2(45)＝1.24545…</p><div id="do"></div></div>
+<div id="m-e" class="hide"><div class="row"><input id="ex" value="5/7" style="width:12em" aria-label="分数"></div><div id="eo"></div></div>
+<div id="m-s" class="hide"><div class="row"><input id="sx" value="2/3, 3/5, 5/8, 0.6" style="width:100%" aria-label="分数"></div><p class="note">カンマ・空白で区切ります。小数・帯分数も可。</p><div id="so"></div></div>
+</div>
+<h2>分数の計算のきまり</h2>
+<div class="card tw"><table><tr><th>計算</th><th>やり方</th><th>例</th></tr>
+<tr><td>足し算・引き算</td><td style="text-align:left;white-space:normal;min-width:8em">通分して分子を計算</td><td>1/4＋1/6＝3/12＋2/12＝5/12</td></tr>
+<tr><td>かけ算</td><td style="text-align:left;white-space:normal;min-width:8em">分子どうし・分母どうしをかける</td><td>2/3×9/4＝18/12＝3/2</td></tr>
+<tr><td>わり算</td><td style="text-align:left;white-space:normal;min-width:8em">わる数を逆数にしてかける</td><td>2/3÷4/5＝2/3×5/4＝5/6</td></tr>
+<tr><td>帯分数→仮分数</td><td style="text-align:left;white-space:normal;min-width:8em">整数×分母＋分子</td><td>2と1/3＝7/3</td></tr>
+<tr><td>仮分数→帯分数</td><td style="text-align:left;white-space:normal;min-width:8em">分子÷分母の商と余り</td><td>11/4＝2と3/4</td></tr></table></div>
+<h2>よく使う分数と小数</h2>
+<div class="card tw"><table><tr><th>分数</th><th>小数</th><th>分数</th><th>小数</th></tr>
+<tr><td>1/2</td><td>0.5</td><td>1/8</td><td>0.125</td></tr><tr><td>1/3</td><td>0.333…</td><td>1/9</td><td>0.111…</td></tr><tr><td>1/4</td><td>0.25</td><td>1/10</td><td>0.1</td></tr><tr><td>1/5</td><td>0.2</td><td>1/12</td><td>0.0833…</td></tr><tr><td>1/6</td><td>0.1666…</td><td>1/16</td><td>0.0625</td></tr><tr><td>1/7</td><td>0.142857…</td><td>1/20</td><td>0.05</td></tr></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>分数の足し算・引き算のやり方は？</dt><dd>分母を最小公倍数にそろえて（通分）、分子どうしを足し引きし、最後に約分します。例：1/4＋1/6＝3/12＋2/12＝5/12。</dd><dt>分数のわり算のやり方は？</dt><dd>わる数の分母と分子を入れかえて（逆数にして）かけ算にします。例：2/3÷4/5＝2/3×5/4＝10/12＝5/6。</dd><dt>帯分数を仮分数にするには？</dt><dd>整数部分×分母＋分子を新しい分子にします。例：2と1/3＝(2×3＋1)/3＝7/3。</dd><dt>0.333…を分数にすると？</dt><dd>1/3です。くり返す部分が1けたなら、くり返す数を9で割ります。0.(27)のように2けたなら99で割り、27/99＝3/11です。</dd><dt>入れた式は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/sosu/?utm_source=bunsu&amp;utm_medium=site&amp;utm_campaign=sosu">素因数分解・最大公約数</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=bunsu&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=bunsu&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=bunsu&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=bunsu&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=bunsu&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた式はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ab=x=>x<0n?-x:x;
+function g(a,b){a=ab(a);b=ab(b);while(b){[a,b]=[b,a%b]}return a}
+function R(n,d=1n){if(d===0n)throw'0でわることはできません';if(d<0n){n=-n;d=-d}const k=g(n,d)||1n;return{n:n/k,d:d/k}}
+const add=(a,b)=>R(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>R(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>R(a.n*b.n,a.d*b.d),dvd=(a,b)=>{if(b.n===0n)throw'0でわることはできません';return R(a.n*b.d,a.d*b.n)};
+function lcm(a,b){return a/g(a,b)*b}
+function T(r){return r.d===1n?String(r.n):r.n+'/'+r.d}
+function H(r){if(r.d===1n)return'<span>'+r.n+'</span>';const s=r.n<0n?'−':'';return s+'<span class="fr"><span>'+ab(r.n)+'</span><span>'+r.d+'</span></span>'}
+function mixed(r){if(r.d===1n||ab(r.n)<r.d)return null;const s=r.n<0n?'−':'',q=ab(r.n)/r.d,m=ab(r.n)%r.d;return s+q+'と'+m+'/'+r.d}
+function mixedH(r){if(r.d===1n||ab(r.n)<r.d)return'';const s=r.n<0n?'−':'',q=ab(r.n)/r.d,m=ab(r.n)%r.d;return s+q+'<span class="fr"><span>'+m+'</span><span>'+r.d+'</span></span>'}
+function dec(r,max=60){const s=r.n<0n?'-':'';let n=ab(r.n),d=r.d;const ip=n/d;let rem=n%d;if(rem===0n)return{t:s+ip,rep:false};const seen=new Map();let ds='';while(rem!==0n&&!seen.has(rem)&&ds.length<2000){seen.set(rem,ds.length);rem*=10n;ds+=String(rem/d);rem%=d}
+if(rem===0n)return{t:s+ip+'.'+ds,rep:false,exact:true};if(!seen.has(rem))return{t:s+ip+'.'+ds.slice(0,max)+'…',rep:true,long:true};const st=seen.get(rem),pre=ds.slice(0,st),per=ds.slice(st);
+let show=pre+per;while(show.length<max&&show.length<pre.length+per.length*3)show+=per;return{t:s+ip+'.'+pre+'('+per+')',approx:s+ip+'.'+show.slice(0,max)+'…',rep:true,plen:per.length}}
+function norm(s){return s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[．。]/g,'.').replace(/[／]/g,'/').replace(/[＋]/g,'+').replace(/[－ー−‐]/g,'-').replace(/[＊*xX✕]/g,'×').replace(/[（]/g,'(').replace(/[）]/g,')').replace(/[，、]/g,',').replace(/　/g,' ')}
+function num(t){const m=/^(\d*)(?:\.(\d*?)(?:\((\d+)\))?)?$/.exec(t);if(!m||(!m[1]&&!m[2]&&!m[3]))throw'「'+t+'」は数として読めません';const a=BigInt(m[1]||'0'),b=m[2]||'',c=m[3]||'';let r=R(a*10n**BigInt(b.length)+BigInt(b||'0'),10n**BigInt(b.length));if(c){const k=10n**BigInt(b.length),p=10n**BigInt(c.length)-1n;r=add(r,R(BigInt(c),k*p))}return r}
+function lex(s){s=norm(s);const out=[];let i=0;while(i<s.length){const c=s[i];if(c===' '){out.push({t:'sp'});i++;continue}
+if(/[\d.]/.test(c)){let j=i;while(j<s.length&&/[\d.]/.test(s[j]))j++;if(s[j]==='('&&s.slice(i,j).includes('.')){const k=s.indexOf(')',j);if(k>0&&/^\(\d+\)$/.test(s.slice(j,k+1)))j=k+1}out.push({t:'n',v:s.slice(i,j)});i=j;continue}
+if('+-×÷/()と'.includes(c)){out.push({t:c});i++;continue}throw'「'+c+'」は使えない文字です'}
+const o=[];for(let k=0;k<out.length;k++){const x=out[k];if(x.t!=='sp'){o.push(x);continue}const p=o[o.length-1],n1=out[k+1],n2=out[k+2],n3=out[k+3];if(p&&p.t==='n'&&n1&&n1.t==='n'&&n2&&n2.t==='/'&&n3&&n3.t==='n'&&!/\./.test(p.v))o.push({t:'と'})}return o}
+function parse(s){const tk=lex(s);let i=0;const steps=[];const pk=()=>tk[i],nx=()=>tk[i++];
+function frac(){const a=nx();if(!a||a.t!=='n')throw'式が途中で終わっています';let r=num(a.v),txt=a.v;if(pk()&&pk().t==='/'&&tk[i+1]&&tk[i+1].t==='n'){i++;const b=nx();r=dvd(r,num(b.v));txt+='/'+b.v}return{r,txt}}
+function atom(){const t=pk();if(!t)throw'式が途中で終わっています';if(t.t==='-'){i++;const v=atom();return{r:R(-v.r.n,v.r.d),txt:'−'+v.txt}}if(t.t==='+'){i++;return atom()}
+if(t.t==='('){i++;const v=expr();if(!pk()||pk().t!==')')throw'かっこが閉じていません';i++;return{r:v.r,txt:'('+v.txt+')'}}
+if(t.t==='n'){const f=frac();if(pk()&&pk().t==='と'){i++;const b=frac();if(f.r.d!==1n)throw'帯分数の整数部分は整数にしてください';const r=add(f.r,b.r);steps.push('帯分数 '+f.txt+'と'+b.txt+' ＝ ('+f.txt+'×'+b.r.d+'＋'+(b.r.n*b.r.d/b.r.d)+')/'+b.r.d+' ＝ '+T(r));return{r,txt:f.txt+'と'+b.txt}}return f}
+throw'「'+t.t+'」の位置がおかしいです'}
+function term(){let a=atom();while(pk()&&('×÷/'.includes(pk().t))){const op=nx().t;const b=atom();let r;if(op==='×'){r=mul(a.r,b.r);if(a.r.d!==1n||b.r.d!==1n)steps.push(T(a.r)+' × '+T(b.r)+' ＝ ('+a.r.n+'×'+b.r.n+')/('+a.r.d+'×'+b.r.d+') ＝ '+(a.r.n*b.r.n)+'/'+(a.r.d*b.r.d)+(r.d!==a.r.d*b.r.d||r.n!==a.r.n*b.r.n?' ＝ '+T(r)+'（約分）':''))}
+else{r=dvd(a.r,b.r);const iv=R(b.r.d,b.r.n);steps.push(T(a.r)+' ÷ '+T(b.r)+' ＝ '+T(a.r)+' × '+T(iv)+'（逆数をかける） ＝ '+T(r))}a={r,txt:a.txt+op+b.txt}}return a}
+function expr(){let a=term();while(pk()&&(pk().t==='+'||pk().t==='-')){const op=nx().t;const b=term();const L=lcm(a.r.d,b.r.d);const r=op==='+'?add(a.r,b.r):sub(a.r,b.r);if(a.r.d!==1n||b.r.d!==1n){const an=a.r.n*(L/a.r.d),bn=b.r.n*(L/b.r.d),raw=op==='+'?an+bn:an-bn;steps.push(T(a.r)+' '+(op==='+'?'＋':'−')+' '+T(b.r)+' ＝ '+an+'/'+L+' '+(op==='+'?'＋':'−')+' '+bn+'/'+L+(a.r.d===b.r.d?'':'（通分）')+' ＝ '+raw+'/'+L+(R(raw,L).d!==L?' ＝ '+T(r)+'（約分）':''))}a={r,txt:a.txt+op+b.txt}}return a}
+if(!tk.length)throw'式を入れてください';const v=expr();if(i<tk.length)throw'「'+(tk[i].t==='n'?tk[i].v:tk[i].t)+'」の位置がおかしいです';return{r:v.r,steps}}
+function show(r){const d=dec(r),m=mixedH(r);let h='<div class="big">'+H(r)+(m?'<span style="font-size:18px;color:#555"> ＝ '+m+'</span>':'')+'</div>';h+='<p>約分した分数：<b>'+T(r)+'</b>'+(mixed(r)?'　帯分数：<b>'+mixed(r)+'</b>':'')+'</p>';h+='<p>小数：<b>'+(d.rep?(d.long?d.t:d.approx+'（'+d.t+'、くり返し'+d.plen+'けた）'):d.t)+'</b></p>';return h}
+function safe(f,o){try{$(o).innerHTML=f()}catch(e){$(o).innerHTML='<p class="err">'+(typeof e==='string'?e:'計算できませんでした')+'</p>'}}
+function C(){safe(()=>{const v=parse($('cx').value);let h='<div class="res">'+show(v.r);if(v.steps.length)h+='<div class="f"><b>途中の計算</b>'+v.steps.map(s=>'<div class="st">'+s+'</div>').join('')+'</div>';return h+'</div>'},'co')}
+function D(){safe(()=>{const s=norm($('dx').value).trim();if(!s)throw'小数を入れてください';const neg=s[0]==='-';const t=neg?s.slice(1):s;let r=num(t.replace(/\.{3}|…$/,''));if(neg)r=R(-r.n,r.d);let h='<div class="res">'+show(r);const m=/^(\d*)\.(\d*?)\((\d+)\)$/.exec(t);if(m){const b=m[2],c=m[3];h+='<div class="f"><b>考え方</b><div class="st">くり返す部分「'+c+'」（'+c.length+'けた）→ 10^'+(b.length+c.length)+'倍 − 10^'+b.length+'倍 すると、くり返しが消えます。</div><div class="st">分母 ＝ '+'9'.repeat(c.length)+(b.length?'0'.repeat(b.length):'')+'、約分して '+T(r)+'</div></div>'}else if(r.d!==1n){const dl=(t.split('.')[1]||'').length;h+='<div class="f"><b>考え方</b><div class="st">小数第'+dl+'位まで → 分母を '+(10n**BigInt(dl))+' にして約分 ＝ '+T(r)+'</div></div>'}if(/…|\.\.\.$/.test(s))h+='<p class="note">「…」は省いて計算しました。くり返す小数は 0.(3) のようにかっこで入れてください。</p>';return h+'</div>'},'do')}
+function E(){safe(()=>{const v=parse($('ex').value);const r=v.r,d=dec(r,80);let h='<div class="res"><div class="big" style="font-size:22px">'+(d.rep&&!d.long?d.approx:d.t)+'</div>';if(d.rep&&!d.long)h+='<p>くり返し：<b>'+d.t+'</b>（かっこの中の'+d.plen+'けたがくり返し）</p>';else if(d.long)h+='<p>くり返しが2000けたより長いため、途中までです。</p>';else h+='<p>割り切れます。</p>';h+='<p>約分：<b>'+T(r)+'</b>'+(mixed(r)?'　帯分数：<b>'+mixed(r)+'</b>':'')+'</p><p>パーセント：<b>'+dec(mul(r,R(100n)),6).t.replace(/\((\d+)\)$/,'$1…')+'％</b></p>';return h+'</div>'},'eo')}
+function S(){safe(()=>{const it=norm($('sx').value).split(/[,\n]+|\s{2,}|\s(?=[-\d.]+\/)|(?<=\/\d+)\s+(?=[-\d.])/).map(x=>x.trim()).filter(Boolean);if(it.length<2)throw'2つ以上入れてください';const a=it.map(x=>({x,r:parse(x).r}));const L=a.reduce((m,v)=>lcm(m,v.r.d),1n);a.sort((p,q)=>{const z=p.r.n*q.r.d-q.r.n*p.r.d;return z<0n?-1:z>0n?1:0});let h='<div class="res"><p>小さい順：</p><div class="big" style="font-size:20px">';h+=a.map((v,k)=>(k?(a[k-1].r.n*v.r.d===v.r.n*a[k-1].r.d?' ＝ ':' ＜ '):'')+H(v.r)).join('')+'</div>';h+='<div class="tw"><table><tr><th>入れた数</th><th>約分</th><th>通分（分母'+L+'）</th><th>小数</th></tr>'+a.map(v=>'<tr><td>'+v.x.replace(/[<>&"]/g,'')+'</td><td>'+T(v.r)+'</td><td>'+(v.r.n*(L/v.r.d))+'/'+L+'</td><td>'+dec(v.r,8).t.replace(/\((\d+)\)$/,'$1…')+'</td></tr>').join('')+'</table></div>';return h+'</div>'},'so')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['c','d','e','s'].forEach(m=>$('m-'+m).classList.toggle('hide',m!==b.dataset.m))});
+$('ck').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=$('cx');if(b.dataset.c){x.value='';x.focus();C();return}const t=b.textContent==='−'?'-':b.textContent;const p=x.selectionStart??x.value.length;x.value=x.value.slice(0,p)+(t==='/'||t==='('||t===')'||t==='と'?t:' '+t+' ')+x.value.slice(x.selectionEnd??p);x.focus();C()});
+$('cx').oninput=C;$('dx').oninput=D;$('ex').oninput=E;$('sx').oninput=S;C();D();E();S();
+</script>
+</body>
+</html>
