@@ -22,7 +22,6 @@ https://mirai-type-lab.github.io/loan/
 https://mirai-type-lab.github.io/chokin/
 https://mirai-type-lab.github.io/henkan/
 https://mirai-type-lab.github.io/password/
-https://mirai-type-lab.github.io/timer/
 https://mirai-type-lab.github.io/news/
 https://mirai-type-lab.github.io/news/c/bousai/
 https://mirai-type-lab.github.io/news/c/chui/
@@ -36,6 +35,8 @@ https://mirai-type-lab.github.io/news/shohizei-1pct-1127/
 https://mirai-type-lab.github.io/news/kubu-bukka-1127/
 https://mirai-type-lab.github.io/news/shaver-recall-1127/
 https://mirai-type-lab.github.io/news/fuyugata-1129/
+https://mirai-type-lab.github.io/news/tabekiri-1201/
+https://mirai-type-lab.github.io/news/tenki-1130/
 https://mirai-type-lab.github.io/news/juyo-tochi-1126/
 https://mirai-type-lab.github.io/news/service-kakaku-1126/
 https://mirai-type-lab.github.io/news/doyou-ame-1126/
@@ -60,9 +61,3 @@ https://mirai-type-lab.github.io/news/h3-mhi/
 https://mirai-type-lab.github.io/news/kuma-buna/
 https://mirai-type-lab.github.io/news/npa-sms/
 https://mirai-type-lab.github.io/news/shurijo/
-https://mirai-type-lab.github.io/hiwari/
-https://mirai-type-lab.github.io/jikyu/
-https://mirai-type-lab.github.io/pace/
-https://mirai-type-lab.github.io/heikin/
-https://mirai-type-lab.github.io/kansuji/
-https://mirai-type-lab.github.io/romaji/
