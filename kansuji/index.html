@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漢数字変換｜数字⇔漢数字・大字（壱弐参）・ローマ数字・金額の書き方</title>
+<meta name="description" content="数字を入れると漢数字・大字（壱・弐・参・拾・萬）・一字ずつの漢数字・読み方に変換。ご祝儀袋・香典袋・領収書の金額の書き方（金参萬円也）、漢数字から数字、ローマ数字の変換、万・億・兆・京の単位表も。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kansuji/">
+<meta property="og:title" content="漢数字変換｜数字⇔漢数字・大字・ローマ数字">
+<meta property="og:description" content="ご祝儀袋の「金参萬円」も一発。数字⇔漢数字・大字・ローマ数字。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kansuji/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"漢数字変換","url":"https://mirai-type-lab.github.io/kansuji/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ご祝儀袋の金額はどう書く？","acceptedAnswer":{"@type":"Answer","text":"中袋の表に「金参萬円」「金壱萬円也」のように大字で書くのが丁寧とされます。横書きの欄があれば算用数字でもかまいません。"}},{"@type":"Question","name":"大字（だいじ）とは？","acceptedAnswer":{"@type":"Answer","text":"一・二・三・十の代わりに使う壱・弐・参・拾などの字です。線を足して書きかえられないよう、金額や証書で使われます。"}},{"@type":"Question","name":"入れた数字は保存される？","acceptedAnswer":{"@type":"Answer","text":"変換はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+textarea{width:100%;min-height:110px;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px}
+.g2 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>漢数字変換</h1>
+<p class="sub">数字⇔漢数字・大字（壱弐参）・ローマ数字。ご祝儀袋・領収書の金額の書き方も。</p>
+
+<div class="card">
+<div class="tabs" role="tablist">
+<button id="t1" class="on" onclick="setMode('a')">数字→漢数字</button>
+<button id="t2" onclick="setMode('b')">漢数字→数字</button>
+<button id="t3" onclick="setMode('c')">ローマ数字</button>
+</div>
+
+<div id="ma">
+<div class="row"><span class="k">数字</span><input id="an" inputmode="numeric" style="width:12em" value="35000" oninput="calcA()"></div>
+<div class="pre"><button onclick="setA(10000)">1万</button><button onclick="setA(30000)">3万</button><button onclick="setA(50000)">5万</button><button onclick="setA(100000)">10万</button><button onclick="setA(2026)">2026</button><button onclick="setA(123456789)">123456789</button></div>
+<p class="note" style="margin-top:2px">0以上の整数を、9999京9999兆…まで（カンマ・全角数字もOK）。</p>
+<div class="res">
+<div class="g2">
+<div>ふつうの漢数字<b id="a1">-</b></div>
+<div>大字（改ざん防止の字）<b id="a2">-</b></div>
+<div>すべて大字<b id="a3">-</b></div>
+<div>一字ずつ（縦書きの番地・電話）<b id="a4">-</b></div>
+<div>万・億だけ漢字<b id="a5">-</b></div>
+<div>読み方<b id="a6" style="font-size:14px">-</b></div>
+</div>
+<p style="margin-top:8px">ご祝儀袋・香典袋・領収書の金額：<b id="a7" style="font-size:18px">-</b></p>
+<p class="note">「改ざん防止の字」は壱・弐・参・拾・萬を使う形です（一・二・三・十は線を足すと別の数にできるため）。円の後の「也」は付けても付けなくてもかまいません。</p>
+</div>
+</div>
+
+<div id="mb" class="hide">
+<div class="row"><span class="k">漢数字</span><input id="bn" style="width:14em" value="三万五千" oninput="calcB()"></div>
+<div class="pre"><button onclick="setB('金壱萬円也')">金壱萬円也</button><button onclick="setB('二千二十六')">二千二十六</button><button onclick="setB('一億二千三百四十五万')">一億二千三百四十五万</button><button onclick="setB('二〇二六')">二〇二六</button><button onclick="setB('3万5千')">3万5千</button></div>
+<p class="note" style="margin-top:2px">壱・弐・参・拾・萬などの大字、〇、「3万5千」のような混ぜ書きも読めます。</p>
+<div class="res"><p>数字にすると</p><div class="big" id="bv">-</div><p id="bd"></p></div>
+</div>
+
+<div id="mc" class="hide">
+<div class="row"><span class="k">入力</span><input id="cn" style="width:10em" value="2026" oninput="calcC()"></div>
+<div class="pre"><button onclick="setC('2026')">2026</button><button onclick="setC('XIV')">XIV</button><button onclick="setC('MCMXCIX')">MCMXCIX</button><button onclick="setC('49')">49</button><button onclick="setC('3999')">3999</button></div>
+<p class="note" style="margin-top:2px">数字を入れるとローマ数字に、ローマ数字（I V X L C D M）を入れると数字に。1〜3999まで。</p>
+<div class="res"><div class="big" id="cv">-</div><p id="cd"></p></div>
+</div>
+</div>
+
+<h2>漢数字の早見表</h2>
+<div class="card tw"><table>
+<tr><th>数字</th><th>漢数字</th><th>大字</th><th>ローマ数字</th></tr>
+<tbody id="tb1"></tbody>
+</table></div>
+
+<h2>大きな数の単位</h2>
+<div class="card tw"><table>
+<tr><th>単位</th><th>読み</th><th>数字</th><th>0の数</th></tr>
+<tbody id="tb2"></tbody>
+</table>
+<p class="note">万から上は4けたごとに単位が変わります（万進）。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ご祝儀袋の金額はどう書く？</dt><dd>中袋の表に「金参萬円」「金壱萬円也」のように大字で書くのが丁寧とされます。3万円なら「金参萬円」、5万円なら「金伍萬円」または「金五萬円」です。横書きの欄があれば算用数字（30,000円）でもかまいません。</dd>
+<dt>大字（だいじ）とは？</dt><dd>一・二・三・十の代わりに使う壱・弐・参・拾などの字です。一や二は線を足すと二や三に書きかえられるので、金額や証書でよく使われます。戸籍の年月日を書くときも壱・弐・参・拾を使う決まりがあります。</dd>
+<dt>「〇」と「零」はどちらを使う？</dt><dd>二〇二六のように一字ずつ並べる書き方では「〇」、「零下」「零点」のように言葉として使うときは「零」が多いです。位取りの書き方（二千二十六）では0の位は書きません。</dd>
+<dt>入れた数字は保存される？</dt><dd>変換はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+
+<h2>ほかの便利ツール</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/henkan/?utm_source=kansuji&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=kansuji&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=kansuji&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢早見表</a><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=kansuji&amp;utm_medium=site&amp;utm_campaign=zeikomi">消費税計算</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=kansuji&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=kansuji&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=kansuji&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=kansuji&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／変換はこのページの中だけで行います。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','kansuji_'+t);}catch(e){}}}
+function setMode(m){['a','b','c'].forEach((k,i)=>{$('m'+k).classList.toggle('hide',k!==m);$('t'+(i+1)).classList.toggle('on',k===m);});}
+const D='〇一二三四五六七八九',DA=['零','壱','弐','参','四','五','六','七','八','九'],DF=['零','壱','弐','参','肆','伍','陸','漆','捌','玖'];
+const U4=['','万','億','兆','京'],U4R=['','まん','おく','ちょう','けい'],U4F=['','萬','億','兆','京'];
+const YM=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'];
+function norm(s){return s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[,，、\s円]/g,'');}
+function grp(n,dg,ten,hun,tho,one){ // n:0-9999
+ let s='';const th=Math.floor(n/1000),h=Math.floor(n/100)%10,t=Math.floor(n/10)%10,o=n%10;
+ if(th)s+=(th>1||one?dg[th]:'')+tho; if(h)s+=(h>1||one?dg[h]:'')+hun; if(t)s+=(t>1||one?dg[t]:'')+ten; if(o)s+=dg[o]; return s;}
+function yomiG(n){const th=Math.floor(n/1000),h=Math.floor(n/100)%10,t=Math.floor(n/10)%10,o=n%10;let s='';
+ if(th)s+=th===1?'せん':th===3?'さんぜん':th===8?'はっせん':YM[th]+'せん';
+ if(h)s+=h===1?'ひゃく':h===3?'さんびゃく':h===6?'ろっぴゃく':h===8?'はっぴゃく':YM[h]+'ひゃく';
+ if(t)s+=(t===1?'':YM[t])+'じゅう'; if(o)s+=YM[o]; return s;}
+function split(b){const g=[];while(b>0n){g.push(Number(b%10000n));b/=10000n;}return g;}
+function conv(b,f){if(b===0n)return f.z;const g=split(b);let s='';for(let i=g.length-1;i>=0;i--){if(g[i])s+=f.g(g[i],i)+f.u[i];}return s;}
+let lastA='';
+function calcA(){
+ const v=norm($('an').value);const ids=['a1','a2','a3','a4','a5','a6','a7'];
+ if(!/^\d+$/.test(v)||v.length>20){ids.forEach(i=>$(i).textContent='-');return;}
+ const b=BigInt(v);
+ $('a1').textContent=conv(b,{z:'零',u:U4,g:n=>grp(n,D,'十','百','千',false)});
+ $('a2').textContent=conv(b,{z:'零',u:U4F,g:n=>grp(n,DA,'拾','百','千',false)});
+ $('a3').textContent=conv(b,{z:'零',u:U4F,g:n=>grp(n,DF,'拾','佰','仟',true)});
+ $('a4').textContent=b.toString().split('').map(c=>D[+c]).join('');
+ $('a5').textContent=b===0n?'0':(()=>{const g=split(b);let s='';for(let i=g.length-1;i>=0;i--){if(g[i])s+=g[i]+U4[i];}return s;})();
+ $('a6').textContent=b===0n?'れい（ゼロ）':(()=>{const g=split(b);let s='';for(let i=g.length-1;i>=0;i--){if(g[i]){let y=yomiG(g[i]);if(i>=3)y=y.replace(/いち$/,'いっ').replace(/はち$/,'はっ').replace(/じゅう$/,'じゅっ');s+=y+U4R[i];}}return s;})();
+ $('a7').textContent='金'+conv(b,{z:'零',u:U4F,g:n=>grp(n,DA,'拾','百','千',true)})+'円也';
+ if(v!==lastA){lastA=v;ev('num');}
+}
+function setA(n){$('an').value=n;calcA();}
+const KV={'〇':0,'零':0,'一':1,'壱':1,'壹':1,'弌':1,'二':2,'弐':2,'貳':2,'弍':2,'三':3,'参':3,'參':3,'弎':3,'四':4,'肆':4,'五':5,'伍':5,'六':6,'陸':6,'七':7,'漆':7,'柒':7,'八':8,'捌':8,'九':9,'玖':9};
+const KS={'十':10,'拾':10,'什':10,'百':100,'佰':100,'陌':100,'千':1000,'仟':1000,'阡':1000};
+const KB={'万':10000n,'萬':10000n,'億':10n**8n,'兆':10n**12n,'京':10n**16n};
+function parseK(s){
+ s=norm(s).replace(/^金/,'').replace(/[也円圓]/g,'');if(!s)return null;
+ if([...s].every(c=>c in KV||/\d/.test(c)))return BigInt([...s].map(c=>/\d/.test(c)?c:KV[c]).join(''));
+ let total=0n,sec=0n,num=null;
+ for(const c of s){
+  if(/\d/.test(c)){num=(num===null?0n:num)*10n+BigInt(c);}
+  else if(c in KV){num=(num===null?0n:num)*10n+BigInt(KV[c]);}
+  else if(c in KS){sec+=(num===null?1n:num)*BigInt(KS[c]);num=null;}
+  else if(c in KB){sec+=(num===null?0n:num);if(sec===0n)sec=1n;total+=sec*KB[c];sec=0n;num=null;}
+  else return null;
+ }
+ return total+sec+(num===null?0n:num);
+}
+function calcB(){const r=parseK($('bn').value);if(r===null){$('bv').textContent='-';$('bd').textContent='読めない字があります。';return;}
+ $('bv').textContent=r.toLocaleString('ja-JP');$('bd').textContent=r>=10000n?'＝'+$('bn').value.trim()+'（'+r.toString()+'）':'';ev('kan');}
+function setB(s){$('bn').value=s;calcB();}
+const RN=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+function toR(n){let s='';for(const[v,r]of RN)while(n>=v){s+=r;n-=v;}return s;}
+function fromR(s){s=s.toUpperCase();if(!/^[MDCLXVI]+$/.test(s))return null;const m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};let t=0;
+ for(let i=0;i<s.length;i++){const a=m[s[i]],b=m[s[i+1]]||0;t+=a<b?-a:a;}return t>=1&&t<=3999&&toR(t)===s?t:null;}
+function calcC(){const v=norm($('cn').value);
+ if(/^\d+$/.test(v)){const n=+v;if(n>=1&&n<=3999){$('cv').textContent=toR(n);$('cd').textContent=n+' をローマ数字にすると '+toR(n);ev('roman');}else{$('cv').textContent='-';$('cd').textContent='1〜3999の数を入れてください。';}return;}
+ const r=fromR(v);if(r===null){$('cv').textContent='-';$('cd').textContent='正しいローマ数字ではありません（例：IIII ではなく IV）。';return;}
+ $('cv').textContent=r;$('cd').textContent=v.toUpperCase()+' は '+r;ev('roman');}
+function setC(s){$('cn').value=s;calcC();}
+function tables(){
+ const L=[1,2,3,4,5,6,7,8,9,10,11,20,50,100,1000,10000];let h='';
+ for(const n of L){const b=BigInt(n);h+='<tr><td>'+n.toLocaleString('ja-JP')+'</td><td>'+conv(b,{z:'零',u:U4,g:x=>grp(x,D,'十','百','千',false)})+'</td><td>'+conv(b,{z:'零',u:U4F,g:x=>grp(x,DA,'拾','百','千',false)})+'</td><td>'+toR(n)+'</td></tr>';}
+ $('tb1').innerHTML=h;
+ const B=[['一','いち',0],['十','じゅう',1],['百','ひゃく',2],['千','せん',3],['万','まん',4],['億','おく',8],['兆','ちょう',12],['京','けい',16],['垓','がい',20],['𥝱（秭）','じょ',24],['穣','じょう',28],['溝','こう',32],['澗','かん',36],['正','せい',40],['載','さい',44],['極','ごく',48]];
+ $('tb2').innerHTML=B.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+(r[2]<=16?(10n**BigInt(r[2])).toLocaleString('ja-JP'):'1の後に0が'+r[2]+'個')+'</td><td>'+r[2]+'</td></tr>').join('');
+}
+calcA();calcB();calcC();tables();
+</script>
+</body>
+</html>
