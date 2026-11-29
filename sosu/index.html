@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>素因数分解・最大公約数・最小公倍数｜約数・素数判定・約分も</title>
+<meta name="description" content="数を入れるだけで素因数分解（360＝2³×3²×5）、約数の一覧と個数・総和、素数かどうか、いくつかの数の最大公約数・最小公倍数、分数の約分、範囲の素数の一覧。1兆までの整数に対応、途中の計算つき・無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/sosu/">
+<meta property="og:title" content="素因数分解・最大公約数・最小公倍数の計算">
+<meta property="og:description" content="素因数分解・約数・素数判定・最大公約数・最小公倍数・約分を一度に。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/sosu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"素因数分解・最大公約数・最小公倍数","url":"https://mirai-type-lab.github.io/sosu/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"素因数分解とは？","acceptedAnswer":{"@type":"Answer","text":"整数を素数だけのかけ算に分けることです。例：360＝2³×3²×5。"}},{"@type":"Question","name":"最大公約数・最小公倍数の求め方は？","acceptedAnswer":{"@type":"Answer","text":"それぞれを素因数分解し、共通する素数の小さい方の指数をかけたものが最大公約数、大きい方の指数をかけたものが最小公倍数です。2つの数なら 最小公倍数＝a×b÷最大公約数。"}},{"@type":"Question","name":"1は素数？","acceptedAnswer":{"@type":"Answer","text":"1は素数ではありません。素数は1とその数自身でしか割り切れない2以上の整数です。2は唯一の偶数の素数です。"}},{"@type":"Question","name":"約数の個数の求め方は？","acceptedAnswer":{"@type":"Answer","text":"素因数分解したときの各指数に1を足してかけ合わせます。360＝2³×3²×5 なら (3+1)(2+1)(1+1)＝24個。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.shapes button{font-size:13px;padding:7px 2px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;color:#222;font-family:inherit}
+.shapes button.on{border-color:#2a5bd7;background:#e6efff;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>素因数分解・最大公約数・最小公倍数</h1>
+<p class="sub">約数・素数判定・約分・素数の一覧（1兆までの整数）</p>
+<div class="card">
+<div class="tabs" style="grid-template-columns:repeat(2,1fr)"><button class="on" data-m="f">素因数分解・約数</button><button data-m="g">最大公約数・最小公倍数</button><button data-m="r">分数の約分</button><button data-m="p">素数の一覧</button></div>
+<div id="m-f"><div class="row"><span class="k">整数</span><input id="fn" class="n" inputmode="numeric" value="360" style="width:11em" aria-label="整数"></div><div id="fo"></div></div>
+<div id="m-g" class="hide"><div class="row"><span class="k">数（2つ以上）</span><input id="gn" inputmode="numeric" value="12, 18, 30" style="width:14em" aria-label="数"></div><p class="note">カンマ・空白・改行で区切ります。</p><div id="go"></div></div>
+<div id="m-r" class="hide"><div class="row"><input id="ra" class="n" inputmode="numeric" value="84" aria-label="分子"><span>／</span><input id="rb" class="n" inputmode="numeric" value="126" aria-label="分母"><span class="note">（分子／分母）</span></div><div id="ro"></div></div>
+<div id="m-p" class="hide"><div class="row"><input id="pa" class="n" inputmode="numeric" value="1" aria-label="から"><span>〜</span><input id="pb" class="n" inputmode="numeric" value="100" aria-label="まで"></div><p class="note">範囲の幅は10万まで。</p><div id="po"></div></div>
+</div>
+<h2>100までの素数</h2>
+<div class="card"><p style="font-size:14px;word-break:break-all">2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97（25個）</p><p class="note">1は素数ではありません。2以外の素数はすべて奇数です。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>素因数分解とは？</dt><dd>整数を素数だけのかけ算に分けることです。例：360＝2³×3²×5。</dd><dt>最大公約数・最小公倍数の求め方は？</dt><dd>それぞれを素因数分解し、共通する素数の小さい方の指数をかけたものが最大公約数、大きい方の指数をかけたものが最小公倍数です。2つの数なら 最小公倍数＝a×b÷最大公約数。</dd><dt>1は素数？</dt><dd>1は素数ではありません。素数は1とその数自身でしか割り切れない2以上の整数です。2は唯一の偶数の素数です。</dd><dt>約数の個数の求め方は？</dt><dd>素因数分解したときの各指数に1を足してかけ合わせます。360＝2³×3²×5 なら (3+1)(2+1)(1+1)＝24個。</dd><dt>入れた数は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hi/?utm_source=sosu&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=sosu&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=sosu&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=sosu&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=sosu&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/kansuji/?utm_source=sosu&amp;utm_medium=site&amp;utm_campaign=kansuji">漢数字変換</a><a href="https://mirai-type-lab.github.io/news/?utm_source=sosu&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','sosu_'+t);}catch(e){}}}
+const MAX=1e12;
+const z2h=s=>String(s).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[,，、\s]+/g,' ').trim();
+const toInt=s=>{s=z2h(s).replace(/ /g,'');return /^\d+$/.test(s)?Number(s):NaN;};
+const ints=s=>z2h(s).split(' ').filter(x=>x).map(x=>/^\d+$/.test(x)?Number(x):NaN);
+const f=x=>x.toLocaleString('ja-JP');
+const sup=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+function factor(n){const r=[];for(const p of [2,3]){let e=0;while(n%p===0){n/=p;e++;}if(e)r.push([p,e]);}for(let p=5;p*p<=n;p+=6){for(const q of [p,p+2]){let e=0;while(n%q===0){n/=q;e++;}if(e)r.push([q,e]);}}if(n>1)r.push([n,1]);return r;}
+const fstr=fa=>fa.map(([p,e])=>f(p)+(e>1?sup(e):'')).join(' × ');
+function divisors(fa){let d=[1];for(const [p,e] of fa){const nd=[];for(const x of d){let m=1;for(let i=0;i<=e;i++){nd.push(x*m);m*=p;}}d=nd;}return d.sort((a,b)=>a-b);}
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b];}return a;};
+const bad=m=>'<p class="err">'+m+'</p>';
+function F(){const n=toInt($('fn').value);if(!(n>=1&&n<=MAX)){$('fo').innerHTML=bad('1から1兆（1,000,000,000,000）までの整数を入れてください。');return;}
+ if(n===1){$('fo').innerHTML='<div class="res"><p>1 は素数でも合成数でもありません（約数は1だけ）。</p></div>';return;}
+ const fa=factor(n),pr=fa.length===1&&fa[0][1]===1,cnt=fa.reduce((s,[p,e])=>s*(e+1),1);
+ let h='<div class="res"><p>素因数分解</p><p class="big">'+f(n)+' ＝ '+fstr(fa)+'</p><p>'+(pr?'<b>'+f(n)+' は素数です。</b>':f(n)+' は素数ではありません（合成数）。')+'</p>';
+ h+='<div class="tw"><table><tbody><tr><td>約数の個数</td><td>'+f(cnt)+' 個</td></tr>';
+ const sum=fa.reduce((s,[p,e])=>s*((Math.pow(p,e+1)-1)/(p-1)),1);h+='<tr><td>約数の総和</td><td>'+f(sum)+'</td></tr>';
+ const sq=fa.every(([p,e])=>e%2===0);h+='<tr><td>平方数（○×○）</td><td>'+(sq?'はい（'+f(Math.round(Math.sqrt(n)))+'²）':'いいえ')+'</td></tr></tbody></table></div>';
+ if(cnt<=2000){const d=divisors(fa);h+='<p style="margin-top:8px">約数の一覧</p><p style="font-size:14px;word-break:break-all">'+d.map(f).join(', ')+'</p>';}else h+='<p class="note">約数が2,000個をこえるので一覧は省きました。</p>';
+ if(cnt>1)h+='<div class="f">約数の個数：'+fa.map(([p,e])=>'('+e+'+1)').join('×')+'＝'+f(cnt)+'</div>';
+ h+='</div>';$('fo').innerHTML=h;ev('factor');}
+function G(){const a=ints($('gn').value);if(a.length<2||a.some(x=>!(x>=1&&x<=MAX))){$('go').innerHTML=bad('1から1兆までの整数を2つ以上入れてください。');return;}
+ const g=a.reduce(gcd);let l=a[0],over=false;for(const x of a.slice(1)){l=l/gcd(l,x)*x;if(l>Number.MAX_SAFE_INTEGER){over=true;break;}}
+ let h='<div class="res"><p>最大公約数</p><p class="big">'+f(g)+'</p><p>最小公倍数</p><p class="big">'+(over?'大きすぎて正確に出せません':f(l))+'</p><div class="tw"><table><tbody>'+a.map(x=>'<tr><td>'+f(x)+'</td><td>'+(x===1?'1':fstr(factor(x)))+'</td></tr>').join('')+'</tbody></table></div>';
+ h+='<p class="note">'+(g===1?'最大公約数が1なので、これらは「互いに素」です。':'')+(a.length===2&&!over?' 2つの数では 最大公約数×最小公倍数＝'+f(a[0])+'×'+f(a[1])+'。':'')+'</p></div>';$('go').innerHTML=h;ev('gcd');}
+function R(){const a=toInt($('ra').value),b=toInt($('rb').value);if(!(a>=0&&a<=MAX&&b>=1&&b<=MAX)){$('ro').innerHTML=bad('分子は0以上、分母は1以上の整数（1兆まで）を入れてください。');return;}
+ const g=a===0?b:gcd(a,b),x=a/g,y=b/g;let h='<div class="res"><p>約分すると</p><p class="big">'+f(x)+(y!==1?' ／ '+f(y):'')+'</p><p>分子と分母を最大公約数 '+f(g)+' で割りました。</p>';
+ if(y!==1&&x>y)h+='<p>帯分数：'+f(Math.floor(x/y))+' と '+f(x%y)+'／'+f(y)+'</p>';h+='<p>小数：'+(a/b).toLocaleString('ja-JP',{maximumFractionDigits:10})+'</p></div>';$('ro').innerHTML=h;ev('reduce');}
+function P(){let a=toInt($('pa').value),b=toInt($('pb').value);if(!(a>=0&&b>=a&&b<=MAX)){$('po').innerHTML=bad('0以上で、始め≦終わりの整数を入れてください。');return;}if(b-a>100000){$('po').innerHTML=bad('範囲の幅は10万までにしてください。');return;}
+ const lim=Math.floor(Math.sqrt(b)),small=[],sv=new Uint8Array(lim+1);for(let i=2;i<=lim;i++)if(!sv[i]){small.push(i);for(let j=i*i;j<=lim;j+=i)sv[j]=1;}
+ const lo=Math.max(a,2),m=new Uint8Array(b-lo+1);for(const p of small){let s=Math.max(p*p,Math.ceil(lo/p)*p);for(let j=s;j<=b;j+=p)m[j-lo]=1;}
+ const r=[];for(let i=0;i<m.length;i++)if(!m[i])r.push(lo+i);if(b<2)r.length=0;
+ $('po').innerHTML='<div class="res"><p>'+f(a)+'〜'+f(b)+' の素数は <b>'+f(r.length)+' 個</b></p><p style="font-size:14px;word-break:break-all;max-height:320px;overflow:auto">'+(r.length?r.slice(0,5000).map(f).join(', ')+(r.length>5000?' …':''):'ありません')+'</p></div>';ev('primes');}
+$('fn').addEventListener('input',F);$('gn').addEventListener('input',G);$('ra').addEventListener('input',R);$('rb').addEventListener('input',R);$('pa').addEventListener('input',P);$('pb').addEventListener('input',P);
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['f','g','r','p'].forEach(k=>$('m-'+k).classList.toggle('hide',k!==b.dataset.m));ev('tab_'+b.dataset.m);}));
+F();G();R();P();
+</script>
+</body>
+</html>
