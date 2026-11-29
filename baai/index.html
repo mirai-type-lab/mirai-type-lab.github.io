@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>順列・組み合わせ計算（nPr・nCr）｜場合の数・階乗・確率も</title>
+<meta name="description" content="n と r を入れるだけで順列 nPr・組み合わせ nCr・重複順列 n^r・重複組み合わせ nHr・階乗 n!・円順列を途中式つきで計算。何けたでも正確に出し、くじ・ガチャの当たる確率と、何回で当たるかの目安も。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/baai/">
+<meta property="og:title" content="順列・組み合わせ計算（場合の数）">
+<meta property="og:description" content="nPr・nCr・重複・階乗・円順列と、くじの確率を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/baai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "順列・組み合わせ計算（場合の数）", "url": "https://mirai-type-lab.github.io/baai/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "順列と組み合わせの違いは？", "acceptedAnswer": {"@type": "Answer", "text": "順列 nPr は「選んで並べる」数、組み合わせ nCr は「選ぶだけ（順番は気にしない）」数です。nCr＝nPr÷r!。例：5人から2人選んで委員長・副委員長を決めるのは 5P2＝20通り、2人の係を選ぶだけなら 5C2＝10通り。"}}, {"@type": "Question", "name": "nCr の計算方法は？", "acceptedAnswer": {"@type": "Answer", "text": "nCr＝n!／(r!(n−r)!)。分母と分子を約分すると楽です。例：10C3＝(10×9×8)／(3×2×1)＝120。nCr＝nC(n−r) なので、r が大きいときは n−r で計算できます。"}}, {"@type": "Question", "name": "重複順列・重複組み合わせとは？", "acceptedAnswer": {"@type": "Answer", "text": "同じものを何回選んでもよい場合です。重複順列は n^r（例：0〜9の数字で4けたの暗証番号は10⁴＝1万通り）、重複組み合わせは nHr＝(n+r−1)Cr（例：3種類のおにぎりから5個買う選び方は 7C5＝21通り）。"}}, {"@type": "Question", "name": "円順列・じゅず順列とは？", "acceptedAnswer": {"@type": "Answer", "text": "n人が丸いテーブルに座る並び方は、回して同じになるものを1つとみて (n−1)! 通り。裏返しても同じとみる（じゅず・ネックレス）なら (n−1)!÷2 通り（n≥3）。"}}, {"@type": "Question", "name": "宝くじやガチャの確率は？", "acceptedAnswer": {"@type": "Answer", "text": "「当たりの組み合わせの数÷全部の組み合わせの数」です。例：1〜43から6個選ぶくじで6個とも当てる組み合わせは 43C6＝6,096,454通りの1つ。何回も引いたときに1回以上当たる確率は 1−(1−p)^回数 で求められます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.shapes button{font-size:13px;padding:7px 2px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;color:#222;font-family:inherit}
+.shapes button.on{border-color:#2a5bd7;background:#e6efff;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15em}
+.fr span:first-child{border-bottom:2px solid currentColor}
+.fr span{padding:0 .2em}
+.keys{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.keys button{font-size:15px;min-width:2.4em;padding:5px 6px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+
+</head>
+<body>
+<div class="wrap">
+<h1>順列・組み合わせ計算</h1>
+<p class="sub">nPr・nCr・重複順列・重複組み合わせ・階乗・円順列／途中式つき・何けたでも正確</p>
+<div class="card">
+<div class="tabs"><button class="on" data-m="a">場合の数（n と r）</button><button data-m="b">くじ・ガチャの確率</button></div>
+<div id="m-a">
+<div class="row"><span class="k">全部で n</span><input id="n" class="n" type="number" inputmode="numeric" min="0" max="2000" value="10"> 個</div>
+<div class="row"><span class="k">選ぶ r</span><input id="r" class="n" type="number" inputmode="numeric" min="0" max="2000" value="3"> 個</div>
+<p class="note">n・r は0〜2000の整数。答えは何けたでも正確に出します（長い答えは「約〇×10の〇乗」も）。</p>
+<div id="ao"></div></div>
+<div id="m-b" class="hide">
+<div class="row"><span class="k">当たる確率</span><input id="p1" class="n" inputmode="decimal" value="1"> ％ <span style="color:#777">または 1／</span><input id="p2" class="n" inputmode="numeric" placeholder="例 200"></div>
+<div class="row"><span class="k">引く回数</span><input id="t" class="n" type="number" inputmode="numeric" min="1" value="100"> 回</div>
+<p class="note">1回ごとに同じ確率で当たる場合（引くたびに元に戻るくじ・ガチャ）の計算です。天井やボックスガチャは別です。</p>
+<div id="bo"></div>
+<h2 style="font-size:14px">数字を選ぶくじ（n個から r個、全部当てる）</h2>
+<div class="row"><input id="ln" class="n" type="number" value="43"> 個から <input id="lr" class="n" type="number" value="6"> 個選ぶ</div>
+<div id="lo"></div></div>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>順列と組み合わせの違いは？</dt><dd>順列 nPr は「選んで並べる」数、組み合わせ nCr は「選ぶだけ（順番は気にしない）」数です。nCr＝nPr÷r!。例：5人から2人選んで委員長・副委員長を決めるのは 5P2＝20通り、2人の係を選ぶだけなら 5C2＝10通り。</dd><dt>nCr の計算方法は？</dt><dd>nCr＝n!／(r!(n−r)!)。分母と分子を約分すると楽です。例：10C3＝(10×9×8)／(3×2×1)＝120。nCr＝nC(n−r) なので、r が大きいときは n−r で計算できます。</dd><dt>重複順列・重複組み合わせとは？</dt><dd>同じものを何回選んでもよい場合です。重複順列は n^r（例：0〜9の数字で4けたの暗証番号は10⁴＝1万通り）、重複組み合わせは nHr＝(n+r−1)Cr（例：3種類のおにぎりから5個買う選び方は 7C5＝21通り）。</dd><dt>円順列・じゅず順列とは？</dt><dd>n人が丸いテーブルに座る並び方は、回して同じになるものを1つとみて (n−1)! 通り。裏返しても同じとみる（じゅず・ネックレス）なら (n−1)!÷2 通り（n≥3）。</dd><dt>宝くじやガチャの確率は？</dt><dd>「当たりの組み合わせの数÷全部の組み合わせの数」です。例：1〜43から6個選ぶくじで6個とも当てる組み合わせは 43C6＝6,096,454通りの1つ。何回も引いたときに1回以上当たる確率は 1−(1−p)^回数 で求められます。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=baai&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式を解く</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=baai&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a><a href="https://mirai-type-lab.github.io/sosu/?utm_source=baai&amp;utm_medium=site&amp;utm_campaign=sosu">素因数分解・最大公約数</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=baai&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=baai&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値計算</a><a href="https://mirai-type-lab.github.io/kuji/?utm_source=baai&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き</a><a href="https://mirai-type-lab.github.io/news/?utm_source=baai&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','baai_'+t);}catch(e){}}}
+const MAX=2000;
+function fact(n){let x=1n;for(let i=2n;i<=n;i++)x*=i;return x;}
+function P(n,r){let x=1n;for(let i=0n;i<r;i++)x*=(n-i);return x;}
+function C(n,r){if(r>n)return 0n;if(r>n-r)r=n-r;let x=1n;for(let i=1n;i<=r;i++)x=x*(n-r+i)/i;return x;}
+function cm(x){return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function sci(x){const s=x.toString();if(s.length<=15)return '';return '<br><span style="font-size:13px;color:#555">約 '+s[0]+'.'+s.slice(1,4)+' × 10<sup>'+(s.length-1)+'</sup>（'+s.length+'けた）</span>';}
+function show(x){const s=cm(x);return '<span class="big" style="font-size:'+(s.length>40?16:22)+'px">'+s+'</span>'+sci(x);}
+function prodStr(a,k){if(k===0)return '1';if(k<=6){let t=[];for(let i=0;i<k;i++)t.push(a-i);return t.join('×');}return a+'×'+(a-1)+'×…×'+(a-k+1)+'（'+k+'個）';}
+function toI(v){v=String(v).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).trim();return /^\d+$/.test(v)?Number(v):NaN;}
+function A(){const n=toI($('n').value),r=toI($('r').value);
+ if(!(n>=0&&n<=MAX&&r>=0&&r<=MAX)){$('ao').innerHTML='<p class="err">n と r は0〜2000の整数を入れてください。</p>';return;}
+ const N=BigInt(n),R=BigInt(r);let h='';
+ const row=(t,f,v,d)=>'<div class="res"><p><b>'+t+'</b>　'+f+'</p>'+show(v)+'<p class="f">'+d+'</p></div>';
+ if(r<=n){h+=row('順列 '+n+'P'+r,'並べ方（順番あり）',P(N,R),n+'P'+r+'＝'+prodStr(n,r));
+  const rr=Math.min(r,n-r);h+=row('組み合わせ '+n+'C'+r,'選び方（順番なし）',C(N,R),n+'C'+r+(rr!==r?'＝'+n+'C'+rr:'')+'＝('+prodStr(n,rr)+')÷('+(rr===0?'1':prodStr(rr,rr))+')');}
+ else h+='<div class="res"><p>r が n より大きいので、ふつうの順列・組み合わせは 0 通りです（重複ありは下）。</p></div>';
+ if(n>=1)h+=row('重複順列 '+n+'<sup>'+r+'</sup>','同じものを何回選んでもよく、並べる',N**R,n+'を'+r+'回かける');
+ if(n>=1)h+=row('重複組み合わせ '+n+'H'+r,'同じものを何回選んでもよく、選ぶだけ',C(N+R-1n,R),n+'H'+r+'＝'+(n+r-1)+'C'+r);
+ h+=row('階乗 '+n+'!','n個全部を並べる',fact(N),n+'!＝'+prodStr(n,n));
+ if(n>=2)h+=row('円順列 ('+n+'−1)!','n個を丸く並べる',fact(N-1n),n>=3?'じゅず順列（裏返しも同じ）は '+cm(fact(N-1n)/2n)+' 通り':'');
+ $('ao').innerHTML=h;ev('calc');}
+function pct(x){if(x>=0.9999995)return '99.9999％以上';return (x*100).toLocaleString('ja-JP',{maximumFractionDigits:x<0.001?6:2})+'％';}
+function B(){let p;const a=$('p2').value.trim();if(a){const d=Number(a.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)));p=d>0?1/d:NaN;}else p=Number($('p1').value)/100;
+ const t=toI($('t').value);if(!(p>0&&p<=1&&t>=1&&t<=1e7)){$('bo').innerHTML='<p class="err">確率は0より大きく100％以下、回数は1以上の整数を入れてください。</p>';return;}
+ const q=1-p,one=1-Math.pow(q,t),zero=Math.pow(q,t),ex=t*p;
+ const need=x=>p>=1?1:Math.ceil(Math.log(1-x)/Math.log(q));
+ let h='<div class="res"><p>'+t.toLocaleString()+'回で1回以上当たる確率</p><p class="big">'+pct(one)+'</p><p>1回も当たらない確率：'+pct(zero)+'／当たる回数の平均：'+ex.toLocaleString('ja-JP',{maximumFractionDigits:2})+'回</p>';
+ h+='<p class="f">1−(1−p)<sup>回数</sup> で計算。1回あたり '+pct(p)+'（1／'+(1/p).toLocaleString('ja-JP',{maximumFractionDigits:2})+'）</p></div>';
+ h+='<div class="tw"><table><thead><tr><th>1回以上当たる確率</th><th>必要な回数</th></tr></thead><tbody>'+[0.5,0.632,0.8,0.9,0.95,0.99].map(x=>'<tr><td>'+(x===0.632?'約63％（＝1／p回）':Math.round(x*100)+'％')+'</td><td>'+need(x).toLocaleString()+'回</td></tr>').join('')+'</tbody></table></div><p class="note">確率 1／200 のガチャを200回引いても、当たる確率は約63％です。</p>';
+ $('bo').innerHTML=h;ev('gacha');}
+function L(){const n=toI($('ln').value),r=toI($('lr').value);if(!(n>=1&&n<=MAX&&r>=1&&r<=n)){$('lo').innerHTML='<p class="err">1≦選ぶ数≦全部の数（2000まで）で入れてください。</p>';return;}
+ const c=C(BigInt(n),BigInt(r));$('lo').innerHTML='<div class="res"><p>全部の組み合わせ '+n+'C'+r+'</p>'+show(c)+'<p>全部当てる確率は 1／'+cm(c)+'</p></div>';ev('lotto');}
+['n','r'].forEach(k=>$(k).addEventListener('input',A));['p1','p2','t'].forEach(k=>$(k).addEventListener('input',B));['ln','lr'].forEach(k=>$(k).addEventListener('input',L));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['a','b'].forEach(k=>$('m-'+k).classList.toggle('hide',k!==b.dataset.m));ev('tab_'+b.dataset.m);}));
+A();B();L();
+</script>
+</body>
+</html>
