@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面積・体積計算｜円・三角形・台形・おうぎ形、円柱・球の体積、周の長さ</title>
+<meta name="description" content="長さを入れるだけで正方形・長方形・三角形・台形・平行四辺形・ひし形・円・おうぎ形・だ円の面積と周の長さ、立方体・直方体・円柱・円すい・角すい・球の体積と表面積を計算。mm・cm・mの単位、㎡⇔坪・畳、cm³⇔mL・Lもいっしょに。公式つき・無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/menseki/">
+<meta property="og:title" content="面積・体積計算｜図形の面積・体積・周の長さ">
+<meta property="og:description" content="円・三角形・台形・おうぎ形の面積、円柱・球の体積を公式つきで。㎡⇔坪・畳、cm³⇔L。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/menseki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"面積・体積計算","url":"https://mirai-type-lab.github.io/menseki/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"円の面積の公式は？","acceptedAnswer":{"@type":"Answer","text":"半径×半径×円周率（π≒3.14）です。半径5cmなら 5×5×3.14＝78.5cm²（π をそのまま使うと約78.54cm²）。"}},{"@type":"Question","name":"台形の面積の公式は？","acceptedAnswer":{"@type":"Answer","text":"（上の辺＋下の辺）×高さ÷2 です。"}},{"@type":"Question","name":"おうぎ形の面積は？","acceptedAnswer":{"@type":"Answer","text":"半径×半径×π×中心角÷360 です。弧の長さは 2×半径×π×中心角÷360。"}},{"@type":"Question","name":"円すい・角すいの体積は？","acceptedAnswer":{"@type":"Answer","text":"底面積×高さ÷3 です。同じ底面・高さの柱の3分の1になります。"}},{"@type":"Question","name":"1m³は何リットル？","acceptedAnswer":{"@type":"Answer","text":"1m³＝1000L、1L＝1000cm³（1cm³＝1mL）です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.shapes button{font-size:13px;padding:7px 2px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;color:#222;font-family:inherit}
+.shapes button.on{border-color:#2a5bd7;background:#e6efff;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>面積・体積計算</h1>
+<p class="sub">図形の面積・周の長さ／立体の体積・表面積（公式つき）</p>
+<div class="card">
+<div class="tabs"><button class="on" data-m="area">面積（平面の図形）</button><button data-m="vol">体積（立体）</button></div>
+<div class="shapes" id="shapes"></div>
+<div class="row"><span class="k">長さの単位</span><select id="unit"><option value="mm">mm</option><option value="cm" selected>cm</option><option value="m">m</option></select>
+<span class="k" style="min-width:auto">円周率</span><select id="pi"><option value="pi" selected>π（3.14159…）</option><option value="314">3.14</option></select></div>
+<div id="inputs"></div>
+<div id="out"></div>
+</div>
+<h2>公式の一覧</h2>
+<div class="card tw"><table><thead><tr><th>図形</th><th>面積・体積</th></tr></thead><tbody>
+<tr><td>正方形</td><td>1辺×1辺</td></tr><tr><td>長方形</td><td>たて×よこ</td></tr><tr><td>三角形</td><td>底辺×高さ÷2</td></tr><tr><td>台形</td><td>（上底＋下底）×高さ÷2</td></tr><tr><td>平行四辺形</td><td>底辺×高さ</td></tr><tr><td>ひし形</td><td>対角線×対角線÷2</td></tr><tr><td>円</td><td>半径×半径×π</td></tr><tr><td>おうぎ形</td><td>半径×半径×π×中心角÷360</td></tr><tr><td>だ円</td><td>長半径×短半径×π</td></tr>
+<tr><td>立方体</td><td>1辺×1辺×1辺</td></tr><tr><td>直方体</td><td>たて×よこ×高さ</td></tr><tr><td>円柱</td><td>半径×半径×π×高さ</td></tr><tr><td>円すい</td><td>半径×半径×π×高さ÷3</td></tr><tr><td>四角すい</td><td>たて×よこ×高さ÷3</td></tr><tr><td>球</td><td>4÷3×π×半径×半径×半径</td></tr>
+</tbody></table><p class="note">1m²＝10,000cm²、1坪≒3.306m²、1畳＝1.62m²（不動産広告の目安）。1cm³＝1mL、1L＝1,000cm³、1m³＝1,000L。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>円の面積の公式は？</dt><dd>半径×半径×円周率（π≒3.14）です。半径5cmなら 5×5×3.14＝78.5cm²（π をそのまま使うと約78.54cm²）。直径しか分からないときは、直径÷2が半径です。</dd><dt>台形の面積の公式は？</dt><dd>（上の辺＋下の辺）×高さ÷2 です。</dd><dt>おうぎ形の面積は？</dt><dd>半径×半径×π×中心角÷360 です。弧の長さは 2×半径×π×中心角÷360。</dd><dt>円すい・角すいの体積は？</dt><dd>底面積×高さ÷3 です。同じ底面・高さの柱の3分の1になります。</dd><dt>1m³は何リットル？</dt><dd>1m³＝1000L、1L＝1000cm³（1cm³＝1mL）です。水そうや浴そうの水の量は、内側の長さで計算します。</dd><dt>入れた数は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=menseki&amp;utm_medium=site&amp;utm_campaign=hirosa">広さ換算（坪・畳・㎡）</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=menseki&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=menseki&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=menseki&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=menseki&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値計算</a><a href="https://mirai-type-lab.github.io/keiryo/?utm_source=menseki&amp;utm_medium=site&amp;utm_campaign=keiryo">計量換算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=menseki&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','menseki_'+t);}catch(e){}}}
+const S={
+ area:[
+  ['sq','正方形',[['a','1辺']],(v,P)=>({A:v.a*v.a,L:4*v.a,f:'1辺×1辺'})],
+  ['rect','長方形',[['a','たて'],['b','よこ']],(v,P)=>({A:v.a*v.b,L:2*(v.a+v.b),f:'たて×よこ'})],
+  ['tri','三角形',[['a','底辺'],['h','高さ']],(v,P)=>({A:v.a*v.h/2,f:'底辺×高さ÷2'})],
+  ['trap','台形',[['a','上底'],['b','下底'],['h','高さ']],(v,P)=>({A:(v.a+v.b)*v.h/2,f:'（上底＋下底）×高さ÷2'})],
+  ['para','平行四辺形',[['a','底辺'],['h','高さ']],(v,P)=>({A:v.a*v.h,f:'底辺×高さ'})],
+  ['rho','ひし形',[['a','対角線1'],['b','対角線2']],(v,P)=>({A:v.a*v.b/2,L:4*Math.hypot(v.a/2,v.b/2),f:'対角線×対角線÷2'})],
+  ['cir','円',[['r','半径','直径'] ],(v,P)=>({A:v.r*v.r*P,L:2*v.r*P,Ln:'円周',f:'半径×半径×π'})],
+  ['sec','おうぎ形',[['r','半径'],['t','中心角（度）',null,1]],(v,P)=>({A:v.r*v.r*P*v.t/360,L:2*v.r*P*v.t/360+2*v.r,Ln:'まわりの長さ（弧＋半径2本）',x:['弧の長さ',2*v.r*P*v.t/360],f:'半径×半径×π×中心角÷360'})],
+  ['ell','だ円',[['a','長半径'],['b','短半径']],(v,P)=>{const h=((v.a-v.b)/(v.a+v.b))**2;return{A:v.a*v.b*P,L:P*(v.a+v.b)*(1+3*h/(10+Math.sqrt(4-3*h))),Ln:'まわりの長さ（近似）',f:'長半径×短半径×π'};}]
+ ],
+ vol:[
+  ['cube','立方体',[['a','1辺']],(v,P)=>({V:v.a**3,S:6*v.a*v.a,f:'1辺×1辺×1辺'})],
+  ['box','直方体',[['a','たて'],['b','よこ'],['h','高さ']],(v,P)=>({V:v.a*v.b*v.h,S:2*(v.a*v.b+v.b*v.h+v.h*v.a),f:'たて×よこ×高さ'})],
+  ['cyl','円柱',[['r','半径','直径'],['h','高さ']],(v,P)=>({V:v.r*v.r*P*v.h,S:2*v.r*v.r*P+2*v.r*P*v.h,f:'半径×半径×π×高さ'})],
+  ['cone','円すい',[['r','半径','直径'],['h','高さ']],(v,P)=>({V:v.r*v.r*P*v.h/3,S:v.r*v.r*P+P*v.r*Math.hypot(v.r,v.h),f:'半径×半径×π×高さ÷3'})],
+  ['pyr','四角すい',[['a','底のたて'],['b','底のよこ'],['h','高さ']],(v,P)=>({V:v.a*v.b*v.h/3,S:v.a*v.b+v.a*Math.hypot(v.b/2,v.h)+v.b*Math.hypot(v.a/2,v.h),f:'たて×よこ×高さ÷3'})],
+  ['sph','球',[['r','半径','直径']],(v,P)=>({V:4/3*P*v.r**3,S:4*P*v.r*v.r,f:'4÷3×π×半径×半径×半径'})]
+ ]};
+let mode='area',cur='cir';
+const fmt=x=>{if(!isFinite(x))return'—';const a=Math.abs(x);let d=a>=1000?2:a>=1?4:6;return Number(x.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d});};
+const num=s=>parseFloat(String(s).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[,，]/g,''));
+function shape(){return S[mode].find(s=>s[0]===cur);}
+function drawShapes(){$('shapes').innerHTML=S[mode].map(s=>'<button data-s="'+s[0]+'"'+(s[0]===cur?' class="on"':'')+'>'+s[1]+'</button>').join('');}
+function drawInputs(){const sh=shape();$('inputs').innerHTML=sh[2].map(p=>'<div class="row"><span class="k">'+(p[2]?'<select data-d="'+p[0]+'" style="font-size:14px;padding:3px"><option value="1">'+p[1]+'</option><option value="2">'+p[2]+'</option></select>':p[1])+'</span><input class="n" inputmode="decimal" data-p="'+p[0]+'" value="'+(p[3]?90:'')+'" aria-label="'+p[1]+'"><span>'+(p[3]?'°':'<span class="u"></span>')+'</span></div>').join('');units();calc();}
+function units(){document.querySelectorAll('.u').forEach(e=>e.textContent=$('unit').value);}
+function calc(){const sh=shape(),P=$('pi').value==='pi'?Math.PI:3.14,u=$('unit').value,v={};let ok=true;
+ sh[2].forEach(p=>{let x=num(document.querySelector('[data-p="'+p[0]+'"]').value);const d=document.querySelector('[data-d="'+p[0]+'"]');if(d&&d.value==='2')x/=2;if(!(x>0))ok=false;v[p[0]]=x;});
+ if(!ok){$('out').innerHTML='<p class="note">長さを入れると計算します（例：半径 5）。</p><div class="f">公式：'+sh[3]({a:1,b:1,h:1,r:1,t:1},P).f+'</div>';return;}
+ if(cur==='sec'&&v.t>360){$('out').innerHTML='<p class="err">中心角は360度までです。</p>';return;}
+ const r=sh[3](v,P);const k={mm:0.1,cm:1,m:100}[u];let h='<div class="res">';
+ if(mode==='area'){const cm2=r.A*k*k,m2=cm2/1e4;h+='<p>面積</p><p class="big">'+fmt(r.A)+' '+u+'²</p><div class="tw"><table><tbody>'+(u!=='mm'?'<tr><td>mm²</td><td>'+fmt(cm2*100)+'</td></tr>':'')+(u!=='cm'?'<tr><td>cm²</td><td>'+fmt(cm2)+'</td></tr>':'')+(u!=='m'?'<tr><td>m²</td><td>'+fmt(m2)+'</td></tr>':'')+(m2>=0.5?'<tr><td>坪（1坪≒3.3058m²）</td><td>'+fmt(m2/3.305785)+'</td></tr><tr><td>畳（1畳＝1.62m²）</td><td>'+fmt(m2/1.62)+'</td></tr>':'')+(r.L?'<tr><td>'+(r.Ln||'周の長さ')+'</td><td>'+fmt(r.L)+' '+u+'</td></tr>':'')+(r.x?'<tr><td>'+r.x[0]+'</td><td>'+fmt(r.x[1])+' '+u+'</td></tr>':'')+'</tbody></table></div>';ev('area_'+cur);}
+ else{const cm3=r.V*k*k*k;h+='<p>体積</p><p class="big">'+fmt(r.V)+' '+u+'³</p><div class="tw"><table><tbody>'+(u!=='cm'?'<tr><td>cm³（＝mL）</td><td>'+fmt(cm3)+'</td></tr>':'<tr><td>mL</td><td>'+fmt(cm3)+'</td></tr>')+'<tr><td>L（リットル）</td><td>'+fmt(cm3/1000)+'</td></tr>'+(u!=='m'?'<tr><td>m³</td><td>'+fmt(cm3/1e6)+'</td></tr>':'')+'<tr><td>表面積</td><td>'+fmt(r.S)+' '+u+'²</td></tr></tbody></table></div><p class="note">水を入れる入れ物は内側の長さで計算します。</p>';ev('vol_'+cur);}
+ h+='<div class="f">公式：'+r.f+(P===3.14?'（π＝3.14）':'')+'</div></div>';$('out').innerHTML=h;}
+$('shapes').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;cur=b.dataset.s;drawShapes();drawInputs();});
+$('inputs').addEventListener('input',calc);$('inputs').addEventListener('change',calc);
+$('unit').addEventListener('change',()=>{units();calc();});$('pi').addEventListener('change',calc);
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;cur=mode==='area'?'cir':'box';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));drawShapes();drawInputs();ev('tab_'+mode);}));
+drawShapes();drawInputs();
+</script>
+</body>
+</html>
