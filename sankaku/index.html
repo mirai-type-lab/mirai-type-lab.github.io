@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三角形の計算（辺の長さ・角度・面積）｜三平方の定理・余弦定理も</title>
+<meta name="description" content="三角形の3辺、2辺とその間の角、1辺と2つの角、直角三角形の2つの値から、残りの辺の長さ・角度・面積・周の長さ・高さ・内接円と外接円の半径を途中式つきで計算。三平方の定理・余弦定理・正弦定理・ヘロンの公式、度とラジアンの変換、sin・cos・tanの表つき。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/sankaku/">
+<meta property="og:title" content="三角形の計算（辺・角度・面積）">
+<meta property="og:description" content="3辺・2辺と角・直角三角形から、残りの辺・角度・面積を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/sankaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"三角形の計算（辺・角度・面積）","url":"https://mirai-type-lab.github.io/sankaku/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"3辺から角度を出すには？","acceptedAnswer":{"@type":"Answer","text":"余弦定理 cosA＝(b²＋c²−a²)÷(2bc) で cosA を出し、そこから角度Aを求めます。"}},{"@type":"Question","name":"3辺から面積を出すには？","acceptedAnswer":{"@type":"Answer","text":"ヘロンの公式 s＝(a＋b＋c)÷2、面積＝√(s(s−a)(s−b)(s−c)) で求めます。"}},{"@type":"Question","name":"三平方の定理とは？","acceptedAnswer":{"@type":"Answer","text":"直角三角形で、直角をはさむ2辺を a・b、斜辺を c とすると a²＋b²＝c² が成り立つという定理です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.shapes button{font-size:13px;padding:7px 2px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;color:#222;font-family:inherit}
+.shapes button.on{border-color:#2a5bd7;background:#e6efff;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15em}
+.fr span:first-child{border-bottom:2px solid currentColor}
+.fr span{padding:0 .2em}
+.keys{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.keys button{font-size:15px;min-width:2.4em;padding:5px 6px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+svg{display:block;margin:10px auto 0;max-width:100%}
+.tabs{grid-template-columns:repeat(2,1fr)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+
+</head>
+<body>
+<div class="wrap">
+<h1>三角形の計算</h1>
+<p class="sub">辺の長さ・角度・面積・高さ／三平方の定理・余弦定理・正弦定理・ヘロンの公式／途中式つき</p>
+<div class="card">
+<div class="tabs"><button class="on" data-m="sss">3辺がわかる</button><button data-m="sas">2辺と間の角</button><button data-m="asa">1辺と2つの角</button><button data-m="rt">直角三角形</button></div>
+<div id="m-sss">
+<div class="row"><span class="k">辺 a</span><input id="s1" class="n" inputmode="decimal" value="5"></div>
+<div class="row"><span class="k">辺 b</span><input id="s2" class="n" inputmode="decimal" value="6"></div>
+<div class="row"><span class="k">辺 c</span><input id="s3" class="n" inputmode="decimal" value="7"></div></div>
+<div id="m-sas" class="hide">
+<div class="row"><span class="k">辺 b</span><input id="t1" class="n" inputmode="decimal" value="6"></div>
+<div class="row"><span class="k">辺 c</span><input id="t2" class="n" inputmode="decimal" value="8"></div>
+<div class="row"><span class="k">間の角 A</span><input id="t3" class="n" inputmode="decimal" value="60"> 度</div></div>
+<div id="m-asa" class="hide">
+<div class="row"><span class="k">辺 a</span><input id="u1" class="n" inputmode="decimal" value="10"></div>
+<div class="row"><span class="k">角 B</span><input id="u2" class="n" inputmode="decimal" value="45"> 度</div>
+<div class="row"><span class="k">角 C</span><input id="u3" class="n" inputmode="decimal" value="60"> 度</div>
+<p class="note">角 A は 180−B−C で出します。辺 a の向かいの角が A です。</p></div>
+<div id="m-rt" class="hide">
+<div class="row"><span class="k">わかる2つ</span><select id="rk"><option value="ab">底辺 a と 高さ b</option><option value="ac">底辺 a と 斜辺 c</option><option value="bc">高さ b と 斜辺 c</option><option value="at">底辺 a と 角 θ</option><option value="bt">高さ b と 角 θ</option><option value="ct">斜辺 c と 角 θ</option></select></div>
+<div class="row"><span class="k" id="rl1">底辺 a</span><input id="r1" class="n" inputmode="decimal" value="3"></div>
+<div class="row"><span class="k" id="rl2">高さ b</span><input id="r2" class="n" inputmode="decimal" value="4"></div>
+<p class="note">θ は底辺 a と斜辺 c の間の角（直角でないほう）。高さ b は直角をはさむもう1辺です。</p></div>
+<div class="row"><span class="k">小数</span><select id="dg"><option>2</option><option selected>3</option><option>4</option><option>6</option></select> けたまで</div>
+<div id="out"></div>
+</div>
+<h2>度 ⇔ ラジアン・三角比</h2>
+<div class="card">
+<div class="row"><span class="k">角度</span><input id="dd" class="n" inputmode="decimal" value="30"> 度 <span style="color:#777">または</span> <input id="rr" class="n" inputmode="decimal" placeholder="ラジアン"> rad</div>
+<div id="tro"></div>
+<div class="tw"><table><thead><tr><th>角度</th><th>ラジアン</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody>
+<tr><td>0°</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>30°</td><td>π/6</td><td>1/2</td><td>√3/2</td><td>1/√3</td></tr>
+<tr><td>45°</td><td>π/4</td><td>1/√2</td><td>1/√2</td><td>1</td></tr>
+<tr><td>60°</td><td>π/3</td><td>√3/2</td><td>1/2</td><td>√3</td></tr>
+<tr><td>90°</td><td>π/2</td><td>1</td><td>0</td><td>なし</td></tr>
+<tr><td>120°</td><td>2π/3</td><td>√3/2</td><td>−1/2</td><td>−√3</td></tr>
+<tr><td>135°</td><td>3π/4</td><td>1/√2</td><td>−1/√2</td><td>−1</td></tr>
+<tr><td>150°</td><td>5π/6</td><td>1/2</td><td>−√3/2</td><td>−1/√3</td></tr>
+<tr><td>180°</td><td>π</td><td>0</td><td>−1</td><td>0</td></tr>
+</tbody></table></div>
+</div>
+<h2>よく使う公式</h2>
+<div class="card" style="font-size:13px">
+<p><b>三平方の定理</b>　a²＋b²＝c²（c は斜辺）。3:4:5、5:12:13、1:1:√2、1:√3:2 がよく出る形です。</p>
+<p><b>余弦定理</b>　a²＝b²＋c²−2bc·cosA、cosA＝(b²＋c²−a²)÷(2bc)</p>
+<p><b>正弦定理</b>　a÷sinA＝b÷sinB＝c÷sinC＝2R（R は外接円の半径）</p>
+<p><b>面積</b>　底辺×高さ÷2＝½·bc·sinA＝√(s(s−a)(s−b)(s−c))（ヘロンの公式、s＝周÷2）</p>
+<p><b>内接円の半径</b>　r＝面積÷s</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>3辺から角度を出すには？</dt><dd>余弦定理 cosA＝(b²＋c²−a²)÷(2bc) で cosA を出し、そこから角度を求めます（このページの「3辺がわかる」で途中式が出ます）。</dd>
+<dt>三角形にならないのはどんなとき？</dt><dd>いちばん長い辺が、ほかの2辺の和と同じか長いときは三角形になりません（三角形の成立条件）。2つの角の和が180度以上のときも同じです。</dd>
+<dt>2辺とその間でない角がわかるときは？</dt><dd>答えが2つある・ない場合があるため、このページでは扱っていません。間の角か、3辺・2角がわかる形で入れてください。</dd>
+<dt>屋根の勾配やスロープの角度は？</dt><dd>「直角三角形」で底辺（水平の長さ）と高さを入れると角度 θ が出ます。勾配〇寸は高さ〇÷底辺10、％は高さ÷底辺×100 の目安も出します。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/menseki/?utm_source=sankaku&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積計算</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=sankaku&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式を解く</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=sankaku&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=sankaku&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','sankaku_'+t);}catch(e){}}}
+const D=Math.PI/180;let M='sss';
+function num(v){v=String(v).replace(/[０-９．]/g,c=>c==='．'?'.':String.fromCharCode(c.charCodeAt(0)-65248)).replace(/,/g,'').trim();return v===''?NaN:Number(v);}
+function f(x){const d=+$('dg').value;if(!isFinite(x))return '—';let s=(Math.round(x*10**d)/10**d).toFixed(d).replace(/\.?0+$/,'');return s==='-0'?'0':s;}
+function err(m){$('out').innerHTML='<p class="err">'+m+'</p>';}
+function solve(a,b,c,A,B,C,steps){
+ const s=(a+b+c)/2,S=Math.sqrt(Math.max(0,s*(s-a)*(s-b)*(s-c))),R=a/(2*Math.sin(A)),r=S/s;
+ const ang=[A,B,C].map(x=>x/D),mx=Math.max(...ang);
+ let ty=Math.abs(mx-90)<1e-7?'直角三角形':mx>90?'鈍角三角形':'鋭角三角形';
+ const eq=(x,y)=>Math.abs(x-y)<1e-9*Math.max(x,y);
+ if(eq(a,b)&&eq(b,c))ty='正三角形';else if(eq(a,b)||eq(b,c)||eq(a,c))ty+='（二等辺三角形）';
+ let h='<div class="res"><p><b>'+ty+'</b></p><div class="tw"><table><tbody>';
+ h+='<tr><td>辺 a・b・c</td><td>'+f(a)+'・'+f(b)+'・'+f(c)+'</td></tr>';
+ h+='<tr><td>角 A・B・C</td><td>'+ang.map(x=>f(x)+'°').join('・')+'</td></tr>';
+ h+='<tr><td>面積</td><td><b>'+f(S)+'</b></td></tr><tr><td>周の長さ</td><td>'+f(a+b+c)+'</td></tr>';
+ h+='<tr><td>高さ（a・b・c を底辺に）</td><td>'+[a,b,c].map(x=>f(2*S/x)).join('・')+'</td></tr>';
+ h+='<tr><td>内接円の半径 r</td><td>'+f(r)+'</td></tr><tr><td>外接円の半径 R</td><td>'+f(R)+'</td></tr>';
+ h+='</tbody></table></div>'+steps.map(t=>'<p class="f">'+t+'</p>').join('')+'</div>';
+ h+=draw(a,b,c,A,B,C);$('out').innerHTML=h;ev(M);}
+function draw(a,b,c,A,B,C){/* B at origin, C on x-axis */const pts=[[c*Math.cos(B),-c*Math.sin(B)],[0,0],[a,0]];
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys);
+ const W=300,H=200,k=Math.min((W-60)/(mxx-mnx||1),(H-50)/(mxy-mny||1));const P=pts.map(p=>[30+(p[0]-mnx)*k,25+(p[1]-mny)*k]);
+ const L=['A','B','C'],cx=(P[0][0]+P[1][0]+P[2][0])/3,cy=(P[0][1]+P[1][1]+P[2][1])/3;
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="三角形の図"><polygon points="'+P.map(p=>p.join(',')).join(' ')+'" fill="#e6efff" stroke="#2a5bd7" stroke-width="2"/>';
+ P.forEach((p,i)=>{const dx=p[0]-cx,dy=p[1]-cy,l=Math.hypot(dx,dy)||1;s+='<text x="'+(p[0]+dx/l*14)+'" y="'+(p[1]+dy/l*14+5)+'" font-size="14" text-anchor="middle" fill="#222" font-weight="700">'+L[i]+'</text>';});
+ const sd=[[1,2,'a'],[2,0,'b'],[0,1,'c']];sd.forEach(([i,j,n])=>{const mx=(P[i][0]+P[j][0])/2,my=(P[i][1]+P[j][1])/2,dx=mx-cx,dy=my-cy,l=Math.hypot(dx,dy)||1;s+='<text x="'+(mx+dx/l*12)+'" y="'+(my+dy/l*12+5)+'" font-size="13" text-anchor="middle" fill="#555">'+n+'</text>';});
+ return s+'</svg>';}
+function run(){
+ if(M==='sss'){const a=num($('s1').value),b=num($('s2').value),c=num($('s3').value);
+  if(!(a>0&&b>0&&c>0))return err('3つの辺に0より大きい数を入れてください。');
+  const m=Math.max(a,b,c);if(m>=a+b+c-m)return err('いちばん長い辺（'+f(m)+'）がほかの2辺の和（'+f(a+b+c-m)+'）以上なので、三角形になりません。');
+  const cA=(b*b+c*c-a*a)/(2*b*c),cB=(a*a+c*c-b*b)/(2*a*c),A=Math.acos(cA),B=Math.acos(cB),C=Math.PI-A-B,s=(a+b+c)/2;
+  return solve(a,b,c,A,B,C,['余弦定理：cosA＝(b²＋c²−a²)÷(2bc)＝('+f(b*b)+'＋'+f(c*c)+'−'+f(a*a)+')÷'+f(2*b*c)+'＝'+f(cA)+' → A＝'+f(A/D)+'°','cosB＝(a²＋c²−b²)÷(2ac)＝'+f(cB)+' → B＝'+f(B/D)+'°、C＝180−A−B＝'+f(C/D)+'°','ヘロンの公式：s＝'+f(s)+'、面積＝√('+f(s)+'×'+f(s-a)+'×'+f(s-b)+'×'+f(s-c)+')']);}
+ if(M==='sas'){const b=num($('t1').value),c=num($('t2').value),Ad=num($('t3').value);
+  if(!(b>0&&c>0))return err('2つの辺に0より大きい数を入れてください。');if(!(Ad>0&&Ad<180))return err('角は0より大きく180より小さい度で入れてください。');
+  const A=Ad*D,a=Math.sqrt(b*b+c*c-2*b*c*Math.cos(A)),B=Math.acos(Math.max(-1,Math.min(1,(a*a+c*c-b*b)/(2*a*c)))),C=Math.PI-A-B;
+  return solve(a,b,c,A,B,C,['余弦定理：a²＝b²＋c²−2bc·cosA＝'+f(b*b)+'＋'+f(c*c)+'−'+f(2*b*c)+'×'+f(Math.cos(A))+'＝'+f(a*a)+' → a＝'+f(a),'面積＝½·b·c·sinA＝½×'+f(b)+'×'+f(c)+'×'+f(Math.sin(A))]);}
+ if(M==='asa'){const a=num($('u1').value),Bd=num($('u2').value),Cd=num($('u3').value);
+  if(!(a>0))return err('辺に0より大きい数を入れてください。');if(!(Bd>0&&Cd>0&&Bd+Cd<180))return err('2つの角はどちらも0より大きく、合わせて180度より小さくしてください。');
+  const B=Bd*D,C=Cd*D,A=Math.PI-B-C,k=a/Math.sin(A),b=k*Math.sin(B),c=k*Math.sin(C);
+  return solve(a,b,c,A,B,C,['A＝180−'+f(Bd)+'−'+f(Cd)+'＝'+f(A/D)+'°','正弦定理：a÷sinA＝'+f(a)+'÷'+f(Math.sin(A))+'＝'+f(k)+'（＝2R）','b＝'+f(k)+'×sinB＝'+f(b)+'、c＝'+f(k)+'×sinC＝'+f(c)]);}
+ if(M==='rt'){const t=$('rk').value,x=num($('r1').value),y=num($('r2').value);
+  if(!(x>0&&y>0))return err('0より大きい数を入れてください。');let a,b,c,st;
+  if(t==='ab'){a=x;b=y;c=Math.hypot(a,b);st='三平方の定理：c＝√(a²＋b²)＝√('+f(a*a)+'＋'+f(b*b)+')＝'+f(c);}
+  else if(t==='ac'||t==='bc'){if(y<=x)return err('斜辺は、ほかの辺より長くしてください。');c=y;const o=Math.sqrt(c*c-x*x);if(t==='ac'){a=x;b=o;}else{b=x;a=o;}st='三平方の定理：√(c²−'+f(x)+'²)＝√('+f(c*c)+'−'+f(x*x)+')＝'+f(o);}
+  else{if(!(y<90))return err('角 θ は0より大きく90より小さい度で入れてください。');const th=y*D;
+   if(t==='at'){a=x;b=a*Math.tan(th);c=a/Math.cos(th);st='b＝a·tanθ＝'+f(b)+'、c＝a÷cosθ＝'+f(c);}
+   if(t==='bt'){b=x;a=b/Math.tan(th);c=b/Math.sin(th);st='a＝b÷tanθ＝'+f(a)+'、c＝b÷sinθ＝'+f(c);}
+   if(t==='ct'){c=x;a=c*Math.cos(th);b=c*Math.sin(th);st='a＝c·cosθ＝'+f(a)+'、b＝c·sinθ＝'+f(b);}}
+  const th=Math.atan2(b,a);/* map: right angle at C. side opposite A = b(高さ)? use labels: a=底辺(BC), b=高さ(CA), c=斜辺(AB); angle at B = θ */
+  const B=th,A=Math.PI/2-th,C=Math.PI/2;
+  /* solve() expects a opp A: 底辺 a is opposite A? In right triangle with C=90, side a=BC opposite A. tan B = b/a. OK */
+  solve(a,b,c,A,B,C,[st,'θ（角B）＝'+f(th/D)+'°（tanθ＝高さ÷底辺＝'+f(b/a)+'）','勾配の目安：'+f(b/a*100)+'％、'+f(b/a*10)+'寸勾配（底辺10に対する高さ）']);}
+}
+function rkLab(){const t=$('rk').value,m={a:'底辺 a',b:'高さ b',c:'斜辺 c',t:'角 θ（度）'};$('rl1').textContent=m[t[0]];$('rl2').textContent=m[t[1]];}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));M=b.dataset.m;['sss','sas','asa','rt'].forEach(k=>$('m-'+k).classList.toggle('hide',k!==M));run();});
+$('rk').onchange=()=>{rkLab();const t=$('rk').value;const dv={ab:[3,4],ac:[3,5],bc:[4,5],at:[10,30],bt:[1,30],ct:[2,30]}[t];$('r1').value=dv[0];$('r2').value=dv[1];run();};
+document.querySelectorAll('#m-sss input,#m-sas input,#m-asa input,#m-rt input,#dg').forEach(i=>i.addEventListener('input',run));
+function TR(src){let d;if(src==='r'){const r=num($('rr').value);if(!isFinite(r))return;d=r/D;$('dd').value=+(d.toFixed(8));}else{d=num($('dd').value);if(!isFinite(d)){$('tro').innerHTML='';return;}$('rr').value='';}
+ const r=d*D,c=Math.cos(r),near0=Math.abs(c)<1e-12;
+ $('tro').innerHTML='<div class="res"><p>'+f(d)+'° ＝ <b>'+f(r)+' rad</b>（'+f(d/180)+'π）</p><p>sin＝'+f(Math.sin(r))+'　cos＝'+f(c)+'　tan＝'+(near0?'なし':f(Math.tan(r)))+'</p></div>';ev('trig');}
+$('dd').addEventListener('input',()=>TR('d'));$('rr').addEventListener('input',()=>TR('r'));
+run();TR('d');
+</script>
+</body>
+</html>
