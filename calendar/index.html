@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>祝日入りカレンダー｜月・1年の表示と印刷（日曜・月曜始まり）</title>
+<meta name="description" content="日本の祝日・振替休日・国民の休日が入ったカレンダー。1か月・1年（12か月）の表示、日曜始まり・月曜始まり、六曜なしのシンプルな形でそのまま印刷できます。今年の祝日一覧と三連休の一覧つき。毎年自動で次の年になります。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/calendar/">
+<meta property="og:title" content="祝日入りカレンダー｜月・1年・印刷">
+<meta property="og:description" content="祝日・振替休日入り。1か月・12か月の表示と印刷、祝日と三連休の一覧。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/calendar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"祝日入りカレンダー","url":"https://mirai-type-lab.github.io/calendar/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"振替休日はどう決まる？","acceptedAnswer":{"@type":"Answer","text":"祝日が日曜日にあたった時、その後のいちばん近い祝日でない日が休みになります（祝日法第3条第2項）。"}},{"@type":"Question","name":"国民の休日とは？","acceptedAnswer":{"@type":"Answer","text":"前の日と次の日が祝日にはさまれた、祝日でない日のことです（日曜日を除く）。9月の敬老の日と秋分の日の間などで起こります。"}},{"@type":"Question","name":"春分の日・秋分の日は確定している？","acceptedAnswer":{"@type":"Answer","text":"春分の日・秋分の日は、前の年の2月に国立天文台の暦要項で発表されます。このカレンダーは同じ計算による見込みの日付で、発表前の年は見込みです。"}},{"@type":"Question","name":"印刷するには？","acceptedAnswer":{"@type":"Answer","text":"「印刷する」を押すと、ボタンなどを外してカレンダーだけを印刷します。1年表示はA4たて1枚に入ります。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"祝日入りカレンダー","item":"https://mirai-type-lab.github.io/calendar/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin-bottom:8px}
+input,select,button{font-size:16px;padding:6px 10px;border:1px solid #ccc;border-radius:6px;max-width:100%;background:#fff;color:#222}
+button{cursor:pointer}
+button.pr{background:#222;color:#fff;border-color:#222}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+.list th,.list td{border-bottom:1px solid #eef0f5;padding:6px;text-align:left;white-space:nowrap}
+.list th{background:#eef3fb;font-size:12px}
+.cal{table-layout:fixed}
+.cal caption{font-weight:700;font-size:15px;padding:4px 0}
+.cal th{font-size:12px;padding:4px 0;background:#eef3fb;text-align:center}
+.cal td{text-align:center;vertical-align:top;border:1px solid #eef0f5;padding:4px 2px;height:58px;font-size:15px}
+.cal td .h{display:block;font-size:10px;line-height:1.3;color:#d33;word-break:break-all}
+.cal td.o{color:#ccc}
+.su,.ho{color:#d33}
+.sa{color:#2563c9}
+.cal td.td{background:#fff4c2;font-weight:700}
+.year{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.year .cal td{height:auto;font-size:12px;padding:1px 0}
+.year .cal td .h{display:none}
+.year .cal caption{font-size:13px}
+@media(max-width:560px){.year{grid-template-columns:repeat(2,1fr)}.cal td{height:50px;font-size:14px}}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+@media print{body{background:#fff;padding:0}.np{display:none!important}.card{border:none;padding:0}.year{grid-template-columns:repeat(3,1fr)!important}.cal td{height:70px}.year .cal td{height:auto}#printArea{break-inside:avoid}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1 class="np">祝日入りカレンダー</h1>
+<p class="sub np">今日は <span id="today"></span>。祝日・振替休日・国民の休日入り。そのまま印刷できます。</p>
+
+<div class="card np">
+<div class="row">
+<button id="prev" aria-label="前へ">◀</button>
+<select id="y" aria-label="年"></select>
+<select id="m" aria-label="月"></select>
+<button id="next" aria-label="次へ">▶</button>
+<button id="tdy">今日</button>
+</div>
+<div class="row">
+<label><input type="radio" name="v" value="m" checked> 1か月</label>
+<label><input type="radio" name="v" value="y"> 1年（12か月）</label>
+<span style="width:12px"></span>
+<label><input type="radio" name="w" value="0" checked> 日曜始まり</label>
+<label><input type="radio" name="w" value="1"> 月曜始まり</label>
+</div>
+<div class="row"><button class="pr" id="print">印刷する</button><span class="note">ボタンなどを外してカレンダーだけ印刷します</span></div>
+</div>
+
+<div class="card" id="printArea" style="margin-top:12px"></div>
+
+<h2 class="np" id="lh"></h2>
+<div class="card tw np"><table class="list"><thead><tr><th>祝日</th><th>日付</th><th>あと</th></tr></thead><tbody id="hl"></tbody></table>
+<p class="note">春分の日・秋分の日は、前の年の2月に官報で発表されます。発表前の年は計算による見込みです。</p></div>
+
+<h2 class="np" id="rh"></h2>
+<div class="card tw np"><table class="list"><thead><tr><th>連休</th><th>日数</th></tr></thead><tbody id="rl"></tbody></table>
+<p class="note">土日と祝日が3日以上つながる所です。年末年始・お盆・会社の休みは入っていません。</p></div>
+
+<h2 class="np">よくある質問</h2>
+<dl class="card faq np">
+<dt>振替休日はどう決まる？</dt><dd>祝日が日曜日にあたった時、その後のいちばん近い祝日でない日が休みになります。</dd>
+<dt>国民の休日とは？</dt><dd>前の日と次の日が祝日にはさまれた、祝日でない日です（日曜日を除く）。9月の敬老の日と秋分の日の間などで起こります。</dd>
+<dt>春分の日・秋分の日は確定している？</dt><dd>前の年の2月に国立天文台の暦要項で発表されます。このカレンダーは同じ計算による見込みの日付です。</dd>
+<dt>来年や何年か先のカレンダーも見られる？</dt><dd>2007年〜今年の10年後まで選べます。年が変わると、開いた日の年と月が自動で出ます。</dd>
+</dl>
+
+<p class="links np"><a href="https://mirai-type-lab.github.io/nissu/?utm_source=calendar&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/tetsuzuki/?utm_source=calendar&amp;utm_medium=site&amp;utm_campaign=tetsuzuki">くらしの手続きカレンダー</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=calendar&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢早見表</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=calendar&amp;utm_medium=site&amp;utm_campaign=hiwari">日割り計算</a><a href="https://mirai-type-lab.github.io/kansuji/?utm_source=calendar&amp;utm_medium=site&amp;utm_campaign=kansuji">漢数字変換</a><a href="https://mirai-type-lab.github.io/news/?utm_source=calendar&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer class="np">運営：未来タイプ診断ラボ／表示はこのページの中だけで行い、何も送りません。祝日は2007年以降の祝日法の決まりで計算（2019〜2021年の特例日を含む）。</footer>
+</div>
+<script>
+var W="日月火水木金土",DAY=864e5;
+function D(y,m,d){return new Date(Date.UTC(y,m-1,d))}
+function key(t){return t.toISOString().slice(0,10)}
+function nthMon(y,m,n){var f=D(y,m,1).getUTCDay();return 1+((8-f)%7)+(n-1)*7}
+function eq(y,b){return Math.floor(b+0.242194*(y-1980)-Math.floor((y-1980)/4))}
+var HC={};
+function hols(y){
+ if(HC[y])return HC[y];var h={};function a(m,d,n){h[key(D(y,m,d))]=n}
+ a(1,1,"元日");a(1,nthMon(y,1,2),"成人の日");a(2,11,"建国記念の日");
+ if(y>=2020)a(2,23,"天皇誕生日");else if(y<=2018)a(12,23,"天皇誕生日");
+ a(3,eq(y,20.8431),"春分の日");a(4,29,"昭和の日");a(5,3,"憲法記念日");a(5,4,"みどりの日");a(5,5,"こどもの日");
+ if(y==2020){a(7,23,"海の日");a(7,24,"スポーツの日");a(8,10,"山の日")}
+ else if(y==2021){a(7,22,"海の日");a(7,23,"スポーツの日");a(8,8,"山の日")}
+ else{a(7,nthMon(y,7,3),"海の日");if(y>=2016)a(8,11,"山の日");a(10,nthMon(y,10,2),y>=2020?"スポーツの日":"体育の日")}
+ a(9,nthMon(y,9,3),"敬老の日");a(9,eq(y,23.2488),"秋分の日");a(11,3,"文化の日");a(11,23,"勤労感謝の日");
+ if(y==2019){a(4,30,"国民の休日");a(5,1,"天皇の即位の日");a(5,2,"国民の休日");a(10,22,"即位礼正殿の儀の行われる日")}
+ for(var t=D(y,1,2).getTime();t<D(y,12,31).getTime();t+=DAY){var k=key(new Date(t));if(!h[k]&&new Date(t).getUTCDay()!=0&&h[key(new Date(t-DAY))]&&h[key(new Date(t+DAY))]&&h[key(new Date(t-DAY))]!="振替休日")h[k]="国民の休日"}
+ Object.keys(h).sort().forEach(function(k){var t=new Date(k+"T00:00:00Z");if(t.getUTCDay()==0){var n=t.getTime()+DAY;while(h[key(new Date(n))])n+=DAY;h[key(new Date(n))]="振替休日"}});
+ return HC[y]=h}
+function hol(t){return hols(t.getUTCFullYear())[key(t)]}
+function off(t){var w=t.getUTCDay();return w==0||w==6||!!hol(t)}
+var $=function(i){return document.getElementById(i)};
+var now=new Date(),T=D(now.getFullYear(),now.getMonth()+1,now.getDate()),TY=T.getUTCFullYear();
+$("today").textContent=TY+"年"+(T.getUTCMonth()+1)+"月"+T.getUTCDate()+"日（"+W[T.getUTCDay()]+(hol(T)?"・"+hol(T):"")+"）";
+var Y=TY,M=T.getUTCMonth()+1,V="m",S=0;
+try{var q=new URLSearchParams(location.search);if(+q.get("y")>=2007&&+q.get("y")<=TY+10)Y=+q.get("y");if(+q.get("m")>=1&&+q.get("m")<=12)M=+q.get("m");if(q.get("v")=="y")V="y";if(q.get("w")=="1")S=1}catch(e){}
+for(var y=2007;y<=TY+10;y++)$("y").add(new Option(y+"年",y));
+for(var m=1;m<=12;m++)$("m").add(new Option(m+"月",m));
+function month(y,m,big){
+ var f=(D(y,m,1).getUTCDay()-S+7)%7,n=D(y,m+1,0).getUTCDate(),h="<table class='cal'><caption>"+y+"年 "+m+"月</caption><tr>";
+ for(var i=0;i<7;i++){var w=(i+S)%7;h+="<th class='"+(w==0?"su":w==6?"sa":"")+"'>"+W[w]+"</th>"}
+ h+="</tr><tr>";var c=0;
+ for(i=0;i<f;i++){h+="<td class='o'></td>";c++}
+ for(var d=1;d<=n;d++){var t=D(y,m,d),w=t.getUTCDay(),ho=hol(t),cl=ho||w==0?"su":w==6?"sa":"";if(key(t)==key(T))cl+=" td";
+  h+="<td class='"+cl+"'"+(ho?" title='"+ho+"'":"")+">"+d+(ho&&big?"<span class='h'>"+ho+"</span>":"")+"</td>";c++;if(c%7==0&&d<n)h+="</tr><tr>"}
+ while(c%7){h+="<td class='o'></td>";c++}
+ return h+"</tr></table>"}
+function lists(y){
+ var h=hols(y),ks=Object.keys(h).sort(),r="";
+ ks.forEach(function(k){var t=new Date(k+"T00:00:00Z"),df=Math.round((t-T)/DAY);
+  r+="<tr><td class='ho'>"+h[k]+"</td><td>"+(t.getUTCMonth()+1)+"月"+t.getUTCDate()+"日（"+W[t.getUTCDay()]+"）</td><td>"+(df>0?"あと"+df+"日":df==0?"今日":"すぎた")+"</td></tr>"});
+ $("lh").textContent=y+"年の祝日（"+ks.length+"日）";$("hl").innerHTML=r;
+ var rr="",s=null,len=0,hasH=false;
+ for(var t=D(y,1,1).getTime()-3*DAY;t<=D(y,12,31).getTime()+3*DAY;t+=DAY){var dt=new Date(t);
+  if(off(dt)){if(!s){s=dt;len=0;hasH=false}len++;if(hol(dt))hasH=true}
+  else{if(s&&len>=3&&hasH){var e=new Date(t-DAY);if(s.getUTCFullYear()==y||e.getUTCFullYear()==y)rr+="<tr><td>"+(s.getUTCMonth()+1)+"/"+s.getUTCDate()+"（"+W[s.getUTCDay()]+"）〜"+(e.getUTCMonth()+1)+"/"+e.getUTCDate()+"（"+W[e.getUTCDay()]+"）</td><td>"+len+"連休</td></tr>"}s=null}}
+ $("rh").textContent=y+"年の連休（土日＋祝日）";$("rl").innerHTML=rr||"<tr><td colspan=2>なし</td></tr>"}
+function draw(){
+ $("y").value=Y;$("m").value=M;$("m").disabled=V=="y";
+ if(V=="m")$("printArea").innerHTML=month(Y,M,true);
+ else{var h="<div style='text-align:center;font-weight:700;font-size:18px;margin-bottom:6px'>"+Y+"年 カレンダー</div><div class='year'>";for(var m=1;m<=12;m++)h+=month(Y,m,false);$("printArea").innerHTML=h+"</div>"}
+ lists(Y);
+ try{history.replaceState(null,"","?y="+Y+(V=="m"?"&m="+M:"&v=y")+(S?"&w=1":""))}catch(e){}}
+function mv(d){if(V=="y")Y+=d;else{M+=d;if(M<1){M=12;Y--}if(M>12){M=1;Y++}}if(Y<2007){Y=2007;M=1}if(Y>TY+10){Y=TY+10;M=12}draw()}
+$("prev").onclick=function(){mv(-1)};$("next").onclick=function(){mv(1)};
+$("tdy").onclick=function(){Y=TY;M=T.getUTCMonth()+1;draw()};
+$("y").onchange=function(){Y=+this.value;draw()};$("m").onchange=function(){M=+this.value;draw()};
+document.querySelectorAll("input[name=v]").forEach(function(e){if(e.value==V)e.checked=true;e.onchange=function(){V=this.value;draw()}});
+document.querySelectorAll("input[name=w]").forEach(function(e){if(+e.value==S)e.checked=true;e.onchange=function(){S=+this.value;draw()}});
+$("print").onclick=function(){window.print()};
+draw();
+</script>
+</body>
+</html>
