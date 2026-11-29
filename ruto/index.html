@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ルート計算（平方根・累乗・対数）｜√の簡単化・何乗・logを途中式つきで</title>
+<meta name="description" content="平方根・立方根・n乗根（√72＝6√2 のような簡単化と小数）、累乗（2の64乗のような大きい数も全部のけたを正確に、マイナス乗・分数乗も）、対数（log₁₀・ln・log₂・好きな底）、指数表記（1.2×10⁸）への変換を途中式つきで計算。平方根の表つき。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/ruto/">
+<meta property="og:title" content="ルート計算（平方根・累乗・対数）">
+<meta property="og:description" content="√の簡単化、何乗、log、指数表記を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/ruto/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ルート計算（平方根・累乗・対数）","url":"https://mirai-type-lab.github.io/ruto/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"√72 を簡単にするには？","acceptedAnswer":{"@type":"Answer","text":"72＝2³×3² と素因数分解し、2つ組になった数を√の外に出します。2²×3²＝36 が外に出て 6√2 になります。"}},{"@type":"Question","name":"2の何乗かを求めるには？","acceptedAnswer":{"@type":"Answer","text":"対数を使います。2を底とする log₂x が「2を何乗すると x になるか」です。log₂x＝log₁₀x÷log₁₀2 で計算できます。"}},{"@type":"Question","name":"マイナス乗とは？","acceptedAnswer":{"@type":"Answer","text":"a⁻ⁿ＝1÷aⁿ です。たとえば 2⁻³＝1/8＝0.125 です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ルート計算（平方根・累乗・対数）</h1>
+<p class="sub">√の簡単化・n乗根／何乗（大きい数も全部のけた）／log／指数表記／途中式つき</p>
+<div class="card">
+<div class="tabs"><button class="on" data-m="rt">ルート（√）</button><button data-m="pw">累乗（何乗）</button><button data-m="lg">対数（log）</button><button data-m="sc">指数表記</button></div>
+<div id="m-rt">
+<div class="row"><span class="k">√の中の数</span><input id="r1" class="n" inputmode="decimal" value="72"></div>
+<div class="row"><span class="k">何乗根</span><select id="r2"><option value="2">平方根（√）</option><option value="3">立方根（∛）</option><option value="4">4乗根</option><option value="5">5乗根</option><option value="6">6乗根</option></select></div>
+<div class="row"><span class="k">√の前の数</span><input id="r3" class="n" inputmode="decimal" value="1"><span class="note" style="margin:0">（3√8 なら 3）</span></div>
+</div>
+<div id="m-pw" class="hide">
+<div class="row"><span class="k">もとの数</span><input id="p1" class="n" inputmode="decimal" value="2"></div>
+<div class="row"><span class="k">何乗</span><input id="p2" class="n" inputmode="text" value="64"><span class="note" style="margin:0">（−3 や 1/2 も可）</span></div>
+</div>
+<div id="m-lg" class="hide">
+<div class="row"><span class="k">底</span><select id="l0"><option value="10">10（常用対数）</option><option value="e">e（自然対数 ln）</option><option value="2">2</option><option value="x">自分で入れる</option></select><input id="l2" class="n hide" inputmode="decimal" value="3"></div>
+<div class="row"><span class="k">真数 x</span><input id="l1" class="n" inputmode="decimal" value="1000"></div>
+</div>
+<div id="m-sc" class="hide">
+<div class="row"><span class="k">数</span><input id="s1" inputmode="decimal" value="0.000123" style="width:12em"></div>
+<p class="note" style="margin-top:0">1.23e-4・1.23×10^-4 の形でも入れられます。</p>
+</div>
+<div id="out"></div>
+</div>
+<h2>平方根の表（1〜30）</h2>
+<div class="card"><div class="tw"><table id="tb"><thead><tr><th>n</th><th>√n</th><th>簡単にした形</th><th>n</th><th>√n</th><th>簡単にした形</th></tr></thead><tbody></tbody></table></div>
+<p class="note">ひとよひとよにひとみごろ（√2＝1.41421356）、ひとなみにおごれや（√3＝1.7320508）、ふじさんろくおうむなく（√5＝2.2360679）。</p></div>
+<h2>よく使うきまり</h2>
+<div class="card" style="font-size:13px">
+<p><b>ルート</b>　√a×√b＝√(ab)、√(a²b)＝a√b、1/√a＝√a/a（分母の有理化）</p>
+<p><b>累乗</b>　aᵐ×aⁿ＝aᵐ⁺ⁿ、(aᵐ)ⁿ＝aᵐⁿ、a⁰＝1、a⁻ⁿ＝1/aⁿ、a^(1/n)＝ⁿ√a</p>
+<p><b>対数</b>　log_b x＝y ⇔ bʸ＝x、log(MN)＝log M＋log N、log Mᵏ＝k log M、log_b x＝log x÷log b（底の変換）</p>
+<p><b>けた数</b>　正の整数 N のけた数＝⌊log₁₀N⌋＋1（2⁶⁴ は 64×0.30103…＝19.27… なので20けた）</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>√72 を簡単にするには？</dt><dd>72＝2³×3² と素因数分解し、2つ組になった数（2² と 3²）を√の外に出します。2×3＝6 が外に出て 6√2 です。</dd>
+<dt>2の何乗かを求めるには？</dt><dd>「対数」で底を2にして数を入れると、2を何乗するとその数になるかが出ます（1024 → 10）。</dd>
+<dt>マイナスの数のルートは？</dt><dd>平方根（偶数乗根）は実数にならないので i（虚数単位）を使った形で出します（√−4＝2i）。立方根など奇数乗根はマイナスのまま出ます（∛−8＝−2）。</dd>
+<dt>小数の答えはどこまで正しい？</dt><dd>小数は約15けたの精度です。累乗で、もとの数が整数・何乗が0以上の整数のときは、けたを省かずに正確な整数で出します（最大5万けたまで）。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/sosu/?utm_source=ruto&amp;utm_medium=site&amp;utm_campaign=sosu">素因数分解・最大公約数</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=ruto&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式を解く</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=ruto&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a><a href="https://mirai-type-lab.github.io/sankaku/?utm_source=ruto&amp;utm_medium=site&amp;utm_campaign=sankaku">三角形の計算</a><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=ruto&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a><a href="https://mirai-type-lab.github.io/?utm_source=ruto&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','ruto_'+t);}catch(e){}}}
+let M='rt';
+function z2h(s){return String(s).replace(/[０-９．－＋／ｅＥ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[−ー―‐]/g,'-').replace(/[,，\s]/g,'');}
+function num(s){s=z2h(s).replace(/×10\^?/,'e').replace(/\*10\^/,'e');if(s===''||!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s))return NaN;return Number(s);}
+function bx(x){return x<0?'('+f(x)+')':f(x);}
+function f(x){if(!isFinite(x))return String(x);if(x!==0&&(Math.abs(x)>=1e15||Math.abs(x)<1e-6))return sci(x);return String(+x.toPrecision(12));}
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+function sup(n){return String(n).split('').map(c=>SUP[c]||c).join('');}
+function sci(x){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));let m=x/Math.pow(10,e);if(Math.abs(m)>=9.99999999995){m/=10;return +m.toPrecision(10)+'×10'+sup(e+1);}return +m.toPrecision(10)+'×10'+sup(e);}
+function err(t){$('out').innerHTML='<div class="res"><p class="err">'+t+'</p></div>';}
+function fac(n){const r=[];let p=2;while(p*p<=n){let k=0;while(n%p===0){n/=p;k++;}if(k)r.push([p,k]);p+=p===2?1:2;}if(n>1)r.push([n,1]);return r;}
+const RS={2:'√',3:'∛',4:'∜'};function rs(k){return RS[k]||('<sup>'+k+'</sup>√');}
+function ROOT(){let x=num($('r1').value);const k=+$('r2').value;let c=num($('r3').value);if(!isFinite(c))c=1;
+ if(!isFinite(x))return err('√の中の数を入れてください。');
+ const neg=x<0;if(neg&&k%2===0){x=-x;}
+ let h='',st=[];
+ const ax=Math.abs(x);
+ if(Number.isInteger(ax)&&ax>0&&ax<=1e15){const F=fac(ax);let out=1,inn=1;F.forEach(([p,e])=>{out*=Math.pow(p,Math.floor(e/k));inn*=Math.pow(p,e%k);});
+  st.push('素因数分解：'+ax+'＝'+F.map(([p,e])=>p+(e>1?sup(e):'')).join('×'));
+  if(out>1)st.push(k+'つ組になった数を外に出す：'+F.filter(([p,e])=>e>=k).map(([p,e])=>p+(Math.floor(e/k)>1?sup(Math.floor(e/k)):'')).join('×')+'＝'+out);
+  const sg=(neg&&k%2===1)?-1:1;const co=c*out*sg;
+  let form=(inn===1?f(co):(co===1?'':co===-1?'−':f(co))+rs(k)+inn);if(neg&&k%2===0)form=(inn===1?f(co)+'i':form+'i');
+  h+='<p>'+(c!==1?f(c):'')+rs(k)+(neg?'(−'+ax+')':ax)+' ＝</p><div class="big">'+form+'</div>';
+ }
+ let v=c*Math.pow(ax,1/k);if(neg&&k%2===1)v=-v;
+ if(!h)h='<p>'+(c!==1?f(c):'')+rs(k)+'('+(neg?'−':'')+f(ax)+') ＝</p><div class="big">'+f(v)+(neg&&k%2===0?' i':'')+'</div>';
+ else h+='<p>小数：<b>'+f(v)+(neg&&k%2===0?' i':'')+'</b></p>';
+ if(k===2&&Number.isInteger(ax)&&ax>0&&ax<=1e15){const s=Math.floor(Math.sqrt(ax));st.push(s*s===ax?ax+' は '+s+' の2乗（平方数）':'前後の平方数：'+s+'²＝'+s*s+' と '+(s+1)+'²＝'+(s+1)*(s+1)+' の間なので '+s+'〜'+(s+1));}
+ if(neg&&k%2===0)st.push('平方根（偶数乗根）のマイナスは虚数：√(−a)＝√a·i');
+ if(st.length)h+='<div class="f">'+st.join('<br>')+'</div>';
+ $('out').innerHTML='<div class="res">'+h+'</div>';ev('root');}
+function POW(){const xs=z2h($('p1').value),ys=z2h($('p2').value);const x=num(xs);if(!isFinite(x))return err('もとの数を入れてください。');
+ let m=ys.match(/^([-+]?\d+)\/(\d+)$/);let h='',st=[];
+ if(m){const p=+m[1],q=+m[2];if(q===0)return err('分母が0です。');let v;if(x<0&&q%2===0)return err('マイナスの数の偶数乗根は実数になりません。');v=Math.sign(x)**(Math.abs(p)%2?1:0)*Math.pow(Math.abs(x),p/q);if(x<0&&Math.abs(p)%2===0)v=Math.abs(v);
+  st.push(bx(x)+'^('+p+'/'+q+')＝'+(q===2?'√':q+'乗根')+'('+bx(x)+sup(p)+')');h='<p>'+bx(x)+'^('+p+'/'+q+') ＝</p><div class="big">'+f(v)+'</div>';}
+ else{const y=num(ys);if(!isFinite(y))return err('何乗を入れてください（整数・小数・1/2 の形）。');
+  if(Number.isInteger(x)&&Number.isInteger(y)&&Math.abs(y)<=1e6&&Math.abs(x)<=1e15){
+   const dg=Math.abs(x)<=1?1:Math.abs(y)*Math.log10(Math.abs(x));
+   if(dg>50000){h='<p>'+f(x)+sup(y)+' ＝</p><div class="big">'+(y>0?'約 '+sci0(Math.abs(y)*Math.log10(Math.abs(x)),x,y):'')+'</div><p class="note">5万けたをこえるので、全部のけたは出していません。</p>';}
+   else{const B=BigInt(x)**BigInt(Math.abs(y));const s=B.toString();
+    if(y>=0){h='<p>'+bx(x)+sup(y)+' ＝</p><div class="big" style="font-size:'+(s.length>40?'16px':'26px')+'">'+gp(s)+'</div><p>'+s.replace('-','').length+'けた'+(s.length>15?'（およそ '+sci(Number(B))+'）':'')+'</p>';}
+    else{if(x===0)return err('0のマイナス乗はありません。');h='<p>'+f(x)+sup(y)+' ＝ 1/'+f(x)+sup(-y)+' ＝</p><div class="big">'+(s.length<=20?'1/'+gp(s):'')+'</div><p>小数：<b>'+f(Math.pow(x,y))+'</b></p>';st.push('マイナス乗は逆数：a⁻ⁿ＝1/aⁿ');}}
+  }else{const v=Math.pow(x,y);if(isNaN(v))return err('マイナスの数の小数乗は実数になりません。');h='<p>'+f(x)+'^'+f(y)+' ＝</p><div class="big">'+f(v)+'</div>';if(x>0)st.push('log₁₀ で見ると '+f(y)+'×log₁₀'+f(x)+'＝'+f(y*Math.log10(x)));}
+  if(y===0)st.push('どんな数も（0以外）0乗は1');}
+ if(st.length)h+='<div class="f">'+st.join('<br>')+'</div>';$('out').innerHTML='<div class="res">'+h+'</div>';ev('pow');}
+function sci0(L,x,y){const neg=x<0&&y%2===1;const e=Math.floor(L);const m=Math.pow(10,L-e);return (neg?'−':'')+(+m.toPrecision(8))+'×10'+sup(e);}
+function gp(s){return s.replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function LOG(){const bs=$('l0').value;$('l2').classList.toggle('hide',bs!=='x');const x=num($('l1').value);let b=bs==='e'?Math.E:bs==='x'?num($('l2').value):+bs;
+ if(!isFinite(x)||x<=0)return err('真数は0より大きい数を入れてください。');if(!isFinite(b)||b<=0||b===1)return err('底は0より大きく、1でない数にしてください。');
+ const v=Math.log(x)/Math.log(b);const bn=bs==='e'?'e':f(b);const nm=bs==='e'?'ln '+f(x):'log'+(bs==='10'?'₁₀':'<sub>'+bn+'</sub>')+' '+f(x);
+ let h='<p>'+nm+' ＝</p><div class="big">'+f(v)+'</div>';const st=[];const r=Math.round(v);
+ if(Math.abs(v-r)<1e-10&&bs!=='e')st.push(bn+sup(r)+'＝'+f(x)+' なので、ちょうど '+r);
+ else st.push(bn+' を '+f(v)+' 乗すると '+f(x)+'（'+bn+sup(Math.floor(v))+'＝'+f(Math.pow(b,Math.floor(v)))+' と '+bn+sup(Math.floor(v)+1)+'＝'+f(Math.pow(b,Math.floor(v)+1))+' の間）');
+ if(bs!=='10'&&bs!=='e')st.push('底の変換：log₁₀'+f(x)+'÷log₁₀'+bn+'＝'+f(Math.log10(x))+'÷'+f(Math.log10(b)));
+ h+='<div class="f">'+st.join('<br>')+'</div>';
+ h+='<p style="margin-top:8px">log₁₀＝'+f(Math.log10(x))+'　ln＝'+f(Math.log(x))+'　log₂＝'+f(Math.log2(x))+'</p>';
+ if(x>=1&&Number.isInteger(x))h+='<p>'+f(x)+' は '+(Math.floor(Math.log10(x)+1e-12)+1)+' けたの数</p>';
+ $('out').innerHTML='<div class="res">'+h+'</div>';ev('log');}
+function SC(){const x=num($('s1').value);if(!isFinite(x))return err('数を入れてください。');if(x===0){$('out').innerHTML='<div class="res"><div class="big">0</div></div>';return;}
+ const e=Math.floor(Math.log10(Math.abs(x))+1e-13);const m=+(x/Math.pow(10,e)).toPrecision(12);
+ let plain=Math.abs(e)<=20?(Math.abs(x)<1?x.toFixed(Math.min(20,-e+String(m).replace(/^-?\d\.?/,'').length)):x.toLocaleString('ja-JP',{maximumFractionDigits:20})):'';
+ let h='<p>指数表記：</p><div class="big">'+m+'×10'+sup(e)+'</div><p>e表記：'+m+'e'+e+(plain?'<br>ふつうの書き方：'+plain:'')+'</p>';
+ const u=[[12,'兆'],[8,'億'],[4,'万']];const ab=Math.abs(x);if(ab>=1e4&&ab<1e20){const t=u.find(([k])=>ab>=Math.pow(10,k));h+='<p>およそ '+f(+(x/Math.pow(10,t[0])).toPrecision(6))+t[1]+'</p>';}
+ const si=[[12,'T（テラ）'],[9,'G（ギガ）'],[6,'M（メガ）'],[3,'k（キロ）'],[-3,'m（ミリ）'],[-6,'μ（マイクロ）'],[-9,'n（ナノ）'],[-12,'p（ピコ）']];const g=si.find(([k])=>k>0?e>=k&&e<k+3:e>=k&&e<k+3);if(g)h+='<p>単位の頭につけると：'+f(+(x/Math.pow(10,g[0])).toPrecision(6))+' '+g[1]+'</p>';
+ $('out').innerHTML='<div class="res">'+h+'</div>';ev('sci');}
+function run(){({rt:ROOT,pw:POW,lg:LOG,sc:SC})[M]();}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));M=b.dataset.m;['rt','pw','lg','sc'].forEach(k=>$('m-'+k).classList.toggle('hide',k!==M));run();});
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',run));
+(function(){let r='';function sf(n){const F=fac(n);let o=1,i=1;F.forEach(([p,e])=>{o*=Math.pow(p,Math.floor(e/2));i*=Math.pow(p,e%2);});return i===1?String(o):(o===1?'√'+i:o+'√'+i);}
+ for(let n=1;n<=15;n++){const m=n+15;r+='<tr><td>'+n+'</td><td>'+Math.sqrt(n).toFixed(6)+'</td><td>'+sf(n)+'</td><td>'+m+'</td><td>'+Math.sqrt(m).toFixed(6)+'</td><td>'+sf(m)+'</td></tr>';}
+ document.querySelector('#tb tbody').innerHTML=r;})();
+run();
+</script>
+</body>
+</html>
