@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>希釈計算｜○倍に薄める・濃度から原液と水の量がわかる</title>
+<meta name="description" content="「100倍に薄めて1L作る」なら原液と水が何mLかすぐわかる希釈計算。○倍・○％・ppmの濃度から原液の量、水の量に足す原液、原液と水の量から何倍かを計算。倍率×量の早見表つき。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kishaku/">
+<meta property="og:title" content="希釈計算｜○倍に薄める原液と水の量">
+<meta property="og:description" content="倍率・濃度（％・ppm）から原液と水の量。早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kishaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "希釈計算", "url": "https://mirai-type-lab.github.io/kishaku/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "「100倍に薄める」とは？", "acceptedAnswer": {"@type": "Answer", "text": "原液1に水を足して全体を100にすることです。原液10mLなら、水990mLを足して全体1000mL（1L）にします。"}}, {"@type": "Question", "name": "水1Lに原液10mLは何倍？", "acceptedAnswer": {"@type": "Answer", "text": "全体は1010mLなので正しくは101倍です。100倍と書いてある液肥などは、水1Lに原液10mLとする目安の書き方もあるので、製品の表示を見てください。"}}, {"@type": "Question", "name": "濃度から原液の量を出すには？", "acceptedAnswer": {"@type": "Answer", "text": "原液の量＝作る量×作りたい濃度÷原液の濃度 です。5％の原液から0.05％を1L作るなら、1000×0.05÷5＝10mLの原液に水を足して1Lにします。"}}, {"@type": "Question", "name": "％とppmの換算は？", "acceptedAnswer": {"@type": "Answer", "text": "1％＝10,000ppm です。0.05％は500ppm、0.02％は200ppmです。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+textarea{width:100%;min-height:110px;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px}
+.g2 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.w{width:100%}
+.err{color:#c0392b;font-size:13px}
+.tabs{grid-template-columns:repeat(2,1fr)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>希釈計算</h1>
+<p class="sub">○倍に薄める・濃度（％・ppm）から原液と水の量／保存・送信なし</p>
+<div class="card">
+<div class="tabs"><button data-m="bai" class="on">○倍に薄める</button><button data-m="noudo">濃度（％・ppm）で</button><button data-m="mizu">水の量に足す</button><button data-m="gyaku">何倍になった？</button></div>
+<div id="m-bai">
+<div class="row"><span class="k">倍率</span><input id="b1" type="number" inputmode="decimal" min="1" value="100" style="width:6em"> 倍</div>
+<div class="pre" data-for="b1"><button>2</button><button>10</button><button>50</button><button>100</button><button>500</button><button>1000</button></div>
+<div class="row"><span class="k">作る量</span><input id="v1" type="number" inputmode="decimal" min="0" value="1000" style="width:6em"> <select id="u1"><option value="1">mL</option><option value="1000">L</option></select></div>
+</div>
+<div id="m-noudo" class="hide">
+<div class="row"><span class="k">原液</span><input id="c1" type="number" inputmode="decimal" min="0" value="6" style="width:6em"> <select id="cu1"><option value="1">％</option><option value="0.0001">ppm</option></select></div>
+<div class="row"><span class="k">作りたい</span><input id="c2" type="number" inputmode="decimal" min="0" value="0.05" style="width:6em"> <select id="cu2"><option value="1">％</option><option value="0.0001">ppm</option></select></div>
+<div class="row"><span class="k">作る量</span><input id="v2" type="number" inputmode="decimal" min="0" value="1000" style="width:6em"> <select id="u2"><option value="1">mL</option><option value="1000">L</option></select></div>
+</div>
+<div id="m-mizu" class="hide">
+<div class="row"><span class="k">水の量</span><input id="w3" type="number" inputmode="decimal" min="0" value="2000" style="width:6em"> <select id="u3"><option value="1">mL</option><option value="1000">L</option></select></div>
+<div class="row"><span class="k">倍率</span><input id="b3" type="number" inputmode="decimal" min="1" value="500" style="width:6em"> 倍</div>
+</div>
+<div id="m-gyaku" class="hide">
+<div class="row"><span class="k">原液</span><input id="g1" type="number" inputmode="decimal" min="0" value="10" style="width:6em"> mL</div>
+<div class="row"><span class="k">水</span><input id="g2" type="number" inputmode="decimal" min="0" value="990" style="width:6em"> mL</div>
+<div class="row"><span class="k">原液の濃度</span><input id="g3" type="number" inputmode="decimal" min="0" placeholder="なくてよい" style="width:7em"> ％</div>
+</div>
+<div class="res" id="out"></div>
+</div>
+<h2>早見表（原液の量）</h2>
+<div class="card"><div class="tw"><table><thead><tr><th>倍率</th><th>500mL</th><th>1L</th><th>2L</th><th>10L</th></tr></thead><tbody id="tbl"></tbody></table></div>
+<p class="note">「○倍」は原液1に水を足して全体を○にする数え方。原液を入れてから水で全体の量に合わせます。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>「100倍に薄める」とは？</dt><dd>原液1に水を足して全体を100にすることです。原液10mLなら、水990mLを足して全体1000mL（1L）にします。</dd><dt>水1Lに原液10mLは何倍？</dt><dd>全体は1010mLなので正しくは101倍です。100倍と書いてある液肥などは、水1Lに原液10mLとする目安の書き方もあるので、製品の表示を見てください。</dd><dt>濃度から原液の量を出すには？</dt><dd>原液の量＝作る量×作りたい濃度÷原液の濃度 です。5％の原液から0.05％を1L作るなら、1000×0.05÷5＝10mLの原液に水を足して1Lにします。</dd><dt>％とppmの換算は？</dt><dd>1％＝10,000ppm です。0.05％は500ppm、0.02％は200ppmです。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="note">薄める倍率・使い方は製品の表示どおりにしてください。「まぜるな危険」の表示がある物どうしは混ぜないでください。ここでの計算は目安です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/keiryo/?utm_source=kishaku&amp;utm_medium=site&amp;utm_campaign=keiryo">計量換算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=kishaku&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=kishaku&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/sonae/?utm_source=kishaku&amp;utm_medium=site&amp;utm_campaign=sonae">家のそなえチェック</a><a href="https://mirai-type-lab.github.io/news/?utm_source=kishaku&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','kishaku_'+t);}catch(e){}}}
+const $=id=>document.getElementById(id);
+function num(v){v=String(v).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));const n=parseFloat(v);return isFinite(n)?n:NaN;}
+function ml(x){if(!(x>=0))return '−';if(x>=1000)return (Math.round(x)/1000).toLocaleString('ja-JP',{maximumFractionDigits:3})+' L';return (x>=100?Math.round(x):x>=10?Math.round(x*10)/10:Math.round(x*100)/100).toLocaleString('ja-JP')+' mL';}
+function spoon(x){if(!(x>0)||x>150)return '';return '（大さじ約'+(Math.round(x/15*10)/10)+'杯・小さじ約'+(Math.round(x/5*10)/10)+'杯）';}
+function bai(n){return (n>=100?Math.round(n):Math.round(n*10)/10).toLocaleString('ja-JP');}
+function pct(p){const s=p>=1?(Math.round(p*100)/100):Number(p.toPrecision(3));return s+'％（'+Math.round(p*10000).toLocaleString('ja-JP')+'ppm）';}
+let mode='bai';const E='<p class="err">数字を入れてください。</p>';
+function res(g,w,extra){return '<p>原液</p><p class="big">'+ml(g)+'</p><p>'+spoon(g)+'</p><p>水：<b>'+ml(w)+'</b>（全体 '+ml(g+w)+'）</p>'+(extra||'');}
+function calc(){let s='';
+ if(mode==='bai'){const n=num($('b1').value),V=num($('v1').value)*$('u1').value;s=(n>=1&&V>0)?res(V/n,V-V/n,'<p class="note">'+bai(n)+'倍＝原液1：水'+bai(n-1)+'</p>'):E;}
+ if(mode==='noudo'){const a=num($('c1').value)*$('cu1').value,b=num($('c2').value)*$('cu2').value,V=num($('v2').value)*$('u2').value;
+  if(!(a>0&&b>0&&V>0))s=E;else if(b>a)s='<p class="err">作りたい濃度が原液より濃いので、薄めては作れません。</p>';else s=res(V*b/a,V-V*b/a,'<p class="note">'+bai(a/b)+'倍に薄める計算です（'+pct(a)+'→'+pct(b)+'）。</p>');}
+ if(mode==='mizu'){const W=num($('w3').value)*$('u3').value,n=num($('b3').value);s=(W>0&&n>1)?res(W/(n-1),W,'<p class="note">水'+ml(W)+'に原液を足して全体を'+bai(n)+'倍にする量。水の量÷倍率（'+ml(W/n)+'）で入れると、ちょうどではなく少しだけ薄くなります。</p>'):'<p class="err">水の量と、1より大きい倍率を入れてください。</p>';}
+ if(mode==='gyaku'){const g=num($('g1').value),w=num($('g2').value),c=num($('g3').value);if(g>0&&w>=0){const n=(g+w)/g;s='<p>薄めた倍率</p><p class="big">'+bai(n)+' 倍</p><p>全体 '+ml(g+w)+'</p>'+(c>0?'<p>できた濃度：<b>'+pct(c/n)+'</b></p>':'');}else s=E;}
+ $('out').innerHTML=s;if(s!==E)ev('calc');
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['bai','noudo','mizu','gyaku'].forEach(m=>$('m-'+m).classList.toggle('hide',m!==mode));calc();ev('tab_'+mode);}));
+document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{$(b.parentNode.dataset.for).value=b.textContent;calc();}));
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));
+let t='';[2,5,10,20,50,100,200,500,1000,2000].forEach(n=>{t+='<tr><td>'+n.toLocaleString('ja-JP')+'倍</td>'+[500,1000,2000,10000].map(V=>'<td>'+ml(V/n)+'</td>').join('')+'</tr>';});$('tbl').innerHTML=t;
+const q=new URLSearchParams(location.search);if(q.get('b')){$('b1').value=q.get('b');}if(q.get('v')){$('v1').value=q.get('v');}
+calc();
+</script>
+</body>
+</html>
