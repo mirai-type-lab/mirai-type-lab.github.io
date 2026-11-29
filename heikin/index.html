@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平均・偏差値計算｜平均値・中央値・標準偏差・偏差値・加重平均</title>
+<meta name="description" content="数字を貼るだけで合計・平均値・中央値・最頻値・最大・最小・範囲・分散・標準偏差（母集団・標本）を計算。自分の点数と平均点・標準偏差から偏差値、偏差値から上位何％の目安、重みつきの加重平均も。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/heikin/">
+<meta property="og:title" content="平均・偏差値計算｜平均値・中央値・標準偏差・偏差値">
+<meta property="og:description" content="数字を貼るだけで平均・中央値・標準偏差。点数から偏差値、加重平均も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/heikin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"平均・偏差値計算","url":"https://mirai-type-lab.github.io/heikin/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"偏差値の計算式は？","acceptedAnswer":{"@type":"Answer","text":"偏差値＝50＋10×（自分の点−平均点）÷標準偏差です。平均点ちょうどなら50、平均より標準偏差1つ分高ければ60になります。"}},{"@type":"Question","name":"標準偏差の「母集団」と「標本」はどちらを使う？","acceptedAnswer":{"@type":"Answer","text":"クラス全員の点数のように全部のデータがそろっているときは母集団（nで割る）、一部のデータから全体を推しはかるときは標本（n−1で割る）を使います。テストの偏差値は母集団の標準偏差で計算するのが一般的です。"}},{"@type":"Question","name":"入れた数字は保存される？","acceptedAnswer":{"@type":"Answer","text":"計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+textarea{width:100%;min-height:110px;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px}
+.g2 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>平均・偏差値計算</h1>
+<p class="sub">数字を貼るだけで、平均・中央値・標準偏差。点数から偏差値も。</p>
+
+<div class="card">
+<div class="tabs" role="tablist">
+<button id="t1" class="on" onclick="setMode('a')">平均・標準偏差</button>
+<button id="t2" onclick="setMode('h')">偏差値</button>
+<button id="t3" onclick="setMode('w')">加重平均</button>
+</div>
+
+<div id="ma">
+<p style="font-size:13px">数字を入れてください（改行・スペース・カンマ・読点で区切り。Excelからそのまま貼れます）</p>
+<textarea id="nums" oninput="calcA()" placeholder="例：72 85 64 90 78">72 85 64 90 78 58 81 69</textarea>
+<div class="pre"><button onclick="$('nums').value='';calcA()">消す</button><button onclick="useSelf()">この平均と標準偏差で偏差値を出す</button></div>
+<div class="res"><div class="g2" id="ga"></div><p class="note">小数点以下は4けたで四捨五入して表示。</p></div>
+</div>
+
+<div id="mh" class="hide">
+<div class="row"><span class="k">自分の点</span><input id="hs" type="number" step="any" value="75" oninput="calcH()"></div>
+<div class="row"><span class="k">平均点</span><input id="hm" type="number" step="any" value="60" oninput="calcH()"></div>
+<div class="row"><span class="k">標準偏差</span><input id="hd" type="number" step="any" min="0" value="15" oninput="calcH()"></div>
+<div class="res"><p>偏差値</p><p class="big" id="hv">-</p><p id="hp"></p></div>
+<p class="note">上位何％は、点数の分かれ方が正規分布（左右対称の山の形）に近いときの目安です。実際の順位とは違うことがあります。</p>
+<h2>偏差値の早見表（正規分布の目安）</h2>
+<div class="tw"><table id="htab"><tr><th>偏差値</th><th>平均との差</th><th>上位</th></tr></table></div>
+</div>
+
+<div id="mw" class="hide">
+<p style="font-size:13px">値と重み（単位数・人数・回数など）を1行ずつ。</p>
+<div id="wrows"></div>
+<div class="pre"><button onclick="addW()">行を足す</button><button onclick="resetW()">最初に戻す</button></div>
+<div class="res"><p>加重平均</p><p class="big" id="wv">-</p><p id="wd"></p></div>
+<p class="note">例：成績の平均（点数×単位数）、何か所かの平均単価（単価×個数）、クラスごとの平均点（平均点×人数）。</p>
+</div>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>偏差値の計算式は？</dt><dd>偏差値＝50＋10×（自分の点−平均点）÷標準偏差。平均点ちょうどなら50、標準偏差1つ分高ければ60です。</dd>
+<dt>平均値と中央値はどう違う？</dt><dd>平均値は合計÷個数、中央値は小さい順に並べた真ん中の値です。とびぬけて大きい（小さい）数があると平均値はそちらに引っぱられますが、中央値は動きにくいです。</dd>
+<dt>標準偏差の「母集団」と「標本」はどちらを使う？</dt><dd>全部のデータがそろっているとき（クラス全員の点数など）は母集団（nで割る）、一部から全体を推しはかるときは標本（n−1で割る）。ExcelではSTDEV.PとSTDEV.Sに当たります。</dd>
+<dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/wariai/?utm_source=heikin&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=heikin&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=heikin&amp;utm_medium=site&amp;utm_campaign=timer">タイマー</a><a href="https://mirai-type-lab.github.io/kuji/?utm_source=heikin&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き</a><a href="https://mirai-type-lab.github.io/news/?utm_source=heikin&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／計算はこのページの中だけで行います。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','heikin_'+t);}catch(e){}}}
+const r4=x=>isFinite(x)?String(Math.round(x*10000)/10000):'-';
+let last=null,mode='a';
+function setMode(m){mode=m;[['t1','a'],['t2','h'],['t3','w']].forEach(([id,k])=>$(id).classList.toggle('on',k===m));
+ ['a','h','w'].forEach(k=>$('m'+k).classList.toggle('hide',k!==m));}
+function parse(s){
+ s=s.replace(/[０-９．－＋]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/ー|−/g,'-');
+ return s.split(/[\s,、，;；\t]+/).filter(x=>x!=='').map(Number).filter(x=>isFinite(x));
+}
+function calcA(){
+ const a=parse($('nums').value),n=a.length;
+ const cell=(k,v)=>'<div>'+k+'<b>'+v+'</b></div>';
+ if(!n){$('ga').innerHTML=cell('個数','0');last=null;return;}
+ const sum=a.reduce((x,y)=>x+y,0),mean=sum/n,s=[...a].sort((x,y)=>x-y);
+ const med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;
+ const cnt=new Map();a.forEach(x=>cnt.set(x,(cnt.get(x)||0)+1));
+ const mx=Math.max(...cnt.values());const modes=mx>1?[...cnt].filter(([k,v])=>v===mx).map(([k])=>k).sort((x,y)=>x-y):[];
+ const ss=a.reduce((x,y)=>x+(y-mean)**2,0),vp=ss/n,vs=n>1?ss/(n-1):NaN;
+ last={mean,sd:Math.sqrt(vp)};
+ $('ga').innerHTML=cell('個数',n)+cell('合計',r4(sum))+cell('平均値',r4(mean))+cell('中央値',r4(med))+
+  cell('最頻値',modes.length?modes.slice(0,5).map(r4).join('・')+(modes.length>5?'…':''):'なし')+cell('最大／最小',r4(s[n-1])+'／'+r4(s[0]))+
+  cell('範囲（最大−最小）',r4(s[n-1]-s[0]))+cell('分散（母集団）',r4(vp))+
+  cell('標準偏差（母集団）',r4(Math.sqrt(vp)))+cell('標準偏差（標本）',n>1?r4(Math.sqrt(vs)):'-');
+ ev('calc');
+}
+function useSelf(){if(!last)return;$('hm').value=r4(last.mean);$('hd').value=r4(last.sd);setMode('h');calcH();}
+function Phi(z){const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2);
+ const p=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-p:p;}
+const topP=z=>{const p=(1-Phi(z))*100;return p<0.01?'0.01％未満':p>99.99?'99.99％超':(p<1?p.toFixed(2):p.toFixed(1))+'％';};
+function calcH(){
+ const x=parseFloat($('hs').value),m=parseFloat($('hm').value),d=parseFloat($('hd').value);
+ if(!isFinite(x)||!isFinite(m)||!(d>0)){$('hv').textContent='-';$('hp').textContent='標準偏差は0より大きい数を入れてください。';return;}
+ const z=(x-m)/d;$('hv').textContent=(Math.round((50+10*z)*10)/10).toFixed(1);
+ $('hp').textContent='上位 約'+topP(z)+'（100人なら上から約'+Math.max(1,Math.round((1-Phi(z))*100))+'番目）';ev('hensa');
+}
+function tab(){let h='';for(let v=80;v>=20;v-=5){const z=(v-50)/10;h+='<tr'+(v===50?' class="hl"':'')+'><td>'+v+'</td><td>'+(z>0?'+':'')+z.toFixed(1)+'×標準偏差</td><td>'+topP(z)+'</td></tr>';}$('htab').insertAdjacentHTML('beforeend',h);}
+const W0=[[80,2],[65,4],[90,1]];
+function rowW(v,w){return '<div class="row"><span class="k">値</span><input type="number" step="any" class="wv" value="'+v+'" oninput="calcW()"><span>重み</span><input type="number" step="any" min="0" class="ww" value="'+w+'" oninput="calcW()"></div>';}
+function resetW(){$('wrows').innerHTML=W0.map(r=>rowW(r[0],r[1])).join('');calcW();}
+function addW(){$('wrows').insertAdjacentHTML('beforeend',rowW('',''));}
+function calcW(){
+ const v=[...document.querySelectorAll('.wv')].map(e=>parseFloat(e.value)),w=[...document.querySelectorAll('.ww')].map(e=>parseFloat(e.value));
+ let sw=0,sx=0,n=0;v.forEach((x,i)=>{if(isFinite(x)&&isFinite(w[i])&&w[i]>=0){sw+=w[i];sx+=x*w[i];n++;}});
+ if(sw>0){$('wv').textContent=r4(sx/sw);$('wd').textContent=n+'行・重みの合計 '+r4(sw)+'（値×重みの合計 '+r4(sx)+'）';ev('weight');}
+ else{$('wv').textContent='-';$('wd').textContent='重みを入れてください。';}
+}
+calcA();calcH();tab();resetW();
+</script>
+</body>
+</html>
