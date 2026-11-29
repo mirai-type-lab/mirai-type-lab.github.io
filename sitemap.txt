@@ -41,6 +41,7 @@ https://mirai-type-lab.github.io/iro/
 https://mirai-type-lab.github.io/menseki/
 https://mirai-type-lab.github.io/sosu/
 https://mirai-type-lab.github.io/bunsu/
+https://mirai-type-lab.github.io/hoteishiki/
 https://mirai-type-lab.github.io/news/
 https://mirai-type-lab.github.io/news/c/bousai/
 https://mirai-type-lab.github.io/news/c/chui/

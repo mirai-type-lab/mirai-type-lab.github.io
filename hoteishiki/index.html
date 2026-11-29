@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方程式を解く｜1次・2次方程式（解の公式）・連立方程式の計算機（途中式つき）</title>
+<meta name="description" content="方程式を入れるだけで解く計算機。1次方程式（移項の途中式）、2次方程式（因数分解・解の公式・判別式・平方完成と頂点、√の簡単化、実数解なしの時は虚数も）、連立方程式（2元・3元、加減法の途中式）。分数・小数・かっこOK、検算つき。送信保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hoteishiki/">
+<meta property="og:title" content="方程式を解く（1次・2次・連立、途中式つき）">
+<meta property="og:description" content="解の公式・因数分解・加減法の途中式と検算を一度に。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hoteishiki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"方程式を解く","url":"https://mirai-type-lab.github.io/hoteishiki/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"方程式を入れるだけで解く計算機。1次方程式（移項の途中式）、2次方程式（因数分解・解の公式・判別式・平方完成と頂点、√の簡単化、実数解なしの時は虚数も）、連立方程式（2元・3元、加減法の途中式）。分数・小数・かっこOK、検算つき。送信保存なし。"}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.shapes button{font-size:13px;padding:7px 2px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;color:#222;font-family:inherit}
+.shapes button.on{border-color:#2a5bd7;background:#e6efff;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15em}
+.fr span:first-child{border-bottom:2px solid currentColor}
+.fr span{padding:0 .2em}
+.keys{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.keys button{font-size:15px;min-width:2.4em;padding:5px 6px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+
+</head>
+<body>
+<div class="wrap">
+<h1>方程式を解く</h1>
+<p class="sub">1次方程式・2次方程式（解の公式）・連立方程式／途中式・検算つき</p>
+<div class="card">
+<div class="tabs"><button class="on" data-m="a">1次・2次方程式</button><button data-m="b">連立方程式</button></div>
+<div id="m-a"><div class="row"><input id="ax" value="2x^2 - 3x - 5 = 0" style="width:100%" aria-label="方程式"></div>
+<div class="keys" id="ak"><button>x</button><button>²</button><button>+</button><button>−</button><button>×</button><button>÷</button><button>/</button><button>(</button><button>)</button><button>=</button><button data-c="1">消す</button></div>
+<p class="note">例：3x+5=2x−7、2(x−3)=x/2+1、x²=5x−6、(x+1)(x−3)=5。2乗は「x²」か「x^2」。かっこ・分数・小数も使えます。文字は1つ（x 以外の文字でも可）。</p><div id="ao"></div></div>
+<div id="m-b" class="hide"><textarea id="bx" rows="3" style="width:100%;font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit" aria-label="連立方程式">2x + 3y = 12
+x - y = 1</textarea>
+<p class="note">1行に1つの式。文字が2つなら式2つ、3つなら式3つ（x・y・z など）。例：x+y+z=6 ／ 2x−y+z=3 ／ x+2y−z=2</p><div id="bo"></div></div>
+</div>
+<h2>解き方のきまり</h2>
+<div class="card tw"><table><tr><th>方程式</th><th>やり方</th></tr>
+<tr><td>1次方程式</td><td style="text-align:left;white-space:normal">x の項を左、数を右に移項（符号が変わる）して、x の係数でわる</td></tr>
+<tr><td>2次方程式 ax²+bx+c=0</td><td style="text-align:left;white-space:normal">因数分解できればそれで。できなければ解の公式 x＝(−b±√(b²−4ac))／2a</td></tr>
+<tr><td>判別式 D＝b²−4ac</td><td style="text-align:left;white-space:normal">D＞0 なら実数の解が2つ、D＝0 なら重解（1つ）、D＜0 なら実数の解なし</td></tr>
+<tr><td>連立方程式</td><td style="text-align:left;white-space:normal">加減法（式を何倍かして足し引きし1文字を消す）か代入法</td></tr></table></div>
+<h2>よく使う因数分解の公式</h2>
+<div class="card tw"><table><tr><th>公式</th><th>例</th></tr>
+<tr><td>x²+(a+b)x+ab＝(x+a)(x+b)</td><td>x²−5x+6＝(x−2)(x−3)</td></tr>
+<tr><td>x²+2ax+a²＝(x+a)²</td><td>x²+6x+9＝(x+3)²</td></tr>
+<tr><td>x²−2ax+a²＝(x−a)²</td><td>x²−4x+4＝(x−2)²</td></tr>
+<tr><td>x²−a²＝(x+a)(x−a)</td><td>x²−9＝(x+3)(x−3)</td></tr></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>解の公式とは？</dt><dd>ax²+bx+c＝0（a≠0）の解は x＝(−b±√(b²−4ac))／2a で求められます。例：2x²−3x−5＝0 は a＝2・b＝−3・c＝−5 で、√(9＋40)＝√49＝7 より x＝(3±7)／4、x＝5/2・−1。</dd><dt>b が偶数のときの解の公式は？</dt><dd>b＝2b′ のとき x＝(−b′±√(b′²−ac))／a と短くできます。答えは同じです。</dd><dt>√の中がマイナスになったら？</dt><dd>判別式 D＝b²−4ac が負なら、実数の解はありません（中学では「解なし」）。高校では虚数 i を使って (−b±√(−D) i)／2a と書きます。このページでは両方を出します。</dd><dt>連立方程式の加減法のやり方は？</dt><dd>消したい文字の係数をそろえるように式を何倍かして、足すか引くとその文字が消えます。残った1次方程式を解き、その値をもとの式に代入してもう1つの文字を求めます。</dd><dt>解が「なし」「無数」になるのは？</dt><dd>1次方程式で x が消えて 0＝5 のようになれば解なし、0＝0 になればすべての数が解です。連立方程式で2つの式が平行な直線（比が同じで右辺だけ違う）なら解なし、同じ直線なら解は無数です。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=hoteishiki&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a><a href="https://mirai-type-lab.github.io/sosu/?utm_source=hoteishiki&amp;utm_medium=site&amp;utm_campaign=sosu">素因数分解・最大公約数</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=hoteishiki&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=hoteishiki&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=hoteishiki&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値</a><a href="https://mirai-type-lab.github.io/news/?utm_source=hoteishiki&amp;utm_medium=site&amp;utm_campaign=news">ニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた式はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const ab=x=>x<0n?-x:x;
+const gcd=(a,b)=>{a=ab(a);b=ab(b);while(b){[a,b]=[b,a%b]}return a};
+const lcm=(a,b)=>a===0n||b===0n?0n:ab(a/gcd(a,b)*b);
+function R(n,d){if(d===0n)throw'0でわることはできません';if(d<0n){n=-n;d=-d}const g=gcd(n,d)||1n;return{n:n/g,d:d/g}}
+const Z=R(0n,1n),ONE=R(1n,1n);
+const add=(a,b)=>R(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>R(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>R(a.n*b.n,a.d*b.d),dvd=(a,b)=>{if(b.n===0n)throw'0でわることはできません';return R(a.n*b.d,a.d*b.n)};
+const neg=a=>R(-a.n,a.d),isz=a=>a.n===0n;
+const T=r=>(r.n<0n?'−':'')+ab(r.n)+(r.d===1n?'':'/'+r.d);
+const Tp=r=>r.n<0n?'('+T(r)+')':T(r);
+const dec=r=>{const v=Number(r.n)/Number(r.d);return r.d===1n?'':'（≒'+fx(v)+'）'};
+const fx=v=>{let s=(Math.round(v*1e6)/1e6).toString();return s.replace('-','−')};
+const SUP={2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶'};
+/* 多項式：Map key→{m:{文字:次数},c:R} */
+const mk=m=>Object.keys(m).sort().map(k=>k+m[k]).join(',');
+const pc=c=>{const p=new Map();if(!isz(c))p.set('',{m:{},c});return p};
+const pv=v=>new Map([[v+'1',{m:{[v]:1},c:ONE}]]);
+function padd(a,b,s){const p=new Map();a.forEach((t,k)=>p.set(k,{m:t.m,c:t.c}));b.forEach((t,k)=>{const o=p.get(k);const c=o?(s<0?sub(o.c,t.c):add(o.c,t.c)):(s<0?neg(t.c):t.c);if(isz(c))p.delete(k);else p.set(k,{m:t.m,c})});return p}
+function pmul(a,b){let p=new Map();a.forEach(t=>b.forEach(u=>{const m={...t.m};for(const v in u.m)m[v]=(m[v]||0)+u.m[v];p=padd(p,new Map([[mk(m),{m,c:mul(t.c,u.c)}]]),1)}));return p}
+const dg=t=>Object.values(t.m).reduce((s,x)=>s+x,0);
+const pdeg=p=>{let d=0;p.forEach(t=>d=Math.max(d,dg(t)));return d};
+const pconst=p=>p.size===0||(p.size===1&&p.has(''));
+const cget=(p,k)=>p.has(k)?p.get(k).c:Z;
+function pstr(p){if(p.size===0)return'0';const ts=[...p.values()].sort((a,b)=>dg(b)-dg(a)||mk(a.m).localeCompare(mk(b.m)));let s='';ts.forEach((t,i)=>{const c=t.c,ms=Object.keys(t.m).sort().map(v=>v+(t.m[v]>1?(SUP[t.m[v]]||'^'+t.m[v]):'')).join('');const a=R(ab(c.n),c.d);let cs=(ms&&a.n===1n&&a.d===1n)?'':(a.d===1n?a.n+'':(ms?'('+a.n+'/'+a.d+')':a.n+'/'+a.d));s+=(i===0?(c.n<0n?'−':''):(c.n<0n?' − ':' + '))+cs+ms});return s}
+function norm(s){return s.replace(/²/g,'^2').replace(/³/g,'^3').normalize('NFKC').replace(/[−ー–—]/g,'-').replace(/[×✕・]/g,'*').replace(/÷/g,'/').replace(/\s+/g,'').toLowerCase()}
+function tok(s){const o=[];let i=0;while(i<s.length){const c=s[i];if(/[\d.]/.test(c)){let j=i;while(j<s.length&&/[\d.]/.test(s[j]))j++;const v=s.slice(i,j);if(!/^(\d+(\.\d*)?|\.\d+)$/.test(v))throw'「'+v+'」は数として読めません';o.push({t:'n',v});i=j;continue}if(/[a-z]/.test(c)){o.push({t:'v',v:c});i++;continue}if('+-*/^()'.includes(c)){o.push({t:c});i++;continue}throw'「'+c+'」は使えない文字です'}return o}
+function num(v){if(v.includes('.')){const[a,b='']=v.split('.');return R(BigInt((a||'0')+b),10n**BigInt(b.length))}return R(BigInt(v),1n)}
+function parse(s){const tk=tok(s);let i=0;const pk=()=>tk[i];
+function expr(){let a=term();while(pk()&&(pk().t==='+'||pk().t==='-')){const op=tk[i++].t;a=padd(a,term(),op==='+'?1:-1)}return a}
+function term(){let a=fac();for(;;){const t=pk();if(!t)break;if(t.t==='*'){i++;a=pmul(a,fac())}else if(t.t==='/'){i++;const b=fac();if(!pconst(b))throw'文字をふくむ式でわる形には対応していません（両辺に分母をかけてから入れてください）';a=pmul(a,pc(dvd(ONE,cget(b,''))))}else if(t.t==='n'||t.t==='v'||t.t==='('){a=pmul(a,pow())}else break;if(pdeg(a)>6)throw'次数が大きすぎます'}return a}
+function fac(){const t=pk();if(t&&(t.t==='-'||t.t==='+')){i++;const f=fac();return t.t==='-'?padd(new Map(),f,-1):f}return pow()}
+function pow(){let a=atom();if(pk()&&pk().t==='^'){i++;const t=tk[i++];if(!t||t.t!=='n'||t.v.includes('.'))throw'^ のあとは整数にしてください';const n=Number(t.v);if(n>6)throw'次数が大きすぎます';let r=pc(ONE);for(let k=0;k<n;k++)r=pmul(r,a);a=r}return a}
+function atom(){const t=tk[i++];if(!t)throw'式が途中で終わっています';if(t.t==='n')return pc(num(t.v));if(t.t==='v')return pv(t.v);if(t.t==='('){const v=expr();if(!pk()||pk().t!==')')throw'かっこが閉じていません';i++;return v}throw'「'+t.t+'」の位置がおかしいです'}
+if(!tk.length)throw'式を入れてください';const v=expr();if(i<tk.length)throw'「'+(tk[i].v||tk[i].t)+'」の位置がおかしいです';return v}
+function eqn(s){const n=norm(s);const sides=n.split('=');if(sides.length>2)throw'「＝」は1つにしてください';const L=parse(sides[0]),Rt=sides.length===2?parse(sides[1]):new Map();return{L,R:Rt,P:padd(L,Rt,-1)}}
+const vars=p=>{const s=new Set();p.forEach(t=>Object.keys(t.m).forEach(v=>s.add(v)));return[...s].sort()};
+function ev(p,as){let s=Z;p.forEach(t=>{let c=t.c;for(const v in t.m)for(let k=0;k<t.m[v];k++)c=mul(c,as[v]);s=add(s,c)});return s}
+function isqrt(n){if(n<2n)return n;let x=BigInt(Math.floor(Math.sqrt(Number(n))));while(x*x>n)x--;while((x+1n)*(x+1n)<=n)x++;return x}
+function sq(n){/* n>0 BigInt → [k,m] with n=k²m */let k=1n,m=n;if(m>10n**14n)return[1n,m];for(let p=2n;p*p<=m;p++){while(m%(p*p)===0n){m/=p*p;k*=p}}return[k,m]}
+const box=(h,big)=>'<div class="res"><p class="big">'+big+'</p>'+h+'</div>';
+const st=a=>a.map(x=>'<div class="st">'+x.replace(/-/g,'−')+'</div>').join('');
+const jt=ts=>{const f=ts.filter(t=>!isz(t[0]));if(!f.length)return'0';return f.map(([c,v],i)=>{const a=R(ab(c.n),c.d);const cs=v&&a.n===1n&&a.d===1n?'':(v&&a.d!==1n?'('+T(a)+')':T(a));return(i===0?(c.n<0n?'−':''):(c.n<0n?' − ':' + '))+cs+v}).join('')};
+function A(){const o=$('ao');try{const{L,R:Rt,P}=eqn($('ax').value);let vs=vars(P);const all=vars(padd(L,Rt,1));if(all.length>1||vs.length>1)throw'文字が2つ以上あります。連立方程式のタブを使ってください';const x=vs[0]||all[0]||'x';const d=pdeg(P);const steps=['式：'+pstr(L)+' ＝ '+pstr(Rt)];
+if(d===0){const c=cget(P,'');o.innerHTML=box(st(steps.concat(['移項して整理すると '+x+' が消えて 0 ＝ '+T(neg(c))])),isz(c)?'すべての数が解（恒等式）':'解なし');return}
+if(d>2)throw x+' の'+d+'次の式になりました。このページは2次までです';
+const a2=cget(P,x+'2'),a1=cget(P,x+'1'),a0=cget(P,'');
+if(d===1){const Lx=cget(L,x+'1'),Rx=cget(Rt,x+'1'),L0=cget(L,''),R0=cget(Rt,'');const lhs=pstr(pc(sub(Lx,Rx)).size?new Map([[x+'1',{m:{[x]:1},c:sub(Lx,Rx)}]]):new Map());
+steps.push('移項：'+jt([[Lx,x],[neg(Rx),x]])+' ＝ '+jt([[R0,''],[neg(L0),'']]));steps.push(lhs+' ＝ '+T(sub(R0,L0)));const r=dvd(neg(a0),a1);if(!(a1.n===1n&&a1.d===1n))steps.push('両辺を '+Tp(a1)+' でわる：'+x+' ＝ '+T(sub(R0,L0))+' ÷ '+Tp(a1)+' ＝ '+T(r));
+const as={[x]:r};steps.push('検算：左辺 ＝ '+T(ev(L,as))+'、右辺 ＝ '+T(ev(Rt,as)));o.innerHTML=box(st(steps),x+' ＝ '+T(r)+dec(r));return}
+/* 2次 */let A2=a2,B=a1,C=a0;let den=lcm(lcm(A2.d,B.d),C.d);let a=A2.n*(den/A2.d),b=B.n*(den/B.d),c=C.n*(den/C.d);let g=gcd(gcd(a,b),c);if(a<0n)g=-g;a/=g;b/=g;c/=g;
+const Pn=new Map();[[x+'2',{[x]:2},a],[x+'1',{[x]:1},b],['',{},c]].forEach(([k,m,v])=>{if(v)Pn.set(k,{m,c:R(v,1n)})});
+steps.push('整理して右辺を 0 に：'+pstr(Pn)+' ＝ 0（a＝'+a+'、b＝'+b+'、c＝'+c+'）');const D=b*b-4n*a*c;steps.push('判別式 D ＝ b² − 4ac ＝ '+(b<0n?'('+b+')':b)+'² − 4×'+a+'×'+(c<0n?'('+c+')':c)+' ＝ '+D);
+const vx=R(-b,2n*a),vy=R(-D,4n*a);let res,big;
+if(D>=0n&&isqrt(D)**2n===D){const s=isqrt(D);const r1=R(-b+s,2n*a),r2=R(-b-s,2n*a);
+if(D===0n){steps.push('D ＝ 0 なので重解');big=x+' ＝ '+T(r1)+dec(r1)+'（重解）'}else{big=x+' ＝ '+T(r1)+dec(r1)+'、'+T(r2)+dec(r2)}
+const f=r=>{const p=new Map();p.set(x+'1',{m:{[x]:1},c:R(r.d,1n)});if(r.n)p.set('',{m:{},c:R(-r.n,1n)});return'('+pstr(p)+')'};const k=R(a,r1.d*r2.d);steps.push('因数分解：'+(k.n===1n&&k.d===1n?'':T(k))+(D===0n?f(r1)+'²':f(r1)+f(r2))+' ＝ 0');
+steps.push('解の公式：'+x+' ＝ (−('+b+') ± √'+D+') ／ (2×'+a+') ＝ ('+(-b)+' ± '+s+') ／ '+(2n*a));
+const as1={[x]:r1};steps.push('検算（'+x+'＝'+T(r1)+'）：左辺 ＝ '+T(ev(L,as1))+'、右辺 ＝ '+T(ev(Rt,as1)))}
+else{const[k,m]=sq(ab(D));let p=-b,q=k,r=2n*a;const gg=gcd(gcd(p,q),r);p/=gg;q/=gg;r/=gg;const ii=D<0n?' i':'';const rt=(q===1n?'':q)+'√'+m+ii;const top=(p===0n?'':p+' ')+'± '+rt;const ex=r===1n?(p===0n?'± '+rt:top):'('+top+') ／ '+r;
+steps.push('解の公式：'+x+' ＝ (−('+b+') ± √('+D+')) ／ (2×'+a+')'+(D<0n?' ＝ ('+(-b)+' ± √'+(-D)+' i) ／ '+(2n*a):''));if(k>1n)steps.push('√'+ab(D)+' ＝ '+k+'√'+m+'（'+k+'² をくくり出す）');
+if(D<0n){steps.push('D ＜ 0 なので、実数の解はありません（中学の範囲では「解なし」）。高校の範囲では虚数 i を使って上のように書けます。');big='実数の解なし<br><span style="font-size:18px">'+x+' ＝ '+ex.replace(/-/g,'−')+'</span>'}
+else{const sv=Math.sqrt(Number(D));big=x+' ＝ '+ex.replace(/-/g,'−')+'<br><span style="font-size:16px">≒ '+fx((-Number(b)+sv)/(2*Number(a)))+'、'+fx((-Number(b)-sv)/(2*Number(a)))+'</span>'}}
+steps.push('グラフ y＝'+pstr(Pn)+' の頂点：('+T(vx)+', '+T(vy)+')、平方完成：y ＝ '+(a===1n?'':a===-1n?'−':a)+(isz(vx)?x+'²':'('+x+(vx.n<0n?' + '+T(neg(vx)):' − '+T(vx))+')²')+(isz(vy)?'':vy.n<0n?' − '+T(neg(vy)):' + '+T(vy)));
+o.innerHTML=box(st(steps),big)}catch(e){o.innerHTML='<p class="err">'+e+'</p>'}}
+function B(){const o=$('bo');try{const lines=$('bx').value.split(/\n|;|；/).map(s=>s.trim()).filter(Boolean);if(!lines.length)throw'式を入れてください';const E=lines.map(eqn);const vs=[...new Set(E.flatMap(e=>vars(e.P)))].sort();if(vs.length<2)throw'文字が1つです。1次・2次方程式のタブを使ってください';if(vs.length>3)throw'文字は3つまでです';if(E.length!==vs.length)throw'文字が'+vs.length+'つなので、式も'+vs.length+'つ入れてください（今は'+E.length+'つ）';
+E.forEach((e,i)=>{if(pdeg(e.P)>1)throw(i+1)+'つめの式が1次式ではありません'});const n=vs.length;
+/* 整数係数に整える */const rows=E.map(e=>{const co=vs.map(v=>cget(e.P,v+'1'));const rhs=neg(cget(e.P,''));let den=1n;co.concat([rhs]).forEach(r=>den=lcm(den,r.d)||den);let ints=co.concat([rhs]).map(r=>r.n*(den/r.d));let g=0n;ints.forEach(t=>g=gcd(g,t));if(g>1n)ints=ints.map(t=>t/g);return ints});
+const lab=['①','②','③'];const es=r=>{const p=new Map();vs.forEach((v,j)=>{if(r[j])p.set(v+'1',{m:{[v]:1},c:R(r[j],1n)})});return pstr(p)+' ＝ '+(r[n]<0n?'−'+(-r[n]):r[n])};
+const steps=rows.map((r,i)=>'整理 '+lab[i]+'：'+es(r));
+/* ガウスの消去法（分数） */const M=rows.map(r=>r.map(t=>R(t,1n)));let rk=0;const piv=[];for(let c=0;c<n&&rk<n;c++){let p=-1;for(let r=rk;r<n;r++)if(!isz(M[r][c])){p=r;break}if(p<0)continue;[M[rk],M[p]]=[M[p],M[rk]];const pv0=M[rk][c];M[rk]=M[rk].map(t=>dvd(t,pv0));for(let r=0;r<n;r++)if(r!==rk&&!isz(M[r][c])){const f=M[r][c];M[r]=M[r].map((t,j)=>sub(t,mul(f,M[rk][j])))}piv.push(c);rk++}
+if(rk<n){let bad=false;for(let r=rk;r<n;r++)if(!isz(M[r][n]))bad=true;o.innerHTML=box(st(steps.concat([bad?'式どうしが矛盾します（例：平行な2直線）':'式が実質同じなので、文字の値が1つに決まりません'])),bad?'解なし':'解は無数（不定）');return}
+const sol={};piv.forEach((c,r)=>sol[vs[c]]=M[r][n]);
+if(n===2){const[[a1,b1,c1],[a2,b2,c2]]=rows;const[x,y]=vs;if(b1!==0n&&b2!==0n){const l=lcm(b1,b2),m1=l/ab(b1),m2=m1*b1/b2;const k=a1*m1-a2*m2;steps.push(lab[0]+(m1===1n?'':'×'+m1)+(m2<0n?' ＋ ':' − ')+lab[1]+(ab(m2)===1n?'':'×'+ab(m2))+' で '+y+' を消す：'+jt([[R(k,1n),x]])+' ＝ '+(c1*m1-c2*m2));steps.push(x+' ＝ '+T(sol[x]))}else{steps.push((b1===0n?lab[0]:lab[1])+' から '+x+' ＝ '+T(sol[x]))}
+const[ua,ub,uc,ul]=b1!==0n?[a1,b1,c1,lab[0]]:[a2,b2,c2,lab[1]];steps.push(x+' ＝ '+T(sol[x])+' を '+ul+' に代入：'+jt([[R(ub,1n),y]])+' ＝ '+uc+' − '+(ua<0n?'('+ua+')':ua)+'×'+Tp(sol[x])+' → '+y+' ＝ '+T(sol[y]))}
+else steps.push('消去法（ある文字の係数をそろえて足し引きし、文字を1つずつ消す）で解きました');
+E.forEach((e,i)=>steps.push('検算 '+lab[i]+'：左辺 ＝ '+T(ev(e.L,sol))+'、右辺 ＝ '+T(ev(e.R,sol))));
+o.innerHTML=box(st(steps),vs.map(v=>v+' ＝ '+T(sol[v])+dec(sol[v])).join('<br>'))}catch(e){o.innerHTML='<p class="err">'+e+'</p>'}}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['a','b'].forEach(m=>$('m-'+m).classList.toggle('hide',m!==b.dataset.m))});
+$('ak').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=$('ax');if(b.dataset.c){x.value='';x.focus();A();return}const t=b.textContent==='−'?'-':b.textContent;const p=x.selectionStart??x.value.length;x.value=x.value.slice(0,p)+(/^[x²/()]$/.test(t)?t:' '+t+' ')+x.value.slice(x.selectionEnd??p);x.focus();A()});
+$('ax').oninput=A;$('bx').oninput=B;A();B();
+</script>
+</body>
+</html>
