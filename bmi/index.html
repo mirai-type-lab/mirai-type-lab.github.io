@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI計算｜身長と体重でBMI・標準体重・普通体重の範囲がわかる</title>
+<meta name="description" content="身長と体重を入れるとBMIと判定（日本肥満学会の基準）、標準体重（BMI22）、普通体重の範囲、年齢別の目標BMIの範囲までの差が出ます。目標のBMIから体重、身長別の早見表も。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bmi/">
+<meta property="og:title" content="BMI計算｜BMI・標準体重・普通体重の範囲">
+<meta property="og:description" content="身長と体重を入れるだけ。BMIと判定、標準体重、年齢別の目標の範囲まで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bmi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "BMI計算", "url": "https://mirai-type-lab.github.io/bmi/", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "BMIの計算式は？", "acceptedAnswer": {"@type": "Answer", "text": "BMI＝体重(kg)÷身長(m)÷身長(m)です。身長170cm・体重65kgなら 65÷1.7÷1.7＝22.5 になります。"}}, {"@type": "Question", "name": "BMIの判定の目安は？", "acceptedAnswer": {"@type": "Answer", "text": "日本肥満学会の基準では、18.5未満が低体重（やせ）、18.5以上25未満が普通体重、25以上が肥満（25〜30未満が1度、30〜35未満が2度、35〜40未満が3度、40以上が4度）です。"}}, {"@type": "Question", "name": "標準体重（適正体重）とは？", "acceptedAnswer": {"@type": "Answer", "text": "BMIが22になる体重で、身長(m)×身長(m)×22で求めます。身長160cmなら約56.3kgです。"}}, {"@type": "Question", "name": "年齢で目安は変わる？", "acceptedAnswer": {"@type": "Answer", "text": "厚生労働省の「日本人の食事摂取基準」では、目標とするBMIの範囲を18〜49歳 18.5〜24.9、50〜64歳 20.0〜24.9、65歳以上 21.5〜24.9としています。"}}, {"@type": "Question", "name": "子どもにも使える？", "acceptedAnswer": {"@type": "Answer", "text": "このページの判定は18歳以上の大人向けです。子どもは成長に合わせた別の物差し（肥満度・成長曲線）を使います。"}}, {"@type": "Question", "name": "入れた身長や体重は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+textarea{width:100%;min-height:110px;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px}
+.g2 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.w{width:100%}
+.err{color:#c0392b;font-size:13px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>BMI計算</h1>
+<p class="sub">身長と体重を入れるだけ／18歳以上の大人向け／保存・送信なし</p>
+<div class="card">
+<div class="row"><span class="k">身長</span><input id="h" type="number" inputmode="decimal" step="0.1" min="100" max="250" placeholder="165" style="width:6em"> cm</div>
+<div class="row"><span class="k">体重</span><input id="w" type="number" inputmode="decimal" step="0.1" min="20" max="300" placeholder="60" style="width:6em"> kg</div>
+<div class="row"><span class="k">年齢</span><select id="a"><option value="">選ばない</option><option value="1">18〜49歳</option><option value="2">50〜64歳</option><option value="3">65歳以上</option></select></div>
+<div class="res" id="out"><p>身長と体重を入れてください。</p></div>
+</div>
+<h2>目標のBMIから体重を出す</h2>
+<div class="card">
+<div class="row"><span class="k">BMI</span><input id="tb" type="number" inputmode="decimal" step="0.1" value="22" style="width:5em"> にすると</div>
+<div class="res" id="out2"><p>上で身長を入れると出ます。</p></div>
+</div>
+<h2>早見表（この身長のとき）</h2>
+<div class="card tw"><table><thead><tr><th>BMI</th><th>体重</th><th>判定</th></tr></thead><tbody id="tbl"><tr><td colspan="3">身長を入れると出ます。</td></tr></tbody></table></div>
+<h2>判定の目安（日本肥満学会）</h2>
+<div class="card tw"><table><thead><tr><th>BMI</th><th>判定</th></tr></thead><tbody>
+<tr><td>18.5未満</td><td>低体重（やせ）</td></tr><tr><td>18.5以上25未満</td><td>普通体重</td></tr><tr><td>25以上30未満</td><td>肥満（1度）</td></tr><tr><td>30以上35未満</td><td>肥満（2度）</td></tr><tr><td>35以上40未満</td><td>肥満（3度）</td></tr><tr><td>40以上</td><td>肥満（4度）</td></tr></tbody></table>
+<p class="note">年齢別の目標とするBMIの範囲（厚生労働省「日本人の食事摂取基準」）：18〜49歳 18.5〜24.9、50〜64歳 20.0〜24.9、65歳以上 21.5〜24.9。</p>
+<p class="note">BMIは体格の目安で、筋肉の量や体の状態までは分かりません。体のことが気になるときは、健診の結果や医師・保健師に相談してください。出どころ：<a href="https://kennet.mhlw.go.jp/information/information/metabolic/bmi_check.html" rel="noopener">健康づくりサポートネット（厚生労働省）</a></p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>BMIの計算式は？</dt><dd>BMI＝体重(kg)÷身長(m)÷身長(m)です。身長170cm・体重65kgなら 65÷1.7÷1.7＝22.5 になります。</dd><dt>BMIの判定の目安は？</dt><dd>日本肥満学会の基準では、18.5未満が低体重（やせ）、18.5以上25未満が普通体重、25以上が肥満（25〜30未満が1度、30〜35未満が2度、35〜40未満が3度、40以上が4度）です。</dd><dt>標準体重（適正体重）とは？</dt><dd>BMIが22になる体重で、身長(m)×身長(m)×22で求めます。身長160cmなら約56.3kgです。</dd><dt>年齢で目安は変わる？</dt><dd>厚生労働省の「日本人の食事摂取基準」では、目標とするBMIの範囲を18〜49歳 18.5〜24.9、50〜64歳 20.0〜24.9、65歳以上 21.5〜24.9としています。</dd><dt>子どもにも使える？</dt><dd>このページの判定は18歳以上の大人向けです。子どもは成長に合わせた別の物差し（肥満度・成長曲線）を使います。</dd><dt>入れた身長や体重は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<h2>ほかの便利ツール</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/pace/?utm_source=bmi&amp;utm_medium=site&amp;utm_campaign=pace">ペース計算</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=bmi&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢早見表</a><a href="https://mirai-type-lab.github.io/keiryo/?utm_source=bmi&amp;utm_medium=site&amp;utm_campaign=keiryo">計量換算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=bmi&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=bmi&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=bmi&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','bmi_'+t);}catch(e){}}}
+const $=id=>document.getElementById(id);
+const R={'1':[18.5,24.9,'18〜49歳'],'2':[20.0,24.9,'50〜64歳'],'3':[21.5,24.9,'65歳以上']};
+function num(v){v=String(v).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));const n=parseFloat(v);return isFinite(n)?n:NaN;}
+function judge(b){return b<18.5?'低体重（やせ）':b<25?'普通体重':b<30?'肥満（1度）':b<35?'肥満（2度）':b<40?'肥満（3度）':'肥満（4度）';}
+function f1(x){return (Math.round(x*10)/10).toFixed(1);}
+function calc(){
+ const h=num($('h').value),w=num($('w').value),a=$('a').value,m=h/100;
+ const okH=h>=100&&h<=250,okW=w>=20&&w<=300;
+ if(okH){
+  const t=num($('tb').value);
+  $('out2').innerHTML=(t>=10&&t<=60)?'<p>身長'+f1(h)+'cmでBMI'+f1(t)+'になる体重は</p><p class="big">'+f1(t*m*m)+' kg</p>':'<p class="err">BMIは10〜60の間で入れてください。</p>';
+  let r='';for(let b=17;b<=32;b+=1){const bw=b*m*m;r+='<tr'+(okW&&Math.floor(w/m/m)===b?' class="hl"':'')+'><td>'+b+'.0</td><td>'+f1(bw)+' kg</td><td>'+judge(b)+'</td></tr>';}
+  $('tbl').innerHTML=r;
+ }
+ if(!okH||!okW){$('out').innerHTML='<p>'+((($('h').value&&!okH)||($('w').value&&!okW))?'<span class="err">身長は100〜250cm、体重は20〜300kgで入れてください。</span>':'身長と体重を入れてください。')+'</p>';return;}
+ const b=w/m/m,std=22*m*m,lo=18.5*m*m,hi=25*m*m;
+ let s='<p>BMI</p><p class="big">'+f1(b)+'</p><p><b>'+judge(b)+'</b>（日本肥満学会の基準）</p>';
+ s+='<p>標準体重（BMI22）：<b>'+f1(std)+' kg</b>（今と'+(w>=std?'＋':'−')+f1(Math.abs(w-std))+' kg）</p>';
+ s+='<p>普通体重の範囲（BMI18.5〜25未満）：'+f1(lo)+'〜'+f1(hi-0.05)+' kg</p>';
+ if(R[a]){const [l,u,n]=R[a],L=l*m*m,U=u*m*m;s+='<p>'+n+'の目標とするBMI '+l.toFixed(1)+'〜'+u.toFixed(1)+'：'+f1(L)+'〜'+f1(U)+' kg'+(b<l?'（あと＋'+f1(L-w)+' kgで範囲内）':b>u?'（あと−'+f1(w-U)+' kgで範囲内）':'（範囲内）')+'</p>';}
+ $('out').innerHTML=s;ev('calc');
+}
+['h','w','a','tb'].forEach(i=>$(i).addEventListener('input',calc));
+const q=new URLSearchParams(location.search);if(q.get('h'))$('h').value=q.get('h');if(q.get('w'))$('w').value=q.get('w');calc();
+</script>
+</body>
+</html>
