@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>複利計算｜積立の将来いくら・目標まで毎月いくら・72の法則</title>
+<meta name="description" content="はじめの額・毎月の積立・年利・年数から、複利で増えたあとの金額と元本・増えた分を年ごとの表で。目標額から毎月いくら積み立てればいいか、何％で増えたか（年利の逆算）、単利とのちがい、72の法則の早見表。税・手数料なしの目安。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/fukuri/">
+<meta property="og:title" content="複利計算｜積立の将来いくら・目標まで毎月いくら">
+<meta property="og:description" content="毎月の積立と年利から何年後にいくら、目標から毎月いくら、72の法則。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/fukuri/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "複利計算", "url": "https://mirai-type-lab.github.io/fukuri/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "複利と単利のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "単利はもとのお金にだけ利息がつきます。複利はついた利息にもまた利息がつくので、年数が長いほど差が大きくなります。100万円を年3%で20年なら、単利は160万円、年1回の複利は約180.6万円です。"}}, {"@type": "Question", "name": "毎月積み立てると何年でいくら？", "acceptedAnswer": {"@type": "Answer", "text": "毎月の額・年利・年数を入れると、このページが月ごとに積み上げて計算します。毎月3万円を年3%（年1回の複利と同じ増え方）で20年なら、元本720万円に対して約981万円です。"}}, {"@type": "Question", "name": "72の法則とは？", "acceptedAnswer": {"@type": "Answer", "text": "72を年利（％）で割ると、お金が2倍になるまでのおよその年数になります。年6%なら72÷6＝約12年。下の表に正しい年数とくらべて載せています。"}}, {"@type": "Question", "name": "税金や手数料は入っている？", "acceptedAnswer": {"@type": "Answer", "text": "入っていません。利息・運用益にかかる税金（約20%）や手数料は引く前の、計算上の目安です。運用の利回りは毎年同じとは限らず、元本が減ることもあります。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+textarea{width:100%;min-height:110px;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px}
+.g2 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.w{width:100%}
+.err{color:#c0392b;font-size:13px}
+.tabs{grid-template-columns:repeat(3,1fr)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>複利計算</h1>
+<p class="sub">積立の将来いくら・目標まで毎月いくら・年利の逆算／保存・送信なし</p>
+<div class="card">
+<div class="tabs"><button data-m="fv" class="on">何年後にいくら</button><button data-m="pmt">目標まで毎月</button><button data-m="rate">何％で増えた</button></div>
+<div id="m-fv">
+<div class="row"><span class="k">はじめ</span><input id="p0" type="number" inputmode="decimal" value="0" style="width:8em">円</div>
+<div class="row"><span class="k">毎月</span><input id="c0" type="number" inputmode="decimal" value="30000" style="width:8em">円</div>
+<div class="pre" id="cpre"><button data-v="10000">1万</button><button data-v="30000">3万</button><button data-v="50000">5万</button><button data-v="100000">10万</button></div>
+<div class="row"><span class="k">年利</span><input id="r0" type="number" inputmode="decimal" value="3" step="0.1" style="width:5em">％ <span class="k">年数</span><input id="y0" type="number" inputmode="numeric" value="20" style="width:4em">年</div>
+</div>
+<div id="m-pmt" class="hide">
+<div class="row"><span class="k">目標</span><input id="g1" type="number" inputmode="decimal" value="10000000" style="width:9em">円</div>
+<div class="pre" id="gpre"><button data-v="1000000">100万</button><button data-v="3000000">300万</button><button data-v="5000000">500万</button><button data-v="10000000">1000万</button><button data-v="20000000">2000万</button></div>
+<div class="row"><span class="k">はじめ</span><input id="p1" type="number" inputmode="decimal" value="0" style="width:8em">円</div>
+<div class="row"><span class="k">年利</span><input id="r1" type="number" inputmode="decimal" value="3" step="0.1" style="width:5em">％ <span class="k">年数</span><input id="y1" type="number" inputmode="numeric" value="20" style="width:4em">年</div>
+</div>
+<div id="m-rate" class="hide">
+<div class="row"><span class="k">前</span><input id="a2" type="number" inputmode="decimal" value="1000000" style="width:9em">円</div>
+<div class="row"><span class="k">後</span><input id="b2" type="number" inputmode="decimal" value="1500000" style="width:9em">円</div>
+<div class="row"><span class="k">年数</span><input id="y2" type="number" inputmode="decimal" value="10" style="width:4em">年</div>
+</div>
+<div class="row"><span class="k">増え方</span><select id="cm"><option value="y">年1回の複利（年利どおりに増える）</option><option value="m">毎月の複利（年利÷12を毎月）</option></select></div>
+<div class="res" id="out"></div>
+<p class="note">税金（利息・運用益に約20%）・手数料・物価の上がり分は入れていない、計算上の目安です。運用の利回りは毎年同じとは限らず、元本が減ることもあります。特定の商品をすすめるものではありません。積立は毎月の終わりに入れる計算です。</p>
+</div>
+<h2>72の法則（お金が2倍になる年数）</h2>
+<div class="card"><div class="tw"><table><thead><tr><th>年利</th><th>72÷年利</th><th>正しい年数（年1回の複利）</th></tr></thead><tbody id="t72"></tbody></table></div></div>
+<h2>毎月の積立の早見表（年1回の複利で増える場合）</h2>
+<div class="card"><div class="tw"><table id="tq"></table></div><p class="note">毎月1万円を積み立てたときの金額（円）。3万円なら3倍してください。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>複利と単利のちがいは？</dt><dd>単利はもとのお金にだけ利息がつきます。複利はついた利息にもまた利息がつくので、年数が長いほど差が大きくなります。100万円を年3%で20年なら、単利は160万円、年1回の複利は約180.6万円です。</dd><dt>毎月積み立てると何年でいくら？</dt><dd>毎月の額・年利・年数を入れると、このページが月ごとに積み上げて計算します。毎月3万円を年3%（年1回の複利と同じ増え方）で20年なら、元本720万円に対して約981万円です。</dd><dt>72の法則とは？</dt><dd>72を年利（％）で割ると、お金が2倍になるまでのおよその年数になります。年6%なら72÷6＝約12年。下の表に正しい年数とくらべて載せています。</dd><dt>税金や手数料は入っている？</dt><dd>入っていません。利息・運用益にかかる税金（約20%）や手数料は引く前の、計算上の目安です。運用の利回りは毎年同じとは限らず、元本が減ることもあります。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/chokin/?utm_source=fukuri&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=fukuri&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=fukuri&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/jikyu/?utm_source=fukuri&amp;utm_medium=site&amp;utm_campaign=jikyu">時給・月給・年収の換算</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=fukuri&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=fukuri&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/shindan/money/?utm_source=fukuri&amp;utm_medium=site&amp;utm_campaign=money">お金のクセ診断</a><a href="https://mirai-type-lab.github.io/news/?utm_source=fukuri&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','fukuri_'+t);}catch(e){}}}
+const $=id=>document.getElementById(id);
+function n(id){const v=parseFloat(String($(id).value).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)));return v;}
+function yen(x){if(!isFinite(x))return '−';return Math.round(x).toLocaleString('ja-JP')+'円';}
+function man(x){if(!isFinite(x))return '';return Math.abs(x)>=10000?'（約'+(x/10000).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円）':'';}
+function mi(R){return $('cm').value==='m'?R/12:Math.pow(1+R,1/12)-1;}
+function fv(P,C,i,m){const g=Math.pow(1+i,m);return P*g+(i?C*(g-1)/i:C*m);}
+let mode='fv';
+function calc(){let s='';
+ if(mode==='fv'){const P=n('p0')||0,C=n('c0')||0,R=n('r0')/100,Y=n('y0');
+  if(!(Y>0&&Y<=100)||!isFinite(R)||R<=-1||P<0||C<0)s='<p class="err">年数（1〜100）・年利・金額を入れてください。</p>';
+  else{const i=mi(R),M=Math.round(Y*12);const F=fv(P,C,i,M);const prin=P+C*M;
+   let rows='';for(let y=1;y<=Math.ceil(Y);y++){const m=Math.min(y*12,M);const f=fv(P,C,i,m),p=P+C*m;if(y<=10||y%5===0||y===Math.ceil(Y))rows+='<tr'+(m===M?' class="hl"':'')+'><td>'+(m/12)+'年後</td><td>'+yen(p)+'</td><td>'+yen(f-p)+'</td><td>'+yen(f)+'</td></tr>';}
+   const simple=P*(1+R*Y)+C*M+C*R/12*M*(M-1)/2;
+   s='<p>'+Y+'年後</p><p class="big">'+yen(F)+'</p><p>'+man(F)+'</p><div class="g2"><div>元本（入れたお金）<b>'+yen(prin)+'</b></div><div>増えた分<b>'+yen(F-prin)+'</b></div></div><p class="note">単利（利息に利息がつかない）なら約'+yen(simple)+'。複利との差 '+yen(F-simple)+'。</p><div class="tw"><table><thead><tr><th>時期</th><th>元本</th><th>増えた分</th><th>合計</th></tr></thead><tbody>'+rows+'</tbody></table></div>';ev('fv');}}
+ if(mode==='pmt'){const G=n('g1'),P=n('p1')||0,R=n('r1')/100,Y=n('y1');
+  if(!(G>0)||!(Y>0&&Y<=100)||!isFinite(R)||R<=-1||P<0)s='<p class="err">目標・年数（1〜100）・年利を入れてください。</p>';
+  else{const i=mi(R),M=Math.round(Y*12);const g=Math.pow(1+i,M);const need=G-P*g;
+   if(need<=0)s='<p>はじめの額だけで、'+Y+'年後に約'+yen(P*g)+'になり目標に届きます（積立なし）。</p>';
+   else{const C=i?need*i/(g-1):need/M;s='<p>毎月の積立</p><p class="big">'+yen(Math.ceil(C))+'</p><p>1年あたり '+yen(C*12)+'・1日あたり 約'+yen(C*12/365)+'</p><div class="g2"><div>入れるお金の合計<b>'+yen(P+C*M)+'</b></div><div>増える分<b>'+yen(G-P-C*M)+'</b></div></div><p class="note">年利0%なら毎月 '+yen(Math.ceil(Math.max(0,G-P)/M))+' 必要です。</p>';}ev('pmt');}}
+ if(mode==='rate'){const A=n('a2'),B=n('b2'),Y=n('y2');
+  if(!(A>0&&B>0&&Y>0))s='<p class="err">前と後の金額、年数を入れてください。</p>';
+  else{const R=Math.pow(B/A,1/Y)-1;const Rm=(Math.pow(B/A,1/(Y*12))-1)*12;const sel=$('cm').value==='m'?Rm:R;
+   s='<p>1年あたりの増え方（年利）</p><p class="big">'+(sel*100).toLocaleString('ja-JP',{maximumFractionDigits:2})+'％</p><p>全体で '+((B/A-1)*100).toLocaleString('ja-JP',{maximumFractionDigits:2})+'％ '+(B>=A?'増えた':'減った')+'（'+(B/A).toLocaleString('ja-JP',{maximumFractionDigits:3})+'倍）</p><p class="note">'+($('cm').value==='m'?'毎月の複利で見た年利です。年1回の複利なら '+(R*100).toFixed(2)+'％。':'途中で足したお金が無い場合の年平均の増え方（年率）です。')+'</p>';ev('rate');}}
+ $('out').innerHTML=s;
+}
+function tables(){let t='';[0.5,1,2,3,4,5,6,7,8,10,12].forEach(r=>{t+='<tr><td>'+r+'％</td><td>約'+(72/r).toFixed(1)+'年</td><td>'+(Math.log(2)/Math.log(1+r/100)).toFixed(1)+'年</td></tr>';});$('t72').innerHTML=t;
+ const rs=[0,1,3,5],ys=[5,10,15,20,30];let h='<thead><tr><th>年数</th>'+rs.map(r=>'<th>年'+r+'％</th>').join('')+'</tr></thead><tbody>';ys.forEach(y=>{h+='<tr><td>'+y+'年</td>'+rs.map(r=>'<td>'+Math.round(fv(0,10000,Math.pow(1+r/100,1/12)-1,y*12)).toLocaleString('ja-JP')+'</td>').join('')+'</tr>';});$('tq').innerHTML=h+'</tbody>';}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['fv','pmt','rate'].forEach(m=>$('m-'+m).classList.toggle('hide',m!==mode));calc();ev('tab_'+mode);}));
+document.querySelectorAll('#cpre button').forEach(b=>b.addEventListener('click',()=>{$('c0').value=b.dataset.v;calc();}));
+document.querySelectorAll('#gpre button').forEach(b=>b.addEventListener('click',()=>{$('g1').value=b.dataset.v;calc();}));
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));
+tables();calc();
+</script>
+</body>
+</html>
