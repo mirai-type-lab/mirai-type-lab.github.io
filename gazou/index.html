@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>画像縮小・圧縮｜写真のサイズ変更・○KB以下に・JPEG/PNG/WebP変換</title>
+<meta name="description" content="写真や画像を選ぶだけで、ピクセル数の縮小（長い辺1920・1080pxなど）、容量を○KB以下に圧縮、JPEG・PNG・WebPの変換。何枚でも一度に。位置情報（Exif）も消えます。画像は送信・保存しません。無料。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/gazou/">
+<meta property="og:title" content="画像縮小・圧縮｜サイズ変更・○KB以下に">
+<meta property="og:description" content="選ぶだけで写真を小さく・軽く。○KB以下、JPEG/PNG/WebP変換、位置情報も消える。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/gazou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "画像縮小・圧縮", "url": "https://mirai-type-lab.github.io/gazou/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "画像は送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "送信しません。縮小・圧縮・変換はすべてお使いの端末のブラウザの中で行い、画像はどこにも保存されません。"}}, {"@type": "Question", "name": "位置情報（Exif）は消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "このページで作り直した画像には、撮影場所（GPS）・撮影日時・機種などのExif情報は入りません。SNSやフリマに載せる前に位置情報を消したいときにも使えます。"}}, {"@type": "Question", "name": "○KB以下にするには？", "acceptedAnswer": {"@type": "Answer", "text": "「容量を○KB以下に」を選ぶと、画質を自動で下げながら指定の容量に収まる一番きれいな画質を探します。収まらないときは、長い辺のピクセル数も小さくしてください。"}}, {"@type": "Question", "name": "JPEG・PNG・WebPのどれにすればいい？", "acceptedAnswer": {"@type": "Answer", "text": "写真はJPEGかWebPが軽くなります。WebPは同じ画質でJPEGより小さくなりやすい形式です。文字や図・透明な部分がある画像はPNGが向いています（PNGは画質の指定がききません）。"}}, {"@type": "Question", "name": "iPhoneのHEIC写真は使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "ブラウザがHEICを読めるとき（iPhoneのSafariなど）は使えます。読めないときは、iPhoneの設定で「互換性優先」にして撮るか、写真アプリから共有するときにJPEGで書き出してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+textarea{width:100%;min-height:110px;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px}
+.g2 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.w{width:100%}
+.err{color:#c0392b;font-size:13px}
+
+.drop{display:block;border:2px dashed #b9c4d8;border-radius:10px;padding:22px 10px;text-align:center;background:#fbfcff;cursor:pointer;font-size:14px;color:#555}
+.drop.over{background:#e6efff;border-color:#2a5bd7}
+.items{display:grid;gap:10px;margin-top:12px}
+.it{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e3e7ef;border-radius:8px;padding:8px}
+.it img{width:72px;height:72px;object-fit:cover;border-radius:6px;background:#eee;flex:none}
+.it .m{flex:1;font-size:12px;min-width:0;word-break:break-all}
+.it .m b{font-size:14px}
+.it a.dl{flex:none;padding:8px 10px;border-radius:6px;background:#2a5bd7;color:#fff;text-decoration:none;font-size:13px}
+.dn{color:#1a7f37;font-weight:700}
+input[type=range]{width:10em}
+.btn{font-size:14px;padding:9px 14px;border:0;border-radius:6px;background:#222;color:#fff;cursor:pointer;font-family:inherit}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>画像縮小・圧縮</h1>
+<p class="sub">写真を選ぶだけで、小さく・軽く。画像は送信しません（端末の中だけで処理）</p>
+<div class="card">
+<label class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple hidden>ここを押して画像を選ぶ<br>（パソコンはドラッグでも・何枚でも）</label>
+<div class="row" style="margin-top:12px"><span class="k">大きさ</span><select id="mode"><option value="long">長い辺を○pxに</option><option value="pct">○％に</option><option value="w">幅を○pxに</option><option value="none">そのまま</option></select><input type="number" id="size" value="1920" min="1"><span id="unit">px</span></div>
+<div class="pre" id="pre"><button data-v="3840">3840</button><button data-v="1920">1920</button><button data-v="1280">1280</button><button data-v="1080">1080</button><button data-v="800">800</button><button data-v="640">640</button><button data-v="320">320</button></div>
+<div class="row"><span class="k">形式</span><select id="fmt"><option value="image/jpeg">JPEG（写真）</option><option value="image/webp">WebP（いちばん軽い）</option><option value="image/png">PNG（図・透明）</option></select></div>
+<div class="row"><span class="k">容量</span><select id="qm"><option value="q">画質で決める</option><option value="kb">容量を○KB以下に</option></select><span id="qbox"><input type="range" id="q" min="10" max="100" value="82"> <span id="qv">82</span></span><span id="kbbox" class="hide"><input type="number" id="kb" value="500" min="10">KB以下</span></div>
+<div class="pre hide" id="kbpre"><button data-v="100">100KB</button><button data-v="200">200KB</button><button data-v="500">500KB</button><button data-v="1000">1MB</button><button data-v="2000">2MB</button><button data-v="3000">3MB</button></div>
+<div class="row"><span class="k">背景</span><label><input type="checkbox" id="white"> 透明な部分を白に（JPEGは常に白）</label></div>
+<p class="err" id="err"></p>
+<div class="res" id="sum"><p>画像を選ぶと、ここに合計が出ます。</p></div>
+<div class="items" id="items"></div>
+<p style="margin-top:10px"><button class="btn hide" id="all">まとめて保存</button></p>
+<p class="note">設定を変えると、選んだ画像がすべて作り直されます。元の画像より大きくはしません（○％・○pxが元より大きいときは元の大きさのまま）。</p>
+</div>
+
+<h2>よく使う大きさの目安</h2>
+<div class="card tw"><table>
+<tr><th>使い道</th><th>長い辺の目安</th></tr>
+<tr><td>ブログ・ホームページの写真</td><td>1200〜1920px</td></tr>
+<tr><td>Instagramの投稿（正方形・縦長）</td><td>幅1080px</td></tr>
+<tr><td>X（旧Twitter）の画像</td><td>1200〜2048px</td></tr>
+<tr><td>メールに付ける写真</td><td>1280px前後</td></tr>
+<tr><td>フリマ・オークションの出品</td><td>1080〜1280px</td></tr>
+<tr><td>プロフィールのアイコン</td><td>400〜640px</td></tr>
+</table><p class="note">目安です。載せる先のサービスが決めた大きさ・容量の上限があるときは、そちらに合わせてください。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq card"><dt>画像は送信されますか？</dt><dd>送信しません。縮小・圧縮・変換はすべてお使いの端末のブラウザの中で行い、画像はどこにも保存されません。</dd><dt>位置情報（Exif）は消えますか？</dt><dd>このページで作り直した画像には、撮影場所（GPS）・撮影日時・機種などのExif情報は入りません。SNSやフリマに載せる前に位置情報を消したいときにも使えます。</dd><dt>○KB以下にするには？</dt><dd>「容量を○KB以下に」を選ぶと、画質を自動で下げながら指定の容量に収まる一番きれいな画質を探します。収まらないときは、長い辺のピクセル数も小さくしてください。</dd><dt>JPEG・PNG・WebPのどれにすればいい？</dt><dd>写真はJPEGかWebPが軽くなります。WebPは同じ画質でJPEGより小さくなりやすい形式です。文字や図・透明な部分がある画像はPNGが向いています（PNGは画質の指定がききません）。</dd><dt>iPhoneのHEIC写真は使えますか？</dt><dd>ブラウザがHEICを読めるとき（iPhoneのSafariなど）は使えます。読めないときは、iPhoneの設定で「互換性優先」にして撮るか、写真アプリから共有するときにJPEGで書き出してください。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/henkan/?utm_source=gazou&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=gazou&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/password/?utm_source=gazou&amp;utm_medium=site&amp;utm_campaign=password">パスワード生成</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=gazou&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=gazou&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a></p>
+<footer>運営：未来タイプ診断ラボ／画像はこのページの中だけで処理し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','gazou_'+t);}catch(e){}}}
+const $=id=>document.getElementById(id);
+let files=[],outs=[],job=0;
+function kb(n){return n>=1048576?(n/1048576).toFixed(2)+'MB':(n/1024).toFixed(n<10240?1:0)+'KB';}
+function ext(t){return t==='image/png'?'png':t==='image/webp'?'webp':'jpg';}
+function load(f){return new Promise((ok,ng)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>ok({im,u});im.onerror=()=>{URL.revokeObjectURL(u);ng(new Error('読めない画像です'));};im.src=u;});}
+function blob(c,t,q){return new Promise(ok=>c.toBlob(b=>ok(b),t,q));}
+function dims(w,h){const m=$('mode').value,v=Math.max(1,+$('size').value||1);let s=1;
+ if(m==='long')s=v/Math.max(w,h);else if(m==='pct')s=v/100;else if(m==='w')s=v/w;
+ s=Math.min(1,s);return [Math.max(1,Math.round(w*s)),Math.max(1,Math.round(h*s))];}
+async function one(f,my){const {im,u}=await load(f);const [w,h]=dims(im.naturalWidth,im.naturalHeight);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+ let t=$('fmt').value;if(t==='image/jpeg'||$('white').checked){x.fillStyle='#fff';x.fillRect(0,0,w,h);}
+ x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
+ let b,q=null;
+ if(t==='image/png'){b=await blob(c,t);}
+ else if($('qm').value==='kb'){const lim=Math.max(10,+$('kb').value||10)*1024;let lo=0.05,hi=1,best=null;
+  for(let i=0;i<8;i++){if(my!==job)return null;const m=(lo+hi)/2;const bb=await blob(c,t,m);if(bb.size<=lim){best=bb;q=m;lo=m;}else hi=m;}
+  if(!best){best=await blob(c,t,0.05);q=0.05;}b=best;}
+ else{q=+$('q').value/100;b=await blob(c,t,q);}
+ if(b&&b.type!==t)t=b.type;
+ return {b,w,h,ow:im.naturalWidth,oh:im.naturalHeight,q,t,name:f.name.replace(/\.[^.]+$/,'')+'_'+w+'x'+h+'.'+ext(t)};}
+async function run(){const my=++job;$('err').textContent='';const box=$('items');box.innerHTML='';outs.forEach(o=>o&&o.url&&URL.revokeObjectURL(o.url));outs=[];
+ if(!files.length){$('sum').innerHTML='<p>画像を選ぶと、ここに合計が出ます。</p>';$('all').classList.add('hide');return;}
+ $('sum').innerHTML='<p>作っています…</p>';let a=0,z=0,bad=0;
+ for(const f of files){let r;try{r=await one(f,my);}catch(e){bad++;if(my!==job)return;const d=document.createElement('div');d.className='it';d.innerHTML='<div class="m"><b></b><br>この画像はこのブラウザで読めませんでした</div>';d.querySelector('b').textContent=f.name;box.appendChild(d);continue;}
+  if(my!==job||!r)return;r.url=URL.createObjectURL(r.b);outs.push(r);a+=f.size;z+=r.b.size;
+  const d=document.createElement('div');d.className='it';const pct=Math.round((1-r.b.size/f.size)*100);
+  d.innerHTML='<img alt=""><div class="m"><b></b><br>'+r.ow+'×'+r.oh+' → '+r.w+'×'+r.h+'px<br>'+kb(f.size)+' → <span class="dn">'+kb(r.b.size)+'</span>'+(pct>0?'（'+pct+'％小さく）':'（小さくなりませんでした）')+(r.q?' 画質'+Math.round(r.q*100):'')+'</div><a class="dl">保存</a>';
+  d.querySelector('img').src=r.url;d.querySelector('b').textContent=r.name;const l=d.querySelector('a');l.href=r.url;l.download=r.name;l.onclick=()=>ev('save');box.appendChild(d);}
+ const p=a?Math.round((1-z/a)*100):0;
+ $('sum').innerHTML='<p class="big">'+kb(z)+'</p><p>'+outs.length+'枚・元は '+kb(a)+(a?'（'+(p>0?p+'％小さく':'小さくなりませんでした')+'）':'')+(bad?'・読めなかった画像 '+bad+'枚':'')+'</p>';
+ $('all').classList.toggle('hide',outs.length<2);ev('make');}
+function pick(list){files=[...list].filter(f=>/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f.name));if(!files.length){$('err').textContent='画像のファイルを選んでください';return;}run();}
+$('file').onchange=e=>pick(e.target.files);
+const dp=$('drop');['dragenter','dragover'].forEach(k=>dp.addEventListener(k,e=>{e.preventDefault();dp.classList.add('over');}));
+['dragleave','drop'].forEach(k=>dp.addEventListener(k,e=>{e.preventDefault();dp.classList.remove('over');}));
+dp.addEventListener('drop',e=>pick(e.dataTransfer.files));
+let tm;function later(){clearTimeout(tm);tm=setTimeout(run,300);}
+$('mode').onchange=()=>{const m=$('mode').value;$('unit').textContent=m==='pct'?'％':'px';$('size').value=m==='pct'?50:m==='w'?1080:1920;$('pre').classList.toggle('hide',m==='pct'||m==='none');$('size').classList.toggle('hide',m==='none');$('unit').classList.toggle('hide',m==='none');later();};
+$('size').oninput=later;$('kb').oninput=later;$('white').onchange=later;
+$('fmt').onchange=()=>{const png=$('fmt').value==='image/png';$('qm').disabled=png;later();};
+$('qm').onchange=()=>{const k=$('qm').value==='kb';$('qbox').classList.toggle('hide',k);$('kbbox').classList.toggle('hide',!k);$('kbpre').classList.toggle('hide',!k);later();};
+$('q').oninput=()=>{$('qv').textContent=$('q').value;later();};
+$('pre').onclick=e=>{const v=e.target.dataset.v;if(v){$('size').value=v;later();}};
+$('kbpre').onclick=e=>{const v=e.target.dataset.v;if(v){$('kb').value=v;later();}};
+$('all').onclick=async()=>{ev('all');for(const o of outs){const l=document.createElement('a');l.href=o.url;l.download=o.name;document.body.appendChild(l);l.click();l.remove();await new Promise(r=>setTimeout(r,400));}};
+</script>
+</body>
+</html>
