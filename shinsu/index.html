@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>進数変換｜2進数・8進数・10進数・16進数を一度に変換</title>
+<meta name="description" content="2進数・8進数・10進数・16進数のどれか1つに入れると、ほかの進数に一度に変換。2〜36進数、大きな数（桁数の制限なし）、マイナスの数の2の補数（8〜64ビット）、文字⇔文字コード（UTF-8の16進・Unicode）、0〜255の早見表も。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shinsu/">
+<meta property="og:title" content="進数変換｜2進数・8進数・10進数・16進数">
+<meta property="og:description" content="どれか1つに入れるだけ。2・8・10・16進数を一度に変換。文字コードも。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shinsu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "進数変換", "url": "https://mirai-type-lab.github.io/shinsu/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2進数・8進数・16進数とは？", "acceptedAnswer": {"@type": "Answer", "text": "2進数は0と1、8進数は0〜7、16進数は0〜9とA〜F（A＝10、F＝15）の字で数を表す書き方です。10進数の255は、2進数で11111111、8進数で377、16進数でFFになります。"}}, {"@type": "Question", "name": "16進数を10進数にするには？", "acceptedAnswer": {"@type": "Answer", "text": "右の桁から順に、その字の値×16の0乗・1乗・2乗…を足します。たとえば2Aは2×16＋10＝42です。このページでは16進数の欄に入れるだけで計算します。"}}, {"@type": "Question", "name": "0xや0bはつけていい？", "acceptedAnswer": {"@type": "Answer", "text": "はい。16進数の0x、2進数の0b、8進数の0oは先頭につけても読み取ります。区切りの空白や_（アンダーバー）も無視します。"}}, {"@type": "Question", "name": "マイナスの数は？", "acceptedAnswer": {"@type": "Answer", "text": "10進数の欄にマイナスの数を入れると、8・16・32・64ビットの2の補数（コンピューターでのマイナスの表し方）を表示します。"}}, {"@type": "Question", "name": "入れた数や文字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+textarea{width:100%;min-height:110px;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px}
+.g2 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.mono{{font-family:ui-monospace,Menlo,Consolas,monospace}}
+input.w{{width:100%}}
+.err{{color:#c0392b;font-size:13px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>進数変換</h1>
+<p class="sub">2進数・8進数・10進数・16進数のどれかに入れると、ほかが一度に変わります</p>
+<div class="tabs"><button class="on" data-t="num">数を変換</button><button data-t="chr">文字⇔文字コード</button><button data-t="tbl">早見表</button></div>
+
+<div id="t-num" class="card">
+<div class="row"><span class="k">10進数</span><input class="w mono" id="b10" inputmode="numeric" value="255" autocomplete="off"></div>
+<div class="row"><span class="k">2進数</span><input class="w mono" id="b2" inputmode="numeric" autocomplete="off"></div>
+<div class="row"><span class="k">8進数</span><input class="w mono" id="b8" inputmode="numeric" autocomplete="off"></div>
+<div class="row"><span class="k">16進数</span><input class="w mono" id="b16" autocomplete="off" autocapitalize="characters"></div>
+<div class="row"><span class="k">ほかの進数</span><select id="bx"></select><input class="w mono" id="bxv" autocomplete="off" style="flex:1"></div>
+<p class="err" id="err"></p>
+<div class="pre"><button data-v="0">0</button><button data-v="10">10</button><button data-v="100">100</button><button data-v="255">255</button><button data-v="256">256</button><button data-v="1024">1024</button><button data-v="65535">65535</button><button data-v="-1">−1</button></div>
+<div class="res" id="info"></div>
+<p class="note">先頭の 0x・0b・0o、区切りの空白や _ はそのまま入れても読み取ります。小数は扱いません（整数のみ）。</p>
+</div>
+
+<div id="t-chr" class="card hide">
+<div class="row"><span class="k">文字</span></div>
+<textarea id="ctext">あA</textarea>
+<div class="res"><p><b>UTF-8（16進）</b></p><p class="mono" id="cutf" style="word-break:break-all"></p><p style="margin-top:6px"><b>Unicode（コードポイント）</b></p><p class="mono" id="cuni" style="word-break:break-all"></p></div>
+<div class="row" style="margin-top:12px"><span class="k">16進→文字</span></div>
+<input class="w mono" id="chex" placeholder="例：E3 81 82 41 または U+3042">
+<div class="res"><p class="big" id="cout" style="word-break:break-all"></p><p class="err" id="cerr"></p></div>
+<p class="note">16進の並びはUTF-8のバイト列として読みます。U+ で始めるとUnicodeの番号として読みます。</p>
+</div>
+
+<div id="t-tbl" class="card hide">
+<div class="row"><span class="k">範囲</span><select id="trange"><option value="0">0〜31</option><option value="32">32〜127（英数字・記号）</option><option value="128">128〜255</option></select></div>
+<div class="tw"><table id="tbl"></table></div>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq card"><dt>2進数・8進数・16進数とは？</dt><dd>2進数は0と1、8進数は0〜7、16進数は0〜9とA〜F（A＝10、F＝15）の字で数を表す書き方です。10進数の255は、2進数で11111111、8進数で377、16進数でFFになります。</dd><dt>16進数を10進数にするには？</dt><dd>右の桁から順に、その字の値×16の0乗・1乗・2乗…を足します。たとえば2Aは2×16＋10＝42です。このページでは16進数の欄に入れるだけで計算します。</dd><dt>0xや0bはつけていい？</dt><dd>はい。16進数の0x、2進数の0b、8進数の0oは先頭につけても読み取ります。区切りの空白や_（アンダーバー）も無視します。</dd><dt>マイナスの数は？</dt><dd>10進数の欄にマイナスの数を入れると、8・16・32・64ビットの2の補数（コンピューターでのマイナスの表し方）を表示します。</dd><dt>入れた数や文字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/henkan/?utm_source=shinsu&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/kansuji/?utm_source=shinsu&amp;utm_medium=site&amp;utm_campaign=kansuji">漢数字変換</a><a href="https://mirai-type-lab.github.io/romaji/?utm_source=shinsu&amp;utm_medium=site&amp;utm_campaign=romaji">ローマ字変換</a><a href="https://mirai-type-lab.github.io/password/?utm_source=shinsu&amp;utm_medium=site&amp;utm_campaign=password">パスワード生成</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=shinsu&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=shinsu&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=shinsu&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=shinsu&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／計算はこのページの中だけで行います。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','shinsu_'+t);}catch(e){}}}
+const D='0123456789abcdefghijklmnopqrstuvwxyz';
+function clean(s,b){s=s.trim().toLowerCase().replace(/[\s_,]/g,'');let neg=false;if(s[0]==='-'||s[0]==='−'){neg=true;s=s.slice(1);}
+ if(b===16)s=s.replace(/^0x/,'');if(b===2)s=s.replace(/^0b/,'');if(b===8)s=s.replace(/^0o/,'');return [neg,s];}
+function parse(str,b){let [neg,s]=clean(str,b);if(s==='')return null;let v=0n;const B=BigInt(b);for(const c of s){const d=D.indexOf(c);if(d<0||d>=b)throw new Error('「'+c+'」は'+b+'進数では使えない字です');v=v*B+BigInt(d);}return neg?-v:v;}
+function fmt(v,b){if(v<0n)return '-'+(-v).toString(b).toUpperCase();return v.toString(b).toUpperCase();}
+function grp(s,n){let o='';for(let i=0;i<s.length;i++){if(i&&(s.length-i)%n===0)o+=' ';o+=s[i];}return o;}
+const ids={b10:10,b2:2,b8:8,b16:16};const bx=document.getElementById('bx');
+for(let b=2;b<=36;b++){if([2,8,10,16].includes(b))continue;const o=document.createElement('option');o.value=b;o.textContent=b+'進数';if(b===36)o.selected=true;bx.appendChild(o);}
+function show(v,from){for(const id in ids){if(id!==from)document.getElementById(id).value=v===null?'':fmt(v,ids[id]);}if(from!=='bxv')document.getElementById('bxv').value=v===null?'':fmt(v,+bx.value);
+ const info=document.getElementById('info');if(v===null){info.innerHTML='';return;}
+ let h='';if(v>=0n){const bin=v.toString(2);h+='<p>ビット数：<b>'+bin.length+'</b>　バイト数：<b>'+Math.ceil(bin.length/8)+'</b></p>';h+='<p class="mono">2進（4桁区切り）：'+grp(bin,4)+'</p>';h+='<p class="mono">10進（3桁区切り）：'+v.toLocaleString('ja-JP')+'</p>';}
+ else{h+='<p><b>2の補数（マイナスの数のコンピューターでの表し方）</b></p>';for(const n of [8,16,32,64]){const lo=-(1n<<BigInt(n-1));if(v<lo){h+='<p class="mono">'+n+'ビット：入りません</p>';continue;}const u=(1n<<BigInt(n))+v;h+='<p class="mono">'+n+'ビット：0x'+u.toString(16).toUpperCase().padStart(n/4,'0')+'<br>　'+grp(u.toString(2).padStart(n,'0'),4)+'</p>';}}
+ info.innerHTML=h;}
+function onIn(id){const el=document.getElementById(id);const b=id==='bxv'?+bx.value:ids[id];const err=document.getElementById('err');try{const v=parse(el.value,b);err.textContent='';show(v,id);ev('num');}catch(e){err.textContent=e.message;}}
+for(const id of [...Object.keys(ids),'bxv'])document.getElementById(id).addEventListener('input',()=>onIn(id));
+bx.addEventListener('change',()=>onIn('b10'));
+document.querySelectorAll('.pre button').forEach(bt=>bt.addEventListener('click',()=>{document.getElementById('b10').value=bt.dataset.v;onIn('b10');}));
+document.querySelectorAll('.tabs button').forEach(bt=>bt.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===bt));for(const t of ['num','chr','tbl'])document.getElementById('t-'+t).classList.toggle('hide',t!==bt.dataset.t);ev('tab_'+bt.dataset.t);}));
+function chr(){const s=document.getElementById('ctext').value;const by=new TextEncoder().encode(s);document.getElementById('cutf').textContent=[...by].map(x=>x.toString(16).toUpperCase().padStart(2,'0')).join(' ');
+ document.getElementById('cuni').textContent=[...s].map(c=>'U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')).join(' ');}
+document.getElementById('ctext').addEventListener('input',()=>{chr();ev('chr');});
+document.getElementById('chex').addEventListener('input',()=>{const s=document.getElementById('chex').value.trim();const out=document.getElementById('cout'),er=document.getElementById('cerr');out.textContent='';er.textContent='';if(!s)return;
+ try{if(/^u\+/i.test(s)){out.textContent=s.split(/[\s,]+/).filter(Boolean).map(x=>{const n=parseInt(x.replace(/^u\+/i,''),16);if(isNaN(n)||n>0x10FFFF)throw 0;return String.fromCodePoint(n);}).join('');}
+ else{const h=s.replace(/0x/gi,'').replace(/[^0-9a-f]/gi,'');if(h.length%2)throw 0;const a=new Uint8Array(h.length/2);for(let i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);out.textContent=new TextDecoder('utf-8',{fatal:true}).decode(a);}ev('hex2chr');}catch(e){er.textContent='読み取れませんでした。UTF-8の並びか U+3042 の形で入れてください。';}});
+const CN=['NUL','SOH','STX','ETX','EOT','ENQ','ACK','BEL','BS','TAB','LF','VT','FF','CR','SO','SI','DLE','DC1','DC2','DC3','DC4','NAK','SYN','ETB','CAN','EM','SUB','ESC','FS','GS','RS','US'];
+function tbl(){const s=+document.getElementById('trange').value;let h='<tr><th>10進</th><th>16進</th><th>8進</th><th>2進</th><th>文字</th></tr>';const e=s===0?32:s===32?128:256;for(let i=s;i<e;i++){let c=i<32?CN[i]:i===32?'空白':i===127?'DEL':i<127?String.fromCharCode(i):'';h+='<tr><td>'+i+'</td><td class="mono">'+i.toString(16).toUpperCase().padStart(2,'0')+'</td><td class="mono">'+i.toString(8)+'</td><td class="mono">'+i.toString(2).padStart(8,'0')+'</td><td class="mono">'+c.replace(/&/,'&amp;').replace(/</,'&lt;')+'</td></tr>';}document.getElementById('tbl').innerHTML=h;}
+document.getElementById('trange').addEventListener('change',tbl);
+onIn('b10');chr();tbl();
+</script>
+</body>
+</html>
