@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重複削除・行の並べ替え｜貼るだけで重複行を消す・あいうえお順・数の順に並べる</title>
+<meta name="description" content="リストや名簿を貼るだけで、重複した行を消す・あいうえお順やABC順・数の順に並べ替える・逆順・シャッフル・空行と前後の空白の削除・行番号つけ・前後に文字を足す・置換が一度にできます。重複の一覧と件数も。無料・送信保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/gyou/">
+<meta property="og:title" content="重複削除・行の並べ替え｜貼るだけでリストを整える">
+<meta property="og:description" content="重複行の削除、あいうえお順・数の順の並べ替え、空行削除、行番号つけ、置換を一度に。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/gyou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "重複削除・行の並べ替え", "url": "https://mirai-type-lab.github.io/gyou/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "重複した行だけを消すには？", "acceptedAnswer": {"@type": "Answer", "text": "「重複行を消す」にチェックを入れて「整える」を押すと、2回目以降に出てきた同じ行を消し、最初の1行だけを元の順番のまま残します。大文字・小文字や前後の空白を同じとみなすかも選べます。"}}, {"@type": "Question", "name": "五十音順・あいうえお順に並べられる？", "acceptedAnswer": {"@type": "Answer", "text": "「並べ替え」で「あいうえお順・ABC順」を選ぶと、日本語の読みのならび（ひらがな・カタカナは同じ扱い）と英字のABC順で並べます。漢字は読みではなく文字のならびになります。"}}, {"@type": "Question", "name": "数字を小さい順に並べたい", "acceptedAnswer": {"@type": "Answer", "text": "「数の小さい順」を選ぶと、行の先頭の数で並べます（1, 2, 10 の順）。ふつうの文字の順だと 1, 10, 2 になるので、番号や金額のときはこちらを使ってください。"}}, {"@type": "Question", "name": "何件重複していたか分かる？", "acceptedAnswer": {"@type": "Answer", "text": "整えたあとに、もとの行数・残った行数・消えた重複の数を出します。「重複の一覧」では、2回以上出てきた行とその回数が分かります。"}}, {"@type": "Question", "name": "Excelやスプレッドシートの列にも使える？", "acceptedAnswer": {"@type": "Answer", "text": "列をコピーして貼りつけると1セル＝1行になるので、そのまま使えます。結果をコピーして貼り戻してください。"}}, {"@type": "Question", "name": "貼った文章は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "すべてこのページの中だけで処理し、送ったり保存したりしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+textarea{width:100%;min-height:110px;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px}
+.g2 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.w{width:100%}
+.err{color:#c0392b;font-size:13px}
+.chk label{display:inline-block;font-size:14px;margin:2px 12px 2px 0}
+.btns button{font-size:15px;padding:9px 16px;border:0;border-radius:6px;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit;margin:6px 6px 0 0}
+.btns button.sub2{background:#fff;color:#222;border:1px solid #cdd5e3}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>重複削除・行の並べ替え</h1>
+<p class="sub">貼るだけで、重複行を消す・あいうえお順や数の順に並べる・空行を消す・行番号をつける</p>
+<div class="card">
+<textarea id="in" placeholder="ここにリストを貼りつけ（1行に1つ）&#10;例）&#10;りんご&#10;バナナ&#10;りんご&#10;みかん"></textarea>
+<div class="chk">
+<label><input type="checkbox" id="dup" checked> 重複行を消す</label>
+<label><input type="checkbox" id="trim" checked> 前後の空白を消す</label>
+<label><input type="checkbox" id="empty" checked> 空行を消す</label>
+<label><input type="checkbox" id="ci"> 大文字・小文字を同じとみなす</label>
+<label><input type="checkbox" id="wz"> 全角・半角を同じとみなす</label>
+</div>
+<div class="row"><span class="k">並べ替え</span><select id="sort"><option value="">しない（元の順）</option><option value="ja">あいうえお順・ABC順</option><option value="jar">あいうえお順の逆</option><option value="num">数の小さい順</option><option value="numr">数の大きい順</option><option value="len">短い順</option><option value="lenr">長い順</option><option value="rev">上下を逆にする</option><option value="shuf">ランダム（シャッフル）</option></select></div>
+<div class="row"><span class="k">置換</span><input id="f" class="n2" style="width:8em" placeholder="さがす文字"> → <input id="r" style="width:8em" placeholder="かえる文字"></div>
+<div class="row"><span class="k">前に足す</span><input id="pre" style="width:6em" placeholder="例）・"> <span class="k">後ろに足す</span><input id="suf" style="width:6em" placeholder="例）,"></div>
+<div class="row"><span class="k">行番号</span><select id="no"><option value="">つけない</option><option value="1">1. 2. 3.</option><option value="2">1) 2) 3)</option><option value="3">(1) (2) (3)</option><option value="4">①②③</option><option value="5">01 02 03</option></select></div>
+<div class="row"><span class="k">つなぎ方</span><select id="join"><option value="nl">1行ずつ（改行）</option><option value="comma">カンマ区切り（a,b,c）</option><option value="jcomma">読点区切り（a、b、c）</option><option value="tab">タブ区切り（Excelの横1行）</option><option value="space">空白区切り</option></select></div>
+<p class="btns"><button id="go">整える</button><button class="sub2" id="cp">結果をコピー</button><button class="sub2" id="clr">消す</button></p>
+<div class="res" id="stat"><p>リストを貼って「整える」を押してください。</p></div>
+<textarea id="out" readonly placeholder="ここに結果が出ます"></textarea>
+</div>
+<h2>重複の一覧（2回以上出てきた行）</h2>
+<div class="card tw"><table><thead><tr><th>行</th><th>回数</th></tr></thead><tbody id="dl"><tr><td colspan="2">整えると出ます。</td></tr></tbody></table></div>
+<h2>使い方のヒント</h2>
+<div class="card"><p class="note" style="margin-top:0">・名簿・メールアドレス・商品コード・URLの一覧から重複を消すときは、「大文字・小文字を同じとみなす」にすると Taro@Example.jp と taro@example.jp を同じにできます。<br>・Excelの1列をコピーして貼り、結果をコピーして貼り戻せます。横に並べたいときは「タブ区切り」。<br>・あいうえお順は、ひらがなとカタカナを同じに、漢字は読みではなく文字の並びで並べます。名前を読みで並べたいときは、ふりがなを先に書いてください。<br>・置換は書いた文字をそのまま探します（正規表現は使いません）。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>重複した行だけを消すには？</dt><dd>「重複行を消す」にチェックを入れて「整える」を押すと、2回目以降に出てきた同じ行を消し、最初の1行だけを元の順番のまま残します。大文字・小文字や前後の空白を同じとみなすかも選べます。</dd><dt>五十音順・あいうえお順に並べられる？</dt><dd>「並べ替え」で「あいうえお順・ABC順」を選ぶと、日本語の読みのならび（ひらがな・カタカナは同じ扱い）と英字のABC順で並べます。漢字は読みではなく文字のならびになります。</dd><dt>数字を小さい順に並べたい</dt><dd>「数の小さい順」を選ぶと、行の先頭の数で並べます（1, 2, 10 の順）。ふつうの文字の順だと 1, 10, 2 になるので、番号や金額のときはこちらを使ってください。</dd><dt>何件重複していたか分かる？</dt><dd>整えたあとに、もとの行数・残った行数・消えた重複の数を出します。「重複の一覧」では、2回以上出てきた行とその回数が分かります。</dd><dt>Excelやスプレッドシートの列にも使える？</dt><dd>列をコピーして貼りつけると1セル＝1行になるので、そのまま使えます。結果をコピーして貼り戻してください。</dd><dt>貼った文章は保存される？</dt><dd>すべてこのページの中だけで処理し、送ったり保存したりしません。</dd></dl>
+<h2>ほかの便利ツール</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=gyou&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/henkan/?utm_source=gyou&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/kuji/?utm_source=gyou&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き・抽選</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=gyou&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値計算</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=gyou&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/romaji/?utm_source=gyou&amp;utm_medium=site&amp;utm_campaign=romaji">ローマ字変換</a><a href="https://mirai-type-lab.github.io/password/?utm_source=gyou&amp;utm_medium=site&amp;utm_campaign=password">パスワード生成</a><a href="https://mirai-type-lab.github.io/news/?utm_source=gyou&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／貼った文章はこのページの中だけで処理し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','gyou_'+t);}catch(e){}}}
+const $=id=>document.getElementById(id);
+function z2h(s){return s.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/\u3000/g,' ');}
+function key(s){let k=s;if($('wz').checked)k=z2h(k);if($('ci').checked)k=k.toLowerCase();if($('trim').checked)k=k.trim();return k;}
+function lead(s){const m=z2h(s).replace(/,/g,'').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):Infinity;}
+const col=new Intl.Collator('ja',{numeric:true,sensitivity:'base'});
+const MARU='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟㊱㊲㊳㊴㊵㊶㊷㊸㊹㊺㊻㊼㊽㊾㊿';
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);}
+function run(){
+ const raw=$('in').value;if(!raw){$('stat').innerHTML='<p>リストを貼って「整える」を押してください。</p>';$('out').value='';return;}
+ let a=raw.replace(/\r\n?/g,'\n').split('\n');if(a.length&&a[a.length-1]==='')a.pop();
+ const n0=a.length;
+ if($('trim').checked)a=a.map(s=>s.trim());
+ let ne=0;if($('empty').checked){const b=a.filter(s=>s.trim()!=='');ne=a.length-b.length;a=b;}
+ const f=$('f').value;if(f)a=a.map(s=>s.split(f).join($('r').value));
+ const cnt=new Map(),first=new Map();a.forEach(s=>{const k=key(s);cnt.set(k,(cnt.get(k)||0)+1);if(!first.has(k))first.set(k,s);});
+ let nd=0;if($('dup').checked){const seen=new Set(),b=[];for(const s of a){const k=key(s);if(seen.has(k)){nd++;continue;}seen.add(k);b.push(s);}a=b;}
+ const so=$('sort').value;
+ if(so==='ja')a.sort(col.compare);else if(so==='jar')a.sort((x,y)=>col.compare(y,x));
+ else if(so==='num')a.sort((x,y)=>(lead(x)-lead(y))||col.compare(x,y));else if(so==='numr')a.sort((x,y)=>{const p=lead(x),q=lead(y);if(p===q)return col.compare(x,y);if(p===Infinity)return 1;if(q===Infinity)return -1;return q-p;});
+ else if(so==='len')a.sort((x,y)=>[...x].length-[...y].length);else if(so==='lenr')a.sort((x,y)=>[...y].length-[...x].length);
+ else if(so==='rev')a.reverse();else if(so==='shuf'){for(let i=a.length-1;i>0;i--){const r=new Uint32Array(1);crypto.getRandomValues(r);const j=r[0]%(i+1);[a[i],a[j]]=[a[j],a[i]];}}
+ const pre=$('pre').value,suf=$('suf').value,no=$('no').value,w=String(a.length).length;
+ a=a.map((s,i)=>{let p='';const k=i+1;if(no==='1')p=k+'. ';else if(no==='2')p=k+') ';else if(no==='3')p='('+k+') ';else if(no==='4')p=(k<=50?[...MARU][k-1]:'('+k+')')+' ';else if(no==='5')p=String(k).padStart(Math.max(2,w),'0')+' ';return p+pre+s+suf;});
+ const j={nl:'\n',comma:',',jcomma:'、',tab:'\t',space:' '}[$('join').value];
+ $('out').value=a.join(j);
+ $('stat').innerHTML='<div class="g2"><div>もとの行数<b>'+n0+'</b></div><div>結果の行数<b>'+a.length+'</b></div><div>消えた重複<b>'+nd+'</b></div><div>消えた空行<b>'+ne+'</b></div></div>';
+ const d=[...cnt.entries()].filter(([k,c])=>c>1).sort((x,y)=>y[1]-x[1]);
+ $('dl').innerHTML=d.length?d.slice(0,200).map(([k,c])=>'<tr><td>'+esc(first.get(k)||'(空行)')+'</td><td>'+c+'回</td></tr>').join('')+(d.length>200?'<tr><td colspan="2">ほか '+(d.length-200)+' 件</td></tr>':''):'<tr><td colspan="2">重複はありません。</td></tr>';
+ ev('run');
+}
+$('go').onclick=run;
+['dup','trim','empty','ci','wz','sort','no','join'].forEach(id=>$(id).addEventListener('change',()=>{if($('in').value)run();}));
+$('cp').onclick=async()=>{const t=$('out').value;if(!t)return;try{await navigator.clipboard.writeText(t);}catch(e){$('out').select();document.execCommand('copy');}$('cp').textContent='コピーしました';setTimeout(()=>$('cp').textContent='結果をコピー',1500);ev('copy');};
+$('clr').onclick=()=>{$('in').value='';$('out').value='';run();};
+</script>
+</body>
+</html>
