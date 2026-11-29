@@ -37,6 +37,7 @@ https://mirai-type-lab.github.io/gyou/
 https://mirai-type-lab.github.io/kishaku/
 https://mirai-type-lab.github.io/hi/
 https://mirai-type-lab.github.io/fukuri/
+https://mirai-type-lab.github.io/iro/
 https://mirai-type-lab.github.io/news/
 https://mirai-type-lab.github.io/news/c/bousai/
 https://mirai-type-lab.github.io/news/c/chui/

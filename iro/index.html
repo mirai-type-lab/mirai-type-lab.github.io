@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カラーコード変換｜HEX・RGB・HSLの変換、コントラスト比、明るい色・暗い色</title>
+<meta name="description" content="#FF8800 ⇄ rgb(255,136,0) ⇄ hsl のカラーコード変換。色を選ぶだけで16進数・RGB・HSL・CSSの書き方を表示。文字色と背景色のコントラスト比（WCAG AA・AAA）、明るい色・暗い色の段階、反対色。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/iro/">
+<meta property="og:title" content="カラーコード変換｜HEX・RGB・HSL・コントラスト比">
+<meta property="og:description" content="HEX⇄RGB⇄HSL、文字と背景のコントラスト比、明るい色・暗い色の段階。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/iro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "カラーコード変換", "url": "https://mirai-type-lab.github.io/iro/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "カラーコード #FF8800 をRGBにすると？", "acceptedAnswer": {"@type": "Answer", "text": "2けたずつ16進数を10進数に直します。FF＝255、88＝136、00＝0 なので rgb(255,136,0) です。"}}, {"@type": "Question", "name": "3けたのカラーコード（#F80）とは？", "acceptedAnswer": {"@type": "Answer", "text": "各けたを2回くり返した6けたの省略です。#F80 は #FF8800 と同じ色です。"}}, {"@type": "Question", "name": "HSLとは？", "acceptedAnswer": {"@type": "Answer", "text": "色相（H：0〜360°の色の輪）、彩度（S：0〜100％のあざやかさ）、明度（L：0％で黒、100％で白）で色を表す書き方です。CSSでは hsl(30 100% 50%) のように書けます。"}}, {"@type": "Question", "name": "コントラスト比はどれくらいあればいい？", "acceptedAnswer": {"@type": "Answer", "text": "ウェブの読みやすさの目安（WCAG 2）では、ふつうの文字は4.5:1以上、大きい文字（18pt以上、太字なら14pt以上）は3:1以上がAA、ふつうの文字7:1以上がAAAです。"}}, {"@type": "Question", "name": "入れた色は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+textarea{width:100%;min-height:110px;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px}
+.g2 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+input.w{width:100%}
+.err{color:#c0392b;font-size:13px}
+.tabs{grid-template-columns:repeat(2,1fr)}
+.sw{height:90px;border-radius:10px;border:1px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+input[type=color]{width:56px;height:40px;padding:2px}
+.cp{cursor:pointer}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}
+.pal div{height:44px;border-radius:6px;font-size:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;cursor:pointer;font-family:ui-monospace,Menlo,monospace}
+.ok{color:#1e7d32;font-weight:700}.ng{color:#c0392b;font-weight:700}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>カラーコード変換</h1>
+<p class="sub">HEX・RGB・HSLの変換／コントラスト比／明るい色・暗い色</p>
+<div class="card">
+<div class="tabs"><button class="on" data-m="hen">色を変換する</button><button data-m="con">コントラスト比</button></div>
+<div id="m-hen">
+<div class="row"><input type="color" id="pick" value="#2a5bd7" aria-label="色を選ぶ"><input id="code" class="mono" style="flex:1;min-width:10em" value="#2a5bd7" placeholder="#FF8800 / rgb(255,136,0) / hsl(30,100%,50%)" aria-label="カラーコード"></div>
+<p class="note">#FF8800・FF8800・#F80・rgb(255,136,0)・255,136,0・hsl(30,100%,50%) のどれでも入れられます。</p>
+<div class="row"><span class="k">R</span><input type="number" id="r" min="0" max="255"><span class="k">G</span><input type="number" id="g" min="0" max="255"><span class="k">B</span><input type="number" id="b" min="0" max="255"></div>
+<div id="out"></div>
+</div>
+<div id="m-con" class="hide">
+<div class="row"><span class="k">文字の色</span><input type="color" id="fgp" value="#222222"><input id="fg" class="mono" value="#222222" style="width:8em"></div>
+<div class="row"><span class="k">背景の色</span><input type="color" id="bgp" value="#ffffff"><input id="bg" class="mono" value="#ffffff" style="width:8em"><button type="button" id="swap" class="cp" style="font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;font-family:inherit">入れかえ</button></div>
+<div id="cout"></div>
+</div>
+</div>
+<h2>よく使う色</h2>
+<div class="card"><div class="pal" id="std"></div><p class="note">押すと上で変換します。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>カラーコード #FF8800 をRGBにすると？</dt><dd>2けたずつ16進数を10進数に直します。FF＝255、88＝136、00＝0 なので rgb(255,136,0) です。</dd><dt>3けたのカラーコード（#F80）とは？</dt><dd>各けたを2回くり返した6けたの省略です。#F80 は #FF8800 と同じ色です。</dd><dt>HSLとは？</dt><dd>色相（H：0〜360°の色の輪）、彩度（S：0〜100％のあざやかさ）、明度（L：0％で黒、100％で白）で色を表す書き方です。CSSでは hsl(30 100% 50%) のように書けます。</dd><dt>コントラスト比はどれくらいあればいい？</dt><dd>ウェブの読みやすさの目安（WCAG 2）では、ふつうの文字は4.5:1以上、大きい文字（18pt以上、太字なら14pt以上）は3:1以上がAA、ふつうの文字7:1以上がAAAです。</dd><dt>入れた色は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/gazou/?utm_source=iro&amp;utm_medium=site&amp;utm_campaign=gazou">画像サイズ変更</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=iro&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=iro&amp;utm_medium=site&amp;utm_campaign=hi">比の計算（縦横比）</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=iro&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/shindan/work/?utm_source=iro&amp;utm_medium=site&amp;utm_campaign=shindan/work">仕事の未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた色はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','iro_'+t);}catch(e){}}}
+const z2h=s=>s.replace(/[０-９Ａ-Ｚａ-ｚ％（），．＃]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/、/g,',');
+const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+const hx=n=>n.toString(16).padStart(2,'0').toUpperCase();
+const toHex=([r,g,b])=>'#'+hx(r)+hx(g)+hx(b);
+function hsl2rgb(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return [f(0),f(8),f(4)].map(v=>Math.round(v*255));}
+function rgb2hsl([r,g,b]){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;const l=(mx+mn)/2;const s=d===0?0:d/(1-Math.abs(2*l-1));if(d){if(mx===r)h=60*(((g-b)/d)%6);else if(mx===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4);}if(h<0)h+=360;return [Math.round(h),Math.round(s*100),Math.round(l*100)];}
+function rgb2hsv([r,g,b]){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;const h=rgb2hsl([r*255,g*255,b*255])[0];return [h,Math.round(mx?d/mx*100:0),Math.round(mx*100)];}
+function parse(t){t=z2h(t).trim().toLowerCase();let m;
+ if(m=t.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/)){let h=m[1];if(h.length===3)h=h.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.substr(i,2),16));}
+ if(m=t.match(/^hsla?\(\s*(-?[\d.]+)(?:deg)?[\s,]+([\d.]+)%?[\s,]+([\d.]+)%?/))return hsl2rgb(+m[1],cl(+m[2],0,100),cl(+m[3],0,100));
+ if(m=t.match(/^(?:rgba?\()?\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/))return [m[1],m[2],m[3]].map(v=>cl(Math.round(+v),0,255));
+ return null;}
+const lum=c=>{const a=c.map(v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2];};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);};
+const txtOn=c=>ratio(c,[255,255,255])>=ratio(c,[0,0,0])?'#fff':'#000';
+let cur=[42,91,215];
+function cell(lbl,val){return '<div class="cp" data-c="'+val+'"><span>'+lbl+'</span><b class="mono">'+val+'</b></div>';}
+function chip(c){const h=toHex(c);return '<div data-h="'+h+'" style="background:'+h+';color:'+txtOn(c)+'">'+h+'</div>';}
+function show(c,from){cur=c;const h=toHex(c),[H,S,L]=rgb2hsl(c),[,S2,V]=rgb2hsv(c);
+ if(from!=='code')$('code').value=h;if(from!=='rgb'){$('r').value=c[0];$('g').value=c[1];$('b').value=c[2];}$('pick').value=h.toLowerCase();
+ const k=Math.max(...c)===0?[0,0,0,100]:(()=>{const K=1-Math.max(...c)/255;return [...c.map(v=>Math.round((1-v/255-K)/(1-K)*100)),Math.round(K*100)];})();
+ const comp=hsl2rgb(H+180,S,L);
+ const tints=[90,75,60,45,30].map(p=>c.map(v=>Math.round(v+(255-v)*p/100)));const shades=[15,30,45,60,75].map(p=>c.map(v=>Math.round(v*(1-p/100))));
+ $('out').innerHTML='<div class="sw" style="background:'+h+';color:'+txtOn(c)+'">'+h+'</div>'+
+ '<div class="g2" style="margin-top:8px">'+cell('HEX（16進数）',h)+cell('HEX 小文字',h.toLowerCase())+cell('RGB','rgb('+c.join(', ')+')')+cell('HSL','hsl('+H+', '+S+'%, '+L+'%)')+cell('HSV / HSB',H+'°, '+S2+'%, '+V+'%')+cell('CMYK（目安）',k.join(', '))+'</div>'+
+ '<p class="note">項目を押すとコピーします。CMYKは画面の色からの単純な目安で、印刷の色とは一致しません。</p>'+
+ '<p style="margin-top:10px;font-size:14px">白い文字とのコントラスト比 <b>'+ratio(c,[255,255,255]).toFixed(2)+':1</b>／黒い文字と <b>'+ratio(c,[0,0,0]).toFixed(2)+':1</b></p>'+
+ '<p style="font-size:14px;margin-top:8px">明るくした色（白を混ぜる）</p><div class="pal">'+tints.map(chip).join('')+'</div>'+
+ '<p style="font-size:14px;margin-top:8px">暗くした色（黒を混ぜる）</p><div class="pal">'+shades.map(chip).join('')+'</div>'+
+ '<p style="font-size:14px;margin-top:8px">反対色（補色）・色相を120°ずらした色</p><div class="pal">'+[c,comp,hsl2rgb(H+120,S,L),hsl2rgb(H+240,S,L),[255-c[0],255-c[1],255-c[2]]].map(chip).join('')+'</div><p class="note">左から：元の色・補色・+120°・+240°・RGBを反転した色</p>';
+}
+$('code').addEventListener('input',()=>{const c=parse($('code').value);if(c){show(c,'code');ev('code');}});
+$('pick').addEventListener('input',()=>{show(parse($('pick').value),'pick');ev('pick');});
+['r','g','b'].forEach(id=>$(id).addEventListener('input',()=>{const c=['r','g','b'].map(i=>cl(Math.round(+$(i).value||0),0,255));show(c,'rgb');ev('rgb');}));
+document.addEventListener('click',e=>{const t=e.target.closest('[data-h]');if(t){show(parse(t.dataset.h));if(mode!=='hen')tab('hen');window.scrollTo({top:0,behavior:'smooth'});return;}const q=e.target.closest('[data-c]');if(q){try{navigator.clipboard.writeText(q.dataset.c);const b=q.querySelector('span');const o=b.textContent;b.textContent='コピーしました';setTimeout(()=>b.textContent=o,1200);ev('copy');}catch(err){}}});
+function con(){const f=parse($('fg').value),b=parse($('bg').value);if(!f||!b){$('cout').innerHTML='<p class="err">色のコードを入れてください（例 #222222）。</p>';return;}
+ $('fgp').value=toHex(f).toLowerCase();$('bgp').value=toHex(b).toLowerCase();const r=ratio(f,b);const j=(x,t)=>x>=t?'<span class="ok">OK</span>':'<span class="ng">足りない</span>';
+ $('cout').innerHTML='<div class="sw" style="background:'+toHex(b)+';color:'+toHex(f)+';flex-direction:column;height:auto;padding:14px"><span style="font-size:24px">見本の文字 Aa</span><span style="font-size:14px;font-weight:400">ふつうの大きさの文字はこう見えます</span></div><div class="res"><p>コントラスト比</p><p class="big">'+r.toFixed(2)+' : 1</p><table><tbody><tr><td>ふつうの文字 AA（4.5以上）</td><td>'+j(r,4.5)+'</td></tr><tr><td>ふつうの文字 AAA（7以上）</td><td>'+j(r,7)+'</td></tr><tr><td>大きい文字 AA（3以上）</td><td>'+j(r,3)+'</td></tr><tr><td>大きい文字 AAA（4.5以上）</td><td>'+j(r,4.5)+'</td></tr></tbody></table><p class="note">WCAG 2 の計算方法です。大きい文字は18pt（約24px）以上、太字なら14pt（約18.7px）以上。</p></div>';ev('con');}
+['fg','bg'].forEach(id=>{$(id).addEventListener('input',con);$(id+'p').addEventListener('input',()=>{$(id).value=$(id+'p').value;con();});});
+$('swap').addEventListener('click',()=>{const a=$('fg').value;$('fg').value=$('bg').value;$('bg').value=a;con();});
+let mode='hen';function tab(m){mode=m;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));['hen','con'].forEach(k=>$('m-'+k).classList.toggle('hide',k!==m));ev('tab_'+m);}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.m)));
+const STD=['#000000','#808080','#C0C0C0','#FFFFFF','#FF0000','#FFA500','#FFFF00','#008000','#00FF00','#00FFFF','#0000FF','#000080','#800080','#FF00FF','#FFC0CB','#A52A2A','#06C755','#1DA1F2','#2A5BD7','#E60033'];
+$('std').innerHTML=STD.map(h=>chip(parse(h))).join('');
+show(cur);con();
+</script>
+</body>
+</html>
