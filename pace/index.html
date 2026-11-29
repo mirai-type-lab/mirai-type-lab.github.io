@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ペース計算｜キロ何分・時速・ゴールタイム（マラソン・ハーフ・10km・5km）</title>
+<meta name="description" content="ランニング・ウォーキングのペース計算。距離とタイムから1kmあたり何分（キロ○分）と時速を、ペースからゴールタイムを、タイムとペースから走れる距離を計算。5km・10km・ハーフ・フルマラソンのワンタッチ、400mトラック1周のタイム、ペースごとの早見表つき。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/pace/">
+<meta property="og:title" content="ペース計算｜キロ何分・時速・マラソンのゴールタイム">
+<meta property="og:description" content="距離とタイムからキロ何分・時速。ペースからフル・ハーフ・10kmのゴールタイム。早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/pace/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ペース計算","url":"https://mirai-type-lab.github.io/pace/","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"フルマラソンをサブ4（4時間切り）で走るにはキロ何分？","acceptedAnswer":{"@type":"Answer","text":"42.195kmを4時間（240分）で走るには、240÷42.195で1kmあたり約5分41秒です。給水や混雑の分を考えると、キロ5分35秒前後で走る人が多いです。"}},{"@type":"Question","name":"キロ6分は時速何キロ？","acceptedAnswer":{"@type":"Answer","text":"60分÷6分で時速10kmです。キロ5分なら時速12km、キロ7分なら時速約8.6kmです。"}},{"@type":"Question","name":"入れた数字は保存される？","acceptedAnswer":{"@type":"Answer","text":"計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ペース計算</h1>
+<p class="sub">ランニング・ウォーキングの「キロ何分」・時速・ゴールタイムをすぐ計算。</p>
+
+<div class="card">
+<div class="tabs" role="tablist">
+<button id="t1" class="on" data-m="p">ペースを出す</button>
+<button id="t2" data-m="t">タイムを出す</button>
+<button id="t3" data-m="d">距離を出す</button>
+</div>
+
+<div id="rd">
+<div class="row"><span class="k">距離</span><input type="number" id="dist" value="10" min="0" step="any" inputmode="decimal" aria-label="距離"> km</div>
+<div class="pre"><button data-d="1">1km</button><button data-d="3">3km</button><button data-d="5">5km</button><button data-d="10">10km</button><button data-d="21.0975">ハーフ</button><button data-d="42.195">フル</button></div>
+</div>
+<div id="rt" class="row"><span class="k">タイム</span><input type="number" class="n2" id="th" value="1" min="0" inputmode="numeric" aria-label="時間">時間<input type="number" class="n2" id="tm" value="0" min="0" inputmode="numeric" aria-label="分">分<input type="number" class="n2" id="ts" value="0" min="0" inputmode="numeric" aria-label="秒">秒</div>
+<div id="rp" class="row hide"><span class="k">ペース</span>1kmあたり<input type="number" class="n2" id="pm" value="6" min="0" inputmode="numeric" aria-label="ペースの分">分<input type="number" class="n2" id="ps" value="0" min="0" inputmode="numeric" aria-label="ペースの秒">秒</div>
+
+<div class="res" aria-live="polite">
+<div class="big" id="main">-</div>
+<p id="detail"></p>
+</div>
+</div>
+
+<h2>この速さだと</h2>
+<div class="card tw">
+<table id="goal"><thead><tr><th>距離</th><th>ゴールタイム</th></tr></thead><tbody></tbody></table>
+<p class="note">同じペースで最後まで走ったときの単純な計算です。坂・風・給水・混雑の分は入っていません。</p>
+</div>
+
+<h2>ペースの早見表</h2>
+<div class="card tw">
+<table id="hy"><thead><tr><th>キロ</th><th>時速</th><th>5km</th><th>10km</th><th>ハーフ</th><th>フル</th></tr></thead><tbody></tbody></table>
+<p class="note">ハーフは21.0975km、フルマラソンは42.195kmで計算。青い行が今のペースにいちばん近い行です。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>フルマラソンをサブ4（4時間切り）で走るにはキロ何分？</dt><dd>42.195kmを4時間で走るには、1kmあたり約5分41秒です。給水や混雑の分を考えると、少し速めに目標を置く人が多いです。サブ3なら約4分16秒、サブ5なら約7分07秒です。</dd>
+<dt>キロ6分は時速何キロ？</dt><dd>60÷6で時速10kmです。キロ5分は時速12km、キロ7分は時速約8.6km。ふつうの歩きは時速4〜5km（キロ12〜15分）くらいです。</dd>
+<dt>400mトラック1周は何秒？</dt><dd>1kmのペースの0.4倍です。キロ5分なら1周2分（120秒）。「ペースを出す」の結果にも出ます。</dd>
+<dt>マイルのペースは？</dt><dd>1マイル＝1.609344kmで換算して結果に出しています。</dd>
+<dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="note">体調がすぐれないときや暑い日・寒い日は無理をせず、ペースより体の様子を優先してください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/timer/?utm_source=pace&amp;utm_medium=site&amp;utm_campaign=timer">タイマー・ストップウォッチ</a><a href="https://mirai-type-lab.github.io/jikan/?utm_source=pace&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=pace&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=pace&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=pace&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／計算はこのページの中だけで行います。単純な計算の目安です。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','pace_'+t);}catch(e){}}}
+const MI=1.609344;
+const DS=[['1km',1],['3km',3],['5km',5],['10km',10],['ハーフ',21.0975],['30km',30],['フル',42.195]];
+let mode='p';
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0;};
+function fmt(sec,showH){
+ if(!isFinite(sec)||sec<0)return '-';
+ sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60,p=n=>String(n).padStart(2,'0');
+ return (h||showH)?h+'時間'+p(m)+'分'+p(s)+'秒':m+'分'+p(s)+'秒';
+}
+const pf=sec=>{if(!isFinite(sec)||sec<=0)return '-';sec=Math.round(sec);return Math.floor(sec/60)+'分'+String(sec%60).padStart(2,'0')+'秒';};
+function getT(){return num('th')*3600+num('tm')*60+num('ts');}
+function getP(){return num('pm')*60+num('ps');}
+function setMode(m){
+ mode=m;
+ [['t1','p'],['t2','t'],['t3','d']].forEach(([id,k])=>$(id).classList.toggle('on',k===m));
+ $('rd').classList.toggle('hide',m==='d');
+ $('rt').classList.toggle('hide',m==='t');
+ $('rp').classList.toggle('hide',m==='p');
+ calc();
+}
+function calc(){
+ let d,t,p;
+ if(mode==='p'){d=num('dist');t=getT();p=d>0&&t>0?t/d:NaN;}
+ else if(mode==='t'){d=num('dist');p=getP();t=d>0&&p>0?d*p:NaN;}
+ else{t=getT();p=getP();d=t>0&&p>0?t/p:NaN;}
+ const ok=isFinite(p)&&p>0&&isFinite(d)&&d>0;
+ if(!ok){$('main').textContent='-';$('detail').textContent='数字を入れてください。';goal(NaN);tbl(NaN);return;}
+ const kmh=3600/p;
+ if(mode==='p')$('main').textContent='キロ '+pf(p);
+ else if(mode==='t')$('main').textContent=fmt(t);
+ else $('main').textContent=(Math.round(d*100)/100).toLocaleString('ja-JP')+' km';
+ const parts=[];
+ if(mode!=='p')parts.push('ペース：キロ'+pf(p));
+ parts.push('時速 '+kmh.toFixed(2)+' km');
+ parts.push('1マイル '+pf(p*MI));
+ parts.push('400m 1周 '+pf(p*0.4));
+ parts.push('100m '+(p/10).toFixed(1)+'秒');
+ if(mode==='d')parts.push('（'+fmt(t)+'で）');
+ $('detail').textContent=parts.join('　／　');
+ goal(p);tbl(p);ev('calc_'+mode);
+}
+function goal(p){
+ $('goal').tBodies[0].innerHTML=isFinite(p)?DS.map(([n,k])=>'<tr><td>'+n+'</td><td>'+fmt(p*k)+'</td></tr>').join(''):'';
+}
+function tbl(p){
+ const rows=[];for(let s=180;s<=600;s+=15)rows.push(s);
+ let best=-1;if(isFinite(p)){let dm=1e9;rows.forEach((s,i)=>{const x=Math.abs(s-p);if(x<dm){dm=x;best=i;}});}
+ $('hy').tBodies[0].innerHTML=rows.map((s,i)=>'<tr'+(i===best?' class="hl"':'')+'><td>'+pf(s)+'</td><td>'+(3600/s).toFixed(1)+'km</td><td>'+fmt(s*5)+'</td><td>'+fmt(s*10)+'</td><td>'+fmt(s*21.0975,true)+'</td><td>'+fmt(s*42.195,true)+'</td></tr>').join('');
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{$('dist').value=b.dataset.d;calc();}));
+['dist','th','tm','ts','pm','ps'].forEach(k=>$(k).addEventListener('input',calc));
+try{const q=new URLSearchParams(location.search);const d=parseFloat(q.get('d'));if(isFinite(d)&&d>0)$('dist').value=d;const m=q.get('m');if(m==='t'||m==='d'){setMode(m);}}catch(e){}
+calc();for(const k in sent)delete sent[k];
+</script>
+</body>
+</html>

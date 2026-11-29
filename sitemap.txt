@@ -62,3 +62,4 @@ https://mirai-type-lab.github.io/news/npa-sms/
 https://mirai-type-lab.github.io/news/shurijo/
 https://mirai-type-lab.github.io/hiwari/
 https://mirai-type-lab.github.io/jikyu/
+https://mirai-type-lab.github.io/pace/
