@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ローマ字変換｜名前をパスポートのヘボン式に・訓令式・長音の書き方</title>
+<meta name="description" content="ひらがな・カタカナを入れるとローマ字に変換。パスポート（旅券）用のヘボン式（SATO・HOMMA・HATCHO）、OH表記（SATOH）、長音記号つきのヘボン式（satō）、訓令式（si・ti・tu）を一度に。姓名の並べ方、ヘボン式と訓令式の50音表も。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/romaji/">
+<meta property="og:title" content="ローマ字変換｜名前をパスポートのヘボン式に">
+<meta property="og:description" content="名前をかなで入れるだけ。パスポートのヘボン式・OH表記・訓令式を一度に。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/romaji/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ローマ字変換", "url": "https://mirai-type-lab.github.io/romaji/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "パスポートのローマ字はどう決まる？", "acceptedAnswer": {"@type": "Answer", "text": "外務省の旅券用ヘボン式で書きます。し＝SHI、ち＝CHI、つ＝TSU、ふ＝FU、じ＝JIのように書き、長くのばす音（おう・おお・うう）は書きません（さとう＝SATO、ゆうこ＝YUKO）。"}}, {"@type": "Question", "name": "「ん」がMになるのはいつ？", "acceptedAnswer": {"@type": "Answer", "text": "パスポートでは、B・M・Pの前の「ん」をMと書きます（なんば＝NAMBA、ほんま＝HOMMA、じゅんぺい＝JUMPEI）。それ以外はNです。"}}, {"@type": "Question", "name": "「っ」はどう書く？", "acceptedAnswer": {"@type": "Answer", "text": "次の字の子音を重ねます（はっとり＝HATTORI、いっぺい＝IPPEI）。CHの前だけはTを足します（はっちょう＝HATCHO）。"}}, {"@type": "Question", "name": "SATOHのようにOHと書ける？", "acceptedAnswer": {"@type": "Answer", "text": "お段の長音（おう・おお）は、申請のときに希望すればOHで書くこともできます（さとう＝SATOH、おおの＝OHNO）。一度決めた書き方は変えにくいので、申請先の窓口で確かめてください。"}}, {"@type": "Question", "name": "入れた名前は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "変換はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:4.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:5em}
+input.n2{width:4em}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.pre button{font-size:13px;padding:6px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.res p{font-size:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{background:#e6efff;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+textarea{width:100%;min-height:110px;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px}
+.g2 b{display:block;font-size:18px;font-variant-numeric:tabular-nums;word-break:break-all}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ローマ字変換</h1>
+<p class="sub">ひらがな・カタカナ→ローマ字。パスポートのヘボン式・OH表記・訓令式を一度に。</p>
+
+<div class="card">
+<div class="tabs" style="grid-template-columns:1fr 1fr" role="tablist">
+<button id="t1" class="on" onclick="setMode('a')">名前（パスポート）</button>
+<button id="t2" onclick="setMode('b')">ことば・地名・文</button>
+</div>
+<div id="ma">
+<div class="row"><span class="k">姓（かな）</span><input id="sei" style="width:10em" value="さとう" oninput="calcA()"></div>
+<div class="row"><span class="k">名（かな）</span><input id="mei" style="width:10em" value="じゅんいち" oninput="calcA()"></div>
+<div class="pre"><button onclick="setA('おおの','きょうこ')">おおの きょうこ</button><button onclick="setA('ほんま','けんいち')">ほんま けんいち</button><button onclick="setA('はっとり','ゆうた')">はっとり ゆうた</button><button onclick="setA('なんば','しんじ')">なんば しんじ</button></div>
+<p class="note" style="margin-top:2px">漢字は読めないので、ひらがなかカタカナで入れてください。</p>
+<div class="res">
+<p>パスポート（ヘボン式・ふつう）</p><div class="big" id="a1">-</div>
+<div class="g2" style="margin-top:8px">
+<div>OH表記（希望すれば）<b id="a2">-</b></div>
+<div>名・姓の順（英語の書類）<b id="a3">-</b></div>
+<div>ヘボン式（長音記号）<b id="a4">-</b></div>
+<div>訓令式<b id="a5">-</b></div>
+</div>
+<p class="note" id="an"></p>
+</div>
+</div>
+<div id="mb" class="hide">
+<textarea id="bt" oninput="calcB()">しんじゅく とうきょう きょうと ほっかいどう</textarea>
+<div class="pre"><button onclick="setB('おおさか なごや せんだい')">地名</button><button onclick="setB('ありがとう ございます')">あいさつ</button><button onclick="setB('ラーメン ギョーザ チャーハン')">カタカナ</button></div>
+<div class="res">
+<div class="g2">
+<div>ヘボン式（パスポート風）<b id="b1" style="font-size:15px">-</b></div>
+<div>ヘボン式（長音記号）<b id="b2" style="font-size:15px">-</b></div>
+<div>訓令式<b id="b3" style="font-size:15px">-</b></div>
+<div>大文字<b id="b4" style="font-size:15px">-</b></div>
+</div>
+<p class="note">駅や道路の案内はヘボン式（長音記号つきか、長音を書かない形）が多く、小学校で最初に習うのは訓令式です。</p>
+</div>
+</div>
+</div>
+
+<h2>パスポートの書き方のきまり</h2>
+<div class="card tw"><table>
+<tr><th>きまり</th><th>かな</th><th>ローマ字</th></tr>
+<tr><td>長くのばす音は書かない</td><td>さとう・おおの・ゆうこ</td><td>SATO・ONO・YUKO</td></tr>
+<tr><td>「えい」「いい」はそのまま</td><td>けいこ・にいがた</td><td>KEIKO・NIIGATA</td></tr>
+<tr><td>B・M・Pの前の「ん」はM</td><td>なんば・ほんま・じゅんぺい</td><td>NAMBA・HOMMA・JUMPEI</td></tr>
+<tr><td>「っ」は子音を重ねる</td><td>はっとり・いっぺい</td><td>HATTORI・IPPEI</td></tr>
+<tr><td>CHの前の「っ」はT</td><td>はっちょう</td><td>HATCHO</td></tr>
+<tr><td>「ん」＋母音もN1つ</td><td>しんいち</td><td>SHINICHI</td></tr>
+</table>
+<p class="note">外務省の旅券用ヘボン式のきまりをもとにした目安です。外国の名前・つづりの例外は申請先の窓口で確かめてください。</p></div>
+
+<h2>ヘボン式と訓令式のちがう字</h2>
+<div class="card tw"><table>
+<tr><th>かな</th><th>ヘボン式</th><th>訓令式</th></tr>
+<tbody id="tb1"></tbody>
+</table></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>パスポートのローマ字はどう決まる？</dt><dd>外務省の旅券用ヘボン式で書きます。し＝SHI、ち＝CHI、つ＝TSU、ふ＝FU、じ＝JIのように書き、長くのばす音（おう・おお・うう）は書きません（さとう＝SATO、ゆうこ＝YUKO）。</dd>
+<dt>「ん」がMになるのはいつ？</dt><dd>パスポートでは、B・M・Pの前の「ん」をMと書きます（なんば＝NAMBA、ほんま＝HOMMA、じゅんぺい＝JUMPEI）。それ以外はNです。</dd>
+<dt>「っ」はどう書く？</dt><dd>次の字の子音を重ねます（はっとり＝HATTORI、いっぺい＝IPPEI）。CHの前だけはTを足します（はっちょう＝HATCHO）。</dd>
+<dt>SATOHのようにOHと書ける？</dt><dd>お段の長音（おう・おお）は、申請のときに希望すればOHで書くこともできます（さとう＝SATOH、おおの＝OHNO）。一度決めた書き方は変えにくいので、申請先の窓口で確かめてください。</dd>
+<dt>入れた名前は保存される？</dt><dd>変換はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+
+<h2>ほかの便利ツール</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/kansuji/?utm_source=romaji&amp;utm_medium=site&amp;utm_campaign=kansuji">漢数字変換</a><a href="https://mirai-type-lab.github.io/henkan/?utm_source=romaji&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=romaji&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/jisa/?utm_source=romaji&amp;utm_medium=site&amp;utm_campaign=jisa">時差計算</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=romaji&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢早見表</a><a href="https://mirai-type-lab.github.io/tetsuzuki/?utm_source=romaji&amp;utm_medium=site&amp;utm_campaign=tetsuzuki">くらしの手続きカレンダー</a><a href="https://mirai-type-lab.github.io/password/?utm_source=romaji&amp;utm_medium=site&amp;utm_campaign=password">パスワード生成</a><a href="https://mirai-type-lab.github.io/news/?utm_source=romaji&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／変換はこのページの中だけで行います。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const sent={};function ev(t){if(!sent[t]){sent[t]=true;try{gtag('event','romaji_'+t);}catch(e){}}}
+const B={'あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so','た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho','ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','ゐ':'i','ゑ':'e','を':'o','が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo','だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do','ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','ゔ':'vu','ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o','ゃ':'ya','ゅ':'yu','ょ':'yo','ゎ':'wa'};
+const KR={'し':'si','ち':'ti','つ':'tu','ふ':'hu','じ':'zi','ぢ':'zi','づ':'zu','を':'o'};
+const Y={'き':'k','ぎ':'g','に':'n','ひ':'h','び':'b','ぴ':'p','み':'m','り':'r'};
+const YH={'し':'sh','ち':'ch','じ':'j','ぢ':'j'},YK={'し':'sy','ち':'ty','じ':'zy','ぢ':'zy'};
+const X={'てぃ':'ti','でぃ':'di','とぅ':'tu','どぅ':'du','ふぁ':'fa','ふぃ':'fi','ふぇ':'fe','ふぉ':'fo','ゔぁ':'va','ゔぃ':'vi','ゔぇ':'ve','ゔぉ':'vo','うぃ':'wi','うぇ':'we','うぉ':'wo','しぇ':'she','じぇ':'je','ちぇ':'che','つぁ':'tsa','つぃ':'tsi','つぇ':'tse','つぉ':'tso','てゅ':'tyu','でゅ':'dyu','ふゅ':'fyu','いぇ':'ye','くぁ':'kwa'};
+function toHira(s){return s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));}
+function units(s){s=toHira(s.normalize('NFKC'));const u=[];let i=0;
+ while(i<s.length){const c=s[i],n=s[i+1]||'';
+  if(n&&'ゃゅょ'.includes(n)&&(Y[c]||YH[c])){const v={'ゃ':'a','ゅ':'u','ょ':'o'}[n];
+   u.push({t:'k',h:(Y[c]?Y[c]+'y':YH[c])+v,k:(Y[c]?Y[c]+'y':YK[c])+v,v,src:c+n});i+=2;continue;}
+  if(n&&X[c+n]){const r=X[c+n];u.push({t:'k',h:r,k:r,v:r.slice(-1),src:c+n});i+=2;continue;}
+  if(c==='っ'){u.push({t:'q',src:c});i++;continue;}
+  if(c==='ん'){u.push({t:'n',src:c});i++;continue;}
+  if(c==='ー'||c==='〜'||c==='～'){u.push({t:'l',src:c});i++;continue;}
+  if(B[c]){const h=B[c],k=KR[c]||h;u.push({t:'k',h,k,v:h.slice(-1),src:c,pv:'あいうえお'.includes(c)});i++;continue;}
+  u.push({t:'o',src:c});i++;}
+ return u;}
+// mode: 'p' passport, 'po' passport with OH, 'h' hepburn macron, 'k' kunrei
+function conv(s,mode){const u=units(s),sys=mode==='k'?'k':'h';const M={a:'ā',i:'ī',u:'ū',e:'ē',o:'ō'},C={a:'â',i:'î',u:'û',e:'ê',o:'ô'};let out='',warn=[];
+ const nextK=j=>{for(let x=j;x<u.length;x++){if(u[x].t==='k')return u[x];if(u[x].t!=='q')return null;}return null;};
+ for(let j=0;j<u.length;j++){const a=u[j];
+  if(a.t==='k'){let r=a[sys];
+   const p=u[j-1];
+   if(p&&p.t==='k'&&a.pv&&j>0){const pv=p.v,cv=r;
+    const lo=(pv==='o'&&(cv==='u'||cv==='o'))||(pv==='u'&&cv==='u')||(pv==='a'&&cv==='a'&&mode!=='p'&&mode!=='po')||(pv==='e'&&cv==='e'&&mode!=='p'&&mode!=='po');
+    if(lo){ if(mode==='p'){continue;} if(mode==='po'){if(pv==='o'){out+='h';continue;}continue;}
+      if(mode==='h'){out=out.slice(0,-1)+M[pv];continue;} if(mode==='k'){out=out.slice(0,-1)+C[pv];continue;}}
+   }
+   out+=r;continue;}
+  if(a.t==='q'){const nk=nextK(j+1);if(!nk){out+=sys==='k'?'xtu':'';continue;}const r=nk[sys];out+=(sys==='h'&&r.startsWith('ch'))?'t':r[0];continue;}
+  if(a.t==='n'){const nk=u[j+1];let r='n';
+   if(nk&&nk.t==='k'){const f=nk[sys][0];
+    if((mode==='p'||mode==='po')&&'bmp'.includes(f))r='m';
+    else if((mode==='h'||mode==='k')&&'aiueoy'.includes(f))r="n'";}
+   out+=r;continue;}
+  if(a.t==='l'){const pv=out.slice(-1);if(mode==='h'&&M[pv]){out=out.slice(0,-1)+M[pv];}else if(mode==='k'&&C[pv]){out=out.slice(0,-1)+C[pv];}continue;}
+  out+=a.src;}
+ return out;}
+
+
+const cap=s=>s.replace(/(^|\s)([a-zāīūēōâîûêô])/g,(m,a,b)=>a+b.toUpperCase());
+const bad=s=>/[\u4e00-\u9fff]/.test(s);
+function calcA(){const s=$('sei').value.trim(),m=$('mei').value.trim();
+ const P=x=>conv(x,'p').toUpperCase(),O=x=>conv(x,'po').toUpperCase();
+ $('a1').textContent=(P(s)+' '+P(m)).trim()||'-';
+ $('a2').textContent=(O(s)+' '+O(m)).trim()||'-';
+ $('a3').textContent=(cap(conv(m,'p'))+' '+cap(conv(s,'p'))).trim()||'-';
+ $('a4').textContent=(cap(conv(s,'h'))+' '+cap(conv(m,'h'))).trim()||'-';
+ $('a5').textContent=(cap(conv(s,'k'))+' '+cap(conv(m,'k'))).trim()||'-';
+ $('an').textContent=bad(s+m)?'漢字が入っています。漢字はそのまま残るので、読みをかなで入れてください。':(P(s)+P(m))!==(O(s)+O(m))?'OH表記は、申請のときに希望した人だけが使えます。ふつうは上の形です。':'';
+ if(s||m)ev('a');}
+function calcB(){const t=$('bt').value;$('b1').textContent=conv(t,'p')||'-';$('b2').textContent=conv(t,'h')||'-';$('b3').textContent=conv(t,'k')||'-';$('b4').textContent=conv(t,'p').toUpperCase()||'-';if(t)ev('b');}
+function setA(a,b){$('sei').value=a;$('mei').value=b;calcA();}
+function setB(t){$('bt').value=t;calcB();}
+function setMode(m){$('ma').classList.toggle('hide',m!=='a');$('mb').classList.toggle('hide',m!=='b');$('t1').classList.toggle('on',m==='a');$('t2').classList.toggle('on',m==='b');}
+$('tb1').innerHTML=['し','ち','つ','ふ','じ','ぢ','しゃ','しゅ','しょ','ちゃ','ちゅ','ちょ','じゃ','じゅ','じょ','を'].map(k=>'<tr><td>'+k+'</td><td>'+conv(k,'h')+'</td><td>'+conv(k,'k')+'</td></tr>').join('');
+calcA();calcB();
+</script>
+</body>
+</html>
