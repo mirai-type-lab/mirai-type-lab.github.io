@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel列番号変換｜AA列は何列目？列のアルファベット⇔数字・A1⇔R1C1・範囲のセル数</title>
+<meta name="description" content="Excel・Googleスプレッドシートの列のアルファベット（A・AA・XFD）と列番号（1・27・16384）を相互に変換。A1形式⇔R1C1形式、A1:C10 のような範囲の列数・行数・セル数、まとめて変換、早見表つき。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/retsu/">
+<meta property="og:title" content="Excel列番号変換（列のアルファベット⇔数字）">
+<meta property="og:description" content="AA列は何列目？列の文字と番号、A1⇔R1C1、範囲のセル数をその場で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/retsu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Excel列番号変換", "url": "https://mirai-type-lab.github.io/retsu/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Excelの列は何列目まである？", "acceptedAnswer": {"@type": "Answer", "text": "Excel 2007 以降は XFD 列（16,384列目）、行は1,048,576行目までです。Googleスプレッドシートも列は最大18,278（ZZZ）まで名前が付けられますが、1枚に置ける列の数は別に決まっています。"}}, {"@type": "Question", "name": "AA列は何列目？", "acceptedAnswer": {"@type": "Answer", "text": "27列目です。A〜Zの26列のあとは、AA（27）・AB（28）…AZ（52）・BA（53）…ZZ（702）・AAA（703）と続きます。26進数に似ていますが「0」にあたる字がないのが特ちょうです。"}}, {"@type": "Question", "name": "列番号をアルファベットにする関数は？", "acceptedAnswer": {"@type": "Answer", "text": "Excel・Googleスプレッドシートでは =SUBSTITUTE(ADDRESS(1,列番号,4),\"1\",\"\") で列番号を文字に、=COLUMN(INDIRECT(\"AA1\")) で文字を列番号にできます。"}}, {"@type": "Question", "name": "R1C1形式とは？", "acceptedAnswer": {"@type": "Answer", "text": "行（Row）と列（Column）を数で書く形式で、A1 は R1C1、C5 は R5C3 です。Excel の「ファイル→オプション→数式→R1C1参照形式を使用する」で切りかえられます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+
+</head>
+<body>
+<div class="wrap">
+<h1>Excel列番号変換</h1>
+<p class="sub">列のアルファベット⇔列番号・A1⇔R1C1・範囲のセル数。入れた文字は送信・保存しません</p>
+<h2>列のアルファベット ⇔ 列番号</h2>
+<div class="card">
+<div class="row"><span class="k">列の文字</span><input class="n" id="a1" type="text" value="AA" autocapitalize="characters" spellcheck="false"></div>
+<div class="res"><div class="big" id="ar">—</div><div class="f" id="af"></div></div>
+<div class="row" style="margin-top:12px"><span class="k">列番号</span><input class="n" id="b1" type="text" inputmode="numeric" value="100"></div>
+<div class="res"><div class="big" id="br">—</div><div class="f" id="bf"></div></div>
+</div>
+<h2>セル・範囲（A1形式 ⇔ R1C1形式）</h2>
+<div class="card">
+<div class="row"><span class="k">セル・範囲</span><input class="w" id="c1" type="text" value="B3:AD120" spellcheck="false" style="width:12em"></div>
+<p class="note">例：C5、$B$2、A1:C10、R5C3、R2C2:R10C4、A:C（列全体）、3:7（行全体）</p>
+<div class="res"><div class="big" id="cr">—</div><div class="f" id="cf"></div></div>
+</div>
+<h2>まとめて変換</h2>
+<div class="card">
+<textarea id="d1" spellcheck="false">A
+Z
+AA
+AZ
+ZZ
+XFD
+703</textarea>
+<p class="note">1行に1つ。文字なら列番号、数なら列の文字にします。</p>
+<div class="tw"><table class="kv" id="dt"></table></div>
+<div class="btns"><button id="dc" class="s">結果をコピー</button></div>
+</div>
+<h2>早見表</h2>
+<div class="card"><div class="tabs"><button id="t1" class="on">1〜52列</button><button id="t2">区切りの列</button></div>
+<div class="tw"><table id="tt"></table></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>Excelの列は何列目まである？</dt><dd>Excel 2007 以降は XFD 列（16,384列目）、行は1,048,576行目までです。Googleスプレッドシートも列は最大18,278（ZZZ）まで名前が付けられますが、1枚に置ける列の数は別に決まっています。</dd><dt>AA列は何列目？</dt><dd>27列目です。A〜Zの26列のあとは、AA（27）・AB（28）…AZ（52）・BA（53）…ZZ（702）・AAA（703）と続きます。26進数に似ていますが「0」にあたる字がないのが特ちょうです。</dd><dt>列番号をアルファベットにする関数は？</dt><dd>Excel・Googleスプレッドシートでは =SUBSTITUTE(ADDRESS(1,列番号,4),"1","") で列番号を文字に、=COLUMN(INDIRECT("AA1")) で文字を列番号にできます。</dd><dt>R1C1形式とは？</dt><dd>行（Row）と列（Column）を数で書く形式で、A1 は R1C1、C5 は R5C3 です。Excel の「ファイル→オプション→数式→R1C1参照形式を使用する」で切りかえられます。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=retsu&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/gyou/?utm_source=retsu&amp;utm_medium=site&amp;utm_campaign=gyou">重複削除・並べ替え</a><a href="https://mirai-type-lab.github.io/json/?utm_source=retsu&amp;utm_medium=site&amp;utm_campaign=json">JSON整形・CSV変換</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=retsu&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/henkan/?utm_source=retsu&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/hasu/?utm_source=retsu&amp;utm_medium=site&amp;utm_campaign=hasu">四捨五入・切り捨て</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=retsu&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた文字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const MAXC=16384,MAXR=1048576;
+const Z=s=>String(s).replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g,' ').trim();
+const fmt=n=>n.toLocaleString('ja-JP');
+function c2n(s){let n=0;for(const ch of s)n=n*26+(ch.charCodeAt(0)-64);return n}
+function n2c(n){let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+const over=(c,r)=>(c>MAXC?'（Excelの列の上限 XFD＝16,384列目を超えています）':'')+(r>MAXR?'（Excelの行の上限 1,048,576行目を超えています）':'');
+function steps(s){let t=[],n=0;for(const ch of s){n=n*26+(ch.charCodeAt(0)-64);}const p=[...s].map((ch,i)=>ch+'('+(ch.charCodeAt(0)-64)+')×26'+(s.length-1-i>1?'^'+(s.length-1-i):s.length-1-i===1?'':'^0')).map(x=>x.replace('×26^0','')).join(' ＋ ');return p+' ＝ '+fmt(n)}
+function A(){const v=Z($('a1').value).toUpperCase();if(!/^[A-Z]{1,7}$/.test(v)){$('ar').textContent='—';$('af').textContent='A〜Z の文字で入れてください（例：AA、XFD）';return}
+const n=c2n(v);$('ar').textContent=v+'列 ＝ '+fmt(n)+'列目';$('af').innerHTML='計算：'+steps(v)+'<br>となりの列：'+(n>1?n2c(n-1)+'（'+fmt(n-1)+'）← ':'')+v+' → '+n2c(n+1)+'（'+fmt(n+1)+'）'+over(n,0)}
+function B(){const s=Z($('b1').value).replace(/,/g,'');if(!/^\d{1,10}$/.test(s)||+s<1){$('br').textContent='—';$('bf').textContent='1以上の整数で入れてください';return}
+const n=+s,c=n2c(n);$('br').textContent=fmt(n)+'列目 ＝ '+c+'列';$('bf').innerHTML='Excelの式なら =SUBSTITUTE(ADDRESS(1,'+n+',4),"1","") でも '+c+' が出ます'+over(n,0)}
+function cell(t){t=t.replace(/\$/g,'');let m;
+if(m=t.match(/^([A-Z]{1,7})(\d+)$/))return {c:c2n(m[1]),r:+m[2]};
+if(m=t.match(/^R(\d+)C(\d+)$/))return {c:+m[2],r:+m[1]};
+if(m=t.match(/^([A-Z]{1,7})$/))return {c:c2n(m[1]),r:null};
+if(m=t.match(/^(\d+)$/))return {c:null,r:+m[1]};
+if(m=t.match(/^R(\d+)$/))return {c:null,r:+m[1]};
+if(m=t.match(/^C(\d+)$/))return {c:+m[1],r:null};
+return null}
+const a1=p=>(p.c?n2c(p.c):'')+(p.r?p.r:''),rc=p=>(p.r?'R'+p.r:'')+(p.c?'C'+p.c:'');
+function C(){const v=Z($('c1').value).toUpperCase().replace(/\s/g,'');const parts=v.split(':');
+if(!v||parts.length>2){$('cr').textContent='—';$('cf').textContent='セル（C5）か範囲（A1:C10）で入れてください';return}
+const ps=parts.map(cell);if(ps.some(p=>!p||p.c===0||p.r===0)){$('cr').textContent='—';$('cf').textContent='読めない書き方です（例：C5、A1:C10、R5C3）';return}
+if(ps.length===1){const p=ps[0];if(!p.c||!p.r){$('cr').textContent='—';$('cf').textContent='1つのセルは列と行の両方を書いてください（列全体・行全体は A:C や 3:7 の形で）';return}
+$('cr').textContent=a1(p)+' ＝ '+rc(p);$('cf').innerHTML=fmt(p.r)+'行目・'+fmt(p.c)+'列目（'+n2c(p.c)+'列）'+over(p.c,p.r);return}
+let [p,q]=ps;if((p.c===null)!==(q.c===null)||(p.r===null)!==(q.r===null)){$('cr').textContent='—';$('cf').textContent='範囲の始めと終わりは同じ形で書いてください（A1:C10、A:C、3:7）';return}
+const c1=p.c?Math.min(p.c,q.c):1,c2=p.c?Math.max(p.c,q.c):MAXC,r1=p.r?Math.min(p.r,q.r):1,r2=p.r?Math.max(p.r,q.r):MAXR;
+const P={c:p.c?c1:null,r:p.r?r1:null},Q={c:p.c?c2:null,r:p.r?r2:null};
+const nc=c2-c1+1,nr=r2-r1+1;
+$('cr').textContent=a1(P)+':'+a1(Q)+' ＝ '+rc(P)+':'+rc(Q);
+$('cf').innerHTML=(p.c?n2c(c1)+'〜'+n2c(c2)+'列（'+fmt(c1)+'〜'+fmt(c2)+'列目）':'全部の列（A〜XFD）')+'、'+(p.r?fmt(r1)+'〜'+fmt(r2)+'行目':'全部の行（1〜1,048,576）')+'<br><b>'+fmt(nc)+'列 × '+fmt(nr)+'行 ＝ '+fmt(nc*nr)+'セル</b>'+over(c2,r2)}
+let OUT='';
+function D(){const ls=$('d1').value.split(/\r?\n/);let h='<tr><th>入力</th><th>結果</th></tr>';OUT='';
+ls.forEach(l=>{const s=Z(l).toUpperCase();if(!s)return;let r;if(/^[A-Z]{1,7}$/.test(s))r=String(c2n(s));else if(/^\d{1,10}$/.test(s)&&+s>0)r=n2c(+s);else r='？';
+h+='<tr><td>'+s.replace(/</g,'&lt;')+'</td><td class="v">'+r+'</td></tr>';OUT+=s+'\t'+r+'\n'});$('dt').innerHTML=h}
+function T(m){$('t1').classList.toggle('on',m===1);$('t2').classList.toggle('on',m===2);let h='<tr><th>列</th><th>番号</th><th>列</th><th>番号</th></tr>';
+if(m===1){for(let i=1;i<=26;i++)h+='<tr><td>'+n2c(i)+'</td><td>'+i+'</td><td>'+n2c(i+26)+'</td><td>'+(i+26)+'</td></tr>'}
+else{const a=[26,27,52,53,100,104,130,182,208,256,260,500,676,702,703,1000,1024,10000,16384];for(let i=0;i<a.length;i+=2){h+='<tr><td>'+n2c(a[i])+'</td><td>'+fmt(a[i])+'</td>'+(a[i+1]?'<td>'+n2c(a[i+1])+'</td><td>'+fmt(a[i+1])+'</td>':'<td></td><td></td>')+'</tr>'}}
+$('tt').innerHTML=h}
+$('a1').addEventListener('input',A);$('b1').addEventListener('input',B);$('c1').addEventListener('input',C);$('d1').addEventListener('input',D);
+$('dc').onclick=()=>{try{navigator.clipboard.writeText(OUT);$('dc').textContent='コピーしました'}catch(e){}setTimeout(()=>$('dc').textContent='結果をコピー',1500)};
+$('t1').onclick=()=>T(1);$('t2').onclick=()=>T(2);
+A();B();C();D();T(1);
+</script>
+</body>
+</html>
