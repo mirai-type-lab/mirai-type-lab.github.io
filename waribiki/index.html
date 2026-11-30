@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>割引計算｜○％オフ・○割引の値段、二重割引、ポイント還元の実質価格</title>
+<meta name="description" content="○％オフ・○割引・○円引きの割引後の値段と割引額、20％オフ＋さらに10％オフのような二重割引、ポイント還元の実質価格と実質割引率、元値と売値から何％引きか、まとめ買いの1個あたりの単価くらべ、割引の早見表。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/waribiki/">
+<meta property="og:title" content="割引計算（○％オフ・二重割引・ポイント還元の実質価格）">
+<meta property="og:description" content="○％オフの値段、二重割引、ポイント還元は実質いくら？をすぐ計算。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/waribiki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "割引計算", "url": "https://mirai-type-lab.github.io/waribiki/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2割引は何％オフ？", "acceptedAnswer": {"@type": "Answer", "text": "1割＝10％なので、2割引は20％オフです。1,000円の2割引は1,000×(1−0.2)＝800円です。"}}, {"@type": "Question", "name": "20％オフのあとさらに10％オフは30％オフと同じ？", "acceptedAnswer": {"@type": "Answer", "text": "同じではありません。1,000円の20％オフで800円、そこから10％オフで720円となり、割引は合計28％です。30％オフなら700円です。2回の割引は（1−0.2）×（1−0.1）＝0.72 のようにかけ算になります。"}}, {"@type": "Question", "name": "10％ポイント還元は10％引きと同じ？", "acceptedAnswer": {"@type": "Answer", "text": "同じではありません。1,000円で100ポイントもらう場合、1,100円分の価値に1,000円を払うと考えると実質の割引率は100÷1,100＝約9.1％です。支払った額からポイントを引いた実質の負担は900円です。ポイントは使える店・期限があるので、現金の値引きと同じには使えないこともあります。"}}, {"@type": "Question", "name": "何％引きかはどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "（元の値段−売っている値段）÷元の値段×100 です。3,980円が2,980円なら 1,000÷3,980×100＝約25.1％引きです。"}}, {"@type": "Question", "name": "消費税はどう入る？", "acceptedAnswer": {"@type": "Answer", "text": "日本の値段は税込で表示するのが決まりです。税込の値段から割引すれば、割引後も税込のままです。税抜の値段から割り引いた場合は、最後に税（標準10％・食品などの軽減8％）をかけます。お店によって1円未満の切り捨て・四捨五入がちがうため、1円ずれることがあります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>割引計算</h1>
+<p class="sub">○％オフ・○割引・二重割引・ポイント還元の実質価格。入れた数は送信・保存しません</p>
+<div class="row" style="justify-content:center"><select id="rd"><option value="floor">1円未満 切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></div>
+
+<h2>割引後の値段</h2>
+<div class="card">
+<div class="row"><span class="k">元の値段</span><input class="n" id="a1" type="text" inputmode="decimal" value="3980">円</div>
+<div class="row"><span class="k">割引</span><input class="n" id="a2" type="text" inputmode="decimal" value="20"><select id="a3"><option value="p">％オフ</option><option value="w">割引</option><option value="y">円引き</option></select></div>
+<div class="res"><div class="big" id="ar"></div><div class="f" id="af"></div></div>
+</div>
+
+<h2>二重割引（○％オフからさらに○％オフ）</h2>
+<div class="card">
+<div class="row"><span class="k">元の値段</span><input class="n" id="b1" type="text" inputmode="decimal" value="10000">円</div>
+<div class="row"><span class="k">1回目</span><input class="n" id="b2" type="text" inputmode="decimal" value="20"><select id="b3"><option value="p">％オフ</option><option value="w">割引</option><option value="y">円引き</option></select></div>
+<div class="row"><span class="k">2回目</span><input class="n" id="b4" type="text" inputmode="decimal" value="10"><select id="b5"><option value="p">％オフ</option><option value="w">割引</option><option value="y">円引き</option></select></div>
+<div class="res"><div class="big" id="br"></div><div class="f" id="bf"></div></div>
+<p class="note">％の割引を2回かけると、足した％より少し小さくなります（20％＋10％＝28％オフ）。</p>
+</div>
+
+<h2>ポイント還元の実質価格</h2>
+<div class="card">
+<div class="row"><span class="k">払う値段</span><input class="n" id="c1" type="text" inputmode="decimal" value="10000">円</div>
+<div class="row"><span class="k">ポイント</span><input class="n" id="c2" type="text" inputmode="decimal" value="10"><select id="c3"><option value="p">％還元</option><option value="y">ポイント（1pt＝1円）</option></select></div>
+<div class="row"><span class="k">くらべる値引き</span><input class="n" id="c4" type="text" inputmode="decimal" value="8">％オフ（空けてもよい）</div>
+<div class="res"><div class="big" id="cr"></div><div class="f" id="cf"></div></div>
+<p class="note">ポイントは使える店・期限・上限があります。すぐ使わない・使い切れない時は、現金の値引きのほうが得なこともあります。</p>
+</div>
+
+<h2>何％引き？（元の値段と売っている値段から）</h2>
+<div class="card">
+<div class="row"><span class="k">元の値段</span><input class="n" id="d1" type="text" inputmode="decimal" value="3980">円</div>
+<div class="row"><span class="k">売っている値段</span><input class="n" id="d2" type="text" inputmode="decimal" value="2980">円</div>
+<div class="res"><div class="big" id="dr"></div><div class="f" id="df"></div></div>
+</div>
+
+<h2>まとめ買い・大容量はどっちが安い？（1個・1gあたり）</h2>
+<div class="card">
+<div class="row"><span class="k">A</span><input class="n" id="e1" type="text" inputmode="decimal" value="298">円で<input class="n" id="e2" type="text" inputmode="decimal" value="500">（個・g・mLなど）</div>
+<div class="row"><span class="k">B</span><input class="n" id="e3" type="text" inputmode="decimal" value="458">円で<input class="n" id="e4" type="text" inputmode="decimal" value="900"></div>
+<div class="res"><div class="big" id="er"></div><div class="f" id="ef"></div></div>
+</div>
+
+<h2>割引の早見表</h2>
+<div class="card">
+<div class="row"><span class="k">元の値段</span><input class="n" id="t1" type="text" inputmode="decimal" value="5000">円</div>
+<div class="tw"><table id="tt"></table></div>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>2割引は何％オフ？</dt><dd>1割＝10％なので、2割引は20％オフです。1,000円の2割引は1,000×(1−0.2)＝800円です。</dd><dt>20％オフのあとさらに10％オフは30％オフと同じ？</dt><dd>同じではありません。1,000円の20％オフで800円、そこから10％オフで720円となり、割引は合計28％です。30％オフなら700円です。2回の割引は（1−0.2）×（1−0.1）＝0.72 のようにかけ算になります。</dd><dt>10％ポイント還元は10％引きと同じ？</dt><dd>同じではありません。1,000円で100ポイントもらう場合、1,100円分の価値に1,000円を払うと考えると実質の割引率は100÷1,100＝約9.1％です。支払った額からポイントを引いた実質の負担は900円です。ポイントは使える店・期限があるので、現金の値引きと同じには使えないこともあります。</dd><dt>何％引きかはどう計算する？</dt><dd>（元の値段−売っている値段）÷元の値段×100 です。3,980円が2,980円なら 1,000÷3,980×100＝約25.1％引きです。</dd><dt>消費税はどう入る？</dt><dd>日本の値段は税込で表示するのが決まりです。税込の値段から割引すれば、割引後も税込のままです。税抜の値段から割り引いた場合は、最後に税（標準10％・食品などの軽減8％）をかけます。お店によって1円未満の切り捨て・四捨五入がちがうため、1円ずれることがあります。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/wariai/?utm_source=waribiki&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=waribiki&amp;utm_medium=site&amp;utm_campaign=zeikomi">消費税計算</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=waribiki&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘</a><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=waribiki&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=waribiki&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=waribiki&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function num(s){s=String(s).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[,，\s円%％]/g,'');if(s==='')return NaN;return Number(s)}
+function R(x){const m=$('rd').value;const y=Math.round(x*1e6)/1e6;return m==='round'?Math.round(y):m==='ceil'?Math.ceil(y):Math.floor(y)}
+function yen(x){return isFinite(x)?Math.round(x).toLocaleString('ja-JP')+'円':'—'}
+function pc(x){return isFinite(x)?Number(x.toFixed(2)).toLocaleString('ja-JP')+'％':'—'}
+function off(p,v,u){if(u==='y')return{price:R(p-v),txt:v.toLocaleString('ja-JP')+'円引き',rate:v/p};const r=u==='w'?v/10:v/100;return{price:R(p*(1-r)),txt:u==='w'?v+'割引（'+(v*10)+'％オフ）':v+'％オフ',rate:r}}
+function bad(id,m){$(id+'r').textContent='—';$(id+'f').textContent=m}
+function A(){const p=num($('a1').value),v=num($('a2').value),u=$('a3').value;if(!(p>0)||!(v>=0)){bad('a','0より大きい値段と0以上の割引を入れてください');return}const o=off(p,v,u);if(o.price<0){bad('a','割引が元の値段より大きくなっています');return}$('ar').textContent=yen(o.price);$('af').innerHTML=yen(p)+' の '+o.txt+' → '+yen(o.price)+'（'+yen(p-o.price)+' 安い・'+pc((p-o.price)/p*100)+'オフ）'+(u!=='y'?'<br>式：'+p.toLocaleString('ja-JP')+'×(1−'+Number(o.rate.toFixed(6))+')':'')}
+function B(){const p=num($('b1').value),v1=num($('b2').value),v2=num($('b4').value);if(!(p>0)||!(v1>=0)||!(v2>=0)){bad('b','0より大きい値段と0以上の割引を入れてください');return}const o1=off(p,v1,$('b3').value),o2=off(o1.price,v2,$('b5').value);if(o1.price<0||o2.price<0){bad('b','割引が値段より大きくなっています');return}$('br').textContent=yen(o2.price);$('bf').innerHTML=yen(p)+' →（'+o1.txt+'）'+yen(o1.price)+' →（'+o2.txt+'）'+yen(o2.price)+'<br>合計 '+yen(p-o2.price)+' 安い＝全体で '+pc((p-o2.price)/p*100)+'オフ'}
+function C(){const p=num($('c1').value),v=num($('c2').value),k=num($('c4').value);if(!(p>0)||!(v>=0)){bad('c','0より大きい値段と0以上のポイントを入れてください');return}const pt=$('c3').value==='p'?Math.floor(Math.round(p*v*1e4)/1e6):v;$('cr').textContent='実質 '+yen(p-pt);let h=yen(p)+' 払って '+pt.toLocaleString('ja-JP')+'ポイント（1pt＝1円として）<br>払った額から見た割合：'+pc(pt/p*100)+'<br>もらった物とポイントの合計（'+yen(p+pt)+'分）から見た実質の割引率：'+pc(pt/(p+pt)*100);if(k>=0&&k<100){const q=R(p*(1-k/100));h+='<br>くらべる：'+k+'％オフなら '+yen(q)+' → '+(q<p-pt?'値引きのほうが '+yen(p-pt-q)+' 安い':q>p-pt?'ポイント（使い切れば）のほうが '+yen(q-(p-pt))+' 得':'同じ')}$('cf').innerHTML=h+'<br><small>％還元の1ポイント未満は切り捨てで数えています（お店によってちがいます）</small>'}
+function D(){const a=num($('d1').value),b=num($('d2').value);if(!(a>0)||!(b>=0)){bad('d','0より大きい元の値段を入れてください');return}const r=(a-b)/a*100;$('dr').textContent=r>=0?pc(r)+' 引き':pc(-r)+' 高い';$('df').innerHTML='（'+a.toLocaleString('ja-JP')+'−'+b.toLocaleString('ja-JP')+'）÷'+a.toLocaleString('ja-JP')+'×100＝'+pc(r)+(r>0?'（約'+(r/10).toFixed(1)+'割引）':'')}
+function E(){const a=num($('e1').value),x=num($('e2').value),b=num($('e3').value),y=num($('e4').value);if(!(a>0&&x>0&&b>0&&y>0)){bad('e','4つとも0より大きい数を入れてください');return}const ua=a/x,ub=b/y,f=n=>Number(n.toFixed(3)).toLocaleString('ja-JP');$('er').textContent=ua<ub?'A が安い':ua>ub?'B が安い':'同じ';$('ef').innerHTML='A：1あたり '+f(ua)+'円／B：1あたり '+f(ub)+'円'+(ua!==ub?'<br>高いほうは '+pc(Math.abs(ua-ub)/Math.min(ua,ub)*100)+' 割高。100あたりで '+f(Math.abs(ua-ub)*100)+'円 の差':'')}
+function T(){const p=num($('t1').value);let h='<tr><th>割引</th><th>割引後</th><th>安くなる額</th></tr>';for(const r of [5,10,15,20,25,30,35,40,50,60,70,80]){const q=p>0?R(p*(1-r/100)):NaN;h+='<tr><td>'+r+'％オフ'+(r%10===0?'（'+(r/10)+'割引）':'')+'</td><td>'+(p>0?yen(q):'—')+'</td><td>'+(p>0?yen(p-q):'—')+'</td></tr>'}$('tt').innerHTML=h}
+const all=()=>{A();B();C();D();E();T()};
+for(const el of document.querySelectorAll('input,select')){el.addEventListener('input',all);el.addEventListener('change',all)}
+all();
+</script>
+</body>
+</html>
