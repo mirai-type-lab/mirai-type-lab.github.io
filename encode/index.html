@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URLエンコード・Base64変換｜デコードも・日本語OK・HTMLエスケープ</title>
+<meta name="description" content="URLエンコード・デコード（%E3%81%82 ⇔ あ）、Base64のエンコード・デコード（日本語はUTF-8、URL用Base64も）、HTMLエスケープ（&amp;lt; など）、Unicodeエスケープ（\u3042）、文字のUTF-8バイト列・コードポイント表示を1ページで。入れた文字はこのページの中だけで変換し、送信・保存しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/encode/">
+<meta property="og:title" content="URLエンコード・Base64変換">
+<meta property="og:description" content="URL・Base64・HTML・\uエスケープを両方向に。日本語OK、送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/encode/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "URLエンコード・Base64変換", "url": "https://mirai-type-lab.github.io/encode/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "URLエンコードとは？", "acceptedAnswer": {"@type": "Answer", "text": "URLに使えない日本語や記号を、UTF-8のバイトごとに %E3%81%82 のような「%＋16進数2けた」に置きかえることです。「あ」は %E3%81%82 になります。"}}, {"@type": "Question", "name": "Base64で日本語が文字化けするのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "Base64はバイト列を変換する方式なので、文字をどの文字コードでバイトにしたかがそろっていないと化けます。このページはUTF-8で変換します。"}}, {"@type": "Question", "name": "encodeURIComponent と encodeURI の違いは？", "acceptedAnswer": {"@type": "Answer", "text": "encodeURIComponent は / ? & = # なども%にします（値の部分用）。encodeURI はURL全体用で、それらの記号は残します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:110px;resize:vertical}.out{background:#f3f6fb}.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}.tabs{grid-template-columns:repeat(3,1fr)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>URLエンコード・Base64変換</h1>
+<p class="sub">エンコード・デコード両方向／日本語はUTF-8／送信・保存なし</p>
+<div class="card">
+<div class="tabs"><button class="on" data-m="url">URL</button><button data-m="b64">Base64</button><button data-m="html">HTML</button><button data-m="uni">\uエスケープ</button><button data-m="bytes">文字コード</button><button data-m="qs">URLを分解</button></div>
+<div class="row" id="opt-url"><label><input type="checkbox" id="ou-comp" checked> 記号（/ ? &amp; = #）も変換</label><label><input type="checkbox" id="ou-plus"> 空白を + にする（フォーム形式）</label></div>
+<div class="row hide" id="opt-b64"><label><input type="checkbox" id="ob-url"> URL用（- _ を使い = を省く）</label><label><input type="checkbox" id="ob-wrap"> 76文字で改行</label></div>
+<div class="row hide" id="opt-html"><label><input type="checkbox" id="oh-all"> 日本語も &amp;#数字; にする</label></div>
+<textarea id="in" aria-label="変換する文字">東京 タワー?q=あ&amp;x=1</textarea>
+<div class="btns"><button id="enc">エンコード ↓</button><button id="dec" class="s">デコード ↓</button><button id="swap" class="s">↑ 結果を上へ</button><button id="copy" class="s">結果をコピー</button></div>
+<textarea id="out" class="out" readonly aria-label="結果"></textarea>
+<p class="st" id="info"></p><p class="err" id="err"></p>
+</div>
+<h2>よく使う文字の変換表</h2>
+<div class="card tw"><table id="tbl"><tr><th>文字</th><th>URLエンコード</th><th>HTML</th><th>\u</th></tr></table></div>
+<h2>しくみ</h2>
+<div class="card" style="font-size:13px">
+<p><b>URLエンコード</b>　文字をUTF-8のバイトにして、英数字と - _ . ~ 以外を %XX（16進数）にします。「あ」＝E3 81 82 → %E3%81%82。</p>
+<p><b>Base64</b>　バイト列を6ビットずつ区切り、A〜Z a〜z 0〜9 + / の64文字に置きかえます。3バイトが4文字になり、足りない分は = で埋めます。「abc」→ YWJj。</p>
+<p><b>HTMLエスケープ</b>　&amp; &lt; &gt; " ' をそれぞれ &amp;amp; &amp;lt; &amp;gt; &amp;quot; &amp;#39; にして、タグとして読まれないようにします。</p>
+<p><b>\uエスケープ</b>　JavaScript・JSONの書き方。「あ」＝U+3042 → \u3042。絵文字のような U+10000 以上は2つ組（サロゲートペア）になります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>URLエンコードとは？</dt><dd>URLに使えない日本語や記号を、UTF-8のバイトごとに %E3%81%82 のような「%＋16進数2けた」に置きかえることです。「あ」は %E3%81%82 になります。</dd><dt>Base64で日本語が文字化けするのはなぜ？</dt><dd>Base64はバイト列を変換する方式なので、文字をどの文字コードでバイトにしたかがそろっていないと化けます。このページはUTF-8で変換します。</dd><dt>encodeURIComponent と encodeURI の違いは？</dt><dd>encodeURIComponent は / ? & = # なども%にします（値の部分用）。encodeURI はURL全体用で、それらの記号は残します。</dd>
+<dt>入れた文字はどこかに送られる？</dt><dd>送られません。変換はすべてこのページの中（お使いの端末）で行い、保存もしません。パスワードなどを入れても外には出ません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=encode&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/henkan/?utm_source=encode&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=encode&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/iro/?utm_source=encode&amp;utm_medium=site&amp;utm_campaign=iro">カラーコード変換</a><a href="https://mirai-type-lab.github.io/password/?utm_source=encode&amp;utm_medium=site&amp;utm_campaign=password">パスワード作成</a><a href="https://mirai-type-lab.github.io/gyou/?utm_source=encode&amp;utm_medium=site&amp;utm_campaign=gyou">重複削除・並べ替え</a><a href="https://mirai-type-lab.github.io/?utm_source=encode&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた文字はこのページの中だけで変換し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var mode='url';
+var te=new TextEncoder();
+function hex(b){return ('0'+b.toString(16).toUpperCase()).slice(-2)}
+function utf8dec(bytes){return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
+function b64enc(s,urlsafe,wrap){
+  var by=te.encode(s),bin='';
+  for(var i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));
+  var r=btoa(bin);
+  if(urlsafe)r=r.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  if(wrap&&!urlsafe)r=r.replace(/(.{76})/g,'$1\n').replace(/\n$/,'');
+  return r;
+}
+function b64dec(s){
+  s=s.replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');
+  if(/[^A-Za-z0-9+\/=]/.test(s))throw new Error('Base64に使えない文字が入っています');
+  s=s.replace(/=+$/,'');
+  if(s.length%4===1)throw new Error('長さが合いません（Base64の文字数が足りないか多すぎます）');
+  while(s.length%4)s+='=';
+  var bin=atob(s),by=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);
+  try{return utf8dec(by)}catch(e){
+    var h=[];for(var j=0;j<Math.min(by.length,64);j++)h.push(hex(by[j]));
+    throw new Error('UTF-8の文字になりません（画像など文字でないデータかもしれません）。先頭のバイト：'+h.join(' ')+(by.length>64?' …':''));
+  }
+}
+function urlenc(s,comp,plus){
+  var r=comp?encodeURIComponent(s).replace(/[!'()*]/g,function(c){return '%'+hex(c.charCodeAt(0))}):encodeURI(s);
+  if(plus)r=r.replace(/%20/g,'+');
+  return r;
+}
+function urldec(s,plus){
+  if(plus)s=s.replace(/\+/g,' ');
+  try{return decodeURIComponent(s)}catch(e){throw new Error('% のあとが16進数2けたでない所か、UTF-8として正しくない並びがあります')}
+}
+var ENT={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+function htmlenc(s,all){
+  var r=s.replace(/[&<>"']/g,function(c){return ENT[c]});
+  if(all)r=Array.from(r).map(function(c){var p=c.codePointAt(0);return p>127?'&#'+p+';':c}).join('');
+  return r;
+}
+function htmldec(s){
+  var d=document.createElement('textarea');d.innerHTML=s;return d.value;
+}
+function unienc(s){
+  var r='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);r+=c<128&&c>=32?s[i]:'\\u'+('000'+c.toString(16)).slice(-4)}return r;
+}
+function unidec(s){
+  return s.replace(/\\u\{([0-9a-fA-F]{1,6})\}/g,function(m,h){return String.fromCodePoint(parseInt(h,16))})
+  .replace(/\\u([0-9a-fA-F]{4})/g,function(m,h){return String.fromCharCode(parseInt(h,16))})
+  .replace(/\\x([0-9a-fA-F]{2})/g,function(m,h){return String.fromCharCode(parseInt(h,16))})
+  .replace(/&#x([0-9a-fA-F]+);/g,function(m,h){return String.fromCodePoint(parseInt(h,16))})
+  .replace(/&#(\d+);/g,function(m,d){return String.fromCodePoint(+d)})
+  .replace(/U\+([0-9a-fA-F]{4,6})/g,function(m,h){return String.fromCodePoint(parseInt(h,16))});
+}
+function bytesenc(s){
+  var lines=[];
+  Array.from(s).slice(0,500).forEach(function(c){
+    var p=c.codePointAt(0),b=te.encode(c),bs=[];for(var i=0;i<b.length;i++)bs.push(hex(b[i]));
+    var name=c===' '?'(空白)':c==='\n'?'(改行)':c==='\t'?'(タブ)':c;
+    lines.push(name+'\tU+'+p.toString(16).toUpperCase().padStart(4,'0')+'\tUTF-8: '+bs.join(' ')+'（'+b.length+'バイト）\t10進: '+p);
+  });
+  if(Array.from(s).length>500)lines.push('…（500文字まで表示）');
+  return lines.join('\n');
+}
+function bytesdec(s){
+  var h=s.replace(/0x/gi,'').replace(/%/g,' ').replace(/[^0-9a-fA-F]/g,'');
+  if(!h.length||h.length%2)throw new Error('16進数を2けたずつ（例：E3 81 82）入れてください');
+  var by=new Uint8Array(h.length/2);for(var i=0;i<by.length;i++)by[i]=parseInt(h.substr(i*2,2),16);
+  try{return utf8dec(by)}catch(e){throw new Error('UTF-8として正しくない並びです')}
+}
+function qsplit(s){
+  var u;try{u=new URL(s.trim())}catch(e){throw new Error('https:// から始まるURLを入れてください')}
+  var out=['スキーム： '+u.protocol.replace(':',''),'ホスト： '+u.hostname+(u.port?'（ポート '+u.port+'）':''),'パス： '+decodeURIComponentSafe(u.pathname)];
+  var n=0;u.searchParams.forEach(function(v,k){if(!n)out.push('パラメータ：');n++;out.push('  '+k+' = '+v)});
+  if(!n)out.push('パラメータ： なし');
+  if(u.hash)out.push('#のあと： '+decodeURIComponentSafe(u.hash.slice(1)));
+  return out.join('\n');
+}
+function decodeURIComponentSafe(s){try{return decodeURIComponent(s)}catch(e){return s}}
+function run(dir){
+  var s=$('in').value,r='';$('err').textContent='';
+  try{
+    if(mode==='url')r=dir?urlenc(s,$('ou-comp').checked,$('ou-plus').checked):urldec(s,$('ou-plus').checked);
+    else if(mode==='b64')r=dir?b64enc(s,$('ob-url').checked,$('ob-wrap').checked):b64dec(s);
+    else if(mode==='html')r=dir?htmlenc(s,$('oh-all').checked):htmldec(s);
+    else if(mode==='uni')r=dir?unienc(s):unidec(s);
+    else if(mode==='bytes')r=dir?bytesenc(s):bytesdec(s);
+    else r=qsplit(s);
+  }catch(e){$('err').textContent=e.message;r=''}
+  $('out').value=r;
+  $('info').textContent='入力 '+Array.from(s).length+'文字（UTF-8で'+te.encode(s).length+'バイト）→ 結果 '+Array.from(r).length+'文字';
+}
+var SAMPLE={url:'東京 タワー?q=あ&x=1',b64:'こんにちは、Base64！',html:'<a href="x">Tom & Jerry</a>',uni:'あいう😀',bytes:'あA😀',qs:'https://example.com/search?q=%E6%9D%B1%E4%BA%AC&page=2#top'};
+Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(b){
+  b.onclick=function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.toggle('on',x===b)});
+    mode=b.dataset.m;
+    ['url','b64','html'].forEach(function(m){$('opt-'+m).classList.toggle('hide',m!==mode)});
+    $('in').value=SAMPLE[mode];
+    $('enc').textContent=mode==='qs'?'分解する ↓':mode==='bytes'?'文字→コード ↓':'エンコード ↓';
+    $('dec').textContent=mode==='bytes'?'コード→文字 ↓':'デコード ↓';
+    $('dec').classList.toggle('hide',mode==='qs');
+    run(true);
+  };
+});
+$('enc').onclick=function(){run(true)};
+$('dec').onclick=function(){run(false)};
+$('swap').onclick=function(){$('in').value=$('out').value;$('out').value=''};
+$('copy').onclick=function(){
+  var v=$('out').value;
+  if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){$('info').textContent='コピーしました'},function(){$('out').select();document.execCommand('copy')});
+  else{$('out').select();document.execCommand('copy')}
+};
+['ou-comp','ou-plus','ob-url','ob-wrap','oh-all'].forEach(function(i){$(i).onchange=function(){run(true)}});
+var T=['あ','東京',' ','&','?','=','#','/','+','%','😀'],tb=$('tbl');
+T.forEach(function(c){var tr=document.createElement('tr');[c===' '?'(空白)':c,urlenc(c,true,false),htmlenc(c,true),unienc(c)].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});
+run(true);
+})();
+</script>
+</body>
+</html>
