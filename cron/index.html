@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cron式チェッカー｜次の実行日時・日本語で意味がわかる・JST⇔UTC変換</title>
+<meta name="description" content="cron式（crontab・GitHub Actions・Cloudflare Workers）を入れるだけで日本語の意味と次に動く日時の一覧。日本時間⇔UTCの書きかえ、○分ごと・平日・毎月の式づくり、書き方の早見表。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/cron/">
+<meta property="og:title" content="cron式チェッカー（次の実行日時・日本語の説明）">
+<meta property="og:description" content="cronの意味と次に動く日時。JST⇔UTCも・送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/cron/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "cron式チェッカー（次の実行日時・日本語の説明）", "url": "https://mirai-type-lab.github.io/cron/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "cron（クーロン）とは？", "acceptedAnswer": {"@type": "Answer", "text": "決まった時刻にコマンドやプログラムを自動で動かすしくみです。「分 時 日 月 曜日」の5つを空白で区切って書きます。Linux の crontab、GitHub Actions の schedule、Cloudflare Workers の Cron Triggers など多くのサービスで同じ書き方が使われます。"}}, {"@type": "Question", "name": "日と曜日を両方書くとどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "ふつうの cron では、日と曜日の両方に * 以外を書くと「どちらかに当たれば動く」になります。例：0 9 1 * 1 は毎月1日と毎週月曜の両方で動きます。"}}, {"@type": "Question", "name": "GitHub Actions で日本時間に動かしたい", "acceptedAnswer": {"@type": "Answer", "text": "schedule は UTC で動くので、日本時間から9時間引いた時刻で書きます。日本時間の0時〜8時台は UTC では前の日になるので、日・曜日も1つ前にずらします。"}}, {"@type": "Question", "name": "入れた式はどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。計算はすべてこのページの中（お使いの端末）で行い、保存もしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>cron式チェッカー</h1>
+<p class="sub">cronの書き方を日本語で説明／次に動く日時の一覧／日本時間⇔UTC（GitHub Actions 用）／送信・保存なし</p>
+
+<div class="card">
+<input class="w" id="ex" placeholder="例：*/15 9-18 * * 1-5" value="30 9 * * 1-5" autocomplete="off" spellcheck="false">
+<div class="row"><span class="k">時刻の基準</span><select id="tz"><option value="540">日本時間（JST）</option><option value="0">UTC（GitHub Actions・多くのクラウド）</option></select></div>
+<div class="row"><span class="k">表示する数</span><select id="cnt"><option>5</option><option selected>10</option><option>20</option><option>50</option></select></div>
+<div id="r" class="res"></div>
+<div class="btns"><button type="button" id="cp">式をコピー</button><button type="button" class="s" id="cpl">一覧をコピー</button></div>
+</div>
+
+<h2>日本時間 ⇔ UTC に書きかえ</h2>
+<div class="card">
+<p class="note" style="margin-top:0">GitHub Actions の schedule などは UTC で動きます。日本時間で「毎朝9時」なら UTC では前の日の0時です。上の式を、時（と日・曜日）をずらして書きかえます。</p>
+<div class="row"><select id="dir"><option value="j2u">日本時間の式 → UTC の式</option><option value="u2j">UTC の式 → 日本時間の式</option></select></div>
+<div id="cv" class="res"></div>
+</div>
+
+<h2>式を作る</h2>
+<div class="card">
+<div class="row"><span class="k">いつ</span><select id="mk"><option value="n">○分ごと</option><option value="h">毎時○分</option><option value="d" selected>毎日○時○分</option><option value="w">毎週○曜日の○時○分</option><option value="wd">平日（月〜金）の○時○分</option><option value="m">毎月○日の○時○分</option><option value="ml">毎月の最終日の○時○分（目安）</option></select></div>
+<div class="row" id="mkN"><span class="k">間隔</span><select id="nv"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option></select>分ごと</div>
+<div class="row" id="mkW"><span class="k">曜日</span><select id="wv"><option value="0">日曜</option><option value="1" selected>月曜</option><option value="2">火曜</option><option value="3">水曜</option><option value="4">木曜</option><option value="5">金曜</option><option value="6">土曜</option></select></div>
+<div class="row" id="mkD"><span class="k">日</span><input class="n" id="dv" type="number" min="1" max="31" value="1">日</div>
+<div class="row" id="mkT"><span class="k">時刻</span><input class="n" id="hv" type="number" min="0" max="23" value="9">時<input class="n" id="mv" type="number" min="0" max="59" value="0">分</div>
+<div class="res"><p class="big" id="mo" style="font-family:ui-monospace,Menlo,Consolas,monospace"></p><p id="mon"></p>
+<div class="btns"><button type="button" id="muse">上に入れて確かめる</button><button type="button" class="s" id="mcp">コピー</button></div></div>
+</div>
+
+<h2>書き方の早見表</h2>
+<div class="card tw"><table class="kv">
+<tr><th>場所</th><th>意味</th><th>入れられる値</th></tr>
+<tr><td>1つ目</td><td>分</td><td>0〜59</td></tr>
+<tr><td>2つ目</td><td>時</td><td>0〜23</td></tr>
+<tr><td>3つ目</td><td>日</td><td>1〜31</td></tr>
+<tr><td>4つ目</td><td>月</td><td>1〜12 または JAN〜DEC</td></tr>
+<tr><td>5つ目</td><td>曜日</td><td>0〜7（0と7が日曜）または SUN〜SAT</td></tr>
+<tr><td><code>*</code></td><td colspan="2">すべて（毎分・毎時…）</td></tr>
+<tr><td><code>,</code></td><td colspan="2">いくつか並べる　例：<code>0,30</code>＝0分と30分</td></tr>
+<tr><td><code>-</code></td><td colspan="2">範囲　例：<code>9-18</code>＝9時〜18時</td></tr>
+<tr><td><code>/</code></td><td colspan="2">間隔　例：<code>*/15</code>＝15分ごと、<code>10-50/20</code>＝10・30・50分</td></tr>
+<tr><td><code>@daily</code></td><td colspan="2"><code>0 0 * * *</code> と同じ（ほかに @hourly・@weekly・@monthly・@yearly）</td></tr>
+</table></div>
+
+<h2>よく使う式</h2>
+<div class="card tw"><table class="kv" id="ex2"></table></div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>cron（クーロン）とは？</dt><dd>決まった時刻にコマンドやプログラムを自動で動かすしくみです。「分 時 日 月 曜日」の5つを空白で区切って書きます。Linux の crontab、GitHub Actions の schedule、Cloudflare Workers の Cron Triggers、AWS など多くのサービスで同じ書き方が使われます。</dd><dt>日と曜日を両方書くとどうなる？</dt><dd>ふつうの cron（Vixie cron・GitHub Actions など）では、日と曜日の両方に <code>*</code> 以外を書くと「どちらかに当たれば動く（または）」になります。例：<code>0 9 1 * 1</code> は「毎月1日」と「毎週月曜」の両方で動きます。このページもその決まりで計算します。</dd><dt>GitHub Actions で日本時間に動かしたい</dt><dd>schedule は UTC で動くので、日本時間から9時間引いた時刻で書きます。日本時間の0時〜8時台は UTC では前の日になるので、日・曜日も1つ前にずらします。上の「日本時間 ⇔ UTC に書きかえ」で書きかえられます。なお GitHub Actions は混んでいると数分〜それ以上おくれることがあり、最短は5分ごとです。</dd><dt>6つ・7つの値がある式は？</dt><dd>Quartz（Java）や Spring などは先頭に「秒」、最後に「年」をつけた6〜7つの書き方で、<code>?</code> や <code>L</code>・<code>W</code>・<code>#</code> も使えます。このページはいちばん広く使われる5つの書き方を計算します（6つの式は先頭の秒を外して読みます）。</dd><dt>毎月の最終日に動かすには？</dt><dd>5つの書き方には「最終日」がありません。よく使う方法は、28〜31日に動かして、プログラムの中で「明日が1日か」を確かめるやり方です（例：<code>0 9 28-31 * *</code> ＋ <code>[ "$(date -d tomorrow +%d)" = "01" ]</code>）。</dd><dt>入れた式はどこかに送られますか？</dt><dd>送られません。計算はすべてこのページの中（お使いの端末）で行い、保存もしません。</dd></dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/unix/?utm_source=cron&amp;utm_medium=site&amp;utm_campaign=unix">Unix時間変換</a><a href="https://mirai-type-lab.github.io/jisa/?utm_source=cron&amp;utm_medium=site&amp;utm_campaign=jisa">時差計算</a><a href="https://mirai-type-lab.github.io/seiki/?utm_source=cron&amp;utm_medium=site&amp;utm_campaign=seiki">正規表現チェッカー</a><a href="https://mirai-type-lab.github.io/json/?utm_source=cron&amp;utm_medium=site&amp;utm_campaign=json">JSON整形・CSV変換</a><a href="https://mirai-type-lab.github.io/hash/?utm_source=cron&amp;utm_medium=site&amp;utm_campaign=hash">ハッシュ値・UUID</a><a href="https://mirai-type-lab.github.io/encode/?utm_source=cron&amp;utm_medium=site&amp;utm_campaign=encode">URLエンコード・Base64</a><a href="https://mirai-type-lab.github.io/?utm_source=cron&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた式はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function gt(n,o){try{gtag('event',n,o||{})}catch(e){}}
+function copy(s,btn){var done=function(){if(btn){var o=btn.textContent;btn.textContent='コピーしました';setTimeout(function(){btn.textContent=o},1200)}};if(navigator.clipboard)navigator.clipboard.writeText(s).then(done,function(){});else done()}
+var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'],WJ=['日','月','火','水','木','金','土'];
+var F=[{n:'分',lo:0,hi:59},{n:'時',lo:0,hi:23},{n:'日',lo:1,hi:31},{n:'月',lo:1,hi:12,names:MON,base:1},{n:'曜日',lo:0,hi:7,names:DOW,base:0}];
+var MAC={'@yearly':'0 0 1 1 *','@annually':'0 0 1 1 *','@monthly':'0 0 1 * *','@weekly':'0 0 * * 0','@daily':'0 0 * * *','@midnight':'0 0 * * *','@hourly':'0 * * * *'};
+function num(s,f){s=s.toUpperCase();if(f.names){var i=f.names.indexOf(s);if(i>=0)return i+f.base}if(!/^\d+$/.test(s))throw f.n+'の「'+s+'」が読めません';var v=+s;if(v<f.lo||v>f.hi)throw f.n+'は'+f.lo+'〜'+f.hi+'で書きます（「'+s+'」）';return v}
+function field(s,f){var set={},any=s==='*'||s==='?';
+  s.split(',').forEach(function(p){if(p==='')throw f.n+'に空の値があります';var st=1,m=p.split('/');if(m.length>2)throw f.n+'の「/」が多すぎます';
+    if(m.length===2){if(!/^\d+$/.test(m[1])||+m[1]<1)throw f.n+'の間隔「'+m[1]+'」が読めません';st=+m[1]}
+    var a,b,r=m[0];if(r==='*'||r==='?'){a=f.lo;b=f.hi;if(f.n==='曜日')b=6}else if(r.indexOf('-')>0){var q=r.split('-');a=num(q[0],f);b=num(q[1],f);if(a>b)throw f.n+'の範囲「'+r+'」が逆です（小さい方を先に）'}else{a=num(r,f);b=m.length===2?f.hi:a;if(m.length===2&&f.n==='曜日')b=6}
+    for(var v=a;v<=b;v+=st)set[f.n==='曜日'&&v===7?0:v]=1});
+  return{set:set,any:any,src:s}}
+function parse(ex){ex=ex.trim().replace(/[　\s]+/g,' ').replace(/[０-９＊，－／]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)});
+  var note='';if(MAC[ex.toLowerCase()]){note=ex+' は「'+MAC[ex.toLowerCase()]+'」と同じです。';ex=MAC[ex.toLowerCase()]}
+  if(ex.charAt(0)==='@')throw '「'+ex+'」は読めません（@reboot は時刻ではなく起動のときに動きます）';
+  var p=ex.split(' ');if(p.length===6){note+='6つあるので先頭を「秒」とみなし外して読みました。';p=p.slice(1)}else if(p.length===7){note+='7つあるので先頭の秒と最後の年を外して読みました。';p=p.slice(1,6)}
+  if(p.length!==5)throw '値が'+p.length+'つです。「分 時 日 月 曜日」の5つを空白で区切って書きます';
+  p.forEach(function(x,i){if(/^(\d+|\*|\?)?L$|W|#/i.test(x)&&!/^[A-Z]{3}/i.test(x))throw F[i].n+'の「'+x+'」（L・W・#）は Quartz の書き方で、5つの cron では使えません'});
+  var r=p.map(function(x,i){return field(x,F[i])});return{f:r,note:note,ex:p.map(function(x){return x==='?'?'*':x}).join(' ')}}
+function list(o,f,unit){var k=Object.keys(o.set).map(Number).sort(function(a,b){return a-b});
+  if(f.n==='曜日')return k.map(function(v){return WJ[v]}).join('・')+'曜';
+  if(k.length>2){var st=k[1]-k[0],ok=true;for(var i=2;i<k.length;i++)if(k[i]-k[i-1]!==st)ok=false;if(ok&&st===1)return k[0]+'〜'+k[k.length-1]+unit;if(ok)return k[0]+unit+'から'+st+unit+'おき（'+k.join('・')+unit+'）'}
+  return k.join('・')+unit}
+function desc(P){var m=P.f[0],h=P.f[1],d=P.f[2],mo=P.f[3],w=P.f[4],s=[];
+  if(!mo.any)s.push(list(mo,F[3],'月'));
+  var dd=!d.any,ww=!w.any;
+  if(dd&&ww)s.push(list(d,F[2],'日')+'、または'+list(w,F[4]));else if(dd)s.push(list(d,F[2],'日'));else if(ww)s.push(list(w,F[4]));
+  if(!s.length)s.push('毎日');
+  var t;
+  if(h.any&&m.any)t='毎分';else if(h.any)t=m.src.indexOf('/')>=0&&m.src.charAt(0)==='*'?m.src.split('/')[1]+'分ごと（'+list(m,F[0],'分')+'）':'毎時 '+list(m,F[0],'分');
+  else{var hk=Object.keys(h.set).map(Number).sort(function(a,b){return a-b}),mk=Object.keys(m.set).map(Number).sort(function(a,b){return a-b});
+    if(m.any)t=list(h,F[1],'時')+'の毎分';else if(hk.length*mk.length<=6){var a=[];hk.forEach(function(x){mk.forEach(function(y){a.push(x+':'+(y<10?'0':'')+y)})});t=a.join('・')}
+    else t=list(h,F[1],'時')+'の'+list(m,F[0],'分')}
+  return s.join('の')+'　'+t}
+function pad(n){return(n<10?'0':'')+n}
+function next(P,off,n,from){var out=[],t=Math.floor(from/60000)*60000+60000,dd=!P.f[2].any,ww=!P.f[4].any,lim=t+1000*60*60*24*366*5;
+  while(out.length<n&&t<lim){var x=new Date(t+off*60000),M=x.getUTCMonth()+1,D=x.getUTCDate(),W=x.getUTCDay(),H=x.getUTCHours(),Mi=x.getUTCMinutes();
+    if(!P.f[3].set[M]){t=Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,1)-off*60000;continue}
+    var dm=P.f[2].set[D],wm=P.f[4].set[W],day=dd&&ww?(dm||wm):(dm&&wm);
+    if(!day){t=Date.UTC(x.getUTCFullYear(),x.getUTCMonth(),D+1)-off*60000;continue}
+    if(!P.f[1].set[H]){t=Date.UTC(x.getUTCFullYear(),x.getUTCMonth(),D,H+1)-off*60000;continue}
+    if(P.f[0].set[Mi])out.push(t);t+=60000}
+  return out}
+function fmt(t,off){var x=new Date(t+off*60000);return x.getUTCFullYear()+'/'+pad(x.getUTCMonth()+1)+'/'+pad(x.getUTCDate())+'('+WJ[x.getUTCDay()]+') '+pad(x.getUTCHours())+':'+pad(x.getUTCMinutes())}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var last='';
+function run(){var r=$('r'),v=$('ex').value,off=+$('tz').value;last='';if(!v.trim()){r.innerHTML='';$('cv').innerHTML='';return}
+  try{var P=parse(v)}catch(e){r.innerHTML='<p class="err">'+esc(e)+'</p>';$('cv').innerHTML='';return}
+  var N=next(P,off,+$('cnt').value,Date.now()),o=off?0:540,on=off?'UTC':'日本時間';
+  last=N.map(function(t){return fmt(t,off)}).join('\n');
+  r.innerHTML=(P.note?'<p class="note" style="margin-top:0">'+esc(P.note)+'</p>':'')+'<p style="font-size:16px;font-weight:700">'+esc(desc(P))+'</p><p class="note">（'+(off?'日本時間':'UTC')+'の基準で読んだ意味です）</p>'+
+   (N.length?'<div class="tw"><table><tr><th>次に動く日時（'+(off?'日本時間':'UTC')+'）</th><th>'+on+'では</th></tr>'+N.map(function(t){return '<tr><td>'+fmt(t,off)+'</td><td>'+fmt(t,o)+'</td></tr>'}).join('')+'</table></div>':'<p class="err">この先5年に動く日がありません（2月30日など、ない日付になっていませんか）。</p>');
+  conv(P)}
+function conv(P){var c=$('cv'),j=$('dir').value==='j2u',sh=j?-9:9;
+  var hk=Object.keys(P.f[1].set).map(Number).sort(function(a,b){return a-b}),nh=[],dayShift={};
+  hk.forEach(function(h){var x=h+sh,ds=x<0?-1:x>23?1:0;nh.push((x+24)%24);dayShift[ds]=1});
+  var ks=Object.keys(dayShift);nh.sort(function(a,b){return a-b});
+  var hs=P.f[1].any?'*':compact(nh);
+  if(P.f[1].any){c.innerHTML='<p class="big" style="font-family:ui-monospace,Menlo,Consolas,monospace">'+esc(P.ex)+'</p><p>時が * なので、書きかえなくても同じ意味です。</p>';return}
+  if(ks.length>1){c.innerHTML='<p class="err">時の値が日をまたぐ所とまたがない所に分かれるので、1行では書けません。2行に分けてください（例：日本時間の0〜8時と9〜23時で分ける）。</p>';return}
+  var ds=+ks[0],p=P.ex.split(' '),warn='';p[1]=hs;
+  if(ds!==0){
+    if(!P.f[4].any){p[4]=compact(Object.keys(P.f[4].set).map(function(w){return(+w+ds+7)%7}).sort(function(a,b){return a-b}))}
+    if(!P.f[2].any){var dk=Object.keys(P.f[2].set).map(Number);if(dk.some(function(d){return d+ds<1||d+ds>28}))warn='日（'+p[2]+'）が月の始め・終わりにかかるので、1日ずらすと月によって合わなくなります。結果の一覧で確かめてください。';p[2]=compact(dk.map(function(d){return Math.min(31,Math.max(1,d+ds))}).sort(function(a,b){return a-b}))}
+  }
+  var out=p.join(' ');
+  c.innerHTML='<p class="big" style="font-family:ui-monospace,Menlo,Consolas,monospace">'+esc(out)+'</p><p>'+(j?'UTC':'日本時間')+'の式です'+(ds?'（日をまたぐので'+(ds<0?'前':'次')+'の日'+(P.f[4].any&&P.f[2].any?'':'・曜日')+'にずらしました）':'')+'。</p>'+(warn?'<p class="err">'+esc(warn)+'</p>':'')+'<div class="btns"><button type="button" class="s" data-c="'+esc(out)+'">コピー</button></div>'}
+function compact(a){a=a.filter(function(v,i){return a.indexOf(v)===i});if(a.length>2){var ok=true;for(var i=1;i<a.length;i++)if(a[i]-a[i-1]!==1)ok=false;if(ok)return a[0]+'-'+a[a.length-1]}return a.join(',')}
+$('tz').addEventListener('change',function(){$('dir').value=$('tz').value==='0'?'u2j':'j2u'});
+['ex','tz','cnt','dir'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});
+$('cp').onclick=function(){copy($('ex').value.trim(),this);gt('cron_copy')};
+$('cpl').onclick=function(){copy(last,this)};
+document.addEventListener('click',function(e){var b=e.target;if(b&&b.getAttribute&&b.getAttribute('data-c')!=null){copy(b.getAttribute('data-c'),b);gt('cron_copy_conv')}});
+// builder
+function mk(){var k=$('mk').value,h=Math.min(23,Math.max(0,+$('hv').value||0)),m=Math.min(59,Math.max(0,+$('mv').value||0)),d=Math.min(31,Math.max(1,+$('dv').value||1)),s,n;
+  $('mkN').className=k==='n'?'row':'row hide';$('mkW').className=k==='w'?'row':'row hide';$('mkD').className=k==='m'?'row':'row hide';$('mkT').className=k==='n'?'row hide':'row';$('hv').style.display=k==='h'?'none':'';$('hv').nextSibling.textContent=k==='h'?'':'時';
+  if(k==='n'){s=($('nv').value==='1'?'*':'*/'+$('nv').value)+' * * * *';n=$('nv').value+'分ごと'}
+  else if(k==='h'){s=m+' * * * *';n='毎時'+m+'分'}
+  else if(k==='d'){s=m+' '+h+' * * *';n='毎日'+h+'時'+m+'分'}
+  else if(k==='w'){s=m+' '+h+' * * '+$('wv').value;n='毎週'+WJ[+$('wv').value]+'曜'+h+'時'+m+'分'}
+  else if(k==='wd'){s=m+' '+h+' * * 1-5';n='平日（月〜金）'+h+'時'+m+'分'}
+  else if(k==='m'){s=m+' '+h+' '+d+' * *';n='毎月'+d+'日'+h+'時'+m+'分'+(d>28?'（'+d+'日が無い月は動きません）':'')}
+  else{s=m+' '+h+' 28-31 * *';n='28〜31日に動くので、プログラムの中で「明日が1日か」を確かめて最終日だけ実行します'}
+  $('mo').textContent=s;$('mon').textContent=n}
+['mk','nv','wv','dv','hv','mv'].forEach(function(i){$(i).addEventListener('input',mk);$(i).addEventListener('change',mk)});
+$('muse').onclick=function(){$('ex').value=$('mo').textContent;run();gt('cron_build');window.scrollTo({top:0,behavior:'smooth'})};
+$('mcp').onclick=function(){copy($('mo').textContent,this)};
+// examples
+var E=[['* * * * *','毎分'],['*/5 * * * *','5分ごと'],['0 * * * *','毎時0分'],['0 9 * * *','毎日9時'],['30 9 * * 1-5','平日9時30分'],['0 9,18 * * *','毎日9時と18時'],['*/15 9-18 * * 1-5','平日9〜18時台に15分ごと'],['0 0 * * 0','毎週日曜0時'],['0 3 1 * *','毎月1日3時'],['0 0 1 1 *','毎年1月1日0時'],['0 0 * * 6,0','土日の0時']];
+$('ex2').innerHTML='<tr><th>式</th><th>意味</th></tr>'+E.map(function(a){return '<tr><td class="v"><a href="#" data-e="'+a[0]+'">'+a[0]+'</a></td><td>'+a[1]+'</td></tr>'}).join('');
+$('ex2').addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-e');if(a){e.preventDefault();$('ex').value=a;run();window.scrollTo({top:0,behavior:'smooth'})}});
+var q=new URLSearchParams(location.search);if(q.get('e'))$('ex').value=q.get('e');if(q.get('tz')==='utc')$('tz').value='0';
+mk();run();
+})();
+</script>
+</body>
+</html>

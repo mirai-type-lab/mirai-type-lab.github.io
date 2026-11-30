@@ -64,6 +64,7 @@
 - [正規表現チェッカー](https://mirai-type-lab.github.io/seiki/): 正規表現と文章を入れるだけで当たった所を色で表示、件数・何文字目・グループ（$1・名前付き）の一覧、置換のテスト（$1・$<名前>）。郵便番号・電話番号・メール・URL・日付・ひらがな・カタカナなどのパターン集と書き方の早見表。固まる式は2秒で止める。送信・保存なし
 - [ハッシュ値計算・UUID生成](https://mirai-type-lab.github.io/hash/): 文字やファイルのハッシュ値（MD5・SHA-1・SHA-256・SHA-384・SHA-512・CRC32）をその場で計算、配布元の値とくらべて一致を確認、HMAC-SHA256、16進・Base64表示。UUID v4・v7 をまとめて作成。送信・保存なし
 - [Unix時間変換](https://mirai-type-lab.github.io/unix/): Unix時間（UNIXタイムスタンプ・エポック秒）を日本時間・UTC・ISO 8601 に、日時や ISO 8601 の文字からUnix時間に変換。秒・ミリ秒・マイクロ秒・ナノ秒をけた数で自動判定、まとめて変換、今のUnix時間、2038年問題の早見表。送信・保存なし
+- [cron式チェッカー](https://mirai-type-lab.github.io/cron/): cron式（crontab・GitHub Actions・Cloudflare Workers）を入れるだけで日本語の意味と次に動く日時の一覧、日本時間⇔UTCの書きかえ、○分ごと・平日・毎月の式づくり、書き方の早見表。送信・保存なし
 
 ## ネタぴよニュース
 - [記事の一覧](https://mirai-type-lab.github.io/news/): 毎日の気になるニュースと、はい・いいえで出る「今やること」
