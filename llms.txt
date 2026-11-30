@@ -103,3 +103,4 @@
 - [首里城の正殿、11月23日から一般公開](https://mirai-type-lab.github.io/news/shurijo/): 2019年10月の火事で焼けてから約7年。復元された首里城の正殿の中が、11月23日から一般公開。正殿を見るには事前予約が要るようになり、入場料も大人400円か
 - [ルート計算（平方根・累乗・対数）](https://mirai-type-lab.github.io/ruto/): √72＝6√2 のような平方根・n乗根の簡単化と小数、累乗（大きい数も全部のけたを正確に・マイナス乗・分数乗）、対数（log₁₀・ln・log₂・好きな底）、指数表記への変換を途中式つきで。平方根の表つき。
 - [URLエンコード・Base64変換](https://mirai-type-lab.github.io/encode/): URLエンコード・デコード、Base64（日本語はUTF-8、URL用も）、HTMLエスケープ、\uエスケープ、文字のUTF-8バイト列・コードポイント、URLのパラメータ分解。送信・保存なし。
+- [JSON整形・チェック・CSV変換](https://mirai-type-lab.github.io/json/): JSONの整形・1行に圧縮・文法チェック（まちがいの行と文字の位置、最後のカンマなどを直した版も）、キーの並べ替え、JSON→CSV（入れ子は「親.子」、Excel用BOM付き）、CSV→JSON。送信・保存なし。

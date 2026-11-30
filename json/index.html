@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON整形・チェック・CSV変換｜エラーの行がわかる・日本語OK</title>
+<meta name="description" content="JSONの整形（インデント2・4・タブ）・1行に圧縮・文法チェック（まちがいの行と文字の位置を表示）、キーの並べ替え、JSON→CSV（入れ子は「親.子」に展開・Excel用BOM付き）、CSV→JSONを1ページで。入れたデータはこのページの中だけで処理し、送信・保存しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/json/">
+<meta property="og:title" content="JSON整形・チェック・CSV変換">
+<meta property="og:description" content="JSONの整形・圧縮・エラー位置の表示、JSON⇔CSV。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/json/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "JSON整形・CSV変換", "url": "https://mirai-type-lab.github.io/json/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "JSONの整形とは？", "acceptedAnswer": {"@type": "Answer", "text": "1行に詰まったJSONに改行とインデント（字下げ）を入れて、人が読みやすい形にすることです。中身（データ）は変わりません。逆に改行や空白を取って1行にするのが圧縮（minify）です。"}}, {"@type": "Question", "name": "JSONのエラーはどこを見ればいい？", "acceptedAnswer": {"@type": "Answer", "text": "このページは、まちがっている場所を「何行目・何文字目」で表示し、その前後を見せます。よくある原因は、最後の要素のあとの余分なカンマ、シングルクォート（'）、キーの\"の付け忘れ、全角の記号です。"}}, {"@type": "Question", "name": "JSONをCSV（Excel）にするには？", "acceptedAnswer": {"@type": "Answer", "text": "[{...},{...}] のようなオブジェクトの配列なら、キーを1行目の見出しにしたCSVにできます。入れ子のオブジェクトは「親.子」の見出しに広げます。ExcelでそのままひらけるようBOM付きでもダウンロードできます。"}}, {"@type": "Question", "name": "入れたデータは送られる？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。整形・変換はすべてこのページの中（お使いの端末）で行い、保存もしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:110px;resize:vertical}.out{background:#f3f6fb}.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}.tabs{grid-template-columns:repeat(3,1fr)}.ok{color:#1e7d3a;font-size:13px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>JSON整形・チェック・CSV変換</h1>
+<p class="sub">整形・圧縮・エラーの場所／JSON⇔CSV／送信・保存なし</p>
+<div class="card">
+<div class="tabs"><button class="on" data-m="fmt">整形</button><button data-m="min">圧縮（1行）</button><button data-m="j2c">JSON→CSV</button><button data-m="c2j">CSV→JSON</button><button data-m="tree">中身を一覧</button><button data-m="esc">文字列にする</button></div>
+<div class="row" id="opt-fmt"><label>字下げ <select id="o-ind"><option value="2">2つ</option><option value="4">4つ</option><option value="t">タブ</option></select></label><label><input type="checkbox" id="o-sort"> キーをABC順に</label><label><input type="checkbox" id="o-ascii"> 日本語を \u にする</label></div>
+<div class="row hide" id="opt-csv"><label>区切り <select id="o-sep"><option value=",">カンマ</option><option value="\t">タブ</option><option value=";">セミコロン</option></select></label><label id="l-num"><input type="checkbox" id="o-num" checked> 数字・true/false はそのまま</label></div>
+<textarea id="in" aria-label="JSONやCSVを入れる"></textarea>
+<div class="btns"><button id="go">整形する ↓</button><button id="swap" class="s">↑ 結果を上へ</button><button id="copy" class="s">結果をコピー</button><button id="dl" class="s">ダウンロード</button><button id="clr" class="s">消す</button></div>
+<textarea id="out" class="out" readonly aria-label="結果"></textarea>
+<p class="st" id="info"></p><p class="ok" id="ok"></p><p class="err" id="err" style="white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace"></p>
+</div>
+<h2>よくあるJSONのまちがい</h2>
+<div class="card tw"><table><tr><th>まちがい</th><th>正しい書き方</th></tr>
+<tr><td>{"a":1,}　最後のカンマ</td><td>{"a":1}</td></tr>
+<tr><td>{'a':'x'}　シングルクォート</td><td>{"a":"x"}</td></tr>
+<tr><td>{a:1}　キーに " がない</td><td>{"a":1}</td></tr>
+<tr><td>{"a"：1}　全角のコロン</td><td>{"a":1}</td></tr>
+<tr><td>{"a":undefined}　undefined・NaN</td><td>{"a":null}</td></tr>
+<tr><td>// コメント</td><td>JSONにコメントは書けない</td></tr>
+</table><p class="note">このページは、最後のカンマ・シングルクォート・コメント・全角の記号を見つけたら「直した版」も出します（直すかどうかはボタンで選べます）。</p></div>
+<h2>しくみ</h2>
+<div class="card" style="font-size:13px">
+<p><b>JSON</b>　{ } がオブジェクト（"キー":値 の組）、[ ] が配列。値は "文字列"・数字・true・false・null・オブジェクト・配列のどれか。文字列とキーは必ず " で囲みます。</p>
+<p><b>JSON→CSV</b>　オブジェクトの配列の1つずつを1行に、キーを見出しにします。入れ子は「user.name」のように点でつないだ見出しに、配列の値はJSONの文字のまま入れます。カンマ・改行・" を含む値は " で囲みます。</p>
+<p><b>CSV→JSON</b>　1行目を見出しとして、2行目からを {"見出し":値} の配列にします。" で囲まれた中のカンマや改行もそのまま読みます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>JSONの整形とは？</dt><dd>1行に詰まったJSONに改行とインデント（字下げ）を入れて、人が読みやすい形にすることです。中身（データ）は変わりません。逆に改行や空白を取って1行にするのが圧縮（minify）です。</dd><dt>JSONのエラーはどこを見ればいい？</dt><dd>このページは、まちがっている場所を「何行目・何文字目」で表示し、その前後を見せます。よくある原因は、最後の要素のあとの余分なカンマ、シングルクォート（'）、キーの"の付け忘れ、全角の記号です。</dd><dt>JSONをCSV（Excel）にするには？</dt><dd>[{...},{...}] のようなオブジェクトの配列なら、キーを1行目の見出しにしたCSVにできます。入れ子のオブジェクトは「親.子」の見出しに広げます。ExcelでそのままひらけるようBOM付きでもダウンロードできます。</dd><dt>入れたデータは送られる？</dt><dd>送られません。整形・変換はすべてこのページの中（お使いの端末）で行い、保存もしません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/encode/?utm_source=json&amp;utm_medium=site&amp;utm_campaign=encode">URLエンコード・Base64</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=json&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/henkan/?utm_source=json&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/gyou/?utm_source=json&amp;utm_medium=site&amp;utm_campaign=gyou">重複削除・並べ替え</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=json&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/iro/?utm_source=json&amp;utm_medium=site&amp;utm_campaign=iro">カラーコード変換</a><a href="https://mirai-type-lab.github.io/?utm_source=json&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<footer>運営：未来タイプ診断ラボ／入れたデータはこのページの中だけで処理し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var mode='fmt',lastFix=null;
+function posToLC(s,p){var l=1,c=1;for(var i=0;i<p&&i<s.length;i++){if(s[i]==='\n'){l++;c=1}else c++}return[l,c]}
+// 自前の読み取り（エラー位置を正確に出すため）
+function parse(s){
+  var i=0,n=s.length;
+  function fail(m){var e=new Error(m);e.pos=i;throw e}
+  function ws(){while(i<n){var c=s[i];if(c===' '||c==='\t'||c==='\n'||c==='\r')i++;else break}}
+  function val(){
+    ws();if(i>=n)fail('値が途中で終わっています');
+    var c=s[i];
+    if(c==='{')return obj();if(c==='[')return arr();if(c==='"')return str();
+    if(c==='-'||(c>='0'&&c<='9'))return num();
+    if(s.substr(i,4)==='true'){i+=4;return true}
+    if(s.substr(i,5)==='false'){i+=5;return false}
+    if(s.substr(i,4)==='null'){i+=4;return null}
+    if(c==="'")fail("文字列はシングルクォート（'）ではなく \" で囲みます");
+    if(s.substr(i,9)==='undefined'||s.substr(i,3)==='NaN'||s.substr(i,8)==='Infinity')fail('undefined・NaN・Infinity はJSONでは使えません（null にします）');
+    if(c==='/')fail('JSONにはコメントを書けません');
+    if(/[｛｝［］：，“”＂]/.test(c))fail('全角の記号「'+c+'」があります。半角にします');
+    fail('ここに値（"文字列"・数字・true・false・null・{ }・[ ]）が来るはずです。「'+c+'」は読めません');
+  }
+  function obj(){
+    var o={};i++;ws();if(s[i]==='}'){i++;return o}
+    for(;;){
+      ws();
+      if(s[i]==='}')fail('最後の要素のあとに余分なカンマがあります');
+      if(s[i]!=='"'){if(s[i]==="'")fail("キーはシングルクォート（'）ではなく \" で囲みます");fail('キーは " で囲みます（例："name"）')}
+      var k=str();ws();
+      if(s[i]!==':'){if(s[i]==='：')fail('全角のコロン「：」があります。半角の : にします');fail('キーのあとに : が必要です')}
+      i++;o[k]=val();ws();
+      if(s[i]===','){i++;continue}
+      if(s[i]==='}'){i++;return o}
+      if(i>=n)fail('} で閉じられていません');
+      fail('要素のあいだには , が、最後には } が必要です');
+    }
+  }
+  function arr(){
+    var a=[];i++;ws();if(s[i]===']'){i++;return a}
+    for(;;){
+      ws();if(s[i]===']')fail('最後の要素のあとに余分なカンマがあります');
+      a.push(val());ws();
+      if(s[i]===','){i++;continue}
+      if(s[i]===']'){i++;return a}
+      if(i>=n)fail('] で閉じられていません');
+      fail('要素のあいだには , が、最後には ] が必要です');
+    }
+  }
+  function str(){
+    var st=i;i++;
+    for(;;){
+      if(i>=n){i=st;fail('文字列の " が閉じられていません')}
+      var c=s[i];
+      if(c==='"'){i++;break}
+      if(c==='\\'){i+=2;continue}
+      if(c==='\n'){fail('文字列の中で改行はできません（\\n と書きます）')}
+      i++;
+    }
+    try{return JSON.parse(s.slice(st,i))}catch(e){i=st;fail('文字列の中の \\ の使い方がまちがっています')}
+  }
+  function num(){
+    var m=/^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?/.exec(s.slice(i));
+    if(!m)fail('数字の書き方がまちがっています');
+    if(/^-?0\d/.test(s.slice(i)))fail('数字の頭に 0 はつけられません');
+    i+=m[0].length;return Number(m[0]);
+  }
+  var v=val();ws();
+  if(i<n)fail('JSONの終わりのあとに、まだ文字があります（2つ以上のJSONが並んでいるか、カンマの付け忘れ）');
+  return v;
+}
+// よくあるまちがいを直した版を作る
+function tryFix(s){
+  var t=s.replace(/^\uFEFF/,'');
+  t=t.replace(/[“”＂]/g,'"').replace(/：/g,':').replace(/，/g,',').replace(/｛/g,'{').replace(/｝/g,'}').replace(/［/g,'[').replace(/］/g,']');
+  // コメントを外す（文字列の外だけ）
+  var o='',q=null,i=0;
+  while(i<t.length){
+    var c=t[i];
+    if(q){o+=c;if(c==='\\'){o+=t[i+1]||'';i+=2;continue}if(c===q)q=null;i++;continue}
+    if(c==='"'||c==="'"){q=c;o+=c;i++;continue}
+    if(c==='/'&&t[i+1]==='/'){while(i<t.length&&t[i]!=='\n')i++;continue}
+    if(c==='/'&&t[i+1]==='*'){var e=t.indexOf('*/',i+2);i=e<0?t.length:e+2;continue}
+    o+=c;i++;
+  }
+  t=o;
+  // シングルクォートの文字列を " に
+  t=t.replace(/'((?:[^'\\\n]|\\.)*)'/g,function(m,b){return JSON.stringify(b.replace(/\\'/g,"'"))});
+  // " のないキー
+  t=t.replace(/([{,]\s*)([A-Za-z_$][\w$]*)(\s*:)/g,'$1"$2"$3');
+  // 最後のカンマ
+  t=t.replace(/,(\s*[}\]])/g,'$1');
+  t=t.replace(/\bundefined\b|\bNaN\b|-?\bInfinity\b/g,'null');
+  try{return parse(t)}catch(e){return undefined}
+}
+function sortKeys(v){if(Array.isArray(v))return v.map(sortKeys);if(v&&typeof v==='object'){var o={};Object.keys(v).sort().forEach(function(k){o[k]=sortKeys(v[k])});return o}return v}
+function toAscii(s){return s.replace(/[\u007f-\uffff]/g,function(c){return '\\u'+('000'+c.charCodeAt(0).toString(16)).slice(-4)})}
+function getJSON(s){
+  lastFix=null;
+  if(!s.trim())throw Object.assign(new Error('JSONを入れてください'),{});
+  try{return parse(s.replace(/^\uFEFF/,''))}
+  catch(e){
+    var lc=posToLC(s,e.pos||0),lines=s.split('\n'),ln=lines[lc[0]-1]||'';
+    var st=Math.max(0,lc[1]-31),seg=ln.slice(st,lc[1]+30);
+    var msg=lc[0]+'行目・'+lc[1]+'文字目：'+e.message+'\n'+seg+'\n'+' '.repeat(Math.max(0,lc[1]-1-st))+'^';
+    var f=tryFix(s);
+    var err=new Error(msg);if(f!==undefined){lastFix=f;err.fix=true}
+    throw err;
+  }
+}
+function flat(o,p,r){
+  if(o&&typeof o==='object'&&!Array.isArray(o)){var ks=Object.keys(o);if(!ks.length&&p)r[p]='';ks.forEach(function(k){flat(o[k],p?p+'.'+k:k,r)})}
+  else if(Array.isArray(o))r[p]=JSON.stringify(o);
+  else r[p]=o===null?'':o;
+  return r;
+}
+function csvCell(v,sep){v=String(v);if(v.indexOf(sep)>=0||/[\n\r"]/.test(v)||/^\s|\s$/.test(v))return '"'+v.replace(/"/g,'""')+'"';return v}
+function j2c(v,sep){
+  var rows=Array.isArray(v)?v:[v];
+  if(!rows.length)throw new Error('配列が空です');
+  var heads=[],seen={},fr=rows.map(function(x){var f=(x&&typeof x==='object'&&!Array.isArray(x))?flat(x,'',{}):{'値':Array.isArray(x)?JSON.stringify(x):x};Object.keys(f).forEach(function(k){if(!seen[k]){seen[k]=1;heads.push(k)}});return f});
+  var out=[heads.map(function(h){return csvCell(h,sep)}).join(sep)];
+  fr.forEach(function(f){out.push(heads.map(function(h){return csvCell(f[h]===undefined||f[h]===null?'':f[h],sep)}).join(sep))});
+  return {text:out.join('\r\n'),rows:fr.length,cols:heads.length};
+}
+function parseCSV(s,sep){
+  var rows=[],row=[],cell='',q=false,i=0;s=s.replace(/^\uFEFF/,'');
+  while(i<s.length){
+    var c=s[i];
+    if(q){if(c==='"'){if(s[i+1]==='"'){cell+='"';i+=2;continue}q=false;i++;continue}cell+=c;i++;continue}
+    if(c==='"'&&cell===''){q=true;i++;continue}
+    if(c===sep){row.push(cell);cell='';i++;continue}
+    if(c==='\r'){i++;continue}
+    if(c==='\n'){row.push(cell);rows.push(row);row=[];cell='';i++;continue}
+    cell+=c;i++;
+  }
+  if(q)throw new Error('" で始まった値が閉じられていません');
+  if(cell!==''||row.length){row.push(cell);rows.push(row)}
+  return rows.filter(function(r){return !(r.length===1&&r[0]==='')});
+}
+function c2j(s,sep,typed){
+  var r=parseCSV(s,sep);if(r.length<2)throw new Error('1行目に見出し、2行目からデータを入れてください');
+  var h=r[0];
+  return r.slice(1).map(function(x){var o={};h.forEach(function(k,j){var v=x[j]===undefined?'':x[j];
+    if(typed){if(/^-?(0|[1-9]\d{0,14})(\.\d+)?$/.test(v))v=Number(v);else if(v==='true')v=true;else if(v==='false')v=false;else if(v==='null')v=null}
+    o[k||('列'+(j+1))]=v});return o});
+}
+function tree(v,p,out){
+  var t=v===null?'null':Array.isArray(v)?'配列('+v.length+')':typeof v==='object'?'オブジェクト('+Object.keys(v).length+')':typeof v==='string'?'文字列':typeof v==='number'?'数字':'真偽';
+  var show=(v!==null&&typeof v==='object')?'':' = '+JSON.stringify(v);
+  if(out.length<2000)out.push((p||'(ルート)')+'　['+t+']'+(show.length>80?show.slice(0,80)+'…':show));
+  if(Array.isArray(v))v.forEach(function(x,i){tree(x,p+'['+i+']',out)});
+  else if(v&&typeof v==='object')Object.keys(v).forEach(function(k){tree(v[k],p?(/^[A-Za-z_$][\w$]*$/.test(k)?p+'.'+k:p+'['+JSON.stringify(k)+']'):k,out)});
+  return out;
+}
+function stats(v){var c={o:0,a:0,k:0,d:0};(function w(x,d){if(d>c.d)c.d=d;if(Array.isArray(x)){c.a++;x.forEach(function(y){w(y,d+1)})}else if(x&&typeof x==='object'){c.o++;var ks=Object.keys(x);c.k+=ks.length;ks.forEach(function(k){w(x[k],d+1)})}})(v,0);return 'オブジェクト '+c.o+'・配列 '+c.a+'・キー '+c.k+'・深さ '+c.d}
+function sepv(){var v=$('o-sep').value;return v==='\\t'?'\t':v}
+var fixBtn=null;
+function run(useFix){
+  var s=$('in').value,r='';$('err').textContent='';$('ok').textContent='';if(fixBtn){fixBtn.remove();fixBtn=null}
+  try{
+    if(mode==='c2j'){var a=c2j(s,sepv(),$('o-num').checked);r=JSON.stringify(a,null,2);$('ok').textContent='✓ '+a.length+'行を読みました'}
+    else{
+      var v=useFix&&lastFix!==undefined&&lastFix!==null?lastFix:getJSON(s);
+      if(useFix)$('ok').textContent='✓ まちがいを直した版で処理しました（もとの文は上にそのまま）';
+      else $('ok').textContent='✓ 正しいJSONです（'+stats(v)+'）';
+      if($('o-sort').checked&&(mode==='fmt'||mode==='min'))v=sortKeys(v);
+      if(mode==='fmt'){var ind=$('o-ind').value;r=JSON.stringify(v,null,ind==='t'?'\t':Number(ind))}
+      else if(mode==='min')r=JSON.stringify(v);
+      else if(mode==='j2c'){var c=j2c(v,sepv());r=c.text;$('ok').textContent+='　→ '+c.rows+'行×'+c.cols+'列'}
+      else if(mode==='tree')r=tree(v,'',[]).join('\n');
+      else if(mode==='esc')r=JSON.stringify(JSON.stringify(v));
+      if($('o-ascii').checked&&(mode==='fmt'||mode==='min'))r=toAscii(r);
+    }
+  }catch(e){
+    $('err').textContent=e.message;r='';
+    if(e.fix){fixBtn=document.createElement('button');fixBtn.textContent='まちがいを直した版で処理する';fixBtn.className='s';fixBtn.style.cssText='font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#fff;color:#2a5bd7;margin-top:6px;font-family:inherit;cursor:pointer';fixBtn.onclick=function(){run(true)};$('err').after(fixBtn)}
+  }
+  $('out').value=r;
+  $('info').textContent='入力 '+s.length.toLocaleString()+'文字・'+(s?s.split('\n').length:0)+'行 → 結果 '+r.length.toLocaleString()+'文字';
+}
+var SAMPLE={
+  fmt:'{"name":"未来タイプ","tags":["診断","計算"],"user":{"id":1,"ok":true,"memo":null}}',
+  c2j:'名前,年,メモ\n山田,30,"東京, 本社"\n佐藤,25,"改行も\nOK"',
+  j2c:'[{"id":1,"name":"山田","user":{"age":30,"city":"東京"}},{"id":2,"name":"佐藤","user":{"age":25}}]'
+};
+var LABEL={fmt:'整形する ↓',min:'1行にする ↓',j2c:'CSVにする ↓',c2j:'JSONにする ↓',tree:'一覧にする ↓',esc:'文字列にする ↓'};
+Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(b){
+  b.onclick=function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(x){x.classList.toggle('on',x===b)});
+    var prev=mode;mode=b.dataset.m;
+    $('opt-fmt').classList.toggle('hide',!(mode==='fmt'||mode==='min'));
+    $('opt-csv').classList.toggle('hide',!(mode==='j2c'||mode==='c2j'));
+    $('l-num').classList.toggle('hide',mode!=='c2j');
+    $('go').textContent=LABEL[mode];
+    var cur=$('in').value;
+    if(mode==='c2j'&&prev!=='c2j')$('in').value=SAMPLE.c2j;
+    else if(mode==='j2c'&&(cur===SAMPLE.fmt||cur===SAMPLE.c2j||!cur.trim()))$('in').value=SAMPLE.j2c;
+    else if(prev==='c2j'&&mode!=='c2j')$('in').value=mode==='j2c'?SAMPLE.j2c:SAMPLE.fmt;
+    run(false);
+  };
+});
+$('go').onclick=function(){run(false)};
+$('swap').onclick=function(){$('in').value=$('out').value;$('out').value=''};
+$('clr').onclick=function(){$('in').value='';$('out').value='';$('err').textContent='';$('ok').textContent='';$('in').focus()};
+$('copy').onclick=function(){
+  var v=$('out').value;
+  if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){$('info').textContent='コピーしました'},function(){$('out').select();document.execCommand('copy')});
+  else{$('out').select();document.execCommand('copy')}
+};
+$('dl').onclick=function(){
+  var v=$('out').value;if(!v)return;
+  var csv=mode==='j2c',blob=new Blob([csv?'\uFEFF'+v:v],{type:csv?'text/csv':'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=csv?'data.csv':(mode==='tree'?'list.txt':'data.json');document.body.appendChild(a);a.click();a.remove();
+};
+['o-ind','o-sort','o-ascii','o-sep','o-num'].forEach(function(i){$(i).onchange=function(){run(false)}});
+var tm;$('in').addEventListener('input',function(){clearTimeout(tm);if($('in').value.length<200000)tm=setTimeout(function(){run(false)},400)});
+$('in').value=SAMPLE.fmt;run(false);
+})();
+</script>
+</body>
+</html>
