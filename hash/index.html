@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ハッシュ値計算（MD5・SHA-256）・UUID生成｜文字もファイルも・送信なし</title>
+<meta name="description" content="文字やファイルのハッシュ値（MD5・SHA-1・SHA-256・SHA-384・SHA-512・CRC32）をその場で計算。配布元の値とくらべて一致を確認、HMAC-SHA256、16進・Base64表示。UUID（v4・v7）もまとめて作れます。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hash/">
+<meta property="og:title" content="ハッシュ値計算・UUID生成">
+<meta property="og:description" content="MD5・SHA-256などのハッシュ値とUUIDをその場で。ファイルも可・送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hash/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ハッシュ値計算・UUID生成", "url": "https://mirai-type-lab.github.io/hash/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "MD5・SHA-1 はまだ使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "ファイルが壊れていないかの確認（チェックサム）には今も使われますが、わざと同じ値を作る方法が見つかっているので、パスワードの保存や電子署名などの安全のためには SHA-256 以上を使います。"}}, {"@type": "Question", "name": "入れた文字やファイルはどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。計算はすべてこのページの中（お使いの端末）で行い、どこにも保存しません。"}}, {"@type": "Question", "name": "同じ文字なのに、ほかのツールと値がちがいます", "acceptedAnswer": {"@type": "Answer", "text": "改行（Windows の CRLF と LF）、最後の改行の有無、前後の空白、文字コード（このページは UTF-8）がちがうと値はまったく変わります。「最後の改行を外す」を試してください。"}}, {"@type": "Question", "name": "ダウンロードしたファイルの SHA-256 を確かめるには？", "acceptedAnswer": {"@type": "Answer", "text": "下の「ファイル」にファイルを入れ、配布元に書かれている値を「くらべる値」に貼ると、一致するかどうかを表示します。大きなファイルは少し時間がかかります。"}}, {"@type": "Question", "name": "UUID v4 と v7 のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "v4 は全部がでたらめな値です。v7 は先頭に作った時刻（ミリ秒）が入るので、作った順に並び、データベースの番号に向いています。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:100px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hv td{text-align:left;white-space:normal}.hv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;font-size:12px}.hv td.c{width:3.5em;text-align:right}
+.hv tr.hit td{background:#e6f6ea}
+.hv button{font-size:12px;padding:4px 8px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;font-family:inherit}
+.ok{color:#1e7d3a;font-size:14px;font-weight:700}
+.drop{border:2px dashed #cdd5e3;border-radius:10px;padding:16px;text-align:center;font-size:14px;color:#555;background:#fafbfe}
+.drop.on{border-color:#2a5bd7;background:#eef3ff}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+#uo{min-height:120px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ハッシュ値計算・UUID生成</h1>
+<p class="sub">MD5・SHA-1・SHA-256・SHA-512・CRC32／文字もファイルも／送信・保存なし</p>
+<div class="tabs"><button type="button" id="t1" class="on">ハッシュ値</button><button type="button" id="t2">UUID を作る</button></div>
+<div id="p1">
+<div class="card">
+<div class="tabs"><button type="button" id="mt" class="on">文字</button><button type="button" id="mf">ファイル</button></div>
+<div id="bt"><label for="tx" style="font-size:13px;font-weight:700">文字（UTF-8で計算）</label>
+<textarea id="tx" spellcheck="false" aria-label="ハッシュ値を出す文字"></textarea>
+<div class="row" style="font-size:13px"><label><input type="checkbox" id="trim"> 最後の改行を外す</label><label><input type="checkbox" id="crlf"> 改行を CRLF（Windows）にして計算</label></div></div>
+<div id="bf" class="hide"><label class="drop" id="drop" for="fi">ここにファイルを落とすか、押して選ぶ<br><span style="font-size:12px;color:#888">端末の中だけで読みます（送信しません）</span></label><input type="file" id="fi" class="hide"><p class="st" id="fn"></p></div>
+<div class="row"><span class="k">HMAC の鍵</span><input id="key" style="flex:1;min-width:8em" placeholder="空なら普通のハッシュ" autocomplete="off" spellcheck="false" aria-label="HMACの鍵"></div>
+<div class="row"><span class="k">表示</span><select id="fmt" aria-label="表示"><option value="h">16進（小文字）</option><option value="H">16進（大文字）</option><option value="b">Base64</option></select></div>
+<div class="row"><span class="k">くらべる値</span><input id="cmp" style="flex:1;min-width:8em;font-family:ui-monospace,Menlo,Consolas,monospace" placeholder="配布元の値を貼ると一致を確認" autocomplete="off" spellcheck="false" aria-label="くらべる値"></div>
+<p id="st" class="ok"></p>
+<div class="tw"><table class="hv" id="tb"></table></div>
+<p class="note">HMAC の鍵を入れたときは SHA-1・SHA-256・SHA-384・SHA-512 の HMAC を出します（MD5・CRC32 は普通の値のまま）。</p>
+</div>
+</div>
+<div id="p2" class="hide">
+<div class="card">
+<div class="row"><span class="k">種類</span><select id="uv" aria-label="UUIDの種類"><option value="4">v4（でたらめ）</option><option value="7">v7（時刻順に並ぶ）</option></select></div>
+<div class="row"><span class="k">いくつ</span><input id="un" class="n" type="number" min="1" max="1000" value="5" aria-label="いくつ"></div>
+<div class="row" style="font-size:13px"><label><input type="checkbox" id="uup"> 大文字</label><label><input type="checkbox" id="unh"> ハイフンなし</label><label><input type="checkbox" id="ubr"> { } で囲む</label></div>
+<div class="btns"><button id="ug">作る</button><button id="uc" class="s">全部コピー</button></div>
+<textarea id="uo" readonly aria-label="作ったUUID" style="background:#f3f6fb"></textarea>
+<p class="note">ブラウザの安全な乱数（crypto）で作ります。1回に1000個まで。</p>
+</div>
+</div>
+<h2>どれを使えばいい？</h2>
+<div class="card tw"><table class="hv"><tr><th>名前</th><th>長さ</th><th>主な使いみち</th></tr>
+<tr><td>MD5</td><td>32けた</td><td>ファイルの壊れ確認・古いシステム。安全のためには使わない</td></tr>
+<tr><td>SHA-1</td><td>40けた</td><td>Git のコミット番号など。新しく安全用に使うのはさける</td></tr>
+<tr><td>SHA-256</td><td>64けた</td><td>ダウンロードの確認・電子署名・API の署名（HMAC）など今の標準</td></tr>
+<tr><td>SHA-512</td><td>128けた</td><td>より長い値が要るとき</td></tr>
+<tr><td>CRC32</td><td>8けた</td><td>ZIP・PNG などの壊れ確認（安全用ではない）</td></tr></table>
+<p class="note">パスワードを保存するときは、ハッシュを1回かけるだけでは足りません（bcrypt・Argon2 など専用のしくみを使います）。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>MD5・SHA-1 はまだ使えますか？</dt><dd>ファイルが壊れていないかの確認（チェックサム）には今も使われますが、わざと同じ値を作る方法が見つかっているので、パスワードの保存や電子署名などの安全のためには SHA-256 以上を使います。</dd><dt>入れた文字やファイルはどこかに送られますか？</dt><dd>送られません。計算はすべてこのページの中（お使いの端末）で行い、どこにも保存しません。</dd><dt>同じ文字なのに、ほかのツールと値がちがいます</dt><dd>改行（Windows の CRLF と LF）、最後の改行の有無、前後の空白、文字コード（このページは UTF-8）がちがうと値はまったく変わります。「最後の改行を外す」を試してください。</dd><dt>ダウンロードしたファイルの SHA-256 を確かめるには？</dt><dd>下の「ファイル」にファイルを入れ、配布元に書かれている値を「くらべる値」に貼ると、一致するかどうかを表示します。大きなファイルは少し時間がかかります。</dd><dt>UUID v4 と v7 のちがいは？</dt><dd>v4 は全部がでたらめな値です。v7 は先頭に作った時刻（ミリ秒）が入るので、作った順に並び、データベースの番号に向いています。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/seiki/?utm_source=hash&amp;utm_medium=site&amp;utm_campaign=seiki">正規表現チェッカー</a><a href="https://mirai-type-lab.github.io/encode/?utm_source=hash&amp;utm_medium=site&amp;utm_campaign=encode">URLエンコード・Base64</a><a href="https://mirai-type-lab.github.io/json/?utm_source=hash&amp;utm_medium=site&amp;utm_campaign=json">JSON整形・CSV変換</a><a href="https://mirai-type-lab.github.io/diff/?utm_source=hash&amp;utm_medium=site&amp;utm_campaign=diff">テキスト比較（差分）</a><a href="https://mirai-type-lab.github.io/password/?utm_source=hash&amp;utm_medium=site&amp;utm_campaign=password">パスワード作成</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=hash&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/?utm_source=hash&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた文字・ファイルはこのページの中だけで処理し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function gt(n,o){try{gtag('event',n,o||{})}catch(e){}}
+function md5(b){
+  var K=new Int32Array(64),S=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21],i;
+  for(i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296)|0;
+  var n=b.length,len=((n+8>>>6)+1)*16,W=new Int32Array(len);
+  for(i=0;i<n;i++)W[i>>2]|=b[i]<<((i%4)*8);
+  W[n>>2]|=0x80<<((n%4)*8);W[len-2]=(n*8)|0;W[len-1]=Math.floor(n/536870912)|0;
+  var a0=0x67452301,b0=0xefcdab89|0,c0=0x98badcfe|0,d0=0x10325476;
+  for(var o=0;o<len;o+=16){
+    var A=a0,B=b0,C=c0,D=d0,F,g;
+    for(i=0;i<64;i++){
+      if(i<16){F=(B&C)|(~B&D);g=i}else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)%16}else if(i<48){F=B^C^D;g=(3*i+5)%16}else{F=C^(B|~D);g=(7*i)%16}
+      var s=S[(i>>4)*4+(i%4)];F=(F+A+K[i]+W[o+g])|0;A=D;D=C;C=B;B=(B+((F<<s)|(F>>>(32-s))))|0;
+    }
+    a0=(a0+A)|0;b0=(b0+B)|0;c0=(c0+C)|0;d0=(d0+D)|0;
+  }
+  var out=new Uint8Array(16);[a0,b0,c0,d0].forEach(function(v,k){for(var j=0;j<4;j++)out[k*4+j]=(v>>>(j*8))&255});return out;
+}
+var CT=null;
+function crc32(b){if(!CT){CT=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;CT[n]=c>>>0}}var c=0xffffffff;for(var i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);c=(c^0xffffffff)>>>0;return new Uint8Array([c>>>24,(c>>>16)&255,(c>>>8)&255,c&255])}
+function hex(u){var s='';for(var i=0;i<u.length;i++)s+=(u[i]<16?'0':'')+u[i].toString(16);return s}
+function b64(u){var s='';for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function fmt(u){var f=$('fmt').value;return f==='b'?b64(u):f==='H'?hex(u).toUpperCase():hex(u)}
+var mode='t',fileBuf=null,fileName='',seq=0,last=[];
+function data(){
+  if(mode==='f')return fileBuf;
+  var t=$('tx').value;if($('trim').checked)t=t.replace(/\r?\n$/,'');t=t.replace(/\r\n/g,'\n');if($('crlf').checked)t=t.replace(/\n/g,'\r\n');
+  return new TextEncoder().encode(t);
+}
+function norm(s){s=s.trim();if(/^[0-9a-fA-F\s:-]+$/.test(s))return {h:s.replace(/[\s:-]/g,'').toLowerCase()};return {b:s.replace(/\s/g,'')}}
+function run(){
+  var d=data(),my=++seq;
+  if(!d){$('st').textContent='ファイルを選んでください';$('tb').innerHTML='';return}
+  var key=$('key').value,sub=window.crypto&&crypto.subtle,alg=['SHA-1','SHA-256','SHA-384','SHA-512'];
+  var jobs=alg.map(function(a){
+    if(!sub)return Promise.resolve(null);
+    if(key){return sub.importKey('raw',new TextEncoder().encode(key),{name:'HMAC',hash:a},false,['sign']).then(function(k){return sub.sign('HMAC',k,d)}).then(function(r){return new Uint8Array(r)})}
+    return sub.digest(a,d).then(function(r){return new Uint8Array(r)});
+  });
+  Promise.all(jobs).then(function(R){
+    if(my!==seq)return;
+    var rows=[['MD5',md5(d)]];alg.forEach(function(a,i){rows.push([(key?'HMAC-':'')+a,R[i]])});rows.push(['CRC32',crc32(d)]);
+    var c=$('cmp').value,cn=c.trim()?norm(c):null,hit='';
+    last=rows.map(function(r){return [r[0],r[1]?fmt(r[1]):'このブラウザでは計算できません',r[1]]});
+    $('tb').innerHTML='<tr><th>種類</th><th>値</th><th></th></tr>'+last.map(function(r,i){
+      var m=cn&&r[2]&&(cn.h?hex(r[2])===cn.h:b64(r[2]).replace(/=+$/,'')===cn.b.replace(/=+$/,''));if(m)hit=r[0];
+      return '<tr'+(m?' class="hit"':'')+'><td>'+r[0]+'</td><td class="v">'+r[1]+'</td><td class="c"><button type="button" data-i="'+i+'">コピー</button></td></tr>'}).join('');
+    var size=d.length,info=(mode==='f'?fileName+'・':'')+size.toLocaleString()+'バイト';
+    if(cn){$('st').textContent=hit?('一致しました（'+hit+'）・'+info):('どれとも一致しません・'+info);$('st').style.color=hit?'#1e7d3a':'#c0392b';gt('hash_compare',{hit:hit?1:0})}
+    else{$('st').textContent=info;$('st').style.color='#333'}
+  });
+}
+$('tb').addEventListener('click',function(e){var i=e.target.dataset&&e.target.dataset.i;if(i===undefined)return;copy(last[i][1],e.target);gt('hash_copy',{alg:last[i][0]})});
+function copy(s,btn){var done=function(){if(btn){var o=btn.textContent;btn.textContent='コピーしました';setTimeout(function(){btn.textContent=o},1200)}};if(navigator.clipboard)navigator.clipboard.writeText(s).then(done,function(){});else done()}
+var tm=null;function later(){clearTimeout(tm);tm=setTimeout(run,150)}
+['tx','key','cmp'].forEach(function(i){$(i).addEventListener('input',later)});['trim','crlf','fmt'].forEach(function(i){$(i).addEventListener('change',run)});
+function setMode(m){mode=m;$('mt').className=m==='t'?'on':'';$('mf').className=m==='f'?'on':'';$('bt').className=m==='t'?'':'hide';$('bf').className=m==='f'?'':'hide';run()}
+$('mt').onclick=function(){setMode('t')};$('mf').onclick=function(){setMode('f')};
+function readFile(f){if(!f)return;fileName=f.name;$('fn').textContent='読みこみ中…';var r=new FileReader();r.onload=function(){fileBuf=new Uint8Array(r.result);$('fn').textContent=f.name;run();gt('hash_file',{size_kb:Math.round(f.size/1024)})};r.onerror=function(){$('fn').textContent='読みこめませんでした'};r.readAsArrayBuffer(f)}
+$('fi').onchange=function(){readFile(this.files[0])};
+var dr=$('drop');['dragenter','dragover'].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.add('on')})});['dragleave','drop'].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.remove('on')})});dr.addEventListener('drop',function(e){readFile(e.dataTransfer.files[0])});
+function tab(n){$('t1').className=n===1?'on':'';$('t2').className=n===2?'on':'';$('p1').className=n===1?'':'hide';$('p2').className=n===2?'':'hide';if(n===2&&!$('uo').value)gen()}
+$('t1').onclick=function(){tab(1)};$('t2').onclick=function(){tab(2);gt('hash_tab_uuid')};
+function rnd(n){var u=new Uint8Array(n);crypto.getRandomValues(u);return u}
+function uuid(v){var b=rnd(16);if(v==='7'){var t=Date.now();for(var i=5;i>=0;i--){b[i]=t%256;t=Math.floor(t/256)}b[6]=(b[6]&15)|0x70}else b[6]=(b[6]&15)|0x40;b[8]=(b[8]&63)|0x80;var h=hex(b);return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
+function gen(){var n=Math.max(1,Math.min(1000,parseInt($('un').value,10)||1)),v=$('uv').value,a=[];for(var i=0;i<n;i++){var s=uuid(v);if($('unh').checked)s=s.replace(/-/g,'');if($('uup').checked)s=s.toUpperCase();if($('ubr').checked)s='{'+s+'}';a.push(s)}$('uo').value=a.join('\n')}
+$('ug').onclick=function(){gen();gt('uuid_gen',{v:$('uv').value,n:$('un').value})};$('uc').onclick=function(){copy($('uo').value,this)};
+['uv','uup','unh','ubr'].forEach(function(i){$(i).addEventListener('change',gen)});
+var q=new URLSearchParams(location.search);if(q.get('tab')==='uuid')tab(2);
+$('tx').value='こんにちは';run();
+})();
+</script>
+</body>
+</html>
