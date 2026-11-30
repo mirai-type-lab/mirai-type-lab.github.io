@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unix時間変換（UNIXタイムスタンプ⇔日時）｜日本時間・UTC・ミリ秒対応</title>
+<meta name="description" content="Unix時間（UNIXタイムスタンプ・エポック秒）を日本時間・UTC・ISO 8601 の日時に変換、日時からUnix時間へ。秒・ミリ秒・マイクロ秒を自動判定、今のUnix時間、まとめて変換、2038年問題の早見表。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/unix/">
+<meta property="og:title" content="Unix時間変換（UNIXタイムスタンプ⇔日時）">
+<meta property="og:description" content="Unix時間⇔日本時間・UTC。ミリ秒も自動判定・送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/unix/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Unix時間変換（UNIXタイムスタンプ⇔日時）", "url": "https://mirai-type-lab.github.io/unix/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Unix時間（UNIXタイムスタンプ）とは？", "acceptedAnswer": {"@type": "Answer", "text": "1970年1月1日0時0分0秒（UTC・世界標準時）から何秒たったかを1つの数で表したものです。日本時間はUTCより9時間進んでいるので、同じ数でも日本時間では9時間あとの時刻になります。"}}, {"@type": "Question", "name": "10けたと13けたの数のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "10けた前後は「秒」、13けた前後は「ミリ秒」（JavaScript の Date.now() や Java など）です。16けたはマイクロ秒、19けたはナノ秒です。このページはけた数から自動で見分けます（手動でも選べます）。"}}, {"@type": "Question", "name": "2038年問題とは？", "acceptedAnswer": {"@type": "Answer", "text": "Unix時間を32ビットの符号つき整数でしまっている古いシステムでは、2038年1月19日 3時14分7秒（UTC、日本時間 12時14分7秒）の 2147483647 を超えるとマイナスに戻ってしまう問題です。64ビットで扱えば起きません。"}}, {"@type": "Question", "name": "うるう秒は入っていますか？", "acceptedAnswer": {"@type": "Answer", "text": "Unix時間はうるう秒を数えません（1日を必ず86400秒とします）。そのため実際の経過秒数とは、これまでのうるう秒の分（27秒）ずれます。"}}, {"@type": "Question", "name": "入れた数や日時はどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。計算はすべてこのページの中（お使いの端末）で行い、保存もしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>Unix時間変換</h1>
+<p class="sub">UNIXタイムスタンプ⇔日本時間・UTC／秒・ミリ秒を自動判定／送信・保存なし</p>
+<div class="card"><div class="row"><span class="k">今のUnix時間</span><span class="big" id="now">-</span></div>
+<p class="st" id="nowms"></p><p class="st" id="nowjst"></p>
+<div class="btns"><button type="button" id="cnow">秒をコピー</button><button type="button" class="s" id="cnowms">ミリ秒をコピー</button><button type="button" class="s" id="usenow">下に入れる</button></div></div>
+
+<div class="tabs" style="margin-top:14px"><button type="button" id="t1" class="on">Unix時間 → 日時</button><button type="button" id="t2">日時 → Unix時間</button></div>
+<div id="p1"><div class="card">
+<input class="w" id="ts" inputmode="numeric" placeholder="例：1735657200 や 1735657200000" value="1735657200">
+<div class="row"><span class="k">単位</span><select id="unit"><option value="auto">けた数で自動</option><option value="s">秒</option><option value="ms">ミリ秒</option><option value="us">マイクロ秒</option><option value="ns">ナノ秒</option></select></div>
+<div id="r1" class="res"></div></div>
+<h2>まとめて変換（1行に1つ）</h2>
+<div class="card"><textarea id="bulk" placeholder="1700000000&#10;1735657200000"></textarea>
+<div class="row"><label><input type="checkbox" id="butc"> UTC で出す</label></div>
+<div class="btns"><button type="button" id="bgo">変換する</button><button type="button" class="s" id="bcp">結果をコピー</button></div>
+<textarea id="bout" readonly></textarea></div>
+</div>
+<div id="p2" class="hide"><div class="card">
+<div class="row"><span class="k">日付</span><input type="date" id="d" value="2025-01-01"></div>
+<div class="row"><span class="k">時刻</span><input type="time" id="tm" step="1" value="00:00:00"></div>
+<div class="row"><span class="k">タイムゾーン</span><select id="tz"><option value="540">日本時間（UTC+9）</option><option value="0">UTC（世界標準時）</option><option value="local">この端末の時刻</option></select></div>
+<div id="r2" class="res"></div>
+<h2 style="margin-top:14px">文字の日時から（ISO 8601 など）</h2>
+<input class="w" id="iso" placeholder="例：2025-01-01T00:00:00+09:00 ／ 2025/1/1 9:00" value="2025-01-01T00:00:00+09:00">
+<div id="r3" class="res"></div>
+</div></div>
+
+<h2>早見表</h2>
+<div class="card tw"><table class="kv" id="tbl"><tr><th>Unix時間（秒）</th><th>日本時間</th><th>メモ</th></tr></table>
+<p class="note">「今年」「来年」の行は今日の日付から自動で作るので、年が変わるとその年の表になります。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>Unix時間（UNIXタイムスタンプ）とは？</dt><dd>1970年1月1日0時0分0秒（UTC・世界標準時）から何秒たったかを1つの数で表したものです。日本時間はUTCより9時間進んでいるので、同じ数でも日本時間では9時間あとの時刻になります。</dd><dt>10けたと13けたの数のちがいは？</dt><dd>10けた前後は「秒」、13けた前後は「ミリ秒」（JavaScript の Date.now() や Java など）です。16けたはマイクロ秒、19けたはナノ秒です。このページはけた数から自動で見分けます（手動でも選べます）。</dd><dt>2038年問題とは？</dt><dd>Unix時間を32ビットの符号つき整数でしまっている古いシステムでは、2038年1月19日 3時14分7秒（UTC、日本時間 12時14分7秒）の 2147483647 を超えるとマイナスに戻ってしまう問題です。64ビットで扱えば起きません。</dd><dt>うるう秒は入っていますか？</dt><dd>Unix時間はうるう秒を数えません（1日を必ず86400秒とします）。そのため実際の経過秒数とは、これまでのうるう秒の分（27秒）ずれます。</dd><dt>入れた数や日時はどこかに送られますか？</dt><dd>送られません。計算はすべてこのページの中（お使いの端末）で行い、保存もしません。</dd></dl>
+<h2>ほかの道具</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/hash/?utm_source=unix&amp;utm_medium=site&amp;utm_campaign=hash">ハッシュ値・UUID</a><a href="https://mirai-type-lab.github.io/encode/?utm_source=unix&amp;utm_medium=site&amp;utm_campaign=encode">URLエンコード・Base64</a><a href="https://mirai-type-lab.github.io/json/?utm_source=unix&amp;utm_medium=site&amp;utm_campaign=json">JSON整形・CSV変換</a><a href="https://mirai-type-lab.github.io/seiki/?utm_source=unix&amp;utm_medium=site&amp;utm_campaign=seiki">正規表現チェッカー</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=unix&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/jisa/?utm_source=unix&amp;utm_medium=site&amp;utm_campaign=jisa">時差計算</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=unix&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/jikan/?utm_source=unix&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a><a href="https://mirai-type-lab.github.io/?utm_source=unix&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数や日時はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function gt(n,o){try{gtag('event',n,o||{})}catch(e){}}
+function copy(s,btn){var done=function(){if(btn){var o=btn.textContent;btn.textContent='コピーしました';setTimeout(function(){btn.textContent=o},1200)}};if(navigator.clipboard)navigator.clipboard.writeText(s).then(done,function(){});else done()}
+var W='日月火水木金土';
+function p2(n){return (n<10?'0':'')+n}
+function p3(n){return n<10?'00'+n:n<100?'0'+n:''+n}
+// ms -> parts in offset minutes
+function parts(ms,off){var d=new Date(ms+off*60000);return{y:d.getUTCFullYear(),mo:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes(),s:d.getUTCSeconds(),ms:d.getUTCMilliseconds(),w:d.getUTCDay()}}
+function fmt(ms,off,withMs){var p=parts(ms,off);return p.y+'年'+p.mo+'月'+p.d+'日（'+W[p.w]+'） '+p2(p.h)+':'+p2(p.mi)+':'+p2(p.s)+(withMs?'.'+p3(p.ms):'')}
+function ymd(p){var y=p.y<0?'-'+String(-p.y).padStart(6,'0'):p.y>9999?'+'+String(p.y).padStart(6,'0'):String(p.y).padStart(4,'0');return y+'-'+p2(p.mo)+'-'+p2(p.d)}
+function iso(ms,off,withMs){var p=parts(ms,off);var z=off===0?'Z':(off>0?'+':'-')+p2(Math.floor(Math.abs(off)/60))+':'+p2(Math.abs(off)%60);return ymd(p)+'T'+p2(p.h)+':'+p2(p.mi)+':'+p2(p.s)+(withMs?'.'+p3(p.ms):'')+z}
+function rfc(ms){return new Date(ms).toUTCString().replace('GMT','+0000')}
+function ago(ms){var d=(ms-Date.now())/1000,a=Math.abs(d),s;if(a<60)s=Math.round(a)+'秒';else if(a<3600)s=Math.round(a/60)+'分';else if(a<86400)s=Math.round(a/3600)+'時間';else if(a<86400*365.2425)s=Math.round(a/86400)+'日';else s=(a/86400/365.2425).toFixed(1)+'年';return a<1?'今':s+(d<0?'前':'後')}
+var LOFF=-new Date().getTimezoneOffset();
+// parse numeric string -> {ms, unit} ; BigInt-free: handle up to 19 digits via string slicing
+function toMs(str,unit){
+  str=String(str).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,_\s　]/g,'').replace(/^＋/,'+').replace(/^[−ー－]/,'-');
+  if(!/^[+-]?\d+(\.\d+)?$/.test(str))return null;
+  var neg=str[0]==='-';var t=str.replace(/^[+-]/,'');var ip=t.split('.')[0].replace(/^0+(?=\d)/,''),fp=t.split('.')[1]||'';
+  var u=unit;if(u==='auto'){var L=ip.length;u=L>=18?'ns':L>=15?'us':L>=12?'ms':'s'}
+  var sh={s:3,ms:0,us:-3,ns:-6}[u];
+  var all=ip+fp,pt=ip.length+sh;// position of decimal point in ms
+  var msStr,fr='';
+  if(pt<=0){msStr='0';fr=('0'.repeat(-pt)+all)}else if(pt>=all.length){msStr=all+'0'.repeat(pt-all.length)}else{msStr=all.slice(0,pt);fr=all.slice(pt)}
+  var ms=Number(msStr);if(neg)ms=-ms;
+  var frac=fr.replace(/0+$/,'');
+  return{ms:ms,unit:u,frac:frac,neg:neg}
+}
+var UN={s:'秒',ms:'ミリ秒',us:'マイクロ秒',ns:'ナノ秒'};
+var MAX=8.64e15;
+function row(k,v){return '<tr><td>'+k+'</td><td class="v">'+v+'</td><td><button type="button" data-c="'+String(v).replace(/"/g,'&quot;')+'">コピー</button></td></tr>'}
+function conv(){
+  var v=$('ts').value.trim(),r=$('r1');if(!v){r.innerHTML='<p>数を入れてください。</p>';return}
+  var o=toMs(v,$('unit').value);
+  if(!o){r.innerHTML='<p class="err">数字だけを入れてください（小数点・マイナスは可）。</p>';return}
+  if(Math.abs(o.ms)>MAX){r.innerHTML='<p class="err">大きすぎます（ここで扱えるのは西暦 −271821年〜275760年の範囲です）。単位を見直してください。</p>';return}
+  var ms=o.ms,wm=(ms%1000!==0)||o.frac;
+  var h='<p>'+UN[o.unit]+'として読みました'+($('unit').value==='auto'?'（けた数で自動）':'')+'</p>';
+  h+='<p class="big" style="font-size:20px">'+fmt(ms,540,wm)+'</p><p>日本時間・'+ago(ms)+'</p>';
+  h+='<div class="tw"><table class="kv">'+
+   row('日本時間',fmt(ms,540,wm))+
+   row('UTC',fmt(ms,0,wm))+
+   (LOFF!==540?row('この端末',fmt(ms,LOFF,wm)):'')+
+   row('ISO 8601（日本）',iso(ms,540,wm))+
+   row('ISO 8601（UTC）',iso(ms,0,wm))+
+   row('RFC 2822',rfc(ms))+
+   row('秒',Math.floor(ms/1000))+
+   row('ミリ秒',ms)+'</table></div>';
+  if(o.frac&&o.unit!=='ns')h+='<p class="note">ミリ秒より細かい部分（'+o.frac+'）は表示で切りすてています。</p>';
+  if(Math.floor(ms/1000)>2147483647)h+='<p class="note">2038年1月19日 12:14:07（日本時間）を過ぎた値です。32ビットのシステムではあふれます（2038年問題）。</p>';
+  r.innerHTML=h;
+}
+document.addEventListener('click',function(e){var b=e.target;if(b&&b.getAttribute&&b.getAttribute('data-c')!=null){copy(b.getAttribute('data-c'),b);gt('unix_copy')}});
+var tm;function later(){clearTimeout(tm);tm=setTimeout(conv,120)}
+$('ts').addEventListener('input',later);$('unit').addEventListener('change',conv);
+function bulk(){var utc=$('butc').checked,out=[];$('bulk').value.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l){out.push('');return}var o=toMs(l,'auto');if(!o||Math.abs(o.ms)>MAX){out.push(l+'\t（読めません）');return}var wm=o.ms%1000!==0;out.push(l+'\t'+(utc?iso(o.ms,0,wm):fmt(o.ms,540,wm)))});$('bout').value=out.join('\n')}
+$('bgo').onclick=function(){bulk();gt('unix_bulk')};$('bcp').onclick=function(){copy($('bout').value,this)};$('butc').onchange=bulk;
+// date -> unix
+function back(){
+  var d=$('d').value,t=$('tm').value||'00:00:00',r=$('r2');
+  var m=/^(-?\d+)-(\d\d)-(\d\d)$/.exec(d);if(!m){r.innerHTML='<p>日付を選んでください。</p>';return}
+  var tt=t.split(':');var u=Date.UTC(+m[1],+m[2]-1,+m[3],+tt[0]||0,+tt[1]||0,+(tt[2]||0));
+  if(+m[1]<100){var x=new Date(0);x.setUTCFullYear(+m[1],+m[2]-1,+m[3]);x.setUTCHours(+tt[0]||0,+tt[1]||0,+(tt[2]||0),0);u=x.getTime()}
+  var z=$('tz').value,ms;
+  if(z==='local'){var dd=new Date(u);ms=new Date(dd.getUTCFullYear(),dd.getUTCMonth(),dd.getUTCDate(),dd.getUTCHours(),dd.getUTCMinutes(),dd.getUTCSeconds()).getTime()}else ms=u-(+z)*60000;
+  show(r,ms);
+}
+function show(r,ms){
+  if(isNaN(ms)){r.innerHTML='<p class="err">日時として読めませんでした。</p>';return}
+  var s=Math.floor(ms/1000);
+  r.innerHTML='<p class="big">'+s+'</p><p>秒（Unix時間）・'+ago(ms)+'</p><div class="tw"><table class="kv">'+row('秒',s)+row('ミリ秒',ms)+row('日本時間',fmt(ms,540,ms%1000!==0))+row('UTC',fmt(ms,0,ms%1000!==0))+row('ISO 8601（UTC）',iso(ms,0,ms%1000!==0))+'</table></div>';
+}
+['d','tm','tz'].forEach(function(i){$(i).addEventListener('input',back);$(i).addEventListener('change',back)});
+function parseText(){
+  var v=$('iso').value.trim().replace(/[０-９：／－＋]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}),r=$('r3');if(!v){r.innerHTML='';return}
+  var m=/^(\d{4})[\/\-.年](\d{1,2})[\/\-.月](\d{1,2})日?(?:[ T　]+(\d{1,2})[:時](\d{1,2})(?:[:分](\d{1,2})(?:\.(\d+))?秒?)?)?\s*(Z|[+-]\d\d:?\d\d|UTC|GMT|JST)?$/i.exec(v),ms;
+  if(m){var off=540,zz=(m[8]||'').toUpperCase();if(zz==='Z'||zz==='UTC'||zz==='GMT')off=0;else if(zz&&zz!=='JST'){var q=zz.replace(':','');off=(q[0]==='-'?-1:1)*(+q.slice(1,3)*60+ +q.slice(3,5))}
+    var f=m[7]?Math.floor(+('0.'+m[7])*1000):0;
+    ms=Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0),f)-off*60000;
+    show(r,ms);r.insertAdjacentHTML('afterbegin','<p class="note">'+(zz?'タイムゾーン '+zz+' として':'タイムゾーンの書きこみが無いので日本時間として')+'読みました</p>');return}
+  ms=Date.parse(v);show(r,ms);
+}
+$('iso').addEventListener('input',parseText);
+function tab(n){$('t1').className=n===1?'on':'';$('t2').className=n===2?'on':'';$('p1').className=n===1?'':'hide';$('p2').className=n===2?'':'hide'}
+$('t1').onclick=function(){tab(1)};$('t2').onclick=function(){tab(2);gt('unix_tab_back')};
+// now
+function tick(){var n=Date.now();$('now').textContent=Math.floor(n/1000);$('nowms').textContent='ミリ秒：'+n;$('nowjst').textContent='日本時間：'+fmt(n,540,false)}
+tick();setInterval(tick,250);
+$('cnow').onclick=function(){copy(String(Math.floor(Date.now()/1000)),this);gt('unix_copy_now')};
+$('cnowms').onclick=function(){copy(String(Date.now()),this)};
+$('usenow').onclick=function(){tab(1);$('ts').value=Math.floor(Date.now()/1000);conv()};
+// table: fixed + this year / next year (auto)
+var y=parts(Date.now(),540).y,T=[[0,'Unix時間の始まり（UTC 1970/1/1 0時）'],[1e9,'10けたになった日'],[1234567890,'1234567890（数字が順に並んだ時）'],[1500000000,''],[17e8,''],[18e8,''],[2e9,''],[2147483647,'2038年問題：32ビットの上限'],[4294967295,'符号なし32ビットの上限']];
+[y,y+1].forEach(function(yy){T.push([Date.UTC(yy,0,1)/1000-32400,yy+'年1月1日 0時（日本時間）'])});
+T.sort(function(a,b){return a[0]-b[0]});
+$('tbl').insertAdjacentHTML('beforeend',T.map(function(a){return '<tr><td>'+a[0]+'</td><td>'+fmt(a[0]*1000,540,false)+'</td><td>'+a[1]+'</td></tr>'}).join(''));
+// query
+var q=new URLSearchParams(location.search);if(q.get('t')){$('ts').value=q.get('t')}
+conv();back();parseText();
+})();
+</script>
+</body>
+</html>
