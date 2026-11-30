@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>速さ・時間・距離の計算（はじき）｜時速⇔分速⇔秒速・徒歩何分・旅人算</title>
+<meta name="description" content="速さ・時間・距離のどれか2つを入れると残りを途中式つきで計算（はじき・きはじ）。時速⇔分速⇔秒速・ノット・マイルの変換、徒歩○分（80m＝1分）・自転車・車の所要時間、旅人算（出会い・追いつき）、早見表。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hayasa/">
+<meta property="og:title" content="速さ・時間・距離の計算（はじき・単位変換・旅人算）">
+<meta property="og:description" content="2つ入れると残りを途中式つきで。時速⇔秒速・徒歩何分も。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hayasa/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "速さ・時間・距離の計算（はじき）", "url": "https://mirai-type-lab.github.io/hayasa/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "はじきの公式とは？", "acceptedAnswer": {"@type": "Answer", "text": "速さ・時間・距離の関係を覚える図です。距離（き）＝速さ（は）×時間（じ）、速さ＝距離÷時間、時間＝距離÷速さ。単位（km と時間、m と分など）をそろえてから計算します。"}}, {"@type": "Question", "name": "時速を秒速に直すには？", "acceptedAnswer": {"@type": "Answer", "text": "時速（km/h）を3.6で割ると秒速（m/s）になります。例：時速36km＝秒速10m。反対に秒速に3.6をかけると時速です。分速（m/分）は時速×1000÷60です。"}}, {"@type": "Question", "name": "不動産の「徒歩○分」はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "不動産の広告では道路の距離80mにつき1分で計算し、1分未満は切り上げます（不動産の表示に関する公正競争規約施行規則）。信号や坂は考えないので、実際はもう少しかかることがあります。"}}, {"@type": "Question", "name": "入れた数はどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。計算はすべてこのページの中（お使いの端末）で行い、保存もしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>速さ・時間・距離の計算</h1>
+<p class="sub">はじき（きはじ）の計算を途中式つきで／時速⇔分速⇔秒速／徒歩何分／旅人算／送信・保存なし</p>
+
+<div class="card">
+<div class="tabs" style="grid-template-columns:repeat(3,1fr)"><button type="button" data-m="v" class="on">速さを出す</button><button type="button" data-m="t">時間を出す</button><button type="button" data-m="d">距離を出す</button></div>
+<div class="row" id="rd"><span class="k">距離</span><input class="n" id="d" inputmode="decimal" value="12"><select id="du"><option value="1000">km</option><option value="1">m</option><option value="0.01">cm</option><option value="1609.344">マイル</option><option value="1852">海里</option></select></div>
+<div class="row" id="rt"><span class="k">時間</span><input class="n" id="th" inputmode="decimal" value="0" style="width:4.5em">時間<input class="n" id="tm" inputmode="decimal" value="45" style="width:4.5em">分<input class="n" id="ts" inputmode="decimal" value="0" style="width:4.5em">秒</div>
+<div class="row" id="rv"><span class="k">速さ</span><input class="n" id="v" inputmode="decimal" value="4"><select id="vu"><option value="1000">時速（km/h）</option><option value="60">分速（m/分）</option><option value="3600">秒速（m/s）</option><option value="1852">ノット</option><option value="1609.344">マイル毎時（mph）</option></select></div>
+<div id="r" class="res"></div>
+</div>
+
+<h2>速さの単位を変換</h2>
+<div class="card">
+<div class="row"><input class="n" id="cv" inputmode="decimal" value="60"><select id="cu"><option value="1000">時速（km/h）</option><option value="60">分速（m/分）</option><option value="3600">秒速（m/s）</option><option value="1852">ノット</option><option value="1609.344">マイル毎時（mph）</option></select></div>
+<div id="cr" class="res"></div>
+</div>
+
+<h2>徒歩・自転車・車で何分？</h2>
+<div class="card">
+<div class="row"><span class="k">道のり</span><input class="n" id="wd" inputmode="decimal" value="800"><select id="wu"><option value="1">m</option><option value="1000">km</option></select></div>
+<div id="wr" class="res"></div>
+<p class="note">徒歩は不動産の広告と同じ「道路の距離80mで1分、1分未満は切り上げ」（不動産の表示に関する公正競争規約施行規則）。自転車・車は決まった速さで走り続けた場合の目安で、信号・坂・渋滞は入っていません。</p>
+</div>
+
+<h2>旅人算（出会う・追いつく）</h2>
+<div class="card">
+<div class="row"><select id="tk"><option value="m">向かい合って進む → 何分後に出会う？</option><option value="o">同じ向きに追いかける → 何分後に追いつく？</option></select></div>
+<div class="row"><span class="k">はじめの間</span><input class="n" id="tdst" inputmode="decimal" value="1800">m</div>
+<div class="row"><span class="k">Aの速さ</span>分速<input class="n" id="ta" inputmode="decimal" value="80">m</div>
+<div class="row"><span class="k">Bの速さ</span>分速<input class="n" id="tb" inputmode="decimal" value="70">m</div>
+<div id="tr" class="res"></div>
+<p class="note">追いつく問題では、速い方（A）が後ろから遅い方（B）を追いかけるとして計算します。</p>
+</div>
+
+<h2>時速・分速・秒速の早見表</h2>
+<div class="card tw"><table id="hy"><thead><tr><th>時速</th><th>分速</th><th>秒速</th><th>1kmにかかる時間</th><th>目安</th></tr></thead><tbody></tbody></table></div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>はじきの公式とは？</dt><dd>速さ・時間・距離の関係を覚える図です。距離（き）＝速さ（は）×時間（じ）、速さ＝距離÷時間、時間＝距離÷速さ。単位（km と時間、m と分など）をそろえてから計算します。</dd><dt>時速を秒速に直すには？</dt><dd>時速（km/h）を3.6で割ると秒速（m/s）になります。例：時速36km＝秒速10m。反対に秒速に3.6をかけると時速です。分速（m/分）は時速×1000÷60です。</dd><dt>不動産の「徒歩○分」はどう計算する？</dt><dd>不動産の広告では道路の距離80mにつき1分で計算し、1分未満は切り上げます（不動産の表示に関する公正競争規約施行規則）。信号や坂は考えないので、実際はもう少しかかることがあります。</dd><dt>入れた数はどこかに送られますか？</dt><dd>送られません。計算はすべてこのページの中（お使いの端末）で行い、保存もしません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/pace/?utm_source=hayasa&amp;utm_medium=site&amp;utm_campaign=pace">ペース計算</a><a href="https://mirai-type-lab.github.io/nenpi/?utm_source=hayasa&amp;utm_medium=site&amp;utm_campaign=nenpi">燃費・ガソリン代</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=hayasa&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/jikan/?utm_source=hayasa&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=hayasa&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=hayasa&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式を解く</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=hayasa&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=hayasa&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function num(s){s=String(s).replace(/[０-９．－]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');if(s==='')return 0;var x=Number(s);return isFinite(x)?x:NaN}
+function r(x,n){if(!isFinite(x))return '—';n=n==null?3:n;var p=Math.pow(10,n),y=Math.round(x*p)/p;return y.toLocaleString('ja-JP',{maximumFractionDigits:n})}
+function hms(sec){if(!isFinite(sec))return '—';var s=Math.round(sec);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=s%60;var o='';if(h)o+=h+'時間';if(m||h)o+=m+'分';o+=z+'秒';return o}
+var MODE='v',VN={'1000':'時速','60':'分速','3600':'秒速','1852':'ノット','1609.344':'mph'};
+// 基準：m と 秒。速さは m/s。vu の値は「その単位1あたり何m/何秒」を作る係数
+function vToMs(v,u){u=+u;if(u===1000)return v*1000/3600;if(u===60)return v/60;if(u===3600)return v;return v*u/3600}
+function allV(ms){return '時速 <b>'+r(ms*3.6)+'</b> km ／ 分速 <b>'+r(ms*60)+'</b> m ／ 秒速 <b>'+r(ms)+'</b> m ／ '+r(ms*3600/1852)+' ノット ／ '+r(ms*3600/1609.344)+' mph'}
+function calc(){
+  ['rd','rt','rv'].forEach(function(id){$(id).classList.toggle('hide',id==='r'+MODE)});
+  var dm=num($('d').value)*(+$('du').value),ts=num($('th').value)*3600+num($('tm').value)*60+num($('ts').value),ms=vToMs(num($('v').value),$('vu').value),o='';
+  if([dm,ts,ms].some(isNaN)){$('r').innerHTML='<p class="err">数字で入れてください</p>';return}
+  var dkm=dm/1000,th=ts/3600,kmh=ms*3.6;
+  if(MODE==='v'){if(ts<=0){$('r').innerHTML='<p class="err">時間を0より大きくしてください</p>';return}
+    var v=dm/ts;o='<p>速さ</p><div class="big">時速 '+r(v*3.6,2)+' km</div><p>'+allV(v)+'</p><div class="f">速さ＝距離÷時間：'+r(dkm,4)+' km ÷ '+r(th,4)+' 時間 ＝ 時速 '+r(v*3.6,3)+' km<br>（'+r(dm,2)+' m ÷ '+r(ts/60,4)+' 分 ＝ 分速 '+r(v*60,3)+' m）</div>'}
+  else if(MODE==='t'){if(ms<=0){$('r').innerHTML='<p class="err">速さを0より大きくしてください</p>';return}
+    var t=dm/ms;o='<p>かかる時間</p><div class="big">'+hms(t)+'</div><p>＝ '+r(t/3600,4)+' 時間 ＝ '+r(t/60,3)+' 分 ＝ '+r(t,1)+' 秒</p><div class="f">時間＝距離÷速さ：'+r(dkm,4)+' km ÷ 時速 '+r(kmh,4)+' km ＝ '+r(t/3600,4)+' 時間</div>'}
+  else{var d=ms*ts;o='<p>進む距離</p><div class="big">'+r(d/1000,3)+' km</div><p>＝ '+r(d,1)+' m</p><div class="f">距離＝速さ×時間：時速 '+r(kmh,4)+' km × '+r(th,4)+' 時間 ＝ '+r(d/1000,4)+' km</div>'}
+  $('r').innerHTML=o}
+function conv(){var x=num($('cv').value);if(isNaN(x)){$('cr').innerHTML='<p class="err">数字で入れてください</p>';return}
+  var ms=vToMs(x,$('cu').value);$('cr').innerHTML='<p>'+allV(ms)+'</p><p>1kmにかかる時間：'+(ms>0?hms(1000/ms):'—')+'</p><div class="f">時速 ÷ 3.6 ＝ 秒速、秒速 × 60 ＝ 分速、時速 × 1000 ÷ 60 ＝ 分速。1ノット＝時速1.852km、1mph＝時速1.609344km</div>'}
+function walk(){var m=num($('wd').value)*(+$('wu').value);if(isNaN(m)||m<0){$('wr').innerHTML='<p class="err">0以上の数字で入れてください</p>';return}
+  var rows=[['徒歩（不動産の表示）',null],['ゆっくり歩く（時速3km）',3],['自転車（時速15km）',15],['車（時速30km）',30],['車（時速40km）',40],['車（時速60km）',60],['高速道路（時速100km）',100]];
+  var h='<table><thead><tr><th>方法</th><th>かかる時間</th></tr></thead><tbody>';
+  rows.forEach(function(a){var t;if(a[1]===null){t=Math.ceil(m/80-1e-9);h+='<tr><td>'+a[0]+'</td><td><b>徒歩'+t+'分</b>（'+r(m,0)+'m÷80m）</td></tr>'}else{t=m/(a[1]*1000/3600);h+='<tr><td>'+a[0]+'</td><td>'+hms(t)+'</td></tr>'}});
+  $('wr').innerHTML=h+'</tbody></table>'}
+function tabi(){var D=num($('tdst').value),a=num($('ta').value),b=num($('tb').value),k=$('tk').value;
+  if([D,a,b].some(isNaN)||D<0||a<0||b<0){$('tr').innerHTML='<p class="err">0以上の数字で入れてください</p>';return}
+  var s,o;if(k==='m'){s=a+b;if(s<=0){$('tr').innerHTML='<p class="err">速さを入れてください</p>';return}
+    var t=D/s;o='<div class="big">'+r(t,3)+' 分後</div><p>（'+hms(t*60)+'）に出会います。Aは '+r(a*t,2)+' m、Bは '+r(b*t,2)+' m 進んだ所です。</p><div class="f">出会うまでの時間＝はじめの間÷（速さの和）：'+r(D)+' ÷ （'+r(a)+'＋'+r(b)+'）＝ '+r(t,4)+' 分</div>'}
+  else{s=a-b;if(s<=0){$('tr').innerHTML='<p class="err">Aの方が速くないと追いつきません（Aの速さ＞Bの速さにしてください）</p>';return}
+    var t2=D/s;o='<div class="big">'+r(t2,3)+' 分後</div><p>（'+hms(t2*60)+'）に追いつきます。Aは '+r(a*t2,2)+' m 進んだ所です。</p><div class="f">追いつくまでの時間＝はじめの間÷（速さの差）：'+r(D)+' ÷ （'+r(a)+'−'+r(b)+'）＝ '+r(t2,4)+' 分</div>'}
+  $('tr').innerHTML=o}
+function table(){var L=[[1,''],[3,'ゆっくり歩く'],[4,'ふつうに歩く（分速約67m）'],[4.8,'不動産の徒歩（分速80m）'],[6,'早歩き'],[10,'ジョギング'],[15,'自転車'],[20,''],[30,'一般道の車（ゆっくり）'],[40,''],[50,''],[60,'一般道の車'],[80,''],[100,'高速道路'],[120,''],[300,'新幹線の最高速度ほど'],[900,'旅客機の巡航ほど']],h='';
+  L.forEach(function(a){var ms=a[0]/3.6;h+='<tr><td>'+r(a[0],1)+' km/h</td><td>'+r(ms*60,1)+' m</td><td>'+r(ms,2)+' m</td><td>'+hms(1000/ms)+'</td><td style="text-align:left;white-space:normal">'+a[1]+'</td></tr>'});
+  document.querySelector('#hy tbody').innerHTML=h}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');MODE=b.dataset.m;calc()}});
+['d','du','th','tm','ts','v','vu'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+['cv','cu'].forEach(function(i){$(i).addEventListener('input',conv);$(i).addEventListener('change',conv)});
+['wd','wu'].forEach(function(i){$(i).addEventListener('input',walk);$(i).addEventListener('change',walk)});
+['tk','tdst','ta','tb'].forEach(function(i){$(i).addEventListener('input',tabi);$(i).addEventListener('change',tabi)});
+calc();conv();walk();tabi();table();
+</script>
+</body>
+</html>
