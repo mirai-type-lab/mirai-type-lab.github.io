@@ -62,6 +62,7 @@ https://mirai-type-lab.github.io/genka/
 https://mirai-type-lab.github.io/hensachi/
 https://mirai-type-lab.github.io/inshi/
 https://mirai-type-lab.github.io/retsu/
+https://mirai-type-lab.github.io/gensen/
 https://mirai-type-lab.github.io/about/
 https://mirai-type-lab.github.io/contact/
 https://mirai-type-lab.github.io/privacy/

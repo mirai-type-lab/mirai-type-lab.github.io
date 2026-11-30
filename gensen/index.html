@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>源泉徴収税額計算｜報酬・原稿料・デザイン料の10.21％と手取り・請求額の逆算</title>
+<meta name="description" content="フリーランスの報酬・原稿料・講演料・デザイン料などの源泉徴収税額（10.21％、100万円超は20.42％）を計算。税込・税抜、消費税を分けた請求書、手取りから請求額の逆算、請求書の書き方つき。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/gensen/">
+<meta property="og:title" content="源泉徴収税額計算（報酬・料金の10.21％）">
+<meta property="og:description" content="報酬の源泉徴収税額と手取り、手取りから請求額の逆算をその場で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/gensen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "源泉徴収税額計算（報酬・料金）", "url": "https://mirai-type-lab.github.io/gensen/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "源泉徴収税額の計算方法は？", "acceptedAnswer": {"@type": "Answer", "text": "1回の支払額が100万円以下なら支払額×10.21％、100万円を超えるときは（支払額−100万円）×20.42％＋102,100円です。1円未満は切り捨てます（国税庁 タックスアンサー No.2795）。"}}, {"@type": "Question", "name": "消費税は含めて計算する？", "acceptedAnswer": {"@type": "Answer", "text": "請求書などで報酬と消費税の額がはっきり分けて書かれていれば、消費税を除いた額だけを対象にできます。分かれていなければ税込の額が対象です。"}}, {"@type": "Question", "name": "2027年から税率は変わる？", "acceptedAnswer": {"@type": "Answer", "text": "2027年（令和9年）1月から防衛特別所得税（1％）が始まり、復興特別所得税が2.1％から1.1％に下がります。合わせた率は2.1％のままなので、10.21％・20.42％の計算は変わりません（国税庁の案内）。"}}, {"@type": "Question", "name": "手取りから請求額を出すには？", "acceptedAnswer": {"@type": "Answer", "text": "100万円以下なら 手取り÷(1−0.1021) が目安です。このページの「手取りから逆算」で、源泉徴収後にちょうどその手取りになる額を1円単位で探します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+
+</head>
+<body>
+<div class="wrap">
+<h1>源泉徴収税額計算（報酬・料金）</h1>
+<p class="sub">原稿料・講演料・デザイン料などの源泉徴収と手取り。入れた数字は送信・保存しません</p>
+<h2>報酬から源泉徴収税額と手取り</h2>
+<div class="card">
+<div class="row"><span class="k">報酬（税抜）</span><input class="n" id="p" type="text" inputmode="numeric" value="100,000">円</div>
+<div class="row"><span class="k">消費税</span><select id="t"><option value="10">10％を上乗せ（請求書で分けて書く）</option><option value="10i">10％を上乗せ（分けて書かない）</option><option value="0">上乗せしない</option></select></div>
+<div class="row"><span class="k">種類</span><select id="k"><option value="0">原稿料・講演料・デザイン料など</option><option value="1">司法書士・土地家屋調査士・海事代理士の報酬</option></select></div>
+<div class="res"><div class="big" id="r">—</div><div class="f" id="rf"></div></div>
+</div>
+<h2>手取りから請求額を逆算</h2>
+<div class="card">
+<div class="row"><span class="k">ほしい手取り</span><input class="n" id="q" type="text" inputmode="numeric" value="100,000">円</div>
+<div class="row"><span class="k">消費税</span><select id="u"><option value="10">10％を上乗せ（分けて書く）</option><option value="0">上乗せしない</option></select></div>
+<div class="res"><div class="big" id="s">—</div><div class="f" id="sf"></div></div>
+</div>
+<h2>早見表（消費税を分けて書く場合）</h2>
+<div class="card"><div class="tw"><table id="tt"></table></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>源泉徴収税額の計算方法は？</dt><dd>1回の支払額が100万円以下なら支払額×10.21％、100万円を超えるときは（支払額−100万円）×20.42％＋102,100円です。1円未満は切り捨てます（国税庁 タックスアンサー No.2795）。</dd><dt>消費税は含めて計算する？</dt><dd>請求書などで報酬と消費税の額がはっきり分けて書かれていれば、消費税を除いた額だけを対象にできます。分かれていなければ税込の額が対象です。</dd><dt>2027年から税率は変わる？</dt><dd>2027年（令和9年）1月から防衛特別所得税（1％）が始まり、復興特別所得税が2.1％から1.1％に下がります。合わせた率は2.1％のままなので、10.21％・20.42％の計算は変わりません（国税庁の案内）。</dd><dt>手取りから請求額を出すには？</dt><dd>100万円以下なら 手取り÷(1−0.1021) が目安です。このページの「手取りから逆算」で、源泉徴収後にちょうどその手取りになる額を1円単位で探します。</dd><dt>どんな支払いが対象？</dt><dd>個人に払う原稿料・講演料・デザイン料・弁護士や税理士への報酬などです。法人への支払いは原則として対象外です。くわしくは国税庁 No.2792 を見てください。このページは目安で、最終的な判断は税務署・税理士に確かめてください。</dd></dl>
+<p class="note">出どころ：国税庁 タックスアンサー No.2795「原稿料や講演料等を支払ったとき」、No.2798、防衛特別所得税・復興特別所得税の案内（令和8年）。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=gensen&amp;utm_medium=site&amp;utm_campaign=zeikomi">消費税計算</a><a href="https://mirai-type-lab.github.io/inshi/?utm_source=gensen&amp;utm_medium=site&amp;utm_campaign=inshi">印紙税計算</a><a href="https://mirai-type-lab.github.io/jikyu/?utm_source=gensen&amp;utm_medium=site&amp;utm_campaign=jikyu">時給計算</a><a href="https://mirai-type-lab.github.io/genka/?utm_source=gensen&amp;utm_medium=site&amp;utm_campaign=genka">原価率・利益率</a><a href="https://mirai-type-lab.github.io/nenmatsu/?utm_source=gensen&amp;utm_medium=site&amp;utm_campaign=nenmatsu">年末の手続き</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const Z=s=>String(s).replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[,，\s円]/g,'');
+const fmt=n=>Math.round(n).toLocaleString('ja-JP');
+function W(b,k){if(k==1)b=Math.max(0,b-10000);return b<=1000000?Math.floor(b*1021/10000):Math.floor((b-1000000)*2042/10000)+102100}
+function calc(p,t,k){const tax=t==='0'?0:Math.floor(p*10/100);const base=t==='10'?p:p+tax;const w=W(base,k);return {tax,base,w,net:p+tax-w,bill:p+tax}}
+function R(){const p=+Z($('p').value);if(!(p>=0)||!$('p').value){$('r').textContent='—';$('rf').textContent='数字で入れてください';return}
+const t=$('t').value,k=+$('k').value,c=calc(p,t,k);
+$('r').textContent='源泉徴収 '+fmt(c.w)+'円／手取り '+fmt(c.net)+'円';
+$('rf').innerHTML='請求額（税込）：'+fmt(c.bill)+'円（報酬 '+fmt(p)+'円＋消費税 '+fmt(c.tax)+'円）<br>源泉徴収の対象：'+fmt(c.base)+'円'+(k==1?'（1万円を引いてから計算）':'')+'<br>計算：'+((k==1?Math.max(0,c.base-10000):c.base)<=1000000?fmt(k==1?Math.max(0,c.base-10000):c.base)+' × 10.21％（1円未満切り捨て）':'（'+fmt((k==1?c.base-10000:c.base))+' − 1,000,000）× 20.42％ ＋ 102,100')+'<br>振り込まれる額：'+fmt(c.bill)+' − '+fmt(c.w)+' ＝ <b>'+fmt(c.net)+'円</b>'}
+function S(){const q=+Z($('q').value);if(!(q>0)){$('s').textContent='—';$('sf').textContent='数字で入れてください';return}
+const t=$('u').value;let p=Math.floor(q/(t==='0'?0.8979:1.0021))-5;if(p<0)p=0;let c=calc(p,t,0);let g=0;while(c.net<q&&g<1e6){p++;c=calc(p,t,0);g++}
+$('s').textContent='報酬（税抜） '+fmt(p)+'円';
+$('sf').innerHTML='請求額（税込）'+fmt(c.bill)+'円 − 源泉徴収 '+fmt(c.w)+'円 ＝ 手取り '+fmt(c.net)+'円'+(c.net>q?'（1円単位の切り捨てのため '+fmt(c.net-q)+'円多くなります）':'')}
+function T(){let h='<tr><th>報酬（税抜）</th><th>消費税</th><th>源泉徴収</th><th>手取り</th></tr>';[10000,30000,50000,100000,200000,300000,500000,1000000,1500000].forEach(p=>{const c=calc(p,'10',0);h+='<tr><td>'+fmt(p)+'</td><td>'+fmt(c.tax)+'</td><td>'+fmt(c.w)+'</td><td>'+fmt(c.net)+'</td></tr>'});$('tt').innerHTML=h}
+['p','t','k'].forEach(i=>$(i).addEventListener('input',R));['q','u'].forEach(i=>$(i).addEventListener('input',S));
+R();S();T();
+</script>
+</body>
+</html>
