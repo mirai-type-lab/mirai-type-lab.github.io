@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>正規表現チェッカー｜マッチを色で表示・置換のテスト・よく使うパターン集</title>
+<meta name="description" content="正規表現と文章を入れるだけで、当たった所を色で表示し、何件・何文字目・グループ（$1・名前付き）の中身を一覧にします。置換のテスト、郵便番号・電話番号・メール・URL・日付・ひらがな・カタカナなどよく使うパターン集、書き方の早見表つき。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/seiki/">
+<meta property="og:title" content="正規表現チェッカー">
+<meta property="og:description" content="正規表現のマッチを色で表示、置換テスト、パターン集。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/seiki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "正規表現チェッカー", "url": "https://mirai-type-lab.github.io/seiki/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どの書き方の正規表現が使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "JavaScript（ブラウザ）の正規表現です。PHP・Python・Javaなどとほぼ同じですが、後読みや名前付きグループの書き方など一部ちがう所があります。"}}, {"@type": "Question", "name": "入れた文字はどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。チェックはすべてこのページの中で行い、どこにも保存しません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:110px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.pat{display:flex;align-items:center;gap:2px;border:1px solid #ccc;border-radius:6px;background:#fff;padding:0 6px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.pat span{color:#888;font-size:18px}.pat input{border:0;flex:1;min-width:0;font-family:inherit;padding:8px 2px}.pat input.fl{flex:0 0 3.6em;width:3.6em}
+.hl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;white-space:pre-wrap;word-break:break-all;background:#fff;border:1px solid #e3e7ef;border-radius:8px;padding:8px;max-height:50vh;overflow:auto;margin-top:8px}
+mark{background:#ffe08a;border-radius:2px;padding:0}mark.b{background:#a9d4ff}mark.z{border-left:2px solid #c0392b;background:none}
+.ok{color:#1e7d3a;font-size:14px;font-weight:700}
+td.m,th.m{text-align:left;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{font-size:12px;padding:6px 9px;border:1px solid #cdd5e3;border-radius:999px;background:#f3f6fb;cursor:pointer;font-family:inherit;color:#222}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+.cs td{text-align:left;white-space:normal}.cs td:first-child{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>正規表現チェッカー</h1>
+<p class="sub">当たった所を色で表示／グループの中身／置換のテスト／送信・保存なし</p>
+<div class="card">
+<label for="re" style="font-size:13px;font-weight:700">正規表現</label>
+<div class="pat"><span>/</span><input id="re" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="正規表現"><span>/</span><input id="fl" class="fl" value="g" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="フラグ"></div>
+<div class="row" style="font-size:13px"><label><input type="checkbox" data-f="g" checked> g 全部さがす</label><label><input type="checkbox" data-f="i"> i 大文字小文字を同じに</label><label><input type="checkbox" data-f="m"> m 行ごとに ^ $</label><label><input type="checkbox" data-f="s"> s . が改行にも当たる</label><label><input type="checkbox" data-f="u"> u Unicode</label></div>
+<p class="err" id="err"></p>
+<label for="tx" style="font-size:13px;font-weight:700">しらべる文章</label>
+<textarea id="tx" spellcheck="false" aria-label="しらべる文章"></textarea>
+<p id="st" class="ok"></p>
+<div class="hl" id="hl"></div>
+<div class="tw"><table id="tb"></table></div>
+</div>
+<h2>置換のテスト</h2>
+<div class="card">
+<div class="row"><span class="k">置きかえる文字</span><input id="rp" style="flex:1;min-width:10em;font-family:ui-monospace,Menlo,Consolas,monospace" autocomplete="off" spellcheck="false" aria-label="置きかえる文字"></div>
+<p class="note" style="margin-top:0"><code>$1</code> 1つ目のかっこ　<code>$&lt;名前&gt;</code> 名前付きグループ　<code>$&amp;</code> 当たった全体　<code>$$</code> $そのもの　<code>\n</code> 改行（このページだけの書き方）</p>
+<textarea id="ro" readonly aria-label="置換したあと" style="background:#f3f6fb"></textarea>
+<div class="btns"><button id="cp">置換したあとをコピー</button><button id="cpre" class="s">正規表現をコピー</button><button id="clr" class="s">消す</button></div>
+</div>
+<h2>よく使うパターン</h2>
+<div class="card"><p style="font-size:13px">押すと上に入ります。日本の書き方に合わせた目安で、すべての正しい値・まちがった値を見分けられるわけではありません。</p><div class="chips" id="chips"></div></div>
+<h2>書き方の早見表</h2>
+<div class="card tw"><table class="cs"><tr><th>書き方</th><th>意味</th></tr>
+<tr><td>.</td><td>改行以外の1文字（s を付けると改行も）</td></tr>
+<tr><td>\d　\D</td><td>数字（0〜9）／数字以外。全角数字は u なしでは当たらないので [0-9０-９] と書く</td></tr>
+<tr><td>\w　\W</td><td>英数字と _ ／それ以外（日本語は \W 側）</td></tr>
+<tr><td>\s　\S</td><td>空白・タブ・改行（全角スペースも）／それ以外</td></tr>
+<tr><td>[abc]　[^abc]</td><td>a・b・c のどれか1文字／それ以外の1文字</td></tr>
+<tr><td>[a-z]　[ぁ-ん]</td><td>範囲。[ぁ-ん] ひらがな、[ァ-ヶー] カタカナ、[一-龠々] 漢字の目安</td></tr>
+<tr><td>^　$</td><td>はじめ／おわり（m を付けると各行のはじめ・おわり）</td></tr>
+<tr><td>\b</td><td>英単語のさかい目（日本語では使えない）</td></tr>
+<tr><td>*　+　?</td><td>0回以上／1回以上／0回か1回</td></tr>
+<tr><td>{3}　{2,4}　{2,}</td><td>ちょうど3回／2〜4回／2回以上</td></tr>
+<tr><td>*?　+?</td><td>できるだけ短く当てる（最短一致）</td></tr>
+<tr><td>(abc)</td><td>グループ。置換で $1・$2 として使える</td></tr>
+<tr><td>(?:abc)</td><td>まとめるだけ（番号を付けない）</td></tr>
+<tr><td>(?&lt;名前&gt;abc)</td><td>名前付きグループ。置換で $&lt;名前&gt;</td></tr>
+<tr><td>a|b</td><td>a か b</td></tr>
+<tr><td>(?=abc)　(?!abc)</td><td>後ろに abc が来る／来ない所（先読み）</td></tr>
+<tr><td>(?&lt;=abc)　(?&lt;!abc)</td><td>前が abc の／でない所（後読み）</td></tr>
+<tr><td>\1</td><td>1つ目のグループと同じ文字（後方参照）</td></tr>
+<tr><td>\.　\(　\\</td><td>記号そのもの（. ( ) [ ] { } * + ? ^ $ | \ / の前に \）</td></tr>
+<tr><td>\p{Script=Han}</td><td>漢字（u が必要）。Hiragana・Katakana も</td></tr>
+</table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>どの書き方の正規表現が使えますか？</dt><dd>JavaScript（ブラウザ）の正規表現です。PHP（preg）・Python・Java・Ruby などとほぼ同じですが、名前付きグループの書き方（Python は (?P&lt;名前&gt;…)）、所有的量指定子、\A・\z などはちがったり使えなかったりします。</dd><dt>入れた文字はどこかに送られますか？</dt><dd>送られません。チェックはすべてこのページの中（お使いの端末）で行い、どこにも保存しません。</dd><dt>ずっと終わらない・固まる</dt><dd>(a+)+ のように「くり返しの中にくり返し」があると、当たらない文で計算がとても長くなることがあります（バックトラックの爆発）。このページは2秒で止めてお知らせします。くり返しを1つにまとめるか、[^ ]+ のように当たる文字をしぼってください。</dd><dt>Excel や Word で使えますか？</dt><dd>Excel 365 の REGEXTEST・REGEXEXTRACT・REGEXREPLACE 関数、VS Code やテキストエディタの検索・置換、Google スプレッドシートの REGEXMATCH などで、多くはそのまま使えます。Word の「ワイルドカード」は書き方がちがいます。</dd><dt>g を付けないとどうなりますか？</dt><dd>最初に当たった1か所だけを見つけ、置換も1か所だけになります。全部を見つけたいときは g を付けます。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/diff/?utm_source=seiki&amp;utm_medium=site&amp;utm_campaign=diff">テキスト比較（差分）</a><a href="https://mirai-type-lab.github.io/json/?utm_source=seiki&amp;utm_medium=site&amp;utm_campaign=json">JSON整形・CSV変換</a><a href="https://mirai-type-lab.github.io/encode/?utm_source=seiki&amp;utm_medium=site&amp;utm_campaign=encode">URLエンコード・Base64</a><a href="https://mirai-type-lab.github.io/gyou/?utm_source=seiki&amp;utm_medium=site&amp;utm_campaign=gyou">重複削除・並べ替え</a><a href="https://mirai-type-lab.github.io/henkan/?utm_source=seiki&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=seiki&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/?utm_source=seiki&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた文字はこのページの中だけで処理し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var P=[
+['郵便番号','^\\d{3}-?\\d{4}$','gm','100-0001\n1000001\n100-00011'],
+['電話番号（固定・携帯）','^0\\d{1,4}-?\\d{1,4}-?\\d{3,4}$','gm','03-1234-5678\n090-1234-5678\n09012345678\n123-456'],
+['携帯番号','^0[789]0-?\\d{4}-?\\d{4}$','gm','090-1234-5678\n080 1234 5678\n07012345678'],
+['メールアドレス','^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$','gm','taro.yamada@example.co.jp\nabc@@example.com\nuser+tag@mail.example'],
+['URL','https?://[\\w/:%#$&?()~.=+\\-]+','g','詳しくは https://example.com/page?id=1 を見てください。http://example.jp も。'],
+['日付 2026-11-30・2026/11/30','(?<y>\\d{4})[-/](?<m>\\d{1,2})[-/](?<d>\\d{1,2})','g','締切は2026/12/4、次は2027-01-15です。'],
+['日付 ○年○月○日','(\\d{4})年(\\d{1,2})月(\\d{1,2})日','g','2026年12月4日（金）と2027年1月15日'],
+['時刻 12:30','([01]?\\d|2[0-3]):[0-5]\\d','g','10:30開始、24:00は×、9:05は○'],
+['半角数字だけ','^[0-9]+$','gm','12345\n１２３\n12a'],
+['全角数字・半角数字','[0-9０-９]+','g','電話は０３－１２３４で、部屋は301です'],
+['ひらがなだけ','^[ぁ-んー]+$','gm','ひらがな\nカタカナ\nらーめん'],
+['カタカナだけ（全角）','^[ァ-ヶー]+$','gm','カタカナ\nひらがな\nラーメン'],
+['漢字','[一-龠々〆ヵヶ]+','g','東京都千代田区々木に住む佐々木さん'],
+['金額 1,234円','[0-9,]+円','g','合計12,800円（税込）、送料500円'],
+['前後の空白','^[ \\t　]+|[ \\t　]+$','gm','　前に全角スペース\n後ろに空白   '],
+['空行','^\\s*$\\n','gm','1行目\n\n\n2行目\n\n3行目'],
+['HTMLタグ','<[^>]+>','g','<p>こんにちは<b>太字</b></p>'],
+['かっこの中','（([^）]*)）','g','会議（第2会議室）と打ち合わせ（オンライン）'],
+['同じ字のくり返し','(.)\\1+','g','すごーーーい！！ wwwww'],
+['IPv4アドレス','\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b','g','192.168.0.1 と 10.0.0.256 と 8.8.8.8']
+];
+var ch=$('chips');P.forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[0];b.onclick=function(){$('re').value=p[1];$('fl').value=p[2];syncBox();$('tx').value=p[3];run();gt('seiki_preset',{name:p[0]});window.scrollTo(0,0)};ch.appendChild(b)});
+function gt(n,o){try{gtag('event',n,o||{})}catch(e){}}
+function syncBox(){var f=$('fl').value;Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(c){c.checked=f.indexOf(c.dataset.f)>=0})}
+Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(c){c.onchange=function(){var f='';['d','g','i','m','s','u','v','y'].forEach(function(k){var b=document.querySelector('[data-f="'+k+'"]');if(b?b.checked:$('fl').value.indexOf(k)>=0)f+=k});$('fl').value=f;run()}});
+var WS='onmessage=function(e){var d=e.data,out={list:[],rep:null};try{var re=new RegExp(d.p,d.f);var g=re.global||re.sticky;if(g){var m,n=0;re.lastIndex=0;while((m=re.exec(d.t))!==null){out.list.push({i:m.index,s:m[0],g:m.slice(1),n:m.groups||null});if(m[0]==="")re.lastIndex+=(re.unicode&&d.t.codePointAt(re.lastIndex)>65535)?2:1;if(++n>=5000){out.more=1;break}}}else{var m=re.exec(d.t);if(m)out.list.push({i:m.index,s:m[0],g:m.slice(1),n:m.groups||null})}if(d.r!==null)out.rep=d.t.replace(new RegExp(d.p,d.f),d.r)}catch(x){out.err=String(x.message||x)}postMessage(out)}';
+var url=URL.createObjectURL(new Blob([WS],{type:'text/javascript'})),w=null,tmr=null,seq=0;
+function run(){
+  var p=$('re').value,f=$('fl').value.replace(/[^dgimsuvy]/g,''),t=$('tx').value,r=$('rp').value.replace(/\\n/g,'\n');
+  $('err').textContent='';
+  if(p===''){$('st').textContent='上に正規表現を入れてください';$('hl').innerHTML=esc(t);$('tb').innerHTML='';$('ro').value=t;return}
+  try{new RegExp(p,f)}catch(x){$('err').textContent='書き方のまちがい：'+x.message;$('st').textContent='';$('hl').innerHTML=esc(t);$('tb').innerHTML='';$('ro').value='';return}
+  if(w)w.terminate();clearTimeout(tmr);var my=++seq;
+  w=new Worker(url);
+  tmr=setTimeout(function(){if(my!==seq)return;w.terminate();w=null;$('err').textContent='2秒たっても終わらないので止めました。(a+)+ のような、くり返しの中のくり返しが原因のことが多いです。';$('st').textContent=''},2000);
+  w.onmessage=function(e){if(my!==seq)return;clearTimeout(tmr);w.terminate();w=null;show(e.data,t)};
+  w.postMessage({p:p,f:f,t:t,r:r});
+}
+function show(d,t){
+  if(d.err){$('err').textContent=d.err;return}
+  var L=d.list;
+  $('st').textContent=L.length?(L.length+(d.more?'件以上':'件')+' 当たりました'+(f0()?'':'（g なしなので最初の1件だけ）')):'当たりませんでした';
+  $('st').style.color=L.length?'#1e7d3a':'#c0392b';
+  var h='',pos=0;L.forEach(function(m,k){if(m.i<pos)return;h+=esc(t.slice(pos,m.i));h+=m.s===''?'<mark class="z" title="長さ0の一致"></mark>':'<mark'+(k%2?' class="b"':'')+'>'+esc(m.s)+'</mark>';pos=m.i+m.s.length});h+=esc(t.slice(pos));
+  $('hl').innerHTML=h||'&nbsp;';
+  if(L.length){
+    var ng=L[0].g.length,names=L[0].n?Object.keys(L[0].n):[];
+    var th='<tr><th>#</th><th class="m">当たった文字</th><th>何文字目</th>';for(var j=1;j<=ng;j++)th+='<th class="m">$'+j+'</th>';names.forEach(function(n){th+='<th class="m">&lt;'+esc(n)+'&gt;</th>'});th+='</tr>';
+    var rows=L.slice(0,300).map(function(m,k){var tr='<tr><td>'+(k+1)+'</td><td class="m">'+(m.s===''?'<span style="color:#999">（長さ0）</span>':esc(m.s))+'</td><td>'+(m.i+1)+'</td>';m.g.forEach(function(x){tr+='<td class="m">'+(x===undefined||x===null?'<span style="color:#999">—</span>':esc(x))+'</td>'});names.forEach(function(n){var x=m.n[n];tr+='<td class="m">'+(x===undefined?'<span style="color:#999">—</span>':esc(x))+'</td>'});return tr+'</tr>'}).join('');
+    $('tb').innerHTML=th+rows+(L.length>300?'<tr><td colspan="'+(3+ng+names.length)+'" style="text-align:left;color:#777">ほか '+(L.length-300)+' 件は省略</td></tr>':'');
+  }else $('tb').innerHTML='';
+  $('ro').value=d.rep===null?t:d.rep;
+}
+function f0(){return /[gy]/.test($('fl').value)}
+var tm;['re','tx','rp'].forEach(function(i){$(i).addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,250)})});
+$('fl').addEventListener('input',function(){syncBox();clearTimeout(tm);tm=setTimeout(run,250)});
+$('cp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText($('ro').value).then(function(){$('st').textContent='置換したあとの文をコピーしました'});gt('seiki_copy')};
+$('cpre').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText('/'+$('re').value+'/'+$('fl').value).then(function(){$('st').textContent='正規表現をコピーしました'})};
+$('clr').onclick=function(){$('re').value='';$('tx').value='';$('rp').value='';run();$('re').focus()};
+var q=new URLSearchParams(location.search);
+$('re').value=q.get('re')||'(?<y>\\d{4})[-/](?<m>\\d{1,2})[-/](?<d>\\d{1,2})';
+$('fl').value=q.get('f')||'g';syncBox();
+$('tx').value=q.get('t')||'締切は2026/12/4、次の会議は2027-01-15です。\n2026年3月31日は書き方がちがうので当たりません。';
+$('rp').value='$<y>年$<m>月$<d>日';
+run();
+})();
+</script>
+</body>
+</html>
