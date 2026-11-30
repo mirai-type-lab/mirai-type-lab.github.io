@@ -60,6 +60,9 @@ https://mirai-type-lab.github.io/kakuritsu/
 https://mirai-type-lab.github.io/wareki/
 https://mirai-type-lab.github.io/genka/
 https://mirai-type-lab.github.io/hensachi/
+https://mirai-type-lab.github.io/about/
+https://mirai-type-lab.github.io/contact/
+https://mirai-type-lab.github.io/privacy/
 https://mirai-type-lab.github.io/news/
 https://mirai-type-lab.github.io/news/c/bousai/
 https://mirai-type-lab.github.io/news/c/chui/
