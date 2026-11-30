@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原価率・利益率計算｜売価・原価から粗利と利益率、利益率○％にする売値、掛け率</title>
+<meta name="description" content="原価と売価を入れるだけで粗利（利益額）・利益率・原価率・マークアップ率を表示。利益率○％にするための売価（原価÷(1−率)）と「原価に○％乗せる」のちがい、原価率から仕入れの上限、掛け率（6掛け・7掛け）、税込の売価、早見表つき。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/genka/">
+<meta property="og:title" content="原価率・利益率計算（粗利・売値・掛け率）">
+<meta property="og:description" content="原価と売価から利益率・原価率、利益率○％の売値をすぐ計算。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/genka/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "原価率・利益率計算", "url": "https://mirai-type-lab.github.io/genka/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "利益率と原価率の関係は？", "acceptedAnswer": {"@type": "Answer", "text": "売価に対する割合どうしなので、利益率＋原価率＝100％です。売価1,000円・原価300円なら原価率30％、利益率（粗利率）70％です。"}}, {"@type": "Question", "name": "原価に30％を乗せると、利益率は30％になる？", "acceptedAnswer": {"@type": "Answer", "text": "なりません。原価700円に30％乗せると売価910円、利益210円で、利益率は210÷910＝約23.1％です。利益率30％にしたいときは 原価÷（1−0.3）＝1,000円 にします。原価に対する割合はマークアップ率（値上げ率）と呼び、利益率とは別物です。"}}, {"@type": "Question", "name": "値入率（ねいれりつ）とは？", "acceptedAnswer": {"@type": "Answer", "text": "小売で、売価に対する予定の利益の割合のことです。計算は利益率と同じ（売価−原価）÷売価です。実際に売れた後の、値引きやロスを引いた結果の割合は「粗利益率」と呼んで分けることがあります。"}}, {"@type": "Question", "name": "掛け率とは？", "acceptedAnswer": {"@type": "Answer", "text": "定価に対する仕入れ値の割合です。「6掛け」は定価の60％で仕入れること。定価2,000円の6掛けは1,200円で、定価で売れば利益率は40％です。"}}, {"@type": "Question", "name": "税込の値段で計算していい？", "acceptedAnswer": {"@type": "Answer", "text": "原価と売価は、税抜どうし（または税込どうし）でそろえてください。片方だけ税込だと利益率がずれます。このページは税抜で計算し、売価の税込（10％・8％）を参考に出します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>原価率・利益率計算</h1>
+<p class="sub">粗利・利益率・原価率・売値・掛け率。入れた数は送信・保存しません（税抜で入れてください）</p>
+<h2>原価と売価から利益率</h2>
+<div class="card">
+<div class="row"><span class="k">原価（仕入れ）</span><input class="n" id="a1" type="text" inputmode="decimal" value="300">円</div>
+<div class="row"><span class="k">売価（税抜）</span><input class="n" id="a2" type="text" inputmode="decimal" value="1000">円</div>
+<div class="res"><div class="big" id="ar">—</div><div class="tw"><table class="kv" id="at"></table></div><div class="f" id="af"></div></div>
+</div>
+<h2>利益率○％にする売価</h2>
+<div class="card">
+<div class="row"><span class="k">原価</span><input class="n" id="b1" type="text" inputmode="decimal" value="700">円</div>
+<div class="row"><span class="k">ほしい利益率</span><input class="n" id="b2" type="text" inputmode="decimal" value="30">％</div>
+<div class="row"><span class="k">端数</span><select id="b3"><option value="1">1円単位で切り上げ</option><option value="10">10円単位で切り上げ</option><option value="100">100円単位で切り上げ</option></select></div>
+<div class="res"><div class="big" id="br">—</div><div class="f" id="bf"></div></div>
+</div>
+<h2>売価と原価率から、仕入れの上限</h2>
+<div class="card">
+<div class="row"><span class="k">売価（税抜）</span><input class="n" id="c1" type="text" inputmode="decimal" value="1200">円</div>
+<div class="row"><span class="k">原価率</span><input class="n" id="c2" type="text" inputmode="decimal" value="30">％以下</div>
+<div class="res"><div class="big" id="cr">—</div><div class="f" id="cf"></div></div>
+</div>
+<h2>掛け率（定価×○掛け）</h2>
+<div class="card">
+<div class="row"><span class="k">定価（上代）</span><input class="n" id="d1" type="text" inputmode="decimal" value="2000">円</div>
+<div class="row"><span class="k">掛け率</span><input class="n" id="d2" type="text" inputmode="decimal" value="60">％（6掛け＝60）</div>
+<div class="res"><div class="big" id="dr">—</div><div class="f" id="df"></div></div>
+</div>
+<h2>早見表：原価に乗せる・利益率で決める</h2>
+<div class="card"><div class="row"><span class="k">原価</span><input class="n" id="e1" type="text" inputmode="decimal" value="1000">円</div>
+<div class="tw"><table id="et"></table></div>
+<p class="note">「原価に○％乗せる」と「利益率○％」は売価がちがいます。利益率で決めるときは右の列を使います（1円未満切り上げ）。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>利益率と原価率の関係は？</dt><dd>売価に対する割合どうしなので、利益率＋原価率＝100％です。売価1,000円・原価300円なら原価率30％、利益率（粗利率）70％です。</dd><dt>原価に30％を乗せると、利益率は30％になる？</dt><dd>なりません。原価700円に30％乗せると売価910円、利益210円で、利益率は210÷910＝約23.1％です。利益率30％にしたいときは 原価÷（1−0.3）＝1,000円 にします。原価に対する割合はマークアップ率（値上げ率）と呼び、利益率とは別物です。</dd><dt>値入率（ねいれりつ）とは？</dt><dd>小売で、売価に対する予定の利益の割合のことです。計算は利益率と同じ（売価−原価）÷売価です。実際に売れた後の、値引きやロスを引いた結果の割合は「粗利益率」と呼んで分けることがあります。</dd><dt>掛け率とは？</dt><dd>定価に対する仕入れ値の割合です。「6掛け」は定価の60％で仕入れること。定価2,000円の6掛けは1,200円で、定価で売れば利益率は40％です。</dd><dt>税込の値段で計算していい？</dt><dd>原価と売価は、税抜どうし（または税込どうし）でそろえてください。片方だけ税込だと利益率がずれます。このページは税抜で計算し、売価の税込（10％・8％）を参考に出します。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/waribiki/?utm_source=genka&amp;utm_medium=site&amp;utm_campaign=waribiki">割引計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=genka&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=genka&amp;utm_medium=site&amp;utm_campaign=zeikomi">消費税計算</a><a href="https://mirai-type-lab.github.io/hasu/?utm_source=genka&amp;utm_medium=site&amp;utm_campaign=hasu">四捨五入・切り捨て</a><a href="https://mirai-type-lab.github.io/jikyu/?utm_source=genka&amp;utm_medium=site&amp;utm_campaign=jikyu">時給計算</a><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=genka&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function n(v){v=String(v).replace(/[０-９．－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[−ー]/g,'-').replace(/[,，\s円％%]/g,'');if(!/^-?\d+(\.\d+)?$/.test(v))return null;return +v}
+const Y=x=>(Math.round(x*100)/100).toLocaleString('ja-JP',{maximumFractionDigits:2})+'円';
+const Pc=x=>(Math.round(x*10)/10).toLocaleString('ja-JP',{maximumFractionDigits:1})+'％';
+function A(){const c=n($('a1').value),p=n($('a2').value);if(c===null||p===null||p<=0||c<0){$('ar').textContent='—';$('at').innerHTML='';$('af').textContent='原価は0以上、売価は0より大きい数を入れてください';return}
+const g=p-c;$('ar').textContent='利益率 '+Pc(g/p*100);
+const r=[['粗利（利益額）',Y(g)],['利益率（粗利率・値入率）',Pc(g/p*100)],['原価率',Pc(c/p*100)],['マークアップ率（原価に乗せた割合）',c>0?Pc(g/c*100):'—'],['売価の税込（10％）',Y(Math.floor(Math.round(p*110)/100))],['売価の税込（8％・軽減税率）',Y(Math.floor(Math.round(p*108)/100))]];
+$('at').innerHTML=r.map(x=>'<tr><td>'+x[0]+'</td><td class="v">'+x[1]+'</td></tr>').join('');
+$('af').innerHTML='利益率＝（売価−原価）÷売価＝（'+Y(p)+'−'+Y(c)+'）÷'+Y(p)+'<br>原価率＝原価÷売価、利益率＋原価率＝100％'+(g<0?'<br><b>原価が売価より高く、赤字です。</b>':'')+'<br>税込は1円未満切り捨て'}
+function B(){const c=n($('b1').value),r=n($('b2').value),u=+$('b3').value;if(c===null||r===null||c<=0||r<0||r>=100){$('br').textContent='—';$('bf').textContent='原価は0より大きく、利益率は0以上100未満で入れてください';return}
+const p=c/(1-r/100),pu=Math.ceil(Math.round(p*1e6)/1e6/u)*u;$('br').textContent='売価 '+pu.toLocaleString('ja-JP')+'円';
+const m=c*(1+r/100);$('bf').innerHTML='売価＝原価÷（1−利益率）＝'+Y(c)+'÷'+String(Math.round((1-r/100)*1e6)/1e6)+'＝'+Y(p)+'<br>この売価の利益率：'+Pc((pu-c)/pu*100)+'、粗利 '+Y(pu-c)+'、税込（10％）'+Y(Math.floor(Math.round(pu*110)/100))+'<br>くらべ：原価に'+r+'％乗せる（原価×'+String(Math.round((1+r/100)*1e6)/1e6)+'）と '+Y(m)+'、利益率は '+Pc((m-c)/m*100)+' にしかなりません'}
+function C(){const p=n($('c1').value),r=n($('c2').value);if(p===null||r===null||p<=0||r<0||r>100){$('cr').textContent='—';$('cf').textContent='売価は0より大きく、原価率は0〜100で入れてください';return}
+const c=p*r/100;$('cr').textContent='原価 '+Y(c)+' まで';$('cf').innerHTML='原価の上限＝売価×原価率＝'+Y(p)+'×'+r+'％<br>このとき粗利 '+Y(p-c)+'、利益率 '+Pc(100-r)}
+function D(){const p=n($('d1').value),k=n($('d2').value);if(p===null||k===null||p<=0||k<0||k>100){$('dr').textContent='—';$('df').textContent='定価は0より大きく、掛け率は0〜100で入れてください（6掛け＝60）';return}
+const c=p*k/100;$('dr').textContent='仕入れ値 '+Y(c);$('df').innerHTML=(k%10===0?(k/10)+'掛け':k+'％')+'＝定価×'+k+'％<br>定価で売ったときの粗利 '+Y(p-c)+'、利益率 '+Pc(100-k)+'（掛け率＝原価率）'}
+function E(){const c=n($('e1').value);let h='<tr><th>割合</th><th>原価に乗せる</th><th>利益率で決める</th></tr>';if(c===null||c<=0){$('et').innerHTML='';return}
+for(const r of [10,15,20,25,30,35,40,50,60,70])h+='<tr><td>'+r+'％</td><td>'+Y(c*(1+r/100))+'（利益率'+Pc(r/(100+r)*100)+'）</td><td>'+Y(Math.ceil(Math.round(c/(1-r/100)*1e6)/1e6))+'</td></tr>';$('et').innerHTML=h}
+[['a1',A],['a2',A],['b1',B],['b2',B],['b3',B],['c1',C],['c2',C],['d1',D],['d2',D],['e1',E]].forEach(([i,f])=>$(i).addEventListener('input',f));A();B();C();D();E();
+</script>
+</body>
+</html>
