@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>和暦・西暦変換｜令和・平成・昭和⇔西暦、改元の日付で正確に（早見表・干支つき）</title>
+<meta name="description" content="西暦⇔和暦（令和・平成・昭和・大正・明治）をすぐ変換。R8・H31・S50 のような略号や全角もOK。生年月日は改元の日付で判定（2019年4月30日までは平成31年）。今年は令和何年、年齢・干支つきの早見表。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/wareki/">
+<meta property="og:title" content="和暦・西暦変換（令和・平成・昭和⇔西暦）">
+<meta property="og:description" content="令和8年は西暦何年？平成31年と令和元年の境目は？すぐ変換。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/wareki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "和暦・西暦変換", "url": "https://mirai-type-lab.github.io/wareki/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "令和元年は西暦何年？", "acceptedAnswer": {"@type": "Answer", "text": "2019年です。令和は2019年5月1日に始まりました。2019年1月1日〜4月30日は平成31年、5月1日〜12月31日が令和元年です。令和の年は「西暦−2018」で出せます（2026年＝令和8年）。"}}, {"@type": "Question", "name": "2019年生まれは平成31年？令和元年？", "acceptedAnswer": {"@type": "Answer", "text": "生まれた日で決まります。2019年4月30日までに生まれた人は平成31年生まれ、5月1日以降は令和元年生まれです。書類には生年月日の日付で正しい方を書きます。"}}, {"@type": "Question", "name": "昭和64年はあった？", "acceptedAnswer": {"@type": "Answer", "text": "ありました。1989年1月1日〜1月7日の7日間だけが昭和64年で、1月8日から平成元年です。"}}, {"@type": "Question", "name": "和暦と西暦をかんたんに換算する方法は？", "acceptedAnswer": {"@type": "Answer", "text": "令和は西暦−2018、平成は西暦−1988、昭和は西暦−1925、大正は西暦−1911、明治は西暦−1867 です。逆に和暦から西暦は、令和＋2018、平成＋1988、昭和＋1925。"}}, {"@type": "Question", "name": "「R8」「H31」「S50」はどう読む？", "acceptedAnswer": {"@type": "Answer", "text": "元号の頭文字です。M＝明治、T＝大正、S＝昭和、H＝平成、R＝令和。R8＝令和8年＝2026年、H31＝平成31年＝2019年、S50＝昭和50年＝1975年。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>和暦・西暦変換</h1>
+<p class="sub">令和・平成・昭和・大正・明治⇔西暦。入れた日付は送信・保存しません</p>
+<div class="card"><div class="big" id="now">—</div><p class="st" id="nows"></p></div>
+
+<h2>どちらかを入れるだけで変換</h2>
+<div class="card">
+<div class="row"><input class="w" id="q" type="text" value="令和8年" placeholder="例：2026、令和8年、R8、H31.4.30、昭和50年"></div>
+<div class="res"><div class="big" id="qr">—</div><div class="f" id="qf"></div></div>
+<p class="note">西暦（1990）、元号＋年（平成2年・平成元年）、略号（H2・h2）、日付（S64.1.7・2019/5/1・令和元年5月1日）、全角・漢数字の「元」に対応。</p>
+</div>
+
+<h2>西暦→和暦</h2>
+<div class="card">
+<div class="row"><span class="k">西暦</span><input class="n" id="y1" type="text" inputmode="numeric" value="2019"><span>年</span></div>
+<div class="res"><div id="yr"></div></div>
+</div>
+
+<h2>和暦→西暦</h2>
+<div class="card">
+<div class="row"><span class="k">和暦</span><select id="e2"><option value="R">令和</option><option value="H">平成</option><option value="S" selected>昭和</option><option value="T">大正</option><option value="M">明治</option></select><input class="n" id="y2" type="text" inputmode="numeric" value="50"><span>年</span></div>
+<div class="res"><div id="wr"></div></div>
+</div>
+
+<h2>生年月日・日付を和暦に（改元の日で判定）</h2>
+<div class="card">
+<div class="row"><span class="k">日付</span><input id="d1" type="date" value="2019-04-30" min="1873-01-01" max="2200-12-31"></div>
+<div class="res"><div id="dr"></div></div>
+<p class="note">明治6年（1873年）1月1日より前は旧暦のため、日付の変換は1873年以降です。</p>
+</div>
+
+<h2>元号の期間</h2>
+<div class="card"><div class="tw"><table id="et"></table></div></div>
+
+<h2>西暦・和暦・干支・年齢の早見表</h2>
+<div class="card">
+<div class="row"><span class="k">表示</span><select id="r1"><option value="r" selected>令和・平成</option><option value="s">昭和</option><option value="tm">明治・大正</option><option value="a">全部（1868年〜）</option></select></div>
+<div class="tw"><table id="tt"></table></div>
+<p class="note">年齢は今年の誕生日を迎えた後の満年齢です。誕生日前は1歳引きます。表は毎年1月1日に自動で今の年になります。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>令和元年は西暦何年？</dt><dd>2019年です。令和は2019年5月1日に始まりました。2019年1月1日〜4月30日は平成31年、5月1日〜12月31日が令和元年です。令和の年は「西暦−2018」で出せます（2026年＝令和8年）。</dd><dt>2019年生まれは平成31年？令和元年？</dt><dd>生まれた日で決まります。2019年4月30日までに生まれた人は平成31年生まれ、5月1日以降は令和元年生まれです。書類には生年月日の日付で正しい方を書きます。</dd><dt>昭和64年はあった？</dt><dd>ありました。1989年1月1日〜1月7日の7日間だけが昭和64年で、1月8日から平成元年です。</dd><dt>和暦と西暦をかんたんに換算する方法は？</dt><dd>令和は西暦−2018、平成は西暦−1988、昭和は西暦−1925、大正は西暦−1911、明治は西暦−1867 です。逆に和暦から西暦は、令和＋2018、平成＋1988、昭和＋1925。</dd><dt>「R8」「H31」「S50」はどう読む？</dt><dd>元号の頭文字です。M＝明治、T＝大正、S＝昭和、H＝平成、R＝令和。R8＝令和8年＝2026年、H31＝平成31年＝2019年、S50＝昭和50年＝1975年。</dd><dt>入れた日付は保存される？</dt><dd>変換はこのページの中だけで行い、送信・保存はしません。</dd></dl>
+<p class="note">元号の始まりの日は、明治1868年10月23日（その年の1月1日にさかのぼって明治元年）、大正1912年7月30日、昭和1926年12月25日、平成1989年1月8日、令和2019年5月1日です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=wareki&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢早見表</a><a href="https://mirai-type-lab.github.io/calendar/?utm_source=wareki&amp;utm_medium=site&amp;utm_campaign=calendar">祝日入りカレンダー</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=wareki&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/tetsuzuki/?utm_source=wareki&amp;utm_medium=site&amp;utm_campaign=tetsuzuki">くらしの手続きカレンダー</a><a href="https://mirai-type-lab.github.io/kansuji/?utm_source=wareki&amp;utm_medium=site&amp;utm_campaign=kansuji">漢数字変換</a><a href="https://mirai-type-lab.github.io/unix/?utm_source=wareki&amp;utm_medium=site&amp;utm_campaign=unix">Unix時間変換</a><a href="https://mirai-type-lab.github.io/news/?utm_source=wareki&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた日付はこのページの中だけで変換し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+// [記号,名前,開始年,月,日,西暦との差]
+const E=[['M','明治',1868,1,1,1867],['T','大正',1912,7,30,1911],['S','昭和',1926,12,25,1925],['H','平成',1989,1,8,1988],['R','令和',2019,5,1,2018]];
+const EN={'明治':'M','大正':'T','昭和':'S','平成':'H','令和':'R','明':'M','大':'T','昭':'S','平':'H','令':'R'};
+const KAN='甲乙丙丁戊己庚辛壬癸',SHI='子丑寅卯辰巳午未申酉戌亥',ANI='ねずみ・うし・とら・うさぎ・たつ・へび・うま・ひつじ・さる・とり・いぬ・いのしし'.split('・');
+const eto=y=>KAN[((y-4)%10+10)%10]+SHI[((y-4)%12+12)%12]+'（'+ANI[((y-4)%12+12)%12]+'）';
+const nowJ=()=>{const d=new Date(Date.now()+9*3600e3);return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()}};
+const ny=()=>nowJ().y;
+const yn=n=>n===1?'元':String(n);
+const key=(y,m,d)=>y*10000+m*100+d;
+const prev=e=>{const t=new Date(Date.UTC(e[2],e[3]-1,e[4]-1));return (t.getUTCMonth()+1)+'月'+t.getUTCDate()+'日'};
+function eraOfDate(y,m,d){let r=null;for(const e of E)if(key(y,m,d)>=key(e[2],e[3],e[4]))r=e;return r}
+function erasOfYear(y){const out=[];for(let i=0;i<E.length;i++){const e=E[i],nx=E[i+1];if(y>=e[2]&&(!nx||y<=nx[2])){if(nx&&y===nx[2]&&nx[3]===1&&nx[4]===1)continue;out.push(e)}}return out}
+function wa(y){const es=erasOfYear(y);if(!es.length)return null;return es.map((e,i)=>{const nx=E[E.indexOf(e)+1];let note='';if(es.length>1){if(i===0)note='（'+prev(nx)+'まで）';else note='（'+e[3]+'月'+e[4]+'日から）'}return e[1]+yn(y-e[5])+'年'+note}).join('／')}
+function z2h(s){return s.replace(/[０-９Ａ-Ｚａ-ｚ．／－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[〇一二三四五六七八九十]+/g,k=>{const D='〇一二三四五六七八九';if(/十/.test(k)){const[a,b]=k.split('十');return String((a?D.indexOf(a):1)*10+(b?D.indexOf(b):0))}return k.split('').map(c=>D.indexOf(c)).join('')}).replace(/\s/g,'')}
+function parse(s){s=z2h(s).replace(/元(?=年|[.\/\-]|$)/,'1');let m=s.match(/^(明治|大正|昭和|平成|令和|明|大|昭|平|令|[MTSHRmtshr])(\d{1,3})(?:年|[.\/\-])?(?:(\d{1,2})(?:月|[.\/\-]))?(?:(\d{1,2})日?)?$/);
+if(m){const c=EN[m[1]]||m[1].toUpperCase(),e=E.find(x=>x[0]===c);return {e,n:+m[2],mo:m[3]?+m[3]:0,d:m[4]?+m[4]:0}}
+m=s.match(/^(?:西暦)?(\d{4})(?:年|[.\/\-])?(?:(\d{1,2})(?:月|[.\/\-]))?(?:(\d{1,2})日?)?$/);if(m)return {y:+m[1],mo:m[2]?+m[2]:0,d:m[3]?+m[3]:0};return null}
+function valid(y,m,d){const t=new Date(Date.UTC(y,m-1,d));return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d}
+function age(y){return ny()-y}
+function info(y){const a=age(y);return '干支 '+eto(y)+(a>=0?'　／　'+ny()+'年の誕生日後の満年齢 '+a+'歳':'　／　'+(-a)+'年後（令和が続いた場合）')}
+function dateWa(y,m,d){const e=eraOfDate(y,m,d);return e?e[1]+yn(y-e[5])+'年'+m+'月'+d+'日':null}
+function Q(){const p=parse($('q').value);const R=(b,f)=>{$('qr').innerHTML=b;$('qf').innerHTML=f};
+if(!p)return R('—','<span class="err">「2026」「令和8年」「R8」「H31.4.30」のように入れてください</span>');
+if(p.e){const e=p.e,y=p.n+e[5],nx=E[E.indexOf(e)+1];if(p.n<1)return R('—','<span class="err">年は1（元年）から入れてください</span>');
+const last=nx?nx[2]-e[5]:Infinity;let warn='';if(p.n>last)warn='<br><span class="err">'+e[1]+'は'+yn(last)+'年までです（'+nx[2]+'年'+nx[3]+'月'+nx[4]+'日から'+nx[1]+'）。</span>';
+if(p.mo){const d=p.d||1;if(!valid(y,p.mo,d))return R('—','<span class="err">ない日付です</span>');const real=eraOfDate(y,p.mo,d);let w2='';if(y>=1873&&real&&real!==e)w2='<br><span class="err">この日付は正しくは '+dateWa(y,p.mo,d)+' です。</span>';
+return R('西暦'+y+'年'+p.mo+'月'+(p.d?p.d+'日':''),e[1]+yn(p.n)+'年'+p.mo+'月'+(p.d?p.d+'日':'')+' ＝ 西暦'+y+'年'+p.mo+'月'+(p.d?p.d+'日':'')+warn+w2+'<br>'+info(y))}
+return R('西暦'+y+'年',e[1]+yn(p.n)+'年 ＝ '+e[1]+'の年＋'+e[5]+' ＝ '+y+'年'+warn+'<br>'+info(y))}
+const y=p.y;if(y<1868)return R('—','<span class="err">1868年（明治元年）以降で入れてください</span>');
+if(p.mo){const d=p.d||1;if(!valid(y,p.mo,d))return R('—','<span class="err">ない日付です</span>');if(p.d&&y>=1873)return R(dateWa(y,p.mo,p.d),'西暦'+y+'年'+p.mo+'月'+p.d+'日 ＝ '+dateWa(y,p.mo,p.d)+'<br>'+info(y));}
+return R(wa(y),'西暦'+y+'年 ＝ '+wa(y)+(erasOfYear(y).length>1?'<br>この年は途中で元号が変わりました。日付まで入れると1つに決まります（例：'+y+'/'+(E.find(e=>e[2]===y)[3])+'/'+(E.find(e=>e[2]===y)[4])+'）。':'')+'<br>'+info(y))}
+function Y1(){const y=Math.floor(+z2h($('y1').value));if(!(y>=1868&&y<=9999)){$('yr').innerHTML='<span class="err">1868〜9999で入れてください</span>';return}$('yr').innerHTML='<p class="big">'+wa(y)+'</p><p class="note">'+info(y)+'</p>'}
+function Y2(){const e=E.find(x=>x[0]===$('e2').value),n=Math.floor(+z2h($('y2').value.replace('元','1')));const nx=E[E.indexOf(e)+1],last=nx?nx[2]-e[5]:9999-e[5];if(!(n>=1&&n<=last)){$('wr').innerHTML='<span class="err">'+e[1]+'は1（元年）〜'+last+'年で入れてください</span>';return}const y=n+e[5];let s='';if(n===1&&e[0]!=='M')s='（'+e[3]+'月'+e[4]+'日から）';if(nx&&n===last)s='（'+prev(nx)+'まで）';$('wr').innerHTML='<p class="big">西暦'+y+'年</p><p class="note">'+e[1]+yn(n)+'年'+s+' ＝ '+n+'＋'+e[5]+'。'+info(y)+'</p>'}
+function D1(){const v=$('d1').value.split('-').map(Number);if(v.length<3||!(v[0]>=1873)){$('dr').innerHTML='<span class="err">1873年1月1日以降の日付を選んでください</span>';return}const[y,m,d]=v;const n=nowJ();let a=n.y-y-(key(0,n.m,n.d)<key(0,m,d)?1:0);$('dr').innerHTML='<p class="big">'+dateWa(y,m,d)+'</p><p class="note">'+['日','月','火','水','木','金','土'][new Date(Date.UTC(y,m-1,d)).getUTCDay()]+'曜日　干支 '+eto(y)+(a>=0?'　今日の満年齢 '+a+'歳':'')+'</p>'}
+function ET(){let h='<tr><th>元号</th><th>始まり</th><th>終わり</th><th>年数</th><th>西暦との差</th></tr>';E.forEach((e,i)=>{const nx=E[i+1];let end='（続いている）',len=yn(ny()-e[5])+'年〜';if(nx){const t=new Date(Date.UTC(nx[2],nx[3]-1,nx[4]-1));end=t.getUTCFullYear()+'年'+(t.getUTCMonth()+1)+'月'+t.getUTCDate()+'日';len=(nx[2]-e[5])+'年まで'}h+='<tr><td>'+e[1]+'（'+e[0]+'）</td><td>'+(e[0]==='M'?'1868年1月1日※':e[2]+'年'+e[3]+'月'+e[4]+'日')+'</td><td>'+end+'</td><td>'+len+'</td><td>西暦−'+e[5]+'</td></tr>'});$('et').innerHTML=h+'<tr><td colspan="5" style="white-space:normal">※明治の改元は1868年10月23日で、その年の1月1日にさかのぼって明治元年としました。</td></tr>'}
+function TT(){const r=$('r1').value,Y=ny();let a=1868,b=Y+1;if(r==='r')a=1989;if(r==='s'){a=1926;b=1989}if(r==='tm'){a=1868;b=1926}let h='<tr><th>西暦</th><th>和暦</th><th>干支</th><th>年齢</th></tr>';for(let y=b;y>=a;y--)h+='<tr'+(y===Y?' style="background:#fff7d6"':'')+'><td>'+y+'年</td><td style="text-align:left;white-space:normal">'+wa(y)+'</td><td>'+eto(y).replace(/（.*/,'')+'</td><td>'+(Y-y>=0?(Y-y)+'歳':'')+'</td></tr>';$('tt').innerHTML=h}
+function NOW(){const n=nowJ(),e=eraOfDate(n.y,n.m,n.d);$('now').textContent='今日は'+dateWa(n.y,n.m,n.d);$('nows').textContent='西暦'+n.y+'年'+n.m+'月'+n.d+'日（日本時間）／ 今年は'+e[1]+yn(n.y-e[5])+'年・'+eto(n.y)+'の年。'}
+const all=()=>{Q();Y1();Y2();D1()};
+for(const el of document.querySelectorAll('input,select'))for(const ev of ['input','change'])el.addEventListener(ev,el.id==='r1'?TT:all);
+NOW();ET();TT();all();
+</script>
+</body>
+</html>
