@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>確率計算｜n回で1回以上当たる確率・何回で当たる・ちょうどk回（二項分布）・組み合わせnCr</title>
+<meta name="description" content="当たる確率（%や1/○）と回数を入れるだけで、1回以上当たる確率・1回も当たらない確率・50%/90%/99%に届く回数・平均何回目かを計算。ちょうどk回・k回以上当たる確率（二項分布）、組み合わせnCr・順列nPrも。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kakuritsu/">
+<meta property="og:title" content="確率計算（n回で1回以上当たる確率・二項分布・nCr）">
+<meta property="og:description" content="1%を100回で当たる確率は？何回で90%？すぐ計算。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kakuritsu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "確率計算", "url": "https://mirai-type-lab.github.io/kakuritsu/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1%のくじを100回引けば必ず当たる？", "acceptedAnswer": {"@type": "Answer", "text": "当たりません。毎回1%で前の結果に左右されないなら、100回で1回以上当たる確率は 1−0.99^100≒63.4% です。約36.6%の人は100回でも1回も当たりません。90%にするには230回、99%にするには459回が必要です。"}}, {"@type": "Question", "name": "「1回以上当たる確率」はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "「1回も当たらない確率」を1から引きます。当たる確率をp、回数をnとすると 1−(1−p)^n です。p=0.03（3%）で n=50 なら 1−0.97^50≒78.2%。"}}, {"@type": "Question", "name": "平均で何回目に当たる？", "acceptedAnswer": {"@type": "Answer", "text": "毎回の確率がpなら、はじめて当たるまでの回数の平均（期待値）は 1/p 回です。1%なら平均100回、0.5%なら平均200回。ただし平均より多くかかる人も多く、1%で100回までに当たるのは約63%です。"}}, {"@type": "Question", "name": "ちょうど2回当たる確率は？", "acceptedAnswer": {"@type": "Answer", "text": "二項分布で計算します。n回のうちちょうどk回当たる確率は nCk × p^k × (1−p)^n−k。このページの「ちょうど○回・○回以上」に入れるとすぐ出ます。"}}, {"@type": "Question", "name": "組み合わせ（nCr）と順列（nPr）のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "並べる順番を区別しないのが組み合わせ、区別するのが順列です。5人から2人を選ぶのは 5C2=10通り、5人から委員長と副委員長を選ぶのは 5P2=20通り。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>確率計算</h1>
+<p class="sub">n回で1回以上当たる確率・何回で当たる・二項分布・組み合わせ。入れた数は送信・保存しません</p>
+
+<h2>n回やって1回以上当たる確率</h2>
+<div class="card">
+<div class="row"><span class="k">1回の確率</span><input class="n" id="p1" type="text" inputmode="decimal" value="1"><select id="p2"><option value="pc" selected>％</option><option value="inv">分の1（1/○）</option></select></div>
+<div class="row"><span class="k">回数</span><input class="n" id="p3" type="text" inputmode="numeric" value="100"><span>回</span></div>
+<div class="res"><div class="big" id="pr">—</div><div class="f" id="pf"></div></div>
+<div class="tw"><table id="pt"></table></div>
+<p class="note">毎回の確率が同じで、前の結果に左右されない（独立）ときの計算です。天井・確率アップ・数の決まった箱から引くくじは別の計算になります。</p>
+</div>
+
+<h2>ちょうど○回・○回以上当たる確率（二項分布）</h2>
+<div class="card">
+<p class="st">上の「1回の確率」「回数」を使います。</p>
+<div class="row"><span class="k">当たる回数</span><input class="n" id="k1" type="text" inputmode="numeric" value="2"><span>回</span></div>
+<div class="res"><div id="kr"></div></div>
+<div class="tw"><table id="kt"></table></div>
+</div>
+
+<h2>組み合わせ nCr・順列 nPr</h2>
+<div class="card">
+<div class="row"><span class="k">全部で n</span><input class="n" id="c1" type="text" inputmode="numeric" value="5"><span class="k" style="min-width:auto">選ぶ r</span><input class="n" id="c2" type="text" inputmode="numeric" value="2"></div>
+<div class="res"><div id="cr"></div></div>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>1%のくじを100回引けば必ず当たる？</dt><dd>当たりません。毎回1%で前の結果に左右されないなら、100回で1回以上当たる確率は 1−0.99<sup>100</sup>≒63.4% です。約36.6%の人は100回でも1回も当たりません。90%にするには230回、99%にするには459回が必要です。</dd><dt>「1回以上当たる確率」はどう計算する？</dt><dd>「1回も当たらない確率」を1から引きます。当たる確率をp、回数をnとすると 1−(1−p)<sup>n</sup> です。p=0.03（3%）で n=50 なら 1−0.97<sup>50</sup>≒78.2%。</dd><dt>平均で何回目に当たる？</dt><dd>毎回の確率がpなら、はじめて当たるまでの回数の平均（期待値）は 1/p 回です。1%なら平均100回、0.5%なら平均200回。ただし平均より多くかかる人も多く、1%で100回までに当たるのは約63%です。</dd><dt>ちょうど2回当たる確率は？</dt><dd>二項分布で計算します。n回のうちちょうどk回当たる確率は nCk × p<sup>k</sup> × (1−p)<sup>n−k</sup>。このページの「ちょうど○回・○回以上」に入れるとすぐ出ます。</dd><dt>組み合わせ（nCr）と順列（nPr）のちがいは？</dt><dd>並べる順番を区別しないのが組み合わせ、区別するのが順列です。5人から2人を選ぶのは 5C2=10通り、5人から委員長と副委員長を選ぶのは 5P2=20通り。</dd></dl>
+<p class="note">くじ・ガチャにお金を使うときは、先に使う上限を決めておきましょう。確率が上がるまで続けても、それまでの外れは取り戻せません。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/wariai/?utm_source=kakuritsu&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/hasu/?utm_source=kakuritsu&amp;utm_medium=site&amp;utm_campaign=hasu">四捨五入・切り捨て</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=kakuritsu&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値計算</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=kakuritsu&amp;utm_medium=site&amp;utm_campaign=bunsu">分数計算</a><a href="https://mirai-type-lab.github.io/kuji/?utm_source=kakuritsu&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=kakuritsu&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const num=v=>{v=String(v).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[,，\s]/g,'');return v===''?NaN:Number(v)};
+const pct=x=>{if(x>=1-1e-12)return '100%（ほぼ確実）';if(x<1e-6&&x>0)return (x*100).toExponential(2)+'%';const d=x>=0.999||x<0.001?4:1;return (x*100).toFixed(d).replace(/\.?0+$/,'')+'%'};
+const ji=n=>n.toLocaleString('ja-JP');
+function getP(){const v=num($('p1').value);if(!(v>0))return NaN;const p=$('p2').value==='pc'?v/100:1/v;return p>0&&p<=1?p:NaN}
+function need(p,t){if(p>=1)return 1;return Math.ceil(Math.log(1-t)/Math.log(1-p)-1e-9)}
+function P(){const p=getP(),n=Math.floor(num($('p3').value));if(!(p>0)||!(n>=1)||n>1e9){$('pr').textContent='—';$('pf').innerHTML='<span class="err">確率は0より大きく100%以下、回数は1以上で入れてください</span>';$('pt').innerHTML='';return}
+const miss=Math.exp(n*Math.log1p(-p)),hit=p>=1?1:1-miss;
+$('pr').textContent=pct(hit);
+$('pf').innerHTML='1回も当たらない確率 '+pct(p>=1?0:miss)+'<br>式：1 − (1 − '+(+p.toPrecision(6))+')<sup>'+ji(n)+'</sup><br>当たる回数の平均 '+(+(n*p).toPrecision(4))+'回 ／ はじめて当たるまで平均 '+(+(1/p).toPrecision(4))+'回';
+let h='<tr><th>この確率に届くには</th><th>必要な回数</th></tr>';for(const t of [0.5,0.632,0.8,0.9,0.95,0.99,0.999])h+='<tr><td>'+(t===0.632?'63.2%（平均の回数）':pct(t))+'</td><td>'+ji(need(p,t))+'回</td></tr>';
+h+='<tr><th>回数</th><th>1回以上当たる確率</th></tr>';for(const m of [1,5,10,20,30,50,100,200,300,500,1000])h+='<tr><td>'+ji(m)+'回</td><td>'+pct(p>=1?1:1-Math.exp(m*Math.log1p(-p)))+'</td></tr>';$('pt').innerHTML=h}
+function lnC(n,k){let s=0;for(let i=1;i<=k;i++)s+=Math.log(n-k+i)-Math.log(i);return s}
+function bin(n,k,p){if(p>=1)return k===n?1:0;if(k<0||k>n)return 0;return Math.exp(lnC(n,Math.min(k,n-k))+k*Math.log(p)+(n-k)*Math.log1p(-p))}
+function K(){const p=getP(),n=Math.floor(num($('p3').value)),k=Math.floor(num($('k1').value));if(!(p>0)||!(n>=1)||n>100000||!(k>=0)||k>n){$('kr').innerHTML='<span class="err">回数は1〜100000、当たる回数は0〜回数で入れてください</span>';$('kt').innerHTML='';return}
+let lo=0;for(let i=0;i<k;i++)lo+=bin(n,i,p);const ex=bin(n,k,p);
+$('kr').innerHTML='<p>ちょうど'+k+'回：<b>'+pct(ex)+'</b></p><p>'+k+'回以上：<b>'+pct(Math.max(0,Math.min(1,1-lo)))+'</b>　'+k+'回以下：<b>'+pct(Math.min(1,lo+ex))+'</b></p><p class="note">式：'+n+'C'+k+' × p<sup>'+k+'</sup> × (1−p)<sup>'+(n-k)+'</sup></p>';
+let h='<tr><th>当たる回数</th><th>ちょうど</th><th>それ以上</th></tr>',c=0;const top=Math.min(n,Math.max(10,Math.ceil(n*p+3*Math.sqrt(n*p*(1-p)))));for(let i=0;i<=Math.min(top,30);i++){const b=bin(n,i,p);h+='<tr><td>'+i+'回</td><td>'+pct(b)+'</td><td>'+pct(Math.max(0,Math.min(1,1-c)))+'</td></tr>';c+=b}$('kt').innerHTML=h}
+function fact(a,b){let r=1n;for(let i=BigInt(a);i>BigInt(b);i--)r*=i;return r}
+function C(){const n=Math.floor(num($('c1').value)),r=Math.floor(num($('c2').value));if(!(n>=0)||!(r>=0)||r>n||n>1000){$('cr').innerHTML='<span class="err">0 ≦ r ≦ n ≦ 1000 で入れてください</span>';return}
+const P=fact(n,n-r),Cc=P/fact(r,0);const f=x=>{const s=x.toString();return s.length>30?s.slice(0,1)+'.'+s.slice(1,5)+'×10<sup>'+(s.length-1)+'</sup>（'+s.length+'桁）':BigInt.asUintN(128,x)===x?Number(x)<=Number.MAX_SAFE_INTEGER?ji(Number(x)):s:s};
+$('cr').innerHTML='<p>組み合わせ '+n+'C'+r+' = <b>'+f(Cc)+'</b> 通り</p><p>順列 '+n+'P'+r+' = <b>'+f(P)+'</b> 通り</p><p>重複組み合わせ '+n+'H'+r+' = <b>'+f(n+r-1>=r&&n>0?fact(n+r-1,n-1)/fact(r,0):(r===0?1n:0n))+'</b> 通り　重複順列 '+n+'<sup>'+r+'</sup> = <b>'+f(BigInt(n)**BigInt(r))+'</b> 通り</p><p class="note">'+n+'C'+r+' = '+n+'! ÷ ('+r+'! × '+(n-r)+'!)。nCr は順番を区別しない、nPr は区別します。</p>'}
+const all=()=>{P();K();C()};
+for(const el of document.querySelectorAll('input,select')){el.addEventListener('input',all);el.addEventListener('change',all)}
+all();
+</script>
+</body>
+</html>

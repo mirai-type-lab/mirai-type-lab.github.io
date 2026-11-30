@@ -56,6 +56,7 @@ https://mirai-type-lab.github.io/hayasa/
 https://mirai-type-lab.github.io/yoryo/
 https://mirai-type-lab.github.io/waribiki/
 https://mirai-type-lab.github.io/hasu/
+https://mirai-type-lab.github.io/kakuritsu/
 https://mirai-type-lab.github.io/news/
 https://mirai-type-lab.github.io/news/c/bousai/
 https://mirai-type-lab.github.io/news/c/chui/
