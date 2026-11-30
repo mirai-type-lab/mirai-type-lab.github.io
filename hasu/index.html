@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四捨五入・切り捨て・切り上げ計算｜小数第○位・十の位・有効数字・偶数丸め・Excel関数</title>
+<meta name="description" content="数を入れるだけで四捨五入・切り捨て・切り上げ・偶数丸め（銀行丸め）の結果を一度に表示。小数第○位まで・十の位・百の位、有効数字○桁、マイナスの数の切り捨て2通り、まとめて丸める、Excel の ROUND・ROUNDDOWN・ROUNDUP の書き方つき。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hasu/">
+<meta property="og:title" content="四捨五入・切り捨て・切り上げ計算（有効数字・偶数丸め・Excel関数）">
+<meta property="og:description" content="小数第○位・十の位・有効数字の四捨五入・切り捨て・切り上げをすぐ計算。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hasu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "四捨五入・切り捨て・切り上げ計算", "url": "https://mirai-type-lab.github.io/hasu/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "「小数第2位を四捨五入」と「小数第2位まで四捨五入」はちがう？", "acceptedAnswer": {"@type": "Answer", "text": "ちがいます。「小数第2位を四捨五入」は第2位の数字を見て切り上げるか決めるので、答えは小数第1位まで（3.14159→3.1）です。「小数第2位まで（で）四捨五入」は第2位までを残すので、第3位を見て3.14になります。"}}, {"@type": "Question", "name": "マイナスの数を切り捨てるとどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "2つの考え方があります。0に近づける切り捨て（−3.7→−3）はExcelのROUNDDOWNやTRUNC、小さい方へ向かう切り捨て（−3.7→−4）はExcelのINTや数学の床関数です。このページでは両方を表に出しています。"}}, {"@type": "Question", "name": "偶数丸め（銀行丸め）とは？", "acceptedAnswer": {"@type": "Answer", "text": "ちょうど5のときだけ、結果が偶数になる方へ丸める方法です。2.5→2、3.5→4。四捨五入だと5はいつも切り上がるので、たくさん足すと少し大きくずれますが、偶数丸めはずれが打ち消し合います。JIS Z 8401 の規則Aがこの方法です。"}}, {"@type": "Question", "name": "Excelで四捨五入・切り捨て・切り上げをするには？", "acceptedAnswer": {"@type": "Answer", "text": "=ROUND(A1,桁数)・=ROUNDDOWN(A1,桁数)・=ROUNDUP(A1,桁数)です。桁数は残す小数の数で、0なら整数、1なら小数第1位まで、−1なら十の位まで（一の位を丸める）、−2なら百の位までです。"}}, {"@type": "Question", "name": "有効数字3桁とは？", "acceptedAnswer": {"@type": "Answer", "text": "0でない最初の数字から数えて3つの数字を残すことです。0.012345→0.0123、123456→123000（1.23×10⁵）。2.5を有効数字3桁で書くと2.50のように最後の0も残します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>四捨五入・切り捨て・切り上げ計算</h1>
+<p class="sub">小数第○位・十の位・有効数字・偶数丸め・Excel関数。入れた数は送信・保存しません</p>
+
+<h2>1つの数を丸める</h2>
+<div class="card">
+<div class="row"><span class="k">数</span><input class="w" id="a1" type="text" inputmode="decimal" value="3.14159"></div>
+<div class="row"><span class="k">どこまで残す</span><select id="a2"><option value="-4">万の位まで（千の位を丸める）</option><option value="-3">千の位まで（百の位を丸める）</option><option value="-2">百の位まで（十の位を丸める）</option><option value="-1">十の位まで（一の位を丸める）</option><option value="0" selected>整数まで（小数第1位を丸める）</option><option value="1">小数第1位まで（小数第2位を丸める）</option><option value="2">小数第2位まで（小数第3位を丸める）</option><option value="3">小数第3位まで（小数第4位を丸める）</option><option value="4">小数第4位まで（小数第5位を丸める）</option><option value="5">小数第5位まで（小数第6位を丸める）</option></select></div>
+<div class="row"><span class="k">丸め方</span><select id="a3"><option value="hu">四捨五入</option><option value="tr">切り捨て</option><option value="aw">切り上げ</option><option value="he">偶数丸め（銀行丸め）</option></select></div>
+<div class="res"><div class="big" id="ar">—</div><div class="f" id="af"></div></div>
+<div class="tw"><table id="at"></table></div>
+<p class="note">計算は10進数のまま行うので、0.1＋0.2 のような2進数の誤差は出ません。</p>
+</div>
+
+<h2>有効数字○桁にする</h2>
+<div class="card">
+<div class="row"><span class="k">数</span><input class="w" id="b1" type="text" inputmode="decimal" value="0.0123456"></div>
+<div class="row"><span class="k">有効数字</span><select id="b2"><option value="1">1桁</option><option value="2">2桁</option><option value="3" selected>3桁</option><option value="4">4桁</option><option value="5">5桁</option><option value="6">6桁</option><option value="7">7桁</option><option value="8">8桁</option><option value="9">9桁</option><option value="10">10桁</option></select><select id="b3"><option value="hu">四捨五入</option><option value="tr">切り捨て</option><option value="aw">切り上げ</option><option value="he">偶数丸め</option></select></div>
+<div class="res"><div class="big" id="br">—</div><div class="f" id="bf"></div></div>
+</div>
+
+<h2>まとめて丸める</h2>
+<div class="card">
+<p class="st">1行に1つずつ数を入れてください（上の「どこまで残す」「丸め方」を使います）。</p>
+<textarea id="c1">1234.5
+-2.5
+0.125
+19800</textarea>
+<div class="btns"><button id="cc" type="button">結果をコピー</button></div>
+<div class="tw"><table id="ct"></table></div>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>「小数第2位を四捨五入」と「小数第2位まで四捨五入」はちがう？</dt><dd>ちがいます。「小数第2位を四捨五入」は第2位の数字を見て切り上げるか決めるので、答えは小数第1位まで（3.14159→3.1）です。「小数第2位まで（で）四捨五入」は第2位までを残すので、第3位を見て3.14になります。</dd><dt>マイナスの数を切り捨てるとどうなる？</dt><dd>2つの考え方があります。0に近づける切り捨て（−3.7→−3）はExcelのROUNDDOWNやTRUNC、小さい方へ向かう切り捨て（−3.7→−4）はExcelのINTや数学の床関数です。このページでは両方を表に出しています。</dd><dt>偶数丸め（銀行丸め）とは？</dt><dd>ちょうど5のときだけ、結果が偶数になる方へ丸める方法です。2.5→2、3.5→4。四捨五入だと5はいつも切り上がるので、たくさん足すと少し大きくずれますが、偶数丸めはずれが打ち消し合います。JIS Z 8401 の規則Aがこの方法です。</dd><dt>Excelで四捨五入・切り捨て・切り上げをするには？</dt><dd>=ROUND(A1,桁数)・=ROUNDDOWN(A1,桁数)・=ROUNDUP(A1,桁数)です。桁数は残す小数の数で、0なら整数、1なら小数第1位まで、−1なら十の位まで（一の位を丸める）、−2なら百の位までです。</dd><dt>有効数字3桁とは？</dt><dd>0でない最初の数字から数えて3つの数字を残すことです。0.012345→0.0123、123456→123000（1.23×10⁵）。2.5を有効数字3桁で書くと2.50のように最後の0も残します。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/wariai/?utm_source=hasu&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/waribiki/?utm_source=hasu&amp;utm_medium=site&amp;utm_campaign=waribiki">割引計算</a><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=hasu&amp;utm_medium=site&amp;utm_campaign=zeikomi">消費税計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=hasu&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値計算</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=hasu&amp;utm_medium=site&amp;utm_campaign=bunsu">分数計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=hasu&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function parse(s){s=String(s).replace(/[０-９．－＋]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[−ー]/g,'-').replace(/[,，\s円]/g,'');const m=s.match(/^([+-]?)(\d*)(?:\.(\d*))?$/);if(!m||(m[2]===''&&(m[3]||'')===''))return null;const f=m[3]||'';return{neg:m[1]==='-',I:BigInt((m[2]||'0')+f),s:f.length}}
+const P=n=>10n**BigInt(n);
+function rnd(x,d,mode){let I=x.I,s=x.s,neg=x.neg;if(s<=d)return{neg,I:I*P(d-s),s:Math.max(d,0)};const k=s-d,q0=I/P(k),r=I%P(k),h=5n*P(k-1);let up;
+if(mode==='tr')up=false;else if(mode==='aw')up=r>0n;else if(mode==='hu')up=r>=h;else if(mode==='he')up=r>h||(r===h&&q0%2n===1n);else if(mode==='fl')up=neg&&r>0n;else up=!neg&&r>0n;
+let q=up?q0+1n:q0;if(d<0)return{neg:neg&&q>0n,I:q*P(-d),s:0};return{neg:neg&&q>0n,I:q,s:d}}
+function fmt(x){let t=x.I.toString();if(x.s>0){t=t.padStart(x.s+1,'0');const a=t.slice(0,-x.s),b=t.slice(-x.s);t=BigInt(a).toLocaleString('ja-JP')+'.'+b}else t=BigInt(t).toLocaleString('ja-JP');return(x.neg&&x.I>0n?'−':'')+t}
+function plain(x){let t=x.I.toString();if(x.s>0){t=t.padStart(x.s+1,'0');t=t.slice(0,-x.s)+'.'+t.slice(-x.s)}return(x.neg&&x.I>0n?'-':'')+t}
+const NM={hu:'四捨五入',tr:'切り捨て',aw:'切り上げ',he:'偶数丸め'},XL={hu:'ROUND',tr:'ROUNDDOWN',aw:'ROUNDUP'};
+function A(){const x=parse($('a1').value),d=+$('a2').value,m=$('a3').value;if(!x){$('ar').textContent='—';$('af').textContent='数を入れてください（例：3.14159、-2.5、1,234）';$('at').innerHTML='';return}
+const y=rnd(x,d,m);$('ar').textContent=fmt(y);const pl=d>0?'小数第'+(d+1)+'位':['一','十','百','千','万'][-d]+'の位';const pl0=d===0?'小数第1位':pl;
+$('af').innerHTML=fmt(x)+' の '+(d>0?'小数第'+(d+1)+'位':d===0?'小数第1位':['','一','十','百','千'][-d]+'の位')+'を'+NM[m]+' → '+fmt(y)+(XL[m]?'<br>Excel：<code>='+XL[m]+'(A1,'+d+')</code>':'<br>Excel には偶数丸めの関数がありません（四捨五入は <code>=ROUND(A1,'+d+')</code>）');
+const rows=[['四捨五入','hu','ROUND'],['切り捨て（0に近づける）','tr','ROUNDDOWN・TRUNC'],['切り上げ（0から遠ざける）','aw','ROUNDUP'],['偶数丸め（銀行丸め）','he','—'],['小さい方へ（床関数）','fl',d===0?'INT':'FLOOR.MATH'],['大きい方へ（天井関数）','ce','CEILING.MATH']];
+let h='<tr><th>丸め方</th><th>結果</th><th>Excel</th></tr>';for(const[n,k,e]of rows)h+='<tr><td>'+n+'</td><td>'+fmt(rnd(x,d,k))+'</td><td>'+e+'</td></tr>';$('at').innerHTML=h}
+function B(){const x=parse($('b1').value),n=+$('b2').value,m=$('b3').value;if(!x||x.I===0n){$('br').textContent='—';$('bf').textContent='0でない数を入れてください';return}
+const e=x.I.toString().length-x.s-1;let d=n-1-e,y=rnd(x,d,m);const e2=y.I.toString().length-y.s-1;if(e2>e){d=n-1-e2;y=rnd(y,d,'tr')}
+$('br').textContent=fmt(y);const dg=y.I.toString().replace(/0+$/,'');let mant=y.I.toString().slice(0,n).padEnd(n,'0');const ee=e2>e?e2:e;
+$('bf').innerHTML='指数で書くと '+(y.neg?'−':'')+mant[0]+(n>1?'.'+mant.slice(1):'')+'×10<sup>'+ee+'</sup>'+(d<0?'<br>この結果の末尾の0は有効数字に入りません':'')}
+function C(){const d=+$('a2').value,m=$('a3').value;let h='<tr><th>元の数</th><th>'+NM[m]+'</th></tr>';const out=[];for(const ln of $('c1').value.split(/\n/)){if(!ln.trim())continue;const x=parse(ln);if(!x){h+='<tr><td>'+ln.replace(/[<&]/g,'')+'</td><td class="err">数ではありません</td></tr>';out.push('');continue}const y=rnd(x,d,m);h+='<tr><td>'+fmt(x)+'</td><td>'+fmt(y)+'</td></tr>';out.push(plain(y))}$('ct').innerHTML=h;$('ct').dataset.o=out.join('\n')}
+$('cc').addEventListener('click',()=>{try{navigator.clipboard.writeText($('ct').dataset.o||'');$('cc').textContent='コピーしました'}catch(e){}setTimeout(()=>$('cc').textContent='結果をコピー',1500)});
+const all=()=>{A();B();C()};
+for(const el of document.querySelectorAll('input,select,textarea')){el.addEventListener('input',all);el.addEventListener('change',all)}
+all();
+</script>
+</body>
+</html>
