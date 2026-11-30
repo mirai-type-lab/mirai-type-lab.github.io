@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>偏差値計算｜点数・平均点・標準偏差から偏差値と上位何％、目標の偏差値に必要な点数</title>
+<meta name="description" content="点数・平均点・標準偏差を入れるだけで偏差値と上位何％・何人中何番くらいかを表示。点数をまとめて貼ると平均・標準偏差・一人ずつの偏差値、目標の偏差値に必要な点数、偏差値と上位％の早見表つき。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hensachi/">
+<meta property="og:title" content="偏差値計算（上位何％・必要な点数）">
+<meta property="og:description" content="点数・平均点・標準偏差から偏差値と上位何％をすぐ計算。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hensachi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "偏差値計算", "url": "https://mirai-type-lab.github.io/hensachi/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "偏差値の計算式は？", "acceptedAnswer": {"@type": "Answer", "text": "偏差値＝50＋10×（自分の点数−平均点）÷標準偏差です。平均点ちょうどなら50、平均より標準偏差1つ分高ければ60になります。"}}, {"@type": "Question", "name": "偏差値60は上位何％？", "acceptedAnswer": {"@type": "Answer", "text": "点数の分かれ方が正規分布（つりがね形）に近いとき、偏差値60は上位約15.9％、65は約6.7％、70は約2.3％です。100人なら偏差値60は16番くらいです。実際のテストは分布がゆがむことがあるので目安です。"}}, {"@type": "Question", "name": "標準偏差がわからないときは？", "acceptedAnswer": {"@type": "Answer", "text": "全員の点数がわかれば、このページの「点数をまとめて入れる」に貼ると平均・標準偏差・一人ずつの偏差値が出ます。模試の成績表に載っていることも多いです。平均点だけでは偏差値は出せません。"}}, {"@type": "Question", "name": "標準偏差は n で割る？ n−1 で割る？", "acceptedAnswer": {"@type": "Answer", "text": "クラスや受験者全員の点数から偏差値を出すときは、全員を対象にした母標準偏差（nで割る）を使うのがふつうです。このページは母標準偏差で計算し、参考に n−1 で割った値も出します。"}}, {"@type": "Question", "name": "偏差値が100をこえたりマイナスになったりする？", "acceptedAnswer": {"@type": "Answer", "text": "あります。式の上では上限・下限はなく、平均から標準偏差5つ分以上離れると100をこえたり0を下回ったりします。受験者が少ないテストや、点数が極端にかたよったときに起こります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>偏差値計算</h1>
+<p class="sub">偏差値・上位何％・必要な点数。入れた数は送信・保存しません</p>
+<h2>点数・平均点・標準偏差から偏差値</h2>
+<div class="card">
+<div class="row"><span class="k">自分の点数</span><input class="n" id="a1" type="text" inputmode="decimal" value="72">点</div>
+<div class="row"><span class="k">平均点</span><input class="n" id="a2" type="text" inputmode="decimal" value="60">点</div>
+<div class="row"><span class="k">標準偏差</span><input class="n" id="a3" type="text" inputmode="decimal" value="12"></div>
+<div class="row"><span class="k">受験者数</span><input class="n" id="a4" type="text" inputmode="numeric" value="200">人（順位の目安用・空でも可）</div>
+<div class="res"><div class="big" id="ar">—</div><div class="f" id="af"></div></div>
+</div>
+<h2>点数をまとめて入れる（平均・標準偏差・一人ずつ）</h2>
+<div class="card">
+<textarea id="b1">80 65 72 58 90 45 66 70 55 61</textarea>
+<p class="note">スペース・改行・カンマ区切りで貼れます（Excelの列のコピーもOK）。</p>
+<div class="res"><div class="big" id="br">—</div><div class="f" id="bf"></div><div class="tw"><table id="bt"></table></div></div>
+</div>
+<h2>目標の偏差値に必要な点数</h2>
+<div class="card">
+<div class="row"><span class="k">目標の偏差値</span><input class="n" id="c1" type="text" inputmode="decimal" value="60"></div>
+<div class="row"><span class="k">平均点</span><input class="n" id="c2" type="text" inputmode="decimal" value="60">点</div>
+<div class="row"><span class="k">標準偏差</span><input class="n" id="c3" type="text" inputmode="decimal" value="12"></div>
+<div class="res"><div class="big" id="cr">—</div><div class="f" id="cf"></div></div>
+</div>
+<h2>早見表：偏差値と上位何％</h2>
+<div class="card"><div class="row"><span class="k">受験者数</span><input class="n" id="d1" type="text" inputmode="numeric" value="100">人</div>
+<div class="tw"><table id="dt"></table></div>
+<p class="note">点数の分かれ方が正規分布（つりがね形）に近いときの目安です。実際のテストでは分布がゆがむことがあります。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>偏差値の計算式は？</dt><dd>偏差値＝50＋10×（自分の点数−平均点）÷標準偏差です。平均点ちょうどなら50、平均より標準偏差1つ分高ければ60になります。</dd><dt>偏差値60は上位何％？</dt><dd>点数の分かれ方が正規分布（つりがね形）に近いとき、偏差値60は上位約15.9％、65は約6.7％、70は約2.3％です。100人なら偏差値60は16番くらいです。実際のテストは分布がゆがむことがあるので目安です。</dd><dt>標準偏差がわからないときは？</dt><dd>全員の点数がわかれば、このページの「点数をまとめて入れる」に貼ると平均・標準偏差・一人ずつの偏差値が出ます。模試の成績表に載っていることも多いです。平均点だけでは偏差値は出せません。</dd><dt>標準偏差は n で割る？ n−1 で割る？</dt><dd>クラスや受験者全員の点数から偏差値を出すときは、全員を対象にした母標準偏差（nで割る）を使うのがふつうです。このページは母標準偏差で計算し、参考に n−1 で割った値も出します。</dd><dt>偏差値が100をこえたりマイナスになったりする？</dt><dd>あります。式の上では上限・下限はなく、平均から標準偏差5つ分以上離れると100をこえたり0を下回ったりします。受験者が少ないテストや、点数が極端にかたよったときに起こります。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/heikin/?utm_source=hensachi&amp;utm_medium=site&amp;utm_campaign=heikin">平均値・中央値</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=hensachi&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=hensachi&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/hasu/?utm_source=hensachi&amp;utm_medium=site&amp;utm_campaign=hasu">四捨五入・切り捨て</a><a href="https://mirai-type-lab.github.io/bmi/?utm_source=hensachi&amp;utm_medium=site&amp;utm_campaign=bmi">BMI計算</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=hensachi&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const Z=s=>String(s).replace(/[０-９．－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[−ー]/g,'-');
+function n(v){v=Z(v).replace(/[,，\s点人％%]/g,'');if(!/^-?\d+(\.\d+)?$/.test(v))return null;return +v}
+const R=(x,d=1)=>(Math.round(x*10**d)/10**d).toLocaleString('ja-JP',{maximumFractionDigits:d});
+function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y}
+const up=h=>100*(1-0.5*(1+erf((h-50)/10/Math.SQRT2)));
+function pct(p){return p<0.01?'0.01％未満':p>99.99?'99.99％超':R(p,p<1?2:1)+'％'}
+function rank(N,p){return Math.min(N,Math.max(1,Math.ceil(N*p/100)))}
+function A(){const x=n($('a1').value),m=n($('a2').value),s=n($('a3').value),N=n($('a4').value);if(x===null||m===null||s===null||s<=0){$('ar').textContent='—';$('af').textContent='点数・平均点を数で、標準偏差は0より大きい数を入れてください';return}
+const h=50+10*(x-m)/s,p=up(h);$('ar').textContent='偏差値 '+R(h);
+let t='偏差値＝50＋10×（点数−平均点）÷標準偏差＝50＋10×（'+R(x,2)+'−'+R(m,2)+'）÷'+R(s,2)+'＝'+R(h,2)+'<br>上位 約'+pct(p)+'（下から約'+pct(100-p)+'）';
+if(N!==null&&N>=1&&Number.isInteger(N))t+='<br>'+N.toLocaleString('ja-JP')+'人中 およそ'+rank(N,p).toLocaleString('ja-JP')+'番くらい';
+$('af').innerHTML=t+'<br><span class="note">上位％は正規分布に近いと仮定した目安です</span>'}
+function B(){const a=Z($('b1').value).split(/[\s,，、;\t]+/).filter(v=>v!=='').map(v=>n(v));if(a.length<2||a.some(v=>v===null)){$('br').textContent='—';$('bf').textContent='数を2つ以上、区切って入れてください';$('bt').innerHTML='';return}
+const N=a.length,m=a.reduce((p,c)=>p+c,0)/N,v=a.reduce((p,c)=>p+(c-m)**2,0)/N,s=Math.sqrt(v),s1=Math.sqrt(v*N/(N-1));
+$('br').textContent='平均 '+R(m,2)+'点・標準偏差 '+R(s,2);
+$('bf').innerHTML=N+'人、最高 '+R(Math.max(...a),2)+'・最低 '+R(Math.min(...a),2)+'<br>標準偏差は全員を対象にした母標準偏差（nで割る）。参考：n−1で割ると '+R(s1,2);
+if(s===0){$('bt').innerHTML='';$('bf').innerHTML+='<br>全員同じ点数なので偏差値はすべて50です';return}
+const o=a.map((x,i)=>[i,x]).sort((p,q)=>q[1]-p[1]);let h='<tr><th>順位</th><th>点数</th><th>偏差値</th><th>入れた順</th></tr>';
+o.slice(0,300).forEach((r,k)=>{const rk=a.filter(y=>y>r[1]).length+1;h+='<tr><td>'+rk+'</td><td>'+R(r[1],2)+'</td><td>'+R(50+10*(r[1]-m)/s)+'</td><td>'+(r[0]+1)+'番目</td></tr>'});
+$('bt').innerHTML=h+(N>300?'<tr><td colspan="4">（301人目以降は省略）</td></tr>':'')}
+function C(){const h=n($('c1').value),m=n($('c2').value),s=n($('c3').value);if(h===null||m===null||s===null||s<=0){$('cr').textContent='—';$('cf').textContent='偏差値・平均点を数で、標準偏差は0より大きい数を入れてください';return}
+const x=m+s*(h-50)/10;$('cr').textContent=R(x,1)+'点 以上';$('cf').innerHTML='点数＝平均点＋標準偏差×（偏差値−50）÷10＝'+R(m,2)+'＋'+R(s,2)+'×（'+R(h,2)+'−50）÷10<br>この偏差値は上位 約'+pct(up(h))+'（正規分布の目安）'}
+function D(){const N=n($('d1').value),ok=N!==null&&N>=1&&Number.isInteger(N);let h='<tr><th>偏差値</th><th>上位</th>'+(ok?'<th>'+N.toLocaleString('ja-JP')+'人中</th>':'')+'</tr>';
+for(let v=80;v>=25;v-=5){const p=up(v);h+='<tr><td>'+v+'</td><td>'+pct(p)+'</td>'+(ok?'<td>'+rank(N,p).toLocaleString('ja-JP')+'番くらい</td>':'')+'</tr>'}$('dt').innerHTML=h}
+['a1','a2','a3','a4'].forEach(i=>$(i).addEventListener('input',A));$('b1').addEventListener('input',B);['c1','c2','c3'].forEach(i=>$(i).addEventListener('input',C));$('d1').addEventListener('input',D);
+A();B();C();D();
+</script>
+</body>
+</html>
