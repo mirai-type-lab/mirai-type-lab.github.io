@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>テキスト比較（差分チェック）｜2つの文章のちがいを色で表示</title>
+<meta name="description" content="2つの文章をはりつけるだけで、消えた行・足された行・書きかえた文字を色で表示する差分チェックツール。空白・大文字小文字・全角半角・空行の無視、左右に並べる表示、同じ行をたたむ表示つき。入れた文章は送信・保存しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/diff/">
+<meta property="og:title" content="テキスト比較（差分チェック）">
+<meta property="og:description" content="2つの文章のちがいを行と文字で色分け。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/diff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "テキスト比較（差分チェック）", "url": "https://mirai-type-lab.github.io/diff/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "文章の差分とは？", "acceptedAnswer": {"@type": "Answer", "text": "2つの文章のちがっている部分のことです。どこが消えて、どこが足されたかを見つけることを差分を取るといいます。"}}, {"@type": "Question", "name": "入れた文章はどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。くらべる計算はすべてこのページの中で行い、どこにも保存しません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:110px;resize:vertical}.out{background:#f3f6fb}.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}.tabs{grid-template-columns:repeat(3,1fr)}.ok{color:#1e7d3a;font-size:13px}
+.dv{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;border:1px solid #e3e7ef;border-radius:8px;overflow:auto;max-height:70vh;background:#fff;margin-top:8px}
+.dl{display:grid;grid-template-columns:3em 1.4em 1fr;white-space:pre-wrap;word-break:break-all;line-height:1.6}
+.dl .ln{color:#999;text-align:right;padding-right:4px;user-select:none;border-right:1px solid #eee}
+.dl .mk{text-align:center;user-select:none;color:#888}
+.dl.add{background:#e7f7ec}.dl.del{background:#fdecec}
+.dl.add .mk{color:#1e8e3e}.dl.del .mk{color:#c0392b}
+ins{background:#a6e3b6;text-decoration:none;border-radius:2px}del{background:#f5b1b1;text-decoration:line-through;border-radius:2px}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:0}.sbs>div{min-width:0;border-right:1px solid #eee}
+.sum{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:8px}.sum b{font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.two label{font-size:13px;font-weight:700}
+.skip{color:#888;background:#f7f7f7;text-align:center;font-size:12px;padding:2px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>テキスト比較（差分チェック）</h1>
+<p class="sub">2つの文章のちがいを色で表示／行と文字の両方／送信・保存なし</p>
+<div class="card">
+<div class="two"><div><label for="a">前の文（もと）</label><textarea id="a" aria-label="前の文"></textarea></div><div><label for="b">あとの文（新しい）</label><textarea id="b" aria-label="あとの文"></textarea></div></div>
+<div class="row"><label><input type="checkbox" id="o-ws"> 空白・タブのちがいを無視</label><label><input type="checkbox" id="o-case"> 大文字・小文字を無視</label><label><input type="checkbox" id="o-zen"> 全角・半角を無視</label><label><input type="checkbox" id="o-blank"> 空行を無視</label></div>
+<div class="row"><label>表示 <select id="o-view"><option value="u">上下（1列）</option><option value="s">左右に並べる</option></select></label><label>単位 <select id="o-unit"><option value="c">行＋文字</option><option value="l">行だけ</option></select></label><label><input type="checkbox" id="o-fold" checked> 同じ行はたたむ</label></div>
+<div class="btns"><button id="go">くらべる</button><button id="swap" class="s">前とあとを入れかえ</button><button id="copy" class="s">結果をコピー</button><button id="clr" class="s">消す</button></div>
+<div class="sum" id="sum"></div>
+<p class="err" id="err"></p>
+<div class="dv" id="out"></div>
+</div>
+<h2>使い方</h2>
+<div class="card" style="font-size:13px">
+<p>左（上）に前の文、右（下）にあとの文をはりつけると、自動でくらべます。<span style="background:#fdecec">赤</span>は前にだけある（消えた）行、<span style="background:#e7f7ec">緑</span>はあとにだけある（足された）行です。行の中で変わった文字は<del>消えた字</del>・<ins>足された字</ins>のように色が付きます。</p>
+<p>契約書や規約の新旧、レポートの直し前・直し後、プログラムやCSVのちがい、コピーして文字化けしていないかの確認などに使えます。</p>
+</div>
+<h2>しくみ</h2>
+<div class="card" style="font-size:13px">
+<p><b>行のくらべ方</b>　2つの文の「共通して残っている行」がいちばん多くなる並び（最長共通部分列・LCS）を求め、それ以外を消えた行・足された行とします。同じ場所で消えて足された行は「書きかえ」とみなして、行の中を1文字ずつくらべます。</p>
+<p><b>無視の設定</b>　空白を無視すると、行の前後の空白と、つづく空白・タブを1つとみなしてくらべます。全角・半角を無視すると「ＡＢＣ１２３」と「ABC123」、「ｶﾅ」と「カナ」を同じとみなします（表示はもとの文のまま）。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>文章の差分（さぶん）とは？</dt><dd>2つの文章のちがっている部分のことです。どこが消えて、どこが足されたかを見つけることを「差分を取る」「diff（ディフ）を取る」といいます。</dd><dt>入れた文章はどこかに送られますか？</dt><dd>送られません。くらべる計算はすべてこのページの中（お使いの端末）で行い、どこにも保存しません。社外秘の文書でも使えますが、心配なときは機内モードにしてからはりつけても動きます。</dd><dt>何行まで比べられますか？</dt><dd>それぞれ数万行まで動きます。前後の同じ部分を先に外してからくらべるので、少しだけ変わった長い文書は速く終わります。ちがう所が多く、とても長いときは、行だけのくらべ方にすると速くなります。</dd><dt>WordやPDFはそのまま入れられますか？</dt><dd>ファイルのままは入れられません。文章を全部選んでコピーし、はりつけてください。PDFのコピーは改行の位置が変わることがあるので、「空白・タブのちがいを無視」「空行を無視」を使うと見やすくなります。</dd><dt>同じ文なのに「ちがう」と出ます</dt><dd>見えない空白、全角と半角のスペース・英数字、改行のちがいが多い原因です。「空白」「全角・半角」の無視にチェックを入れてみてください。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=diff&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/gyou/?utm_source=diff&amp;utm_medium=site&amp;utm_campaign=gyou">重複削除・並べ替え</a><a href="https://mirai-type-lab.github.io/henkan/?utm_source=diff&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/json/?utm_source=diff&amp;utm_medium=site&amp;utm_campaign=json">JSON整形・CSV変換</a><a href="https://mirai-type-lab.github.io/encode/?utm_source=diff&amp;utm_medium=site&amp;utm_campaign=encode">URLエンコード・Base64</a><a href="https://mirai-type-lab.github.io/?utm_source=diff&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた文章はこのページの中だけで処理し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function key(s){
+  if($('o-zen').checked)s=s.normalize('NFKC');
+  if($('o-case').checked)s=s.toLowerCase();
+  if($('o-ws').checked)s=s.replace(/[ \t\u3000]+/g,' ').trim();
+  return s;
+}
+// LCS（前後の共通部分を外してからDP）。戻り値：[['=',i,j],['-',i],['+',j]...]
+function lcs(A,B,limit){
+  var n=A.length,m=B.length,s=0,ops=[];
+  while(s<n&&s<m&&A[s]===B[s])s++;
+  var e=0;while(e<n-s&&e<m-s&&A[n-1-e]===B[m-1-e])e++;
+  var a=A.slice(s,n-e),b=B.slice(s,m-e),N=a.length,M=b.length,k;
+  for(k=0;k<s;k++)ops.push(['=',k,k]);
+  if(N*M>limit){ // 大きすぎるときは全部入れかえ
+    for(k=0;k<N;k++)ops.push(['-',s+k]);for(k=0;k<M;k++)ops.push(['+',s+k]);
+  }else{
+    var W=M+1,T=new Uint32Array((N+1)*W),i,j;
+    for(i=N-1;i>=0;i--)for(j=M-1;j>=0;j--)T[i*W+j]=a[i]===b[j]?T[(i+1)*W+j+1]+1:Math.max(T[(i+1)*W+j],T[i*W+j+1]);
+    i=0;j=0;
+    while(i<N&&j<M){if(a[i]===b[j]){ops.push(['=',s+i,s+j]);i++;j++}else if(T[(i+1)*W+j]>=T[i*W+j+1]){ops.push(['-',s+i]);i++}else{ops.push(['+',s+j]);j++}}
+    while(i<N){ops.push(['-',s+i]);i++}while(j<M){ops.push(['+',s+j]);j++}
+  }
+  for(k=0;k<e;k++)ops.push(['=',n-e+k,m-e+k]);
+  return ops;
+}
+function chars(x,y){
+  var A=Array.from(x),B=Array.from(y),KA=A.map(key),KB=B.map(key);
+  if($('o-ws').checked){KA=A.map(function(c){return /[ \t\u3000]/.test(c)?'':key(c)});KB=B.map(function(c){return /[ \t\u3000]/.test(c)?'':key(c)})}
+  var ops=lcs(KA,KB,4e6),l='',r='',bl='',br='';
+  ops.forEach(function(o){
+    if(o[0]==='='){l+=bl?'<del>'+esc(bl)+'</del>':'';r+=br?'<ins>'+esc(br)+'</ins>':'';bl=br='';l+=esc(A[o[1]]);r+=esc(B[o[2]])}
+    else if(o[0]==='-')bl+=A[o[1]];else br+=B[o[1]];
+  });
+  l+=bl?'<del>'+esc(bl)+'</del>':'';r+=br?'<ins>'+esc(br)+'</ins>':'';
+  return [l,r];
+}
+var lastText='';
+function run(){
+  var ta=$('a').value.replace(/\r\n?/g,'\n'),tb=$('b').value.replace(/\r\n?/g,'\n');
+  var LA=ta.split('\n'),LB=tb.split('\n');
+  if(ta==='')LA=[];if(tb==='')LB=[];
+  var ia=[],ib=[];
+  LA.forEach(function(s,i){if(!($('o-blank').checked&&s.trim()===''))ia.push(i)});
+  LB.forEach(function(s,i){if(!($('o-blank').checked&&s.trim()===''))ib.push(i)});
+  var KA=ia.map(function(i){return key(LA[i])}),KB=ib.map(function(i){return key(LB[i])});
+  $('err').textContent='';
+  if(KA.length*KB.length>6e7)$('err').textContent='とても長く、ちがう所が多いため、まん中の部分は「全部入れかえ」として表示しています。';
+  var ops=lcs(KA,KB,6e7);
+  // 連続する - と + を組にする
+  var rows=[],k=0,add=0,del=0,chg=0,same=0,unit=$('o-unit').value;
+  while(k<ops.length){
+    if(ops[k][0]==='='){rows.push({t:'=',a:ia[ops[k][1]],b:ib[ops[k][2]]});same++;k++;continue}
+    var D=[],P=[];
+    while(k<ops.length&&ops[k][0]!=='='){if(ops[k][0]==='-')D.push(ia[ops[k][1]]);else P.push(ib[ops[k][1]]);k++}
+    var pr=Math.min(D.length,P.length);
+    for(var q=0;q<pr;q++)rows.push({t:'c',a:D[q],b:P[q]});
+    for(q=pr;q<D.length;q++)rows.push({t:'-',a:D[q]});
+    for(q=pr;q<P.length;q++)rows.push({t:'+',b:P[q]});
+    chg+=pr;del+=D.length-pr;add+=P.length-pr;
+  }
+  var diff=add+del+chg;
+  $('sum').innerHTML=(LA.length||LB.length)?(diff?'<span>ちがう行 <b>'+diff+'</b></span><span style="color:#1e8e3e">足された <b>'+add+'</b></span><span style="color:#c0392b">消えた <b>'+del+'</b></span><span>書きかえ <b>'+chg+'</b></span><span style="color:#777">同じ <b>'+same+'</b></span>':'<span style="color:#1e8e3e"><b>ちがいはありません</b>（'+same+'行が同じ）</span>')+'<span style="color:#777">文字数 '+Array.from(ta).length+' → '+Array.from(tb).length+'</span>':'';
+  // 文字のくらべ
+  rows.forEach(function(r){if(r.t==='c'){if(unit==='c'){var h=chars(LA[r.a],LB[r.b]);r.ha=h[0];r.hb=h[1]}else{r.ha=esc(LA[r.a]);r.hb=esc(LB[r.b])}}});
+  // たたむ
+  var fold=$('o-fold').checked,show=rows.map(function(){return !fold});
+  if(fold)rows.forEach(function(r,i){if(r.t!=='='){for(var d=-2;d<=2;d++)if(rows[i+d])show[i+d]=true}});
+  var view=$('o-view').value,html='',txt=[];
+  function line(cls,ln,mk,h){return '<div class="dl '+cls+'"><span class="ln">'+(ln===undefined?'':ln+1)+'</span><span class="mk">'+mk+'</span><span>'+(h===''?' ':h)+'</span></div>'}
+  var L='',R='',i=0;
+  while(i<rows.length){
+    if(!show[i]){var j=i;while(j<rows.length&&!show[j])j++;var sk='<div class="skip" data-f="'+i+'-'+j+'">… 同じ行 '+(j-i)+' 行（押すと開く）</div>';if(view==='s'){L+=sk;R+='<div class="skip">&nbsp;</div>'}else html+=sk;i=j;continue}
+    var r=rows[i];
+    if(r.t==='='){var h0=esc(LA[r.a]);if(view==='s'){L+=line('',r.a,'',h0);R+=line('',r.b,'',esc(LB[r.b]))}else html+=line('',r.a,'',h0);txt.push('  '+LA[r.a])}
+    else if(r.t==='-'){if(view==='s'){L+=line('del',r.a,'−',esc(LA[r.a]));R+=line('','','',' ')}else html+=line('del',r.a,'−',esc(LA[r.a]));txt.push('- '+LA[r.a])}
+    else if(r.t==='+'){if(view==='s'){L+=line('','','',' ');R+=line('add',r.b,'+',esc(LB[r.b]))}else html+=line('add',r.b,'+',esc(LB[r.b]));txt.push('+ '+LB[r.b])}
+    else{if(view==='s'){L+=line('del',r.a,'−',r.ha);R+=line('add',r.b,'+',r.hb)}else html+=line('del',r.a,'−',r.ha)+line('add',r.b,'+',r.hb);txt.push('- '+LA[r.a]);txt.push('+ '+LB[r.b])}
+    i++;
+  }
+  $('out').innerHTML=view==='s'?'<div class="sbs"><div>'+L+'</div><div>'+R+'</div></div>':html;
+  lastText=txt.join('\n');
+  Array.prototype.forEach.call($('out').querySelectorAll('.skip[data-f]'),function(el){el.onclick=function(){$('o-fold').checked=false;run()}});
+}
+$('go').onclick=run;
+$('swap').onclick=function(){var t=$('a').value;$('a').value=$('b').value;$('b').value=t;run()};
+$('clr').onclick=function(){$('a').value='';$('b').value='';run();$('a').focus()};
+$('copy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(lastText).then(function(){$('err').textContent='結果をコピーしました（- 消えた行／+ 足された行）'})};
+['o-ws','o-case','o-zen','o-blank','o-view','o-unit','o-fold'].forEach(function(i){$(i).onchange=run});
+var tm;['a','b'].forEach(function(i){$(i).addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,350)})});
+$('a').value='会議は12月3日（木）10時から、\n第2会議室で行います。\n持ち物：資料、筆記用具\n\n参加できない人は前日までに連絡してください。';
+$('b').value='会議は12月4日（金）10時から、\n第3会議室で行います。\n持ち物：資料、筆記用具、ノートPC\n\n参加できない人は前日までに連絡してください。\nオンライン参加もできます。';
+run();
+})();
+</script>
+</body>
+</html>
