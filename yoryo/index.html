@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>データ容量・通信速度の計算｜GB⇔MB・Mbps⇔MB/s・ダウンロード時間</title>
+<meta name="description" content="データ容量の単位変換（B・KB・MB・GB・TB、1024進のKiB・MiB・GiB、ビット）、通信速度 Mbps⇔MB/s、ファイルの大きさと回線速度からダウンロード・アップロード時間、64GBが59.6GBと出る理由、何枚・何本入るかを計算。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/yoryo/">
+<meta property="og:title" content="データ容量・通信速度の計算（GB⇔MB・Mbps⇔MB/s・ダウンロード時間）">
+<meta property="og:description" content="GB⇔MB・1000と1024のちがい・Mbps⇔MB/s・ダウンロード何分かをすぐ計算。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/yoryo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "データ容量・通信速度の計算", "url": "https://mirai-type-lab.github.io/yoryo/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1GBは何MB？", "acceptedAnswer": {"@type": "Answer", "text": "パソコンやスマホの容量表示の多くは1GB＝1000MB（10進、SI）です。ただしWindowsのエクスプローラーなどは1024進で数え、1GB＝1024MBとして表示します。正確には1024進の単位はGiB（ギビバイト）・MiBと書き分けます。"}}, {"@type": "Question", "name": "64GBのUSBメモリがパソコンで約59.6GBと出るのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "売り場の表示は1GB＝10億バイト（10進）で、Windowsは1GB＝1024×1024×1024バイト（1024進）で表示するためです。64,000,000,000÷1,073,741,824＝約59.6となり、容量が減ったわけではありません（実際はフォーマットの管理領域でもう少し減ります）。"}}, {"@type": "Question", "name": "100Mbpsは1秒に何MB？", "acceptedAnswer": {"@type": "Answer", "text": "bps は1秒あたりのビット数で、8ビット＝1バイトなので 100Mbps÷8＝12.5MB/秒です。1GB（1000MB）のファイルなら理論上80秒ですが、実際の速さは回線の混み具合や機器で下がります。"}}, {"@type": "Question", "name": "Mbps と MB/s のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "Mbps（メガビット毎秒）は通信速度、MB/s（メガバイト毎秒）はデータの量で表した速さで、MB/s＝Mbps÷8 です。回線の広告はMbps、ダウンロード画面はMB/sのことが多いです。"}}, {"@type": "Question", "name": "ダウンロード時間が計算より長いのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "広告の速度は最大値（ベストエフォート）で、実際は混雑・Wi-Fi・機器・相手のサーバーで遅くなります。「実際に出る割合」を50％などにすると目安に近づきます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>データ容量・通信速度の計算</h1>
+<p class="sub">GB⇔MB・1000と1024・Mbps⇔MB/s・ダウンロード時間。入れた数は送信・保存しません</p>
+
+<h2>容量の単位を変換</h2>
+<div class="card">
+<div class="row"><input class="n" id="cv" type="text" inputmode="decimal" value="1"><select id="cu"><option value="B">B（バイト）</option><option value="KB">KB</option><option value="MB">MB</option><option value="GB" selected>GB</option><option value="TB">TB</option><option value="KiB">KiB（1024）</option><option value="MiB">MiB（1024）</option><option value="GiB">GiB（1024）</option><option value="TiB">TiB（1024）</option><option value="bit">bit（ビット）</option><option value="Kbit">Kbit</option><option value="Mbit">Mbit</option><option value="Gbit">Gbit</option></select></div>
+<div class="tw"><table id="ct"></table></div>
+<p class="note">KB・MB・GB は1000倍ずつ（10進、SI）、KiB・MiB・GiB は1024倍ずつ（2進）。8ビット＝1バイト。</p>
+</div>
+
+<h2>ダウンロード・アップロードにかかる時間</h2>
+<div class="card">
+<div class="row"><span class="k">ファイル</span><input class="n" id="dv" type="text" inputmode="decimal" value="5"><select id="du"><option value="B">B（バイト）</option><option value="KB">KB</option><option value="MB">MB</option><option value="GB" selected>GB</option><option value="TB">TB</option><option value="KiB">KiB（1024）</option><option value="MiB">MiB（1024）</option><option value="GiB">GiB（1024）</option><option value="TiB">TiB（1024）</option><option value="bit">bit（ビット）</option><option value="Kbit">Kbit</option><option value="Mbit">Mbit</option><option value="Gbit">Gbit</option></select></div>
+<div class="row"><span class="k">回線の速さ</span><input class="n" id="sv" type="text" inputmode="decimal" value="100"><select id="su"><option value="kbps">kbps</option><option value="Mbps" selected>Mbps</option><option value="Gbps">Gbps</option><option value="KBs">KB/s</option><option value="MBs">MB/s</option><option value="GBs">GB/s</option></select></div>
+<div class="row"><span class="k">実際に出る割合</span><input class="n" id="ef" type="text" inputmode="decimal" value="100">％</div>
+<div class="res"><div class="big" id="dr"></div><div class="f" id="df"></div></div>
+<p class="note">広告の速度は最大値です。実際は混雑・Wi-Fi・機器で下がるので、割合を50％などにすると目安に近づきます。</p>
+</div>
+
+<h2>通信速度の変換（Mbps⇔MB/s）</h2>
+<div class="card">
+<div class="row"><input class="n" id="pv" type="text" inputmode="decimal" value="1"><select id="pu"><option value="kbps">kbps</option><option value="Mbps">Mbps</option><option value="Gbps" selected>Gbps</option><option value="KBs">KB/s</option><option value="MBs">MB/s</option><option value="GBs">GB/s</option></select></div>
+<div class="tw"><table id="pt"></table></div>
+</div>
+
+<h2>何個入る？（保存容量÷1個の大きさ）</h2>
+<div class="card">
+<div class="row"><span class="k">保存容量</span><input class="n" id="kv" type="text" inputmode="decimal" value="128"><select id="ku"><option value="B">B（バイト）</option><option value="KB">KB</option><option value="MB">MB</option><option value="GB" selected>GB</option><option value="TB">TB</option><option value="KiB">KiB（1024）</option><option value="MiB">MiB（1024）</option><option value="GiB">GiB（1024）</option><option value="TiB">TiB（1024）</option><option value="bit">bit（ビット）</option><option value="Kbit">Kbit</option><option value="Mbit">Mbit</option><option value="Gbit">Gbit</option></select></div>
+<div class="row"><span class="k">1個の大きさ</span><input class="n" id="iv" type="text" inputmode="decimal" value="4"><select id="iu"><option value="B">B（バイト）</option><option value="KB">KB</option><option value="MB" selected>MB</option><option value="GB">GB</option><option value="TB">TB</option><option value="KiB">KiB（1024）</option><option value="MiB">MiB（1024）</option><option value="GiB">GiB（1024）</option><option value="TiB">TiB（1024）</option><option value="bit">bit（ビット）</option><option value="Kbit">Kbit</option><option value="Mbit">Mbit</option><option value="Gbit">Gbit</option></select></div>
+<div class="row"><span class="k">空けておく</span><input class="n" id="rv" type="text" inputmode="decimal" value="0">％</div>
+<div class="res"><div class="big" id="kr"></div><div class="f" id="kf"></div></div>
+<p class="note">1個の大きさは、写真や動画のファイルの「プロパティ」「情報」で確かめた値を入れてください（機種や設定で大きく変わります）。</p>
+</div>
+
+<h2>表示の容量（10進）とパソコンの表示（1024進）</h2>
+<div class="card"><div class="tw"><table id="gt"></table></div><p class="note">フォーマットの管理領域などで、実際に使える量はさらに少し減ります。</p></div>
+
+<h2>回線の速さごとのダウンロード時間の早見表（理論値）</h2>
+<div class="card"><div class="tw"><table id="ht"></table></div></div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>1GBは何MB？</dt><dd>パソコンやスマホの容量表示の多くは1GB＝1000MB（10進、SI）です。ただしWindowsのエクスプローラーなどは1024進で数え、1GB＝1024MBとして表示します。正確には1024進の単位はGiB（ギビバイト）・MiBと書き分けます。</dd><dt>64GBのUSBメモリがパソコンで約59.6GBと出るのはなぜ？</dt><dd>売り場の表示は1GB＝10億バイト（10進）で、Windowsは1GB＝1024×1024×1024バイト（1024進）で表示するためです。64,000,000,000÷1,073,741,824＝約59.6となり、容量が減ったわけではありません（実際はフォーマットの管理領域でもう少し減ります）。</dd><dt>100Mbpsは1秒に何MB？</dt><dd>bps は1秒あたりのビット数で、8ビット＝1バイトなので 100Mbps÷8＝12.5MB/秒です。1GB（1000MB）のファイルなら理論上80秒ですが、実際の速さは回線の混み具合や機器で下がります。</dd><dt>Mbps と MB/s のちがいは？</dt><dd>Mbps（メガビット毎秒）は通信速度、MB/s（メガバイト毎秒）はデータの量で表した速さで、MB/s＝Mbps÷8 です。回線の広告はMbps、ダウンロード画面はMB/sのことが多いです。</dd><dt>ダウンロード時間が計算より長いのはなぜ？</dt><dd>広告の速度は最大値（ベストエフォート）で、実際は混雑・Wi-Fi・機器・相手のサーバーで遅くなります。「実際に出る割合」を50％などにすると目安に近づきます。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=yoryo&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/gazou/?utm_source=yoryo&amp;utm_medium=site&amp;utm_campaign=gazou">画像縮小・圧縮</a><a href="https://mirai-type-lab.github.io/hayasa/?utm_source=yoryo&amp;utm_medium=site&amp;utm_campaign=hayasa">速さ・時間・距離</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=yoryo&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/jikan/?utm_source=yoryo&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a><a href="https://mirai-type-lab.github.io/hash/?utm_source=yoryo&amp;utm_medium=site&amp;utm_campaign=hash">ハッシュ値計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const UB={B:1,KB:1e3,MB:1e6,GB:1e9,TB:1e12,KiB:1024,MiB:1024**2,GiB:1024**3,TiB:1024**4,bit:1/8,Kbit:1e3/8,Mbit:1e6/8,Gbit:1e9/8};
+const SB={kbps:1e3/8,Mbps:1e6/8,Gbps:1e9/8,KBs:1e3,MBs:1e6,GBs:1e9};
+const SL={kbps:'kbps',Mbps:'Mbps',Gbps:'Gbps',KBs:'KB/s',MBs:'MB/s',GBs:'GB/s'};
+const $=id=>document.getElementById(id);
+function num(s){s=String(s).replace(/[０-９．，]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[,，\s]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return'—';if(x===0)return'0';const a=Math.abs(x);if(a>=1e15||a<1e-6)return x.toExponential(4).replace('e+','×10^').replace('e-','×10^-');let d=a>=1000?2:a>=1?4:8;return Number(x.toFixed(d)).toLocaleString('ja-JP',{maximumFractionDigits:d})}
+function tm(s){if(!isFinite(s))return'—';if(s<1)return f(s)+' 秒';s=Math.round(s);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=s%60;return(d?d+'日':'')+(d||h?h+'時間':'')+(d||h||m?m+'分':'')+c+'秒'}
+function conv(){const v=num($('cv').value),b=v*UB[$('cu').value];let h='<tr><th>単位</th><th>値</th></tr>';for(const k of ['B','KB','MB','GB','TB','KiB','MiB','GiB','TiB','bit','Mbit','Gbit'])h+=`<tr><td>${k}</td><td>${isNaN(v)?'—':f(b/UB[k])}</td></tr>`;$('ct').innerHTML=h}
+function dl(){const sz=num($('dv').value)*UB[$('du').value],sp=num($('sv').value)*SB[$('su').value],e=num($('ef').value)/100;if(!(sz>=0)||!(sp>0)||!(e>0)){$('dr').textContent='—';$('df').textContent='ファイルの大きさ・速さ・割合に0より大きい数を入れてください';return}const t=sz/(sp*e);$('dr').textContent=tm(t);$('df').innerHTML=`${f(sz)} バイト ÷（${f(sp)} バイト/秒 × ${f(e*100)}％）＝ ${f(t)} 秒<br>速さ ${f(sp*8/1e6)} Mbps ＝ ${f(sp/1e6)} MB/s（÷8）`}
+function sp(){const v=num($('pv').value),b=v*SB[$('pu').value];let h='<tr><th>単位</th><th>値</th></tr>';for(const k in SB)h+=`<tr><td>${SL[k]}</td><td>${isNaN(v)?'—':f(b/SB[k])}</td></tr>`;$('pt').innerHTML=h}
+function cnt(){const c=num($('kv').value)*UB[$('ku').value],i=num($('iv').value)*UB[$('iu').value],r=num($('rv').value)||0;if(!(c>0)||!(i>0)||r<0||r>=100){$('kr').textContent='—';$('kf').textContent='0より大きい数を入れてください（空けておく割合は0〜99％）';return}const u=c*(1-r/100),n=Math.floor(u/i);$('kr').textContent=n.toLocaleString('ja-JP')+' 個';$('kf').textContent=`${f(u)} バイト ÷ ${f(i)} バイト ＝ ${f(u/i)} → 切り捨てて ${n.toLocaleString('ja-JP')} 個（残り ${f((u-n*i)/1e6)} MB）`}
+(function(){let h='<tr><th>表示の容量</th><th>パソコンの表示（GiB）</th><th>減って見える割合</th></tr>';for(const g of [8,16,32,64,128,256,512,1000,2000,4000]){const b=g*1e9,x=b/1024**3;h+=`<tr><td>${g>=1000?g/1000+'TB':g+'GB'}</td><td>約${x.toFixed(1)}${x>=1024?'（'+(b/1024**4).toFixed(2)+'TiB）':''}</td><td>${((1-x/g)*100).toFixed(1)}％</td></tr>`}$('gt').innerHTML=h;
+const sz=[[1e8,'100MB'],[1e9,'1GB'],[1e10,'10GB'],[5e10,'50GB']];h='<tr><th>速さ</th><th>MB/s</th>'+sz.map(s=>'<th>'+s[1]+'</th>').join('')+'</tr>';for(const m of [1,10,30,100,300,1000,10000]){const bs=m*1e6/8;h+=`<tr><td>${m>=1000?m/1000+'Gbps':m+'Mbps'}</td><td>${f(bs/1e6)}</td>`+sz.map(s=>'<td>'+tm(s[0]/bs)+'</td>').join('')+'</tr>'}$('ht').innerHTML=h})();
+for(const [ids,fn] of [[['cv','cu'],conv],[['dv','du','sv','su','ef'],dl],[['pv','pu'],sp],[['kv','ku','iv','iu','rv'],cnt]])for(const id of ids){$(id).addEventListener('input',fn);$(id).addEventListener('change',fn)}
+conv();dl();sp();cnt();
+</script>
+</body>
+</html>
