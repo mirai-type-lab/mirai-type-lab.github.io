@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>タイピング練習（ローマ字・英語）｜無料・登録なし・1分で打鍵数と正確さがわかる</title>
+<meta name="description" content="ローマ字入力の日本語と英語のタイピング練習。shi/si・chi/ti・n/nn・kka/ltuka など打ち方のちがいを自動で受けつけ、ローマ字のお手本を表示。30秒・1分・2分・10文の練習、1分あたりの打鍵数・正確さ・苦手なキー・自己ベスト。自分の文章をお題にもできる。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/typing/">
+<meta property="og:title" content="タイピング練習（ローマ字・英語）｜1分で打鍵数と正確さ">
+<meta property="og:description" content="日本語ローマ字と英語のタイピング練習。打ち方のちがいを自動で受けつけ、打鍵数/分・正確さ・苦手なキー・自己ベスト。自分のお題もOK。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/typing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"タイピング練習（ローマ字・英語）","url":"https://mirai-type-lab.github.io/typing/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"「し」は shi と si のどちらで打てばいい？","acceptedAnswer":{"@type":"Answer","text":"どちらでも正解になります。ほかにも chi/ti、tsu/tu、fu/hu、ji/zi、sha/sya、ん の n/nn、小さい っ の kka/ltuka などを自動で受けつけます。お手本の表示は打った文字に合わせて変わります。"}},{"@type":"Question","name":"打鍵数/分とは？","acceptedAnswer":{"@type":"Answer","text":"1分あたりに正しく打てたキーの数です。まちがえて打ったキーは入れず、正確さ（正しく打てた割合）として別に出します。"}},{"@type":"Question","name":"「ん」がうまく打てない","acceptedAnswer":{"@type":"Answer","text":"次の文字があ行・な行・や行のときや文の最後は nn と2回打ちます。それ以外（かんじ など）は n 1回でも nn でも進みます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:6px 0}
+input,select,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff}
+textarea{width:100%;min-height:110px}
+button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+button.sub2{background:#e9edf6;color:#222}
+button.go{font-size:18px;padding:10px 28px}
+#stage{background:#fff;border:2px solid #3b5bdb;border-radius:12px;padding:16px 12px;text-align:center;min-height:190px;position:relative}
+#stage.miss{border-color:#e03131}
+#disp{font-size:24px;font-weight:700;word-break:break-all;min-height:1.5em}
+#kana{font-size:15px;color:#666;word-break:break-all;min-height:1.4em}
+#roma{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px;letter-spacing:.04em;word-break:break-all;margin-top:6px;min-height:1.4em}
+#roma .ok{color:#adb5bd}
+#roma .cur{background:#ffe066;color:#222;border-radius:2px}
+#roma.hide .rest{visibility:hidden}
+.bar{display:flex;justify-content:space-around;font-size:13px;color:#555;margin-top:10px;flex-wrap:wrap;gap:6px}
+.bar b{font-size:18px;color:#222}
+#inp{position:absolute;left:0;bottom:0;width:100%;opacity:.01;height:30px;font-size:16px;border:0}
+#msg{font-size:13px;color:#e03131;min-height:1.3em}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:22px;color:#222}
+@media(max-width:420px){.res{grid-template-columns:1fr 1fr}#disp{font-size:20px}#roma{font-size:16px}}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>タイピング練習</h1>
+<p class="sub">ローマ字（日本語）と英語。打ち方のちがいは自動でOK・打鍵数/分と正確さ・苦手なキー。</p>
+
+<div class="card">
+<div class="row">お題 <select id="kind" aria-label="お題の種類">
+<option value="mix">ミックス（文・ことわざ・単語）</option>
+<option value="bun">ふだんの文</option>
+<option value="koto">ことわざ</option>
+<option value="tan">単語</option>
+<option value="en">英語</option>
+<option value="my">自分のお題</option>
+</select>
+時間 <select id="len" aria-label="練習の長さ">
+<option value="30">30秒</option>
+<option value="60" selected>1分</option>
+<option value="120">2分</option>
+<option value="s10">10文（時間なし）</option>
+</select></div>
+<div class="row"><label><input type="checkbox" id="guideOn" checked> ローマ字のお手本を出す</label> <label><input type="checkbox" id="snd"> ミスの音</label></div>
+</div>
+
+<h2>練習</h2>
+<div id="stage">
+<div id="disp">スタートを押すか、スペースキー</div>
+<div id="kana"></div>
+<div id="roma"></div>
+<div id="msg"></div>
+<div class="bar"><span>残り <b id="tLeft">-</b></span><span>正しく打った <b id="nOk">0</b></span><span>ミス <b id="nMiss">0</b></span><span>文 <b id="nSen">0</b></span></div>
+<input id="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="ここに入力">
+</div>
+<div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="go" id="start">スタート</button><button type="button" class="sub2" id="stop">やめる（Esc）</button></div>
+<p class="note">日本語入力（IME）はオフ（英数）にして打ちます。スマホは画面の枠を押してキーボードを出し、英字キーボードで打ってください（かなキーボードのひらがなも受けつけます）。</p>
+
+<h2>結果</h2>
+<div class="card">
+<div class="res">
+<div>打鍵数/分<b id="rKpm">-</b></div>
+<div>正確さ<b id="rAcc">-</b></div>
+<div>打った文<b id="rSen">-</b></div>
+<div>正しく打ったキー<b id="rOk">-</b></div>
+<div>ミス<b id="rMiss">-</b></div>
+<div>自己ベスト<b id="rBest">-</b></div>
+</div>
+<p class="note" id="rWeak"></p>
+<table><thead><tr><th>日時</th><th>お題・時間</th><th>打鍵数/分</th><th>正確さ</th></tr></thead><tbody id="hist"></tbody></table>
+<div class="row"><button type="button" class="sub2" id="copy">結果をコピー</button><button type="button" class="sub2" id="clrH">記録を消す</button></div>
+<p class="note">記録と自己ベストはこの端末の中だけに残ります（送信なし）。自己ベストはお題・時間ごと。</p>
+</div>
+
+<h2>自分のお題</h2>
+<div class="card">
+<textarea id="my" aria-label="自分のお題" placeholder="1行に1つ。&#10;表示する文,よみ（ひらがな）&#10;例）東京駅,とうきょうえき&#10;ひらがな・カタカナだけの行は、よみなしでOK&#10;英語の行はそのまま（例：Thank you.）"></textarea>
+<div class="row"><button type="button" id="useMy">このお題で練習</button><span id="myN" class="note"></span></div>
+<p class="note">漢字の入った文は「,」のあとに よみ が要ります。英字だけの行は英語として打ちます。お題もこの端末に残ります。</p>
+</div>
+
+<h2>ローマ字の打ち方（どれでも正解）</h2>
+<div class="card">
+<table><thead><tr><th>かな</th><th>打ち方</th></tr></thead><tbody>
+<tr><td>し・ち・つ</td><td>shi / si・chi / ti・tsu / tu</td></tr>
+<tr><td>ふ・じ</td><td>fu / hu・ji / zi</td></tr>
+<tr><td>しゃ・ちゃ・じゃ</td><td>sha / sya・cha / tya / cya・ja / jya / zya</td></tr>
+<tr><td>ん</td><td>n（次が子音のとき）・nn・xn</td></tr>
+<tr><td>小さい っ</td><td>次の子音を2回（kka・tta・cchi / tchi）・ltu / xtu だけでも</td></tr>
+<tr><td>小さい ぁぃぅぇぉ・ゃゅょ</td><td>la / xa など・lya / xya など（き＋ゃ を ki lya でも）</td></tr>
+<tr><td>ティ・ファ・ウィ・ヴ</td><td>thi・fa・wi・vu</td></tr>
+<tr><td>ー 、 。</td><td>- , .</td></tr>
+</tbody></table>
+</div>
+
+<h2>よくある質問</h2>
+<div class="card faq"><dl>
+<dt>「し」は shi と si のどちらで打てばいい？</dt><dd>どちらでも正解です。chi/ti、tsu/tu、fu/hu、ん の n/nn、っ の kka/ltuka なども自動で受けつけ、お手本の表示も打った文字に合わせて変わります。</dd>
+<dt>打鍵数/分とは？</dt><dd>1分あたりに正しく打てたキーの数です。ミスしたキーは入れず、正確さ（正しく打てたキー÷打ったキー全部）として別に出します。</dd>
+<dt>「ん」がうまく打てない</dt><dd>次の文字があ行・な行・や行のときと文の最後は nn と2回打ちます。それ以外（かんじ など）は n 1回でも nn でも進みます。</dd>
+<dt>速くなるコツは？</dt><dd>まずは正確さ95％以上を目安に、キーボードを見ずに打つ練習を。苦手なキーが結果に出るので、その文字の多いお題を「自分のお題」に入れて練習するのも手です。</dd>
+<dt>どこかに送られる？</dt><dd>打った内容・記録・自分のお題はこの端末の中だけで、送信はしません。</dd>
+</dl></div>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/romaji/?utm_source=typing&amp;utm_medium=site&amp;utm_campaign=romaji">ローマ字変換</a><a href="https://mirai-type-lab.github.io/anki/?utm_source=typing&amp;utm_medium=site&amp;utm_campaign=anki">暗記カード</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=typing&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=typing&amp;utm_medium=site&amp;utm_campaign=timer">タイマー</a><a href="https://mirai-type-lab.github.io/henkan/?utm_source=typing&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/news/?utm_source=typing&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／打った内容と記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var R=(function(){
+var T={};
+function add(k,v){T[k]=v.split(' ')}
+var base={
+'あ':'a','い':'i yi','う':'u wu whu','え':'e','お':'o',
+'か':'ka ca','き':'ki','く':'ku cu qu','け':'ke','こ':'ko co',
+'さ':'sa','し':'shi si ci','す':'su','せ':'se ce','そ':'so',
+'た':'ta','ち':'chi ti','つ':'tsu tu','て':'te','と':'to',
+'な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no',
+'は':'ha','ひ':'hi','ふ':'fu hu','へ':'he','ほ':'ho',
+'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo',
+'や':'ya','ゆ':'yu','よ':'yo',
+'ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro',
+'わ':'wa','を':'wo','ゐ':'wyi','ゑ':'wye',
+'が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go',
+'ざ':'za','じ':'ji zi','ず':'zu','ぜ':'ze','ぞ':'zo',
+'だ':'da','ぢ':'di','づ':'du','で':'de','ど':'do',
+'ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo',
+'ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','ゔ':'vu',
+'ぁ':'la xa','ぃ':'li xi','ぅ':'lu xu','ぇ':'le xe','ぉ':'lo xo',
+'ゃ':'lya xya','ゅ':'lyu xyu','ょ':'lyo xyo','ゎ':'lwa xwa','っ':'ltu xtu ltsu',
+'ー':'-','、':',','。':'.','，':',','．':'.','！':'!','？':'?','・':'/','「':'[','」':']','〜':'~','　':' ',' ':' '
+};
+for(var k in base)add(k,base[k]);
+var yo={'き':'ky','ぎ':'gy','し':'sh sy','じ':'j jy zy','ち':'ch ty cy','ぢ':'dy','に':'ny','ひ':'hy','び':'by','ぴ':'py','み':'my','り':'ry'};
+var sm={'ゃ':'a','ゅ':'u','ょ':'o'};
+for(var c in yo)for(var s in sm){add(c+s,yo[c].split(' ').map(function(p){return p+sm[s]}).join(' '))}
+// し+ぇ ち+ぇ じ+ぇ etc
+add('しぇ','she sye');add('ちぇ','che tye cye');add('じぇ','je zye jye');
+add('てぃ','thi');add('でぃ','dhi');add('とぅ','twu');add('どぅ','dwu');add('でゅ','dhu');
+add('ふぁ','fa fwa');add('ふぃ','fi fwi fyi');add('ふぇ','fe fwe fye');add('ふぉ','fo fwo');add('ふゅ','fyu');
+add('うぃ','wi whi');add('うぇ','we whe');add('うぉ','who');
+add('ゔぁ','va');add('ゔぃ','vi');add('ゔぇ','ve');add('ゔぉ','vo');
+add('つぁ','tsa');add('いぇ','ye');add('くぁ','qa kwa');
+var V='aiueon';
+function hira(s){return s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-96)})}
+// candidates at position i of kana string s: [{r:romaji,n:consumed}]
+function cands(s,i){
+  var out=[],c=s[i];if(c===undefined)return out;
+  if(c==='ん'){
+    var nx=s[i+1];
+    var vowelish=!nx||/[あいうえおなにぬねのやゆよん]/.test(nx);
+    if(!vowelish)out.push({r:'n',n:1});
+    out.push({r:'nn',n:1},{r:'xn',n:1},{r:"n'",n:1});
+    return out;
+  }
+  if(c==='っ'&&s[i+1]&&s[i+1]!=='っ'){
+    var nxt=cands(s,i+1);
+    nxt.forEach(function(o){var f=o.r[0];if(V.indexOf(f)<0&&/[a-z]/.test(f)){out.push({r:f+o.r,n:1+o.n});if(o.r.slice(0,2)==='ch')out.push({r:'t'+o.r,n:1+o.n})}});
+  }
+  if(s[i+1]&&T[c+s[i+1]])T[c+s[i+1]].forEach(function(r){out.push({r:r,n:2})});
+  if(T[c])T[c].forEach(function(r){out.push({r:r,n:1})});
+  else out.push({r:c.toLowerCase(),n:1});
+  return out;
+}
+// default romaji for the rest from i
+function guide(s,i){var o='';while(i<s.length){var c=cands(s,i);var b=c[0];o+=b.r;i+=b.n}return o}
+function Typer(s){this.s=hira(s);this.i=0;this.buf='';this.done='';}
+Typer.prototype.key=function(ch){
+  var s=this.s;if(this.i>=s.length)return false;
+  // direct kana input
+  if(/[ぁ-ゖー]/.test(ch)&&this.buf===''){if(s[this.i]===ch){this.done+=ch;this.i++;return true}return false}
+  var cs=cands(s,this.i),nb=this.buf+ch;
+  var m=cs.filter(function(o){return o.r.indexOf(nb)===0});
+  if(m.length){
+    this.buf=nb;
+    var ex=m.filter(function(o){return o.r===nb}),lg=m.some(function(o){return o.r.length>nb.length});
+    if(ex.length&&!lg){this.done+=nb;this.i+=ex[0].n;this.buf=''}
+    return true;
+  }
+  if(this.buf){var ex2=cs.filter(function(o){return o.r===this.buf},this);
+    if(ex2.length){this.done+=this.buf;this.i+=ex2[0].n;this.buf='';return this.key(ch)}}
+  return false;
+};
+Typer.prototype.finished=function(){
+  if(this.i>=this.s.length)return true;
+  // pending exact at end (e.g. trailing ん "nn" is required, so n alone isn't exact)
+  return false;
+};
+Typer.prototype.rest=function(){
+  var s=this.s,i=this.i,cs=cands(s,i),b=this.buf,cur='',n=0;
+  if(i>=s.length)return '';
+  var pick=cs.filter(function(o){return o.r.indexOf(b)===0})[0]||cs[0];
+  cur=pick.r.slice(b.length);n=pick.n;
+  return cur+guide(s,i+n);
+};
+Typer.prototype.expect=function(){var r=this.rest();return r[0]||''};
+return {Typer:Typer,cands:cands,guide:guide,hira:hira,T:T};
+})();
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY='mirai-typing-v1';
+var BUN=['おはようございます|おはようございます','今日はいい天気ですね|きょうはいいてんきですね','駅まで歩いて十分です|えきまであるいてじゅっぷんです','明日は雨が降るらしい|あしたはあめがふるらしい','冷蔵庫に牛乳がある|れいぞうこにぎゅうにゅうがある','週末は映画を見に行こう|しゅうまつはえいがをみにいこう','電車が五分おくれています|でんしゃがごふんおくれています','お弁当を作って出かける|おべんとうをつくってでかける','図書館で本を借りた|としょかんでほんをかりた','宿題はもう終わりましたか|しゅくだいはもうおわりましたか','自転車で坂道をのぼる|じてんしゃでさかみちをのぼる','ありがとうございました|ありがとうございました','少しずつ速く打てるようになる|すこしずつはやくうてるようになる','コンビニでおにぎりを買う|こんびにでおにぎりをかう','キーボードを見ないで打つ|きーぼーどをみないでうつ','メールの返信を忘れていた|めーるのへんしんをわすれていた','会議は三時からです|かいぎはさんじからです','晩ごはんはカレーにしよう|ばんごはんはかれーにしよう','新しい靴で散歩に出る|あたらしいくつでさんぽにでる','窓を開けて空気を入れかえる|まどをあけてくうきをいれかえる','お茶を一杯いかがですか|おちゃをいっぱいいかがですか','朝ごはんにパンを焼く|あさごはんにぱんをやく','写真をスマホで撮った|しゃしんをすまほでとった','チケットは売り切れでした|ちけっとはうりきれでした','ゆっくり深呼吸をする|ゆっくりしんこきゅうをする','来週の予定を確認する|らいしゅうのよていをかくにんする','パソコンの電源を入れる|ぱそこんのでんげんをいれる','資料をメールで送ります|しりょうをめーるでおくります','よろしくお願いします|よろしくおねがいします','ちょっと待ってください|ちょっとまってください'];
+var KOTO=['急がば回れ|いそがばまわれ','猿も木から落ちる|さるもきからおちる','石の上にも三年|いしのうえにもさんねん','塵も積もれば山となる|ちりもつもればやまとなる','七転び八起き|ななころびやおき','早起きは三文の徳|はやおきはさんもんのとく','花より団子|はなよりだんご','笑う門には福来る|わらうかどにはふくきたる','継続は力なり|けいぞくはちからなり','百聞は一見にしかず|ひゃくぶんはいっけんにしかず','善は急げ|ぜんはいそげ','千里の道も一歩から|せんりのみちもいっぽから','雨降って地固まる|あめふってじかたまる','案ずるより産むが易し|あんずるよりうむがやすし','時は金なり|ときはかねなり','好きこそものの上手なれ|すきこそもののじょうずなれ'];
+var TAN=['りんご|りんご','東京|とうきょう','北海道|ほっかいどう','自動販売機|じどうはんばいき','新幹線|しんかんせん','誕生日|たんじょうび','洗濯機|せんたくき','運動会|うんどうかい','動物園|どうぶつえん','消しゴム|けしごむ','歯みがき|はみがき','卒業式|そつぎょうしき','宇宙飛行士|うちゅうひこうし','掃除機|そうじき','天気予報|てんきよほう','手紙|てがみ','ジャンケン|じゃんけん','ティッシュ|てぃっしゅ','ファミリー|ふぁみりー','チョコレート|ちょこれーと','冷凍みかん|れいとうみかん','観覧車|かんらんしゃ','郵便局|ゆうびんきょく','美術館|びじゅつかん'];
+var EN=['Thank you very much.','See you tomorrow.','Practice makes perfect.','I like to read books.','The weather is nice today.','How are you doing?','Let me check my schedule.','Please send me the file.','Time flies like an arrow.','Where is the station?','keyboard','computer','typing','morning','library','window','umbrella','breakfast','The quick brown fox jumps over the lazy dog.','Have a nice weekend!'];
+var st={on:false,items:[],t:null,ok:0,miss:0,sen:0,t0:0,limit:60,goal:0,kind:'mix',len:'60',timer:0,weak:{},last:null};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var r=new Uint32Array(1);crypto.getRandomValues(r);var j=r[0]%(i+1);var x=a[i];a[i]=a[j];a[j]=x}return a}
+function parseLine(l){l=l.trim();if(!l)return null;var m=l.split(/[,，|｜\t]/);var d=m[0].trim(),y=(m[1]||'').trim();
+  if(!y){if(/^[\x20-\x7e]+$/.test(d))return {d:d,en:true};var h=R.hira(d);if(/^[ぁ-ゖーー、。，．！？・「」〜　 !?,.\-0-9a-zA-Z]+$/.test(h))return {d:d,y:h};return null}
+  return {d:d,y:R.hira(y)}}
+function myItems(){return $('my').value.split(/\n/).map(parseLine).filter(Boolean)}
+function pool(k){
+  function j(a){return a.map(function(x){var p=x.split('|');return {d:p[0],y:p[1]}})}
+  if(k==='bun')return j(BUN);if(k==='koto')return j(KOTO);if(k==='tan')return j(TAN);
+  if(k==='en')return EN.map(function(x){return {d:x,en:true}});
+  if(k==='my')return myItems();
+  return j(BUN).concat(j(KOTO),j(TAN));
+}
+function ETyper(s){this.s=s;this.i=0;this.done=''}
+ETyper.prototype.key=function(c){if(this.s[this.i]===c){this.i++;this.done+=c;return true}return false};
+ETyper.prototype.finished=function(){return this.i>=this.s.length};
+ETyper.prototype.rest=function(){return this.s.slice(this.i)};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){
+  var t=st.t;if(!t)return;
+  var typed=t.en?t.done:(t.done+t.buf),rest=t.rest();
+  $('roma').innerHTML='<span class="ok">'+esc(typed)+'</span><span class="rest"><span class="cur">'+esc(rest.slice(0,1))+'</span>'+esc(rest.slice(1))+'</span>';
+  if(!t.en){var y=t.s;$('kana').innerHTML='<span style="color:#adb5bd">'+esc(y.slice(0,t.i))+'</span>'+esc(y.slice(t.i))}
+  $('nOk').textContent=st.ok;$('nMiss').textContent=st.miss;$('nSen').textContent=st.sen;
+}
+function next(){
+  if(!st.items.length)st.items=shuffle(pool(st.kind));
+  var it=st.items.shift();st.cur=it;
+  if(it.en){st.t=new ETyper(it.d);st.t.en=true;$('kana').textContent=''}
+  else{st.t=new R.Typer(it.y)}
+  $('disp').textContent=it.d;draw();
+}
+var actx=null;function beep(){if(!$('snd').checked)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=220;g.gain.value=.08;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.08)}catch(e){}}
+function press(c){
+  if(!st.on)return;
+  var t=st.t,exp=t.en?t.rest()[0]:t.rest()[0];
+  if(t.key(c)){st.ok++;$('stage').classList.remove('miss');$('msg').textContent='';
+    if(t.finished()){st.sen++;if(st.goal&&st.sen>=st.goal){draw();return finish()}next();return}
+  }else{st.miss++;if(exp){var k=exp.toLowerCase();st.weak[k]=(st.weak[k]||0)+1}$('stage').classList.add('miss');beep()}
+  draw();
+}
+function tick(){
+  var el=(performance.now()-st.t0)/1000;
+  if(st.goal){$('tLeft').textContent=Math.floor(el)+'秒'}
+  else{var l=Math.max(0,st.limit-el);$('tLeft').textContent=Math.ceil(l)+'秒';if(l<=0)return finish()}
+}
+function start(){
+  stop(true);st.kind=$('kind').value;st.len=$('len').value;
+  if(st.kind==='my'&&!myItems().length){$('msg').textContent='自分のお題が空です（下の「自分のお題」に入れてください）';return}
+  st.items=[];st.ok=0;st.miss=0;st.sen=0;st.weak={};
+  st.goal=st.len==='s10'?10:0;st.limit=st.goal?0:+st.len;
+  st.on=true;st.t0=performance.now();next();tick();st.timer=setInterval(tick,200);
+  $('msg').textContent='';$('inp').value='';$('inp').focus();
+}
+function stop(silent){if(st.timer)clearInterval(st.timer);st.timer=0;var was=st.on;st.on=false;$('stage').classList.remove('miss');if(!silent&&was){$('disp').textContent='やめました。スタートでもう一度';}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+var KN={mix:'ミックス',bun:'ふだんの文',koto:'ことわざ',tan:'単語',en:'英語',my:'自分のお題'},LN={'30':'30秒','60':'1分','120':'2分','s10':'10文'};
+function finish(){
+  var el=Math.max(1,(performance.now()-st.t0)/1000);if(!st.goal)el=Math.min(el,st.limit);
+  stop(true);
+  var kpm=Math.round(st.ok/el*60),tot=st.ok+st.miss,acc=tot?Math.round(st.ok/tot*1000)/10:0;
+  var d=load(),bk=st.kind+'_'+st.len;d.best=d.best||{};d.hist=d.hist||[];
+  var nb=st.ok>0&&(!d.best[bk]||kpm>d.best[bk]);if(nb)d.best[bk]=kpm;
+  var now=new Date(),ds=(now.getMonth()+1)+'/'+now.getDate()+' '+now.getHours()+':'+(now.getMinutes()<10?'0':'')+now.getMinutes();
+  if(st.ok>0){d.hist.unshift([ds,KN[st.kind]+'・'+LN[st.len],kpm,acc]);d.hist=d.hist.slice(0,30)}
+  save(d);
+  $('rKpm').textContent=kpm;$('rAcc').textContent=acc+'%';$('rSen').textContent=st.sen;$('rOk').textContent=st.ok;$('rMiss').textContent=st.miss;
+  $('rBest').textContent=(d.best[bk]||'-')+(nb?'（更新！）':'');
+  var w=Object.keys(st.weak).sort(function(a,b){return st.weak[b]-st.weak[a]}).slice(0,5);
+  $('rWeak').textContent=w.length?('ミスの多かったキー：'+w.map(function(k){return (k===' '?'スペース':k)+'（'+st.weak[k]+'回）'}).join('、')):'ミスなし！';
+  st.last='タイピング練習（'+KN[st.kind]+'・'+LN[st.len]+'）打鍵数/分 '+kpm+'・正確さ '+acc+'%・'+st.sen+'文';
+  $('disp').textContent='おわり！ 打鍵数/分 '+kpm+'・正確さ '+acc+'%';$('kana').textContent='スペースでもう一度';$('roma').textContent='';
+  hist();
+}
+function hist(){var d=load(),h='';(d.hist||[]).forEach(function(r){h+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+r[2]+'</td><td>'+r[3]+'%</td></tr>'});$('hist').innerHTML=h||'<tr><td colspan="4">まだ記録はありません</td></tr>'}
+// input
+var inp=$('inp'),comp=false;
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  var tag=(e.target.tagName||'').toLowerCase();
+  if(e.target!==inp&&(tag==='textarea'||tag==='select'||(tag==='input'&&e.target.type!=='checkbox')))return;
+  if(e.key==='Escape'){if(st.on){stop();e.preventDefault()}return}
+  if(!st.on){if(e.key===' '||e.key==='Enter'){if(tag==='button'||tag==='input'&&e.target.type==='checkbox')return;e.preventDefault();start()}return}
+  if(e.key==='Process'||e.isComposing){$('msg').textContent='日本語入力がオンです。英数（半角）にしてください';return}
+  if(e.key.length===1){e.preventDefault();press(e.key)}
+});
+inp.addEventListener('compositionstart',function(){comp=true});
+inp.addEventListener('compositionend',function(e){comp=false;var s=e.data||'';inp.value='';for(var c of s)press(c)});
+inp.addEventListener('input',function(){if(comp)return;var s=inp.value;inp.value='';for(var c of s)press(c)});
+$('stage').addEventListener('click',function(){inp.focus()});
+$('start').addEventListener('click',start);
+$('stop').addEventListener('click',function(){stop()});
+$('guideOn').addEventListener('change',function(){$('roma').classList.toggle('hide',!this.checked);var d=load();d.g=this.checked;save(d)});
+$('copy').addEventListener('click',function(){if(!st.last)return;var s=st.last+' https://mirai-type-lab.github.io/typing/';try{navigator.clipboard.writeText(s);this.textContent='コピーしました'}catch(e){}});
+$('clrH').addEventListener('click',function(){var d=load();d.hist=[];d.best={};save(d);hist();$('rBest').textContent='-'});
+function myCount(){var n=myItems().length,l=$('my').value.split(/\n/).filter(function(x){return x.trim()}).length;$('myN').textContent=n+'行使えます'+(l>n?'（'+(l-n)+'行は漢字によみが無いので使いません）':'')}
+$('my').addEventListener('input',function(){myCount();var d=load();d.my=$('my').value;save(d)});
+$('useMy').addEventListener('click',function(){$('kind').value='my';start()});
+(function(){var d=load();if(d.my)$('my').value=d.my;if(d.g===false){$('guideOn').checked=false;$('roma').classList.add('hide')}myCount();hist()})();
+window.__typing={R:R,press:press,st:st,parseLine:parseLine,BUN:BUN,KOTO:KOTO,TAN:TAN,EN:EN};
+})();
+</script>
+</body>
+</html>

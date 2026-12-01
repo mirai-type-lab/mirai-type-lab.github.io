@@ -134,3 +134,4 @@ https://mirai-type-lab.github.io/tokuten/
 https://mirai-type-lab.github.io/graph/
 https://mirai-type-lab.github.io/anki/
 https://mirai-type-lab.github.io/suimin/
+https://mirai-type-lab.github.io/typing/
