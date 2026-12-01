@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>縦書き変換｜文章を貼るだけで縦書きテキストに・SNSにコピー・画像で保存</title>
+<meta name="description" content="無料の縦書き変換（縦書きメーカー）。横書きの文章を貼るだけで、X・Instagram・LINEにそのまま貼れる縦書きのテキストに。1列の文字数、右から・左から、のばし棒や句読点を縦向きに、英数字は全角に。PNG画像で保存、縦書き→横書きにも戻せる。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tategaki/">
+<meta property="og:title" content="縦書き変換">
+<meta property="og:description" content="文章を貼るだけで縦書きのテキストと画像に。SNSにそのまま貼れる。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tategaki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"縦書き変換","url":"https://mirai-type-lab.github.io/tategaki/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"縦書きにした文がずれて見えるのはなぜ？","acceptedAnswer":{"@type":"Answer","text":"縦書きのテキストは、全角の文字が同じ幅で並ぶことを前提に、行ごとに文字を並べて作っています。半角の英数字や、幅のちがう文字（絵文字など）がまざると、アプリやフォントによって列がずれます。「英数字・記号を全角に」をオンにすると、ずれにくくなります。"}},{"@type":"Question","name":"のばし棒（ー）や句読点はどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"「記号を縦向きに」をオンにすると、ーは｜に、、。は縦書き用の字形に、かっこ「」（）は縦向きのかっこに置きかえます。縦書き用の字形が出ない機種では、オフにしてください。画像で保存するときは、元の字を回して描きます。"}},{"@type":"Question","name":"入れた文章はどこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。変換も画像づくりも、このページの中（あなたのブラウザ）だけで行います。保存もしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row label{font-size:13px}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=checkbox],input[type=radio]{padding:0}
+textarea{width:100%;font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;min-height:120px}
+#out{min-height:200px;font-family:"MS Gothic","Osaka-Mono","Noto Sans Mono CJK JP","Noto Sans JP",monospace;line-height:1.35;white-space:pre;overflow-x:auto}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+#cvbox{overflow-x:auto;text-align:center}
+#cv{max-width:100%;height:auto;border:1px solid #e3e7ef;border-radius:8px;background:#fff}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>縦書き変換</h1>
+<p class="sub">横書きの文章を貼るだけで、SNSやメモにそのまま貼れる縦書きのテキストと画像に。入れた文章は送信・保存しません</p>
+<div class="card">
+<textarea id="in" aria-label="横書きの文章">今日もいちにち
+おつかれさまでした。
+ゆっくり休もう！</textarea>
+<div class="row"><label>1列の文字数 <select id="n"><option value="0">いちばん長い行に合わせる</option></select></label></div>
+<div class="row"><label><input type="radio" name="dir" value="r" checked> 右の列から読む（ふつう）</label><label><input type="radio" name="dir" value="l"> 左の列から</label></div>
+<div class="row"><label>列のあいだ <select id="sep"><option value="">なし</option><option value="　">全角スペース</option><option value="｜">｜（線）</option></select></label></div>
+<div class="row"><label><input type="checkbox" id="zen" checked> 英数字・記号を全角に</label><label><input type="checkbox" id="vk" checked> 記号を縦向きに（ー→｜・、。・かっこ）</label></div>
+</div>
+<h2>縦書きのテキスト</h2>
+<div class="card">
+<div id="out" aria-live="polite"></div>
+<div class="btns"><button id="cp">コピー</button><button class="s" id="rev">縦書き→横書きに戻す</button></div>
+<p class="note" id="info"></p>
+<p class="err" id="er"></p>
+</div>
+<h2>画像で保存</h2>
+<div class="card">
+<div class="row"><label>文字の色 <input type="color" id="fg" value="#222222"></label><label>背景 <input type="color" id="bg" value="#ffffff"></label><label>字体 <select id="ff"><option value="serif">明朝体</option><option value="sans-serif">ゴシック体</option></select></label></div>
+<div id="cvbox"><canvas id="cv" width="10" height="10" aria-label="縦書きの画像"></canvas></div>
+<div class="btns"><button id="dl">PNGで保存</button></div>
+<p class="note">画像は本物の縦書き（のばし棒やかっこを回して、、。を右上に寄せて）で描きます。文字化けやずれが気になるときは画像が確実です。</p>
+</div>
+<h2>こんな時に</h2>
+<div class="card tw"><table>
+<tr><td>X・Instagram・LINE</td><td>テキストをコピーして投稿やプロフィールに貼る。ずれる時は画像で</td></tr>
+<tr><td>年賀状・手紙・のし</td><td>画像の明朝体で、文面の下書きや並びの確認に</td></tr>
+<tr><td>俳句・短歌・川柳</td><td>1列の文字数を17・31にすると1行で縦に並ぶ</td></tr>
+<tr><td>縦書きでもらった文</td><td>「縦書き→横書きに戻す」で読みやすい横書きに</td></tr>
+</table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>縦書きにした文がずれて見えるのはなぜ？</dt><dd>縦書きのテキストは、全角の文字が同じ幅で並ぶことを前提に、行ごとに文字を並べて作っています。半角の英数字や、幅のちがう文字（絵文字など）がまざると、アプリやフォントによって列がずれます。「英数字・記号を全角に」をオンにすると、ずれにくくなります。</dd>
+<dt>のばし棒（ー）や句読点はどうなりますか？</dt><dd>「記号を縦向きに」をオンにすると、ーは｜に、、。は縦書き用の字形に、かっこ「」（）は縦向きのかっこに置きかえます。縦書き用の字形が出ない機種では、オフにしてください。画像で保存するときは、元の字を回して描きます。</dd>
+<dt>縦書きを横書きに戻せますか？</dt><dd>このページで作った縦書きなら、下の設定（1列の文字数・読む向き・列のあいだ）を同じにして「縦書き→横書きに戻す」を押すと、横書きに戻して上の入力らんに入れます。ほかで作った縦書きは、列のあいだの設定を合わせると戻せることが多いです。</dd>
+<dt>入れた文章はどこかに送られますか？</dt><dd>送りません。変換も画像づくりも、このページの中（あなたのブラウザ）だけで行います。保存もしません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/henkan/?utm_source=tategaki&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=tategaki&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/kansuji/?utm_source=tategaki&amp;utm_medium=site&amp;utm_campaign=kansuji">漢数字変換</a><a href="https://mirai-type-lab.github.io/qr/?utm_source=tategaki&amp;utm_medium=site&amp;utm_campaign=qr">QRコード作成</a><a href="https://mirai-type-lab.github.io/?utm_source=tategaki&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／変換はこのページの中だけで行い、入れた文章は送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SP='　';
+// 縦向きの字形（Unicode の縦書き用形）
+var VK={'ー':'｜','－':'｜','−':'｜','―':'｜','‐':'｜','—':'｜','、':'︑','。':'︒','，':'︐','．':'︒','：':'︓','；':'︔','！':'︕','？':'︖','…':'︙','‥':'︰','（':'︵','）':'︶','｛':'︷','｝':'︸','〔':'︹','〕':'︺','【':'︻','】':'︼','《':'︽','》':'︾','〈':'︿','〉':'﹀','「':'﹁','」':'﹂','『':'﹃','』':'﹄','［':'﹇','］':'﹈','〜':'︴','～':'︴','＿':'︳'};
+var VKR={};for(var k in VK){if(!(VK[k] in VKR))VKR[VK[k]]=k}
+VKR['｜']='ー';VKR['︒']='。';VKR['︴']='〜';
+var ROT='ー－−―‐—…‥（）｛｝〔〕【】《》〈〉「」『』［］〜～＿＝＜＞→←';
+var SMALL='、。，．';
+for(var i=1;i<=40;i++){var o=document.createElement('option');o.value=i;o.textContent=i+'文字';$('n').appendChild(o)}
+function zen(s){return s.replace(/[!-~]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0xfee0)}).replace(/ /g,SP)}
+function opts(){return {n:+$('n').value,dir:document.querySelector('input[name=dir]:checked').value,sep:$('sep').value,zen:$('zen').checked,vk:$('vk').checked}}
+// 列（右から読む順）に分ける
+function columns(text,o,vk){
+  var lines=text.replace(/\r\n?/g,'\n').replace(/\t/g,SP).split('\n');
+  while(lines.length&&!lines[lines.length-1].trim())lines.pop();
+  var cols=[],max=0;
+  lines=lines.map(function(l){var a=Array.from(o.zen?zen(l):l);if(vk)a=a.map(function(c){return VK[c]||c});if(a.length>max)max=a.length;return a});
+  var n=o.n||Math.max(1,max);
+  lines.forEach(function(a){if(!a.length){cols.push([]);return}for(var i=0;i<a.length;i+=n)cols.push(a.slice(i,i+n))});
+  return {cols:cols,n:n};
+}
+function toTate(text,o){
+  var r=columns(text,o,o.vk),cols=r.cols,n=r.n;if(!cols.length)return '';
+  var order=o.dir==='r'?cols.slice().reverse():cols,rows=[];
+  for(var i=0;i<n;i++)rows.push(order.map(function(c){return c[i]||SP}).join(o.sep));
+  return rows.join('\n');
+}
+function toYoko(tate,o){
+  var rows=tate.replace(/\r\n?/g,'\n').split('\n').map(function(r){return Array.from(r)});
+  while(rows.length&&!rows[rows.length-1].join('').trim())rows.pop();
+  if(!rows.length)return '';
+  var step=1+Array.from(o.sep).length,w=0;rows.forEach(function(r){if(r.length>w)w=r.length});
+  var nc=Math.ceil(w/step),cols=[];
+  for(var j=0;j<nc;j++){var s='';for(var i=0;i<rows.length;i++){var c=rows[i][j*step];s+=(c==null?SP:c)}cols.push(s.replace(/[　 ]+$/,''))}
+  if(o.dir==='r')cols.reverse();
+  return cols.map(function(s){return Array.from(s).map(function(c){return VKR[c]||c}).join('')}).join('\n');
+}
+function run(){
+  var o=opts(),t=toTate($('in').value,o);$('out').textContent=t;
+  var r=columns($('in').value,o,false);
+  $('info').textContent=r.cols.length?(r.cols.length+'列 × '+r.n+'文字（文字数 '+Array.from($('in').value.replace(/\r?\n/g,'')).length+'）'):'';
+  var bad=/[\uD800-\uDFFF‍️]/.test($('in').value)||(!o.zen&&/[!-~]/.test($('in').value));
+  $('er').textContent=bad?'半角の英数字や絵文字がまざると、貼った先で列がずれることがあります（画像なら確実です）。':'';
+  draw(r);
+}
+function draw(r){
+  var cv=$('cv'),x=cv.getContext('2d'),cols=r.cols,n=r.n,S=48,pad=S,g=Math.round(S*0.5),nc=Math.max(1,cols.length);
+  var W=pad*2+nc*S+(nc-1)*g,H=pad*2+n*S;W=Math.min(W,8000);H=Math.min(H,8000);
+  cv.width=W;cv.height=H;x.fillStyle=$('bg').value;x.fillRect(0,0,W,H);x.fillStyle=$('fg').value;
+  x.font=Math.round(S*0.82)+'px '+($('ff').value==='serif'?'"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif':'"Hiragino Sans","Noto Sans JP",sans-serif');
+  x.textAlign='center';x.textBaseline='middle';
+  var rtl=document.querySelector('input[name=dir]:checked').value==='r';
+  cols.forEach(function(c,j){
+    var cxp=rtl?W-pad-j*(S+g)-S/2:pad+j*(S+g)+S/2;
+    c.forEach(function(ch,i){
+      var cy=pad+i*S+S/2;x.save();x.translate(cxp,cy);
+      if(ROT.indexOf(ch)>=0)x.rotate(Math.PI/2);
+      else if(SMALL.indexOf(ch)>=0)x.translate(S*0.3,-S*0.3);
+      else if(/[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ]/.test(ch))x.translate(S*0.08,-S*0.08);
+      x.fillText(ch===SP?'':ch,0,0);x.restore();
+    });
+  });
+}
+['in','n','sep','zen','vk','fg','bg','ff'].forEach(function(id){$(id).addEventListener('input',run);$(id).addEventListener('change',run)});
+document.querySelectorAll('input[name=dir]').forEach(function(e){e.addEventListener('change',run)});
+$('cp').onclick=function(){var t=$('out').textContent;if(!t)return;try{navigator.clipboard.writeText(t);$('cp').textContent='コピーしました';setTimeout(function(){$('cp').textContent='コピー'},1200)}catch(e){}};
+$('rev').onclick=function(){var t=prompt('縦書きのテキストを貼ってください（下の設定と同じ形のもの）',$('out').textContent);if(t==null)return;$('in').value=toYoko(t,opts());run()};
+$('dl').onclick=function(){var a=document.createElement('a');a.download='tategaki.png';a.href=$('cv').toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()};
+try{var q=new URLSearchParams(location.search).get('t');if(q&&q.trim())$('in').value=q.slice(0,2000)}catch(e){}
+run();
+window.__tategaki={toTate:toTate,toYoko:toYoko,columns:columns};
+})();
+</script>
+</body>
+</html>
