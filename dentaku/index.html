@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>関数電卓（オンライン電卓）｜式をそのまま入れて計算・％・√・sin cos tan・log</title>
+<meta name="description" content="ブラウザで使える無料の関数電卓。(1+2)×3 のような式をそのまま入れて計算、200+10%＝220の％計算、√・累乗・sin・cos・tan（度・ラジアン）・log・ln・階乗、履歴、税込・税抜ボタン。0.1+0.2も0.3と正しく表示。キーボード・全角OK、送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/dentaku/">
+<meta property="og:title" content="関数電卓（オンライン電卓）">
+<meta property="og:description" content="式をそのまま入れて計算。％・√・sin cos tan・log・履歴つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/dentaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "関数電卓（オンライン電卓）", "url": "https://mirai-type-lab.github.io/dentaku/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "200+10%はいくつになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "このページでは、ふつうの電卓と同じく「200+10%」は200の10％を足して220、「200-10%」は180になります。「10%」だけなら0.1、「50×20%」は10です。"}}, {"@type": "Question", "name": "0.1+0.2が0.30000000000000004にならないのは？", "acceptedAnswer": {"@type": "Answer", "text": "コンピュータの小数は2進数のため、そのままだと0.1+0.2が0.30000000000000004のようになります。このページは答えを有効数字15けたで丸めて表示するので0.3と出ます。"}}, {"@type": "Question", "name": "sin・cos・tanは度とラジアンのどちらで計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "はじめは「度」です。上の「度／ラジアン」で切りかえられます。度のときsin30=0.5、tan45=1、cos90=0、tan90は「答えがありません」と表示します。"}}, {"@type": "Question", "name": "-2^2はいくつになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "数学のきまりどおり、累乗（^）を先に計算するので-2^2=-4です。(-2)^2と書くと4になります。2^3^2は右から計算して2^9=512です。"}}, {"@type": "Question", "name": "かけ算の記号を省略できますか？", "acceptedAnswer": {"@type": "Answer", "text": "2π・3(4+5)・2sin30 のように、数字のあとのかっこ・π・関数はかけ算として計算します。「x」「*」「＊」も×、「/」「÷」もわり算として読みます。全角の数字・記号もそのまま使えます。"}}, {"@type": "Question", "name": "入れた式はどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送りません。計算はこのページの中だけで行い、履歴もページを閉じると消えます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+
+.disp{background:#1d2433;color:#fff;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+#ex{width:100%;font-size:20px;background:transparent;color:#fff;border:none;border-bottom:1px solid #3a4560;border-radius:0;padding:4px 0;font-family:ui-monospace,Menlo,Consolas,monospace}
+#ex:focus{outline:none;border-bottom-color:#8fb0ff}
+#rv{font-size:32px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;word-break:break-all;min-height:44px}
+#rm{font-size:12px;color:#aab4c8;text-align:right;min-height:18px}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.keys button{font-size:17px;padding:11px 0;border:1px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222;touch-action:manipulation}
+.keys button.fn{background:#f3f6fb;font-size:14px}
+.keys button.o{background:#e8eefc;color:#2a5bd7;font-weight:700}
+.keys button.eq{background:#2a5bd7;color:#fff;font-weight:700}
+.keys button.c{background:#fdecea;color:#c0392b}
+.mode{display:flex;gap:6px;margin-bottom:8px;font-size:13px;align-items:center;flex-wrap:wrap}
+.mode button{font-size:13px;padding:5px 10px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;font-family:inherit}
+.mode button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7}
+#hist li{list-style:none;border-bottom:1px solid #e3e7ef;padding:4px 0;font-size:14px;cursor:pointer;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+#hist li b{float:right;margin-left:8px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>関数電卓</h1>
+<p class="sub">式をそのまま入れて計算。％・√・累乗・sin cos tan・log・階乗。キーボード・全角OK、入れた式は送信・保存しません</p>
+<div class="card">
+<div class="mode"><span>角度：</span><button id="deg" class="on">度</button><button id="rad">ラジアン</button><span style="margin-left:auto;color:#666">Enterで＝</span></div>
+<div class="disp"><input id="ex" inputmode="text" autocomplete="off" spellcheck="false" placeholder="例：(1200+800)×1.1、sin30、√2" value="">
+<div id="rv">0</div><div id="rm"></div></div>
+<div class="keys"><button class="fn" data-k="sin(">sin</button><button class="fn" data-k="cos(">cos</button><button class="fn" data-k="tan(">tan</button><button class="fn" data-k="log(">log</button><button class="fn" data-k="ln(">ln</button><button class="fn" data-k="√(">√</button><button class="fn" data-k="^2">x²</button><button class="fn" data-k="^">xʸ</button><button class="fn" data-k="π">π</button><button class="fn" data-k="e">e</button><button class="fn" data-k="(">(</button><button class="fn" data-k=")">)</button><button class="fn" data-k="%">%</button><button class="fn" data-k="!">n!</button><button class="fn" data-k="Ans">Ans</button><button class="" data-k="7">7</button><button class="" data-k="8">8</button><button class="" data-k="9">9</button><button class="c" data-k="BS">⌫</button><button class="c" data-k="AC">AC</button><button class="" data-k="4">4</button><button class="" data-k="5">5</button><button class="" data-k="6">6</button><button class="o" data-k="×">×</button><button class="o" data-k="÷">÷</button><button class="" data-k="1">1</button><button class="" data-k="2">2</button><button class="" data-k="3">3</button><button class="o" data-k="+">+</button><button class="o" data-k="-">−</button><button class="" data-k="0">0</button><button class="" data-k="00">00</button><button class="" data-k=".">.</button><button class="o" data-k="NEG">±</button><button class="eq" data-k="EQ">=</button></div>
+<div class="btns" style="margin-top:10px"><button class="s" id="t10">税込にする（×1.1）</button><button class="s" id="t8">税込（×1.08）</button><button class="s" id="b10">税抜にする（÷1.1）</button><button class="s" id="cp">答えをコピー</button></div>
+</div>
+<h2>計算の履歴</h2>
+<div class="card"><ul id="hist"><li style="cursor:default;color:#888">＝を押すとここに残ります（押すと式を入れ直せます）。ページを閉じると消えます。</li></ul></div>
+<h2>使える書き方</h2>
+<div class="card tw"><table class="kv">
+<tr><td>四則・かっこ</td><td class="v">(1+2)×3÷4　* / x も可</td></tr>
+<tr><td>パーセント</td><td class="v">200+10% → 220　50×20% → 10</td></tr>
+<tr><td>累乗・ルート</td><td class="v">2^10 → 1024　√2　cbrt(27) → 3</td></tr>
+<tr><td>三角関数</td><td class="v">sin30　cos(60)　tan45　asin(0.5)</td></tr>
+<tr><td>対数</td><td class="v">log100 → 2（底10）　ln(e) → 1　log2(8) → 3</td></tr>
+<tr><td>階乗・定数</td><td class="v">5! → 120　π　e　Ans（直前の答え）</td></tr>
+<tr><td>その他</td><td class="v">abs(-3)　exp(1)　2π → 6.2831…（×の省略）</td></tr>
+</table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>200+10%はいくつになりますか？</dt><dd>このページでは、ふつうの電卓と同じく「200+10%」は200の10％を足して220、「200-10%」は180になります。「10%」だけなら0.1、「50×20%」は10です。</dd><dt>0.1+0.2が0.30000000000000004にならないのは？</dt><dd>コンピュータの小数は2進数のため、そのままだと0.1+0.2が0.30000000000000004のようになります。このページは答えを有効数字15けたで丸めて表示するので0.3と出ます。</dd><dt>sin・cos・tanは度とラジアンのどちらで計算しますか？</dt><dd>はじめは「度」です。上の「度／ラジアン」で切りかえられます。度のときsin30=0.5、tan45=1、cos90=0、tan90は「答えがありません」と表示します。</dd><dt>-2^2はいくつになりますか？</dt><dd>数学のきまりどおり、累乗（^）を先に計算するので-2^2=-4です。(-2)^2と書くと4になります。2^3^2は右から計算して2^9=512です。</dd><dt>かけ算の記号を省略できますか？</dt><dd>2π・3(4+5)・2sin30 のように、数字のあとのかっこ・π・関数はかけ算として計算します。「x」「*」「＊」も×、「/」「÷」もわり算として読みます。全角の数字・記号もそのまま使えます。</dd><dt>入れた式はどこかに送られますか？</dt><dd>送りません。計算はこのページの中だけで行い、履歴もページを閉じると消えます。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=dentaku&amp;utm_medium=site&amp;utm_campaign=zeikomi">消費税計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=dentaku&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/ruto/?utm_source=dentaku&amp;utm_medium=site&amp;utm_campaign=ruto">ルート計算</a><a href="https://mirai-type-lab.github.io/sankaku/?utm_source=dentaku&amp;utm_medium=site&amp;utm_campaign=sankaku">三角形の計算</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=dentaku&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a><a href="https://mirai-type-lab.github.io/hasu/?utm_source=dentaku&amp;utm_medium=site&amp;utm_campaign=hasu">四捨五入</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた式はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+// 関数電卓：式を読んで計算（eval を使わない）
+var CALC=(function(){
+function norm(s){
+  s=s.replace(/[！-～]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});
+  s=s.replace(/(^|[^a-zA-Z])[xX](?![a-zA-Z])/g,'$1*').replace(/[×*＊]/g,'*').replace(/[÷／]/g,'/').replace(/[−ー–—]/g,'-').replace(/＋/g,'+').replace(/　/g,' ')
+     .replace(/π|pi/gi,'π').replace(/√/g,'√').replace(/,/g,'').replace(/[（]/g,'(').replace(/[）]/g,')').replace(/\*\*/g,'^');
+  return s;
+}
+var FN={sin:1,cos:1,tan:1,asin:1,acos:1,atan:1,log:1,ln:1,log2:1,sqrt:1,cbrt:1,abs:1,exp:1};
+function lex(s){
+  var t=[],i=0,m;
+  while(i<s.length){
+    var c=s[i];
+    if(c===' '){i++;continue}
+    if(m=/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i))){t.push({k:'n',v:parseFloat(m[0])});i+=m[0].length;continue}
+    if(m=/^(asin|acos|atan|sin|cos|tan|log2|log|ln|sqrt|cbrt|abs|exp|ans)/i.exec(s.slice(i))){var w=m[0].toLowerCase();t.push(w==='ans'?{k:'c',v:'ans'}:{k:'f',v:w});i+=w.length;continue}
+    if(c==='π'){t.push({k:'c',v:'pi'});i++;continue}
+    if(c==='e'){t.push({k:'c',v:'e'});i++;continue}
+    if(c==='√'){t.push({k:'f',v:'sqrt'});i++;continue}
+    if('+-*/^()%!'.indexOf(c)>=0){t.push({k:c});i++;continue}
+    throw '読めない文字「'+c+'」があります';
+  }
+  return t;
+}
+function fact(n){
+  if(n<0||Math.floor(n)!==n)throw '階乗(!)は0以上の整数だけです';
+  if(n>170)return Infinity;
+  var r=1;for(var i=2;i<=n;i++)r*=i;return r;
+}
+function snap(x){return Math.abs(x)<1e-13?0:x}
+function evaluate(src,opt){
+  opt=opt||{};var deg=opt.deg!==false,ans=opt.ans||0;
+  var T=lex(norm(src)),p=0;
+  if(!T.length)throw '式を入れてください';
+  function pk(){return T[p]}
+  function nx(){return T[p++]}
+  function expect(k){if(!T[p]||T[p].k!==k)throw (k===')'?'かっこ「)」が足りません':'式がとちゅうで終わっています');p++}
+  function toR(x){return deg?x*Math.PI/180:x}
+  function frR(x){return deg?x*180/Math.PI:x}
+  function trig(f,x){
+    if(f==='sin'||f==='cos'||f==='tan'){
+      if(deg){
+        var a=((x%360)+360)%360;
+        if(f==='tan'&&(a===90||a===270))throw 'tan'+x+'° は答えがありません';
+        var ex={sin:{0:0,30:.5,90:1,150:.5,180:0,210:-.5,270:-1,330:-.5},cos:{0:1,60:.5,90:0,120:-.5,180:-1,240:-.5,270:0,300:.5},tan:{0:0,45:1,135:-1,180:0,225:1,315:-1}}[f];
+        if(a in ex)return ex[a];
+      }
+      return snap(Math[f](toR(x)));
+    }
+    if(f==='asin'||f==='acos'){if(x<-1||x>1)throw f+' は -1〜1 の数だけです';return frR(Math[f](x))}
+    if(f==='atan')return frR(Math.atan(x));
+  }
+  function call(f,x){
+    switch(f){
+      case 'log':if(x<=0)throw 'log は0より大きい数だけです';var l=Math.log10(x);return Math.abs(l-Math.round(l))<1e-14?Math.round(l):l;
+      case 'ln':if(x<=0)throw 'ln は0より大きい数だけです';return Math.log(x);
+      case 'log2':if(x<=0)throw 'log2 は0より大きい数だけです';var l2=Math.log2(x);return Math.abs(l2-Math.round(l2))<1e-14?Math.round(l2):l2;
+      case 'sqrt':if(x<0)throw 'マイナスの数のルートは実数になりません';return Math.sqrt(x);
+      case 'cbrt':return Math.cbrt(x);
+      case 'abs':return Math.abs(x);
+      case 'exp':return Math.exp(x);
+      default:return trig(f,x);
+    }
+  }
+  // add := mul (('+'|'-') mul)*   ※ a+b% は a×(1+b/100)
+  function add(){
+    var v=mul().v;
+    while(pk()&&(pk().k==='+'||pk().k==='-')){
+      var o=nx().k,r=mul();
+      var w=r.pct?v*r.v:r.v;
+      v=o==='+'?v+w:v-w;
+    }
+    return v;
+  }
+  function startsAtom(t){return t&&(t.k==='n'||t.k==='c'||t.k==='f'||t.k==='(')}
+  function mul(){
+    var a=una(),v=a.v,pct=a.pct,cnt=0;
+    while(pk()&&(pk().k==='*'||pk().k==='/'||startsAtom(pk()))){
+      var o=pk().k==='*'||pk().k==='/'?nx().k:'*';
+      var r=una();
+      if(o==='/'){if(r.v===0)throw '0でわることはできません';v=v/r.v}else v=v*r.v;
+      cnt++;
+    }
+    return {v:v,pct:cnt===0&&pct};
+  }
+  function una(){
+    if(pk()&&pk().k==='-'){nx();var r=una();return {v:-r.v,pct:r.pct}}
+    if(pk()&&pk().k==='+'){nx();return una()}
+    return pw();
+  }
+  function pw(){
+    var b=post();
+    if(pk()&&pk().k==='^'){nx();var e=una();
+      var v=Math.pow(b.v,e.v);
+      if(isNaN(v))throw 'マイナスの数の小数乗は実数になりません';
+      return {v:v,pct:false};}
+    return b;
+  }
+  function post(){
+    var v=atom(),pct=false;
+    while(pk()&&(pk().k==='!'||pk().k==='%')){
+      if(nx().k==='!')v=fact(v);else{v=v/100;pct=true}
+    }
+    return {v:v,pct:pct};
+  }
+  function atom(){
+    var t=nx();
+    if(!t)throw '式がとちゅうで終わっています';
+    if(t.k==='n')return t.v;
+    if(t.k==='c')return t.v==='pi'?Math.PI:t.v==='e'?Math.E:ans;
+    if(t.k==='('){var v=add();if(pk()&&pk().k===')')p++;else if(p<T.length)throw 'かっこ「)」が足りません';return v}
+    if(t.k==='f'){
+      var x;
+      if(pk()&&pk().k==='('){p++;x=add();if(pk()&&pk().k===')')p++;else if(p<T.length)throw 'かっこ「)」が足りません'}
+      else if(pk()&&pk().k==='-'){p++;x=-post().v}else x=post().v; // sin30・√2、sin30^2 は (sin30)^2
+      return call(t.v,x);
+    }
+    if(t.k===')')throw '「)」が多すぎます';
+    throw '「'+t.k+'」の前に数がありません';
+  }
+  var v=add();
+  if(p<T.length)throw (T[p].k===')'?'「)」が多すぎます':'式の書き方をご確認ください');
+  if(!isFinite(v))throw (isNaN(v)?'答えがありません':'大きすぎて計算できません');
+  return v;
+}
+function clean(v){if(v===0)return 0;return parseFloat(v.toPrecision(15))}
+function fmt(v){
+  v=clean(v);
+  var a=Math.abs(v);
+  if(a!==0&&(a>=1e21||a<1e-9)){return v.toExponential(12).replace(/\.?0+e/,'e').replace('e+','×10^').replace('e-','×10^-')}
+  var s=String(v);
+  if(/e/.test(s))s=v.toFixed(20).replace(/\.?0+$/,'');
+  var m=s.split('.');m[0]=m[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return m.join('.');
+}
+return {evaluate:evaluate,fmt:fmt,clean:clean,norm:norm};
+})();
+if(typeof document!=='undefined'){(function(){
+var $=function(i){return document.getElementById(i)},ex=$('ex'),deg=true,ans=0,last=null,hist=[];
+function show(){
+  var s=ex.value.trim();
+  if(!s){$('rv').textContent='0';$('rm').textContent='';last=null;return}
+  try{last=CALC.evaluate(s,{deg:deg,ans:ans});$('rv').textContent=CALC.fmt(last);$('rm').textContent=(/sin|cos|tan/i.test(s)?(deg?'角度は度':'角度はラジアン'):'')}
+  catch(e){last=null;$('rm').textContent=typeof e==='string'?e:'式の書き方をご確認ください'}
+}
+function ins(t){var a=ex.selectionStart==null?ex.value.length:ex.selectionStart,b=ex.selectionEnd==null?a:ex.selectionEnd;ex.value=ex.value.slice(0,a)+t+ex.value.slice(b);var c=a+t.length;try{ex.setSelectionRange(c,c)}catch(e){}show()}
+function eq(){
+  show();if(last===null)return;
+  var s=ex.value.trim(),r=CALC.clean(last);
+  hist.unshift({s:s,r:r});hist=hist.slice(0,30);ans=r;
+  var ul=$('hist');ul.innerHTML='';
+  hist.forEach(function(h){var li=document.createElement('li');li.textContent=h.s+' =';var b=document.createElement('b');b.textContent=CALC.fmt(h.r);li.appendChild(b);li.onclick=function(){ex.value=h.s;show()};ul.appendChild(li)});
+  ex.value=String(r);$('rv').textContent=CALC.fmt(r);$('rm').textContent=s+' =';
+  try{gtag('event','dentaku_eq')}catch(e){}
+}
+var mob=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+document.querySelectorAll('.keys button').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.getAttribute('data-k');
+  if(k==='EQ')eq();
+  else if(k==='AC'){ex.value='';show()}
+  else if(k==='BS'){var a=ex.selectionStart,e2=ex.selectionEnd;if(a==null||a===e2){a=a==null?ex.value.length:a;if(a>0){ex.value=ex.value.slice(0,a-1)+ex.value.slice(a);try{ex.setSelectionRange(a-1,a-1)}catch(e){}}}else{ex.value=ex.value.slice(0,a)+ex.value.slice(e2);try{ex.setSelectionRange(a,a)}catch(e){}}show()}
+  else if(k==='NEG'){var s=ex.value.trim();ex.value=s?(/^-\(.*\)$/.test(s)?s.slice(2,-1):'-('+s+')'):'-';show()}
+  else ins(k);
+  if(!mob)ex.focus();
+})});
+ex.addEventListener('input',show);
+ex.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key==='='){e.preventDefault();eq()}else if(e.key==='Escape'){ex.value='';show()}});
+function mode(d){deg=d;$('deg').className=d?'on':'';$('rad').className=d?'':'on';show()}
+$('deg').onclick=function(){mode(true)};$('rad').onclick=function(){mode(false)};
+function tax(f){show();if(last===null)return;ex.value='('+ex.value.trim()+')'+f;eq()}
+$('t10').onclick=function(){tax('×1.1')};$('t8').onclick=function(){tax('×1.08')};$('b10').onclick=function(){tax('÷1.1')};
+$('cp').onclick=function(){if(last===null)return;var t=String(CALC.clean(last));try{navigator.clipboard.writeText(t);$('cp').textContent='コピーしました';setTimeout(function(){$('cp').textContent='答えをコピー'},1200)}catch(e){}};
+var q=new URLSearchParams(location.search).get('q');if(q){ex.value=q}
+show();if(!mob)ex.focus();
+})()}
+</script>
+</body>
+</html>
