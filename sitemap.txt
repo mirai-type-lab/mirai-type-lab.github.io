@@ -132,3 +132,4 @@ https://mirai-type-lab.github.io/news/shurijo/
 https://mirai-type-lab.github.io/taisen/
 https://mirai-type-lab.github.io/tokuten/
 https://mirai-type-lab.github.io/graph/
+https://mirai-type-lab.github.io/anki/

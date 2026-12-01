@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暗記カード（単語カード）作成｜貼るだけでめくるカード・4択テスト・覚えた管理</title>
+<meta name="description" content="無料の暗記カード（単語カード）作成ツール。Excelからコピーした2列や「問題,答え」を貼るだけで、めくるカード・4択テスト・書いて答えるテストに。覚えた/まだの管理、まだのカードだけ復習、シャッフル、答え→問題の逆向き、印刷用の一覧。英単語・漢字・歴史・資格試験に。登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/anki/">
+<meta property="og:title" content="暗記カード（単語カード）作成">
+<meta property="og:description" content="「問題,答え」を貼るだけで、めくるカード・4択テスト・覚えた管理。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/anki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"暗記カード（単語カード）作成","url":"https://mirai-type-lab.github.io/anki/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"どんな形で貼ればいいですか？","acceptedAnswer":{"@type":"Answer","text":"1行に1枚。「問題,答え」のカンマ区切り、Excel・スプレッドシートの2列をコピーしたタブ区切り、「問題：答え」「問題 = 答え」が読めます。3列目はメモ（ヒント）としてカードの裏に出ます。"}},{"@type":"Question","name":"覚えたカードはどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"「覚えた」を押したカードは印がつき、「まだのカードだけ」で覚えていないカードだけを繰り返せます。印はこの端末のブラウザに残ります。"}},{"@type":"Question","name":"作ったカードはどこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。カードと覚えた記録はこの端末のブラウザの中だけに残ります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row label{font-size:13px}
+input,select,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+textarea{width:100%;min-height:150px;line-height:1.6}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{font-size:13px;color:#c0392b;margin-top:6px;min-height:1em}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.btns button:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;margin-bottom:8px}.tabs button{flex:1;font-size:14px;padding:8px 4px;border:1px solid #cfd6e4;background:#fff;border-radius:8px;cursor:pointer;font-family:inherit}.tabs button.on{background:#3b4a63;color:#fff;border-color:#3b4a63}
+#fc{min-height:200px;border:2px solid #cfd6e4;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:pointer;user-select:none;word-break:break-word}
+#fc.back{background:#fffbea;border-color:#f2b705}
+#fc .q{font-size:26px;font-weight:700;line-height:1.4}
+#fc .a{font-size:22px;font-weight:700;color:#1d4ea8;margin-top:10px;line-height:1.4}
+#fc .m{font-size:13px;color:#666;margin-top:8px}
+#fc .h{font-size:11px;color:#999;margin-top:12px}
+#fc.done .q:after{content:" ✓";color:#2e9d57;font-size:18px}
+.bar{height:8px;background:#e8ecf3;border-radius:4px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#2e9d57;width:0}
+#info{font-size:13px;color:#555;text-align:center}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.ch button{font-size:15px;padding:12px 6px;border:1px solid #cfd6e4;background:#fff;border-radius:8px;cursor:pointer;font-family:inherit;word-break:break-word;min-height:52px}
+.ch button.ok{background:#e3f6ea;border-color:#2e9d57}.ch button.ng{background:#fde8e6;border-color:#c0392b}
+#res{font-size:14px;text-align:center;margin-top:8px;min-height:1.4em;font-weight:700}
+table.lst{width:100%;border-collapse:collapse;font-size:13px;background:#fff}table.lst td,table.lst th{border:1px solid #dde2ec;padding:4px 6px;vertical-align:top;word-break:break-word}table.lst th{background:#f0f3f9}
+.tw{overflow-x:auto}
+@media (max-width:420px){.ch{grid-template-columns:1fr}#fc .q{font-size:22px}}
+@media print{body{background:#fff;padding:0}.wrap>*:not(#pv){display:none!important}#pv{display:block!important}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>暗記カード（単語カード）作成</h1>
+<p class="sub">「問題,答え」を貼るだけで、めくるカード・4択テスト・書いて答えるテストに。覚えた/まだの管理つき。入力はこの端末の中だけで使い、送信しません。</p>
+
+<div class="card">
+<div class="row"><label>カードの束<select id="deck"></select></label><button class="s" id="dnew" style="font-size:13px;padding:6px 10px;border:1px solid #2a5bd7;border-radius:6px;background:#fff;color:#2a5bd7;cursor:pointer">＋新しい束</button><button id="ddel" style="font-size:13px;padding:6px 10px;border:1px solid #c0392b;border-radius:6px;background:#fff;color:#c0392b;cursor:pointer">この束を消す</button></div>
+<div class="row"><label>束の名前<input id="dname" maxlength="40" style="width:220px"></label></div>
+<label class="note" for="src">カード（1行に1枚。「問題,答え」・Excelの2列・「問題：答え」。3列目はメモ）</label>
+<textarea id="src" placeholder="例）&#10;apple,りんご&#10;borrow,借りる&#10;鎌倉幕府を開いた人,源頼朝,1192年→今は1185年説も&#10;H2O,水"></textarea>
+<div class="row"><label><input type="checkbox" id="rev"> 逆向き（答え→問題）</label><label><input type="checkbox" id="shuf" checked> シャッフル</label><label><input type="checkbox" id="only"> まだのカードだけ</label></div>
+<p class="err" id="err"></p>
+<p class="note" id="cnt"></p>
+</div>
+
+<h2>練習</h2>
+<div class="tabs"><button data-m="card" class="on">めくる</button><button data-m="quiz">4択</button><button data-m="type">書いて答える</button></div>
+<div class="bar"><i id="pg"></i></div>
+<p id="info"></p>
+
+<div id="mcard">
+<div id="fc"></div>
+<div class="btns" style="justify-content:center"><button class="s" id="prev">← 前</button><button id="flipb">めくる</button><button class="s" id="next">次 →</button></div>
+<div class="btns" style="justify-content:center"><button id="mk" style="background:#2e9d57;border-color:#2e9d57">覚えた</button><button class="s" id="unmk">まだ</button><button class="s" id="restart">はじめから</button></div>
+</div>
+
+<div id="mquiz" style="display:none">
+<div id="qq" style="font-size:24px;font-weight:700;text-align:center;background:#fff;border:2px solid #cfd6e4;border-radius:14px;padding:18px;word-break:break-word"></div>
+<div class="ch" id="ch"></div>
+<p id="res"></p>
+<div class="btns" style="justify-content:center"><button id="qnext">次の問題</button><button class="s" id="qre">はじめから</button></div>
+</div>
+
+<div id="mtype" style="display:none">
+<div id="tq" style="font-size:24px;font-weight:700;text-align:center;background:#fff;border:2px solid #cfd6e4;border-radius:14px;padding:18px;word-break:break-word"></div>
+<div class="row" style="justify-content:center"><input id="tin" style="width:100%;max-width:420px" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="答えを入れて Enter"></div>
+<p id="tres" style="font-size:14px;text-align:center;font-weight:700;min-height:1.4em"></p>
+<div class="btns" style="justify-content:center"><button id="tchk">答え合わせ</button><button class="s" id="tskip">わからない</button><button class="s" id="tre">はじめから</button></div>
+<p class="note" style="text-align:center">大文字・小文字、全角・半角、前後の空白は区別しません。答えが「、」や「/」で区切られているときは、どれか1つで正解。</p>
+</div>
+
+<h2>カードの一覧</h2>
+<div class="btns"><button class="s" id="print">印刷（一覧）</button><button class="s" id="copy">表をコピー（Excel に貼れる）</button><button class="s" id="reset">覚えた印をぜんぶ消す</button></div>
+<div class="tw"><table class="lst" id="lst"></table></div>
+<div id="pv" style="display:none"></div>
+
+<h2>使い方</h2>
+<div class="card" style="font-size:14px">
+<p>① 問題と答えを1行に1枚ずつ貼ります。Excel・Googleスプレッドシートで「問題」「答え」の2列を選んでコピーし、そのまま貼れます。</p>
+<p>②「めくる」はカードを押すかスペースキーで裏返し。←→キーで前後、Enter で「覚えた」。</p>
+<p>③「4択」はほかのカードの答えから選択肢を作ります（カードが4枚以上のとき）。まちがえたカードは「まだ」になります。</p>
+<p>④「書いて答える」は答えを入力して答え合わせ。英単語のつづりの練習に。</p>
+<p>⑤ 束はいくつでも作れます（英単語・漢字・歴史など）。カードと覚えた印はこの端末のブラウザに残ります。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>どんな形で貼ればいいですか？</dt><dd>1行に1枚。「問題,答え」（カンマ）、Excelの2列（タブ）、「問題：答え」「問題 = 答え」が読めます。3列目はメモ（ヒント）としてカードの裏に出ます。答えにカンマを入れたいときは、Excelの2列で貼るか「：」で区切ってください。</dd>
+<dt>覚えたカードはどうなりますか？</dt><dd>「覚えた」を押すと印（✓）がつき、「まだのカードだけ」にチェックを入れると覚えていないカードだけを繰り返せます。4択・書いて答えるで正解すると「覚えた」、まちがえると「まだ」になります。</dd>
+<dt>スマホでも使えますか？</dt><dd>使えます。通学・通勤のすきま時間に。ホーム画面に追加しておくと開きやすくなります。</dd>
+<dt>友だちと同じカードを使いたいときは？</dt><dd>「表をコピー」で全部のカードをコピーし、LINEなどで送って、相手がこのページに貼れば同じ束になります。このページからは何も送りません。</dd>
+<dt>カードはどこかに送られますか？</dt><dd>送りません。カードと覚えた記録はこの端末のブラウザの中だけに残ります。共用のパソコンでは使い終わったら「この束を消す」を押してください。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/timer/?utm_source=anki&amp;utm_medium=site&amp;utm_campaign=timer">タイマー（勉強時間）</a><a href="https://mirai-type-lab.github.io/romaji/?utm_source=anki&amp;utm_medium=site&amp;utm_campaign=romaji">ローマ字変換</a><a href="https://mirai-type-lab.github.io/hensachi/?utm_source=anki&amp;utm_medium=site&amp;utm_campaign=hensachi">偏差値計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=anki&amp;utm_medium=site&amp;utm_campaign=heikin">平均点計算</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=anki&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/kuji/?utm_source=anki&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き</a><a href="https://mirai-type-lab.github.io/?utm_source=anki&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／カードと記録はこの端末の中だけで使い、送信しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function rnd(){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function sget(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function sset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var SAMPLE='apple,りんご\nborrow,借りる\nimportant,大切な\nremember,覚えている・思い出す\nH2O,水\n日本でいちばん高い山,富士山,3776m';
+var S=sget('anki_s');
+if(!S||!S.decks||!S.decks.length)S={cur:0,decks:[{name:'英単語（例）',src:SAMPLE,done:{}}]};
+if(S.cur>=S.decks.length)S.cur=0;
+var mode='card',order=[],pos=0,back=false,qa=null,qans=false,tans=false,score={ok:0,ng:0};
+function D(){return S.decks[S.cur]}
+function save(){sset('anki_s',S)}
+function parse(src){
+  var out=[],bad=0;
+  src.split(/\r?\n/).forEach(function(l){
+    if(!l.trim())return;var p;
+    if(l.indexOf('\t')>=0)p=l.split('\t');
+    else if(/[,，]/.test(l))p=l.split(/[,，]/);
+    else if(/[：:]/.test(l))p=l.split(/[：:]/);
+    else if(/\s[=＝]\s?|[=＝]/.test(l))p=l.split(/\s*[=＝]\s*/);
+    else{bad++;return}
+    p=p.map(function(s){return s.trim()});
+    var q=p[0],a=p[1]||'',m=p.slice(2).filter(Boolean).join('、');
+    if(!q||!a){bad++;return}
+    out.push({q:q,a:a,m:m,k:q+'\u0001'+a});
+  });
+  return {c:out,bad:bad}}
+function cards(){return parse(D().src).c}
+function side(c){return $('rev').checked?{q:c.a,a:c.q}:{q:c.q,a:c.a}}
+function decks(){
+  $('deck').innerHTML=S.decks.map(function(d,i){return '<option value="'+i+'"'+(i===S.cur?' selected':'')+'>'+esc(d.name||('束'+(i+1)))+'</option>'}).join('');
+  $('dname').value=D().name||'';$('src').value=D().src||''}
+function build(){
+  var P=parse(D().src),C=P.c,done=D().done||{},idx=[];
+  var keep={};C.forEach(function(c){keep[c.k]=1});for(var k in done)if(!keep[k])delete done[k];D().done=done;
+  C.forEach(function(c,i){if(!$('only').checked||!done[c.k])idx.push(i)});
+  if($('shuf').checked)shuf(idx);
+  order=idx;pos=0;back=false;score={ok:0,ng:0};qa=null;
+  var n=C.length,dn=C.filter(function(c){return done[c.k]}).length;
+  $('cnt').textContent='カード '+n+'枚・覚えた '+dn+'枚・まだ '+(n-dn)+'枚'+(P.bad?'（区切りが読めない行 '+P.bad+'行は飛ばしました）':'');
+  $('err').textContent=!n?'カードがありません。上の欄に「問題,答え」を1行に1枚ずつ入れてください。':(!idx.length?'まだのカードはありません。全部覚えました。「まだのカードだけ」を外すと全部を練習できます。':'');
+  list();show()}
+function list(){
+  var C=cards(),done=D().done||{};
+  $('lst').innerHTML='<tr><th>#</th><th>問題</th><th>答え</th><th>メモ</th><th>覚えた</th></tr>'+C.map(function(c,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(c.q)+'</td><td>'+esc(c.a)+'</td><td>'+esc(c.m)+'</td><td style="text-align:center">'+(done[c.k]?'✓':'')+'</td></tr>'}).join('')}
+function prog(){var t=order.length;$('pg').style.width=(t?Math.min(100,pos/t*100):0)+'%'}
+function cur(){return cards()[order[pos]]}
+function show(){
+  ['card','quiz','type'].forEach(function(m){$('m'+m).style.display=m===mode?'':'none'});
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===mode)});
+  prog();var t=order.length,c=cur();
+  if(mode==='card'){
+    var fc=$('fc');
+    if(!c){fc.className='';fc.innerHTML=t?'<div class="q">おわり！</div><div class="h">「はじめから」でもう一度</div>':'<div class="h">カードがありません</div>';$('info').textContent=t?t+'枚 完了':'';return}
+    var s=side(c),dn=(D().done||{})[c.k];
+    fc.className=(back?'back ':'')+(dn?'done':'');
+    fc.innerHTML='<div class="q">'+esc(s.q)+'</div>'+(back?'<div class="a">'+esc(s.a)+'</div>'+(c.m?'<div class="m">'+esc(c.m)+'</div>':''):'<div class="h">押すとめくれます（スペースキー）</div>');
+    $('info').textContent=(pos+1)+' / '+t+'枚';
+    $('prev').disabled=pos===0}
+  else if(mode==='quiz')quiz();
+  else typ()}
+function quiz(){
+  var C=cards(),t=order.length,c=cur();$('res').textContent='';qans=false;
+  if(C.length<4){$('qq').textContent='4択は、カードが4枚以上のときに使えます。';$('ch').innerHTML='';$('info').textContent='';return}
+  if(!c){$('qq').textContent='おわり！ 正解 '+score.ok+' / '+(score.ok+score.ng);$('ch').innerHTML='';$('info').textContent='';return}
+  var s=side(c),pool={};C.forEach(function(x){var a=side(x).a;if(a!==s.a)pool[a]=1});
+  var others=shuf(Object.keys(pool)).slice(0,3),opts=shuf(others.concat([s.a]));
+  qa={c:c,a:s.a};$('qq').textContent=s.q;
+  $('ch').innerHTML=opts.map(function(o){return '<button data-v="'+esc(o)+'">'+esc(o)+'</button>'}).join('');
+  $('info').textContent=(pos+1)+' / '+t+'問・正解 '+score.ok+'・まちがい '+score.ng}
+function mark(c,v){var d=D().done||(D().done={});if(v)d[c.k]=1;else delete d[c.k];save();
+  var C=cards(),n=C.length,dn=C.filter(function(x){return d[x.k]}).length;
+  $('cnt').textContent='カード '+n+'枚・覚えた '+dn+'枚・まだ '+(n-dn)+'枚';list()}
+function norm(s){return String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim()}
+function typ(){
+  var t=order.length,c=cur();$('tres').textContent='';tans=false;$('tin').value='';
+  if(!c){$('tq').textContent=t?'おわり！ 正解 '+score.ok+' / '+(score.ok+score.ng):'カードがありません';$('info').textContent='';return}
+  $('tq').textContent=side(c).q;$('info').textContent=(pos+1)+' / '+t+'問・正解 '+score.ok+'・まちがい '+score.ng}
+function check(skip){
+  var c=cur();if(!c)return;if(tans){pos++;typ();prog();$('tin').focus();return}
+  var a=side(c).a,v=norm($('tin').value),ok=false;
+  if(!skip&&v){var alts=a.split(/[、,，\/／・;；]/).map(norm).filter(Boolean);alts.push(norm(a));ok=alts.indexOf(v)>=0}
+  tans=true;if(ok)score.ok++;else score.ng++;mark(c,ok);
+  $('tres').innerHTML=(ok?'<span style="color:#2e9d57">○ 正解！</span>':'<span style="color:#c0392b">× 答え：'+esc(a)+'</span>')+' <span style="font-weight:400;color:#888">（Enterで次へ）</span>'}
+$('ch').onclick=function(e){var b=e.target.closest('button');if(!b||qans||!qa)return;qans=true;
+  var v=b.getAttribute('data-v'),ok=v===qa.a;
+  [].forEach.call($('ch').children,function(x){if(x.getAttribute('data-v')===qa.a)x.classList.add('ok')});if(!ok)b.classList.add('ng');
+  if(ok)score.ok++;else score.ng++;mark(qa.c,ok);
+  $('res').innerHTML=ok?'<span style="color:#2e9d57">○ 正解！</span>':'<span style="color:#c0392b">× 正解は「'+esc(qa.a)+'」</span>';
+  $('info').textContent=(pos+1)+' / '+order.length+'問・正解 '+score.ok+'・まちがい '+score.ng};
+$('qnext').onclick=function(){if(pos<order.length){pos++;show()}};
+$('fc').onclick=function(){if(!cur())return;back=!back;show()};
+$('flipb').onclick=$('fc').onclick;
+$('next').onclick=function(){if(pos<order.length){pos++;back=false;show()}};
+$('prev').onclick=function(){if(pos>0){pos--;back=false;show()}};
+$('mk').onclick=function(){var c=cur();if(!c)return;mark(c,true);pos++;back=false;show()};
+$('unmk').onclick=function(){var c=cur();if(!c)return;mark(c,false);pos++;back=false;show()};
+$('restart').onclick=$('qre').onclick=$('tre').onclick=function(){build()};
+$('tchk').onclick=function(){check(false)};$('tskip').onclick=function(){check(true)};
+$('tin').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check(false)}});
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){mode=b.getAttribute('data-m');build()}});
+document.addEventListener('keydown',function(e){
+  if(mode!=='card'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key===' '){e.preventDefault();$('fc').onclick()}else if(e.key==='ArrowRight')$('next').onclick();else if(e.key==='ArrowLeft')$('prev').onclick();else if(e.key==='Enter')$('mk').onclick()});
+var tm=null;
+$('src').addEventListener('input',function(){D().src=$('src').value;save();clearTimeout(tm);tm=setTimeout(build,400)});
+$('dname').addEventListener('input',function(){D().name=$('dname').value;save();var o=$('deck').options[S.cur];if(o)o.textContent=D().name||('束'+(S.cur+1))});
+['rev','shuf','only'].forEach(function(k){$(k).onchange=function(){S[k]=$(k).checked;save();build()}});
+['rev','shuf','only'].forEach(function(k){if(typeof S[k]==='boolean')$(k).checked=S[k]});
+$('deck').onchange=function(){S.cur=+$('deck').value;save();decks();build()};
+$('dnew').onclick=function(){S.decks.push({name:'新しい束'+(S.decks.length+1),src:'',done:{}});S.cur=S.decks.length-1;save();decks();build();$('src').focus()};
+$('ddel').onclick=function(){if(!confirm('「'+(D().name||'この束')+'」のカードと覚えた印を消しますか？'))return;S.decks.splice(S.cur,1);if(!S.decks.length)S.decks.push({name:'新しい束1',src:'',done:{}});S.cur=0;save();decks();build()};
+$('reset').onclick=function(){if(!confirm('この束の覚えた印をぜんぶ消しますか？'))return;D().done={};save();build()};
+$('copy').onclick=function(){var t=cards().map(function(c){return [c.q,c.a,c.m].join('\t').replace(/\t$/,'')}).join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('cnt').textContent='コピーしました（問題・答え・メモのタブ区切り）。'},function(){prompt('コピーしてください',t)})};
+$('print').onclick=function(){$('pv').innerHTML='<h2 style="margin-top:0">'+esc(D().name||'暗記カード')+'</h2><table class="lst">'+$('lst').innerHTML+'</table>';window.print()};
+decks();build();
+window.__anki={parse:parse,norm:norm,state:function(){return {S:S,order:order,pos:pos,mode:mode,score:score}}};
+})();
+</script>
+</body>
+</html>
