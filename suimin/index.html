@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>睡眠計算｜何時に寝ればいい？起きる時刻から寝る時刻・今寝たら何時に起きる・睡眠時間</title>
+<meta name="description" content="起きたい時刻から、何時に布団に入ればいいかを90分の眠りの周期（70〜120分で変更可）と寝つくまでの時間で計算。今すぐ寝たら何時に起きるとすっきりしやすいか、寝た・起きた時刻から睡眠時間（日またぎOK）と1週間の平均も。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/suimin/">
+<meta property="og:title" content="睡眠計算｜何時に寝ればいい？起きる時刻から逆算">
+<meta property="og:description" content="起きる時刻→寝る時刻、今寝たら何時に起きる、睡眠時間と1週間の平均。眠りの周期と寝つく時間を自分に合わせて。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/suimin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"睡眠計算","url":"https://mirai-type-lab.github.io/suimin/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"6時に起きるには何時に寝ればいい？","acceptedAnswer":{"@type":"Answer","text":"周期90分・寝つくまで15分の目安なら、5周期（7時間30分）で22時15分、4周期（6時間）で23時45分に布団に入る計算です。周期は人や夜によって前後します。"}},{"@type":"Question","name":"眠りの周期は必ず90分？","acceptedAnswer":{"@type":"Answer","text":"90分はよく使われる平均的な目安で、おおむね70〜120分の幅があり、同じ人でも一晩のうちに変わります。このページでは周期を自分で変えられます。"}},{"@type":"Question","name":"何時間寝ればいい？","acceptedAnswer":{"@type":"Answer","text":"厚生労働省「健康づくりのための睡眠ガイド2023」では、成人はおおむね6時間以上を目安に、小学生は9〜12時間、中学・高校生は8〜10時間としています。高齢者は床にいる時間が8時間以上にならないようにすることがすすめられています。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:6px 0}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff}
+input[type=number]{width:5em}
+button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+button.sub2{background:#e9edf6;color:#222}
+.cands{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.cands div{background:#f3f6fb;border-radius:8px;padding:8px 10px;font-size:12px;color:#555;min-width:0}
+.cands div.best{background:#e6f4ea;outline:2px solid #6cc08b}
+.cands b{display:block;font-size:22px;color:#222}
+@media(max-width:420px){.cands{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+td input{font-size:15px;padding:3px 4px;width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.big{font-size:24px;font-weight:700;text-align:center;margin:10px 0;word-break:break-all}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>睡眠計算</h1>
+<p class="sub">起きる時刻から寝る時刻を逆算・今寝たら何時に起きる・睡眠時間と1週間の平均。</p>
+
+<div class="card">
+<div class="row">眠りの周期 <input type="number" id="cy" value="90" min="60" max="130" inputmode="numeric" aria-label="眠りの周期（分）"> 分　寝つくまで <input type="number" id="fa" value="15" min="0" max="120" inputmode="numeric" aria-label="寝つくまでの分"> 分</div>
+<p class="note">周期90分・寝つき15分は一般的な目安です。朝すっきりした日の睡眠時間から自分の周期を探して変えてください（下の「自分の周期を探す」）。</p>
+</div>
+
+<h2>起きたい時刻 → 何時に布団に入る？</h2>
+<div class="card">
+<div class="row">起きたい時刻 <input type="time" id="wk" value="06:30" aria-label="起きたい時刻"></div>
+<div class="cands" id="oBed"></div>
+<p class="note">緑の枠は大人の目安（6時間以上）に入るいちばん遅い時刻。眠った時間は「周期×回数」、布団に入る時刻はそこから寝つく時間をさらに前にずらしています。</p>
+</div>
+
+<h2>今すぐ寝たら（寝る時刻から）何時に起きる？</h2>
+<div class="card">
+<div class="row">布団に入る時刻 <input type="time" id="bd" aria-label="布団に入る時刻"> <button type="button" id="now">今の時刻</button></div>
+<div class="cands" id="oWake"></div>
+<p class="note">周期の切れ目は眠りが浅くなりやすく、目覚ましで起きやすいと言われる時刻です。</p>
+</div>
+
+<h2>睡眠時間の計算と1週間の平均</h2>
+<div class="card">
+<table><thead><tr><th>日</th><th>寝た</th><th>起きた</th><th>睡眠時間</th></tr></thead><tbody id="wkT"></tbody></table>
+<div class="big" id="oAvg">-</div>
+<div class="row"><button type="button" class="sub2" id="clr">表を空にする</button></div>
+<p class="note">日またぎ（23:30→6:30など）はそのまま入れてOK。空の行は平均に入れません。表は閉じても同じ端末に残ります（この端末の中だけ・送信なし）。</p>
+</div>
+
+<h2>自分の周期を探す</h2>
+<div class="card">
+<div class="row">すっきり起きた日の睡眠時間 <input type="number" id="fh" value="7" min="0" max="16" inputmode="numeric" aria-label="時間"> 時間 <input type="number" id="fm" value="30" min="0" max="59" inputmode="numeric" aria-label="分"> 分</div>
+<table><thead><tr><th>周期の回数</th><th>1周期</th></tr></thead><tbody id="fT"></tbody></table>
+<div class="row"><button type="button" id="use">70〜120分に入る値を周期に使う</button></div>
+<p class="note">寝つくまでの時間を引いた「眠っていた時間」で入れてください。何日分かくらべると自分の周期の目安がわかります。</p>
+</div>
+
+<h2>年齢ごとの睡眠時間の目安</h2>
+<div class="card">
+<table><thead><tr><th>年代</th><th>目安</th></tr></thead><tbody>
+<tr><td>小学生</td><td>9〜12時間</td></tr>
+<tr><td>中学・高校生</td><td>8〜10時間</td></tr>
+<tr><td>成人</td><td>おおむね6時間以上</td></tr>
+<tr><td>高齢者</td><td>床にいる時間が8時間以上にならないように</td></tr>
+</tbody></table>
+<p class="note">出典：厚生労働省「健康づくりのための睡眠ガイド2023」。必要な睡眠には個人差があります。眠れない・日中ひどく眠い状態が続くときは医療機関に相談してください。</p>
+</div>
+
+<h2>よくある質問</h2>
+<div class="card faq"><dl>
+<dt>6時に起きるには何時に寝ればいい？</dt><dd>周期90分・寝つき15分なら、5周期（7時間30分）で22:15、4周期（6時間）で23:45に布団に入る計算です。</dd>
+<dt>眠りの周期は必ず90分？</dt><dd>90分は平均的な目安で、おおむね70〜120分の幅があり、同じ人でも夜の前半と後半で変わります。この計算は「起きやすい時刻の目安」で、ぴったり当たるものではありません。</dd>
+<dt>短く寝るなら周期に合わせたほうがいい？</dt><dd>周期の切れ目で起きると目覚めが楽に感じる人はいますが、睡眠の時間そのものが足りないことは補えません。まずは必要な時間を確保するのが先です。</dd>
+<dt>昼寝は何分がいい？</dt><dd>深く眠る前に起きられるよう、午後の早い時間に30分以内がよく目安にされます。<a href="../timer/">タイマー</a>で時間を計ると便利です。</dd>
+</dl></div>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/timer/?utm_source=suimin&amp;utm_medium=site&amp;utm_campaign=timer">タイマー・ストップウォッチ</a><a href="https://mirai-type-lab.github.io/jikan/?utm_source=suimin&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=suimin&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢計算</a><a href="https://mirai-type-lab.github.io/jisa/?utm_source=suimin&amp;utm_medium=site&amp;utm_campaign=jisa">時差計算</a><a href="https://mirai-type-lab.github.io/bmi/?utm_source=suimin&amp;utm_medium=site&amp;utm_campaign=bmi">BMI計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=suimin&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／計算はこのページの中だけで行い、送信はしません。医療上の判断の代わりにはなりません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY='mirai-suimin-v1';
+function num(el,d,lo,hi){var v=parseFloat(String(el.value).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}));if(isNaN(v))v=d;return Math.min(hi,Math.max(lo,v))}
+function tm(s){if(!s)return null;var m=/^(\d{1,2}):(\d{2})/.exec(s);if(!m)return null;return (+m[1])*60+(+m[2])}
+function fmt(m){m=((Math.round(m)%1440)+1440)%1440;var h=Math.floor(m/60),n=m%60;return h+':'+(n<10?'0':'')+n}
+function dur(m){m=Math.round(m);var h=Math.floor(m/60),n=m%60;return h+'時間'+(n?n+'分':'')}
+function cyc(){return num($('cy'),90,60,130)}
+function fall(){return num($('fa'),15,0,120)}
+function bed(){
+  var w=tm($('wk').value),o='';if(w===null){$('oBed').innerHTML='';return}
+  var c=cyc(),f=fall(),k;
+  var bk=0;for(k=3;k<=6;k++){if(k*c>=360){bk=k;break}}
+  for(k=6;k>=3;k--){o+='<div'+(k===bk?' class="best"':'')+'>'+k+'周期（眠る '+dur(k*c)+'）<b>'+fmt(w-k*c-f)+'</b></div>'}
+  $('oBed').innerHTML=o;
+}
+function wake(){
+  var b=tm($('bd').value),o='';if(b===null){$('oWake').innerHTML='';return}
+  var c=cyc(),f=fall(),bk=0;for(var k=3;k<=6;k++){if(k*c>=360){bk=k;break}}
+  for(k=3;k<=6;k++){o+='<div'+(k===bk?' class="best"':'')+'>'+k+'周期（眠る '+dur(k*c)+'）<b>'+fmt(b+f+k*c)+'</b></div>'}
+  $('oWake').innerHTML=o;
+}
+var days=['1日目','2日目','3日目','4日目','5日目','6日目','7日目'],W=[];
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.w)W=s.w;if(s&&s.c)$('cy').value=s.c;if(s&&s.f!=null)$('fa').value=s.f;if(s&&s.wk)$('wk').value=s.wk}catch(e){}
+  while(W.length<7)W.push(['','']);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({w:W,c:$('cy').value,f:$('fa').value,wk:$('wk').value}))}catch(e){}}
+function sleptMin(a,b){var x=tm(a),y=tm(b);if(x===null||y===null)return null;var d=y-x;if(d<=0)d+=1440;return d}
+function drawWeek(){
+  var h='';for(var i=0;i<7;i++){var d=sleptMin(W[i][0],W[i][1]);
+    h+='<tr><td>'+days[i]+'</td><td><input type="time" data-i="'+i+'" data-j="0" value="'+W[i][0]+'" aria-label="'+days[i]+'寝た時刻"></td><td><input type="time" data-i="'+i+'" data-j="1" value="'+W[i][1]+'" aria-label="'+days[i]+'起きた時刻"></td><td id="d'+i+'">'+(d===null?'-':dur(d))+'</td></tr>'}
+  $('wkT').innerHTML=h;avg();
+}
+function avg(){var s=0,n=0,mn=1e9,mx=-1;for(var i=0;i<7;i++){var d=sleptMin(W[i][0],W[i][1]);var c=$('d'+i);if(c)c.textContent=d===null?'-':dur(d);if(d!==null){s+=d;n++;mn=Math.min(mn,d);mx=Math.max(mx,d)}}
+  $('oAvg').textContent=n?('平均 '+dur(s/n)+'（'+n+'日・最短 '+dur(mn)+'・最長 '+dur(mx)+'）'):'寝た・起きた時刻を入れると平均を出します';}
+function find(){var t=num($('fh'),7,0,16)*60+num($('fm'),30,0,59),h='';for(var k=3;k<=7;k++){var c=t/k;h+='<tr><td>'+k+'回</td><td>'+(Math.round(c*10)/10)+'分'+(c>=70&&c<=120?'':'（目安の幅の外）')+'</td></tr>'}$('fT').innerHTML=h;return t}
+$('wkT').addEventListener('input',function(e){var t=e.target;if(!t.dataset||t.dataset.i==null)return;W[+t.dataset.i][+t.dataset.j]=t.value;avg();save()});
+$('clr').addEventListener('click',function(){W=[];while(W.length<7)W.push(['','']);drawWeek();save()});
+$('now').addEventListener('click',function(){var d=new Date();$('bd').value=(d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();wake()});
+$('use').addEventListener('click',function(){var t=find(),best=null;for(var k=3;k<=7;k++){var c=t/k;if(c>=70&&c<=120&&(best===null||Math.abs(c-90)<Math.abs(best-90)))best=c}if(best!==null){$('cy').value=Math.round(best);all();save()}});
+['cy','fa'].forEach(function(i){$(i).addEventListener('input',function(){all();save()})});
+$('wk').addEventListener('input',function(){bed();save()});
+$('bd').addEventListener('input',wake);
+['fh','fm'].forEach(function(i){$(i).addEventListener('input',find)});
+function all(){bed();wake()}
+load();var d0=new Date();$('bd').value=(d0.getHours()<10?'0':'')+d0.getHours()+':'+(d0.getMinutes()<10?'0':'')+d0.getMinutes();
+drawWeek();find();all();
+window.__suimin={tm:tm,fmt:fmt,sleptMin:sleptMin};
+})();
+</script>
+</body>
+</html>
