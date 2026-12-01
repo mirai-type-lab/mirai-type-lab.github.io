@@ -81,6 +81,7 @@
 - [Markdown表作成](https://mirai-type-lab.github.io/hyou/): Excel・Googleスプレッドシートからコピーした表やCSVを貼るだけでMarkdownの表（テーブル）・HTMLのtable・CSV・TSVに変換。左・中央・右寄せ、列幅そろえ、行と列の入れかえ、Markdownの表から戻す。送信・保存なし
 - [QRコード作成](https://mirai-type-lab.github.io/qr/): URL・文章・Wi-Fi（SSIDとパスワード）・メール・電話・SMSを入れるだけでQRコードを作成。日本語OK、誤り訂正L/M/Q/H、大きさ・色を変えてPNG・SVGで保存。期限なし・登録なし・送信・保存なし
 - [関数電卓](https://mirai-type-lab.github.io/dentaku/): 式をそのまま入れて計算する無料のオンライン電卓。200+10%＝220の％計算、√・累乗・sin・cos・tan（度・ラジアン）・log・ln・階乗、履歴、税込・税抜ボタン、0.1+0.2も0.3と表示。全角・キーボードOK、送信・保存なし
+- [あみだくじ作成](https://mirai-type-lab.github.io/amida/): 名前と結果（当たり・役割・順番・景品など）を入れるだけで横線をランダムに引いたあみだくじを作成。名前を押すと道すじが動いて結果が出る。自分で横線を足す遊び方、全部の結果の一覧とコピー。2〜20人、登録なし・送信・保存なし
 
 ## ネタぴよニュース
 - [記事の一覧](https://mirai-type-lab.github.io/news/): 毎日の気になるニュースと、はい・いいえで出る「今やること」

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あみだくじ作成｜名前を入れてすぐ遊べる・横線を足せる・2〜20人</title>
+<meta name="description" content="無料のあみだくじ。名前と結果（当たり・役割・順番など）を入れるだけで、横線をランダムに引いたあみだくじを作成。名前を押すと道すじが動いて結果が出ます。自分で横線を足す遊び方も。2〜20人、登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/amida/">
+<meta property="og:title" content="あみだくじ作成">
+<meta property="og:description" content="名前を入れてすぐ遊べる。横線を足せる・2〜20人・送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/amida/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "あみだくじ作成", "url": "https://mirai-type-lab.github.io/amida/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "あみだくじは本当に公平ですか？", "acceptedAnswer": {"@type": "Answer", "text": "横線を毎回ランダムに引くので、どの線を選んでも、それぞれの結果になる確率は同じです。このページは乱数にブラウザの暗号用の乱数（crypto.getRandomValues）を使っています。"}}, {"@type": "Question", "name": "横線は何本くらいがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "人数が多いほど多めがおすすめです。このページの「ふつう」は人数×3本ほどです。少ないと、上の位置と下の結果が近いままになりやすくなります。"}}, {"@type": "Question", "name": "あとから横線を足せますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。「自分で横線を足す」をオンにして、縦線のあいだをタップすると、その高さに横線が1本入ります。みんなで1本ずつ足すと、紙のあみだくじと同じ遊び方になります。"}}, {"@type": "Question", "name": "結果をかくしておけますか？", "acceptedAnswer": {"@type": "Answer", "text": "はじめは下の結果がかくれています。名前を押すとその人の道すじだけが動いて結果が出ます。「全部の結果を見る」で一覧になります。"}}, {"@type": "Question", "name": "何人まで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "2人から20人までです。名前と結果は1行に1つずつ入れます。結果の数が人数より少ないときは「はずれ」で埋めます。"}}, {"@type": "Question", "name": "入れた名前はどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送りません。くじはこのページの中だけで作り、ページを閉じると消えます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+textarea{width:100%;font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;min-height:120px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two label{font-size:13px;font-weight:700}
+#box{overflow-x:auto;background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:6px 0;margin-top:10px}
+#svg{display:block;margin:0 auto;touch-action:manipulation}
+#svg text{font-family:"Hiragino Sans","Noto Sans JP",sans-serif}
+#svg .nm{cursor:pointer}
+#list li{list-style:none;border-bottom:1px solid #e3e7ef;padding:4px 0;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+#msg{font-size:15px;font-weight:700;text-align:center;min-height:26px;margin-top:6px;color:#2a5bd7}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>あみだくじ作成</h1>
+<p class="sub">名前と結果を入れて「作る」。名前を押すと道すじが動いて結果が出ます。2〜20人、入れた名前は送信・保存しません</p>
+<div class="card">
+<div class="two"><div><label for="nm">名前（1行に1人）</label><textarea id="nm">Aさん
+Bさん
+Cさん
+Dさん</textarea></div><div><label for="rs">結果（1行に1つ）</label><textarea id="rs">当たり
+はずれ
+はずれ
+はずれ</textarea></div></div>
+<div class="row"><span class="k">横線の数</span><select id="dn"><option value="2">少なめ</option><option value="3" selected>ふつう</option><option value="5">多め</option></select>
+<label style="font-size:13px"><input type="checkbox" id="mix" checked> 結果の並びもまぜる</label></div>
+<div class="btns"><button id="mk">あみだくじを作る</button><button class="s" id="nb">人数に合わせて結果を入れる</button></div>
+<p class="err" id="er"></p>
+</div>
+<div id="play" class="hide">
+<div id="msg"></div>
+<div id="box"><svg id="svg"></svg></div>
+<div class="btns"><button id="all">全部の結果を見る</button><button class="s" id="add">自分で横線を足す：オフ</button><button class="s" id="re">横線を引き直す</button><button class="s" id="cp">結果をコピー</button></div>
+<p class="note">上の名前を押すと、その人の道すじだけが動きます。「自分で横線を足す」をオンにすると、縦線のあいだを押した高さに横線が1本入ります（結果を見る前に）。</p>
+<h2>結果</h2>
+<div class="card"><ul id="list"><li style="color:#888">まだ誰も引いていません</li></ul></div>
+</div>
+<h2>こんな時に</h2>
+<div class="card tw"><table class="kv">
+<tr><td>係・当番決め</td><td>掃除当番・幹事・発表の順番・席がえ</td></tr>
+<tr><td>景品・プレゼント交換</td><td>結果に景品名を入れる。忘年会・誕生日会・クラス会</td></tr>
+<tr><td>チーム分け</td><td>結果に「赤・赤・白・白」のように入れる</td></tr>
+<tr><td>ごはん・行き先</td><td>名前のかわりに「1〜4」、結果にお店の名前</td></tr>
+</table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>あみだくじは本当に公平ですか？</dt><dd>横線を毎回ランダムに引くので、どの線を選んでも、それぞれの結果になる確率は同じです。このページは乱数にブラウザの暗号用の乱数（crypto.getRandomValues）を使っています。</dd><dt>横線は何本くらいがよいですか？</dt><dd>人数が多いほど多めがおすすめです。このページの「ふつう」は人数×3本ほどです。少ないと、上の位置と下の結果が近いままになりやすくなります。</dd><dt>あとから横線を足せますか？</dt><dd>できます。「自分で横線を足す」をオンにして、縦線のあいだをタップすると、その高さに横線が1本入ります。みんなで1本ずつ足すと、紙のあみだくじと同じ遊び方になります。</dd><dt>結果をかくしておけますか？</dt><dd>はじめは下の結果がかくれています。名前を押すとその人の道すじだけが動いて結果が出ます。「全部の結果を見る」で一覧になります。</dd><dt>何人まで使えますか？</dt><dd>2人から20人までです。名前と結果は1行に1つずつ入れます。結果の数が人数より少ないときは「はずれ」で埋めます。</dd><dt>入れた名前はどこかに送られますか？</dt><dd>送りません。くじはこのページの中だけで作り、ページを閉じると消えます。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/kuji/?utm_source=amida&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き・抽選</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=amida&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘計算</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=amida&amp;utm_medium=site&amp;utm_campaign=kakuritsu">当たる確率の計算</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=amida&amp;utm_medium=site&amp;utm_campaign=timer">タイマー</a><a href="https://mirai-type-lab.github.io/qr/?utm_source=amida&amp;utm_medium=site&amp;utm_campaign=qr">QRコード作成</a><a href="https://mirai-type-lab.github.io/password/?utm_source=amida&amp;utm_medium=site&amp;utm_campaign=password">パスワード生成</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた名前と結果はこのページの中だけで使い、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+var N=0,names=[],res=[],rungs=[],H=0,addMode=false,done={},anim=false;
+var W=56,TOP=44,BOT=44,ROWS=0;
+function rnd(n){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function lines(id){return $(id).value.split(/\r?\n/).map(function(s){return s.trim()}).filter(function(s){return s})}
+function gen(){
+  // rungs: {c:左の縦線, y:段}。同じ段で隣り合う線は引かない
+  rungs=[];ROWS=Math.max(10,N*2+4);var want=Math.round((N-1)*+$('dn').value*1.5)+N;var used={},tries=0;
+  while(rungs.length<want&&tries<5000){tries++;var c=rnd(N-1),y=1+rnd(ROWS-1);if(used[y+':'+c]||used[y+':'+(c-1)]||used[y+':'+(c+1)])continue;used[y+':'+c]=1;rungs.push({c:c,y:y})}
+  // どの縦線のあいだにも最低1本
+  for(var c=0;c<N-1;c++){if(!rungs.some(function(r){return r.c===c})){for(var k=0;k<200;k++){var y=1+rnd(ROWS-1);if(!used[y+':'+c]&&!used[y+':'+(c-1)]&&!used[y+':'+(c+1)]){used[y+':'+c]=1;rungs.push({c:c,y:y});break}}}}
+}
+function gy(y){return TOP+y*((H-TOP-BOT)/ROWS)}
+function path(s){
+  var col=s,pts=[[col,0]];var rs=rungs.slice().sort(function(a,b){return a.y-b.y});
+  rs.forEach(function(r){if(r.c===col){pts.push([col,r.y]);col++;pts.push([col,r.y])}else if(r.c===col-1){pts.push([col,r.y]);col--;pts.push([col,r.y])}});
+  pts.push([col,ROWS]);return {end:col,pts:pts}
+}
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function cx(c){return 30+c*W}
+function draw(){
+  var s=$('svg');s.innerHTML='';var w=60+(N-1)*W;H=Math.max(320,ROWS*22+TOP+BOT);s.setAttribute('width',w);s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+w+' '+H);
+  el('rect',{x:0,y:0,width:w,height:H,fill:'transparent'},s).addEventListener('click',tap);
+  for(var c=0;c<N;c++){el('line',{x1:cx(c),y1:TOP,x2:cx(c),y2:H-BOT,stroke:'#9aa6bd','stroke-width':3,'pointer-events':'none'},s)}
+  rungs.forEach(function(r){el('line',{x1:cx(r.c),y1:gy(r.y),x2:cx(r.c+1),y2:gy(r.y),stroke:r.u?'#e08a00':'#9aa6bd','stroke-width':3,'pointer-events':'none'},s)});
+  for(c=0;c<N;c++){
+    var t=el('text',{x:cx(c),y:TOP-14,'text-anchor':'middle','font-size':13,'font-weight':700,fill:done[c]!=null?'#999':'#2a5bd7',class:'nm'},s);t.textContent=short(names[c]);
+    (function(c){t.addEventListener('click',function(){run(c)})})(c);
+    var b=el('text',{x:cx(c),y:H-BOT+26,'text-anchor':'middle','font-size':13,fill:'#222'},s);b.textContent=shown(c)?short(res[c]):'？';
+  }
+  s.appendChild(pl=el('g',{}));
+}
+var pl;
+function shown(i){for(var k in done)if(done[k]===i)return true;return false}
+function short(t){return t.length>5?t.slice(0,5)+'…':t}
+function tap(e){
+  if(!addMode||anim)return;var s=$('svg'),r=s.getBoundingClientRect(),x=(e.clientX-r.left)*(s.viewBox.baseVal.width/r.width),y=(e.clientY-r.top)*(s.viewBox.baseVal.height/r.height);
+  var c=Math.floor((x-30)/W);if(c<0||c>N-2)return;var row=Math.round((y-TOP)/((H-TOP-BOT)/ROWS));if(row<1||row>ROWS-1)return;
+  if(rungs.some(function(q){return q.y===row&&(q.c===c||q.c===c-1||q.c===c+1)})){$('msg').textContent='そこはとなりの横線とつながるので引けません';return}
+  rungs.push({c:c,y:row,u:1});$('msg').textContent='横線を足しました（'+rungs.filter(function(q){return q.u}).length+'本）';draw();
+}
+function run(c,cb){
+  if(anim)return;if(addMode)toggleAdd(false);var p=path(c),d='';
+  p.pts.forEach(function(q,i){d+=(i?'L':'M')+cx(q[0])+' '+gy(q[1])});
+  pl.innerHTML='';var cols=['#e5484d','#2a5bd7','#2f9e44','#e08a00','#8e44ad','#0c8599'];
+  var e=el('path',{d:d,fill:'none',stroke:cols[c%cols.length],'stroke-width':5,'stroke-linejoin':'round','stroke-linecap':'round'},pl);
+  var L=e.getTotalLength?e.getTotalLength():0;anim=true;
+  function fin(){anim=false;done[c]=p.end;draw();var pp=el('path',{d:d,fill:'none',stroke:cols[c%cols.length],'stroke-width':5,'stroke-linejoin':'round',opacity:.8},pl);$('msg').textContent=names[c]+' → '+res[p.end];list();try{gtag('event','amida_run')}catch(x){}if(cb)cb()}
+  if(!L||cb){fin();return}
+  e.style.strokeDasharray=L;e.style.strokeDashoffset=L;var t0=null,dur=Math.min(2600,600+L*1.2);
+  function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);e.style.strokeDashoffset=L*(1-k);if(k<1)requestAnimationFrame(st);else fin()}
+  requestAnimationFrame(st);
+}
+function list(){
+  var ul=$('list');ul.innerHTML='';var ks=Object.keys(done);if(!ks.length){ul.innerHTML='<li style="color:#888">まだ誰も引いていません</li>';return}
+  ks.forEach(function(k){var li=document.createElement('li');var a=document.createElement('span');a.textContent=names[k];var b=document.createElement('b');b.textContent=res[done[k]];li.appendChild(a);li.appendChild(b);ul.appendChild(li)});
+}
+function toggleAdd(v){addMode=v;$('add').textContent='自分で横線を足す：'+(v?'オン':'オフ');if(v)$('msg').textContent='縦線のあいだを押すと横線が入ります'}
+function make(){
+  $('er').textContent='';names=lines('nm');res=lines('rs');N=names.length;
+  if(N<2){$('er').textContent='名前を2人以上入れてください';return}if(N>20){$('er').textContent='20人までです';return}
+  if(res.length>N){$('er').textContent='結果が名前より多いです（'+res.length+'個）。人数と同じ数にしてください';return}
+  while(res.length<N)res.push('はずれ');if($('mix').checked)shuffle(res);
+  done={};gen();toggleAdd(false);$('play').className='';$('msg').textContent='上の名前を押してください';draw();list();
+  try{gtag('event','amida_make',{n:N})}catch(x){}
+  $('play').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('mk').onclick=make;
+$('nb').onclick=function(){var n=lines('nm').length,r=lines('rs');if(n<1)return;r=r.slice(0,n);if(!r.length)r=['当たり'];while(r.length<n)r.push('はずれ');$('rs').value=r.join('\n')};
+$('all').onclick=function(){if(anim)return;for(var c=0;c<N;c++)if(done[c]==null)done[c]=path(c).end;draw();list();$('msg').textContent='全員の結果です'};
+$('add').onclick=function(){if(Object.keys(done).length){$('msg').textContent='結果を見たあとは横線を足せません（「横線を引き直す」で最初から）';return}toggleAdd(!addMode)};
+$('re').onclick=function(){if(anim)return;done={};if($('mix').checked)shuffle(res);gen();toggleAdd(false);draw();list();$('msg').textContent='横線を引き直しました'};
+$('cp').onclick=function(){var t=Object.keys(done).map(function(k){return names[k]+'：'+res[done[k]]}).join('\n');if(!t)return;try{navigator.clipboard.writeText(t);$('cp').textContent='コピーしました';setTimeout(function(){$('cp').textContent='結果をコピー'},1200)}catch(e){}};
+window.__amida={path:path,get:function(){return {N:N,rungs:rungs,ROWS:ROWS}}};
+})();
+</script>
+</body>
+</html>
