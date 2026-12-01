@@ -69,6 +69,7 @@ https://mirai-type-lab.github.io/hyou/
 https://mirai-type-lab.github.io/qr/
 https://mirai-type-lab.github.io/dentaku/
 https://mirai-type-lab.github.io/amida/
+https://mirai-type-lab.github.io/roulette/
 https://mirai-type-lab.github.io/about/
 https://mirai-type-lab.github.io/contact/
 https://mirai-type-lab.github.io/privacy/

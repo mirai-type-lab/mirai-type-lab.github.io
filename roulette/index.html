@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ルーレット作成｜項目を入れて回すだけ・当たりやすさの重み・当たった項目を外す</title>
+<meta name="description" content="無料のルーレット。項目（名前・ごはん・罰ゲーム・数字など）を1行に1つ入れて回すだけ。当たりやすさの重み（×2）、当たった項目を次から外す、履歴、項目入りのURLで共有。2〜100項目、登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/roulette/">
+<meta property="og:title" content="ルーレット作成">
+<meta property="og:description" content="項目を入れて回すだけ。重みつき・当たった項目を外す・URLで共有。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/roulette/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ルーレット作成","url":"https://mirai-type-lab.github.io/roulette/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ルーレットの結果はかたよりませんか？","acceptedAnswer":{"@type":"Answer","text":"止まる場所は回す前にブラウザの暗号用の乱数（crypto.getRandomValues）で決め、その位置まで回して止めています。重みを付けない限り、どの項目も同じ確率です。"}},{"@type":"Question","name":"当たりやすさを変えられますか？","acceptedAnswer":{"@type":"Answer","text":"項目のうしろに「*2」「×3」のように書くと、その項目の幅が2倍・3倍になり、当たる確率もそのぶん上がります。確率は表に出ます。"}},{"@type":"Question","name":"作ったルーレットを人に送れますか？","acceptedAnswer":{"@type":"Answer","text":"「URLをコピー」で、項目が入ったページのアドレスを作れます。項目はアドレスの中に入るだけで、サーバーには送りません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row label{font-size:13px}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+textarea{width:100%;font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;min-height:150px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.btns button:disabled{opacity:.5;cursor:default}
+#wheelbox{position:relative;width:100%;max-width:420px;margin:0 auto}
+#cv{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+#ptr{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid #c0392b;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+#spin{display:block;margin:12px auto 0;font-size:18px;font-weight:700;padding:12px 40px;border-radius:30px;border:0;background:#c0392b;color:#fff;cursor:pointer;font-family:inherit}
+#spin:disabled{opacity:.5;cursor:default}
+#out{font-size:24px;font-weight:700;text-align:center;min-height:40px;margin-top:10px;word-break:break-all;color:#2a5bd7}
+#hist li{list-style:none;border-bottom:1px solid #e3e7ef;padding:3px 0;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+#hist li span:last-child{color:#888;white-space:nowrap}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ルーレット作成</h1>
+<p class="sub">項目を1行に1つ入れて「回す」。止まる場所は回す前に暗号用の乱数で決めます。2〜100項目、入れた項目は送信・保存しません</p>
+<div class="card">
+<div id="wheelbox"><canvas id="cv" width="840" height="840" aria-label="ルーレット"></canvas><div id="ptr"></div></div>
+<button id="spin">回す</button>
+<div id="out" aria-live="polite"></div>
+</div>
+<h2>項目</h2>
+<div class="card">
+<textarea id="it" aria-label="項目（1行に1つ）">カレー
+ラーメン
+おすし
+ハンバーグ
+パスタ
+やきにく</textarea>
+<div class="row"><label><input type="checkbox" id="rm"> 当たった項目を次から外す</label><label><input type="checkbox" id="fast"> すぐ止める（1秒）</label></div>
+<div class="btns"><button class="s" id="sh">並びをまぜる</button><button class="s" id="back">外した項目をもどす</button><button class="s" id="url">URLをコピー</button></div>
+<p class="note">「ハンバーグ*2」「やきにく×3」のように書くと幅が2倍・3倍になり、そのぶん当たりやすくなります。空の行は使いません。</p>
+<p class="err" id="er"></p>
+<div class="tw"><table id="pt"></table></div>
+</div>
+<h2>履歴</h2>
+<div class="card"><ul id="hist"><li style="color:#888">まだ回していません</li></ul>
+<div class="btns"><button class="s" id="hc">履歴をコピー</button><button class="s" id="hx">履歴を消す</button></div></div>
+<h2>こんな時に</h2>
+<div class="card tw"><table>
+<tr><td>ごはん・行き先決め</td><td>お店や料理の名前を入れる</td></tr>
+<tr><td>順番・当番決め</td><td>名前を入れて「当たった項目を外す」をオン。回すたびに1人ずつ決まる</td></tr>
+<tr><td>罰ゲーム・お題</td><td>お題を入れる。ゲーム・配信・クラスの出し物に</td></tr>
+<tr><td>数字くじ</td><td>1〜100 のように書くと数字を並べて入れます（100項目まで）</td></tr>
+</table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>ルーレットの結果はかたよりませんか？</dt><dd>止まる場所は回す前にブラウザの暗号用の乱数（crypto.getRandomValues）で決め、その位置まで回して止めています。重みを付けない限り、どの項目も同じ確率です。項目の中のどこに止まるかも毎回ちがいます。</dd>
+<dt>当たりやすさを変えられますか？</dt><dd>項目のうしろに「*2」「×3」のように書くと、その項目の幅が2倍・3倍になり、当たる確率もそのぶん上がります。0.5 のような小数も使えます。確率は項目の下の表に出ます。</dd>
+<dt>作ったルーレットを人に送れますか？</dt><dd>「URLをコピー」で、項目が入ったページのアドレスを作れます。項目はアドレスの中に入るだけで、サーバーには送りません。開いた人の画面で同じ項目のルーレットになります（結果はその人が回したときに決まります）。</dd>
+<dt>あみだくじ・くじ引きとのちがいは？</dt><dd>ルーレットは1回ごとに1つ選ぶのに向いています。全員の役割を一度に決めるなら<a href="../amida/">あみだくじ</a>、当選者を何人もまとめて選ぶ・チーム分けなら<a href="../kuji/">くじ引き・抽選</a>が便利です。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/amida/?utm_source=roulette&amp;utm_medium=site&amp;utm_campaign=amida">あみだくじ</a><a href="https://mirai-type-lab.github.io/kuji/?utm_source=roulette&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き・抽選</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=roulette&amp;utm_medium=site&amp;utm_campaign=kakuritsu">当たる確率の計算</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=roulette&amp;utm_medium=site&amp;utm_campaign=timer">タイマー</a><a href="https://mirai-type-lab.github.io/?utm_source=roulette&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた項目はこのページの中だけで使い、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$('cv'),cx=cv.getContext('2d'),W=cv.width,R=W/2-10;
+var COLORS=['#2a5bd7','#e67e22','#27ae60','#c0392b','#8e44ad','#16a085','#d4a017','#e84393','#2c3e50','#7f8c8d'];
+var items=[],removed=[],rot=0,spinning=false,hist=[];
+function rnd(){var a=new Uint32Array(2);crypto.getRandomValues(a);return (a[0]*2097152+(a[1]>>>11))/9007199254740992}
+function parse(text){
+  var out=[],err='';
+  text.split(/\r?\n/).forEach(function(l){
+    l=l.trim();if(!l)return;
+    var m=l.match(/^(-?\d+)\s*[〜~～\-－]\s*(-?\d+)$/);
+    if(m){var a=+m[1],b=+m[2];if(a>b){var t=a;a=b;b=t}if(b-a>=100){err='数字の範囲は100項目までです';b=a+99}for(var k=a;k<=b;k++)out.push({n:String(k),w:1});return}
+    var w=1,mm=l.match(/^(.*?)\s*[*＊×xX]\s*([0-9０-９.．]+)$/);
+    if(mm&&mm[1]){var v=parseFloat(mm[2].replace(/[０-９．]/g,function(c){return c==='．'?'.':String.fromCharCode(c.charCodeAt(0)-65248)}));if(v>0&&v<=100){w=v;l=mm[1].trim()}}
+    out.push({n:l,w:w});
+  });
+  if(out.length>100){err='項目は100個までです（101個目からは使いません）';out=out.slice(0,100)}
+  return {items:out,err:err};
+}
+function active(){return items.filter(function(x){return removed.indexOf(x.n)<0})}
+function load(){
+  var p=parse($('it').value);items=p.items;removed=removed.filter(function(n){return items.some(function(x){return x.n===n})});
+  var a=active();
+  $('er').textContent=p.err||(a.length<2?'項目を2つ以上入れてください':'');
+  $('spin').disabled=spinning||a.length<2;
+  table();draw();
+}
+function table(){
+  var a=active(),tot=a.reduce(function(s,x){return s+x.w},0),h='<tr><th>項目</th><th>重み</th><th>確率</th></tr>';
+  a.forEach(function(x){h+='<tr><td>'+esc(x.n)+'</td><td>'+x.w+'</td><td>'+(tot?(x.w/tot*100).toFixed(1):'0')+'%</td></tr>'});
+  if(removed.length)h+='<tr><td colspan="3" style="color:#888">外した項目：'+esc(removed.join('、'))+'</td></tr>';
+  $('pt').innerHTML=h;
+}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(hi){
+  var a=active(),tot=a.reduce(function(s,x){return s+x.w},0);
+  cx.clearRect(0,0,W,W);cx.save();cx.translate(W/2,W/2);
+  if(a.length<1){cx.beginPath();cx.arc(0,0,R,0,7);cx.fillStyle='#e3e7ef';cx.fill();cx.restore();return}
+  var ang=rot-Math.PI/2;
+  a.forEach(function(x,i){
+    var sw=x.w/tot*Math.PI*2;
+    cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,R,ang,ang+sw);cx.closePath();
+    var c=COLORS[i%COLORS.length];if(a.length%COLORS.length===1&&i===a.length-1&&i>0)c=COLORS[5];
+    cx.fillStyle=c;cx.globalAlpha=(hi!=null&&hi!==i)?.35:1;cx.fill();cx.globalAlpha=1;
+    cx.strokeStyle='#fff';cx.lineWidth=3;cx.stroke();
+    cx.save();cx.rotate(ang+sw/2);cx.fillStyle='#fff';cx.textAlign='right';cx.textBaseline='middle';
+    var fs=Math.max(14,Math.min(44,sw*R*0.55,560/Math.max(4,x.n.length)));cx.font='bold '+fs+'px "Hiragino Sans","Noto Sans JP",sans-serif';
+    var t=x.n,mw=R*0.78;while(t.length>1&&cx.measureText(t).width>mw)t=t.slice(0,-1);if(t!==x.n)t=t.slice(0,-1)+'…';
+    if(sw*R>fs*0.9)cx.fillText(t,R-22,0);
+    cx.restore();ang+=sw;
+  });
+  cx.beginPath();cx.arc(0,0,46,0,7);cx.fillStyle='#fff';cx.fill();cx.strokeStyle='#cdd5e3';cx.lineWidth=4;cx.stroke();
+  cx.restore();
+}
+function pick(a){var tot=a.reduce(function(s,x){return s+x.w},0),r=rnd()*tot,acc=0;for(var i=0;i<a.length;i++){acc+=a[i].w;if(r<acc)return i}return a.length-1}
+function spin(){
+  load();var a=active();if(spinning||a.length<2)return;
+  var tot=a.reduce(function(s,x){return s+x.w},0),i=pick(a),st=0;for(var k=0;k<i;k++)st+=a[k].w/tot*Math.PI*2;
+  var sw=a[i].w/tot*Math.PI*2,off=st+sw*(0.08+0.84*rnd());
+  // 針は上（-π/2）。区切りの角度 rot+off が上に来る：rot ≡ -off (mod 2π)
+  var target=-off,cur=rot,base=cur-((cur-target)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+  var fast=$('fast').checked,turns=fast?2:6+Math.floor(rnd()*3),end=base+turns*Math.PI*2,dur=fast?1000:4200+rnd()*1200,t0=null;
+  spinning=true;$('spin').disabled=true;$('out').textContent='';
+  function step(ts){if(t0==null)t0=ts;var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3.2);rot=cur+(end-cur)*e;draw();
+    if(p<1){requestAnimationFrame(step);return}
+    rot=end%(Math.PI*2);spinning=false;draw(i);var n=a[i].n;$('out').textContent='「'+n+'」';
+    var d=new Date();hist.unshift({n:n,t:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2)});showHist();
+    if($('rm').checked){removed.push(n);setTimeout(function(){load()},900)}else $('spin').disabled=false;
+    if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
+  }
+  requestAnimationFrame(step);
+}
+function showHist(){$('hist').innerHTML=hist.length?hist.slice(0,50).map(function(h,k){return '<li><span>'+(hist.length-k)+'. '+esc(h.n)+'</span><span>'+h.t+'</span></li>'}).join(''):'<li style="color:#888">まだ回していません</li>'}
+$('spin').onclick=spin;$('cv').onclick=spin;
+$('it').oninput=function(){if(!spinning)load()};
+$('sh').onclick=function(){if(spinning)return;var l=$('it').value.split(/\r?\n/).filter(function(s){return s.trim()});for(var i=l.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=l[i];l[i]=l[j];l[j]=t}$('it').value=l.join('\n');load()};
+$('back').onclick=function(){if(spinning)return;removed=[];load()};
+$('url').onclick=function(){var l=$('it').value.split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean);var u=location.origin+location.pathname+'?i='+encodeURIComponent(l.join('\n'));try{navigator.clipboard.writeText(u);$('url').textContent='コピーしました';setTimeout(function(){$('url').textContent='URLをコピー'},1200)}catch(e){}};
+$('hc').onclick=function(){if(!hist.length)return;var t=hist.slice().reverse().map(function(h,k){return (k+1)+'. '+h.n}).join('\n');try{navigator.clipboard.writeText(t);$('hc').textContent='コピーしました';setTimeout(function(){$('hc').textContent='履歴をコピー'},1200)}catch(e){}};
+$('hx').onclick=function(){hist=[];showHist()};
+try{var q=new URLSearchParams(location.search).get('i');if(q&&q.trim())$('it').value=q.slice(0,4000)}catch(e){}
+load();
+window.__roulette={parse:parse,pick:pick,get:function(){return {items:active(),rot:rot,hist:hist}}};
+})();
+</script>
+</body>
+</html>
