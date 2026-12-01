@@ -74,6 +74,7 @@ https://mirai-type-lab.github.io/tategaki/
 https://mirai-type-lab.github.io/bingo/
 https://mirai-type-lab.github.io/seki/
 https://mirai-type-lab.github.io/saikoro/
+https://mirai-type-lab.github.io/metronome/
 https://mirai-type-lab.github.io/about/
 https://mirai-type-lab.github.io/contact/
 https://mirai-type-lab.github.io/privacy/

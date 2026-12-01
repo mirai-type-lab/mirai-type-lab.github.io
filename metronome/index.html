@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>メトロノーム（オンライン）｜BPM20〜300・拍子・アクセント・タップでテンポ</title>
+<meta name="description" content="無料のオンラインメトロノーム。BPMは20〜300、1〜12拍子と1拍目のアクセント、8分・3連・16分の裏拍、タップでテンポを測る、だんだん速くする練習モード、画面が光る表示。インストール不要・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/metronome/">
+<meta property="og:title" content="オンラインメトロノーム">
+<meta property="og:description" content="BPM20〜300・拍子とアクセント・裏拍・タップでテンポ・だんだん速く。インストール不要・送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/metronome/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"オンラインメトロノーム","url":"https://mirai-type-lab.github.io/metronome/","applicationCategory":"MusicApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"BPMとは何ですか？","acceptedAnswer":{"@type":"Answer","text":"1分間に打つ拍の数です。BPM60なら1秒に1回、BPM120なら0.5秒に1回鳴ります。"}},
+{"@type":"Question","name":"タップでテンポを測るには？","acceptedAnswer":{"@type":"Answer","text":"曲に合わせて「タップ」ボタン（またはTキー）を4回以上たたくと、間隔の平均からBPMを出します。2秒あけると測り直しになります。"}},
+{"@type":"Question","name":"スマホで音が出ません","acceptedAnswer":{"@type":"Answer","text":"iPhoneは本体の消音スイッチがオンだとブラウザの音が出ないことがあります。消音を切り、音量を上げてから「スタート」を押してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row label{font-size:13px}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:80px}
+#expr{width:200px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{font-size:13px;color:#c0392b;margin-top:6px;min-height:1em}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;justify-content:center}
+.chips button{font-size:13px;padding:5px 10px;border-radius:16px;border:1px solid #2a5bd7;background:#fff;color:#2a5bd7;cursor:pointer;font-family:inherit}
+.chips button.on{background:#2a5bd7;color:#fff}
+.s{font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid #2a5bd7;background:#fff;color:#2a5bd7;cursor:pointer;font-family:inherit}
+#bpmv{text-align:center;font-size:64px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#bpmv small{font-size:16px;color:#777;font-weight:400}
+#tname{text-align:center;font-size:13px;color:#666;min-height:1.4em}
+#bpm{width:100%;margin:10px 0}
+.pm{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#go{display:block;margin:14px auto 6px;font-size:20px;font-weight:700;padding:14px 48px;border-radius:30px;background:#2a5bd7;border:0;color:#fff;cursor:pointer;font-family:inherit;min-width:200px}
+#go.on{background:#c0392b}
+#beats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+#beats span{width:28px;height:28px;border-radius:50%;border:2px solid #bbb;background:#fff;cursor:pointer;transition:background .05s}
+#beats span.acc{border-color:#c0392b}
+#beats span.mute{border-style:dashed;opacity:.5}
+#beats span.hit{background:#2a5bd7;border-color:#2a5bd7}
+#beats span.acc.hit{background:#c0392b;border-color:#c0392b}
+.flash{background:#eaf0ff!important}
+.card.big{transition:background .08s}
+#tap{font-size:16px;padding:10px 24px}
+#tapinfo{font-size:13px;color:#555;text-align:center;min-height:1.4em}
+table{border-collapse:collapse;font-size:13px;width:100%}
+td,th{border:1px solid #e3e7ef;padding:3px 6px;text-align:left}
+th{background:#f1f4fa}
+.tw{overflow-x:auto}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>オンラインメトロノーム</h1>
+<p class="sub">BPM20〜300、拍子とアクセント、裏拍、タップでテンポ測定。インストール不要で、音はこの端末の中で鳴らし、送信しません。</p>
+
+<div class="card big" id="main">
+<div id="bpmv"><span id="bn">120</span> <small>BPM</small></div>
+<div id="tname"></div>
+<input type="range" id="bpm" min="20" max="300" value="120" aria-label="BPM">
+<div class="pm"><button class="s" data-d="-5">−5</button><button class="s" data-d="-1">−1</button><input type="number" id="bpmn" min="20" max="300" value="120" inputmode="numeric" aria-label="BPMを入力"><button class="s" data-d="1">＋1</button><button class="s" data-d="5">＋5</button></div>
+<div class="chips" id="pre"></div>
+<button id="go">スタート</button>
+<div id="beats" aria-hidden="true"></div>
+<p class="note" style="text-align:center">丸を押すと「強い音→ふつう→鳴らさない」に切りかわります。スペースキーでスタート／ストップ。</p>
+</div>
+
+<h2>拍子と音</h2>
+<div class="card">
+<div class="row"><label>拍子 <select id="beat"></select></label><label>1拍を分ける <select id="sub"><option value="1">分けない（4分音符）</option><option value="2">2つ（8分音符）</option><option value="3">3つ（3連符）</option><option value="4">4つ（16分音符）</option></select></label></div>
+<div class="row"><label>音色 <select id="tone"><option value="click">クリック</option><option value="wood">ウッドブロック</option><option value="beep">電子音</option></select></label><label>音量 <input type="range" id="vol" min="0" max="100" value="70" style="width:140px"></label></div>
+<div class="row"><label><input type="checkbox" id="fl" checked> 1拍目で画面を光らせる</label><label><input type="checkbox" id="cnt"> 小節を数える</label><span id="bar" class="note"></span></div>
+</div>
+
+<h2>タップでテンポを測る</h2>
+<div class="card" style="text-align:center">
+<button class="s" id="tap">タップ</button>
+<div id="tapinfo">曲に合わせて4回以上たたくと BPM を出します（Tキーでも可）。</div>
+<button class="s" id="tapuse" style="display:none">このテンポにする</button>
+</div>
+
+<h2>だんだん速くする練習</h2>
+<div class="card">
+<div class="row"><label><input type="checkbox" id="up"> 使う</label><label><input type="number" id="upn" min="1" max="64" value="4" inputmode="numeric"> 小節ごとに</label><label><input type="number" id="upd" min="1" max="20" value="2" inputmode="numeric"> BPM上げる</label><label>最大 <input type="number" id="upmax" min="20" max="300" value="160" inputmode="numeric"></label></div>
+<p class="note">ゆっくりから始めて、弾ける速さを少しずつ上げる練習に。最大に着いたらその速さのまま続けます。</p>
+</div>
+
+<h2>テンポの速さの目安</h2>
+<div class="card tw"><table>
+<tr><th>速度記号</th><th>意味</th><th>BPMの目安</th></tr>
+<tr><td>Largo（ラルゴ）</td><td>幅広く、ゆるやかに</td><td>40〜60</td></tr>
+<tr><td>Adagio（アダージョ）</td><td>ゆるやかに</td><td>56〜72</td></tr>
+<tr><td>Andante（アンダンテ）</td><td>歩くような速さで</td><td>72〜96</td></tr>
+<tr><td>Moderato（モデラート）</td><td>中くらいの速さで</td><td>96〜112</td></tr>
+<tr><td>Allegro（アレグロ）</td><td>速く</td><td>120〜156</td></tr>
+<tr><td>Vivace（ヴィヴァーチェ）</td><td>活発に</td><td>156〜176</td></tr>
+<tr><td>Presto（プレスト）</td><td>急速に</td><td>168〜200</td></tr>
+</table><p class="note">数字はおおよその目安です。本や楽譜、時代によって幅があります。歩く速さはおよそ BPM100〜120 前後です。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>BPMとは？</dt><dd>1分間に打つ拍の数です。BPM60なら1秒に1回、BPM120なら0.5秒に1回。楽譜の「♩＝120」は4分音符を1分に120回の速さという意味です。</dd>
+<dt>タップでテンポを測るには？</dt><dd>曲に合わせて「タップ」ボタン（またはTキー）を4回以上たたくと、間隔の平均からBPMを出します。2秒あけると測り直しになります。</dd>
+<dt>スマホで音が出ません</dt><dd>iPhoneは本体の消音スイッチがオンだとブラウザの音が出ないことがあります。消音を切り、音量を上げてから「スタート」を押してください。ほかのタブに切りかえると止まることがあります。</dd>
+<dt>音のずれはありませんか？</dt><dd>ブラウザの音の時計（Web Audio）で少し先まで予約して鳴らすので、画面の動きが重くなってもリズムはずれにくい作りです。光る表示は音に合わせていますが、端末によってわずかに遅れることがあります。</dd>
+<dt>6/8拍子はどう設定しますか？</dt><dd>拍子を「6」、1拍を「分けない」にして8分音符を1拍として鳴らすか、拍子を「2」、1拍を「3つ（3連符）」にすると、2つの大きな拍を3つずつ刻めます。4拍目にもアクセントを付けたい時は、丸を押して切りかえてください。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/timer/?utm_source=metronome&amp;utm_medium=site&amp;utm_campaign=timer">タイマー・ストップウォッチ</a><a href="https://mirai-type-lab.github.io/pace/?utm_source=metronome&amp;utm_medium=site&amp;utm_campaign=pace">ペース計算</a><a href="https://mirai-type-lab.github.io/jikan/?utm_source=metronome&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a><a href="https://mirai-type-lab.github.io/saikoro/?utm_source=metronome&amp;utm_medium=site&amp;utm_campaign=saikoro">サイコロ</a><a href="https://mirai-type-lab.github.io/?utm_source=metronome&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／設定はこの端末の中だけに残し、送信しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
