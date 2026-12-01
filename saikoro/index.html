@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サイコロ（オンライン）｜1〜20個・6面/20面/100面・2d6などのダイスロール</title>
+<meta name="description" content="無料のオンラインサイコロ。ボタンを押すだけでサイコロを振れます。個数は1〜20個、面の数は4・6・8・10・12・20・100面と自由な数。「2d6+3」「1d100」のようなダイスの書き方、合計・最大・最小、ゾロ目の表示、履歴、出た目の回数の表。暗号用の乱数で偏りなし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/saikoro/">
+<meta property="og:title" content="オンラインサイコロ（ダイスロール）">
+<meta property="og:description" content="1〜20個・6面/20面/100面・2d6+3 の書き方。合計・ゾロ目・履歴・出た目の回数。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/saikoro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"オンラインサイコロ","url":"https://mirai-type-lab.github.io/saikoro/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"出る目にかたよりはありませんか？","acceptedAnswer":{"@type":"Answer","text":"ブラウザの暗号用の乱数（crypto.getRandomValues）を使い、割り算のあまりで生まれるかたよりも取り除いているので、どの目も同じ確率で出ます。"}},
+{"@type":"Question","name":"2d6 や 1d100 とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"TRPGなどで使うダイスの書き方で、「個数d面の数」です。2d6は6面のサイコロを2個振って合計、1d100は1〜100を1回です。2d6+3のように足し引きもできます。"}},
+{"@type":"Question","name":"2個振ったとき、合計でいちばん出やすいのは？","acceptedAnswer":{"@type":"Answer","text":"6面2個なら合計7がいちばん出やすく、36通り中6通り（約16.7％）です。2と12は36通り中1通り（約2.8％）です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row label{font-size:13px}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:80px}
+#expr{width:200px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{font-size:13px;color:#c0392b;margin-top:6px;min-height:1em}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chips button{font-size:13px;padding:5px 10px;border-radius:16px;border:1px solid #2a5bd7;background:#fff;color:#2a5bd7;cursor:pointer;font-family:inherit}
+.chips button.on{background:#2a5bd7;color:#fff}
+#go{display:block;margin:12px auto 4px;font-size:18px;font-weight:700;padding:12px 40px;border-radius:28px;background:#c0392b;border:0;color:#fff;cursor:pointer;font-family:inherit}
+.s{font-size:13px;padding:6px 10px;border-radius:6px;border:1px solid #2a5bd7;background:#fff;color:#2a5bd7;cursor:pointer;font-family:inherit}
+#dice{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 6px;min-height:72px}
+.die{width:64px;height:64px;border-radius:12px;background:#fff;border:2px solid #333;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;box-shadow:0 2px 0 #333}
+.die i{display:block;width:12px;height:12px;border-radius:50%;background:#222;margin:auto;visibility:hidden}
+.die.one i.c{background:#c0392b;width:16px;height:16px}
+.num{min-width:64px;height:64px;border-radius:12px;background:#fff;border:2px solid #333;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;padding:0 8px;box-shadow:0 2px 0 #333;flex-direction:column;line-height:1.1}
+.num small{font-size:10px;color:#888;font-weight:400}
+.spin{animation:sh .12s linear infinite}
+@keyframes sh{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
+#sum{text-align:center;font-size:15px}
+#sum b{font-size:30px}
+#hist{font-size:13px;max-height:220px;overflow:auto;border-top:1px solid #eee;margin-top:8px;padding-top:6px}
+table{border-collapse:collapse;font-size:13px;width:100%}
+td,th{border:1px solid #e3e7ef;padding:3px 6px;text-align:center}
+th{background:#f1f4fa}
+.tw{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>オンラインサイコロ</h1>
+<p class="sub">ボタンを押すだけでサイコロを振れます。1〜20個、6面・20面・100面、「2d6+3」の書き方にも対応。暗号用の乱数を使い、送信しません。</p>
+
+<div class="card">
+<div class="row"><label>個数 <input type="number" id="cnt" min="1" max="20" value="1" inputmode="numeric"></label><label>面の数 <input type="number" id="face" min="2" max="1000" value="6" inputmode="numeric"></label><label>足す／引く <input type="number" id="mod" min="-999" max="999" value="0" inputmode="numeric"></label></div>
+<div class="chips" id="fch"></div>
+<div class="row"><label for="expr">ダイスの書き方</label><input id="expr" placeholder="例：2d6+3　1d100　3d6+1d4" autocomplete="off"><button class="s" id="ex">この式で振る</button></div>
+<button id="go">振る</button>
+<div id="dice" aria-live="polite"></div>
+<div id="sum"></div>
+<p class="err" id="err"></p>
+<div class="row" style="justify-content:center"><label><input type="checkbox" id="anim" checked> 転がる動き</label><label><input type="checkbox" id="snd"> 音</label><button class="s" id="cp">結果をコピー</button></div>
+</div>
+
+<h2>履歴と出た目の回数</h2>
+<div class="card">
+<div class="row"><button class="s" id="clr">履歴を消す</button><span class="note" id="hn"></span></div>
+<div class="tw" id="cnts"></div>
+<div id="hist"></div>
+<p class="note">履歴はこの端末の中だけに残ります（最新200回まで）。面の数を変えると、回数の表はその面の数で数え直します。</p>
+</div>
+
+<h2>2個振ったときの合計の確率（6面）</h2>
+<div class="card tw"><table id="p2"></table>
+<p class="note">6面のサイコロ2個の組み合わせは 6×6＝36通り。合計7が6通りでいちばん多く、2と12が1通りでいちばん少なくなります。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>出る目にかたよりはありませんか？</dt><dd>ブラウザの暗号用の乱数（crypto.getRandomValues）を使い、割り算のあまりで生まれるかたよりも取り除いているので、どの目も同じ確率で出ます。転がる動きは見た目だけで、結果はボタンを押した時に決まります。</dd>
+<dt>2d6 や 1d100 とは？</dt><dd>TRPGなどで使うダイスの書き方で「個数d面の数」です。2d6は6面を2個振って合計、1d100は1〜100を1回。2d6+3、3d6+1d4−2 のように足し引きもできます（全部で100個まで）。</dd>
+<dt>1d100 と d% はちがいますか？</dt><dd>このページでは d% も 1d100（1〜100）として振ります。10面2個で 00〜99 を作るルールの遊びでは、00 を 100 として読みかえてください。</dd>
+<dt>ゾロ目の確率は？</dt><dd>6面2個でゾロ目になる確率は 6/36＝1/6（約16.7％）、3個すべて同じ目は 6/216＝1/36（約2.8％）です。2個以上振るとゾロ目の時に表示します。</dd>
+<dt>すごろく・ボードゲームで使えますか？</dt><dd>使えます。サイコロをなくした時や、画面共有で全員に見せたい時にどうぞ。音や動きは下のチェックで切りかえられます。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=saikoro&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率計算</a><a href="https://mirai-type-lab.github.io/roulette/?utm_source=saikoro&amp;utm_medium=site&amp;utm_campaign=roulette">ルーレット作成</a><a href="https://mirai-type-lab.github.io/kuji/?utm_source=saikoro&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き・チーム分け</a><a href="https://mirai-type-lab.github.io/amida/?utm_source=saikoro&amp;utm_medium=site&amp;utm_campaign=amida">あみだくじ</a><a href="https://mirai-type-lab.github.io/bingo/?utm_source=saikoro&amp;utm_medium=site&amp;utm_campaign=bingo">ビンゴマシン</a><a href="https://mirai-type-lab.github.io/?utm_source=saikoro&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／出た目と履歴はこの端末の中だけで使い、送信しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function ri(n){var lim=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
+function zen(s){return String(s).replace(/[０-９＋－ｄＤ％]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[−ー―]/g,'-')}
+function cl(v,a,b,d){v=parseInt(zen(v),10);return isNaN(v)?d:Math.min(b,Math.max(a,v))}
+function sget(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function sset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S=sget('saikoro_s')||{},H=S.h||[],last=null,busy=false;
+if(S.cnt)$('cnt').value=S.cnt;if(S.face)$('face').value=S.face;if(S.mod)$('mod').value=S.mod;if(S.expr)$('expr').value=S.expr;if(S.anim===false)$('anim').checked=false;if(S.snd)$('snd').checked=true;
+function save(){sset('saikoro_s',{cnt:$('cnt').value,face:$('face').value,mod:$('mod').value,expr:$('expr').value,anim:$('anim').checked,snd:$('snd').checked,h:H.slice(-200)})}
+var FS=[4,6,8,10,12,20,100];
+function chips(){var f=cl($('face').value,2,1000,6);$('fch').innerHTML=FS.map(function(n){return '<button data-f="'+n+'"'+(n===f?' class="on"':'')+'>'+n+'面</button>'}).join('')}
+$('fch').onclick=function(e){var f=e.target.getAttribute('data-f');if(f){$('face').value=f;chips();counts();save()}};
+var PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function dieHTML(v,f){if(f===6){var h='<div class="die'+(v===1?' one':'')+'" role="img" aria-label="'+v+'">';for(var i=0;i<9;i++)h+='<i'+(i===4?' class="c"':'')+(PIP[v].indexOf(i)>=0?' style="visibility:visible"':'')+'></i>';return h+'</div>'}
+return '<div class="num" role="img" aria-label="'+v+'">'+v+'<small>d'+f+'</small></div>'}
+function parse(s){s=zen(s).replace(/\s+/g,'').toLowerCase().replace(/d%/g,'d100');if(!s)return null;
+if(!/^[+-]?(\d*d\d+|\d+)([+-](\d*d\d+|\d+))*$/.test(s))throw '書き方がちがいます（例：2d6+3）';
+var g=[],m=0,tot=0;s.replace(/([+-]?)(\d*)(d?)(\d+)/g,function(_,sg,a,d,b){var k=sg==='-'?-1:1;if(d){var n=a===''?1:parseInt(a,10),f=parseInt(b,10);if(n<1)throw '個数は1以上にしてください';if(f<2||f>1000)throw '面の数は2〜1000にしてください';tot+=n;g.push({n:n,f:f,k:k})}else m+=k*parseInt(b,10);return ''});
+if(!g.length)throw 'd を入れてください（例：1d6）';if(tot>100)throw 'サイコロは全部で100個までです';return {g:g,m:m}}
+function spec(){return {g:[{n:cl($('cnt').value,1,20,1),f:cl($('face').value,2,1000,6),k:1}],m:cl($('mod').value,-999,999,0)}}
+function label(sp){var s=sp.g.map(function(x,i){return (x.k<0?'-':(i?'+':''))+x.n+'d'+x.f}).join('');if(sp.m)s+=(sp.m>0?'+':'')+sp.m;return s}
+function beep(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var c=beep.c||(beep.c=new C()),o=c.createOscillator(),g=c.createGain();o.frequency.value=520+ri(200);g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.04)}catch(e){}}
+function show(sp,res,spin){var h='';sp.g.forEach(function(x,i){res[i].forEach(function(v){h+=dieHTML(v,x.f)})});$('dice').innerHTML=h;if(spin)[].forEach.call($('dice').children,function(e){e.classList.add('spin')})}
+function roll(sp){if(busy)return;$('err').textContent='';
+var res=sp.g.map(function(x){var a=[];for(var i=0;i<x.n;i++)a.push(ri(x.f)+1);return a});
+var total=sp.m;sp.g.forEach(function(x,i){res[i].forEach(function(v){total+=x.k*v})});
+var fin=function(){show(sp,res,false);var all=[].concat.apply([],res),txt='';
+var one=sp.g.length===1&&sp.g[0].k>0;
+if(all.length>1||sp.m)txt='合計 <b>'+total+'</b>';else txt='出た目 <b>'+total+'</b>';
+if(all.length>1)txt+='　（最大 '+Math.max.apply(null,all)+'・最小 '+Math.min.apply(null,all)+'）';
+if(one&&all.length>1&&all.every(function(v){return v===all[0]}))txt+='<br>ゾロ目！';
+$('sum').innerHTML=txt;last={l:label(sp),r:res,t:total,m:sp.m,g:sp.g.map(function(x){return [x.n,x.f,x.k]})};
+H.push({l:last.l,v:res.map(function(a){return a.join(',')}).join(' / '),t:total,f:one?sp.g[0].f:0,a:one?all:[]});if(H.length>200)H=H.slice(-200);save();hist();counts();busy=false;$('go').disabled=false};
+if($('anim').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches){busy=true;$('go').disabled=true;var k=0,t=setInterval(function(){show(sp,sp.g.map(function(x){var a=[];for(var i=0;i<x.n;i++)a.push(ri(x.f)+1);return a}),true);if($('snd').checked)beep();if(++k>=7){clearInterval(t);fin()}},70)}else{if($('snd').checked)beep();fin()}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hist(){$('hn').textContent=H.length?H.length+'回':'';$('hist').innerHTML=H.slice().reverse().map(function(x,i){return '<div>'+(H.length-i)+'. '+esc(x.l)+'：'+esc(x.v)+(x.v.indexOf(',')>=0||x.v.indexOf('/')>=0||x.l.match(/[+-]\d+$/)?' → <b>'+x.t+'</b>':'')+'</div>'}).join('')}
+function counts(){var f=cl($('face').value,2,1000,6);if(f>20){$('cnts').innerHTML='<p class="note">回数の表は20面までで表示します。</p>';return}
+var c=[],n=0;for(var i=0;i<=f;i++)c.push(0);H.forEach(function(x){if(x.f===f)x.a.forEach(function(v){if(v>=1&&v<=f){c[v]++;n++}})});
+if(!n){$('cnts').innerHTML='<p class="note">'+f+'面で振ると、出た目の回数をここに数えます。</p>';return}
+var h='<table><tr><th>目</th>',b='<tr><th>回数</th>',p='<tr><th>割合</th>';for(var v=1;v<=f;v++){h+='<th>'+v+'</th>';b+='<td>'+c[v]+'</td>';p+='<td>'+(c[v]/n*100).toFixed(1)+'%</td>'}
+$('cnts').innerHTML=h+'</tr>'+b+'</tr>'+p+'</tr></table><p class="note">'+f+'面の目 '+n+'個ぶん。理論上はどれも '+(100/f).toFixed(1)+'%。回数が少ないうちはばらつきます。</p>'}
+function p2(){var h='<tr><th>合計</th>',b='<tr><th>通り</th>',p='<tr><th>確率</th>';for(var s=2;s<=12;s++){var w=6-Math.abs(7-s);h+='<th>'+s+'</th>';b+='<td>'+w+'</td>';p+='<td>'+(w/36*100).toFixed(1)+'%</td>'}$('p2').innerHTML=h+'</tr>'+b+'</tr>'+p+'</tr>'}
+$('go').onclick=function(){roll(spec())};
+$('ex').onclick=function(){try{var sp=parse($('expr').value);if(!sp){$('err').textContent='式を入れてください（例：2d6+3）';return}save();roll(sp)}catch(e){$('err').textContent=e}};
+$('expr').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('ex').click()}};
+['cnt','face','mod'].forEach(function(k){$(k).onchange=function(){chips();counts();save()}});
+$('anim').onchange=$('snd').onchange=save;
+$('clr').onclick=function(){if(confirm('履歴を消しますか？')){H=[];save();hist();counts()}};
+$('cp').onclick=function(){if(!last)return;var t=last.l+'：'+last.r.map(function(a){return a.join(',')}).join(' / ')+' → '+last.t;try{navigator.clipboard.writeText(t);$('cp').textContent='コピーしました';setTimeout(function(){$('cp').textContent='結果をコピー'},1500)}catch(e){}};
+document.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();$('go').click()}});
+chips();hist();counts();p2();
+})();
+</script>
+</body>
+</html>
