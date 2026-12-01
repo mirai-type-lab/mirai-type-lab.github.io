@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カウンター（数取り）｜オンラインで数を数える・複数項目・目標・記録をCSVで</title>
+<meta name="description" content="無料のオンラインカウンター（数取り器）。ボタンを押すだけで数を数えられます。項目は1〜20個、名前・1回に足す数・目標をそれぞれ設定、合計と割合、ひとつ戻す、押した時刻の記録をCSVでコピー、大きなボタンの全画面モード、キーボードの1〜9で操作。閉じても同じ端末で続きから。登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/counter/">
+<meta property="og:title" content="カウンター（数取り）オンライン">
+<meta property="og:description" content="押すだけで数を数える。複数項目・目標・合計と割合・記録のCSV・全画面。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/counter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"カウンター（数取り）","url":"https://mirai-type-lab.github.io/counter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ページを閉じたら数は消えますか？","acceptedAnswer":{"@type":"Answer","text":"消えません。数と記録はこの端末のブラウザに残り、次に開くと続きから数えられます。消したいときは「全部0にする」を押してください。"}},{"@type":"Question","name":"いくつの項目を同時に数えられますか？","acceptedAnswer":{"@type":"Answer","text":"1〜20項目です。交通量調査の車種別、アンケートの選択肢別、野鳥の種類別などに使えます。"}},{"@type":"Question","name":"数えた結果はどこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。この端末の中だけで使います。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:72px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.ct{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.ct.done{border-color:#27ae60;box-shadow:inset 0 0 0 2px #c9f0d8}
+.ct .top{display:flex;gap:4px;align-items:center}
+.ct .top input{flex:1;min-width:0;font-size:14px;padding:4px 6px}
+.ct .key{font-size:11px;color:#999;white-space:nowrap}
+.ct .num{font-size:40px;font-weight:700;text-align:center;line-height:1.2;font-variant-numeric:tabular-nums;word-break:break-all}
+.ct .meta{font-size:12px;color:#666;text-align:center;min-height:1.4em}
+.ct .bar{height:6px;background:#eef1f6;border-radius:3px;overflow:hidden}.ct .bar i{display:block;height:100%;background:#2a5bd7;width:0}
+.ct.done .bar i{background:#27ae60}
+.ct .pm{display:flex;gap:6px}
+.ct .pm button{flex:1;font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;touch-action:manipulation}
+.ct .pm button.m{flex:0 0 56px;background:#fff;color:#2a5bd7}
+.ct details{font-size:12px}.ct details .row{margin:4px 0;font-size:12px}.ct details input{font-size:14px;width:64px;padding:3px 5px}
+.ct details button{font-size:12px;padding:3px 8px;border:1px solid #ccc;background:#fff;border-radius:5px;cursor:pointer}
+#sum{font-size:14px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}th,td{border:1px solid #e3e7ef;padding:4px 6px;text-align:left}th{background:#f3f6fb}td.r{text-align:right;font-variant-numeric:tabular-nums}
+#log{max-height:220px;overflow:auto;font-size:12px;background:#fafbfd;border:1px solid #eee;border-radius:6px;padding:6px;margin-top:6px;font-variant-numeric:tabular-nums}
+#fs{position:fixed;inset:0;background:#111;color:#fff;display:none;flex-direction:column;z-index:10;user-select:none;-webkit-user-select:none}
+#fs.on{display:flex}
+#fsTap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+#fsName{font-size:20px;opacity:.8}#fsNum{font-size:min(30vw,180px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#fsHint{font-size:13px;opacity:.6}
+#fsBar{display:flex;gap:8px;padding:12px;justify-content:center;flex-wrap:wrap}
+#fsBar button,#fsBar select{font-size:15px;padding:10px 14px;border-radius:8px;border:1px solid #555;background:#222;color:#fff;font-family:inherit}
+.flash{animation:fl .15s}@keyframes fl{from{background:#2a5bd7}to{background:#111}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>カウンター（数取り）</h1>
+<p class="sub">ボタンを押すだけで数を数えるオンラインの数取り器。項目はいくつでも（1〜20）、閉じても同じ端末で続きから。送信しません。</p>
+
+<div class="card">
+<div class="row"><label>項目の数 <input type="number" id="n" min="1" max="20" value="1"></label>
+<label><input type="checkbox" id="snd"> 押したとき音</label>
+<label><input type="checkbox" id="vib" checked> ふるえる（スマホ）</label></div>
+<div class="btns"><button id="bFs">大きなボタンで数える（全画面）</button><button class="s" id="bUndo">ひとつ戻す</button><button class="s" id="bReset">全部0にする</button></div>
+<p class="note">キーボード：1〜9 でその番号の項目に＋、Shift＋1〜9 で−、スペース・Enter で1番目に＋、Z（Ctrl＋Z）でひとつ戻す。</p>
+</div>
+
+<div id="list" style="margin-top:12px"></div>
+
+<div class="card" style="margin-top:12px">
+<div id="sum"></div>
+<div class="btns"><button class="s" id="bCopy">結果をコピー（Excelに貼れる）</button><button class="s" id="bLog">記録をCSVでコピー</button></div>
+<details><summary style="font-size:13px;cursor:pointer">押した記録（新しい順・最大1000件）</summary><div id="log"></div></details>
+<p class="note" id="msg"></p>
+</div>
+
+<div id="fs"><div id="fsTap"><div id="fsName"></div><div id="fsNum">0</div><div id="fsHint">画面のどこを押しても＋1</div></div>
+<div id="fsBar"><select id="fsSel"></select><button id="fsMinus">−1</button><button id="fsUndo">ひとつ戻す</button><button id="fsClose">閉じる</button></div></div>
+
+<h2>使いかた</h2>
+<div class="card" style="font-size:14px">
+<p>1. 「項目の数」を決め、各カードの名前を書きかえます（例：普通車・大型車・二輪）。</p>
+<p>2. 「＋」で数を足し、「−」で減らします。「設定」で1回に足す数（例：2ずつ）・目標・はじめの数を変えられます。目標に届くとカードが緑になります。</p>
+<p>3. 下の表に合計と割合が出ます。「結果をコピー」でExcelやスプレッドシートに貼れます。押した時刻の記録はCSVでコピーできます。</p>
+<p>4. 歩きながら・人の流れを見ながら数えるときは「大きなボタンで数える」で、画面のどこを押しても＋1になります。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ページを閉じたら数は消えますか？</dt><dd>消えません。数と記録はこの端末のブラウザにだけ残り、次に開くと続きから数えられます。シークレットモードや、ブラウザのデータを消したときは残りません。</dd>
+<dt>どんなときに使えますか？</dt><dd>交通量調査・来場者数・入場人数の数取り、アンケートや挙手の集計、野鳥や生きものの観察、筋トレや縄跳びの回数、編み物の段数、在庫や検品の数え、試合のスコアなどに使えます。</dd>
+<dt>押しまちがえたときは？</dt><dd>「ひとつ戻す」で最後に押した1回を取り消せます（何回でも戻せます）。その項目の「−」でも減らせます。</dd>
+<dt>マイナスの数にもなりますか？</dt><dd>はじめは0より下にはなりません。各カードの「設定」で「マイナスも可」にすると0より下も数えられます。</dd>
+<dt>数えた結果はどこかに送られますか？</dt><dd>送りません。計算も記録もこの端末の中だけです。共用の端末では最後に「全部0にする」を押してください。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/timer/?utm_source=counter&amp;utm_medium=site&amp;utm_campaign=timer">タイマー・ストップウォッチ</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=counter&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=counter&amp;utm_medium=site&amp;utm_campaign=wariai">割合計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=counter&amp;utm_medium=site&amp;utm_campaign=heikin">平均計算</a><a href="https://mirai-type-lab.github.io/saikoro/?utm_source=counter&amp;utm_medium=site&amp;utm_campaign=saikoro">サイコロ</a><a href="https://mirai-type-lab.github.io/?utm_source=counter&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／数と記録はこの端末の中だけで使い、送信しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
