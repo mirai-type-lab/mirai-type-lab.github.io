@@ -78,6 +78,7 @@
 - [源泉徴収税額計算](https://mirai-type-lab.github.io/gensen/): フリーランスの報酬・原稿料・デザイン料などの源泉徴収税額（10.21％、100万円超は20.42％）と手取り、消費税を分けた請求書、手取りから請求額の逆算、早見表。送信・保存なし
 - [サイズ換算（靴・指輪・ジーンズ）](https://mirai-type-lab.github.io/size/): 靴のサイズ cm⇔US（メンズ・レディース）・UK・EUの目安と早見表、指輪の号数⇔内周・直径・US・ISO、ひもで測った長さから号数、ジーンズのインチ（W・L）⇔cm。送信・保存なし
 - [モールス信号変換](https://mirai-type-lab.github.io/morse/): 英字・数字・カタカナ・ひらがな⇔モールス符号（欧文・和文）、濁点・半濁点・長音、速さを選んで音で聞く、符号表。送信・保存なし
+- [Markdown表作成](https://mirai-type-lab.github.io/hyou/): Excel・Googleスプレッドシートからコピーした表やCSVを貼るだけでMarkdownの表（テーブル）・HTMLのtable・CSV・TSVに変換。左・中央・右寄せ、列幅そろえ、行と列の入れかえ、Markdownの表から戻す。送信・保存なし
 
 ## ネタぴよニュース
 - [記事の一覧](https://mirai-type-lab.github.io/news/): 毎日の気になるニュースと、はい・いいえで出る「今やること」

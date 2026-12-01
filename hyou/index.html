@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markdown表作成｜Excel・CSVを貼るだけでMarkdownテーブル・HTML表に変換</title>
+<meta name="description" content="Excel・Googleスプレッドシートからコピーした表やCSVを貼るだけで、Markdownの表（テーブル）・HTMLのtable・CSV・TSVに変換。左・中央・右寄せ、列幅をそろえる、Markdownの表から元に戻すのも。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hyou/">
+<meta property="og:title" content="Markdown表作成（Excel・CSV→テーブル）">
+<meta property="og:description" content="Excelの表を貼るだけでMarkdownのテーブルに。HTML・CSVへも。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hyou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Markdown表作成", "url": "https://mirai-type-lab.github.io/hyou/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Markdownの表の書き方は？", "acceptedAnswer": {"@type": "Answer", "text": "1行目に見出しを「| 名前 | 値 |」のように縦線で区切って書き、2行目に「| --- | --- |」の区切り行、3行目から中身を同じ形で書きます。"}}, {"@type": "Question", "name": "右寄せ・中央寄せにするには？", "acceptedAnswer": {"@type": "Answer", "text": "区切り行で「---:」は右寄せ、「:---:」は中央寄せ、「:---」は左寄せです。"}}, {"@type": "Question", "name": "セルの中に縦線「|」を入れるには？", "acceptedAnswer": {"@type": "Answer", "text": "「\|」のようにバックスラッシュを前に付けます。このページでは自動で付けます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>Markdown表作成</h1>
+<p class="sub">Excel・スプレッドシート・CSVを貼るだけでMarkdownの表に。HTML・CSV・TSVにも。入れた表は送信・保存しません</p>
+<h2>表を貼る</h2>
+<div class="card">
+<textarea id="src" style="min-height:140px">商品	値段	数
+りんご	120	3
+みかん	80	10
+ぶどう	450	1</textarea>
+<div class="row"><span class="k">読み方</span><select id="sep"><option value="auto" selected>自動（タブ・カンマ・Markdown）</option><option value="tab">タブ（Excelからコピー）</option><option value="comma">カンマ（CSV）</option><option value="md">Markdownの表</option><option value="sp">空白</option></select></div>
+<div class="row"><span class="k">1行目</span><label><input type="checkbox" id="hd" checked> 見出しにする</label></div>
+<div class="row"><span class="k">寄せ</span><select id="al"><option value="n">指定なし</option><option value="l">すべて左</option><option value="c">すべて中央</option><option value="r">すべて右</option><option value="a" selected>数字の列だけ右</option></select></div>
+<div class="row"><span class="k">見た目</span><label><input type="checkbox" id="pad" checked> 列幅をそろえる（全角は2文字分）</label></div>
+<p class="note">Excel・Googleスプレッドシートでセルを選んでコピーし、そのまま貼るとタブ区切りで読みます。CSVの「"」で囲んだ値（カンマ・改行入り）も読めます。Markdownの表を貼ると、CSVやHTMLに戻せます。</p>
+</div>
+<h2>できた表</h2>
+<div class="card">
+<div class="tabs" style="grid-template-columns:repeat(4,1fr)"><button id="o1" class="on">Markdown</button><button id="o2">HTML</button><button id="o3">CSV</button><button id="o4">TSV</button></div>
+<textarea id="out" readonly style="min-height:160px"></textarea>
+<div class="btns"><button id="cp">コピー</button><button class="s" id="tr">行と列を入れかえ</button></div>
+<div class="st" id="info"></div>
+<h2 style="margin-top:14px">見た目の確認</h2>
+<div class="tw"><table id="pv"></table></div>
+</div>
+<h2>Markdownの表の書き方</h2>
+<div class="card tw"><table class="kv">
+<tr><td>見出し行</td><td class="v">| 商品 | 値段 |</td></tr>
+<tr><td>区切り行（左寄せ）</td><td class="v">| :--- | :--- |</td></tr>
+<tr><td>中央寄せ</td><td class="v">| :---: |</td></tr>
+<tr><td>右寄せ</td><td class="v">| ---: |</td></tr>
+<tr><td>中身の行</td><td class="v">| りんご | 120 |</td></tr>
+<tr><td>セルの中の |</td><td class="v">\|</td></tr>
+<tr><td>セルの中の改行</td><td class="v">&lt;br&gt;</td></tr>
+</table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>Markdownの表の書き方は？</dt><dd>1行目に見出しを「| 名前 | 値 |」のように縦線で区切って書き、2行目に「| --- | --- |」の区切り行、3行目から中身を同じ形で書きます。GitHub・Qiita・Zenn・Notion・Obsidian などで表になります。</dd><dt>右寄せ・中央寄せにするには？</dt><dd>区切り行で「---:」は右寄せ、「:---:」は中央寄せ、「:---」は左寄せです。このページの「数字の列だけ右」は、見出しの下がすべて数字の列を右寄せにします。</dd><dt>セルの中に縦線「|」や改行を入れるには？</dt><dd>縦線は「\|」のようにバックスラッシュを前に付けます。改行はMarkdownの表では書けないので「&lt;br&gt;」にします。このページではどちらも自動で書きかえます。</dd><dt>見出しのない表は作れる？</dt><dd>Markdownの表は見出し行が必ず要ります。「1行目を見出しにする」を外すと、「列1・列2…」の見出しを足して作ります。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/json/?utm_source=hyou&amp;utm_medium=site&amp;utm_campaign=json">JSON整形・CSV変換</a><a href="https://mirai-type-lab.github.io/retsu/?utm_source=hyou&amp;utm_medium=site&amp;utm_campaign=retsu">Excel列番号変換</a><a href="https://mirai-type-lab.github.io/gyou/?utm_source=hyou&amp;utm_medium=site&amp;utm_campaign=gyou">重複削除・行の並べ替え</a><a href="https://mirai-type-lab.github.io/diff/?utm_source=hyou&amp;utm_medium=site&amp;utm_campaign=diff">テキスト比較</a><a href="https://mirai-type-lab.github.io/henkan/?utm_source=hyou&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=hyou&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a></p>
+<footer>運営：未来タイプ診断ラボ／貼った表はこのページの中だけで変換し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);let O=1,T=false,TXT='';
+function csv(s,d){const R=[];let r=[],f='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"'&&f==='')q=true;else if(c===d){r.push(f);f=''}else if(c==='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!=='\r')f+=c}if(f!==''||r.length){r.push(f);R.push(r)}return R}
+function mdp(s){return s.split('\n').filter(l=>l.trim()).filter(l=>!/^\s*\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?\s*$/.test(l)).map(l=>{l=l.trim().replace(/^\|/,'').replace(/(^|[^\\])\|$/,'$1');const c=[];let f='';for(let i=0;i<l.length;i++){if(l[i]==='\\'&&l[i+1]==='|'){f+='|';i++}else if(l[i]==='|'){c.push(f.trim());f=''}else f+=l[i]}c.push(f.trim());return c.map(x=>x.replace(/<br\s*\/?>/gi,'\n'))})}
+function parse(){let s=$('src').value.replace(/\r\n?/g,'\n').replace(/\n+$/,''),m=$('sep').value;
+if(m==='auto'){const l1=s.split('\n')[0]||'';m=/^\s*\|/.test(l1)&&/\n\s*\|?\s*:?-+/.test(s)?'md':l1.includes('\t')?'tab':l1.includes(',')?'comma':(/^\s*\|/.test(l1)?'md':'sp')}
+let R=m==='md'?mdp(s):m==='tab'?csv(s,'\t'):m==='comma'?csv(s,','):s.split('\n').filter(l=>l.trim()).map(l=>l.trim().split(/\s+/));
+R=R.filter(r=>r.some(c=>c.trim()!==''));const w=Math.max(0,...R.map(r=>r.length));R=R.map(r=>{r=r.map(c=>c.trim());while(r.length<w)r.push('');return r});
+if(T&&R.length)R=R[0].map((_,j)=>R.map(r=>r[j]));return {R,m}}
+const W=s=>[...s].reduce((a,c)=>a+(/[^\x00-\xff｡-ﾟ]/.test(c)?2:1),0);
+const isN=v=>/^[-+]?[¥$￥]?[\d,，]*\.?\d+%?円?$/.test(v.replace(/\s/g,''));
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function run(){const {R,m}=parse();let H,B;
+if(!R.length){$('out').value='';$('pv').innerHTML='';$('info').textContent='表を貼ってください';TXT='';return}
+if($('hd').checked){H=R[0];B=R.slice(1)}else{H=R[0].map((_,i)=>'列'+(i+1));B=R}
+const a=$('al').value,A=H.map((_,j)=>a==='a'?(B.length&&B.every(r=>r[j]===''||isN(r[j]))&&B.some(r=>r[j]!=='')?'r':'n'):a);
+let t='';
+if(O===1){const cel=c=>c.replace(/\|/g,'\\|').replace(/\n/g,'<br>');const HH=H.map(cel),BB=B.map(r=>r.map(cel));
+const wd=H.map((_,j)=>$('pad').checked?Math.max(3,W(HH[j]),...BB.map(r=>W(r[j]))):3);
+const p=(c,j)=>{if(!$('pad').checked)return c;const d=wd[j]-W(c);return A[j]==='r'?' '.repeat(d)+c:A[j]==='c'?' '.repeat(d>>1)+c+' '.repeat(d-(d>>1)):c+' '.repeat(d)};
+const line=r=>'| '+r.map(p).join(' | ')+' |';
+const sp=A.map((x,j)=>{const n=$('pad').checked?wd[j]:3;return x==='l'?':'+'-'.repeat(n-1):x==='c'?':'+'-'.repeat(Math.max(1,n-2))+':':x==='r'?'-'.repeat(n-1)+':':'-'.repeat(n)});
+t=[line(HH),'| '+sp.join(' | ')+' |',...BB.map(line)].join('\n')}
+else if(O===2){const st=x=>x==='l'?' style="text-align:left"':x==='c'?' style="text-align:center"':x==='r'?' style="text-align:right"':'';const c=v=>esc(v).replace(/\n/g,'<br>');
+t='<table>\n  <thead>\n    <tr>'+H.map((v,j)=>'<th'+st(A[j])+'>'+c(v)+'</th>').join('')+'</tr>\n  </thead>\n  <tbody>\n'+B.map(r=>'    <tr>'+r.map((v,j)=>'<td'+st(A[j])+'>'+c(v)+'</td>').join('')+'</tr>').join('\n')+'\n  </tbody>\n</table>'}
+else{const d=O===3?',':'\t',q=v=>(O===3?/[",\n]/.test(v):/["\t\n]/.test(v))?'"'+v.replace(/"/g,'""')+'"':v;t=[H,...B].map(r=>r.map(q).join(d)).join('\n')}
+$('out').value=t;TXT=t;
+const al=x=>x==='c'?'center':x==='r'?'right':'left';
+$('pv').innerHTML='<tr>'+H.map((v,j)=>'<th style="text-align:'+al(A[j])+'">'+esc(v).replace(/\n/g,'<br>')+'</th>').join('')+'</tr>'+B.map(r=>'<tr>'+r.map((v,j)=>'<td style="text-align:'+al(A[j])+'">'+esc(v).replace(/\n/g,'<br>')+'</td>').join('')+'</tr>').join('');
+$('info').textContent=({md:'Markdownの表',tab:'タブ区切り',comma:'CSV（カンマ区切り）',sp:'空白区切り'})[m]+'として読みました：'+H.length+'列 × '+B.length+'行（見出しのぞく）'}
+[1,2,3,4].forEach(i=>$('o'+i).onclick=()=>{O=i;[1,2,3,4].forEach(k=>$('o'+k).classList.toggle('on',k===i));run()});
+['src','sep','hd','al','pad'].forEach(id=>{$(id).addEventListener('input',run);$(id).addEventListener('change',run)});
+$('tr').onclick=()=>{T=!T;$('tr').textContent=T?'入れかえを戻す':'行と列を入れかえ';run()};
+$('cp').onclick=()=>{try{navigator.clipboard.writeText(TXT);$('cp').textContent='コピーしました'}catch(e){}setTimeout(()=>$('cp').textContent='コピー',1500)};
+run();
+</script>
+</body>
+</html>
