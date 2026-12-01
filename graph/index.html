@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>グラフ作成ツール｜円グラフ・棒グラフ・折れ線を数字を貼るだけで画像に（無料・登録なし）</title>
+<meta name="description" content="無料のグラフ作成ツール。Excel・スプレッドシートからコピーした表や「項目,数」を貼るだけで、円グラフ・ドーナツ・棒グラフ（縦・横・積み上げ）・折れ線グラフを作成。割合（%）の自動計算、色・タイトル・単位・数値の表示、PNG画像で保存・コピー。データは送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/graph/">
+<meta property="og:title" content="グラフ作成ツール（円グラフ・棒グラフ・折れ線）">
+<meta property="og:description" content="数字を貼るだけで円グラフ・棒グラフ・折れ線グラフを画像に。割合も自動計算。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/graph/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "グラフ作成ツール", "url": "https://mirai-type-lab.github.io/graph/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Excelの表はそのまま貼れますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Excel・Googleスプレッドシートでセルを選んでコピーし、そのまま貼れます（タブ区切り）。「項目,数」のカンマ区切りや空白区切りも読めます。1行目が見出しなら自動で見出しとして使います。"}}, {"@type": "Question", "name": "系列（データの列）が2つ以上あるときは？", "acceptedAnswer": {"@type": "Answer", "text": "2列目以降がすべて数のとき、列ごとに系列として扱います。棒グラフ・積み上げ棒・折れ線で並べて表示できます（円グラフは1列目の系列だけを使います）。"}}, {"@type": "Question", "name": "作ったグラフは保存できますか？", "acceptedAnswer": {"@type": "Answer", "text": "「PNGで保存」で画像ファイルに、「画像をコピー」でクリップボードに入ります（コピーは対応ブラウザのみ）。資料・スライド・SNSにそのまま使えます。"}}, {"@type": "Question", "name": "データはどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送りません。グラフはこの端末のブラウザの中だけで描きます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+input,select,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+textarea{width:100%;height:150px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.types{display:flex;gap:6px;flex-wrap:wrap}.types label{border:1px solid #ccd;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}.types input{margin-right:4px}
+#cv{width:100%;height:auto;background:#fff;border:1px solid #e3e7ef;border-radius:12px;margin-top:12px;display:block}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}th,td{border:1px solid #e3e7ef;padding:4px 6px;text-align:right}th{background:#f3f6fb;text-align:center}td:first-child{text-align:left}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>グラフ作成ツール</h1>
+<p class="sub">数字を貼るだけで円グラフ・棒グラフ・折れ線グラフを作って、PNG画像で保存。割合（%）も自動で計算。送信しません。</p>
+<div class="card">
+<div style="font-size:14px;font-weight:700">データ（1行に「項目と数」。Excelからそのまま貼れます）</div>
+<textarea id="data" spellcheck="false">項目	人数
+電車	42
+バス	18
+自転車	25
+徒歩	11
+車	4</textarea>
+<div class="types" style="margin-top:8px">
+<label><input type="radio" name="t" value="pie" checked>円グラフ</label>
+<label><input type="radio" name="t" value="donut">ドーナツ</label>
+<label><input type="radio" name="t" value="bar">縦棒</label>
+<label><input type="radio" name="t" value="hbar">横棒</label>
+<label><input type="radio" name="t" value="stack">積み上げ棒</label>
+<label><input type="radio" name="t" value="line">折れ線</label>
+</div>
+<div class="row"><label>タイトル <input type="text" id="title" value="通学の方法（100人）" style="width:220px"></label>
+<label>単位 <input type="text" id="unit" value="人" style="width:60px"></label></div>
+<div class="row"><label><input type="checkbox" id="pct" checked> 割合（%）を出す</label><label><input type="checkbox" id="val" checked> 数を出す</label>
+<label><input type="checkbox" id="sort"> 大きい順に並べる</label>
+<label>色 <select id="pal"><option value="0">はっきり</option><option value="1">やわらか</option><option value="2">青の濃淡</option><option value="3">白黒印刷向け</option></select></label>
+<label>形 <select id="size"><option value="1200x800">横長 3:2</option><option value="1200x675">横長 16:9</option><option value="1080x1080">正方形（SNS）</option><option value="1080x1350">縦長 4:5</option></select></label></div>
+<div class="btns"><button id="bPng">PNGで保存</button><button class="s" id="bCopy">画像をコピー</button><button class="s" id="bClear">データを消す</button></div>
+<p class="note" id="msg"></p>
+</div>
+<canvas id="cv" width="1200" height="800" role="img" aria-label="作成したグラフ"></canvas>
+<div class="card" style="margin-top:12px"><div style="font-size:14px;font-weight:700">集計</div><div id="tbl" style="overflow-x:auto"></div></div>
+<h2>使いかた</h2>
+<div class="card" style="font-size:14px">
+<p>1. 上の欄にデータを入れます。Excel・スプレッドシートのセルをコピーして貼るか、「電車,42」のように1行に項目と数を書きます。</p>
+<p>2. 円グラフ・ドーナツ・縦棒・横棒・積み上げ棒・折れ線から選びます。入力すると、すぐ下のグラフが変わります。</p>
+<p>3. タイトル・単位・色・形（横長・正方形など）を選び、「PNGで保存」で画像にします。</p>
+<p>数の「1,234」「12%」「¥500」「-3.5」も読めます。円グラフは0より大きい数だけを使います。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>Excelの表はそのまま貼れますか？</dt><dd>はい。Excel・Googleスプレッドシートでセルを選んでコピーし、そのまま貼れます（タブ区切り）。「項目,数」のカンマ区切りや空白区切りも読めます。1行目が見出しなら自動で見出しとして使います。</dd><dt>系列（データの列）が2つ以上あるときは？</dt><dd>2列目以降がすべて数のとき、列ごとに系列として扱います。棒グラフ・積み上げ棒・折れ線で並べて表示できます（円グラフは1列目の系列だけを使います）。</dd><dt>作ったグラフは保存できますか？</dt><dd>「PNGで保存」で画像ファイルに、「画像をコピー」でクリップボードに入ります（コピーは対応ブラウザのみ）。資料・スライド・SNSにそのまま使えます。</dd><dt>データはどこかに送られますか？</dt><dd>送りません。グラフはこの端末のブラウザの中だけで描きます。</dd>
+<dt>どのグラフを使えばいいですか？</dt><dd>全体の中の割合（内訳・アンケートの答え）は円グラフかドーナツ、項目どうしの大きさくらべは棒グラフ（項目名が長いときは横棒）、月ごと・年ごとの変化は折れ線、内訳の変化は積み上げ棒が向いています。</dd>
+<dt>割合の合計が100%にならないのは？</dt><dd>各割合を小数第1位で四捨五入しているため、合計が99.9%や100.1%になることがあります。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hyou/?utm_source=graph&amp;utm_medium=site&amp;utm_campaign=hyou">Markdown表作成</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=graph&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=graph&amp;utm_medium=site&amp;utm_campaign=heikin">平均値・中央値</a><a href="https://mirai-type-lab.github.io/hensachi/?utm_source=graph&amp;utm_medium=site&amp;utm_campaign=hensachi">偏差値計算</a><a href="https://mirai-type-lab.github.io/json/?utm_source=graph&amp;utm_medium=site&amp;utm_campaign=json">JSON整形・CSV変換</a><a href="https://mirai-type-lab.github.io/counter/?utm_source=graph&amp;utm_medium=site&amp;utm_campaign=counter">カウンター（数取り）</a><a href="https://mirai-type-lab.github.io/?utm_source=graph&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入れたデータはこの端末の中だけで使い、送信しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
