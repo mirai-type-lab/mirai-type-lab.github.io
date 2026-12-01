@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>得点板（スコアボード）オンライン｜大きな数字・セット数・試合タイマー・全画面</title>
+<meta name="description" content="無料のオンライン得点板（スコアボード）。2〜6チームの点数をボタンで足し引き、セット数（ゲーム数）、試合タイマー（カウントダウン・経過時間）、全画面の大きな数字表示、ひとつ戻す、セットごとの点数の記録。閉じても同じ端末で続きから。登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tokuten/">
+<meta property="og:title" content="得点板（スコアボード）オンライン">
+<meta property="og:description" content="2〜6チームの点数・セット数・試合タイマー・全画面の大きな数字。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tokuten/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"得点板（スコアボード）","url":"https://mirai-type-lab.github.io/tokuten/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"何チームまで使えますか？","acceptedAnswer":{"@type":"Answer","text":"2〜6チーム（または6人）まで使えます。"}},{"@type":"Question","name":"ページを閉じたら点数は消えますか？","acceptedAnswer":{"@type":"Answer","text":"消えません。点数・セット数・記録はこの端末のブラウザに残り、次に開くと続きから使えます。"}},{"@type":"Question","name":"点数はどこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。この端末の中だけで使います。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:72px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+#teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.tm{background:#fff;border:1px solid #e3e7ef;border-top:6px solid var(--c);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.tm.lead{box-shadow:inset 0 0 0 2px #f1c40f}
+.tm .top{display:flex;gap:4px;align-items:center}.tm .top input[type=text]{flex:1;min-width:0;font-size:14px;padding:4px 6px}.tm .top input[type=color]{width:34px;height:30px;padding:0;border:none;background:none}
+.tm .sc{font-size:56px;font-weight:700;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--c)}
+.tm .sets{font-size:12px;color:#666;text-align:center}
+.tm .pm{display:flex;gap:4px;flex-wrap:wrap}.tm .pm button{flex:1;min-width:44px;font-size:18px;font-weight:700;padding:10px 0;border-radius:10px;border:1px solid var(--c);background:var(--c);color:#fff;cursor:pointer;touch-action:manipulation;font-family:inherit}.tm .pm button.m{background:#fff;color:var(--c)}
+#clock{font-size:40px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+#clock.end{color:#d0021b}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}th,td{border:1px solid #e3e7ef;padding:4px 6px;text-align:center}th{background:#f3f6fb}
+#fs{position:fixed;inset:0;background:#111;color:#fff;display:none;flex-direction:column;z-index:10;user-select:none;-webkit-user-select:none}
+#fs.on{display:flex}
+#fsClock{text-align:center;font-size:min(9vw,56px);font-weight:700;font-variant-numeric:tabular-nums;padding:6px}
+#fsClock.end{color:#ff5a5a}
+#fsGrid{flex:1;display:grid;gap:4px;padding:4px}
+.fp{border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;background:var(--c);position:relative;overflow:hidden}
+.fp .n{font-size:min(6vw,32px);opacity:.9;text-align:center;padding:0 6px}.fp .v{font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.fp .st{font-size:min(4vw,20px);opacity:.85}
+.fp .mi{position:absolute;bottom:8px;right:8px;font-size:18px;padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.25);color:#fff;font-family:inherit}
+#fsBar{display:flex;gap:8px;padding:8px;justify-content:center;flex-wrap:wrap}
+#fsBar button{font-size:15px;padding:10px 14px;border-radius:8px;border:1px solid #555;background:#222;color:#fff;font-family:inherit}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>得点板（スコアボード）</h1>
+<p class="sub">ボタンで点数を足し引きするオンラインの得点板。セット数・試合タイマー・全画面の大きな数字。閉じても同じ端末で続きから。送信しません。</p>
+
+<div class="card">
+<div class="row"><label>チーム数 <select id="n"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>ボタンの点 <input type="text" id="steps" value="1,2,3" style="width:90px" inputmode="numeric"></label>
+<label><input type="checkbox" id="snd"> 音</label></div>
+<div class="btns"><button id="bFs">全画面で表示</button><button class="s" id="bUndo">ひとつ戻す</button><button class="s" id="bSet">このセットを終える</button><button class="s" id="bReset">点数を0に</button><button class="s" id="bAll">セットも全部消す</button></div>
+<p class="note">キーボード：1〜6 でそのチームに＋1、Shift＋1〜6 で−1、Z でひとつ戻す、スペースでタイマー開始・停止。</p>
+</div>
+
+<div id="teams"></div>
+
+<div class="card" style="margin-top:12px">
+<div class="row"><label><input type="radio" name="cm" value="down" checked> 残り時間</label><label><input type="radio" name="cm" value="up"> 経過時間</label>
+<label>分 <input type="number" id="cMin" min="0" max="999" value="10"></label><label>秒 <input type="number" id="cSec" min="0" max="59" value="0"></label></div>
+<div id="clock">10:00</div>
+<div class="btns" style="justify-content:center"><button id="cGo">開始</button><button class="s" id="cReset">戻す</button></div>
+</div>
+
+<div class="card" style="margin-top:12px">
+<div style="font-size:14px;font-weight:700">セットごとの点数</div>
+<div id="hist" style="overflow-x:auto"></div>
+<div class="btns"><button class="s" id="bCopy">結果をコピー（Excelに貼れる）</button></div>
+<p class="note" id="msg"></p>
+</div>
+
+<div id="fs"><div id="fsClock"></div><div id="fsGrid"></div>
+<div id="fsBar"><button id="fsUndo">ひとつ戻す</button><button id="fsGo">タイマー</button><button id="fsSet">セット終了</button><button id="fsClose">閉じる</button></div></div>
+
+<h2>使いかた</h2>
+<div class="card" style="font-size:14px">
+<p>1. チーム数を選び、名前と色を変えます（例：赤組・白組、A・B）。</p>
+<p>2. 「＋1」「＋2」「＋3」で点を足し、「−」で減らします。ボタンの点は「1,2,3」の欄で変えられます（例：バスケは1,2,3、ラグビーは2,3,5）。いちばん点の多いチームは黄色の枠になります。</p>
+<p>3. セットやゲームが終わったら「このセットを終える」。点の多いチームのセット数が1つ増え、下の表に点数が残り、点数は0に戻ります（同点のときはどちらにも足しません）。</p>
+<p>4. 体育館やテレビに映すときは「全画面で表示」。チームの色の場所を押すと＋1、右下の「−1」で減らせます。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>どんなときに使えますか？</dt><dd>バレーボール・バスケットボール・卓球・バドミントン・フットサルなどの練習試合、運動会・球技大会、クイズ大会や早押し、カードゲーム・ボードゲーム・麻雀以外の点数つけ、オンラインの集まりの対抗戦などに使えます。</dd>
+<dt>ページを閉じたら点数は消えますか？</dt><dd>消えません。点数・セット数・記録はこの端末のブラウザにだけ残り、次に開くと続きから使えます（シークレットモードやブラウザのデータを消したときは残りません）。タイマーは閉じると止まります。</dd>
+<dt>押しまちがえたときは？</dt><dd>「ひとつ戻す」で最後の操作を取り消せます（セットを終えた操作も戻せます）。</dd>
+<dt>タイマーが0になると？</dt><dd>数字が赤くなり、「音」にチェックがあれば音が鳴ります。経過時間にすると0から数え上げます。</dd>
+<dt>点数はどこかに送られますか？</dt><dd>送りません。この端末の中だけで使います。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/taisen/?utm_source=tokuten&amp;utm_medium=site&amp;utm_campaign=taisen">トーナメント表・総当たり表</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=tokuten&amp;utm_medium=site&amp;utm_campaign=timer">タイマー・ストップウォッチ</a><a href="https://mirai-type-lab.github.io/counter/?utm_source=tokuten&amp;utm_medium=site&amp;utm_campaign=counter">カウンター（数取り）</a><a href="https://mirai-type-lab.github.io/kuji/?utm_source=tokuten&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き・チーム分け</a><a href="https://mirai-type-lab.github.io/saikoro/?utm_source=tokuten&amp;utm_medium=site&amp;utm_campaign=saikoro">サイコロ</a><a href="https://mirai-type-lab.github.io/?utm_source=tokuten&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／点数と記録はこの端末の中だけで使い、送信しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
