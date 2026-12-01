@@ -74,8 +74,6 @@ https://mirai-type-lab.github.io/tategaki/
 https://mirai-type-lab.github.io/bingo/
 https://mirai-type-lab.github.io/seki/
 https://mirai-type-lab.github.io/saikoro/
-https://mirai-type-lab.github.io/metronome/
-https://mirai-type-lab.github.io/counter/
 https://mirai-type-lab.github.io/about/
 https://mirai-type-lab.github.io/contact/
 https://mirai-type-lab.github.io/privacy/
@@ -88,6 +86,9 @@ https://mirai-type-lab.github.io/news/c/seiji/
 https://mirai-type-lab.github.io/news/c/odekake/
 https://mirai-type-lab.github.io/news/c/kagaku/
 https://mirai-type-lab.github.io/news/c/kenkyu/
+https://mirai-type-lab.github.io/news/seicho-kaigi-1201/
+https://mirai-type-lab.github.io/news/zeishu-1201/
+https://mirai-type-lab.github.io/news/tenki-1202/
 https://mirai-type-lab.github.io/news/yosan-zeisei-1130/
 https://mirai-type-lab.github.io/news/nencho-kiso-1201/
 https://mirai-type-lab.github.io/news/tenki-1201/
@@ -129,9 +130,3 @@ https://mirai-type-lab.github.io/news/h3-mhi/
 https://mirai-type-lab.github.io/news/kuma-buna/
 https://mirai-type-lab.github.io/news/npa-sms/
 https://mirai-type-lab.github.io/news/shurijo/
-https://mirai-type-lab.github.io/taisen/
-https://mirai-type-lab.github.io/tokuten/
-https://mirai-type-lab.github.io/graph/
-https://mirai-type-lab.github.io/anki/
-https://mirai-type-lab.github.io/suimin/
-https://mirai-type-lab.github.io/typing/
