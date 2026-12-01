@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>トーナメント表・総当たり表 作成｜名前を入れるだけ・シード自動・勝ち上がり・リーグ戦の順位</title>
+<meta name="description" content="無料のトーナメント表・総当たり表（リーグ戦）作成ツール。名前を入れるだけで、トーナメントは不戦勝（シード）を自動で配置し、名前を押すと勝ち上がり。総当たりは対戦の順番（節ごと）を作り、点数を入れると勝ち点・得失点差・順位を自動計算。抽選は暗号用乱数、印刷・コピーできます。登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/taisen/">
+<meta property="og:title" content="トーナメント表・総当たり表 作成">
+<meta property="og:description" content="名前を入れるだけ。シード自動・勝ち上がり・リーグ戦の順位計算・印刷。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/taisen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"トーナメント表・総当たり表 作成","url":"https://mirai-type-lab.github.io/taisen/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"人数が2の倍数でなくてもトーナメント表は作れますか？","acceptedAnswer":{"@type":"Answer","text":"作れます。2〜64人に対応し、足りない分は不戦勝（シード）として自動で配置します。名前を上から入れた順がシード順です。"}},{"@type":"Question","name":"総当たりの試合数は何試合ですか？","acceptedAnswer":{"@type":"Answer","text":"n人（チーム）なら n×(n−1)÷2 試合です。たとえば6チームなら15試合、5節で終わります。奇数のときは各節で1チームが休みになります。"}},{"@type":"Question","name":"入力した名前や結果は送信されますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。この端末のブラウザの中だけで使い、次に開くと続きから使えます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+input,select,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+textarea{width:100%;height:150px;line-height:1.5}
+input[type=number]{width:64px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;font-size:15px;padding:10px;border-radius:8px;border:1px solid #2a5bd7;background:#fff;color:#2a5bd7;cursor:pointer;font-family:inherit}.tabs button.on{background:#2a5bd7;color:#fff}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.msg{font-size:13px;color:#c0392b;min-height:1.4em}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+#out{margin-top:12px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:10px}
+#br{position:relative}
+#br svg{position:absolute;left:0;top:0;pointer-events:none}
+.sl{position:absolute;height:24px;border:1px solid #cfd6e4;border-radius:5px;background:#fff;font-size:12px;line-height:22px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;user-select:none}
+.sl.e{background:#f7f8fb;color:#bbb;cursor:default}
+.sl.bye{background:#f7f8fb;color:#aaa;cursor:default;font-style:italic}
+.sl.w{border-color:#2a5bd7;background:#eaf0fd;font-weight:700}
+.sl.ch{border-color:#d4a017;background:#fff6d6;font-weight:700}
+.sl .sd{color:#999;font-size:10px;margin-right:4px}
+.rh{position:absolute;top:0;font-size:11px;color:#777;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #e3e7ef;padding:4px 6px;text-align:center}th{background:#f3f6fb}td.l{text-align:left;white-space:nowrap}td.x{background:#eef1f6}
+.mt{display:flex;align-items:center;gap:6px;font-size:14px;margin:4px 0;flex-wrap:wrap}
+.mt .n{flex:1 1 90px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mt .n.r{text-align:right}
+.mt input{width:52px;text-align:center;padding:4px}
+.mt.d{opacity:.75}
+.sec{font-weight:700;font-size:13px;margin:10px 0 2px;color:#2a5bd7}
+.rest{font-size:12px;color:#888}
+@media print{body{background:#fff;padding:0}.noprint,h2.np,.faq,.links,footer,.sub{display:none!important}.scroll{border:none;overflow:visible}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1 id="ttl">トーナメント表・総当たり表 作成</h1>
+<p class="sub">名前を入れるだけ／シード自動・勝ち上がり・リーグ戦の順位計算／登録なし・送信なし</p>
+
+<div class="card noprint">
+<div class="tabs"><button id="tT" class="on" type="button">トーナメント</button><button id="tL" type="button">総当たり（リーグ戦）</button></div>
+<div class="row"><label>大会名 <input id="name" placeholder="例：町内ソフトボール大会" style="width:240px"></label></div>
+<label for="names" style="font-size:14px">参加者・チーム名（1行に1つ、2〜64）</label>
+<textarea id="names" placeholder="Aチーム&#10;Bチーム&#10;Cチーム&#10;Dチーム&#10;Eチーム"></textarea>
+<div class="row"><label><input type="checkbox" id="shuf"> 組み合わせを抽選する（暗号用乱数）</label></div>
+<div class="row" id="optT"><span class="note" style="margin:0">抽選しないときは、上から書いた順が第1シード・第2シード…になり、不戦勝は上位シードに付きます。</span></div>
+<div class="row" id="optL" style="display:none">勝ち <input type="number" id="pw" value="3" step="0.5"> 引き分け <input type="number" id="pd" value="1" step="0.5"> 負け <input type="number" id="pl" value="0" step="0.5"> 点 <label><input type="checkbox" id="dbl"> 2回戦総当たり（ホーム＆アウェイ）</label></div>
+<div class="btns"><button id="make" type="button">表を作る</button><button id="ex" class="s" type="button">例を入れる</button></div>
+<p class="msg" id="msg"></p>
+</div>
+
+<div id="out"></div>
+<div class="btns noprint" id="act" style="display:none"><button id="prt" class="s" type="button">印刷</button><button id="cp" class="s" type="button">文字でコピー</button><button id="clr" class="s" type="button">結果だけ消す</button></div>
+<p class="note noprint" id="hint"></p>
+
+<h2 class="np">使い方</h2>
+<div class="card noprint" style="font-size:14px">
+<p>【トーナメント】名前を押すと、その人（チーム）が次の回戦に勝ち上がります。まちがえたら、もう一方の名前を押し直せば先の結果も直ります。不戦勝の相手は自動で上がります。</p>
+<p>【総当たり】対戦の順番を「第1節・第2節…」で作ります。点数を入れると、星取表と順位表（勝ち点 → 得失点差 → 総得点 → 直接対決 の順）がすぐ変わります。奇数のときは各節で1チームが休みです。</p>
+<p class="note">試合数のめやす：トーナメントは n−1 試合、総当たりは n×(n−1)÷2 試合（8チームなら7試合と28試合）。</p>
+</div>
+
+<h2 class="np">よくある質問</h2>
+<dl class="faq">
+<dt>人数が2の倍数でなくても作れますか？</dt><dd>作れます。2〜64人に対応し、足りない分は不戦勝（シード）として上位シードに付けます。</dd>
+<dt>同じ順位のときはどう決めますか？</dt><dd>勝ち点が同じなら得失点差、それも同じなら総得点、さらに同じなら当事者どうしの対戦の勝ち点で決めます。それでも並ぶときは同じ順位で表示します。大会の決まりがちがうときは、そちらを優先してください。</dd>
+<dt>入力した名前や結果は送信されますか？</dt><dd>送りません。この端末のブラウザの中だけで使い、次に開くと続きから使えます。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/kuji/?utm_source=taisen&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き・チーム分け</a><a href="https://mirai-type-lab.github.io/amida/?utm_source=taisen&amp;utm_medium=site&amp;utm_campaign=amida">あみだくじ</a><a href="https://mirai-type-lab.github.io/roulette/?utm_source=taisen&amp;utm_medium=site&amp;utm_campaign=roulette">ルーレット</a><a href="https://mirai-type-lab.github.io/counter/?utm_source=taisen&amp;utm_medium=site&amp;utm_campaign=counter">カウンター（数取り）</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=taisen&amp;utm_medium=site&amp;utm_campaign=timer">タイマー</a><a href="https://mirai-type-lab.github.io/?utm_source=taisen&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／名前と結果はこの端末の中だけで使い、送信しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
