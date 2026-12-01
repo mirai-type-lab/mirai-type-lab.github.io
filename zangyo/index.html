@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>残業代計算｜月給・時給から時間外・深夜・休日・月60時間超の割増賃金を計算</title>
+<meta name="description" content="月給（または時給・日給）と残業時間を入れるだけで、1時間あたりの賃金と残業代の目安を計算。時間外25％・月60時間を超えた分50％・深夜25％・法定休日35％、深夜と重なったときの50％・60％・75％、法定内残業も分けて表に。月平均所定労働時間は年間休日から自動計算。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/zangyo/">
+<meta property="og:title" content="残業代計算｜時間外・深夜・休日・60時間超の割増">
+<meta property="og:description" content="月給と残業時間から1時間あたりの賃金と残業代の目安。25％・50％・35％・深夜の重なりも自動。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/zangyo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"残業代計算","url":"https://mirai-type-lab.github.io/zangyo/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"残業代の割増率は？","acceptedAnswer":{"@type":"Answer","text":"労働基準法で決まっている最低の率は、法定労働時間（1日8時間・週40時間）を超えた時間外労働が25％以上、時間外労働が月60時間を超えた分は50％以上、法定休日の労働が35％以上、深夜（22時〜5時）が25％以上です。時間外と深夜が重なると50％以上（60時間超の分は75％以上）、法定休日と深夜が重なると60％以上になります。会社の決まりでこれより高い率のこともあります。"}},{"@type":"Question","name":"1時間あたりの賃金はどう出す？","acceptedAnswer":{"@type":"Answer","text":"月給制では、月給から家族手当・通勤手当・別居手当・子女教育手当・住宅手当・臨時の賃金・1か月を超えるごとに払う賃金（賞与など）を除いた額を、1か月平均の所定労働時間で割ります。1か月平均の所定労働時間は（1年の日数−年間休日）×1日の所定労働時間÷12で出せます。"}},{"@type":"Question","name":"月60時間超の50％は中小企業も？","acceptedAnswer":{"@type":"Answer","text":"はい。2023年4月1日から中小企業にも適用されています。法定休日の労働時間は60時間に数えません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row label{min-width:0}
+.g{display:grid;grid-template-columns:1fr 120px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.row input,.row select{width:auto}
+input.n{text-align:right}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left}
+table.h td.r,table.h th.r{text-align:right}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>残業代計算</h1>
+<p class="sub">時間外・深夜・法定休日・月60時間超の割増を自動で分けて計算（目安）</p>
+
+<h2>1. 1時間あたりの賃金</h2>
+<div class="card">
+<div class="tabs" id="kind"><button data-k="m" class="on">月給</button><button data-k="h">時給</button><button data-k="d">日給</button></div>
+<div id="kM">
+<div class="g" style="margin-top:10px">
+<span>基本給（円）</span><input class="n" id="kihon" inputmode="numeric" value="250000">
+<span>計算に入れる手当（円）<small>役職手当・資格手当・皆勤手当・一律の住宅手当など</small></span><input class="n" id="teate" inputmode="numeric" value="20000">
+<span>1か月平均の所定労働時間<small>わかればここに。空なら下の年間休日から計算</small></span><input class="n" id="heikin" inputmode="decimal" placeholder="自動">
+<span>年間休日（日）</span><input class="n" id="kyujitsu" inputmode="numeric" value="120">
+<span>1日の所定労働時間（時間）</span><input class="n" id="nichi" inputmode="decimal" value="8">
+</div>
+<p class="note">入れない手当：家族手当・通勤手当・別居手当・子女教育手当・住宅手当（家賃に応じて変わるもの）・臨時の賃金・賞与など1か月を超えるごとに払う賃金（労働基準法施行規則21条）。固定残業代（みなし残業代）も1時間あたりの計算には入れません。</p>
+</div>
+<div id="kH" class="hide"><div class="g" style="margin-top:10px"><span>時給（円）</span><input class="n" id="jikyu" inputmode="numeric" value="1200"></div></div>
+<div id="kD" class="hide"><div class="g" style="margin-top:10px"><span>日給（円）</span><input class="n" id="nikkyu" inputmode="numeric" value="10000"><span>1日の所定労働時間（時間）</span><input class="n" id="nichi2" inputmode="decimal" value="8"></div></div>
+<div class="res"><div>1か月平均の所定労働時間<b id="oHeikin">-</b></div><div>1時間あたりの賃金<b id="oTanka">-</b></div></div>
+</div>
+
+<h2>2. 残業した時間（1か月）</h2>
+<div class="card">
+<p class="note" style="margin-top:0">「10:30」でも「10.5」でも入れられます（どちらも10時間30分）。深夜は22時〜翌5時。</p>
+<div class="g" style="margin-top:8px">
+<span>時間外（深夜でない）<small>1日8時間・週40時間を超えた分</small></span><input class="n" id="t1" inputmode="decimal" value="20">
+<span>時間外で深夜</span><input class="n" id="t2" inputmode="decimal" value="0">
+<span>法定休日（深夜でない）<small>週1日の法定休日に働いた時間</small></span><input class="n" id="t3" inputmode="decimal" value="0">
+<span>法定休日で深夜</span><input class="n" id="t4" inputmode="decimal" value="0">
+<span>所定時間内の深夜<small>夜勤など、時間外ではない深夜</small></span><input class="n" id="t5" inputmode="decimal" value="0">
+<span>法定内残業<small>所定（例7時間）は超えたが8時間以内の分。割増なし</small></span><input class="n" id="t6" inputmode="decimal" value="0">
+<span>時間外が60時間を超えた分のうち深夜<small>60時間を超えたときだけ。わからなければ0</small></span><input class="n" id="t7" inputmode="decimal" value="0">
+</div>
+</div>
+
+<h2>3. 割増率と端数</h2>
+<div class="card">
+<div class="g">
+<span>時間外（％）<small>法律の最低25％</small></span><input class="n" id="r1" inputmode="decimal" value="25">
+<span>月60時間を超えた時間外（％）<small>法律の最低50％</small></span><input class="n" id="r2" inputmode="decimal" value="50">
+<span>法定休日（％）<small>法律の最低35％</small></span><input class="n" id="r3" inputmode="decimal" value="35">
+<span>深夜（％）<small>法律の最低25％、重なると足す</small></span><input class="n" id="r4" inputmode="decimal" value="25">
+<span>1円未満の端数</span><select id="hasu"><option value="r">50銭未満切り捨て・以上切り上げ</option><option value="u">切り上げ</option><option value="n">そのまま（小数）</option></select>
+</div>
+<p class="note">端数は区分ごとの金額で処理します。1か月の時間の合計で30分未満切り捨て・以上切り上げにする扱いは認められていますが、毎日の残業を切り捨てるのは認められていません（厚生労働省の通達）。</p>
+</div>
+
+<h2>結果</h2>
+<div class="card">
+<div class="big">残業代の合計（目安）<br><b id="oSum">-</b></div>
+<p class="warn" id="oWarn"></p>
+<table class="h"><thead><tr><th>区分</th><th class="r">時間</th><th class="r">倍率</th><th class="r">金額</th></tr></thead><tbody id="oTbl"></tbody></table>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="c" id="copy">結果をコピー</button></div>
+</div>
+
+<h2>割増率の早見表（労働基準法の最低）</h2>
+<div class="card">
+<table class="h"><tbody>
+<tr><td>時間外（1日8時間・週40時間を超えた分）</td><td class="r">25％以上</td></tr>
+<tr><td>時間外が月60時間を超えた分</td><td class="r">50％以上</td></tr>
+<tr><td>深夜（22時〜5時）</td><td class="r">25％以上</td></tr>
+<tr><td>時間外＋深夜</td><td class="r">50％以上</td></tr>
+<tr><td>60時間超の時間外＋深夜</td><td class="r">75％以上</td></tr>
+<tr><td>法定休日</td><td class="r">35％以上</td></tr>
+<tr><td>法定休日＋深夜</td><td class="r">60％以上</td></tr>
+</tbody></table>
+<p class="note">月60時間を超えた分の50％は、2023年4月1日から中小企業にも適用。法定休日の時間は60時間に数えません。法定休日に8時間を超えて働いても、時間外の25％は足さず35％のままです。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>土曜日に働いたら35％？</dt><dd>35％になるのは週1日の「法定休日」に働いた分だけです。土日休みの会社で、日曜を法定休日としているなら、土曜の労働は週40時間を超えた分が時間外（25％）になります。どの日が法定休日かは就業規則で確かめてください。</dd>
+<dt>管理職は残業代が出ない？</dt><dd>労働基準法の「管理監督者」にあたる人は時間外・休日の割増の対象外ですが、深夜の割増（25％）は出ます。肩書きが管理職でも、実際の権限や待遇によっては管理監督者にあたらないことがあります。</dd>
+<dt>固定残業代（みなし残業）があるときは？</dt><dd>このページで出した残業代が固定残業代より多ければ、その差額は別に払われるのがきまりです。固定残業代の額は「1時間あたりの賃金」に入れずに計算してください。</dd>
+<dt>この金額で正しい？</dt><dd>ここで出すのは法律の最低の率での目安です。会社の決まり（就業規則・賃金規程）でもっと高い率のこともあります。食いちがいがあるときは、会社の担当や、労働基準監督署・総合労働相談コーナーに相談できます。</dd>
+</dl>
+<p class="note">出どころ：労働基準法37条・同施行規則19条・21条、厚生労働省「確かめよう労働条件」。入力はこのページの中だけで扱い、送信しません。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/jikyu/?utm_source=zangyo&amp;utm_medium=site&amp;utm_campaign=jikyu">時給・月給・年収の換算</a><a href="https://mirai-type-lab.github.io/jikan/?utm_source=zangyo&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a><a href="https://mirai-type-lab.github.io/gensen/?utm_source=zangyo&amp;utm_medium=site&amp;utm_campaign=gensen">源泉徴収税額計算</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=zangyo&amp;utm_medium=site&amp;utm_campaign=hiwari">日割り計算</a><a href="https://mirai-type-lab.github.io/dentaku/?utm_source=zangyo&amp;utm_medium=site&amp;utm_campaign=dentaku">電卓</a><a href="https://mirai-type-lab.github.io/?utm_source=zangyo&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var KEY='zangyo1',kind='m';
+var IDS=['kihon','teate','heikin','kyujitsu','nichi','jikyu','nikkyu','nichi2','t1','t2','t3','t4','t5','t6','t7','r1','r2','r3','r4','hasu'];
+function num(s){s=String(s||'').replace(/[０-９．：，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[,円\s]/g,'');var v=parseFloat(s);return isFinite(v)?v:0}
+function hrs(s){s=String(s||'').replace(/[０-９．：]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).trim();if(!s)return 0;var m=s.match(/^(\d+):(\d{1,2})$/);if(m)return +m[1]+(+m[2])/60;var v=parseFloat(s);return isFinite(v)&&v>0?v:0}
+function rnd(x,h){if(h==='n')return Math.round(x*100)/100;if(h==='u')return Math.ceil(x-1e-9);return Math.floor(x+0.5+1e-9)}
+function yen(x){return x.toLocaleString('ja-JP',{maximumFractionDigits:2})+'円'}
+function hm(h){var m=Math.round(h*60);return Math.floor(m/60)+':'+('0'+m%60).slice(-2)}
+function calc(v){
+ var heikin=null,tanka=0;
+ if(v.kind==='m'){heikin=v.heikin>0?v.heikin:(365-v.kyujitsu)*v.nichi/12;tanka=heikin>0?(v.kihon+v.teate)/heikin:0}
+ else if(v.kind==='h')tanka=v.jikyu;else tanka=v.nichi2>0?v.nikkyu/v.nichi2:0;
+ var R1=v.r1/100,R2=v.r2/100,R3=v.r3/100,R4=v.r4/100,warn=[];
+ var tot=v.t1+v.t2,over=Math.max(0,tot-60);
+ var oN=Math.min(v.t7,v.t2,over);if(v.t7>oN+1e-9&&over>0)warn.push('「60時間を超えた分のうち深夜」は時間外の深夜・60時間を超えた時間より多くできないので '+hm(oN)+' にしました。');
+ var oD=over-oN, iN=v.t2-oN, iD=v.t1-oD;
+ if(iD<-1e-9){iN+=iD;oN-=iD;oD+=iD;iD=0}
+ var rows=[
+  ['時間外',iD,1+R1],['時間外・深夜',iN,1+R1+R4],['60時間超の時間外',oD,1+R2],['60時間超の時間外・深夜',oN,1+R2+R4],
+  ['法定休日',v.t3,1+R3],['法定休日・深夜',v.t4,1+R3+R4],['所定内の深夜（割増分だけ）',v.t5,R4],['法定内残業',v.t6,1]];
+ var sum=0;rows=rows.filter(function(r){return r[1]>1e-9}).map(function(r){var a=rnd(tanka*r[2]*r[1],v.hasu);sum+=a;return{n:r[0],h:r[1],k:r[2],a:a}});
+ if(R1<.25||R2<.5||R3<.35||R4<.25)warn.push('割増率が法律の最低より低くなっています。');
+ if(tot>45)warn.push('時間外が月45時間を超えています（36協定の原則の上限。特別条項があっても休日労働を含め月100時間未満などの上限があります）。');
+ return{heikin:heikin,tanka:tanka,rows:rows,sum:Math.round(sum*100)/100,warn:warn}}
+function read(){var v={kind:kind};IDS.forEach(function(i){var e=$(i);if(i==='hasu')v[i]=e.value;else if(/^t\d/.test(i))v[i]=hrs(e.value);else v[i]=num(e.value)});return v}
+function draw(){var v=read(),r=calc(v);
+ $('oHeikin').textContent=r.heikin!=null?(Math.round(r.heikin*100)/100)+'時間':'-';
+ $('oTanka').textContent=r.tanka>0?yen(Math.round(r.tanka*100)/100):'-';
+ $('oSum').textContent=yen(r.sum);$('oWarn').innerHTML=r.warn.join('<br>');
+ $('oTbl').innerHTML=r.rows.map(function(x){return'<tr><td>'+x.n+'</td><td class="r">'+hm(x.h)+'</td><td class="r">'+x.k.toFixed(2)+'</td><td class="r">'+yen(x.a)+'</td></tr>'}).join('')||'<tr><td colspan="4">残業の時間を入れてください</td></tr>';
+ window.__last=r;try{var s={kind:kind};IDS.forEach(function(i){s[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function setKind(k){kind=k;[].forEach.call($('kind').children,function(b){b.className=b.dataset.k===k?'on':''});$('kM').className=k==='m'?'':'hide';$('kH').className=k==='h'?'':'hide';$('kD').className=k==='d'?'':'hide';draw()}
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){IDS.forEach(function(i){if(s[i]!=null)$(i).value=s[i]});kind=s.kind||'m'}}catch(e){}
+[].forEach.call($('kind').children,function(b){b.addEventListener('click',function(){setKind(b.dataset.k)})});
+IDS.forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var r=window.__last;if(!r)return;var t='残業代の目安 '+yen(r.sum)+'（1時間あたり '+yen(Math.round(r.tanka*100)/100)+'）\n'+r.rows.map(function(x){return x.n+' '+hm(x.h)+' ×'+x.k.toFixed(2)+' = '+yen(x.a)}).join('\n')+'\nhttps://mirai-type-lab.github.io/zangyo/';try{navigator.clipboard.writeText(t);this.textContent='コピーしました'}catch(e){}});
+setKind(kind);
+window.__zangyo={calc:calc};
+</script>
+</body>
+</html>
