@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>席替えツール｜名前を入れて座席表をランダム作成・前の席希望・離す組・印刷</title>
+<meta name="description" content="無料の席替えツール。名前（または出席番号）を入れて、縦と横の席の数を決めるだけで座席表をランダムに作成。使わない席の指定、前の席の希望（目が悪い人など）、となりにしない組、教卓側・後ろ側からの見え方の切りかえ、1人ずつ発表、印刷・表のコピーまで。登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/seki/">
+<meta property="og:title" content="席替えツール（座席表ランダム作成）">
+<meta property="og:description" content="名前を入れて座席表をランダム作成。前の席の希望・となりにしない組・使わない席・印刷。送信なし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/seki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"席替えツール","url":"https://mirai-type-lab.github.io/seki/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"前の席にしたい人がいるときは？","acceptedAnswer":{"@type":"Answer","text":"名前のあとに「＃前」と書くと、前から2列目までのどこかに入ります。何列目までにするかは変えられます。"}},{"@type":"Question","name":"となり同士にしたくない2人がいるときは？","acceptedAnswer":{"@type":"Answer","text":"「となりにしない組」に「山田,鈴木」のように1行に1組書くと、左右と前後でとなりにならない並びを探します。"}},{"@type":"Question","name":"名前はどこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。計算はこの端末の中だけで行い、入力はこの端末のブラウザにだけ残ります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row label{font-size:13px}
+input,select,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input[type=number]{width:72px}
+textarea{width:100%;min-height:120px;line-height:1.6}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{font-size:13px;color:#c0392b;margin-top:6px;min-height:1em}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+#go{font-size:17px;font-weight:700;padding:10px 28px;border-radius:24px;background:#c0392b;border-color:#c0392b}
+.front{text-align:center;font-size:13px;font-weight:700;background:#3b4a63;color:#fff;border-radius:6px;padding:4px;margin:8px auto;max-width:240px}
+.tw{overflow-x:auto;padding-bottom:4px}
+.grid{display:grid;gap:5px;margin:0 auto;min-width:min-content}
+.grid div{min-width:64px;min-height:46px;border:1px solid #cfd6e4;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:700;padding:2px;word-break:break-all;line-height:1.3;cursor:pointer;user-select:none}
+.grid div.off{background:repeating-linear-gradient(45deg,#eef0f4 0 6px,#e2e6ee 6px 12px);color:#99a;font-weight:400;font-size:11px}
+.grid div.fr{border-color:#f2b705;box-shadow:inset 0 0 0 2px #ffe7a8}
+.grid div.hid{color:transparent}
+.grid div.new{background:#fff4d6}
+#st{font-size:13px;color:#555;text-align:center;margin-top:6px}
+@media print{body{background:#fff;padding:0}.wrap>*:not(#out){display:none!important}#out>*:not(.pv){display:none!important}.grid div{font-size:14px;min-height:54px}.grid div.hid{color:#222}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>席替えツール</h1>
+<p class="sub">名前を入れて、座席表をランダムに作成。前の席の希望・となりにしない組・使わない席にも対応。入力はこの端末の中だけで使い、送信しません。</p>
+
+<div class="card">
+<div class="row"><label>横（列の数）<input type="number" id="cols" min="1" max="12" value="6"></label><label>縦（前から何列）<input type="number" id="rows" min="1" max="12" value="6"></label></div>
+<label class="note" for="names">名前（1行に1人。空欄なら 1〜人数 の番号で作ります。「＃前」をつけると前の席に）</label>
+<textarea id="names" placeholder="例）&#10;山田&#10;鈴木 ＃前&#10;佐藤&#10;…"></textarea>
+<div class="row"><label>名前が空欄のときの人数<input type="number" id="num" min="1" max="144" value="36"></label><label>「＃前」は前から<select id="fn"><option>1</option><option selected>2</option><option>3</option></select>列目まで</label></div>
+<label class="note" for="pairs">となりにしない組（1行に1組、「山田,鈴木」。左右・前後でとなりにしません）</label>
+<textarea id="pairs" style="min-height:60px" placeholder="例）山田,鈴木"></textarea>
+<div class="row"><label><input type="checkbox" id="diag"> ななめもとなりとみなす</label></div>
+<p class="note">使わない席は、下の座席表のマスを押すと切りかわります（斜線＝使わない）。</p>
+<div class="btns"><button id="go">席替えする</button><button class="s" id="one">1人ずつ発表</button><button class="s" id="flip">後ろから見る</button></div>
+<p class="err" id="err"></p>
+</div>
+
+<div id="out">
+<h2>座席表</h2>
+<div class="pv">
+<div class="front" id="fr1">前（教卓・黒板）</div>
+<div class="tw"><div class="grid" id="grid"></div></div>
+<div class="front" id="fr2" style="display:none">前（教卓・黒板）</div>
+</div>
+<p id="st"></p>
+<div class="btns"><button class="s" id="copy">表をコピー（Excel に貼れる）</button><button class="s" id="print">印刷</button><button class="s" id="clr">結果を消す</button></div>
+</div>
+
+<h2>使い方</h2>
+<div class="card" style="font-size:14px">
+<p>① 教室や会場の席の数（横の列の数と、前から何列あるか）を入れます。</p>
+<p>② 名前を1行に1人ずつ貼ります。名簿から列ごとコピーして貼ってもOK。空欄なら出席番号（1〜人数）で作ります。</p>
+<p>③ 人より席が多いときは、使わない席（通路・欠けている席・うしろの端など）をマスを押して指定します。指定しないと、うしろの席から空きます。</p>
+<p>④「席替えする」を押すと、暗号用の乱数で並びを決めます。「1人ずつ発表」は前の席から1人ずつ名前が出ます。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>前の席にしたい人がいるときは？</dt><dd>名前のあとに「＃前」（#前 でも可）と書くと、前から2列目までのどこかに入ります。何列目までにするかは「＃前」は前から○列目まで で変えられます。希望の人が多すぎて入りきらないときはお知らせします。</dd>
+<dt>となり同士にしたくない2人がいるときは？</dt><dd>「となりにしない組」に「山田,鈴木」のように1行に1組書きます。左右・前後（チェックを入れるとななめも）でとなりにならない並びを、最大5000回まで探します。見つからないときはお知らせします。</dd>
+<dt>前回と同じ席にならないようにできますか？</dt><dd>前回の結果がこの端末に残っているときは、なるべく前回と同じ席にならない並びを選び、同じ席になった人の数を表示します。</dd>
+<dt>座席表は教卓から見た向きですか？</dt><dd>はじめは上が前（教卓・黒板）の、うしろの席から前を見た向きです。「後ろから見る」を押すと、教卓に立った先生から見た向き（下が前）に切りかわります。</dd>
+<dt>名前はどこかに送られますか？</dt><dd>送りません。計算はこの端末の中だけで行い、入力と前回の結果はこの端末のブラウザにだけ残ります。共用のパソコンでは「結果を消す」を押してください。</dd>
+<dt>教室以外でも使えますか？</dt><dd>会社のフリーアドレス、宴会・食事会の席決め、研修や会議の座席、試験の座席などにも使えます。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/kuji/?utm_source=seki&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き・チーム分け</a><a href="https://mirai-type-lab.github.io/amida/?utm_source=seki&amp;utm_medium=site&amp;utm_campaign=amida">あみだくじ</a><a href="https://mirai-type-lab.github.io/roulette/?utm_source=seki&amp;utm_medium=site&amp;utm_campaign=roulette">ルーレット作成</a><a href="https://mirai-type-lab.github.io/bingo/?utm_source=seki&amp;utm_medium=site&amp;utm_campaign=bingo">ビンゴマシン</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=seki&amp;utm_medium=site&amp;utm_campaign=timer">タイマー</a><a href="https://mirai-type-lab.github.io/?utm_source=seki&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／名前と座席表はこの端末の中だけで使い、送信しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function rnd(){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
+function ri(n){return Math.floor(rnd()*n)}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=ri(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function sget(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function sset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function zen(s){return String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)})}
+function cl(v,a,b,d){v=parseInt(zen(v),10);return v>=a&&v<=b?v:d}
+var S=sget('seki_s')||{};
+var off=S.off||{},res=S.res||null,prev=S.prev||null,flip=false,reveal=-1,timer=null;
+['cols','rows','num','fn'].forEach(function(k){if(S[k])$(k).value=S[k]});
+if(S.names)$('names').value=S.names;if(S.pairs)$('pairs').value=S.pairs;if(S.diag)$('diag').checked=true;
+function R(){return cl($('rows').value,1,12,6)}function C(){return cl($('cols').value,1,12,6)}
+function save(){sset('seki_s',{cols:$('cols').value,rows:$('rows').value,num:$('num').value,fn:$('fn').value,names:$('names').value,pairs:$('pairs').value,diag:$('diag').checked,off:off,res:res,prev:prev})}
+function people(){
+  var t=$('names').value.split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean),a=[];
+  if(!t.length){var n=cl($('num').value,1,144,36);for(var i=1;i<=n;i++)a.push({n:String(i),f:false});return a}
+  t.forEach(function(s){var f=/[#＃]\s*前\s*$/.test(s);s=s.replace(/[#＃]\s*前\s*$/,'').trim();if(s)a.push({n:s,f:f})});return a}
+function seats(){var r=R(),c=C(),a=[];for(var y=0;y<r;y++)for(var x=0;x<c;x++)if(!off[y+'_'+x])a.push([y,x]);return a}
+function adj(p,q,d){var dy=Math.abs(p[0]-q[0]),dx=Math.abs(p[1]-q[1]);return d?(dy<=1&&dx<=1&&(dy+dx)>0):(dy+dx===1)}
+function attempt(P,av,fn,pairs,d){
+  /* 席は前から順。人数＜席数なら後ろの席から空ける */
+  av=av.slice().sort(function(a,b){return a[0]-b[0]||rnd()-.5});
+  var use=av.slice(0,P.length);
+  var fs=shuf(use.filter(function(s){return s[0]<fn})),bs=shuf(use.filter(function(s){return s[0]>=fn}));
+  var F=P.filter(function(p){return p.f}),N=P.filter(function(p){return !p.f});
+  if(F.length>fs.length)return {err:'「＃前」の人（'+F.length+'人）が前の'+fn+'列目までの席（'+fs.length+'席）に入りきりません。列を増やすか「＃前」を減らしてください。'};
+  var rest=shuf(fs.slice(F.length).concat(bs)),m={};
+  shuf(F).forEach(function(p,i){m[p.n]=fs[i]});shuf(N).forEach(function(p,i){m[p.n]=rest[i]});
+  for(var i=0;i<pairs.length;i++){var a=m[pairs[i][0]],b=m[pairs[i][1]];if(a&&b&&adj(a,b,d))return {bad:true,m:m}}
+  return {m:m}}
+function sameCount(m){if(!prev)return 0;var k=0;for(var n in m)if(prev[n]&&prev[n][0]===m[n][0]&&prev[n][1]===m[n][1])k++;return k}
+function run(){
+  $('err').textContent='';clearInterval(timer);reveal=-1;if(res)prev=res.m;
+  var P=people(),av=seats(),fn=+$('fn').value,d=$('diag').checked;
+  var seen={},dup=[];P.forEach(function(p){if(seen[p.n])dup.push(p.n);seen[p.n]=1});
+  if(dup.length){$('err').textContent='同じ名前があります（'+dup.slice(0,5).join('・')+'）。「山田A」「山田B」のように分けてください。';return false}
+  if(P.length>av.length){$('err').textContent='人数（'+P.length+'人）が使える席（'+av.length+'席）より多いです。席を増やすか、使わない席を減らしてください。';return false}
+  var pairs=$('pairs').value.split(/\r?\n/).map(function(s){return s.split(/[,、，\s]+/).map(function(t){return t.trim()}).filter(Boolean)}).filter(function(a){return a.length>=2}).map(function(a){return [a[0],a[1]]});
+  var unk=[];pairs.forEach(function(p){p.forEach(function(n){if(!seen[n])unk.push(n)})});
+  var best=null,bs=1e9,ok=false;
+  for(var t=0;t<5000;t++){var r=attempt(P,av,fn,pairs,d);if(r.err){$('err').textContent=r.err;return false}
+    if(r.bad)continue;ok=true;var s=sameCount(r.m);if(s<bs){best=r.m;bs=s}if(bs===0||t>300)break}
+  if(!ok){$('err').textContent='となりにしない組をすべて守る並びが見つかりませんでした。組を減らすか、席を広げてください。';return false}
+  res={m:best,r:R(),c:C(),same:prev?bs:null,unk:unk};save();draw();return true}
+function draw(){
+  var r=R(),c=C(),g=$('grid'),h='',inv={};
+  if(res&&res.r===r&&res.c===c)for(var n in res.m)inv[res.m[n][0]+'_'+res.m[n][1]]=n;
+  var fn=+$('fn').value,order=[];
+  for(var y=0;y<r;y++)for(var x=0;x<c;x++)order.push([y,x]);
+  var vis=flip?order.slice().reverse():order;
+  g.style.gridTemplateColumns='repeat('+c+',minmax(64px,1fr))';
+  var idx={},k=0;order.forEach(function(s){var key=s[0]+'_'+s[1];if(inv[key]!=null)idx[key]=k++});
+  vis.forEach(function(s){var key=s[0]+'_'+s[1],cls=[],txt='';
+    if(off[key]){cls.push('off');txt='使わない'}else if(inv[key]!=null){txt=inv[key];if(reveal>=0&&idx[key]>=reveal)cls.push('hid');if(reveal>=0&&idx[key]===reveal-1)cls.push('new')}
+    if(s[0]<fn&&!off[key])cls.push('fr');
+    h+='<div data-k="'+key+'" class="'+cls.join(' ')+'">'+esc(txt)+'</div>'});
+  g.innerHTML=h;$('fr1').style.display=flip?'none':'';$('fr2').style.display=flip?'':'none';
+  var P=people().length,av=seats().length,st='席 '+r*c+'（使う '+av+'）・人数 '+P+'。黄色のふち＝前の'+fn+'列目まで。';
+  if(res&&res.r===r&&res.c===c){if(res.same!=null)st+=' 前回と同じ席：'+res.same+'人。';if(res.unk&&res.unk.length)st+=' 「となりにしない組」の '+res.unk.slice(0,3).join('・')+' は名前の一覧にありません。'}
+  $('st').textContent=st}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+$('grid').onclick=function(e){var d=e.target.closest('[data-k]');if(!d)return;var k=d.getAttribute('data-k');if(off[k])delete off[k];else off[k]=1;res=null;save();draw()};
+['cols','rows','num','fn','names','pairs','diag'].forEach(function(k){$(k).addEventListener('change',function(){save();draw()})});
+$('go').onclick=function(){run()};
+$('one').onclick=function(){if(!run())return;var tot=Object.keys(res.m).length;reveal=0;draw();clearInterval(timer);
+  timer=setInterval(function(){reveal++;draw();if(reveal>tot){clearInterval(timer);reveal=-1;draw()}},700)};
+$('flip').onclick=function(){flip=!flip;this.textContent=flip?'前から見る':'後ろから見る';draw()};
+$('copy').onclick=function(){if(!res){$('err').textContent='先に「席替えする」を押してください。';return}
+  var r=res.r,c=res.c,inv={},rows=[];for(var n in res.m)inv[res.m[n][0]+'_'+res.m[n][1]]=n;
+  for(var y=0;y<r;y++){var a=[];for(var x=0;x<c;x++)a.push(inv[y+'_'+x]||'');rows.push(a.join('\t'))}
+  var t='前（教卓）\n'+rows.join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('st').textContent='コピーしました（上が前）。'},function(){prompt('コピーしてください',t)})};
+$('print').onclick=function(){reveal=-1;draw();window.print()};
+$('clr').onclick=function(){if(!confirm('席替えの結果と前回の記録を消しますか？（名前の入力は残ります）'))return;res=null;prev=null;save();draw()};
+draw();
+window.__seki={attempt:attempt,adj:adj,people:people,seats:seats,state:function(){return {res:res,prev:prev,off:off}}};
+})();
+</script>
+</body>
+</html>
