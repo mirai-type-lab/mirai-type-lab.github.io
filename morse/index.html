@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>モールス信号変換｜文字⇔符号（欧文・和文）・音で聞く・符号表</title>
+<meta name="description" content="英字・数字・カタカナ・ひらがなをモールス信号に変換、モールス符号を文字に戻す（欧文・和文）。濁点・半濁点・長音にも対応、速さを選んで音で聞ける、符号表つき。送信・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/morse/">
+<meta property="og:title" content="モールス信号変換（欧文・和文）">
+<meta property="og:description" content="文字⇔モールス符号をその場で。和文の濁点も、音で聞くのも。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/morse/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "モールス信号変換", "url": "https://mirai-type-lab.github.io/morse/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "SOS のモールス信号は？", "acceptedAnswer": {"@type": "Answer", "text": "「・・・－－－・・・」（... --- ...）です。S・O・S の3文字を区切らず、ひと続きで打つのが決まりです。"}}, {"@type": "Question", "name": "短点と長点の長さは？", "acceptedAnswer": {"@type": "Answer", "text": "短点を1とすると長点は3、点と点のあいだは1、文字のあいだは3、ことばのあいだは7の長さです。"}}, {"@type": "Question", "name": "和文モールスの濁点・半濁点はどう打つ？", "acceptedAnswer": {"@type": "Answer", "text": "「ガ」はカ（・－・・）のあとに濁点「・・」、「パ」はハ（－・・・）のあとに半濁点「・・－－・」を打ちます。長音「ー」は「・－－・－」です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+
+</head>
+<body>
+<div class="wrap">
+<h1>モールス信号変換</h1>
+<p class="sub">文字⇔モールス符号（欧文・和文）、音で聞く、符号表。入れた文字は送信・保存しません</p>
+<h2>文字 → モールス符号</h2>
+<div class="card">
+<div class="tabs"><button id="m1" class="on">欧文（英字・数字）</button><button id="m2">和文（カタカナ・ひらがな）</button></div>
+<textarea id="t1">SOS</textarea>
+<div class="res"><div class="big" id="r1" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px">—</div><div class="f" id="f1"></div></div>
+<div class="row"><span class="k">速さ</span><select id="wpm"><option value="5">5語/分（ゆっくり）</option><option value="10" selected>10語/分</option><option value="15">15語/分</option><option value="20">20語/分</option><option value="25">25語/分</option></select><span class="k">音の高さ</span><select id="hz"><option>500</option><option selected>700</option><option>900</option></select>Hz</div>
+<div class="btns"><button id="play">▶ 音で聞く</button><button class="s" id="stop">■ 止める</button><button class="s" id="cp1">符号をコピー</button></div>
+<p class="note">文字と文字のあいだは空白1つ、ことばのあいだは「 / 」で区切って出します。和文の濁音（ガ）は「カ＋濁点」、半濁音（パ）は「ハ＋半濁点」の2文字で打ちます。小さい「ッ・ャ」はふつうの大きさの字で打ちます。</p>
+</div>
+<h2>モールス符号 → 文字</h2>
+<div class="card">
+<div class="tabs"><button id="n1" class="on">欧文として読む</button><button id="n2">和文として読む</button></div>
+<textarea id="t2">... --- ...</textarea>
+<div class="res"><div class="big" id="r2">—</div><div class="f" id="f2"></div></div>
+<p class="note">「.」「-」のほか「・」「－」「＿」も読めます。文字の区切りは空白、ことばの区切りは「/」か空白2つ以上。同じ符号でも欧文と和文で意味が変わるので、上で読み方を選んでください（例：「.-」は欧文で A、和文でイ）。</p>
+</div>
+<h2>符号表</h2>
+<div class="card">
+<div class="tabs"><button id="k1" class="on">欧文</button><button id="k2">和文</button></div>
+<div class="tw"><table id="kt"></table></div>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>SOS のモールス信号は？</dt><dd>「・・・－－－・・・」（... --- ...）です。S・O・S の3文字を区切らず、ひと続きで打つのが決まりです。</dd><dt>短点と長点の長さは？</dt><dd>短点（・）を1とすると、長点（－）は3、1つの字の中の点と点のあいだは1、文字と文字のあいだは3、ことばとことばのあいだは7の長さです。このページの音もこの比で鳴らしています。「1分に何語」は PARIS という語を基準にした速さで、10語/分なら短点1つが0.12秒です。</dd><dt>和文モールスの濁点・半濁点はどう打つ？</dt><dd>「ガ」は「カ（・－・・）」のあとに濁点「・・」、「パ」は「ハ（－・・・）」のあとに半濁点「・・－－・」を打ちます。長音「ー」は「・－－・－」です。</dd><dt>和文と欧文はどう切りかえる？</dt><dd>和文に入るときは「－・・－－－」（ホレ）、和文から欧文に戻るときは「・・・－・」（ラタ）を打つのが習わしです。数字は和文の中でも欧文と同じ符号を使います。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=morse&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/encode/?utm_source=morse&amp;utm_medium=site&amp;utm_campaign=encode">URLエンコード・Base64</a><a href="https://mirai-type-lab.github.io/henkan/?utm_source=morse&amp;utm_medium=site&amp;utm_campaign=henkan">全角半角変換</a><a href="https://mirai-type-lab.github.io/romaji/?utm_source=morse&amp;utm_medium=site&amp;utm_campaign=romaji">ローマ字変換</a><a href="https://mirai-type-lab.github.io/kansuji/?utm_source=morse&amp;utm_medium=site&amp;utm_campaign=kansuji">漢数字・ローマ数字</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=morse&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた文字はこのページの中だけで変換し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const EN={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',
+'0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.',
+'.':'.-.-.-',',':'--..--','?':'..--..',"'":'.----.','/':'-..-.','(':'-.--.',')':'-.--.-','&':'.-...',':':'---...',';':'-.-.-.','=':'-...-','+':'.-.-.','-':'-....-','_':'..--.-','"':'.-..-.','$':'...-..-','@':'.--.-.'};
+const JA={'イ':'.-','ロ':'.-.-','ハ':'-...','ニ':'-.-.','ホ':'-..','ヘ':'.','ト':'..-..','チ':'..-.','リ':'--.','ヌ':'....','ル':'-.--.','ヲ':'.---','ワ':'-.-','カ':'.-..','ヨ':'--','タ':'-.','レ':'---','ソ':'---.','ツ':'.--.','ネ':'--.-','ナ':'.-.','ラ':'...','ム':'-','ウ':'..-','ヰ':'.-..-','ノ':'..--','オ':'.-...','ク':'...-','ヤ':'.--','マ':'-..-','ケ':'-.--','フ':'--..','コ':'----','エ':'-.---','テ':'.-.--','ア':'--.--','サ':'-.-.-','キ':'-.-..','ユ':'-..--','メ':'-...-','ミ':'..-.-','シ':'--.-.','ヱ':'.--..','ヒ':'--..-','モ':'-..-.','セ':'.---.','ス':'---.-','ン':'.-.-.','゛':'..','゜':'..--.','ー':'.--.-'};
+for(let i=0;i<10;i++)JA[String(i)]=EN[String(i)];
+const inv=o=>{const r={};for(const k in o)if(!(o[k] in r))r[o[k]]=k;return r};
+const DEN=inv(EN),DJA=inv(JA);
+const SMALL={'ァ':'ア','ィ':'イ','ゥ':'ウ','ェ':'エ','ォ':'オ','ッ':'ツ','ャ':'ヤ','ュ':'ユ','ョ':'ヨ','ヮ':'ワ','ヵ':'カ','ヶ':'ケ'};
+let M=1,N=1,K=1,CODE='';
+const Z=s=>s.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g,' ');
+function enc(){let s=$('t1').value,out=[],bad=new Set(),cnt=0;
+if(M===1){s=Z(s).toUpperCase();s.split(/\s+/).forEach(w=>{if(!w)return;const l=[];for(const c of w){if(EN[c]){l.push(EN[c]);cnt++}else bad.add(c)}if(l.length)out.push(l.join(' '))})}
+else{s=Z(s).replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).normalize('NFD').replace(/゙/g,'゛').replace(/゚/g,'゜');
+s.split(/[\s、。，．,.!?！？・「」]+/).forEach(w=>{if(!w)return;const l=[];for(let c of w){c=SMALL[c]||c;if(JA[c]){l.push(JA[c]);cnt++}else bad.add(c)}if(l.length)out.push(l.join(' '))})}
+CODE=out.join(' / ');$('r1').textContent=CODE?CODE.replace(/\./g,'・').replace(/-/g,'－'):'—';
+let f=CODE?'<code>'+CODE+'</code>（'+cnt+'字）':'';
+if(bad.size)f+='<br><span class="err">符号のない字は飛ばしました：'+[...bad].slice(0,20).join(' ').replace(/</g,'&lt;')+(M===1&&[...bad].some(c=>/[぀-ヿ]/.test(c))?'（かなは「和文」で）':'')+'</span>';
+$('f1').innerHTML=f}
+function dec(){let s=$('t2').value.replace(/[・･·•]/g,'.').replace(/[－−ー—―_＿‐]/g,'-').replace(/[／]/g,'/');
+const D=N===1?DEN:DJA,words=s.trim().split(/\s*\/\s*|\s{2,}|\n+/);let out=[],bad=0;
+words.forEach(w=>{if(!w.trim())return;let t='';w.trim().split(/\s+/).forEach(c=>{if(!/^[.-]+$/.test(c)){bad++;t+='？';return}if(N===1&&c==='...---...'){t+='SOS';return}if(N===2&&c==='-..---'){t+='［和文開始］';return}if(N===2&&c==='...-.'&&!D[c]){t+='［終了］';return}if(D[c])t+=D[c];else{bad++;t+='？'}});out.push(t)});
+let r=out.join(N===1?' ':'　');if(N===2)r=r.replace(/(.)゛/g,(m,c)=>(c+'゙').normalize('NFC')).replace(/(.)゜/g,(m,c)=>(c+'゚').normalize('NFC'));
+$('r2').textContent=r||'—';$('f2').innerHTML=bad?'<span class="err">「？」は読めなかった符号です（'+bad+'か所）。欧文・和文の切りかえも試してください</span>':(r?'読めました':'')}
+function tbl(){$('k1').classList.toggle('on',K===1);$('k2').classList.toggle('on',K===2);
+const o=K===1?EN:JA,ks=Object.keys(o).filter(k=>K===1||!/\d/.test(k));let h='<tr><th>字</th><th>符号</th><th>字</th><th>符号</th><th>字</th><th>符号</th></tr>';
+for(let i=0;i<ks.length;i+=3){h+='<tr>';for(let j=0;j<3;j++){const k=ks[i+j];h+=k?'<td><b>'+k.replace(/&/,'&amp;').replace(/"/,'&quot;')+'</b></td><td style="text-align:left;font-family:ui-monospace,Menlo,monospace">'+o[k].replace(/\./g,'・').replace(/-/g,'－')+'</td>':'<td></td><td></td>'}h+='</tr>'}
+if(K===2)h+='<tr><td colspan="6" style="white-space:normal">数字は欧文と同じ。和文開始 －・・－－－（ホレ）、終了 ・・・－・（ラタ）</td></tr>';$('kt').innerHTML=h}
+let AC=null,stopAt=0;
+function play(){stop();if(!CODE)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+const u=1.2/+$('wpm').value,o=AC.createOscillator(),g=AC.createGain();o.frequency.value=+$('hz').value;g.gain.value=0;o.connect(g).connect(AC.destination);
+let t=AC.currentTime+0.1;const on=(d)=>{g.gain.setTargetAtTime(0.5,t,0.004);g.gain.setTargetAtTime(0,t+d,0.004);t+=d};
+CODE.split(' / ').forEach((w,wi)=>{if(wi)t+=u*4;w.split(' ').forEach((c,ci)=>{if(ci)t+=u*2;[...c].forEach((s,si)=>{if(si)t+=u;on(s==='.'?u:u*3)})})});
+o.start();o.stop(t+0.2)}
+function stop(){if(AC){try{AC.close()}catch(e){}AC=null}}
+$('m1').onclick=()=>{M=1;$('m1').classList.add('on');$('m2').classList.remove('on');if($('t1').value==='モールス')$('t1').value='SOS';enc()};
+$('m2').onclick=()=>{M=2;$('m2').classList.add('on');$('m1').classList.remove('on');if($('t1').value==='SOS')$('t1').value='モールス';enc()};
+$('n1').onclick=()=>{N=1;$('n1').classList.add('on');$('n2').classList.remove('on');dec()};
+$('n2').onclick=()=>{N=2;$('n2').classList.add('on');$('n1').classList.remove('on');dec()};
+$('k1').onclick=()=>{K=1;tbl()};$('k2').onclick=()=>{K=2;tbl()};
+$('t1').addEventListener('input',enc);$('t2').addEventListener('input',dec);$('play').onclick=play;$('stop').onclick=stop;
+$('cp1').onclick=()=>{try{navigator.clipboard.writeText(CODE);$('cp1').textContent='コピーしました'}catch(e){}setTimeout(()=>$('cp1').textContent='符号をコピー',1500)};
+enc();dec();tbl();
+</script>
+</body>
+</html>
