@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自動車税の計算｜排気量と登録年月から今年度・13年超の重課・月割まで一覧</title>
+<meta name="description" content="排気量と車検証の登録年月を入れるだけで、自動車税（種別割）の年額、13年超（ディーゼルは11年超）の重課がいつから・いくらか、新車・中古の月割、軽自動車税もわかります。令和元年10月以降登録の新しい税率に対応。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jidoushazei/">
+<meta property="og:title" content="自動車税の計算｜年額・13年超の重課・月割">
+<meta property="og:description" content="排気量と登録年月から、今年度の自動車税と重課がいつからかを一覧に。軽自動車税にも対応。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jidoushazei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"自動車税の計算","url":"https://mirai-type-lab.github.io/jidoushazei/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"自動車税はいくら？","acceptedAnswer":{"@type":"Answer","text":"自家用乗用車で令和元年10月1日以後に初回新規登録した車は、1リットル以下25,000円、1.5リットル以下30,500円、2リットル以下36,000円、2.5リットル以下43,500円などです。令和元年9月30日以前の車は1リットル以下29,500円、2リットル以下39,500円などです。"}},{"@type":"Question","name":"13年超の重課はいつから？","acceptedAnswer":{"@type":"Answer","text":"4月1日の時点で初回新規登録から13年（ディーゼル車は11年）を超えている車は、その年度から概ね15％重くなります。電気・天然ガス・メタノール車、ガソリンのハイブリッド車は対象外です。"}},{"@type":"Question","name":"自動車税はいつ払う？","acceptedAnswer":{"@type":"Answer","text":"4月1日現在の持ち主に1年分がかかり、5月上旬に届く納税通知書で5月末日までに納めるのが一般的です。年の途中で新車を登録したときは、登録の翌月から3月までの月割です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 190px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+.big{text-align:center;margin:10px 0 4px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:32px;font-variant-numeric:tabular-nums}
+.why{text-align:center;font-size:13px;color:#555}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+@media(max-width:480px){.g{grid-template-columns:1fr 160px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>自動車税の計算</h1>
+<p class="sub">今年度の税額・13年超の重課はいつから・新車の月割がわかる（入力は送信しません）</p>
+
+<div class="card">
+<div class="tabs" id="tabs"><button data-t="f" class="on">普通車（自家用乗用）</button><button data-t="k">軽自動車（自家用乗用）</button></div>
+<div class="g">
+<span id="ccl">総排気量<small>車検証の「総排気量」</small></span>
+<select id="cc">
+<option value="0">1リットル以下</option><option value="1">1リットル超〜1.5リットル以下</option><option value="2" selected>1.5リットル超〜2リットル以下</option><option value="3">2リットル超〜2.5リットル以下</option><option value="4">2.5リットル超〜3リットル以下</option><option value="5">3リットル超〜3.5リットル以下</option><option value="6">3.5リットル超〜4リットル以下</option><option value="7">4リットル超〜4.5リットル以下</option><option value="8">4.5リットル超〜6リットル以下</option><option value="9">6リットル超</option>
+</select>
+<span>燃料</span>
+<select id="fuel"><option value="g">ガソリン・LPG</option><option value="d">ディーゼル</option><option value="h">ハイブリッド（ガソリン）</option><option value="e">電気・燃料電池・天然ガスなど</option></select>
+<span id="rgl">初めて登録した年月<small>車検証の「初度登録年月」（軽は「初度検査年月」）</small></span><input id="rg" type="month">
+</div>
+<div class="big"><small id="lab">今年度の自動車税（年額）</small><b id="out">—</b></div>
+<p class="why" id="why"></p>
+<div class="res"><div>重課になる年度<b id="hv">—</b></div><div>重課後の年額<b id="hva">—</b></div></div>
+<p class="warn" id="warn"></p>
+</div>
+
+<h2>これからの年度ごとの税額</h2>
+<div class="card"><table class="h"><thead><tr><th>年度</th><th>区分</th><th class="r">年額</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note">納税通知書は毎年5月上旬に届き、5月末日までに納めるのが一般的です（都道府県・市町村で異なることがあります）。</p></div>
+
+<h2 id="mh">新車・中古を年度の途中で登録したとき（月割）</h2>
+<div class="card" id="mc">
+<div class="g"><span>登録する月<small>この月の翌月から3月までの分がかかります</small></span><input id="nm" type="month"></div>
+<div class="big"><small>登録時に納める額（月割）</small><b id="mo">—</b></div>
+<p class="why" id="mw"></p>
+<p class="note">年額×月数÷12（100円未満切り捨て）。廃車（抹消登録）したときは、4月からその月までの月数で計算し直され、払い過ぎた分が戻ります。名義変更・引っ越しは月割にならず、4月1日の持ち主に1年分がかかります。軽自動車税には月割がなく、4月1日の持ち主に1年分です。</p>
+</div>
+
+<h2>自家用乗用車の税率表（年額）</h2>
+<div class="card" style="overflow-x:auto"><table class="h" style="font-size:12px"><thead><tr><th>総排気量</th><th class="r">R1.10以後</th><th class="r">R1.9以前</th><th class="r">13年超（目安）</th></tr></thead><tbody id="rt"></tbody></table>
+<p class="note">電気自動車は「1リットル以下」と同じ額です。重課は「概ね15%」で、このページでは年額×1.15を100円未満切り捨てにした目安を出しています。正確な額は都道府県の税率表で確かめてください。軽自動車（自家用乗用）は平成27年4月以後の初度検査10,800円、それより前7,200円、13年超12,900円です。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>13年超の重課は、いつから？</dt><dd>4月1日の時点で、初めて登録してから13年（ディーゼル車は11年）を超えている車は、その年度から重くなります。たとえば2013年3月までに登録したガソリン車は2026年度から、2013年4月〜2014年3月に登録した車は2027年度からです。電気・天然ガス・メタノール車、ガソリンのハイブリッド車は重課の対象外です。</dd>
+<dt>令和元年10月より前の車は税額が高い？</dt><dd>はい。2019年（令和元年）10月1日以後に初めて登録した自家用乗用車から税率が下がりました。中古で買った車でも、初めて登録した年月で決まります。</dd>
+<dt>電気自動車は？</dt><dd>税額は1リットル以下と同じです。新車登録の翌年度だけ概ね75%軽くなる軽減（グリーン化特例）があります。東京都では独自の制度で、電気自動車・燃料電池車・プラグインハイブリッドを一定期間かけない扱いがあります（他の道府県にはありません）。</dd>
+<dt>環境性能割は？</dt><dd>買ったときにかかっていた環境性能割は、令和8年3月31日で廃止されました。</dd>
+<dt>年度の途中で売ったら？</dt><dd>名義変更（売却）では月割の返金はなく、4月1日の持ち主に1年分がかかります。売買のときに残りの月数分を買う人と精算することが多いです。廃車（抹消登録）なら月割で戻ります。</dd>
+</dl>
+<p class="note">出どころ：東京都主税局「自動車税」（税率表、グリーン化、月割、納期）。令和8年4月1日から「自動車税種別割」は「自動車税」に名前が変わりました。税率が変わったときは表を更新します。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/nenpi/?utm_source=jidoushazei&amp;utm_medium=site&amp;utm_campaign=nenpi">燃費・ガソリン代計算</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=jidoushazei&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=jidoushazei&amp;utm_medium=site&amp;utm_campaign=hiwari">日割り計算</a><a href="https://mirai-type-lab.github.io/tetsuzuki/?utm_source=jidoushazei&amp;utm_medium=site&amp;utm_campaign=tetsuzuki">くらしの手続きカレンダー</a><a href="https://mirai-type-lab.github.io/?utm_source=jidoushazei&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var NEW=[25000,30500,36000,43500,50000,57000,65500,75500,87000,110000];
+var OLD=[29500,34500,39500,45000,51000,58000,66500,76500,88000,111000];
+var BAND=['1リットル以下','1〜1.5リットル','1.5〜2リットル','2〜2.5リットル','2.5〜3リットル','3〜3.5リットル','3.5〜4リットル','4〜4.5リットル','4.5〜6リットル','6リットル超'];
+var KEI={newer:10800,older:7200,heavy:12900};
+var t='f',KEY='jidoushazei1';
+function yen(n){return n.toLocaleString('ja-JP')+'円'}
+function heavy(a){return Math.floor(a*1.15/100)*100}
+function ym(s){var m=/^(\d{4})-(\d{2})$/.exec(s||'');return m?{y:+m[1],m:+m[2]}:null}
+function fyNow(){var d=new Date();return d.getMonth()>=3?d.getFullYear():d.getFullYear()-1}
+function wa(y){return y>=2019?'令和'+(y-2018===1?'元':y-2018)+'年度':'平成'+(y-1988)+'年度'}
+// その年度に重課か（4月1日時点で13年/11年超）。年月だけなので「(Y-13)年3月以前」で判定
+function firstHeavyFY(r,fuel){if(fuel==='h'||fuel==='e')return null;var n=fuel==='d'?11:13;return r.m<=3?r.y+n:r.y+n+1}
+function base(r){var i=+$('cc').value;if(t==='k')return (r.y*12+r.m>=2015*12+4)?KEI.newer:KEI.older;if($('fuel').value==='e')i=0;return (r.y*12+r.m>=2019*12+10?NEW:OLD)[i]}
+function hvAmt(b){return t==='k'?KEI.heavy:heavy(b)}
+function calc(){
+ try{localStorage.setItem(KEY,JSON.stringify({t:t,cc:$('cc').value,fuel:$('fuel').value,rg:$('rg').value}))}catch(e){}
+ $('cc').className=t==='k'?'hide':'';$('ccl').className=t==='k'?'hide':'';
+ $('lab').textContent=t==='k'?'今年度の軽自動車税（年額）':'今年度の自動車税（年額）';
+ $('mh').className=t==='k'?'hide':'';$('mc').className='card'+(t==='k'?' hide':'');
+ var r=ym($('rg').value),fy=fyNow(),warn='';
+ if(!r){$('out').textContent='—';$('why').textContent='初めて登録した年月を入れてください。';$('hv').textContent='—';$('hva').textContent='—';$('tb').innerHTML='';mcalc();return}
+ var b=base(r),fh=firstHeavyFY(r,$('fuel').value),ha=hvAmt(b);
+ var cur=(fh!==null&&fy>=fh)?ha:b;
+ $('out').textContent=yen(cur);
+ $('why').textContent=wa(fy)+'（'+fy+'年4月〜'+(fy+1)+'年3月）・'+(fh!==null&&fy>=fh?'重課あり':'重課なし')+(t==='f'?'・'+(r.y*12+r.m>=2019*12+10?'令和元年10月以後の税率':'令和元年9月以前の税率'):'');
+ $('hv').textContent=fh===null?'対象外':(fh<=fy?'重課中（'+fh+'年度〜）':fh+'年度から');
+ $('hva').textContent=fh===null?'—':yen(ha)+(t==='f'?'（目安）':'');
+ if(r.y*12+r.m>(new Date().getFullYear())*12+new Date().getMonth()+1)warn='登録年月が先の日付です。';
+ if(fh!==null&&fh>fy&&fh<=fy+2)warn='あと'+(fh-fy)+'年度で重課になります（'+yen(ha-b)+'ほど上がります）。';
+ $('warn').textContent=warn;
+ var h='';for(var y=fy;y<=fy+5;y++){var hv=fh!==null&&y>=fh;h+='<tr'+(y===fy?' class="nx"':'')+'><td>'+y+'年度</td><td>'+(hv?'重課':'通常')+'</td><td class="r">'+yen(hv?ha:b)+'</td></tr>'}
+ $('tb').innerHTML=h;mcalc();
+}
+function mcalc(){var n=ym($('nm').value);if(!n||t==='k'){$('mo').textContent='—';$('mw').textContent='';return}
+ var i=+$('cc').value;if($('fuel').value==='e')i=0;var r=ym($('rg').value);var a=r?base(r):NEW[i];
+ var months=n.m<=2?3-n.m:(n.m===3?0:15-n.m);
+ $('mo').textContent=months===0?'0円':yen(Math.floor(a*months/12/100)*100);
+ $('mw').textContent=months===0?'3月に登録すると、その年度の分はかかりません（翌年度から1年分）。':'年額'+yen(a)+'×'+months+'か月÷12（'+(n.m===12?n.y+1:n.y)+'年'+(n.m===12?1:n.m+1)+'月〜3月分）'+($('fuel').value==='e'?'。電気自動車などは軽減・免除がある場合があります':'');
+}
+var rt='';for(var i=0;i<10;i++)rt+='<tr><td>'+BAND[i]+'</td><td class="r">'+yen(NEW[i])+'</td><td class="r">'+yen(OLD[i])+'</td><td class="r">'+yen(heavy(OLD[i]))+'</td></tr>';$('rt').innerHTML=rt;
+[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.addEventListener('click',function(){t=b.getAttribute('data-t');[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.className=x===b?'on':''});calc()})});
+['cc','fuel','rg'].forEach(function(i){$(i).addEventListener('change',calc);$(i).addEventListener('input',calc)});
+$('nm').addEventListener('change',mcalc);$('nm').addEventListener('input',mcalc);
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){t=sv.t||'f';$('cc').value=sv.cc||'2';$('fuel').value=sv.fuel||'g';$('rg').value=sv.rg||'';[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.className=x.getAttribute('data-t')===t?'on':''})}}catch(e){}
+(function(){var d=new Date();$('nm').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)})();
+calc();
+</script>
+</body>
+</html>

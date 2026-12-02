@@ -140,6 +140,7 @@ https://mirai-type-lab.github.io/graph/
 https://mirai-type-lab.github.io/hinode/
 https://mirai-type-lab.github.io/ikukyu/
 https://mirai-type-lab.github.io/iryohi/
+https://mirai-type-lab.github.io/jidoushazei/
 https://mirai-type-lab.github.io/jidouteate/
 https://mirai-type-lab.github.io/keisan/
 https://mirai-type-lab.github.io/kekkon/
