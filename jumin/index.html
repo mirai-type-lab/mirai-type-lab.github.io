@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>住民税の計算｜年収から所得割・均等割・調整控除、毎月の天引き額と非課税ラインまで</title>
+<meta name="description" content="給与の年収（額面）と社会保険料・扶養の人数から、住民税（所得割10％・均等割・森林環境税）を計算。調整控除、市区町村民税と道府県民税の内訳、6月から12回の天引き額、普通徴収4回の額、住民税がかからない年収のめやす、年収ごとの早見表つき。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jumin/">
+<meta property="og:title" content="住民税の計算">
+<meta property="og:description" content="年収から住民税はいくら？毎月の天引きはいくら？を一度に。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jumin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "住民税の計算", "url": "https://mirai-type-lab.github.io/jumin/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "住民税はいつの所得にかかる？", "acceptedAnswer": {"@type": "Answer", "text": "前の年（1月〜12月）の所得で決まり、その年の6月から翌年5月まで払います。会社員はふつう給料から12回に分けて引かれます（特別徴収）。"}}, {"@type": "Question", "name": "住民税がかからないのは年収いくらまで？", "acceptedAnswer": {"@type": "Answer", "text": "ひとり暮らしで給与だけの人は、多くの市区町村（1級地）で合計所得45万円以下、つまり給与収入110万円以下なら均等割も所得割もかかりません。家族を扶養している人や、市区町村の級地によって金額が変わります。"}}, {"@type": "Question", "name": "均等割はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "市区町村民税3,000円＋道府県民税1,000円が標準で、これに国の森林環境税1,000円をいっしょに納めるので合計5,000円です。条例で額を上乗せしている自治体もあります。"}}, {"@type": "Question", "name": "所得税との違いは？", "acceptedAnswer": {"@type": "Answer", "text": "住民税の所得割は一律10％（市区町村6％・道府県4％）で、基礎控除は43万円、扶養控除は33万円など所得税より少し小さい額です。その差の一部を戻すのが調整控除です。"}}, {"@type": "Question", "name": "ふるさと納税や住宅ローン控除は入っている？", "acceptedAnswer": {"@type": "Answer", "text": "入っていません。どちらも計算した住民税から差し引く税額控除です。ふるさと納税の上限はふるさと納税のページで計算できます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.kid{border-top:1px dashed #e3e7ef;padding-top:8px;margin-top:8px}
+.kid:first-child{border-top:0;margin-top:0;padding-top:0}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center;margin-top:4px}
+.chk input{width:auto}
+@media(max-width:480px){.g{grid-template-columns:1fr 150px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>住民税の計算</h1>
+<p class="sub">年収（額面）から1年の住民税と毎月の天引き額を計算（目安）<br><span id="nendo"></span></p>
+<h2>1. 収入</h2>
+<div class="card">
+<div class="g" style="margin-top:6px"><span>給与の年収（額面・円）<small>ボーナス・交通費以外の手当を含む</small></span><input type="number" id="shunyu" min="0" step="10000" value="4000000" inputmode="numeric"></div>
+<div class="g" style="margin-top:6px"><span>給与以外の所得（円）<small>年金・事業・副業などの「所得」（経費などを引いた後）</small></span><input type="number" id="hoka" min="0" step="10000" value="0" inputmode="numeric"></div>
+</div>
+<h2>2. 差し引くもの（所得控除）</h2>
+<div class="card">
+<div class="g" style="margin-top:6px"><span>社会保険料（1年・円）<small>源泉徴収票の金額。わからなければ年収の約15％</small></span><input type="number" id="sha" min="0" step="1000" value="600000" inputmode="numeric"></div>
+
+<p class="chk"><input type="checkbox" id="auto" checked><label for="auto">年収の15％で自動にする</label></p>
+<div class="g" style="margin-top:6px"><span>iDeCo・小規模共済の掛金（1年・円）</span><input type="number" id="ideco" min="0" step="1000" value="0" inputmode="numeric"></div>
+<div class="g" style="margin-top:6px"><span>生命保険料控除（住民税分・円）<small>最大7万円</small></span><input type="number" id="seiho" min="0" step="1000" value="0" inputmode="numeric"></div>
+<div class="g" style="margin-top:6px"><span>医療費控除の額（円）<small>（医療費−保険などで戻る額−10万円）</small></span><input type="number" id="iryo" min="0" step="1000" value="0" inputmode="numeric"></div>
+<div class="g" style="margin-top:6px"><span>配偶者控除</span><select id="hai"><option value="0">なし</option><option value="1">あり（69歳まで）</option><option value="2">あり（70歳以上）</option></select></div>
+<div class="g" style="margin-top:6px"><span>扶養する家族（16〜18歳・23〜69歳）</span><input type="number" id="f1" min="0" step="1" value="0" inputmode="numeric"></div>
+<div class="g" style="margin-top:6px"><span>扶養する家族（19〜22歳）<small>特定扶養</small></span><input type="number" id="f2" min="0" step="1" value="0" inputmode="numeric"></div>
+<div class="g" style="margin-top:6px"><span>扶養する家族（70歳以上）</span><input type="number" id="f3" min="0" step="1" value="0" inputmode="numeric"></div>
+<div class="g" style="margin-top:6px"><span>住んでいる市区町村<small>非課税ラインに使う</small></span><select id="kyu"><option value="1">1級地（大都市とその周り）</option><option value="2">2級地（地方の市など）</option><option value="3">3級地（町村など）</option></select></div>
+</div>
+<h2>3. 結果</h2>
+<div class="card">
+<div class="big"><small>1年の住民税（森林環境税を含む）</small><b id="nen">-</b></div>
+<div class="res">
+<div>毎月の天引き（7月〜翌5月）<b id="tsuki">-</b></div>
+<div>6月の天引き<b id="june">-</b></div>
+<div>所得割<b id="sw">-</b></div>
+<div>均等割＋森林環境税<b id="kw">-</b></div>
+</div>
+<p class="warn" id="warn"></p>
+<table class="h"><thead><tr><th>計算の流れ</th><th class="r">金額</th></tr></thead><tbody id="list"></tbody></table>
+<h2 style="font-size:14px">払い方</h2>
+<table class="h"><tbody id="pay"></tbody></table>
+<button class="c" id="copy">結果をコピー</button>
+</div>
+<h2>年収ごとの早見表（ひとり・社会保険料15％）</h2>
+<div class="card"><table class="h"><thead><tr><th>年収（額面）</th><th class="r">1年の住民税</th><th class="r">毎月の天引き</th></tr></thead><tbody id="hayami"></tbody></table></div>
+<p class="note">計算は地方税法の標準税率（所得割 市区町村6％・道府県4％、均等割 3,000円＋1,000円、森林環境税1,000円）と、令和8年度からのしくみ（給与所得控除の最低65万円、住民税の基礎控除43万円）によります。給与所得は簡単な式で出しているため、実際（収入660万円未満は表で決まる）と数百円ずれることがあります。ふるさと納税・住宅ローン控除・配当控除・寄附金控除、障害者・ひとり親・寡婦・勤労学生の控除と非課税（合計所得135万円以下）、自治体ごとの上乗せは入っていません。正しい額は6月ごろに届く「住民税の決定通知書」で確かめてください。税制改正があれば直します。</p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>住民税はいつの所得にかかる？</dt><dd>前の年（1月〜12月）の所得で決まり、その年の6月から翌年5月まで払います。会社員はふつう給料から12回に分けて引かれます（特別徴収）。</dd><dt>住民税がかからないのは年収いくらまで？</dt><dd>ひとり暮らしで給与だけの人は、多くの市区町村（1級地）で合計所得45万円以下、つまり給与収入110万円以下なら均等割も所得割もかかりません。家族を扶養している人や、市区町村の級地によって金額が変わります。</dd><dt>均等割はいくら？</dt><dd>市区町村民税3,000円＋道府県民税1,000円が標準で、これに国の森林環境税1,000円をいっしょに納めるので合計5,000円です。条例で額を上乗せしている自治体もあります。</dd><dt>所得税との違いは？</dt><dd>住民税の所得割は一律10％（市区町村6％・道府県4％）で、基礎控除は43万円、扶養控除は33万円など所得税より少し小さい額です。その差の一部を戻すのが調整控除です。</dd><dt>ふるさと納税や住宅ローン控除は入っている？</dt><dd>入っていません。どちらも計算した住民税から差し引く税額控除です。ふるさと納税の上限はふるさと納税のページで計算できます。</dd>
+<dt>入力した値は保存される？</dt><dd>このブラウザの中にだけ覚えておき、どこにも送りません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/furusato/?utm_source=jumin&amp;utm_medium=site&amp;utm_campaign=furusato">ふるさと納税の上限</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=jumin&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/nenmatsu/?utm_source=jumin&amp;utm_medium=site&amp;utm_campaign=nenmatsu">年末調整</a><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=jumin&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除</a><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=jumin&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金の税金</a><a href="https://mirai-type-lab.github.io/teate/?utm_source=jumin&amp;utm_medium=site&amp;utm_campaign=teate">手当の計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var KEY='jumin1',IDS=['shunyu','hoka','sha','ideco','seiho','iryo','hai','f1','f2','f3','kyu'];
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
+function v(i){return Math.max(0,+$(i).value||0)}
+function kyuyo(s){if(s<=0)return 0;var k;if(s<=1900000)k=650000;else if(s<=3600000)k=s*0.3+80000;else if(s<=6600000)k=s*0.2+440000;else if(s<=8500000)k=s*0.1+1100000;else k=1950000;return Math.max(0,s-Math.floor(k))}
+function calc(o){
+ var G=kyuyo(o.s),T=G+o.h,r={G:G,T:T,rows:[]};
+ var kiso=T<=24000000?430000:T<=24500000?290000:T<=25000000?150000:0;
+ var hk=0,hs=0;if(o.hai){var b=o.hai===2;if(T<=9000000){hk=b?380000:330000;hs=b?100000:50000}else if(T<=9500000){hk=b?260000:220000;hs=b?60000:40000}else if(T<=10000000){hk=b?130000:110000;hs=b?30000:20000}}
+ var fk=330000*o.f1+450000*o.f2+380000*o.f3,fs=50000*o.f1+180000*o.f2+100000*o.f3;
+ var ko=o.sha+o.ideco+Math.min(70000,o.seiho)+o.iryo+kiso+hk+fk;
+ var K=Math.floor(Math.max(0,T-ko)/1000)*1000;
+ var N=1+(o.hai?1:0)+o.f1+o.f2+o.f3,base=[0,350000,315000,280000][o.kyu];
+ var kinLine=N===1?base+100000:base*N+100000+[0,210000,189000,168000][o.kyu];
+ var shoLine=N===1?450000:350000*N+100000+320000;
+ var sa=50000+hs+fs,adj=0;
+ if(T<=25000000&&K>0){adj=K<=2000000?Math.min(sa,K)*0.05:Math.max(2500,(sa-(K-2000000))*0.05)}
+ var city=Math.max(0,Math.floor((K*0.06-adj*0.03)/100)*100),pref=Math.max(0,Math.floor((K*0.04-adj*0.02)/100)*100);
+ var sw=city+pref,kw=5000;
+ r.kinHi=T<=kinLine;r.shoHi=T<=shoLine;
+ if(r.shoHi){sw=0;city=0;pref=0}
+ if(r.kinHi)kw=0;
+ r.K=K;r.ko=ko;r.adj=adj;r.city=city;r.pref=pref;r.sw=sw;r.kw=kw;r.y=sw+kw;r.kinLine=kinLine;r.shoLine=shoLine;
+ r.rows=[['給与所得（年収−給与所得控除）',G],['合計所得（＋給与以外の所得）',T],['所得控除の合計（基礎控除'+yen(kiso)+'を含む）',-ko],['課税所得（1,000円未満切り捨て）',K],['×10％',Math.floor(K*0.1)],['調整控除',-Math.floor(adj)],['市区町村民税（6％）',city],['道府県民税（4％）',pref],['均等割（3,000円＋1,000円）',kw?4000:0],['森林環境税',kw?1000:0]];
+ return r}
+function opts(){var s=v('shunyu');if($('auto').checked)$('sha').value=Math.round(s*0.15/1000)*1000;return {s:s,h:v('hoka'),sha:v('sha'),ideco:v('ideco'),seiho:v('seiho'),iryo:v('iryo'),hai:+$('hai').value,f1:Math.floor(v('f1')),f2:Math.floor(v('f2')),f3:Math.floor(v('f3')),kyu:+$('kyu').value}}
+function draw(){
+ var o=opts(),r=calc(o),s={auto:$('auto').checked};IDS.forEach(function(i){s[i]=$(i).value});try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+ $('sha').disabled=$('auto').checked;
+ var m=Math.floor(r.y/12/100)*100,j=r.y-m*11;
+ $('nen').textContent=yen(r.y);$('tsuki').textContent=yen(m);$('june').textContent=yen(j);$('sw').textContent=yen(r.sw);$('kw').textContent=yen(r.kw);
+ var w='';if(r.kinHi)w='合計所得が'+yen(r.kinLine)+'以下なので、住民税はかからない見込みです。';else if(r.shoHi)w='合計所得が'+yen(r.shoLine)+'以下なので所得割はかからず、均等割と森林環境税だけの見込みです。';
+ $('warn').textContent=w;
+ $('list').innerHTML=r.rows.map(function(x){return '<tr><td>'+x[0]+'</td><td class="r">'+yen(x[1])+'</td></tr>'}).join('');
+ var q=Math.floor(r.y/4/100)*100,q1=r.y-q*3;
+ $('pay').innerHTML='<tr><td>会社員（特別徴収・給料から12回）</td><td class="r">6月 '+yen(j)+'<br>7月〜翌5月 '+yen(m)+'</td></tr><tr><td>自分で払う（普通徴収・4回）<br><small>6月・8月・10月・翌1月がよくある納期</small></td><td class="r">1期 '+yen(q1)+'<br>2〜4期 '+yen(q)+'</td></tr>';
+ var h='';[1000000,1100000,1500000,2000000,2500000,3000000,3500000,4000000,4500000,5000000,6000000,7000000,8000000,9000000,10000000].forEach(function(x){var p={s:x,h:0,sha:Math.round(x*0.15/1000)*1000,ideco:0,seiho:0,iryo:0,hai:0,f1:0,f2:0,f3:0,kyu:1},z=calc(p);h+='<tr><td>'+yen(x)+'</td><td class="r">'+yen(z.y)+'</td><td class="r">'+yen(Math.floor(z.y/12/100)*100)+'</td></tr>'});$('hayami').innerHTML=h;
+}
+(function(){var d=new Date(),y=d.getMonth()>=5?d.getFullYear():d.getFullYear()-1;$('nendo').textContent='いま払っているのは令和'+(y-2018)+'年度分（'+(y-1)+'年の所得・'+y+'年6月〜'+(y+1)+'年5月）'})();
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){IDS.forEach(function(i){if(sv[i]!=null&&sv[i]!=='')$(i).value=sv[i]});if(sv.auto===false)$('auto').checked=false}}catch(e){}
+IDS.concat(['auto']).forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var s='住民税（目安）1年 '+$('nen').textContent+'・毎月 '+$('tsuki').textContent+'\n'+location.origin+location.pathname;if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){$('copy').textContent='コピーしました'},function(){})});
+draw();
+</script>
+</body>
+</html>

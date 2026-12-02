@@ -163,6 +163,7 @@ https://mirai-type-lab.github.io/tokuten/
 https://mirai-type-lab.github.io/tsuki/
 https://mirai-type-lab.github.io/typing/
 https://mirai-type-lab.github.io/yachin/
+https://mirai-type-lab.github.io/jumin/
 https://mirai-type-lab.github.io/yoteibi/
 https://mirai-type-lab.github.io/yubin/
 https://mirai-type-lab.github.io/yukyu/
