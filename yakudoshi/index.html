@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>厄年・干支・長寿祝いの計算｜生まれ年から数え年・本厄・前厄・後厄がすぐわかる（早見表つき）</title>
+<meta name="description" content="生まれ年と性別を入れるだけで、今年の数え年、厄年（前厄・本厄・後厄）かどうか、これからの厄年の年、干支（十干十二支）、還暦・古希・喜寿・米寿などの長寿祝いの年を一覧に。今年と来年の厄年早見表つき。年が変わると自動で次の年に切りかわります。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/yakudoshi/">
+<meta property="og:title" content="厄年・干支・長寿祝いの計算">
+<meta property="og:description" content="生まれ年から、今年の数え年・厄年かどうか・干支・長寿祝いの年がすぐわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/yakudoshi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"厄年・干支・長寿祝いの計算","url":"https://mirai-type-lab.github.io/yakudoshi/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"厄年は何歳？","acceptedAnswer":{"@type":"Answer","text":"一般によく知られているのは、数え年で男性25歳・42歳・61歳、女性19歳・33歳・37歳（61歳を入れる所もあります）が本厄で、その前の年が前厄、後の年が後厄です。神社やお寺によって違うことがあります。"}},{"@type":"Question","name":"数え年の計算方法は？","acceptedAnswer":{"@type":"Answer","text":"生まれた年を1歳とし、元日（または立春）が来るたびに1歳足す数え方です。今年の西暦から生まれ年を引いて1を足すと、今年の数え年になります。"}},{"@type":"Question","name":"還暦は何歳？","acceptedAnswer":{"@type":"Answer","text":"還暦は生まれ年と同じ干支に戻る年で、満60歳（数え61歳）の年です。古希は70歳、喜寿は77歳、傘寿は80歳、米寿は88歳、卒寿は90歳、白寿は99歳、百寿は100歳です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.kid{border-top:1px dashed #e3e7ef;padding-top:8px;margin-top:8px}
+.kid:first-child{border-top:0;margin-top:0;padding-top:0}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center;margin-top:4px}
+.chk input{width:auto}
+@media(max-width:480px){.g{grid-template-columns:1fr 150px}}
+.who{{display:flex;gap:6px;flex-wrap:wrap}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>厄年・干支・長寿祝いの計算</h1>
+<p class="sub">生まれ年から、今年の数え年・厄年かどうか・干支・長寿祝いの年がわかる</p>
+<h2>1. 生まれ年と性別</h2>
+<div class="card">
+<div class="g"><span>生まれた年（西暦）<small>和暦なら下で選べます</small></span><input type="number" id="by" min="1900" max="2100"></div>
+<div class="g" style="margin-top:6px"><span>和暦で選ぶ</span><select id="wa"></select></div>
+<div class="g" style="margin-top:6px"><span>1月1日〜節分（2月3日ごろ）生まれ？<small>立春で年を区切る神社では前の年の生まれとして数えます</small></span><select id="ss"><option value="0">ちがう／元日で区切る</option><option value="1">そう（立春で区切る）</option></select></div>
+<div class="tabs" id="sx" style="margin-top:10px"><button data-s="m" class="on">男性</button><button data-s="f">女性</button></div>
+<div class="tabs" id="yr"></div>
+</div>
+<h2>2. 結果</h2>
+<div class="card">
+<div class="big"><small id="lbl">今年は</small><b id="oY">-</b></div>
+<div class="res">
+<div>数え年<b id="oK">-</b></div>
+<div>満年齢（誕生日のあと）<b id="oM">-</b></div>
+<div>干支（えと）<b id="oE">-</b></div>
+<div>次の本厄<b id="oN">-</b></div>
+</div>
+<button class="c" id="copy">結果をコピー</button>
+</div>
+<h2>3. これからの厄年と長寿祝い</h2>
+<div class="card">
+<table class="h"><thead><tr><th>年</th><th>数え年</th><th>なに？</th></tr></thead><tbody id="lst"></tbody></table>
+<p class="note">長寿祝いは、もとは数え年で祝いましたが、いまは満年齢（誕生日のあと）で祝う家も多いです。表は数え年の年と満年齢の年の両方を出しています。今年の行に色を付けています。</p>
+</div>
+<h2>4. 厄年早見表</h2>
+<div class="card">
+<div class="tabs" id="ty"></div>
+<table class="h"><thead><tr><th></th><th>前厄</th><th>本厄</th><th>後厄</th></tr></thead><tbody id="tbl"></tbody></table>
+<p class="note">その年に厄年になる生まれ年（西暦・和暦）です。年が変わると自動で次の年の表になります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>厄年の年齢は決まっている？</dt><dd>このページは一般によく知られている「数え年で男性25・42・61歳、女性19・33・37・61歳」を使っています。女性の61歳を入れない所、満年齢で数える所など、神社やお寺によって違うので、お参りする所の案内も見てください。</dd>
+<dt>大厄（たいやく）とは？</dt><dd>男性の42歳、女性の33歳は特に気をつける年として「大厄」と呼ばれることが多いです。</dd>
+<dt>1月・2月はじめ生まれは？</dt><dd>立春（2月4日ごろ）で年を区切る神社では、1月1日から節分までの生まれは前の年の生まれとして数えます。上の「1月1日〜節分生まれ？」で切りかえられます。</dd>
+<dt>干支の数え方は？</dt><dd>十干（甲乙丙丁戊己庚辛壬癸）と十二支（子丑寅卯辰巳午未申酉戌亥）の組み合わせで、60年でひとまわりします。生まれ年と同じ組み合わせに戻るのが還暦です。</dd>
+<dt>入力は保存される？</dt><dd>このブラウザの中にだけ覚えておき、どこにも送りません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=yakudoshi&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢早見表</a><a href="https://mirai-type-lab.github.io/wareki/?utm_source=yakudoshi&amp;utm_medium=site&amp;utm_campaign=wareki">和暦・西暦変換</a><a href="https://mirai-type-lab.github.io/kekkon/?utm_source=yakudoshi&amp;utm_medium=site&amp;utm_campaign=kekkon">結婚記念日計算</a><a href="https://mirai-type-lab.github.io/petto/?utm_source=yakudoshi&amp;utm_medium=site&amp;utm_campaign=petto">犬・猫の年齢換算</a><a href="https://mirai-type-lab.github.io/calendar/?utm_source=yakudoshi&amp;utm_medium=site&amp;utm_campaign=calendar">カレンダー</a><a href="https://mirai-type-lab.github.io/?utm_source=yakudoshi&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var KEY='yakudoshi1',S='m',NOW=new Date().getFullYear(),Y=NOW,TY=NOW;
+var JK='甲乙丙丁戊己庚辛壬癸',ZS='子丑寅卯辰巳午未申酉戌亥',ZY='ね,うし,とら,う,たつ,み,うま,ひつじ,さる,とり,いぬ,い'.split(',');
+var YAKU={m:[25,42,61],f:[19,33,37,61]},TAI={m:42,f:33};
+var JU=[[61,'還暦'],[70,'古希'],[77,'喜寿'],[80,'傘寿'],[88,'米寿'],[90,'卒寿'],[99,'白寿'],[100,'百寿']];
+function eto(y){var a=((y-4)%10+10)%10,b=((y-4)%12+12)%12;return JK[a]+ZS[b]+'（'+ZY[b]+'）'}
+function wa(y){if(y>=2019)return '令和'+(y===2019?'元':y-2018)+'年';if(y>=1989)return '平成'+(y===1989?'元':y-1988)+'年';if(y>=1926)return '昭和'+(y===1926?'元':y-1925)+'年';if(y>=1912)return '大正'+(y===1912?'元':y-1911)+'年';return '明治'+(y-1867)+'年'}
+function by(){var v=parseInt($('by').value,10);if(!(v>=1900&&v<=2100))return null;return v-(+$('ss').value)}
+function kaz(b,y){return y-b+1}
+function yn(s,a){return a===TAI[s]?'本厄（大厄）':'本厄'}
+function yk(s,k){var r=[];YAKU[s].forEach(function(a){if(k===a-1)r.push('前厄');if(k===a)r.push(yn(s,a));if(k===a+1)r.push('後厄')});return r.join('・')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({b:$('by').value,s:S,ss:$('ss').value}))}catch(e){}}
+function calc(){var b=by(),raw=parseInt($('by').value,10);
+ if(b===null){['oY','oK','oM','oE','oN'].forEach(function(i){$(i).textContent='-'});$('lst').innerHTML='';return}
+ var k=kaz(b,Y),y=yk(S,k);
+ $('lbl').textContent=Y+'年（'+wa(Y)+'）は';
+ $('oY').textContent=k<1?'まだ生まれていません':(y?y+'の年':'厄年ではありません');
+ $('oK').textContent=k<1?'-':k+'歳';
+ $('oM').textContent=(Y-raw)<0?'-':(Y-raw)+'歳';
+ $('oE').textContent=eto(b);
+ var nx=null;for(var yy=Y;yy<b+120;yy++){if(YAKU[S].indexOf(kaz(b,yy))>=0){nx=yy;break}}
+ $('oN').textContent=nx?nx+'年（数え'+kaz(b,nx)+'歳）':'もうありません';
+ var ev=[];YAKU[S].forEach(function(a){[[a-1,'前厄'],[a,yn(S,a)],[a+1,'後厄']].forEach(function(p){ev.push({y:b+p[0]-1,k:p[0],t:p[1]})})});
+ JU.forEach(function(j){if(j[0]===61){ev.push({y:raw+60,k:raw+60-b+1,t:'還暦（満60歳）'});return}
+  ev.push({y:b+j[0]-1,k:j[0],t:j[1]+'（数え年で祝う場合）'});ev.push({y:raw+j[0],k:raw+j[0]-b+1,t:j[1]+'（満'+j[0]+'歳で祝う場合）'})});
+ ev.sort(function(p,q){return p.y-q.y||p.k-q.k});var h='';
+ ev.forEach(function(e){if(e.y<Y)return;h+='<tr'+(e.y===NOW?' class="nx"':'')+'><td>'+e.y+'年<br><small>'+wa(e.y)+'</small></td><td>'+e.k+'歳</td><td>'+e.t+'</td></tr>'});
+ $('lst').innerHTML=h||'<tr><td colspan="3">これからの年はありません</td></tr>';save()}
+function table(){var h='';['m','f'].forEach(function(s){h+='<tr><th colspan="4">'+(s==='m'?'男性':'女性')+'</th></tr>';
+ YAKU[s].forEach(function(a){h+='<tr><td style="white-space:nowrap">'+(a===TAI[s]?'大厄':'')+a+'歳</td>';
+  [a-1,a,a+1].forEach(function(k){var b=TY-k+1;h+='<td>'+b+'年<br><small>'+wa(b)+'・数え'+k+'</small></td>'});h+='</tr>'})});
+ $('tbl').innerHTML=h}
+function tabs(id,cur,fn){var h='';[NOW,NOW+1].forEach(function(y){h+='<button data-y="'+y+'"'+(y===cur?' class="on"':'')+'>'+y+'年</button>'});$(id).innerHTML=h;
+ $(id).onclick=function(e){var t=e.target.closest('button');if(!t)return;fn(+t.dataset.y);[].forEach.call($(id).children,function(c){c.classList.toggle('on',c===t)})}}
+var ws='<option value="">選んでください</option>';for(var y=NOW;y>=1912;y--)ws+='<option value="'+y+'">'+wa(y)+'（'+y+'）</option>';$('wa').innerHTML=ws;
+$('wa').onchange=function(){if(this.value){$('by').value=this.value;calc()}};
+$('by').oninput=calc;$('ss').onchange=calc;
+$('sx').onclick=function(e){var t=e.target.closest('button');if(!t)return;S=t.dataset.s;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===t)});calc()};
+tabs('yr',Y,function(y){Y=y;calc()});tabs('ty',TY,function(y){TY=y;table()});
+$('copy').onclick=function(){var t=$('lbl').textContent+$('oY').textContent+'／数え年 '+$('oK').textContent+'／干支 '+$('oE').textContent+'／次の本厄 '+$('oN').textContent+' https://mirai-type-lab.github.io/yakudoshi/';try{navigator.clipboard.writeText(t);this.textContent='コピーしました'}catch(e){}};
+try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){$('by').value=d.b||'';$('ss').value=d.ss||'0';if(d.s==='f'){S='f';$('sx').children[0].classList.remove('on');$('sx').children[1].classList.add('on')}}}catch(e){}
+if(!$('by').value)$('by').value=1985;
+calc();table();
+</script>
+</body>
+</html>
