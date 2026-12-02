@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>賃貸の初期費用計算｜敷金・礼金・仲介手数料・前家賃・日割りを合計</title>
+<meta name="description" content="家賃・管理費・敷金・礼金・仲介手数料・入居日を入れるだけで、賃貸の初期費用の合計と内訳を計算。入居月の日割り家賃と翌月分の前家賃、保証会社・火災保険・鍵交換も。家賃の何か月分か、減らせる項目の目安、仲介手数料の上限（家賃1か月分＋消費税）の説明つき。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shoki/">
+<meta property="og:title" content="賃貸の初期費用計算｜引っ越しにいくらかかる？">
+<meta property="og:description" content="家賃と敷金・礼金・入居日から、賃貸の初期費用の合計と内訳を計算。日割り・前家賃・保証会社も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shoki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"賃貸の初期費用計算","url":"https://mirai-type-lab.github.io/shoki/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"賃貸の初期費用は家賃の何か月分？","acceptedAnswer":{"@type":"Answer","text":"敷金1・礼金1・仲介手数料1か月＋税・前家賃1か月に、日割り家賃・保証会社・火災保険・鍵交換を足すと、家賃の4〜6か月分ほどになることが多いです。敷金・礼金なしの物件ならもっと少なくなります。"}},{"@type":"Question","name":"仲介手数料の上限は？","acceptedAnswer":{"@type":"Answer","text":"宅地建物取引業法にもとづく国の決まりで、貸主と借主から受け取れる合計は家賃1か月分＋消費税までです。住まいの賃貸では、借主が承諾していなければ借主から受け取れるのは家賃0.5か月分＋消費税までです。"}},{"@type":"Question","name":"敷金と礼金のちがいは？","acceptedAnswer":{"@type":"Answer","text":"敷金は家賃の未払いや借主が壊した所の修理に備えて預けるお金で、退去のときに差し引いた残りが返ってきます。礼金は大家さんへのお礼として払うお金で、返ってきません。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"賃貸の初期費用計算","item":"https://mirai-type-lab.github.io/shoki/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.g .u{display:flex;gap:4px;align-items:center}
+.g .u em{font-style:normal;font-size:12px;color:#666;white-space:nowrap}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+input.n{text-align:right}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+table.h td small{color:#888;font-size:11px}
+table.h tr.t td{font-weight:700;border-top:2px solid #222}
+.tip{font-size:13px;margin:4px 0 0 1.2em}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>賃貸の初期費用計算</h1>
+<p class="sub">家賃と契約の条件を入れるだけで、引っ越しの初期費用の合計と内訳を（目安）</p>
+
+<div class="card">
+<div class="g">
+<span>家賃（月）</span><div class="u"><input class="n" id="yachin" type="number" inputmode="numeric" min="0" step="1000" value="80000"><em>円</em></div>
+<span>管理費・共益費（月）</span><div class="u"><input class="n" id="kanri" type="number" inputmode="numeric" min="0" step="500" value="5000"><em>円</em></div>
+<span>入居日（家賃が始まる日）<small>日割りと前家賃に使います</small></span><input id="nyukyo" type="date">
+<span>敷金</span><div class="u"><input class="n" id="shiki" type="number" inputmode="decimal" min="0" step="0.5" value="1"><em>か月</em></div>
+<span>礼金</span><div class="u"><input class="n" id="rei" type="number" inputmode="decimal" min="0" step="0.5" value="1"><em>か月</em></div>
+<span>仲介手数料<small>家賃の何か月分か（上限1か月＋税）</small></span><div class="u"><input class="n" id="chukai" type="number" inputmode="decimal" min="0" max="1" step="0.05" value="1"><em>か月＋税</em></div>
+<span>前家賃<small>入居月の日割りのほかに、翌月分を先に払う</small></span><select id="mae"><option value="auto">入居日が月の後半なら翌月分も</option><option value="1">翌月分を払う</option><option value="0">払わない（日割りだけ）</option></select>
+<span>保証会社の初回保証料<small>家賃＋管理費の何％か（なしは0）</small></span><div class="u"><input class="n" id="hosho" type="number" inputmode="decimal" min="0" step="10" value="50"><em>％</em></div>
+<span>火災保険（2年分）</span><div class="u"><input class="n" id="kasai" type="number" inputmode="numeric" min="0" step="1000" value="20000"><em>円</em></div>
+<span>鍵交換</span><div class="u"><input class="n" id="kagi" type="number" inputmode="numeric" min="0" step="1000" value="20000"><em>円</em></div>
+<span>そのほか<small>消毒・24時間サポート・クリーニング前払いなど</small></span><div class="u"><input class="n" id="sonota" type="number" inputmode="numeric" min="0" step="1000" value="0"><em>円</em></div>
+<span>日割りの割り方</span><select id="wari"><option value="m">その月の日数で割る</option><option value="30">30日で割る</option></select>
+</div>
+<p class="note">数字はよくある値を入れてあります。見積書・募集図面の数字に書きかえてください。1円未満は切り捨て。</p>
+</div>
+
+<h2>初期費用の合計</h2>
+<div class="card">
+<div class="big"><b id="total">-</b> 円</div>
+<div class="res">
+<div>家賃の何か月分<b id="kagetsu">-</b></div>
+<div>返ってくる可能性があるお金（敷金）<b id="kaeru">-</b></div>
+</div>
+<table class="h" id="tbl"></table>
+<p style="margin-top:10px"><button class="c" id="copy">内訳をコピー</button> <span id="copied" class="note"></span></p>
+</div>
+
+<h2>減らせるかもしれない項目</h2>
+<div class="card" id="tips"></div>
+
+<h2>入居日で変わる金額（同じ条件で）</h2>
+<div class="card">
+<p class="note">入居日を1日・10日・20日・月末にした場合。月の後半入居で翌月分の前家賃が付くと、合計が上がることがあります。</p>
+<table class="h" id="hikaku"></table>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="card faq">
+<dt>賃貸の初期費用は家賃の何か月分？</dt>
+<dd>敷金1・礼金1・仲介手数料1か月＋税・前家賃1か月に、日割り家賃・保証会社・火災保険・鍵交換を足すと、家賃の4〜6か月分ほどになることが多いです。敷金・礼金なしの物件ならもっと少なくなります。</dd>
+<dt>仲介手数料の上限は？</dt>
+<dd>宅地建物取引業法にもとづく国の決まりで、貸主と借主から受け取れる合計は家賃1か月分＋消費税までです。住まいの賃貸では、借主が承諾していなければ借主から受け取れるのは家賃0.5か月分＋消費税までです。このページでは、ふつうの計算方法として家賃（管理費を除く）に掛けています。</dd>
+<dt>敷金と礼金のちがいは？</dt>
+<dd>敷金は家賃の未払いや借主が壊した所の修理に備えて預けるお金で、退去のときに差し引いた残りが返ってきます。ふつうに暮らして傷んだ分（通常の損耗・経年変化）の修理は、原則として借主の負担ではありません。礼金は大家さんへのお礼として払うお金で、返ってきません。</dd>
+<dt>前家賃と日割り家賃って？</dt>
+<dd>家賃は先払いが多いため、契約のときに入居月の残りの日数分（日割り）と、翌月1か月分（前家賃）をまとめて払うことがあります。月の後半に入居するときに翌月分も求められることが多く、どこからかは会社によってちがいます。</dd>
+<dt>このページに入れた数字は送られますか？</dt>
+<dd>送りません。計算はこのページの中だけで行い、保存もしません。</dd>
+</dl>
+<p class="note">金額は目安です。実際の金額・日割りの割り方・前家賃の扱いは、契約書と不動産会社の見積書で確かめてください。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=shoki&amp;utm_medium=site&amp;utm_campaign=hiwari">日割り計算</a><a href="https://mirai-type-lab.github.io/tetsuzuki/?utm_source=shoki&amp;utm_medium=site&amp;utm_campaign=tetsuzuki">くらしの手続きカレンダー</a><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=shoki&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代計算</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=shoki&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/jikyu/?utm_source=shoki&amp;utm_medium=site&amp;utm_campaign=jikyu">時給・月給・年収の換算</a><a href="https://mirai-type-lab.github.io/?utm_source=shoki&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var TAX=0.10;
+function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
+function yen(n){return Math.floor(n).toLocaleString('ja-JP')}
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function calc(o){
+  var y=o.yachin,k=o.kanri,m=y+k,d=o.date,rows=[];
+  var dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+  var days=dim-d.getDate()+1, base=o.wari==='30'?30:dim;
+  if(o.wari==='30')days=Math.min(days,30);
+  var full=d.getDate()===1;
+  var hiwari=full?m:Math.floor(m*days/base);
+  var mae=o.mae==='1'||(o.mae==='auto'&&d.getDate()>=16)?m:0;
+  var chukai=Math.floor(y*Math.min(o.chukai,1)*(1+TAX));
+  var hosho=Math.floor(m*o.hosho/100);
+  rows.push(['敷金',Math.floor(y*o.shiki),'家賃×'+o.shiki+'か月。退去時に修理代などを引いて返る']);
+  rows.push(['礼金',Math.floor(y*o.rei),'家賃×'+o.rei+'か月。返ってこない']);
+  rows.push(['仲介手数料（税込）',chukai,'家賃×'+Math.min(o.chukai,1)+'か月×1.1']);
+  rows.push([(d.getMonth()+1)+'月分の家賃'+(full?'':'（日割り）'),hiwari,full?'1日入居なので1か月分':'（家賃＋管理費）×'+days+'日÷'+base+'日']);
+  rows.push([((d.getMonth()+1)%12+1)+'月分の前家賃',mae,mae?'家賃＋管理費1か月分':'なし']);
+  rows.push(['保証会社の初回保証料',hosho,'（家賃＋管理費）×'+o.hosho+'％']);
+  rows.push(['火災保険',o.kasai,'']);
+  rows.push(['鍵交換',o.kagi,'']);
+  rows.push(['そのほか',o.sonota,'']);
+  var total=rows.reduce(function(a,r){return a+r[1]},0);
+  return {rows:rows,total:total,shiki:Math.floor(y*o.shiki),months:y?total/y:0,chukai:chukai,hosho:hosho,rei:Math.floor(y*o.rei),mae:mae,days:days};
+}
+function opts(date){return {yachin:num('yachin'),kanri:num('kanri'),shiki:num('shiki'),rei:num('rei'),chukai:num('chukai'),mae:$('mae').value,hosho:num('hosho'),kasai:num('kasai'),kagi:num('kagi'),sonota:num('sonota'),wari:$('wari').value,date:date}}
+function draw(){
+  var d=pd($('nyukyo').value)||new Date();
+  var r=calc(opts(d));window.__last=r;
+  $('total').textContent=yen(r.total);
+  $('kagetsu').textContent=r.months?r.months.toFixed(1)+'か月':'-';
+  $('kaeru').textContent=yen(r.shiki)+'円';
+  var h='<tr><th>項目</th><th class="r">金額</th></tr>';
+  r.rows.forEach(function(x){if(!x[1]&&!/前家賃/.test(x[0]))return;h+='<tr><td>'+x[0]+(x[2]?'<br><small>'+x[2]+'</small>':'')+'</td><td class="r">'+yen(x[1])+'円</td></tr>'});
+  h+='<tr class="t"><td>合計</td><td class="r">'+yen(r.total)+'円</td></tr>';
+  $('tbl').innerHTML=h;
+  var t=[];
+  if(r.rei)t.push('礼金 '+yen(r.rei)+'円：礼金なしの物件や、礼金を下げてもらえないか聞いてみる余地があります。');
+  if(num('chukai')>0.5)t.push('仲介手数料：借主の承諾がなければ借主の負担は0.5か月分＋税まで。0.5か月にすると '+yen(r.chukai-Math.floor(num('yachin')*0.5*1.1))+'円少なくなります。');
+  if(r.mae)t.push('前家賃：入居日を翌月1日にずらすと日割りがなくなり、払う家賃が1か月分で済むことがあります（下の表）。');
+  if(num('kagi')||num('sonota'))t.push('鍵交換・消毒などのオプション：任意のものは外せないか見積書で確かめましょう。');
+  if(num('kasai')>20000)t.push('火災保険：指定がなければ自分で選んだ保険にできることがあります。');
+  $('tips').innerHTML=t.length?t.map(function(s){return '<p class="tip">・'+s+'</p>'}).join(''):'<p class="note">いまの条件では、目立って減らせる項目はありません。</p>';
+  var dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+  var hk='<tr><th>入居日</th><th class="r">日割り＋前家賃</th><th class="r">合計</th></tr>';
+  [1,10,20,dim].forEach(function(n){var dd=new Date(d.getFullYear(),d.getMonth(),n),x=calc(opts(dd));hk+='<tr><td>'+(dd.getMonth()+1)+'/'+n+'</td><td class="r">'+yen(x.rows[3][1]+x.mae)+'円</td><td class="r">'+yen(x.total)+'円</td></tr>'});
+  $('hikaku').innerHTML=hk;
+}
+if(!$('nyukyo').value){var t=new Date();$('nyukyo').value=iso(new Date(t.getFullYear(),t.getMonth()+1,1))}
+['yachin','kanri','nyukyo','shiki','rei','chukai','mae','hosho','kasai','kagi','sonota','wari'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var r=window.__last;if(!r)return;var s='賃貸の初期費用（目安）\n'+r.rows.filter(function(x){return x[1]}).map(function(x){return x[0]+'：'+yen(x[1])+'円'}).join('\n')+'\n合計：'+yen(r.total)+'円\nhttps://mirai-type-lab.github.io/shoki/';try{navigator.clipboard.writeText(s).then(function(){$('copied').textContent='コピーしました'})}catch(e){}});
+draw();
+window.__shoki={calc:calc};
+</script>
+</body>
+</html>

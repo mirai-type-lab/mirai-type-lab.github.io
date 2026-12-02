@@ -137,6 +137,7 @@ https://mirai-type-lab.github.io/hinode/
 https://mirai-type-lab.github.io/keisan/
 https://mirai-type-lab.github.io/kekkon/
 https://mirai-type-lab.github.io/metronome/
+https://mirai-type-lab.github.io/shoki/
 https://mirai-type-lab.github.io/souzoku/
 https://mirai-type-lab.github.io/suimin/
 https://mirai-type-lab.github.io/taisen/
