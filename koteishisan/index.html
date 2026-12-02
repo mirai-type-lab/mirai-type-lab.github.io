@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>固定資産税の計算｜土地・家屋・住宅用地の特例・新築住宅の減額・都市計画税</title>
+<meta name="description" content="評価額を入れるだけで固定資産税と都市計画税の目安がわかります。住宅用地の特例（200㎡まで1/6・都市計画税1/3）、新築住宅の減額（120㎡まで1/2・3年/5年/7年、令和8年4月からの40〜240㎡）、何年度まで安いかの一覧、免税点つき。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/koteishisan/">
+<meta property="og:title" content="固定資産税の計算｜住宅用地の特例・新築住宅の減額">
+<meta property="og:description" content="土地と家屋の評価額から固定資産税・都市計画税の目安を計算。新築の減額がいつまでかも一覧で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/koteishisan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"固定資産税の計算","url":"https://mirai-type-lab.github.io/koteishisan/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"固定資産税の計算方法は？","acceptedAnswer":{"@type":"Answer","text":"課税標準額×税率（標準1.4%）です。住宅が建っている土地は住宅用地の特例で課税標準額が小さくなり、新築住宅は一定期間、家屋の税額が減額されます。"}},{"@type":"Question","name":"新築住宅の固定資産税はいつまで安い？","acceptedAnswer":{"@type":"Answer","text":"一般の住宅は新築後3年度分、3階建以上の耐火・準耐火住宅は5年度分、120平方メートルまでの部分の家屋の固定資産税が2分の1になります。認定長期優良住宅は5年度分・7年度分です。"}},{"@type":"Question","name":"住宅用地の特例とは？","acceptedAnswer":{"@type":"Answer","text":"住宅1戸あたり200平方メートルまでの小規模住宅用地は固定資産税の課税標準額が評価額の6分の1（都市計画税は3分の1）、それを超える部分は3分の1（都市計画税は3分の2）になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 190px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+.big{text-align:center;margin:10px 0 4px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:32px;font-variant-numeric:tabular-nums}
+.why{text-align:center;font-size:13px;color:#555}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:16px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+@media(max-width:480px){.g{grid-template-columns:1fr 150px}.res{grid-template-columns:1fr 1fr}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>固定資産税の計算</h1>
+<p class="sub">土地と家屋の評価額から、固定資産税と都市計画税の目安がわかる（入力は送信しません）</p>
+
+<div class="card">
+<h2 style="margin-top:0">土地</h2>
+<div class="g">
+<span>土地の評価額<small>納税通知書の「価格」（万円）。土地なしは0</small></span><input id="lv" type="number" min="0" step="1" inputmode="decimal" value="2000">
+<span>土地の面積<small>㎡</small></span><input id="la" type="number" min="0" step="1" inputmode="decimal" value="150">
+<span>土地の使い方</span><select id="lu"><option value="h">住宅が建っている（住宅用地）</option><option value="n">住宅以外・空き地・駐車場など</option></select>
+<span>住宅の戸数<small>アパートなら部屋数（200㎡×戸数まで小規模）</small></span><input id="lk" type="number" min="1" step="1" inputmode="numeric" value="1">
+</div>
+<h2>家屋</h2>
+<div class="g">
+<span>家屋の評価額<small>納税通知書の「価格」（万円）。家屋なしは0</small></span><input id="hv" type="number" min="0" step="1" inputmode="decimal" value="1200">
+<span>居住部分の床面積<small>㎡（マンションは専有＋共用の按分）</small></span><input id="hf" type="number" min="0" step="1" inputmode="decimal" value="110">
+<span>新築した年月</span><input id="hd" type="month" value="2026-06">
+<span>建物の種類</span><select id="hs"><option value="1">一般の住宅（木造2階建てなど）</option><option value="3">3階建以上の耐火・準耐火</option></select>
+<span>認定長期優良住宅</span><select id="hl"><option value="0">ちがう</option><option value="1">そう（申告が必要）</option></select>
+<span>一戸建て以外の貸家<small>令和8年3月以前の新築だけ関係</small></span><select id="hr"><option value="0">ちがう</option><option value="1">そう</option></select>
+</div>
+<h2>税率と年度</h2>
+<div class="g">
+<span>固定資産税の税率<small>標準1.4%（市町村による）</small></span><input id="r1" type="number" min="0" step="0.01" inputmode="decimal" value="1.4">
+<span>都市計画税の税率<small>上限0.3%。市街化区域外などは0</small></span><input id="r2" type="number" min="0" max="0.3" step="0.01" inputmode="decimal" value="0.3">
+<span>計算する年度</span><select id="fy"></select>
+</div>
+<div class="big"><small id="fyl">今年度の合計（固定資産税＋都市計画税）</small><b id="out">—</b></div>
+<p class="why" id="why"></p>
+<div class="res"><div>固定資産税<b id="k1">—</b></div><div>都市計画税<b id="k2">—</b></div><div>1期あたり（4回）<b id="k3">—</b></div></div>
+<p class="warn" id="warn"></p>
+<div style="overflow-x:auto"><table class="h" style="margin-top:10px"><thead><tr><th>内訳</th><th class="r">課税標準額</th><th class="r">固定資産税</th><th class="r">都市計画税</th></tr></thead><tbody id="bd"></tbody></table></div>
+</div>
+
+<h2>これから8年度の税額（新築の減額がいつまでか）</h2>
+<div class="card" style="overflow-x:auto"><table class="h"><thead><tr><th>年度</th><th class="r">家屋の減額</th><th class="r">合計</th></tr></thead><tbody id="yr"></tbody></table>
+<p class="note">評価額が今のままとした場合です。家屋の評価額は3年ごとの評価替えで、ふつう少しずつ下がります。土地は負担調整措置により、本来の額まで少しずつ上がっていく場合があります。</p></div>
+
+<h2>住宅用地の特例（課税標準額）</h2>
+<div class="card" style="overflow-x:auto"><table class="h"><thead><tr><th>区分</th><th class="r">固定資産税</th><th class="r">都市計画税</th></tr></thead><tbody>
+<tr><td>小規模住宅用地（1戸あたり200㎡まで）</td><td class="r">評価額×1/6</td><td class="r">評価額×1/3</td></tr>
+<tr><td>一般住宅用地（200㎡を超える部分、家屋の床面積の10倍まで）</td><td class="r">評価額×1/3</td><td class="r">評価額×2/3</td></tr>
+<tr><td>住宅以外の土地</td><td class="r">評価額のまま※</td><td class="r">評価額のまま※</td></tr>
+</tbody></table><p class="note">※商業地などは負担水準の上限（評価額の70%）があります。実際の課税標準額は納税通知書の「課税標準額」で確かめてください。</p></div>
+
+<h2>新築住宅の減額（家屋の固定資産税）</h2>
+<div class="card" style="overflow-x:auto"><table class="h"><thead><tr><th>住宅</th><th class="r">減額の期間</th></tr></thead><tbody>
+<tr><td>一般の住宅</td><td class="r">新築後3年度分</td></tr>
+<tr><td>3階建以上の耐火・準耐火</td><td class="r">新築後5年度分</td></tr>
+<tr><td>認定長期優良住宅（一般）</td><td class="r">新築後5年度分</td></tr>
+<tr><td>認定長期優良住宅（3階建以上の耐火・準耐火）</td><td class="r">新築後7年度分</td></tr>
+</tbody></table>
+<p class="note">120㎡までの部分の固定資産税が1/2になります（都市計画税は減りません）。床面積は令和8年4月1日〜令和13年3月31日の新築は40㎡以上240㎡以下、令和8年3月31日までの新築は50㎡（一戸建て以外の貸家は40㎡）以上280㎡以下。居住部分が床面積の1/2以上の併用住宅も対象です。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>評価額はどこでわかる？</dt><dd>毎年4〜6月ごろに届く納税通知書（課税明細書）の「価格」「評価額」の欄です。市区町村の窓口で「固定資産課税台帳」の閲覧や評価証明書の取得もできます。家を買う前なら、売主や不動産会社に去年の通知書を見せてもらうのが確実です。</dd>
+<dt>誰に、いつかかる？</dt><dd>毎年1月1日に土地・家屋を持っている人に、その年度分（4月〜翌3月）がかかります。途中で売っても、その年度分は1月1日の持ち主に通知が届きます（売買では日割りで精算するのがふつう）。</dd>
+<dt>いつ払う？</dt><dd>多くの市町村で年4回（例：東京23区は6月・9月・12月・翌2月）に分けて、または1回でまとめて払います。回数と月は市町村で違います。</dd>
+<dt>税金がかからない場合は？</dt><dd>同じ市町村にある課税標準額の合計が、土地30万円未満・家屋20万円未満ならかかりません（免税点）。</dd>
+<dt>家を取り壊すと上がる？</dt><dd>1月1日に住宅が建っていないと住宅用地の特例がなくなり、土地の課税標準額が大きくなります。管理されていない空き家で「管理不全空家」「特定空家」として勧告を受けた場合も特例が外れます。</dd>
+</dl>
+<p class="note">出どころ：地方税法の固定資産税・都市計画税の規定（標準税率1.4%・都市計画税の制限税率0.3%・住宅用地の特例・免税点）、横浜市「新築住宅に係る固定資産税の減額制度」、福岡市「長期優良住宅に対する減額措置」（令和13年3月31日までの新築、令和8年4月からの床面積40〜240㎡）。目安の計算です。土地の負担調整措置、市町村独自の減免、耐震・省エネ・バリアフリー改修の減額は含みません。正しい額は納税通知書と市区町村の窓口で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/loan/?utm_source=koteishisan&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済の計算</a><a href="https://mirai-type-lab.github.io/zouyo/?utm_source=koteishisan&amp;utm_medium=site&amp;utm_campaign=zouyo">贈与税の計算</a><a href="https://mirai-type-lab.github.io/souzoku/?utm_source=koteishisan&amp;utm_medium=site&amp;utm_campaign=souzoku">法定相続分の計算</a><a href="https://mirai-type-lab.github.io/jidoushazei/?utm_source=koteishisan&amp;utm_medium=site&amp;utm_campaign=jidoushazei">自動車税の計算</a><a href="https://mirai-type-lab.github.io/shoki/?utm_source=koteishisan&amp;utm_medium=site&amp;utm_campaign=shoki">賃貸の初期費用</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=koteishisan&amp;utm_medium=site&amp;utm_campaign=hiwari">日割り計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var KEY='kotei1',IDS=['lv','la','lu','lk','hv','hf','hd','hs','hl','hr','r1','r2'];
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
+function man(n){return (Math.round(n/1e3)/10).toLocaleString('ja-JP')+'万円'}
+function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
+function wa(y){return y>=2019?'令和'+(y-2018===1?'元':y-2018):'平成'+(y-1988)}
+var now=new Date(),CFY=now.getMonth()>=3?now.getFullYear():now.getFullYear()-1;
+var o='';for(var y=CFY-1;y<=CFY+8;y++)o+='<option value="'+y+'"'+(y===CFY?' selected':'')+'>'+wa(y)+'年度（'+y+'年4月〜）'+(y===CFY?'・今年度':'')+'</option>';$('fy').innerHTML=o;
+function fl(n,u){return Math.floor(Math.round(n*100)/100/u)*u}
+// 新築の減額：最初の年度・年数・対象か
+function gen(){var d=$('hd').value,f=num('hf');if(!d||!f)return {ok:false,msg:''};
+ var p=d.split('-'),y=+p[0],m=+p[1],built=y*100+m;
+ var first=y+1; // 新築した年の翌年1月1日に建っている→翌年度から
+ var s3=$('hs').value==='3',lg=$('hl').value==='1',n=lg?(s3?7:5):(s3?5:3);
+ var lo,hi;if(built<=202603){lo=($('hr').value==='1')?40:50;hi=280}else{lo=40;hi=240}
+ if(built>203103)return {ok:false,msg:'令和13年3月31日より後の新築は、今の制度の期限を過ぎています。'};
+ if(f<lo||f>hi)return {ok:false,msg:'床面積'+f+'㎡は減額の条件（'+lo+'㎡以上'+hi+'㎡以下）に入りません。'};
+ return {ok:true,first:first,n:n,rate:Math.min(1,120/f)*0.5}}
+function one(FY){var r1=num('r1')/100,r2=Math.min(num('r2'),0.3)/100,lv=num('lv')*1e4,la=num('la'),hv=num('hv')*1e4,hf=num('hf'),k=Math.max(1,Math.floor(num('lk'))||1);
+ var L1=lv,L2=lv,rows=[];
+ if($('lu').value==='h'&&la>0&&lv>0){var cap=hf>0?Math.min(la,hf*10):la,sm=Math.min(cap,200*k),gn=cap-sm,rest=la-cap,pa=lv/la;
+  L1=pa*(sm/6+gn/3+rest);L2=pa*(sm/3+gn*2/3+rest);
+  rows.push(['土地（小規模'+Math.round(sm)+'㎡'+(gn>0?'・一般'+Math.round(gn)+'㎡':'')+(rest>0?'・住宅以外'+Math.round(rest)+'㎡':'')+'）',L1,L2])}
+ else if(lv>0)rows.push(['土地（特例なし）',L1,L2]);
+ L1=fl(L1,1000);L2=fl(L2,1000);var H=fl(hv,1000);
+ if(L1<3e5)L1=0;if(L2<3e5)L2=0;var hz=H<2e5;if(hz)H=0;
+ var tl1=fl(L1*r1,100),tl2=fl(L2*r2,100),th1=H*r1,th2=fl(H*r2,100),g=gen(),red=0;
+ if(g.ok&&FY>=g.first&&FY<g.first+g.n)red=th1*g.rate;
+ th1=fl(th1-red,100);red=Math.round(red);
+ return {L1:L1,L2:L2,H:H,tl1:tl1,tl2:tl2,th1:th1,th2:th2,red:red,g:g,rows:rows,lz:lv>0&&L1===0,hz:hv>0&&hz}}
+function calc(){
+ try{var sv={};IDS.forEach(function(i){sv[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}
+ var FY=+$('fy').value,r=one(FY),t1=r.tl1+r.th1,t2=r.tl2+r.th2,warn=[];
+ $('fyl').textContent=wa(FY)+'年度の合計（固定資産税＋都市計画税）';
+ $('out').textContent=yen(t1+t2);$('k1').textContent=yen(t1);$('k2').textContent=yen(t2);$('k3').textContent=yen(Math.ceil((t1+t2)/4/100)*100)+'前後';
+ var g=r.g;$('why').textContent=r.red>0?'新築住宅の減額で家屋の固定資産税が'+yen(r.red)+'安くなっています（'+wa(g.first)+'〜'+wa(g.first+g.n-1)+'年度）。':(g.ok?(FY<g.first?'新築の減額は'+wa(g.first)+'年度からです。':'新築の減額（'+wa(g.first)+'〜'+wa(g.first+g.n-1)+'年度）は終わっています。'):'');
+ if(g.msg)warn.push(g.msg);if(r.lz)warn.push('土地の課税標準額が30万円未満なので免税点でかかりません。');if(r.hz)warn.push('家屋の課税標準額が20万円未満なので免税点でかかりません。');
+ if(num('r2')>0.3)warn.push('都市計画税は0.3%が上限です。');
+ if($('lu').value==='h'&&num('hf')>0&&num('la')>num('hf')*10)warn.push('床面積の10倍を超える土地は住宅用地の特例の対象外として計算しています。');
+ $('warn').textContent=warn.join(' ');
+ var b='';r.rows.forEach(function(x){b+='<tr><td>'+x[0]+'</td><td class="r">'+man(fl(x[1],1000))+'</td><td class="r">'+yen(r.tl1)+'</td><td class="r">'+yen(r.tl2)+'</td></tr>'});
+ if(num('hv')>0)b+='<tr><td>家屋'+(r.red>0?'（減額 −'+yen(r.red)+'）':'')+'</td><td class="r">'+man(r.H)+'</td><td class="r">'+yen(r.th1)+'</td><td class="r">'+yen(r.th2)+'</td></tr>';
+ b+='<tr class="nx"><td>合計</td><td></td><td class="r">'+yen(t1)+'</td><td class="r">'+yen(t2)+'</td></tr>';$('bd').innerHTML=b;
+ var y='';for(var i=0;i<8;i++){var Y=CFY+i,q=one(Y);y+='<tr'+(Y===FY?' class="nx"':'')+'><td>'+wa(Y)+'年度</td><td class="r">'+(q.red>0?'−'+yen(q.red):'—')+'</td><td class="r">'+yen(q.tl1+q.th1+q.tl2+q.th2)+'</td></tr>'}$('yr').innerHTML=y;
+}
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv)IDS.forEach(function(k){if(sv[k]!=null)$(k).value=sv[k]})}catch(e){}
+IDS.concat(['fy']).forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+calc();
+var sent=0;document.addEventListener('change',function(){if(!sent){sent=1;try{gtag('event','koteishisan_calc')}catch(e){}}});
+</script>
+</body>
+</html>
