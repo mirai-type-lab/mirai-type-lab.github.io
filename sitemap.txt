@@ -142,6 +142,7 @@ https://mirai-type-lab.github.io/iryohi/
 https://mirai-type-lab.github.io/keisan/
 https://mirai-type-lab.github.io/kekkon/
 https://mirai-type-lab.github.io/metronome/
+https://mirai-type-lab.github.io/nenkin/
 https://mirai-type-lab.github.io/shoki/
 https://mirai-type-lab.github.io/souzoku/
 https://mirai-type-lab.github.io/suimin/

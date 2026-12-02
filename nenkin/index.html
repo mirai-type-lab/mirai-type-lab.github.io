@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年金の繰上げ・繰下げ計算｜何歳から受け取ると得？損益分岐年齢</title>
+<meta name="description" content="生年月日と65歳からの年金額（ねんきん定期便の額）を入れるだけで、60〜75歳のどこから受け取るかで変わる年金額（繰上げ1か月0.4%減・繰下げ1か月0.7%増）、受け取る総額、65歳から受け取った場合との損益分岐年齢を計算。開始年齢ごとの早見表つき。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/nenkin/">
+<meta property="og:title" content="年金の繰上げ・繰下げ計算｜何歳から受け取ると得？">
+<meta property="og:description" content="60〜75歳のどこから受け取るかで、年金額・総額・損益分岐年齢がどう変わるかを計算します。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/nenkin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"年金の繰上げ・繰下げ計算","url":"https://mirai-type-lab.github.io/nenkin/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"年金を繰下げるとどれくらい増える？","acceptedAnswer":{"@type":"Answer","text":"65歳より1か月遅らせるごとに0.7%増えます。70歳からなら42%、75歳からなら84%増えた額を一生受け取ります（75歳までの繰下げは昭和27年4月2日以後に生まれた人）。"}},{"@type":"Question","name":"年金を繰上げるとどれくらい減る？","acceptedAnswer":{"@type":"Answer","text":"65歳より1か月早めるごとに0.4%減ります（昭和37年4月2日以後に生まれた人。それより前の人は0.5%）。60歳からなら24%減った額を一生受け取ります。"}},{"@type":"Question","name":"繰下げの損益分岐は何歳？","acceptedAnswer":{"@type":"Answer","text":"額面だけで比べると、繰下げた人は受け取り始めてから約11年11か月で65歳から受け取った人の総額に追いつきます。70歳から受け取るなら81歳11か月ごろです。税金・社会保険料を引いた手取りで比べると、もう少し遅くなります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 160px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.g .u{display:flex;gap:4px;align-items:center}
+.g .u em{font-style:normal;font-size:12px;color:#666;white-space:nowrap}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input.n{text-align:right}
+input[type=range]{padding:0;border:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+table.h td small{color:#888;font-size:11px}
+table.h tr.t td{font-weight:700;border-top:2px solid #222}
+.tip{font-size:13px;margin:4px 0 0 1.2em}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.age{display:flex;gap:6px}
+.bar{height:8px;border-radius:4px;background:#3b5bdb;display:inline-block;vertical-align:middle}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>年金の繰上げ・繰下げ計算</h1>
+<p class="sub">老齢基礎年金・老齢厚生年金を60〜75歳のどこから受け取るかで、<br>年金額・受け取る総額・損益分岐年齢がどう変わるかを計算します。</p>
+<div class="card">
+<div class="g">
+<span>生年月日<small>減る率・増やせる上限の年齢が生まれた日で変わります</small></span><div class="u"><input id="bd" type="date" value="1966-04-02"></div>
+<span>65歳からの老齢基礎年金（年額）<small>ねんきん定期便・ねんきんネットの額。国民年金の分</small></span><div class="u"><input class="n" id="ki" type="number" inputmode="numeric" min="0" step="1000" value="800000"><em>円</em></div>
+<span>65歳からの老齢厚生年金（年額）<small>会社員・公務員だった期間の分。なければ0</small></span><div class="u"><input class="n" id="ko" type="number" inputmode="numeric" min="0" step="1000" value="1000000"><em>円</em></div>
+<span>受け取り始める年齢</span><div class="age"><select id="sy"></select><select id="sm"></select></div>
+<span>何歳まで受け取るとして総額を出す</span><div class="u"><input class="n" id="to" type="number" inputmode="numeric" min="61" max="110" step="1" value="90"><em>歳まで</em></div>
+</div>
+<p class="note">初めの数字は例です。自分の額に書きかえてください。</p>
+</div>
+<h2 id="hT">計算の結果（額面の目安）</h2>
+<div class="card">
+<div class="big">年額 <b id="nen">-</b> 円</div>
+<div class="res">
+<div>65歳からとの差<b id="rate">-</b></div>
+<div>ひと月あたり<b id="tuki">-</b></div>
+<div>損益分岐<b id="be">-</b></div>
+</div>
+<table class="h" id="tbl"></table>
+<p style="margin-top:10px"><button class="c" id="copy">結果をコピー</button> <span id="copied" class="note"></span></p>
+</div>
+<h2>開始年齢ごとの早見表</h2>
+<div class="card">
+<p class="note">上で入れた額で、各年齢の誕生月から受け取り始めた場合。総額は「何歳まで」で入れた年齢までの合計です。いちばん多い行に色をつけています。</p>
+<div style="overflow-x:auto"><table class="h" id="haya"></table></div>
+</div>
+<h2>計算のしかた</h2>
+<div class="card">
+<p class="tip">・<b>繰上げ</b>（60歳〜64歳11か月から受け取る）：65歳より1か月早めるごとに<b>0.4%</b>減ります（昭和37年4月2日以後に生まれた人。それより前は0.5%）。60歳からなら24%減。減った額が一生続きます。</p>
+<p class="tip">・<b>繰下げ</b>（66歳〜75歳から受け取る）：65歳より1か月遅らせるごとに<b>0.7%</b>増えます。75歳からで84%増。75歳まで遅らせられるのは昭和27年4月2日以後に生まれた人で、それより前の人は70歳（42%増）までです。65歳から1年たたないうち（65歳11か月まで）は繰下げできません。</p>
+<p class="tip">・<b>損益分岐</b>：65歳から受け取った場合と、受け取る総額（額面）が同じになる年齢。繰下げは受け取り始めて約11年11か月、繰上げは65歳より前から受け取ると、だいたい80歳10か月〜81歳ごろに65歳からの人に追いこされます。</p>
+<p class="tip">・年金は偶数月に2か月分ずつ振り込まれます。「ひと月あたり」は年額÷12です。</p>
+<p class="tip">・年金の額は毎年4月に物価・賃金にあわせて見直されます。このページは今の額をそのまま使っています。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="card faq">
+<dt>結局、何歳から受け取るのが得？</dt>
+<dd>何歳まで生きるかで決まるので、だれにとっても得な年齢はありません。額面では、81歳ごろより長く受け取るなら65歳からが繰上げより多く、82〜87歳ごろより長く受け取るなら繰下げが多くなります。働いて収入があるか、貯金で暮らせるか、家族の年金とのかね合いも合わせて考えてください。</dd>
+<dt>基礎年金と厚生年金は別々に決められる？</dt>
+<dd>繰下げは別々にできます（たとえば厚生年金は65歳から、基礎年金だけ70歳から）。繰上げは両方いっしょにする決まりです。このページは両方同じ年齢から受け取る計算です。</dd>
+<dt>繰下げると手取りも同じだけ増える？</dt>
+<dd>増え方は小さくなります。年金が増えると所得税・住民税、国民健康保険料・介護保険料も上がることがあるためです。このページは額面で計算しています。</dd>
+<dt>繰上げで気をつけることは？</dt>
+<dd>一度請求すると取り消せません。障害基礎年金や寡婦年金が受け取れなくなる、国民年金の任意加入ができなくなる、などの決まりもあります。年金事務所で確かめてから請求してください。</dd>
+<dt>繰下げで気をつけることは？</dt>
+<dd>待っている間は、加給年金・振替加算も受け取れません（増えもしません）。働いていて在職老齢年金で止まる分は、繰下げても増えません。また、70歳を過ぎてから繰下げをやめて請求すると、5年前に繰下げたものとしてその分をまとめて受け取れる決まり（80歳まで）があります。</dd>
+<dt>入れた数字は送られますか？</dt>
+<dd>送りません。計算はこのページの中だけで行い、保存もしません。</dd>
+</dl>
+<p class="note">金額は額面の目安です。特別支給の老齢厚生年金、加給年金・振替加算、在職老齢年金による支給停止、税金・社会保険料は入っていません。実際の額は日本年金機構の「ねんきんネット」や年金事務所で確かめてください。参考：日本年金機構「年金の繰上げ受給」「年金の繰下げ受給」、令和4年4月の年金制度改正。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/tedori/?utm_source=nenkin&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=nenkin&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金の税金・手取り計算</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=nenkin&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢計算</a><a href="https://mirai-type-lab.github.io/?utm_source=nenkin&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function yen(n){return Math.round(n).toLocaleString('ja-JP')}
+function pd(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+/* 生まれで決まる決まり：繰上げの1か月の率、繰下げの上限（か月） */
+function rule(bd){
+  var down=(!bd||bd>=new Date(1962,3,2))?0.004:0.005;
+  var maxUp=(!bd||bd>=new Date(1952,3,2))?120:60;
+  return {down:down,maxUp:maxUp};
+}
+/* k＝65歳との差（か月）。マイナスが繰上げ */
+function ritsu(k,ru){
+  if(k<0)return Math.max(-60,k)*ru.down;
+  if(k<12)return k===0?0:null;
+  return Math.min(k,ru.maxUp)*0.007;
+}
+/* 総額：開始年齢s（か月）からT歳（か月）まで */
+function sogaku(A,k,ru,T){var r=ritsu(k,ru);if(r===null)return null;var s=780+k,n=Math.max(0,T-s);return A*(1+r)*n/12}
+/* 65歳からの人と総額が同じになる年齢（か月） */
+function bunki(k,ru){var r=ritsu(k,ru);if(!r)return null;var t=((1+r)*(780+k)-780)/r;return t}
+function ym(m){m=Math.round(m);return Math.floor(m/12)+'歳'+(m%12?m%12+'か月':'')}
+(function(){var h='',m='';for(var y=60;y<=75;y++)h+='<option value="'+y+'"'+(y===65?' selected':'')+'>'+y+'歳</option>';for(var i=0;i<12;i++)m+='<option value="'+i+'">'+i+'か月</option>';$('sy').innerHTML=h;$('sm').innerHTML=m})();
+var sent=false;
+function draw(){
+  var bd=pd($('bd').value),ru=rule(bd),A=(+$('ki').value||0)+(+$('ko').value||0);
+  var y=+$('sy').value,mo=+$('sm').value;if(y===75)mo=0,$('sm').value='0';
+  var k=(y-65)*12+mo,T=(+$('to').value||90)*12,rows='',r=ritsu(k,ru),warn='';
+  if(k>ru.maxUp){warn='昭和27年4月1日以前に生まれた人は、70歳までしか繰下げできません。70歳から受け取る場合で計算しています。';k=ru.maxUp;r=ritsu(k,ru)}
+  if(r===null){warn='65歳から1年たたないうち（65歳1か月〜11か月）は繰下げできません。66歳からにするか、65歳から受け取ります。65歳からで計算しています。';k=0;r=0}
+  var nen=A*(1+r),tot=sogaku(A,k,ru,T),t65=sogaku(A,0,ru,T),b=bunki(k,ru);
+  rows+='<tr><td>65歳からの年金（基礎＋厚生）</td><td class="r">'+yen(A)+'円</td></tr>';
+  rows+='<tr><td>受け取り始め</td><td class="r">'+ym(780+k)+'<br><small>65歳より'+(k<0?(-k)+'か月早い':k>0?k+'か月遅い':'早くも遅くもない')+'</small></td></tr>';
+  rows+='<tr><td>'+(k<0?'減る率（'+(ru.down*100).toFixed(1)+'%×'+(-k)+'か月）':k>0?'増える率（0.7%×'+k+'か月）':'増減')+'</td><td class="r">'+(r>0?'+':'')+(r*100).toFixed(1)+'%</td></tr>';
+  rows+='<tr><td>受け取る年額</td><td class="r">'+yen(nen)+'円</td></tr>';
+  rows+='<tr><td>'+$('to').value+'歳までの総額</td><td class="r">'+yen(tot)+'円</td></tr>';
+  rows+='<tr><td>65歳からだった場合の総額</td><td class="r">'+yen(t65)+'円</td></tr>';
+  rows+='<tr class="t"><td>65歳からとの総額の差</td><td class="r">'+(tot-t65>=0?'+':'')+yen(tot-t65)+'円</td></tr>';
+  if(b)rows+='<tr><td colspan="2" class="note">'+(k>0?ym(b)+'より長く受け取ると、65歳から受け取るより総額が多くなります。':ym(b)+'より長く受け取ると、65歳から受け取るほうが総額が多くなります。')+'</td></tr>';
+  if(warn)rows+='<tr><td colspan="2" class="warn">'+warn+'</td></tr>';
+  $('tbl').innerHTML=rows;
+  $('nen').textContent=yen(nen);$('rate').textContent=(r>0?'+':'')+(r*100).toFixed(1)+'%';$('tuki').textContent=yen(nen/12);$('be').textContent=b?ym(b):'-';
+  window.__last={nen:nen,r:r,k:k,b:b,tot:tot};
+  var list=[],best=-1,bi=0;
+  for(var a=60;a<=75;a++){var kk=(a-65)*12;if(kk>ru.maxUp)break;var rr=ritsu(kk,ru);if(rr===null)continue;var tt=sogaku(A,kk,ru,T);list.push([a,kk,rr,tt]);if(tt>best){best=tt;bi=list.length-1}}
+  var h='<tr><th>開始</th><th class="r">増減</th><th class="r">年額</th><th class="r">'+$('to').value+'歳までの総額</th><th class="r">損益分岐</th></tr>';
+  list.forEach(function(x,i){var bb=bunki(x[1],ru);h+='<tr'+(i===bi?' style="background:#fff3bf"':'')+(x[1]===k?' style="font-weight:700"':'')+'><td>'+x[0]+'歳</td><td class="r">'+(x[2]>0?'+':'')+(x[2]*100).toFixed(1)+'%</td><td class="r">'+yen(A*(1+x[2]))+'円</td><td class="r">'+yen(x[3])+'円</td><td class="r">'+(bb?ym(bb):'-')+'</td></tr>'});
+  $('haya').innerHTML=h;
+  if(!sent){sent=true;try{gtag('event','nenkin_calc',{k:k})}catch(e){}}
+}
+['bd','ki','ko','sy','sm','to'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var x=window.__last;if(!x)return;var s='年金を'+ym(780+x.k)+'から受け取ると（目安）：年額 '+yen(x.nen)+'円（65歳から'+(x.r>0?'+':'')+(x.r*100).toFixed(1)+'%）'+(x.b?'、損益分岐 '+ym(x.b):'')+'\nhttps://mirai-type-lab.github.io/nenkin/';try{navigator.clipboard.writeText(s).then(function(){$('copied').textContent='コピーしました'})}catch(e){}});
+draw();
+window.__nenkin={ritsu:ritsu,rule:rule,bunki:bunki,sogaku:sogaku};
+</script>
+</body>
+</html>
