@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>育児休業給付金の計算｜毎月いくら・合計いくら（出生後休業支援給付金つき）</title>
+<meta name="description" content="育休前の月給と出産日・休む期間を入れるだけで、育児休業給付金の毎月の額（最初の180日は67%、その後50%）と合計の目安を計算。両親とも14日以上休むと13%上乗せされる出生後休業支援給付金（手取り10割相当）、上限額・下限額、月給ごとの早見表つき。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/ikukyu/">
+<meta property="og:title" content="育児休業給付金の計算｜毎月いくら？">
+<meta property="og:description" content="月給と休む期間から、育児休業給付金と出生後休業支援給付金の毎月の額・合計の目安を計算します。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/ikukyu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"育児休業給付金の計算","url":"https://mirai-type-lab.github.io/ikukyu/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"育児休業給付金はいくらもらえる？","acceptedAnswer":{"@type":"Answer","text":"休業開始前6か月の賃金÷180で出した賃金日額×支給日数の67%（休業を始めてから180日まで）、その後は50%です。月給30万円なら最初は1か月約20万1千円、181日目からは約15万円です。上限・下限は毎年8月1日に見直されます。"}},{"@type":"Question","name":"出生後休業支援給付金とは？","acceptedAnswer":{"@type":"Answer","text":"子の出生後の決まった期間（父は8週間以内、母は16週間以内）に、両親ともに14日以上の育児休業をとると、最大28日分、賃金日額の13%が上乗せされます。育児休業給付金の67%と合わせて80%になり、社会保険料の免除・非課税とあわせて手取りで10割相当になります。配偶者が会社員でない場合などは、配偶者の育休がなくても対象です。"}},{"@type":"Question","name":"育児休業給付金に税金はかかる？","acceptedAnswer":{"@type":"Answer","text":"非課税です。育児休業中は会社が届け出れば健康保険・厚生年金の保険料も免除されます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.g .u{display:flex;gap:4px;align-items:center}
+.g .u em{font-style:normal;font-size:12px;color:#666;white-space:nowrap}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+input.n{text-align:right}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+table.h td small{color:#888;font-size:11px}
+table.h tr.t td{font-weight:700;border-top:2px solid #222}
+.tip{font-size:13px;margin:4px 0 0 1.2em}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;font-size:14px;padding:8px;border:1px solid #3b5bdb;border-radius:6px;background:#fff;color:#3b5bdb;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+.hide{display:none}
+.tabs2{display:flex;gap:6px;margin-bottom:10px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>育児休業給付金の計算</h1>
+<p class="sub">毎月いくら・合計いくら｜出生後休業支援給付金（13%上乗せ）つき｜入力は送信しません</p>
+
+<div class="card">
+<div class="tabs"><button id="tM" class="on">母（産休のあと育休）</button><button id="tF">父・もう一人の親</button></div>
+<div class="g">
+<span>育休前6か月の月給の平均<small>残業代・通勤手当を含む額面（ボーナスは含めない）</small></span><span class="u"><input class="n" id="gek" inputmode="numeric" value="300000"><em>円</em></span>
+<span>出産日（予定日）</span><span><input type="date" id="bd"></span>
+<span>育休の開始日<small>母はふつう産後休業（56日）の翌日から</small></span><span><input type="date" id="st"></span>
+<span>育休の終了日<small>ふつうは1歳の誕生日の前日まで。保育園に入れないときは1歳6か月・2歳まで延長できます</small></span><span><input type="date" id="en"></span>
+<span>休業中に会社から出る給料（1か月）<small>出ないなら0</small></span><span class="u"><input class="n" id="kyu" inputmode="numeric" value="0"><em>円</em></span>
+<span>出生後休業支援給付金<small>自分が出生後の期間に14日以上休み、配偶者も14日以上休む（または配偶者が会社員でない・ひとり親など）</small></span><span><label><input type="checkbox" id="sien" checked> 対象になる</label></span>
+</div>
+</div>
+
+<div class="card" style="margin-top:12px">
+<p class="big">合計（目安）<br><b id="tot">-</b> 円</p>
+<div class="res">
+<div>最初の180日<br>（1か月）<b id="m67">-</b></div>
+<div>181日目から<br>（1か月）<b id="m50">-</b></div>
+<div>支援給付金<br>（13%上乗せ）<b id="sv">-</b></div>
+</div>
+<div style="overflow-x:auto"><table class="h" id="tbl"></table></div>
+<p style="margin-top:10px"><button class="c" id="copy">結果をコピー</button> <span id="copied" class="note"></span></p>
+</div>
+
+<h2>月給ごとの早見表</h2>
+<div class="card">
+<p class="note" id="hn"></p>
+<div style="overflow-x:auto"><table class="h" id="haya"></table></div>
+</div>
+
+<h2>計算のしかた</h2>
+<div class="card">
+<p class="tip">・<b>賃金日額</b>＝育休を始める前の6か月の賃金（ボーナスを除く）の合計÷180。賃金日額×30（賃金月額）には上限・下限があり、<b>毎年8月1日</b>に見直されます。このページは今日の日付で使う額を自動で選びます。</p>
+<p class="tip">・<b>育児休業給付金</b>＝賃金日額×支給日数×67%（休業を始めてから180日目まで。産後パパ育休〔出生時育児休業〕の日数も通算）、181日目からは50%。1か月ごと（開始日から1か月ごとの区切り）にまとめて計算し、まるまる1か月の区切りは30日として数えます。</p>
+<p class="tip">・<b>出生後休業支援給付金</b>（2025年4月から）＝賃金日額×休んだ日数（最大28日）×13%。父は出生後8週間以内、母は出生後16週間以内に、それぞれ14日以上の育休をとることが条件です。67%と合わせて80%＝手取りで10割相当。</p>
+<p class="tip">・<b>会社から給料が出たとき</b>：その区切りの給料が賃金月額の13%（50%の期間は30%）以下なら減りません。それを超えると「賃金月額の80%−給料」まで減り、80%以上なら出ません。</p>
+<p class="tip">・<b>母の産休中</b>（産前42日・産後56日）は育児休業給付金ではなく、健康保険の出産手当金が出ます。<a href="https://mirai-type-lab.github.io/teate/?utm_source=ikukyu&amp;utm_medium=site&amp;utm_campaign=teate#shussan">出産手当金の計算</a>でどうぞ。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="card faq">
+<dt>手取りと比べるとどれくらい？</dt>
+<dd>育児休業給付金は非課税で、育休中は社会保険料も免除されます。このため67%でも休む前の手取りの約8割、出生後休業支援給付金の13%を足した80%の期間は手取りの約10割にあたります。</dd>
+<dt>いつ振り込まれる？</dt>
+<dd>会社がハローワークに2か月分ずつ申請するのが一般的で、最初の振込は育休を始めてから2〜3か月後になることが多いです。はじめの数か月の生活費は用意しておくと安心です。</dd>
+<dt>パパ・ママ育休プラスとは？</dt>
+<dd>両親ともに育休をとると、子が1歳2か月になるまでの間に、それぞれ最大1年まで給付を受けられる仕組みです。延長（1歳6か月・2歳）には保育園に入れないことなどの確認が必要です。</dd>
+<dt>もらえる条件は？</dt>
+<dd>雇用保険に入っていて、育休を始める前の2年間に、賃金が出た日が11日以上（または80時間以上）ある月が12か月以上あることなどです。パート・契約社員でも条件を満たせば対象です。</dd>
+<dt>育休から戻って時短勤務になったら？</dt>
+<dd>2歳未満の子を育てるために時短勤務をして賃金が下がった人には、育児時短就業給付（時短中の賃金の原則10%）があります。</dd>
+<dt>入れた数字は送られますか？</dt>
+<dd>送りません。計算はこのページの中だけで行い、保存もしません。</dd>
+</dl>
+<p class="note">金額は目安です。実際は6か月の賃金の合計・支給単位期間ごとの日数・就業した日数などで変わります。上限・下限は毎年8月1日に変わり、このページの額は厚生労働省「令和8年8月1日から支給限度額が変更になります」で確かめたものです。正確な額は会社またはハローワークに確かめてください。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/teate/?utm_source=ikukyu&amp;utm_medium=site&amp;utm_campaign=teate">傷病手当金・出産手当金の計算</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=ikukyu&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=ikukyu&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除の計算</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=ikukyu&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/tetsuzuki/?utm_source=ikukyu&amp;utm_medium=site&amp;utm_campaign=tetsuzuki">くらしの手続きカレンダー</a><a href="https://mirai-type-lab.github.io/?utm_source=ikukyu&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+// 賃金月額の上限・下限（毎年8月1日に見直し）。新しい額が出たら先頭に足す。
+var CAPS=[['2026-08-01',496200,96090],['2025-08-01',483300,90420]];
+function caps(d){var s=iso(d);for(var i=0;i<CAPS.length;i++)if(s>=CAPS[i][0])return CAPS[i];return CAPS[CAPS.length-1]}
+function num(v){v=String(v).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[^0-9.]/g,'');return parseFloat(v)||0}
+function yen(n){return Math.round(n).toLocaleString('ja-JP')}
+function pd(s){if(!s)return null;var a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function fmt(d){return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}
+function add(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function diff(a,b){return Math.round((b-a)/864e5)}
+function addM(d,m){var y=d.getFullYear(),mo=d.getMonth()+m,day=d.getDate(),last=new Date(y,mo+1,0).getDate();return new Date(y,mo,Math.min(day,last))}
+function nichigaku(g,c){var m=Math.min(Math.max(g,c[2]),c[1]);return m/30}
+// 1つの区切りの支給額（67%/50%の日数と給料から）
+function kugiri(D,days,d67,full,w){var n=full?30:days,a67=d67/days*n,a50=n-a67;var base=D*(a67*0.67+a50*0.5);if(w>0){var M=D*n,lim=(d67>0?0.13:0.30)*M;if(w>lim)base=Math.max(0,Math.min(base,M*0.8-w))}return Math.floor(base)}
+function keisan(o){
+  var c=caps(o.st),D=nichigaku(o.g,c),rows=[],tot=0,used=o.used||0;
+  if(!o.st||!o.en||o.en<o.st)return {D:D,c:c,rows:[],tot:0,sien:0,days:0};
+  var s=o.st,k=0;
+  while(s<=o.en&&k<60){var nx=addM(o.st,k+1),e=add(nx,-1),full=true;if(e>o.en){e=o.en;full=false}
+    var days=diff(s,e)+1,d67=Math.max(0,Math.min(days,180-used));used+=days;
+    var p=kugiri(D,days,d67,full,o.w);rows.push({s:s,e:e,days:days,d67:d67,p:p});tot+=p;s=add(e,1);k++}
+  var sien=0,sd=0;
+  if(o.sien&&o.bd){var wEnd=add(o.bd,(o.mom?16:8)*7-1),a=o.st>o.bd?o.st:o.bd,b=o.en<wEnd?o.en:wEnd;sd=b>=a?diff(a,b)+1:0;if(sd>=14)sien=Math.floor(D*Math.min(28,sd)*0.13)}
+  return {D:D,c:c,rows:rows,tot:tot,sien:sien,sd:sd,days:diff(o.st,o.en)+1};
+}
+var mom=true,sent=false;
+function defaults(){var bd=pd($('bd').value);if(!bd)return;$('st').value=iso(mom?add(bd,57):bd);$('en').value=iso(add(new Date(bd.getFullYear()+1,bd.getMonth(),bd.getDate()),-1))}
+function draw(){
+  var o={g:num($('gek').value),bd:pd($('bd').value),st:pd($('st').value),en:pd($('en').value),w:num($('kyu').value),sien:$('sien').checked,mom:mom};
+  var r=keisan(o),D=r.D,h='';
+  h+='<tr><td>賃金日額<br><small>月給×6÷180（上限'+yen(r.c[1])+'円・下限'+yen(r.c[2])+'円÷30、'+r.c[0].replace(/-/g,'/')+'から）</small></td><td class="r">'+D.toLocaleString('ja-JP',{maximumFractionDigits:2})+'円</td></tr>';
+  if(o.g>r.c[1])h+='<tr><td colspan="2" class="warn">月給が上限を超えているので、上限の額で計算しています。</td></tr>';
+  h+='<tr><td>休む日数</td><td class="r">'+(r.days>0?r.days:0)+'日</td></tr>';
+  r.rows.forEach(function(x,i){h+='<tr><td>'+(i+1)+'か月目 <small>'+fmt(x.s)+'〜'+fmt(x.e)+'（'+x.days+'日'+(x.d67===x.days?'・67%':x.d67>0?'・67%'+x.d67+'日＋50%':'・50%')+'）</small></td><td class="r">'+yen(x.p)+'円</td></tr>'});
+  if(o.sien)h+='<tr><td>出生後休業支援給付金<br><small>'+(o.mom?'出生後16週間':'出生後8週間')+'以内に休む日：'+(r.sd||0)+'日'+(r.sd>0&&r.sd<14?'（14日未満なので出ません）':'')+'</small></td><td class="r">'+yen(r.sien)+'円</td></tr>';
+  h+='<tr class="t"><td>合計</td><td class="r">'+yen(r.tot+r.sien)+'円</td></tr>';
+  if(!r.rows.length)h+='<tr><td colspan="2" class="warn">開始日と終了日を入れてください。</td></tr>';
+  $('tbl').innerHTML=h;
+  $('tot').textContent=yen(r.tot+r.sien);$('m67').textContent=yen(Math.floor(D*30*0.67));$('m50').textContent=yen(Math.floor(D*30*0.5));$('sv').textContent=yen(r.sien);
+  window.__last=r;
+  var c=caps(new Date()),t='<tr><th>月給</th><th class="r">67%の月</th><th class="r">50%の月</th><th class="r">13%上乗せ（28日）</th></tr>';
+  for(var g=150000;g<=550000;g+=25000){var d=nichigaku(g,c);t+='<tr'+(Math.abs(g-o.g)<12500?' style="background:#fff3bf"':'')+'><td>'+yen(g)+'円</td><td class="r">'+yen(Math.floor(d*30*0.67))+'円</td><td class="r">'+yen(Math.floor(d*30*0.5))+'円</td><td class="r">'+yen(Math.floor(d*28*0.13))+'円</td></tr>'}
+  $('haya').innerHTML=t;$('hn').textContent='まるまる1か月（30日）休んだときの額。'+c[0].replace(/-/g,'/')+'からの上限（賃金月額'+yen(c[1])+'円）で計算しています。';
+  if(!sent){sent=true;try{gtag('event','ikukyu_calc',{mode:mom?'M':'F'})}catch(e){}}
+}
+function setMode(m){mom=m;$('tM').className=m?'on':'';$('tF').className=m?'':'on';defaults();draw()}
+$('tM').addEventListener('click',function(){setMode(true)});$('tF').addEventListener('click',function(){setMode(false)});
+$('bd').value=iso(new Date());defaults();
+$('bd').addEventListener('change',function(){defaults();draw()});
+['gek','st','en','kyu','sien'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var x=window.__last;if(!x)return;var s='育児休業給付金（目安）：合計 '+yen(x.tot+x.sien)+'円（最初の180日は1か月 '+yen(Math.floor(x.D*30*0.67))+'円）\nhttps://mirai-type-lab.github.io/ikukyu/';try{navigator.clipboard.writeText(s).then(function(){$('copied').textContent='コピーしました'})}catch(e){}});
+if(location.hash==='#papa')setMode(false);else draw();
+window.__ikukyu={keisan:keisan,nichigaku:nichigaku,caps:caps};
+</script>
+</body>
+</html>
