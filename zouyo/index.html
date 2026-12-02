@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>贈与税の計算｜暦年課税（一般・特例税率）と相続時精算課税・早見表</title>
+<meta name="description" content="もらった金額を入れるだけで贈与税がわかります。暦年課税（基礎控除110万円・一般税率と特例税率、両方もらった年の按分）、相続時精算課税（年110万円＋累計2,500万円・20%）、何年かに分けたときの比較、早見表つき。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/zouyo/">
+<meta property="og:title" content="贈与税の計算｜暦年課税・相続時精算課税・早見表">
+<meta property="og:description" content="もらった金額から贈与税と手元に残る額を計算。親・祖父母からの特例税率にも対応。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/zouyo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"贈与税の計算","url":"https://mirai-type-lab.github.io/zouyo/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"贈与税はいくらからかかる？","acceptedAnswer":{"@type":"Answer","text":"暦年課税では、1月1日から12月31日までの1年間にもらった財産の合計から基礎控除110万円を引いた残りにかかります。1年間の合計が110万円以下なら贈与税はかからず、申告もいりません。"}},{"@type":"Question","name":"特例税率とは？","acceptedAnswer":{"@type":"Answer","text":"父母や祖父母など直系尊属から、贈与の年の1月1日に18歳以上の子・孫がもらった財産には、一般税率より低い特例税率を使います。"}},{"@type":"Question","name":"贈与税の申告はいつ？","acceptedAnswer":{"@type":"Answer","text":"もらった年の翌年2月1日から3月15日までに、もらった人の住所地の税務署に申告して納めます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 190px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+.big{text-align:center;margin:10px 0 4px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:32px;font-variant-numeric:tabular-nums}
+.why{text-align:center;font-size:13px;color:#555}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:16px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+@media(max-width:480px){.g{grid-template-columns:1fr 150px}.res{grid-template-columns:1fr 1fr}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>贈与税の計算</h1>
+<p class="sub">もらった金額から贈与税と手元に残る額がわかる（入力は送信しません）</p>
+
+<div class="card">
+<div class="tabs" id="tabs"><button data-t="r" class="on">暦年課税（ふつう）</button><button data-t="s">相続時精算課税</button></div>
+<div class="g" id="rg">
+<span>親・祖父母から（特例）<small>贈与の年の1月1日に18歳以上の子・孫がもらった分（万円）</small></span><input id="sp" type="number" min="0" step="1" inputmode="decimal" value="500">
+<span>それ以外から（一般）<small>兄弟・夫婦・他人から、または18歳未満がもらった分（万円）</small></span><input id="gn" type="number" min="0" step="1" inputmode="decimal" value="0">
+</div>
+<div class="g hide" id="sg">
+<span>今年この人からもらう額<small>精算課税を選んだ親・祖父母からの分（万円）</small></span><input id="sa" type="number" min="0" step="1" inputmode="decimal" value="1000">
+<span>去年までに使った特別控除<small>累計2,500万円のうち使った額（万円）</small></span><input id="su" type="number" min="0" step="1" inputmode="decimal" value="0">
+</div>
+<div class="big"><small>今年の贈与税</small><b id="out">—</b></div>
+<p class="why" id="why"></p>
+<div class="res"><div>手元に残る額<b id="net">—</b></div><div>実際の負担率<b id="eff">—</b></div><div id="x3l">申告<b id="x3">—</b></div></div>
+<p class="warn" id="warn"></p>
+</div>
+
+<div id="splitbox">
+<h2>何年かに分けてもらったら（暦年課税）</h2>
+<div class="card"><table class="h"><thead><tr><th>分ける年数</th><th class="r">1年あたり</th><th class="r">贈与税の合計</th><th class="r">手元に残る額</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note">上の合計額を同じ人から同じ区分で毎年同じ額ずつもらった場合です。はじめから「毎年◯万円を◯年」と約束していると、まとめて1回の贈与（定期金）とみなされることがあります。また、亡くなる前7年以内（経過措置あり）にもらった分は相続税の計算に足し戻されます。</p></div>
+</div>
+
+<h2>贈与税の早見表（暦年課税・1年間・1人あたり）</h2>
+<div class="card" style="overflow-x:auto"><table class="h"><thead><tr><th>もらった額</th><th class="r">特例税率</th><th class="r">一般税率</th></tr></thead><tbody id="hy"></tbody></table></div>
+
+<h2>税率表（基礎控除110万円を引いた後の額）</h2>
+<div class="card" style="overflow-x:auto"><table class="h" style="font-size:12px"><thead><tr><th>課税価格</th><th class="r">特例 税率・控除</th><th class="r">一般 税率・控除</th></tr></thead><tbody id="rt"></tbody></table>
+<p class="note">税額＝（もらった額−110万円）×税率−控除額。1年間に特例と一般の両方をもらったときは、合計額でそれぞれの税率で計算し、もらった額の割合で分けて足します（国税庁の計算方法）。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>いくらまでなら贈与税はかからない？</dt><dd>暦年課税では、1月1日〜12月31日にもらった合計が110万円以下ならかからず、申告もいりません。「あげた人ごと」ではなく「もらった人ごと」の合計で数えます。</dd>
+<dt>特例税率になるのは？</dt><dd>父母・祖父母など直系尊属から、贈与の年の1月1日に18歳以上の子・孫がもらった財産です。申告のときに戸籍謄本などで続柄と年齢を示します。</dd>
+<dt>相続時精算課税とは？</dt><dd>60歳以上の父母・祖父母から18歳以上の子・孫への贈与で選べる仕組みです。毎年110万円の基礎控除のあと、累計2,500万円までは贈与税がかからず、超えた分に20%かかります。その人が亡くなったときに、基礎控除の後の額が相続財産に足されて相続税で精算されます。一度選ぶと、その人からの贈与は暦年課税に戻せません。</dd>
+<dt>夫婦や親子の生活費・学費も贈与税がかかる？</dt><dd>生活費や教育費として必要なときに直接払う分にはかかりません。まとめて渡して貯金や投資に回したときはかかることがあります。住宅資金・教育資金・結婚子育て資金の非課税の特例は条件と期限があるので、国税庁の案内で確かめてください。</dd>
+<dt>申告と納付はいつ？</dt><dd>もらった年の翌年2月1日から3月15日までに、もらった人の住所地の税務署へ申告して納めます。</dd>
+</dl>
+<p class="note">出どころ：国税庁 タックスアンサー No.4408「贈与税の計算と税率（暦年課税）」、No.4103「相続時精算課税の選択」、確定申告書等作成コーナー「贈与税の計算（暦年課税）」。目安の計算です。土地・株などの評価、非課税の特例、外国との関係などは含みません。実際の申告は税務署・税理士に確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/souzoku/?utm_source=zouyo&amp;utm_medium=site&amp;utm_campaign=souzoku">法定相続分の計算</a><a href="https://mirai-type-lab.github.io/furusato/?utm_source=zouyo&amp;utm_medium=site&amp;utm_campaign=furusato">ふるさと納税の上限</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=zouyo&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=zouyo&amp;utm_medium=site&amp;utm_campaign=nenkin">年金の繰上げ・繰下げ</a><a href="https://mirai-type-lab.github.io/?utm_source=zouyo&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+// [上限(円), 税率, 控除額(円)]
+var TOK=[[2e6,.10,0],[4e6,.15,1e5],[6e6,.20,3e5],[1e7,.30,9e5],[1.5e7,.40,1.9e6],[3e7,.45,2.65e6],[4.5e7,.50,4.15e6],[Infinity,.55,6.4e6]];
+var IPP=[[2e6,.10,0],[3e6,.15,1e5],[4e6,.20,2.5e5],[6e6,.30,6.5e5],[1e7,.40,1.25e6],[1.5e7,.45,1.75e6],[3e7,.50,2.5e6],[Infinity,.55,4e6]];
+var KISO=1100000,t='r',KEY='zouyo1';
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
+function man(n){return n>=1e8?(n/1e8).toLocaleString('ja-JP')+'億円':(n/1e4).toLocaleString('ja-JP')+'万円'}
+function tax(base,T){if(base<=0)return 0;base=Math.floor(base/1000)*1000;for(var i=0;i<T.length;i++)if(base<=T[i][0])return Math.max(0,base*T[i][1]-T[i][2]);return 0}
+function rekinen(s,g){var tot=s+g,b=tot-KISO;if(b<=0||tot<=0)return 0;
+ if(g===0)return Math.floor(tax(b,TOK)/100)*100;if(s===0)return Math.floor(tax(b,IPP)/100)*100;
+ return Math.floor((tax(b,TOK)*s/tot+tax(b,IPP)*g/tot)/100)*100}
+function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v*1e4:0}
+function calc(){
+ try{localStorage.setItem(KEY,JSON.stringify({t:t,sp:$('sp').value,gn:$('gn').value,sa:$('sa').value,su:$('su').value}))}catch(e){}
+ $('rg').className='g'+(t==='r'?'':' hide');$('sg').className='g'+(t==='s'?'':' hide');$('splitbox').className=t==='r'?'':'hide';
+ var warn='',tx,amt,why;
+ if(t==='r'){var s=num('sp'),g=num('gn');amt=s+g;tx=rekinen(s,g);
+  why=amt<=KISO?'合計'+man(amt)+'は基礎控除110万円以下なので、かかりません。':'（'+man(amt)+'−110万円）＝'+man(amt-KISO)+'に'+(g===0?'特例税率で':s===0?'一般税率で':'特例・一般を按分して')+'計算';
+  $('x3').textContent=amt>KISO?'要（翌年2/1〜3/15）':'不要';
+  var h='',ys=[1,2,3,5,10];for(var k=0;k<ys.length;k++){var n=ys[k],tt=rekinen(s/n,g/n)*n;h+='<tr'+(n===1?' class="nx"':'')+'><td>'+n+'年</td><td class="r">'+man(Math.round(amt/n/1e3)*1e3)+'</td><td class="r">'+yen(tt)+'</td><td class="r">'+yen(amt-tt)+'</td></tr>'}
+  $('tb').innerHTML=amt>0?h:'';
+ }else{var a=num('sa'),u=Math.min(num('su'),2.5e7);amt=a;var after=Math.max(0,a-KISO),left=2.5e7-u,use=Math.min(after,left),over=after-use;
+  tx=Math.floor(over*.2/100)*100;
+  why=a<=KISO?'基礎控除110万円以下なので、かからず申告もいりません（初めて選ぶ年は届出書が必要）。':'110万円を引いた'+man(after)+'のうち'+man(use)+'を特別控除（残り'+man(left-use)+'）'+(over>0?'、超えた'+man(over)+'×20%':'');
+  $('x3').textContent=a>KISO?'要（翌年2/1〜3/15）':'不要';
+  if(num('su')>2.5e7)warn='特別控除は累計2,500万円までです。';
+  if(a>KISO)warn+=(warn?' ':'')+'この人が亡くなったとき、110万円を引いた後の'+man(after)+'が相続財産に足されます。';
+ }
+ $('out').textContent=yen(tx);$('why').textContent=why;$('net').textContent=yen(amt-tx);$('eff').textContent=amt>0?(tx/amt*100).toFixed(1)+'%':'—';
+ $('warn').textContent=warn;
+}
+var hy='',L=[110,150,200,300,400,500,600,700,800,1000,1500,2000,3000,4000,5000,10000];
+for(var i=0;i<L.length;i++){var v=L[i]*1e4;hy+='<tr><td>'+man(v)+'</td><td class="r">'+yen(rekinen(v,0))+'</td><td class="r">'+yen(rekinen(0,v))+'</td></tr>'}$('hy').innerHTML=hy;
+function band(T,i){return (i===0?'':man(T[i-1][0])+'超')+(T[i][0]===Infinity?'':'〜'+man(T[i][0])+'以下')}
+var rt='',ALL=[0,2e6,3e6,4e6,6e6,1e7,1.5e7,3e7,4.5e7];
+for(var i=1;i<=ALL.length;i++){var hi=i<ALL.length?ALL[i]:Infinity,lo=ALL[i-1],m=hi===Infinity?lo+1:hi;
+ function f(T){for(var j=0;j<T.length;j++)if(m<=T[j][0])return Math.round(T[j][1]*100)+'%・'+man(T[j][2]);}
+ rt+='<tr><td>'+(lo?man(lo)+'超':'')+(hi===Infinity?'':'〜'+man(hi)+'以下')+'</td><td class="r">'+f(TOK)+'</td><td class="r">'+f(IPP)+'</td></tr>'}
+$('rt').innerHTML=rt;
+[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.addEventListener('click',function(){t=b.getAttribute('data-t');[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.className=x===b?'on':''});calc()})});
+['sp','gn','sa','su'].forEach(function(i){$(i).addEventListener('input',calc)});
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){t=sv.t||'r';['sp','gn','sa','su'].forEach(function(k){if(sv[k]!=null)$(k).value=sv[k]});[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.className=x.getAttribute('data-t')===t?'on':''})}}catch(e){}
+calc();
+</script>
+</body>
+</html>
