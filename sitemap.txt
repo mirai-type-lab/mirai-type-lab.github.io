@@ -89,6 +89,9 @@ https://mirai-type-lab.github.io/news/c/kenkyu/
 https://mirai-type-lab.github.io/news/seicho-kaigi-1201/
 https://mirai-type-lab.github.io/news/zeishu-1201/
 https://mirai-type-lab.github.io/news/tenki-1202/
+https://mirai-type-lab.github.io/news/shobo-ai-1202/
+https://mirai-type-lab.github.io/news/kashidashi-kinri-1202/
+https://mirai-type-lab.github.io/news/shodo-unesco-1201/
 https://mirai-type-lab.github.io/news/yosan-zeisei-1130/
 https://mirai-type-lab.github.io/news/nencho-kiso-1201/
 https://mirai-type-lab.github.io/news/tenki-1201/
@@ -138,13 +141,13 @@ https://mirai-type-lab.github.io/keisan/
 https://mirai-type-lab.github.io/kekkon/
 https://mirai-type-lab.github.io/metronome/
 https://mirai-type-lab.github.io/shoki/
-https://mirai-type-lab.github.io/tedori/
 https://mirai-type-lab.github.io/souzoku/
 https://mirai-type-lab.github.io/suimin/
 https://mirai-type-lab.github.io/taisen/
+https://mirai-type-lab.github.io/taishoku/
+https://mirai-type-lab.github.io/tedori/
 https://mirai-type-lab.github.io/tokuten/
 https://mirai-type-lab.github.io/tsuki/
 https://mirai-type-lab.github.io/typing/
 https://mirai-type-lab.github.io/yukyu/
 https://mirai-type-lab.github.io/zangyo/
-https://mirai-type-lab.github.io/taishoku/
