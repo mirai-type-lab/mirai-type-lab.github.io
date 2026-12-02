@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>傷病手当金・出産手当金の計算｜1日いくら・合計いくら</title>
+<meta name="description" content="月給（標準報酬月額）と休む日数を入れるだけで、傷病手当金・出産手当金の1日あたりの額と合計の目安を計算。待期3日、出産予定日からの産前42日（多胎98日）・産後56日、会社から出る給料との差額、標準報酬月額ごとの早見表つき。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/teate/">
+<meta property="og:title" content="傷病手当金・出産手当金の計算｜1日いくら？">
+<meta property="og:description" content="月給と休む日数から、傷病手当金・出産手当金の1日あたりと合計の目安を計算します。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/teate/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"傷病手当金・出産手当金の計算","url":"https://mirai-type-lab.github.io/teate/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"傷病手当金はいくらもらえる？","acceptedAnswer":{"@type":"Answer","text":"1日あたり、支給開始日以前12か月の標準報酬月額の平均÷30日×3分の2です（協会けんぽ）。月給30万円の人なら1日約6,667円です。"}},{"@type":"Question","name":"傷病手当金はいつから出る？","acceptedAnswer":{"@type":"Answer","text":"続けて3日休んだ（待期）あと、4日目から休んだ日の分が出ます。待期の3日は有給休暇や土日祝でもかまいません。"}},{"@type":"Question","name":"出産手当金の期間は？","acceptedAnswer":{"@type":"Answer","text":"出産日（予定日より遅れたら予定日）以前42日（多胎は98日）から出産の翌日以後56日までのうち、仕事を休んだ日です。予定日より遅れた日数の分も出ます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.g .u{display:flex;gap:4px;align-items:center}
+.g .u em{font-style:normal;font-size:12px;color:#666;white-space:nowrap}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+input.n{text-align:right}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+table.h td small{color:#888;font-size:11px}
+table.h tr.t td{font-weight:700;border-top:2px solid #222}
+.tip{font-size:13px;margin:4px 0 0 1.2em}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;font-size:14px;padding:8px;border:1px solid #3b5bdb;border-radius:6px;background:#fff;color:#3b5bdb;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>傷病手当金・出産手当金の計算</h1>
+<p class="sub">会社の健康保険（協会けんぽの計算のしかた）に入っている人向け。<br>国民健康保険には、ふつうこの手当はありません。</p>
+
+<div class="tabs"><button id="tS" class="on">傷病手当金</button><button id="tB">出産手当金</button></div>
+
+<div class="card">
+<div class="g">
+<span>月給（総支給）<small>基本給＋残業代・通勤手当などを含む、ひと月の額面</small></span><div class="u"><input class="n" id="gek" type="number" inputmode="numeric" min="0" step="10000" value="300000"><em>円</em></div>
+<span>標準報酬月額を直接入れる<small>給与明細・ねんきん定期便でわかるとき。空なら月給から決めます</small></span><div class="u"><input class="n" id="hyo" type="number" inputmode="numeric" min="0" step="10000" placeholder="自動"><em>円</em></div>
+<span>休みの日に会社から出る給料<small>1日あたり。出ないなら0（有給を使った日は下の日数から外す）</small></span><div class="u"><input class="n" id="kyu" type="number" inputmode="numeric" min="0" step="100" value="0"><em>円</em></div>
+</div>
+<div id="pS" class="g" style="margin-top:8px">
+<span>休み始めた日<small>仕事に就けなくなった最初の日</small></span><div class="u"><input id="d0" type="date"></div>
+<span>続けて休む日数<small>土日祝も含めた、休んだ（休む）日の数</small></span><div class="u"><input class="n" id="nd" type="number" inputmode="numeric" min="0" step="1" value="30"><em>日</em></div>
+</div>
+<div id="pB" class="g hide" style="margin-top:8px">
+<span>出産予定日</span><div class="u"><input id="yt" type="date"></div>
+<span>実際に生まれた日<small>まだなら空のまま（予定日どおりで計算）</small></span><div class="u"><input id="ji" type="date"></div>
+<span>多胎（ふたご以上）</span><div class="u"><input id="ta" type="checkbox"></div>
+<span>産前・産後で出勤した日<small>有給を使った日もここへ。なければ0</small></span><div class="u"><input class="n" id="sk" type="number" inputmode="numeric" min="0" step="1" value="0"><em>日</em></div>
+</div>
+</div>
+
+<h2 id="hT">傷病手当金（目安）</h2>
+<div class="card">
+<div class="big">合計 <b id="tot">-</b> 円</div>
+<div class="res">
+<div>1日あたり<b id="day">-</b></div>
+<div>出る日数<b id="days">-</b></div>
+<div>30日分<b id="m30">-</b></div>
+</div>
+<table class="h" id="tbl"></table>
+<p style="margin-top:10px"><button class="c" id="copy">結果をコピー</button> <span id="copied" class="note"></span></p>
+</div>
+
+<h2>標準報酬月額ごとの早見表</h2>
+<div class="card">
+<p class="note">12か月ずっと同じ標準報酬月額だった場合の1日あたり。月給は等級の範囲です。</p>
+<div style="overflow-x:auto"><table class="h" id="haya"></table></div>
+</div>
+
+<h2>計算のしかた</h2>
+<div class="card">
+<p class="tip">・<b>1日あたり</b>＝支給開始日以前の12か月の標準報酬月額の平均÷30日（10円未満を四捨五入）×3分の2（1円未満を四捨五入）。傷病手当金も出産手当金も同じ式です。</p>
+<p class="tip">・<b>標準報酬月額</b>＝4〜6月の月給の平均などで決まる、健康保険の「等級」の額。月給（交通費・残業代を含む）を等級表にあてはめて決めています（58,000円〜1,390,000円の50等級）。</p>
+<p class="tip">・<b>12か月より短い人</b>（入ってから1年未満）は、自分の平均と「協会けんぽ全体の平均の標準報酬月額」の低いほうで計算します。全体の平均の額は年度で変わるので、協会けんぽで確かめてください。</p>
+<p class="tip">・<b>傷病手当金</b>：続けて3日休む（待期。有給・土日祝でもよい）と、4日目から休んだ日の分が出ます。出る期間は支給開始日から通算1年6か月です。</p>
+<p class="tip">・<b>出産手当金</b>：出産日（予定日より遅れたら予定日）以前42日（多胎98日）から、出産の翌日以後56日までのうち休んだ日。出産日は産前に数えます。予定日より遅れた日数も出ます。</p>
+<p class="tip">・<b>会社から給料が出た日</b>は、給料が手当より少なければその差額だけ出ます。多ければその日は出ません。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="card faq">
+<dt>手当に税金はかかる？</dt>
+<dd>傷病手当金・出産手当金は非課税で、所得税・住民税はかかりません。ただし休んでいる間も社会保険料（健康保険・厚生年金）はふつうかかります。出産手当金の期間（産前産後休業）は、会社が届け出れば社会保険料が免除されます。</dd>
+<dt>どこに申請する？</dt>
+<dd>入っている健康保険（協会けんぽ・健康保険組合）に申請書を出します。会社が書く欄と、傷病手当金はお医者さんが書く欄があります。1か月ごとなどに区切って出すのが一般的です。</dd>
+<dt>健康保険組合だと額は違う？</dt>
+<dd>基本の式は同じですが、組合によっては上乗せ（付加給付）があります。自分の組合の案内で確かめてください。</dd>
+<dt>退職したあとももらえる？</dt>
+<dd>退職日までに1年以上続けて入っていて、退職日に手当をもらっている（もらえる状態の）ときは、退職後も続けて出ることがあります。退職日に出勤すると続かないので注意してください。</dd>
+<dt>出産育児一時金とは別？</dt>
+<dd>別のものです。出産育児一時金は出産の費用のため（1児50万円）、出産手当金は休んで給料が出ない間の生活のためのお金です。</dd>
+<dt>入れた数字は送られますか？</dt>
+<dd>送りません。計算はこのページの中だけで行い、保存もしません。</dd>
+</dl>
+<p class="note">金額は目安です。12か月の間に標準報酬月額が変わった人は平均で計算されるため違いが出ます。障害厚生年金・老齢年金・労災などと同時にもらう場合の調整、任意継続の人の扱いは入っていません。正確な額は入っている健康保険に確かめてください。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/tedori/?utm_source=teate&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=teate&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除の計算</a><a href="https://mirai-type-lab.github.io/yukyu/?utm_source=teate&amp;utm_medium=site&amp;utm_campaign=yukyu">有給休暇の日数計算</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=teate&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=teate&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金の税金計算</a><a href="https://mirai-type-lab.github.io/?utm_source=teate&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function yen(n){return Math.round(n).toLocaleString('ja-JP')}
+var HY=[[0,58000],[63000,68000],[73000,78000],[83000,88000],[93000,98000],[101000,104000],[107000,110000],[114000,118000],[122000,126000],[130000,134000],[138000,142000],[146000,150000],[155000,160000],[165000,170000],[175000,180000],[185000,190000],[195000,200000],[210000,220000],[230000,240000],[250000,260000],[270000,280000],[290000,300000],[310000,320000],[330000,340000],[350000,360000],[370000,380000],[395000,410000],[425000,440000],[455000,470000],[485000,500000],[515000,530000],[545000,560000],[575000,590000],[605000,620000],[635000,650000],[665000,680000],[695000,710000],[730000,750000],[770000,790000],[810000,830000],[855000,880000],[905000,930000],[955000,980000],[1005000,1030000],[1055000,1090000],[1115000,1150000],[1175000,1210000],[1235000,1270000],[1295000,1330000],[1355000,1390000]];
+function hyojun(g){var r=HY[0][1];for(var i=0;i<HY.length;i++)if(g>=HY[i][0])r=HY[i][1];return r}
+function nichigaku(h){var a=Math.round(h/30/10)*10;return Math.round(a*2/3)}
+function pay(d,kyu){return kyu>=d?0:d-kyu}
+var mode='S';
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function pd(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function add(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x}
+function fmt(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'}
+function diff(a,b){return Math.round((b-a)/864e5)}
+function shobyo(o){
+  var d=nichigaku(o.h),p=pay(d,o.kyu),n=Math.max(0,o.nd-3);
+  return {d:d,p:p,n:n,tot:p*n};
+}
+function shussan(o){
+  var d=nichigaku(o.h),p=pay(d,o.kyu),y=o.yt,j=o.ji||o.yt;
+  var mae=o.ta?98:42,base=j>y?y:j;
+  var start=add(base,-(mae-1)),end=add(j,56);
+  var zen=diff(start,j)+1,go=56,all=zen+go,n=Math.max(0,all-o.sk);
+  return {d:d,p:p,n:n,tot:p*n,start:start,end:end,zen:zen,go:go,all:all,late:Math.max(0,diff(y,j))};
+}
+function opts(){
+  var g=+$('gek').value||0,hi=+$('hyo').value||0;
+  return {g:g,h:hi>0?hi:hyojun(g),auto:!(hi>0),kyu:+$('kyu').value||0,d0:pd($('d0').value),nd:+$('nd').value||0,yt:pd($('yt').value),ji:pd($('ji').value),ta:$('ta').checked,sk:+$('sk').value||0};
+}
+var sent=false;
+function draw(){
+  var o=opts(),r,rows='';
+  rows+='<tr><td>標準報酬月額'+(o.auto?'<br><small>月給 '+yen(o.g)+'円から等級表で</small>':'')+'</td><td class="r">'+yen(o.h)+'円</td></tr>';
+  rows+='<tr><td>÷30日（10円未満四捨五入）</td><td class="r">'+yen(Math.round(o.h/300)*10)+'円</td></tr>';
+  if(mode==='S'){
+    r=shobyo(o);$('hT').textContent='傷病手当金（目安）';
+    rows+='<tr><td>×3分の2＝1日あたり</td><td class="r">'+yen(r.d)+'円</td></tr>';
+    if(o.kyu>0)rows+='<tr><td>会社の給料を引いた1日あたり</td><td class="r">'+yen(r.p)+'円</td></tr>';
+    rows+='<tr><td>休む日数−待期3日</td><td class="r">'+o.nd+'日−3日＝'+r.n+'日</td></tr>';
+    if(o.d0){rows+='<tr><td>待期（出ない日）</td><td class="r">'+fmt(o.d0)+'〜'+fmt(add(o.d0,2))+'</td></tr>';if(r.n>0){var s=add(o.d0,3);rows+='<tr><td>出る期間</td><td class="r">'+fmt(s)+'〜'+fmt(add(o.d0,o.nd-1))+'</td></tr><tr><td>通算1年6か月のめど<br><small>途中で出勤した日は数えずに先へ延びます</small></td><td class="r">'+fmt(add(new Date(s.getFullYear(),s.getMonth()+18,s.getDate()),-1))+'まで</td></tr>'}}
+    if(o.nd>0&&o.nd<4)rows+='<tr><td colspan="2" class="warn">続けて3日休んだあとの4日目からなので、まだ出ません。</td></tr>';
+  }else{
+    $('hT').textContent='出産手当金（目安）';
+    if(!o.yt){var t=new Date();o.yt=new Date(t.getFullYear(),t.getMonth()+3,t.getDate());$('yt').value=iso(o.yt)}
+    r=shussan(o);
+    rows+='<tr><td>×3分の2＝1日あたり</td><td class="r">'+yen(r.d)+'円</td></tr>';
+    if(o.kyu>0)rows+='<tr><td>会社の給料を引いた1日あたり</td><td class="r">'+yen(r.p)+'円</td></tr>';
+    rows+='<tr><td>産前（出産日を含む）'+(r.late?'<br><small>予定日より'+r.late+'日遅れた分を含む</small>':'')+'</td><td class="r">'+r.zen+'日</td></tr><tr><td>産後</td><td class="r">'+r.go+'日</td></tr>';
+    if(o.sk>0)rows+='<tr><td>出勤した日を引く</td><td class="r">'+r.all+'日−'+o.sk+'日</td></tr>';
+    rows+='<tr><td>対象の期間</td><td class="r">'+fmt(r.start)+'〜'+fmt(r.end)+'</td></tr>';
+  }
+  rows+='<tr class="t"><td>合計</td><td class="r">'+yen(r.tot)+'円</td></tr>';
+  if(o.kyu>0&&r.p===0)rows+='<tr><td colspan="2" class="warn">会社の給料が手当の額以上なので、その日の手当は出ません。</td></tr>';
+  $('tbl').innerHTML=rows;
+  $('tot').textContent=yen(r.tot);$('day').textContent=yen(r.p);$('days').textContent=r.n+'日';$('m30').textContent=yen(r.p*30);
+  window.__last={mode:mode,r:r};
+  var h='<tr><th>標準報酬月額</th><th>月給の範囲</th><th class="r">1日あたり</th><th class="r">30日分</th></tr>';
+  for(var i=0;i<HY.length;i++){var v=HY[i][1],d=nichigaku(v),lo=HY[i][0],hi=i+1<HY.length?HY[i+1][0]:0;h+='<tr'+(v===o.h?' style="background:#fff3bf"':'')+'><td>'+yen(v)+'円</td><td><small>'+(lo?yen(lo):'')+'〜'+(hi?yen(hi-1):'')+'円</small></td><td class="r">'+yen(d)+'円</td><td class="r">'+yen(d*30)+'円</td></tr>'}
+  $('haya').innerHTML=h;
+  if(!sent){sent=true;try{gtag('event','teate_calc',{mode:mode})}catch(e){}}
+}
+function setMode(m){mode=m;$('tS').className=m==='S'?'on':'';$('tB').className=m==='B'?'on':'';$('pS').className='g'+(m==='S'?'':' hide');$('pB').className='g'+(m==='B'?'':' hide');sent=false;draw()}
+$('tS').addEventListener('click',function(){setMode('S')});$('tB').addEventListener('click',function(){setMode('B')});
+if(!$('d0').value)$('d0').value=iso(new Date());
+['gek','hyo','kyu','d0','nd','yt','ji','ta','sk'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var x=window.__last;if(!x)return;var s=(x.mode==='S'?'傷病手当金':'出産手当金')+'（目安）：1日 '+yen(x.r.p)+'円×'+x.r.n+'日＝'+yen(x.r.tot)+'円\nhttps://mirai-type-lab.github.io/teate/';try{navigator.clipboard.writeText(s).then(function(){$('copied').textContent='コピーしました'})}catch(e){}});
+if(location.hash==='#shussan')setMode('B');else draw();
+window.__teate={nichigaku:nichigaku,hyojun:hyojun,shussan:shussan,shobyo:shobyo};
+</script>
+</body>
+</html>
