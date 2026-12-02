@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>児童手当の計算｜毎月いくら・次の支給日・高校卒業までの合計を一覧</title>
+<meta name="description" content="子どもの生年月日を入れるだけで、児童手当（令和6年10月分からの新制度）の月額・次の支給月（偶数月）にもらえる額・これからの合計を計算。3歳未満1万5千円、3歳〜高校生年代1万円、第3子以降3万円、所得制限なし。大学生年代の上の子も数え方に反映。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jidouteate/">
+<meta property="og:title" content="児童手当の計算｜毎月いくら・次の支給日・合計">
+<meta property="og:description" content="子どもの生年月日から児童手当の月額・支給月ごとの額・これからの合計を一覧に。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jidouteate/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"児童手当の計算","url":"https://mirai-type-lab.github.io/jidouteate/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"児童手当はいくら？","acceptedAnswer":{"@type":"Answer","text":"令和6年10月分からは、3歳未満が月1万5千円、3歳から高校生年代（18歳になった後の最初の3月31日まで）が月1万円、第3子以降は年齢に関係なく月3万円です。所得制限はありません。"}},{"@type":"Question","name":"児童手当はいつ振り込まれる？","acceptedAnswer":{"@type":"Answer","text":"年6回、偶数月（2月・4月・6月・8月・10月・12月）に、その前の2か月分がまとめて振り込まれます。振込日は市区町村によって異なります。"}},{"@type":"Question","name":"第3子の数え方は？","acceptedAnswer":{"@type":"Answer","text":"22歳になった後の最初の3月31日までの子のうち、親などが生活費を出している子を、年上から順に数えます。大学生年代の上の子も数に入れられます（市区町村への届け出が要ります）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.kid{border-top:1px dashed #e3e7ef;padding-top:8px;margin-top:8px}
+.kid:first-child{border-top:0;margin-top:0;padding-top:0}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center;margin-top:4px}
+.chk input{width:auto}
+@media(max-width:480px){.g{grid-template-columns:1fr 150px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>児童手当の計算</h1>
+<p class="sub">子どもの生年月日から、毎月いくら・次の支給月の額・これからの合計を一覧に（令和6年10月分からの制度）</p>
+
+<h2>1. 子どもの生年月日（年上から）</h2>
+<div class="card">
+<div id="kids"></div>
+<button class="c" id="addK">子どもを足す</button> <button class="c" id="delK" style="background:#868e96">最後の子を消す</button>
+<p class="note">高校を卒業した上の子（22歳になった後の最初の3月31日まで）も入れてください。親などが生活費を出していれば第3子の数に入ります。まだ生まれていない子は出産予定日を入れると、生まれた後の額の目安になります。</p>
+<div class="g" style="margin-top:8px"><span>計算する月<small>ふつうは今月のまま</small></span><input type="month" id="kj"></div>
+</div>
+
+<h2>2. 結果</h2>
+<div class="card">
+<div class="big"><small id="mLbl">今月分の児童手当（月額）</small><b id="oM">-</b></div>
+<div class="res">
+<div id="nLbl">次の支給月（今月が偶数月なら今月）<b id="oN">-</b></div>
+<div>その月にもらえる額<b id="oNA">-</b></div>
+<div>これから12か月分<b id="oY">-</b></div>
+<div>これから全部の合計<b id="oT">-</b></div>
+</div>
+<p class="warn" id="oWarn"></p>
+<table class="h"><thead><tr><th>子</th><th>今月</th><th class="r">月額</th><th class="r">これからの合計</th><th>終わる月</th></tr></thead><tbody id="kTbl"></tbody></table>
+<button class="c" id="copy">結果をコピー</button>
+</div>
+
+<h2>3. 支給月ごとの額（これから2年）</h2>
+<div class="card">
+<table class="h"><thead><tr><th>支給月</th><th>何月分</th><th class="r">額</th></tr></thead><tbody id="pTbl"></tbody></table>
+<p class="note">振込日は市区町村で異なります（偶数月の中旬ごろが多い）。</p>
+</div>
+
+<h2>4. 月額の早見表</h2>
+<div class="card">
+<table class="h"><thead><tr><th>年齢</th><th class="r">第1子・第2子</th><th class="r">第3子以降</th></tr></thead><tbody>
+<tr><td>3歳未満（3歳の誕生月まで）</td><td class="r">15,000円</td><td class="r">30,000円</td></tr>
+<tr><td>3歳〜高校生年代（18歳になった後の最初の3月31日まで）</td><td class="r">10,000円</td><td class="r">30,000円</td></tr>
+<tr><td>大学生年代（〜22歳になった後の最初の3月31日）</td><td class="r">支給なし</td><td class="r">支給なし（第3子の数には入る）</td></tr>
+</tbody></table>
+<p class="note">所得制限はありません（令和6年10月分から）。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>いつから・いつまでもらえる？</dt><dd>申請した月の翌月分からです（生まれた日・引っ越した日の翌日から15日以内に申請すれば、その月の翌月分から）。高校生年代の終わり＝18歳になった後の最初の3月31日の、3月分までです。このページは、生まれた月の翌月分から計算しています。</dd>
+<dt>第3子の数え方は？</dt><dd>22歳になった後の最初の3月31日までの子のうち、親などが生活費を出している子を、年上から数えます。上の子がこの年齢を過ぎると、下の子の順番が繰り上がり、3万円でなくなることがあります。このページは月ごとに数え直しています。</dd>
+<dt>振り込みはいつ？</dt><dd>2月・4月・6月・8月・10月・12月の年6回、前の2か月分がまとめて振り込まれます（例：12月に10月・11月分）。</dd>
+<dt>公務員は？</dt><dd>公務員は勤め先から支給されます。額は同じです。</dd>
+<dt>入力した生年月日は送られる？</dt><dd>送信しません。このページの中だけで計算し、同じ端末にだけ残ります。</dd>
+</dl>
+<p class="note">このページは目安です。実際の額・申請・届け出は、住んでいる市区町村（公務員は勤め先）に確かめてください。出どころ：政府広報オンライン「もっと子育て応援！児童手当」、こども家庭庁の案内。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/yoteibi/?utm_source=jidouteate&amp;utm_medium=site&amp;utm_campaign=yoteibi">出産予定日計算</a><a href="https://mirai-type-lab.github.io/ikukyu/?utm_source=jidouteate&amp;utm_medium=site&amp;utm_campaign=ikukyu">育休給付金の計算</a><a href="https://mirai-type-lab.github.io/teate/?utm_source=jidouteate&amp;utm_medium=site&amp;utm_campaign=teate">出産手当金の計算</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=jidouteate&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/?utm_source=jidouteate&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var KEY='jidouteate1';
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null}
+function yen(n){return n.toLocaleString('ja-JP')+'円'}
+// 月の番号 = 年*12+月(0-11)
+function mi(d){return d.getFullYear()*12+d.getMonth()}
+function ml(m){return Math.floor(m/12)+'年'+(m%12+1)+'月'}
+function reach(b,age){return new Date(b.getFullYear()+age,b.getMonth(),b.getDate()-1)}
+function fyEnd(d){var y=d.getMonth()<=2?d.getFullYear():d.getFullYear()+1;return y*12+2} // 到達後最初の3月
+function kinfo(k){var b=pd(k.d);if(!b)return null;return {b:b,first:mi(b)+1,m3:mi(reach(b,3)),e18:fyEnd(reach(b,18)),e22:fyEnd(reach(b,22)),sup:k.s}}
+function counted(x,m){return mi(x.b)<=m&&(m<=x.e18||(x.sup&&m<=x.e22))}
+function amt(xs,i,m){var x=xs[i];if(!x||m<x.first||m>x.e18)return 0;
+ var r=0;for(var j=0;j<xs.length;j++){var y=xs[j];if(!y||!counted(y,m))continue;if(y.b<x.b||(y.b-x.b===0&&j<i))r++}
+ if(r>=2)return 30000;return m<=x.m3?15000:10000}
+function rank(xs,i,m){var r=1;for(var j=0;j<xs.length;j++){var y=xs[j];if(j===i||!y||!counted(y,m))continue;if(y.b<xs[i].b||(y.b-xs[i].b===0&&j<i))r++}return r}
+function payM(m){var mo=m%12;return mo%2===1?m+1:m+2} // 0始まり: 1月=0 → 2月
+var kids=[];
+function render(){var h='';kids.forEach(function(k,i){h+='<div class="kid"><div class="g"><span>'+(i+1)+'人目の生年月日</span><input type="date" data-i="'+i+'" class="kd" value="'+(k.d||'')+'"></div><label class="chk"><input type="checkbox" data-i="'+i+'" class="ks"'+(k.s?' checked':'')+'>高校卒業後も親などが生活費を出す（22歳の年度末まで第3子の数に入れる）</label></div>'});
+ $('kids').innerHTML=h;
+ [].forEach.call(document.querySelectorAll('.kd'),function(e){e.addEventListener('change',function(){kids[+e.getAttribute('data-i')].d=e.value;draw()})});
+ [].forEach.call(document.querySelectorAll('.ks'),function(e){e.addEventListener('change',function(){kids[+e.getAttribute('data-i')].s=e.checked;draw()})});draw()}
+function draw(){try{localStorage.setItem(KEY,JSON.stringify(kids))}catch(e){}
+ var km=/^(\d{4})-(\d{2})$/.exec($('kj').value);if(!km)return;var now=+km[1]*12+(+km[2]-1);
+ var xs=kids.map(kinfo);var last=now;xs.forEach(function(x){if(x&&x.e18>last)last=x.e18});
+ var tot=0,y12=0,per=xs.map(function(){return 0}),byM={};
+ for(var m=now;m<=last;m++){var s=0;for(var i=0;i<xs.length;i++){var a=amt(xs,i,m);per[i]+=a;s+=a}tot+=s;if(m<now+12)y12+=s;byM[m]=s}
+ var cur=0,rows='';xs.forEach(function(x,i){var a=amt(xs,i,now);cur+=a;var st;
+  if(!x)st='生年月日を入れてください';else if(now<x.first)st='まだ（'+ml(x.first)+'分から）';else if(now>x.e18)st=(counted(x,now)?'支給は終了（第'+rank(xs,i,now)+'子として数える）':'対象外');else st='第'+rank(xs,i,now)+'子・'+(a===30000?'3万円の枠':now<=x.m3?'3歳未満':'3歳〜高校生年代');
+  rows+='<tr><td>'+(i+1)+'人目</td><td>'+st+'</td><td class="r">'+yen(a)+'</td><td class="r">'+yen(per[i])+'</td><td>'+(x?ml(x.e18)+'分':'-')+'</td></tr>'});
+ $('kTbl').innerHTML=rows;$('oM').textContent=yen(cur);$('oY').textContent=yen(y12);$('oT').textContent=yen(tot);
+ var pm=now%2===1?now:now+1;// 次の偶数月(1始まり)=0始まりで奇数
+ var na=0;for(var i=0;i<xs.length;i++)na+=amt(xs,i,pm-2)+amt(xs,i,pm-1);
+ $('oN').textContent=ml(pm);$('oNA').textContent=yen(na);
+ var p='';for(var q=pm;q<pm+24;q+=2){var a1=q-2,a2=q-1;var v=0;for(var i=0;i<xs.length;i++)v+=amt(xs,i,a1)+amt(xs,i,a2);p+='<tr><td>'+ml(q)+'</td><td>'+(a1%12+1)+'月・'+(a2%12+1)+'月分</td><td class="r">'+yen(v)+'</td></tr>'}
+ $('pTbl').innerHTML=p;
+ var w='';if(now<2024*12+9)w='令和6年9月分までは前の制度（所得制限あり・高校生なし）なので、この計算とは違います。';
+ if(xs.some(function(x){return x&&x.b>new Date()}))w+=(w?' ':'')+'まだ生まれていない子は、出産予定日に生まれ、すぐ申請した場合の目安です。';
+ $('oWarn').textContent=w}
+$('addK').addEventListener('click',function(){if(kids.length<8){kids.push({d:'',s:true});render()}});
+$('delK').addEventListener('click',function(){if(kids.length>1){kids.pop();render()}});
+$('kj').addEventListener('change',draw);$('kj').addEventListener('input',draw);
+$('copy').addEventListener('click',function(){var s='児童手当（'+$('kj').value+'）：月額'+$('oM').textContent+'\n次の支給 '+$('oN').textContent+'：'+$('oNA').textContent+'\nこれからの合計：'+$('oT').textContent+'\n'+location.origin+location.pathname;
+ if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){$('copy').textContent='コピーしました'},function(){})});
+var t=new Date();$('kj').value=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2);
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.length)kids=sv}catch(e){}
+if(!kids.length){var y=t.getFullYear();kids=[{d:(y-8)+'-05-10',s:true},{d:(y-5)+'-09-20',s:true},{d:(y-1)+'-04-15',s:true}]}
+render();
+</script>
+</body>
+</html>
