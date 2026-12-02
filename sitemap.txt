@@ -144,6 +144,7 @@ https://mirai-type-lab.github.io/keisan/
 https://mirai-type-lab.github.io/kekkon/
 https://mirai-type-lab.github.io/metronome/
 https://mirai-type-lab.github.io/nenkin/
+https://mirai-type-lab.github.io/shitsugyo/
 https://mirai-type-lab.github.io/shoki/
 https://mirai-type-lab.github.io/souzoku/
 https://mirai-type-lab.github.io/suimin/
@@ -154,6 +155,6 @@ https://mirai-type-lab.github.io/tedori/
 https://mirai-type-lab.github.io/tokuten/
 https://mirai-type-lab.github.io/tsuki/
 https://mirai-type-lab.github.io/typing/
+https://mirai-type-lab.github.io/yoteibi/
 https://mirai-type-lab.github.io/yukyu/
 https://mirai-type-lab.github.io/zangyo/
-https://mirai-type-lab.github.io/shitsugyo/

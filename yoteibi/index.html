@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>出産予定日計算｜今日で妊娠何週何日？妊娠週数・月数・産休の開始日を一覧</title>
+<meta name="description" content="最終月経の開始日（生理の周期も）・排卵日・体外受精の移植日から、出産予定日と今日の妊娠週数・何か月かを計算。妊娠初期・中期・後期、妊婦健診の回数の目安、正期産の期間、産前休業（予定日の6週前）・産後8週の日付まで一覧。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/yoteibi/">
+<meta property="og:title" content="出産予定日計算｜今日で妊娠何週何日？">
+<meta property="og:description" content="最終月経・排卵日・移植日から出産予定日と妊娠週数、産休の日付まで一覧に。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/yoteibi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"出産予定日計算","url":"https://mirai-type-lab.github.io/yoteibi/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"出産予定日はどう計算する？","acceptedAnswer":{"@type":"Answer","text":"一般に、最終月経が始まった日を妊娠0週0日として、280日目（40週0日）を出産予定日とします。生理の周期が28日より長い・短い場合は、その差の日数だけずらして目安にします。実際の予定日は、妊婦健診で赤ちゃんの大きさを見て医師が決め直すことがあり、その場合は医師の予定日が優先です。"}},{"@type":"Question","name":"産前休業はいつから？","acceptedAnswer":{"@type":"Answer","text":"労働基準法で、出産予定日の6週間前（双子など多胎は14週間前）から、本人が請求すれば休業できます。このページでは予定日を含めて42日（多胎98日）さかのぼった日を表示しています。産後8週間は原則として働けません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>出産予定日計算</h1>
+<p class="sub">出産予定日と、今日で妊娠何週何日か・産休の日付を一覧に</p>
+
+<h2>1. 何から計算する？</h2>
+<div class="card">
+<div class="tabs" id="tabs"><button data-m="lmp" class="on">最終月経の開始日</button><button data-m="ov">排卵日・受精日</button><button data-m="ivf">体外受精の移植日</button><button data-m="edd">予定日がわかっている</button></div>
+<div class="g">
+<span id="lbl">最終月経が始まった日</span><input type="date" id="d0">
+<span id="cyRow">生理の周期<small>ふだん何日ごとに来るか（28日が基準）</small></span><select id="cy"></select>
+<span id="emRow" class="hide">移植した胚<small>何日目の胚か</small></span><select id="em" class="hide"><option value="5">胚盤胞（5日目胚）</option><option value="3">初期胚（3日目胚）</option><option value="6">胚盤胞（6日目胚）</option><option value="2">初期胚（2日目胚）</option></select>
+<span>赤ちゃんの人数<small>産前休業の長さが変わります</small></span><select id="tw"><option value="1">1人</option><option value="2">双子以上（多胎）</option></select>
+<span>計算する日<small>ふつうは今日のまま</small></span><input type="date" id="kj">
+</div>
+</div>
+
+<h2>2. 結果</h2>
+<div class="card">
+<div class="big"><small>出産予定日（40週0日）</small><b id="oEdd">-</b></div>
+<div class="res">
+<div>計算する日の週数<b id="oW">-</b></div>
+<div>妊娠<b id="oM">-</b></div>
+<div>時期<b id="oT">-</b></div>
+<div>予定日まで<b id="oL">-</b></div>
+</div>
+<div class="bar"><i id="oBar" style="width:0"></i></div>
+<p class="warn" id="oWarn"></p>
+<button class="c" id="copy">結果をコピー</button>
+<p class="note">最終月経が始まった日を0週0日とする一般的な数え方の目安です。妊婦健診で医師が予定日を決め直した場合は、そちらが優先です（「予定日がわかっている」から入れると、その予定日で週数を数えます）。</p>
+</div>
+
+<h2>3. これからの日付</h2>
+<div class="card">
+<table class="h"><thead><tr><th>週数</th><th>日付</th><th>めやす</th></tr></thead><tbody id="tTbl"></tbody></table>
+<p class="note">妊婦健診の回数は、厚生労働省が示す標準的な例（〜23週は4週に1回、24〜35週は2週に1回、36週〜は週1回）です。病院や体の様子で変わります。</p>
+</div>
+
+<h2>4. 週ごとの早見表</h2>
+<div class="card">
+<table class="h"><thead><tr><th>週</th><th>はじまる日</th><th>何か月</th></tr></thead><tbody id="wTbl"></tbody></table>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>妊娠週数はどう数える？</dt><dd>最終月経が始まった日を「0週0日」として数えます。そのため、受精したころがおよそ2週0日、生理が遅れて気づくころが4〜5週です。妊娠「1か月」は0〜3週、「2か月」は4〜7週と、4週ごとに1か月を数えます（10か月は36〜39週）。</dd>
+<dt>生理の周期が不規則なときは？</dt><dd>周期でずらすのは目安です。周期が不規則な人や、最終月経がはっきりしない人は、妊婦健診で赤ちゃんの大きさ（頭からおしりまでの長さ）を測って予定日を決めることが多いです。</dd>
+<dt>正期産（予定日の前後）はいつ？</dt><dd>37週0日〜41週6日に生まれることを正期産といいます。22週0日〜36週6日は早産、42週0日以降は過期産です。</dd>
+<dt>産休・育休のお金はいくら？</dt><dd>会社で健康保険に入っている人は出産手当金、雇用保険に入っている人は育休中に育児休業給付金が出ることがあります。下の「出産手当金の計算」「育休給付金の計算」で目安がわかります。</dd>
+<dt>入力した日付は送られる？</dt><dd>送信しません。このページの中だけで計算し、同じ端末にだけ残ります（「結果をコピー」もこの端末の中だけです）。</dd>
+</dl>
+<p class="note">このページは日付の計算の目安です。体のことや予定日は、かかっている医師・助産師に確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/teate/?utm_source=yoteibi&amp;utm_medium=site&amp;utm_campaign=teate">出産手当金の計算</a><a href="https://mirai-type-lab.github.io/ikukyu/?utm_source=yoteibi&amp;utm_medium=site&amp;utm_campaign=ikukyu">育休給付金の計算</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=yoteibi&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=yoteibi&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢計算</a><a href="https://mirai-type-lab.github.io/?utm_source=yoteibi&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var KEY='yoteibi1',W='日月火水木金土',mode='lmp';
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function f(d){return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+'（'+W[d.getDay()]+'）'}
+function add(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function diff(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5)}
+function wd(n){return Math.floor(n/7)+'週'+(n%7)+'日'}
+// 起点(0週0日)を求める
+function base(m,d,cy,em){if(!d)return null;
+ if(m==='lmp')return add(d,cy-28);
+ if(m==='ov')return add(d,-14);
+ if(m==='ivf')return add(d,-(14+em));
+ if(m==='edd')return add(d,-280);return null}
+function calc(m,d,cy,em,tw,k){var b=base(m,d,cy,em);if(!b||!k)return null;var o={b:b,edd:add(b,280)};
+ o.g=diff(b,k);o.left=diff(k,o.edd);o.month=o.g>=0?Math.floor(o.g/28)+1:0;
+ o.term=o.g<0?'妊娠前':o.g<98?'妊娠初期':o.g<196?'妊娠中期':o.g<259?'妊娠後期':o.g<294?'正期産の時期':'過期（42週〜）';
+ o.leave=add(o.edd,-(tw>1?97:41));o.post=add(o.edd,56);
+ o.ev=[[4*7,'生理予定日のころ（4週0日）。妊娠検査薬は生理予定日の1週間後くらいからが目安'],[8*7,'8週（妊娠3か月）'],[12*7,'12週（妊娠4か月）'],[14*7,'14週0日 妊娠中期に入る'],[22*7,'22週0日 ここから早産の区分'],[24*7,'24週 妊婦健診が2週に1回の目安'],[28*7,'28週0日 妊娠後期に入る'],[diff(b,o.leave),'産前休業を始められる日（予定日の'+(tw>1?'14':'6')+'週前・出産日まで）'],[36*7,'36週 妊婦健診が週1回の目安'],[37*7,'37週0日 正期産のはじまり'],[280,'40週0日 出産予定日'],[41*7+6,'41週6日 正期産の終わり'],[280+56,'予定日に生まれた場合の産後8週の終わり（この翌日から職場復帰できる。6週を過ぎて医師が認めれば早めも可）']];
+ o.ev.sort(function(a,c){return a[0]-c[0]});return o}
+function draw(){var d=pd($('d0').value),k=pd($('kj').value),cy=+$('cy').value,em=+$('em').value,tw=+$('tw').value;
+ try{localStorage.setItem(KEY,JSON.stringify({m:mode,d:$('d0').value,cy:cy,em:em,tw:tw}))}catch(e){}
+ var o=calc(mode,d,cy,em,tw,k);window.__last=o;
+ if(!o){['oEdd','oW','oM','oT','oL'].forEach(function(i){$(i).textContent='-'});$('tTbl').innerHTML='';$('wTbl').innerHTML='';return}
+ $('oEdd').textContent=f(o.edd);
+ $('oW').textContent=o.g>=0?wd(o.g):'-';$('oM').textContent=o.month?o.month+'か月':'-';$('oT').textContent=o.term;
+ $('oL').textContent=o.left>0?'あと'+o.left+'日':o.left===0?'今日':(-o.left)+'日過ぎ';
+ $('oBar').style.width=Math.max(0,Math.min(100,o.g/280*100))+'%';
+ var w='';if(o.g<0)w='計算する日が0週0日より前です。日付を確かめてください。';else if(o.g>=294)w='42週を過ぎています。入れた日付が合っているか確かめてください。';
+ if(mode==='lmp'&&cy!==28)w+=(w?' ':'')+'周期'+cy+'日なので、28日周期より'+Math.abs(cy-28)+'日'+(cy>28?'あと':'まえ')+'にずらしています。';
+ $('oWarn').textContent=w;
+ $('tTbl').innerHTML=o.ev.map(function(e){var dt=add(o.b,e[0]);var c=diff(k,dt)<0?'past':'';return '<tr class="'+c+'"><td class="r">'+wd(e[0])+'</td><td>'+f(dt)+'</td><td>'+e[1]+'</td></tr>'}).join('');
+ var h='';for(var i=4;i<=41;i++){var s=add(o.b,i*7),cur=o.g>=i*7&&o.g<i*7+7;h+='<tr class="'+(cur?'nx':'')+'"><td class="r">'+i+'週</td><td>'+f(s)+'</td><td>'+(Math.floor(i/4)+1)+'か月</td></tr>'}
+ $('wTbl').innerHTML=h}
+var LBL={lmp:'最終月経が始まった日',ov:'排卵日（受精した日）',ivf:'胚を移植した日',edd:'医師から聞いた出産予定日'};
+function setMode(m){mode=m;[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.className=b.getAttribute('data-m')===m?'on':''});
+ $('lbl').textContent=LBL[m];['cyRow','cy'].forEach(function(i){$(i).className=m==='lmp'?'':'hide'});['emRow','em'].forEach(function(i){$(i).className=m==='ivf'?'':'hide'});draw()}
+var h='';for(var c=21;c<=45;c++)h+='<option value="'+c+'"'+(c===28?' selected':'')+'>'+c+'日'+(c===28?'（基準）':'')+'</option>';$('cy').innerHTML=h;
+var t=new Date();$('kj').value=iso(t);
+var sv=null;try{sv=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(sv&&pd(sv.d)){mode=sv.m||'lmp';$('d0').value=sv.d;$('cy').value=sv.cy||28;$('em').value=sv.em||5;$('tw').value=sv.tw||1}else $('d0').value=iso(add(t,-70));
+[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-m'))})});
+['d0','kj','cy','em','tw'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var o=window.__last;if(!o)return;var s='出産予定日：'+f(o.edd)+'\n'+f(pd($('kj').value))+'で '+(o.g>=0?wd(o.g)+'（妊娠'+o.month+'か月・'+o.term+'）':'-')+'\n産前休業を始められる日：'+f(o.leave)+'\n'+location.origin+location.pathname;
+ if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){$('copy').textContent='コピーしました'},function(){});});
+setMode(mode);
+</script>
+</body>
+</html>
