@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月齢カレンダー｜今日の月の形・月齢・次の満月はいつ？月の出・月の入り時刻</title>
+<meta name="description" content="今日の月齢と月の形（満ち欠け）、輝いている割合、三日月・上弦・十三夜・満月・十六夜などの呼び名、次の新月・上弦・満月・下弦の日時がわかります。都道府県か現在地で月の出・月の入り・南中の時刻も。1か月の月齢カレンダーと、その年の満月・新月の一覧つき。日付は今日から自動で回るので毎日使えます。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tsuki/">
+<meta property="og:title" content="月齢カレンダー｜今日の月の形と次の満月">
+<meta property="og:description" content="今日の月齢・月の形・次の満月と新月・月の出と月の入り・1か月の月齢カレンダー。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tsuki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"月齢カレンダー","url":"https://mirai-type-lab.github.io/tsuki/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"月齢とは？","acceptedAnswer":{"@type":"Answer","text":"いちばん近い前の新月（朔）の瞬間から何日たったかを表す数です。新月が0で、満月はだいたい14〜15くらい、およそ29.5で次の新月にもどります。このページの月齢は、その日の正午（日本時間）の値です。"}},{"@type":"Question","name":"十五夜なのに満月の日とずれるのはなぜ？","acceptedAnswer":{"@type":"Answer","text":"十五夜は旧暦の15日の月のことで、新月の日を1日として数えます。月の動きの速さが季節で変わるため、満月の瞬間は旧暦の14日〜17日にずれることがあり、十五夜と満月の日が1〜2日ちがう年があります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row label{min-width:0}
+.g{display:grid;grid-template-columns:1fr 120px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.row input,.row select{width:auto}
+input.n{text-align:right}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left}
+table.h td.r,table.h th.r{text-align:right}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.res3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.res3 div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res3 b{display:block;font-size:16px;color:#222;font-variant-numeric:tabular-nums}
+tr.today td{background:#fff4e6;font-weight:700}
+.hero{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.hero svg{width:120px;height:120px;flex:none}
+.hero .t{text-align:center}
+.hero .t b{font-size:34px;font-variant-numeric:tabular-nums}
+.hero .t .nm{font-size:18px;font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.cal div{background:#f3f6fb;border-radius:6px;padding:4px 2px;text-align:center;font-size:11px;color:#555;min-width:0;line-height:1.35;cursor:pointer}
+.cal div.hd{background:none;font-weight:700;cursor:default}
+.cal div.em{background:none;cursor:default}
+.cal div.on{outline:2px solid #3b5bdb;background:#fff4e6}
+.cal div b{display:block;font-size:13px;color:#222}
+.cal svg{width:26px;height:26px;display:block;margin:2px auto}
+.cal .ph{color:#c2410c;font-weight:700}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>月齢カレンダー</h1>
+<p class="sub">今日の月の形・月齢・次の満月、月の出と月の入り</p>
+
+<h2>1. 日付と場所を選ぶ</h2>
+<div class="card">
+<div class="g">
+<span>日付</span><input type="date" id="day">
+<span>都道府県<small>月の出・月の入りに使います（県庁所在地）</small></span><select id="pref"></select>
+</div>
+<div class="sel"><button class="c" id="geo">現在地で計算</button><button class="c" id="today" style="background:#495057">今日にもどす</button></div>
+<div class="row"><label>緯度 <input type="number" id="lat" step="0.0001" style="width:110px" inputmode="decimal"></label><label>経度 <input type="number" id="lon" step="0.0001" style="width:120px" inputmode="decimal"></label></div>
+<p class="note" id="place"></p>
+</div>
+
+<h2>2. この日の月</h2>
+<div class="card">
+<div class="hero"><svg id="big" viewBox="-52 -52 104 104" aria-label="月の形"></svg>
+<div class="t">月齢（正午）<br><b id="oAge">-</b><div class="nm" id="oName">-</div><div class="note" id="oSub"></div></div></div>
+<div class="res3">
+<div>輝いている割合<b id="oIll">-</b></div>
+<div>満ち欠け<b id="oWax">-</b></div>
+<div>月までの距離<b id="oDist">-</b></div>
+<div>月の出<b id="oRise">-</b></div>
+<div>南中（真南）<b id="oTr">-</b></div>
+<div>月の入り<b id="oSet">-</b></div>
+</div>
+<p class="note">月の出・月の入りは、月の上の端が平らな地平線に重なる時刻（日本時間）です。月の出・入りは毎日およそ50分ずつ遅くなるので、その日のうちに来ない日は「なし」と出ます。</p>
+<h2 style="margin-top:14px">次の新月・上弦・満月・下弦</h2>
+<table class="h"><tbody id="nTbl"></tbody></table>
+<p style="text-align:center;margin-top:10px"><button class="c" id="copy">結果をコピー</button></p>
+</div>
+
+<h2>3. この月の月齢カレンダー</h2>
+<div class="card">
+<div class="row" style="justify-content:space-between"><button class="c" id="pm">◀ 前の月</button><b id="mTitle"></b><button class="c" id="nm">次の月 ▶</button></div>
+<div class="cal" id="cal"></div>
+<p class="note">数字は日付、その下は正午の月齢です。新月・上弦・満月・下弦の日は赤字。日を押すと上の結果がその日に変わります。</p>
+</div>
+
+<h2>4. この年の満月・新月</h2>
+<div class="card" style="overflow-x:auto">
+<table class="h"><thead><tr><th>満月（望）</th><th>新月（朔）</th></tr></thead><tbody id="yTbl"></tbody></table>
+<p class="note">選んだ日付の年で毎回計算します。年が変わると自動で次の年になります。時刻は日本時間で、国立天文台の2026年の朔弦望の表と1分以内で一致することを確かめています。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>月齢とは？</dt><dd>いちばん近い前の新月（朔）の瞬間から何日たったかを表す数です。新月が0で、満月はだいたい14〜15くらい、およそ29.5で次の新月にもどります。このページの月齢は、その日の正午（日本時間）の値です。</dd>
+<dt>三日月・十三夜・十六夜などの呼び名は？</dt><dd>昔のこよみ（旧暦）では新月の日を1日と数え、3日目の月を三日月、13日目を十三夜、15日目を十五夜（望月）、16日目を十六夜（いざよい）、17日目を立待月、18日目を居待月、19日目を寝待月、20日目を更待月と呼びました。このページでは月齢からおおよその呼び名を出しています。</dd>
+<dt>十五夜なのに満月の日とずれるのはなぜ？</dt><dd>十五夜は旧暦の15日の月のことです。月の動きの速さが変わるため、満月の瞬間は旧暦の14日〜17日にずれることがあり、十五夜と満月の日が1〜2日ちがう年があります。</dd>
+<dt>上弦と下弦のちがいは？</dt><dd>どちらも半月です。上弦は新月から満月に向かうとちゅうで、夕方に南の空にあり右側（西側）が光ります。下弦は満月から新月に向かうとちゅうで、明け方に南の空にあり左側（東側）が光ります。</dd>
+<dt>計算はどれくらい正確？</dt><dd>新月・満月などの時刻は1〜2分、月の出・月の入りは数分の誤差がありえます。山や建物があると、実際に見える時刻は遅くなります。</dd>
+<dt>現在地は送られますか？</dt><dd>送りません。現在地はこのページの中だけで計算に使い、保存も送信もしません。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/hinode/?utm_source=tsuki&amp;utm_medium=site&amp;utm_campaign=hinode">日の出・日の入り</a><a href="https://mirai-type-lab.github.io/calendar/?utm_source=tsuki&amp;utm_medium=site&amp;utm_campaign=calendar">祝日入りカレンダー</a><a href="https://mirai-type-lab.github.io/wareki/?utm_source=tsuki&amp;utm_medium=site&amp;utm_campaign=wareki">和暦・西暦</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=tsuki&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=tsuki&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a><a href="https://mirai-type-lab.github.io/?utm_source=tsuki&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var P=[["北海道", "札幌", 43.0642, 141.3469], ["青森", "青森", 40.8244, 140.74], ["岩手", "盛岡", 39.7036, 141.1527], ["宮城", "仙台", 38.2689, 140.8721], ["秋田", "秋田", 39.7186, 140.1024], ["山形", "山形", 38.2405, 140.3634], ["福島", "福島", 37.7503, 140.4676], ["茨城", "水戸", 36.3418, 140.4468], ["栃木", "宇都宮", 36.5658, 139.8836], ["群馬", "前橋", 36.3911, 139.0608], ["埼玉", "さいたま", 35.8569, 139.6489], ["千葉", "千葉", 35.6047, 140.1233], ["東京", "新宿", 35.6895, 139.6917], ["神奈川", "横浜", 35.4478, 139.6425], ["新潟", "新潟", 37.9022, 139.0236], ["富山", "富山", 36.6953, 137.2113], ["石川", "金沢", 36.5947, 136.6256], ["福井", "福井", 36.0652, 136.2216], ["山梨", "甲府", 35.6642, 138.5684], ["長野", "長野", 36.6513, 138.181], ["岐阜", "岐阜", 35.3912, 136.7223], ["静岡", "静岡", 34.9769, 138.3831], ["愛知", "名古屋", 35.1802, 136.9066], ["三重", "津", 34.7303, 136.5086], ["滋賀", "大津", 35.0045, 135.8686], ["京都", "京都", 35.0214, 135.7556], ["大阪", "大阪", 34.6863, 135.52], ["兵庫", "神戸", 34.6913, 135.183], ["奈良", "奈良", 34.6851, 135.8329], ["和歌山", "和歌山", 34.2261, 135.1675], ["鳥取", "鳥取", 35.5036, 134.2383], ["島根", "松江", 35.4723, 133.0505], ["岡山", "岡山", 34.6618, 133.9344], ["広島", "広島", 34.3966, 132.4596], ["山口", "山口", 34.1859, 131.4714], ["徳島", "徳島", 34.0658, 134.5593], ["香川", "高松", 34.3401, 134.0434], ["愛媛", "松山", 33.8416, 132.7657], ["高知", "高知", 33.5597, 133.5311], ["福岡", "福岡", 33.6064, 130.4181], ["佐賀", "佐賀", 33.2494, 130.2988], ["長崎", "長崎", 32.7448, 129.8737], ["熊本", "熊本", 32.7898, 130.7417], ["大分", "大分", 33.2382, 131.6126], ["宮崎", "宮崎", 31.9111, 131.4239], ["鹿児島", "鹿児島", 31.5602, 130.5581], ["沖縄", "那覇", 26.2124, 127.6809]];
+var R=Math.PI/180;
+function sinD(x){return Math.sin(x*R)}function cosD(x){return Math.cos(x*R)}
+function nrm(x){x%=360;return x<0?x+360:x}
+var DT=69/86400;
+function sunL(jd){var t=(jd+DT-2451545)/36525;
+ var L0=280.46646+t*(36000.76983+t*0.0003032),M=357.52911+t*(35999.05029-0.0001537*t);
+ var C=sinD(M)*(1.914602-t*(0.004817+0.000014*t))+sinD(2*M)*(0.019993-0.000101*t)+sinD(3*M)*0.000289;
+ var om=125.04-1934.136*t;return nrm(L0+C-0.00569-0.00478*sinD(om))}
+var TL=[[0,0,1,0,6288774,-20905355],[2,0,-1,0,1274027,-3699111],[2,0,0,0,658314,-2955968],[0,0,2,0,213618,-569925],[0,1,0,0,-185116,48888],[0,0,0,2,-114332,-3149],[2,0,-2,0,58793,246158],[2,-1,-1,0,57066,-152138],[2,0,1,0,53322,-170733],[2,-1,0,0,45758,-204586],[0,1,-1,0,-40923,-129620],[1,0,0,0,-34720,108743],[0,1,1,0,-30383,104755],[2,0,0,-2,15327,10321],[0,0,1,2,-12528,0],[0,0,1,-2,10980,79661],[4,0,-1,0,10675,-34782],[0,0,3,0,10034,-23210],[4,0,-2,0,8548,-21636],[2,1,-1,0,-7888,24208],[2,1,0,0,-6766,30824],[1,0,-1,0,-5163,-8379],[1,1,0,0,4987,-16675],[2,-1,1,0,4036,-12831],[2,0,2,0,3994,-10445],[4,0,0,0,3861,-11650],[2,0,-3,0,3665,14403],[0,1,-2,0,-2689,-7003],[2,0,-1,2,-2602,0],[2,-1,-2,0,2390,10056],[1,0,1,0,-2348,6322],[2,-2,0,0,2236,-9884]];
+var TB=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],[0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200],[2,1,0,-1,-3359],[2,-1,-1,1,2463]];
+function moon(jd){var t=(jd+DT-2451545)/36525;
+ var Lp=218.3164477+481267.88123421*t,D=297.8501921+445267.1114034*t,M=357.5291092+35999.0502909*t,Mp=134.9633964+477198.8675055*t,F=93.2720950+483202.0175233*t,E=1-0.002516*t;
+ var A1=119.75+131.849*t,A2=53.09+479264.290*t,A3=313.45+481266.484*t,l=0,r=0,b=0,i,a,e;
+ for(i=0;i<TL.length;i++){a=TL[i];e=Math.pow(E,Math.abs(a[1]));var g=a[0]*D+a[1]*M+a[2]*Mp+a[3]*F;l+=a[4]*e*sinD(g);r+=a[5]*e*cosD(g)}
+ for(i=0;i<TB.length;i++){a=TB[i];e=Math.pow(E,Math.abs(a[1]));b+=a[4]*e*sinD(a[0]*D+a[1]*M+a[2]*Mp+a[3]*F)}
+ l+=3958*sinD(A1)+1962*sinD(Lp-F)+318*sinD(A2);
+ b+=-2235*sinD(Lp)+382*sinD(A3)+175*sinD(A1-F)+175*sinD(A1+F)+127*sinD(Lp-Mp)-115*sinD(Lp+Mp);
+ var om=125.04452-1934.136261*t;
+ return {lam:nrm(Lp+l/1e6-0.00478*sinD(om)),bet:b/1e6,dist:385000.56+r/1000,t:t}}
+function elong(jd){return nrm(moon(jd).lam-sunL(jd))}
+// next jd (>=jd) when elong == target (0,90,180,270)
+function nextPhase(jd,tg){var e=elong(jd),d=nrm(tg-e);var j=jd+d/12.19;
+ for(var i=0;i<8;i++){var x=elong(j)-tg;x=((x+540)%360)-180;j-=x/12.19}
+ if(j<jd-1e-6)return nextPhase(jd+20,tg);return j}
+function prevNew(jd){var j=nextPhase(jd-30,0);var p=j;while(j<=jd){p=j;j=nextPhase(j+1,0)}return p}
+function illum(jd){return (1-cosD(elong(jd)))/2}
+function eqC(lam,bet,t){var eps=23.4392911-0.0130042*t+0.00256*cosD(125.04-1934.136*t);
+ var ra=Math.atan2(sinD(lam)*cosD(eps)-Math.tan(bet*R)*sinD(eps),cosD(lam))/R;
+ var dec=Math.asin(sinD(bet)*cosD(eps)+cosD(bet)*sinD(eps)*sinD(lam))/R;return {ra:ra,dec:dec}}
+function gmst(jd){var t=(jd-2451545)/36525;return nrm(280.46061837+360.98564736629*(jd-2451545)+t*t*0.000387933)}
+function malt(jd,lat,lon){var m=moon(jd),q=eqC(m.lam,m.bet,m.t),H=gmst(jd)+lon-q.ra;
+ var h=Math.asin(sinD(lat)*sinD(q.dec)+cosD(lat)*cosD(q.dec)*cosD(H))/R;
+ var par=Math.asin(6378.14/m.dist)/R;return {h:h,h0:0.7275*par-0.5667,H:((H%360)+540)%360-180}}
+// events in JST day: returns minutes from 0:00 JST
+function mEvents(y,m,d,lat,lon){var J0=Date.UTC(y,m-1,d)/86400000+2440587.5-9/24,st=10/1440,res={rise:null,set:null,tr:null,trAlt:null};
+ function f(j){var a=malt(j,lat,lon);return a.h-a.h0}
+ function g(j){return malt(j,lat,lon).H}
+ var p=f(J0),pg=g(J0);
+ for(var j=J0+st;j<=J0+1+1e-9;j+=st){var c=f(j),cg=g(j);
+  if(p<0&&c>=0&&res.rise==null)res.rise=bis(f,j-st,j);
+  if(p>=0&&c<0&&res.set==null)res.set=bis(f,j-st,j);
+  if(pg<0&&cg>=0&&res.tr==null){res.tr=bis(g,j-st,j);res.trAlt=malt(res.tr,lat,lon).h}
+  p=c;pg=cg}
+ ['rise','set','tr'].forEach(function(k){if(res[k]!=null)res[k]=(res[k]-J0)*1440});return res}
+function bis(f,a,b){var fa=f(a);for(var i=0;i<30;i++){var c=(a+b)/2,fc=f(c);if((fa<0)===(fc<0)){a=c;fa=fc}else b=c}return (a+b)/2}
+var KEY='mtl-tsuki',W='日月火水木金土',PN=['新月','上弦','満月','下弦'];
+function $(i){return document.getElementById(i)}
+function jdOf(y,m,d,min){return Date.UTC(y,m-1,d)/86400000+2440587.5+(min-540)/1440}
+function jdDate(j){return new Date((j-2440587.5)*86400000)}
+function jstParts(j){var t=new Date((j-2440587.5)*86400000+9*3600000);return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),H:t.getUTCHours(),M:t.getUTCMinutes(),w:t.getUTCDay()}}
+function fmt(j){var p=jstParts(j+30/86400);return p.m+'月'+p.d+'日（'+W[p.w]+'）'+p.H+':'+('0'+p.M).slice(-2)}
+function hm(x){if(x==null)return 'なし';var t=Math.round(x);if(t>=1440)t=1439;return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+function pd(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return null;return [+m[1],+m[2],+m[3]]}
+function iso(t){return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+function age(j){return j-prevNew(j)}
+function wname(a,e){var n=Math.round(a);
+ if(a<1)return '新月';if(e>=176&&e<=184)return '満月';if(e>=86&&e<=94)return '上弦の月';if(e>=266&&e<=274)return '下弦の月';
+ if(n<=1)return '繊月（ほそい月）';if(n===2)return '三日月';if(n<=5)return '夕月';if(n<=8)return '上弦のころ（半月）';if(n===9)return '十日夜（とおかんや）';if(n<=11)return '満ちていく月';if(n===12)return '十三夜';if(n===13)return '小望月（こもちづき）';if(n===14)return '十五夜（望月）のころ';if(n===15)return '十六夜（いざよい）';if(n===16)return '立待月（たちまちづき）';if(n===17)return '居待月（いまちづき）';if(n===18)return '寝待月（ねまちづき）';if(n===19)return '更待月（ふけまちづき）';if(n<=21)return '欠けていく月';if(n<=23)return '下弦のころ（半月）';if(n<=27)return '有明の月';return '晦日月（みそかづき）'}
+// 北半球で見た形。e=離角(度)
+function shape(e,r){var k=(1-Math.cos(e*Math.PI/180))/2,wax=e<180,rx=Math.abs(1-2*k)*r,s='<circle r="'+r+'" fill="#3a3f4b"/>';
+ if(k<0.003)return s+'<circle r="'+r+'" fill="none" stroke="#6b7280" stroke-width="'+(r/25)+'"/>';
+ if(k>0.997)return s+'<circle r="'+r+'" fill="#f6d365"/>';
+ var sw1=wax?1:0,sw2=(k>0.5)===wax?1:0;
+ return s+'<path d="M0,'+(-r)+' A'+r+','+r+' 0 0 '+sw1+' 0,'+r+' A'+rx.toFixed(2)+','+r+' 0 0 '+sw2+' 0,'+(-r)+'Z" fill="#f6d365"/>'}
+var sel=$('pref');P.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=p[0]+'（'+p[1]+'）';sel.appendChild(o)});
+var opt=document.createElement('option');opt.value='x';opt.textContent='緯度経度を入れる／現在地';sel.appendChild(opt);
+var name='',cy,cm;
+function setPref(i){var p=P[i];$('lat').value=p[2];$('lon').value=p[3];name=p[0]+'（'+p[1]+'）';sel.value=i}
+function phaseOn(y,m,d){var a=jdOf(y,m,d,0),b=a+1,r=null;for(var q=0;q<4;q++){var x=nextPhase(a,q*90);if(x<b)r=q}return r}
+function draw(){var D=pd($('day').value),lat=parseFloat($('lat').value),lon=parseFloat($('lon').value);
+ if(!D)return;var y=D[0],m=D[1],d=D[2],J=jdOf(y,m,d,720),e=elong(J),a=age(J),mo=moon(J);
+ var okL=isFinite(lat)&&isFinite(lon)&&Math.abs(lat)<=89&&Math.abs(lon)<=180;
+ $('place').textContent=y+'年'+m+'月'+d+'日（'+W[new Date(y,m-1,d).getDay()]+'）　'+(okL?(name||'緯度経度で指定')+'　緯度 '+lat.toFixed(4)+'・経度 '+lon.toFixed(4):'緯度（-89〜89）・経度（-180〜180）を入れてください');
+ $('big').innerHTML=shape(e,50);$('oAge').textContent=a.toFixed(1);$('oName').textContent=wname(a,e);
+ var ph=phaseOn(y,m,d);$('oSub').textContent=ph!=null?'この日は'+PN[ph]+'（'+fmt(nextPhase(jdOf(y,m,d,0),ph*90)).replace(/^.*）/,'')+'）':'';
+ $('oIll').textContent=Math.round(illum(J)*100)+'%';$('oWax').textContent=e<180?'満ちる途中':'欠ける途中';$('oDist').textContent=(Math.round(mo.dist/100)/10).toLocaleString()+'万km';
+ if(okL){var r=mEvents(y,m,d,lat,lon);$('oRise').textContent=hm(r.rise);$('oTr').textContent=hm(r.tr);$('oSet').textContent=hm(r.set);window.__ev=r}else{['oRise','oTr','oSet'].forEach(function(i){$(i).textContent='-'});window.__ev=null}
+ var j0=jdOf(y,m,d,0),L=[];for(var q=0;q<4;q++)L.push([nextPhase(j0,q*90),q]);L.sort(function(x,z){return x[0]-z[0]});
+ $('nTbl').innerHTML=L.map(function(x){var n=Math.round(x[0]-j0-0.5);return '<tr><td>'+PN[x[1]]+'</td><td>'+fmt(x[0])+'</td><td class="r">'+(n<=0?'この日':'あと'+n+'日')+'</td></tr>'}).join('');
+ window.__last={y:y,m:m,d:d,a:a,e:e,L:L};
+ if(cy!==y||cm!==m){cy=y;cm=m;cal()}else mark();
+ year(y);
+ try{if(sel.value!=='x')localStorage.setItem(KEY,sel.value)}catch(x){}}
+function cal(){var y=cy,m=cm,nd=new Date(y,m,0).getDate(),f=new Date(y,m-1,1).getDay(),h='';
+ $('mTitle').textContent=y+'年'+m+'月';
+ for(var i=0;i<7;i++)h+='<div class="hd">'+W[i]+'</div>';for(i=0;i<f;i++)h+='<div class="em"></div>';
+ for(var d=1;d<=nd;d++){var J=jdOf(y,m,d,720),e=elong(J),a=age(J),ph=phaseOn(y,m,d);
+  h+='<div data-d="'+d+'"><b>'+d+'</b><svg viewBox="-52 -52 104 104">'+shape(e,48)+'</svg>'+(ph!=null?'<span class="ph">'+PN[ph]+'</span>':a.toFixed(1))+'</div>'}
+ $('cal').innerHTML=h;mark()}
+function mark(){var D=pd($('day').value);[].forEach.call($('cal').querySelectorAll('[data-d]'),function(el){el.className=(D&&D[0]===cy&&D[1]===cm&&+el.dataset.d===D[2])?'on':''})}
+var yc=null;function year(y){if(yc===y)return;yc=y;var a=jdOf(y,1,1,0),b=jdOf(y+1,1,1,0),F=[],N=[],j=a;
+ while((j=nextPhase(j,180))<b){F.push(j);j+=1}j=a;while((j=nextPhase(j,0))<b){N.push(j);j+=1}
+ var h='';for(var i=0;i<Math.max(F.length,N.length);i++)h+='<tr><td>'+(F[i]?fmt(F[i]):'')+'</td><td>'+(N[i]?fmt(N[i]):'')+'</td></tr>';
+ $('yTbl').innerHTML='<tr><th colspan="2">'+y+'年（満月'+F.length+'回・新月'+N.length+'回）</th></tr>'+h}
+$('cal').addEventListener('click',function(ev){var el=ev.target.closest('[data-d]');if(!el)return;$('day').value=cy+'-'+('0'+cm).slice(-2)+'-'+('0'+el.dataset.d).slice(-2);draw();window.scrollTo({top:$('big').getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'})});
+$('pm').addEventListener('click',function(){cm--;if(cm<1){cm=12;cy--}cal()});
+$('nm').addEventListener('click',function(){cm++;if(cm>12){cm=1;cy++}cal()});
+sel.addEventListener('change',function(){if(sel.value!=='x'){setPref(+sel.value)}else{name=''}draw()});
+['lat','lon'].forEach(function(i){$(i).addEventListener('input',function(){sel.value='x';name='';draw()})});
+['input','change'].forEach(function(e){$('day').addEventListener(e,draw)});
+$('today').addEventListener('click',function(){$('day').value=iso(new Date());draw()});
+$('geo').addEventListener('click',function(){if(!navigator.geolocation){$('place').textContent='このブラウザでは現在地を使えません。緯度経度を入れてください。';return}
+ $('geo').textContent='さがしています…';
+ navigator.geolocation.getCurrentPosition(function(p){$('geo').textContent='現在地で計算';sel.value='x';name='現在地';$('lat').value=p.coords.latitude.toFixed(4);$('lon').value=p.coords.longitude.toFixed(4);draw()},
+ function(){$('geo').textContent='現在地で計算';$('place').textContent='現在地を取れませんでした。都道府県を選ぶか、緯度経度を入れてください。'},{timeout:10000,maximumAge:600000})});
+$('copy').addEventListener('click',function(){var L=window.__last;if(!L)return;var r=window.__ev;
+ var s=L.y+'年'+L.m+'月'+L.d+'日の月：月齢'+L.a.toFixed(1)+'・'+wname(L.a,L.e)+(r?'\n月の出 '+hm(r.rise)+'／月の入り '+hm(r.set)+'（'+(name||'指定の場所')+'）':'')+'\n次の'+PN[L.L[0][1]]+' '+fmt(L.L[0][0])+'\n'+location.origin+location.pathname;
+ if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){$('copy').textContent='コピーしました'},function(){})});
+var qs=new URLSearchParams(location.search),qp=qs.get('p'),qd=qs.get('d'),ini=12;
+try{var sv=localStorage.getItem(KEY);if(sv!==null&&P[+sv])ini=+sv}catch(x){}
+if(qp){P.forEach(function(p,i){if(p[0]===qp||p[1]===qp)ini=i})}
+setPref(ini);$('day').value=pd(qd)?qd:iso(new Date());
+draw();
+</script>
+</body>
+</html>
