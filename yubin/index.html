@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>郵便料金の計算｜定形・定形外（規格内/規格外）・速達・書留を大きさと重さから自動で</title>
+<meta name="description" content="封筒の大きさ・厚さ・重さを入れるだけで、定形郵便・定形外郵便（規格内・規格外）のどれになるかと料金を計算。速達・書留・簡易書留・特定記録を足した合計、スマートレター・レターパックとの比較、料金表つき。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/yubin/">
+<meta property="og:title" content="郵便料金の計算｜大きさと重さから自動で">
+<meta property="og:description" content="定形？定形外？いくらの切手？速達・書留を足すといくら？を一度に。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/yubin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"郵便料金の計算","url":"https://mirai-type-lab.github.io/yubin/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"定形郵便の料金は？","acceptedAnswer":{"@type":"Answer","text":"長さ14〜23.5cm・幅9〜12cm・厚さ1cm・重さ50gまでの定形郵便物は110円です（日本郵便の料金表による）。"}},{"@type":"Question","name":"A4の書類を折らずに送るといくら？","acceptedAnswer":{"@type":"Answer","text":"角形2号などの封筒で厚さ3cm・1kg以内なら定形外郵便の規格内で、50gまで140円、100gまで180円、150gまで270円、250gまで320円です。"}},{"@type":"Question","name":"はがきの料金は？","acceptedAnswer":{"@type":"Answer","text":"通常はがきは85円、往復はがきは170円です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.kid{border-top:1px dashed #e3e7ef;padding-top:8px;margin-top:8px}
+.kid:first-child{border-top:0;margin-top:0;padding-top:0}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center;margin-top:4px}
+.chk input{width:auto}
+@media(max-width:480px){.g{grid-template-columns:1fr 150px}}
+.who{{display:flex;gap:6px;flex-wrap:wrap}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>郵便料金の計算</h1>
+<p class="sub">大きさ・厚さ・重さから、定形／定形外（規格内・規格外）と切手の額を計算</p>
+<h2>1. 送るもの</h2>
+<div class="card">
+<div class="tabs" id="kind"><button data-k="f" class="on">手紙・封筒・小さな物</button><button data-k="h">はがき</button><button data-k="o">往復はがき</button></div>
+<div id="dims">
+<div class="g"><span>長いほうの辺（cm）</span><input type="number" id="L" min="0" step="0.1" value="23.5" inputmode="decimal"></div>
+<div class="g" style="margin-top:6px"><span>短いほうの辺（cm）</span><input type="number" id="W" min="0" step="0.1" value="12" inputmode="decimal"></div>
+<div class="g" style="margin-top:6px"><span>厚さ（cm）</span><input type="number" id="T" min="0" step="0.1" value="0.5" inputmode="decimal"></div>
+<div class="g" style="margin-top:6px"><span>重さ（g）<small>封筒ごと量る</small></span><input type="number" id="G" min="0" step="1" value="25" inputmode="numeric"></div>
+<div class="tabs" id="preset" style="margin-top:10px"><button data-p="23.5,12,0.5,25">長形3号（A4三つ折り）</button><button data-p="33.2,24,0.5,60">角形2号（A4そのまま）</button><button data-p="27,19.7,0.5,40">角形4号（B5）</button><button data-p="23.5,12,2,120">厚めの小物</button></div>
+</div>
+<h2 style="margin-top:12px;font-size:14px">つけるもの</h2>
+<label class="chk"><input type="checkbox" id="soku">速達</label>
+<div class="g" style="margin-top:6px"><span>記録・補償</span><select id="kaki"><option value="">なし</option><option value="tk">特定記録（+210円）</option><option value="kn">簡易書留（+350円・5万円まで）</option><option value="ip">一般書留（+480円・10万円まで）</option><option value="gn">現金書留（+480円・1万円まで）</option></select></div>
+<div class="g" id="ipw" style="margin-top:6px"><span>補償してほしい額（円）<small>一般書留・現金書留のとき</small></span><input type="number" id="hosho" min="0" step="1000" value="0"></div>
+</div>
+<h2>2. 結果</h2>
+<div class="card">
+<div class="big"><small id="cls">-</small><b id="sum">-</b></div>
+<div class="res">
+<div>基本の料金<b id="base">-</b></div>
+<div>速達<b id="oS">-</b></div>
+<div>記録・補償<b id="oK">-</b></div>
+<div>合計<b id="oT">-</b></div>
+</div>
+<p class="warn" id="warn"></p>
+<p class="note" id="why"></p>
+<button class="c" id="copy">結果をコピー</button>
+</div>
+<h2>3. ほかの送り方とくらべる</h2>
+<div class="card"><table class="h"><thead><tr><th>送り方</th><th class="r">料金</th><th>入る？</th></tr></thead><tbody id="alt"></tbody></table>
+<p class="note">スマートレター・レターパックは専用の封筒を買って使います（全国一律・信書も送れる）。ポストに入る大きさかどうかも確かめてください。</p></div>
+<h2>4. 料金表</h2>
+<div class="card">
+<table class="h"><thead><tr><th>重さ</th><th class="r">定形</th><th class="r">定形外 規格内</th><th class="r">定形外 規格外</th></tr></thead><tbody id="tbl"></tbody></table>
+<p class="note">定形：長さ14〜23.5cm・幅9〜12cm・厚さ1cm・50gまで。規格内：長辺34cm・短辺25cm・厚さ3cm・1kgまで。規格外：長辺60cm、長辺＋短辺＋厚さ90cmまで・4kgまで。はがき85円・往復はがき170円・ミニレター85円。速達は250gまで+300円・1kgまで+400円・4kgまで+690円。一般書留は10万円をこえる5万円ごとに+23円（500万円まで）、現金書留は1万円をこえる5千円ごとに+11円（50万円まで）。</p>
+<p class="note">出どころ：日本郵便「手紙・はがき 料金表」「オプションサービス料金」「第一種郵便物」のページ（2026年12月に確認）。料金が変わったときはこのページも直します。窓口で量った重さ・大きさが正しい額です。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>定形と定形外はどう分かれる？</dt><dd>長さ14〜23.5cm・幅9〜12cm・厚さ1cm・50gまでなら定形（110円）。どれか一つでもこえると定形外です。14×9cmより小さい物は郵便物として出せません。</dd>
+<dt>規格内と規格外のちがいは？</dt><dd>定形外のうち、長辺34cm・短辺25cm・厚さ3cm・1kgまでが規格内で、それをこえると規格外になり料金が高くなります。</dd>
+<dt>切手を2枚以上はってもいい？</dt><dd>合計が料金に足りていれば大丈夫です。足りないと受け取る人が不足分を払うか、返ってくることがあります。</dd>
+<dt>入力した値は保存される？</dt><dd>このブラウザの中にだけ覚えておき、どこにも送りません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/size/?utm_source=yubin&amp;utm_medium=site&amp;utm_campaign=size">サイズ換算</a><a href="https://mirai-type-lab.github.io/keiryo/?utm_source=yubin&amp;utm_medium=site&amp;utm_campaign=keiryo">計量換算</a><a href="https://mirai-type-lab.github.io/inshi/?utm_source=yubin&amp;utm_medium=site&amp;utm_campaign=inshi">印紙税の計算</a><a href="https://mirai-type-lab.github.io/tetsuzuki/?utm_source=yubin&amp;utm_medium=site&amp;utm_campaign=tetsuzuki">くらしの手続きカレンダー</a><a href="https://mirai-type-lab.github.io/?utm_source=yubin&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var KEY='yubin1',K='f';
+var TIERS=[50,100,150,250,500,1000,2000,4000];
+var KI=[140,180,270,320,510,750,null,null],KG=[260,290,390,450,660,920,1350,1750];
+function yen(n){return n.toLocaleString('ja-JP')+'円'}
+function wt(g){return g>=1000?(g/1000)+'kg':g+'g'}
+function tier(g){for(var i=0;i<TIERS.length;i++)if(g<=TIERS[i])return i;return -1}
+function classify(L,W,T,G){
+ if(L<14||W<9)return {c:'x',msg:'14×9cmより小さい物は郵便物として出せません（大きめの封筒に入れてください）'};
+ if(L<=23.5&&W<=12&&T<=1&&G<=50)return {c:'teikei',name:'定形郵便物',p:110};
+ var i=tier(G);
+ if(L<=34&&W<=25&&T<=3&&G<=1000)return {c:'ki',name:'定形外郵便物（規格内）・'+wt(TIERS[i])+'まで',p:KI[i]};
+ if(L<=60&&L+W+T<=90&&G<=4000)return {c:'kg',name:'定形外郵便物（規格外）・'+wt(TIERS[i])+'まで',p:KG[i]};
+ return {c:'x',msg:'手紙（第一種）の大きさ・重さをこえています（長辺60cm、三辺計90cm、4kgまで）。ゆうパックなどで送ります'};
+}
+function why(L,W,T,G){var r=[];if(L>23.5)r.push('長さが23.5cmをこえる');if(W>12)r.push('幅が12cmをこえる');if(T>1)r.push('厚さが1cmをこえる');if(G>50)r.push('重さが50gをこえる');return r}
+function draw(){
+ var L0=+$('L').value||0,W0=+$('W').value||0,L=Math.max(L0,W0),W=Math.min(L0,W0),T=+$('T').value||0,G=+$('G').value||0;
+ try{localStorage.setItem(KEY,JSON.stringify({k:K,L:$('L').value,W:$('W').value,T:$('T').value,G:$('G').value,s:$('soku').checked,ka:$('kaki').value,h:$('hosho').value}))}catch(e){}
+ $('dims').style.display='';
+ var r,warn='',wy='';
+ if(K==='h')r={c:'h',name:'通常はがき',p:85};else if(K==='o')r={c:'h',name:'往復はがき',p:170};else r=classify(L,W,T,G);
+ if(K!=='f'){G=Math.min(G,50)}
+ if(r.c==='x'){$('cls').textContent='送れない大きさ・重さ';$('sum').textContent='-';['base','oS','oK','oT'].forEach(function(i){$(i).textContent='-'});$('warn').textContent=r.msg;$('why').textContent='';alt(L,W,T,G);return}
+ var s=0;if($('soku').checked){s=G<=250?300:G<=1000?400:690}
+ var ka=$('kaki').value,k=0,h=+$('hosho').value||0;
+ if(ka==='tk')k=210;else if(ka==='kn')k=350;
+ else if(ka==='ip'){k=480;if(h>100000){if(h>5000000)warn='一般書留の補償は500万円までです。';k+=Math.ceil((Math.min(h,5000000)-100000)/50000)*23}}
+ else if(ka==='gn'){k=480;if(h>10000){if(h>500000)warn='現金書留の補償は50万円までです。';k+=Math.ceil((Math.min(h,500000)-10000)/5000)*11}if(r.c!=='h'&&K==='f')wy='現金書留は専用の現金封筒（郵便局で販売）に入れて窓口から出します。'}
+ $('ipw').style.display=(ka==='ip'||ka==='gn')?'':'none';
+ var tot=r.p+s+k;
+ $('cls').textContent=r.name;$('sum').textContent=yen(tot);$('base').textContent=yen(r.p);$('oS').textContent=s?yen(s):'なし';$('oK').textContent=k?yen(k):'なし';$('oT').textContent=yen(tot);
+ if(K==='f'&&r.c!=='teikei'){var w=why(L,W,T,G);if(w.length)wy='定形にならない理由：'+w.join('・')+'。'+wy}
+ if(K==='f'&&r.c==='ki'&&T>2.5)warn+='厚さが3cmに近いので、窓口で量ると規格外（'+yen(KG[tier(G)])+'）になることがあります。';
+ if(K==='f'&&r.c==='teikei'&&G>45)warn+='50gに近いので、少しでもこえると定形外（140円）になります。';
+ $('warn').textContent=warn;$('why').textContent=wy;alt(L,W,T,G,tot);
+}
+function alt(L,W,T,G,tot){
+ var rows=[['スマートレター',210,L<=25&&W<=17&&T<=2&&G<=1000,'A5（25×17cm）・厚さ2cm・1kgまで'],['レターパックライト',430,L<=34&&W<=24.8&&T<=3&&G<=4000,'A4（34×24.8cm）・厚さ3cm・4kgまで・郵便受けへ'],['レターパックプラス',600,L<=34&&W<=24.8&&G<=4000,'A4（34×24.8cm）・厚さ制限なし・4kgまで・対面で受け取り'],['ミニレター',85,G<=25&&T<=1,'25g・厚さ1cmまで（便せん兼用の封筒）']];
+ if(K!=='f'){$('alt').innerHTML='<tr><td colspan="3">はがきは85円（往復170円）。</td></tr>';return}
+ $('alt').innerHTML=rows.map(function(x){var ok=x[2];var cheap=ok&&tot&&x[1]<tot?'（安い）':'';return '<tr><td>'+x[0]+'<br><small style="color:#888">'+x[3]+'</small></td><td class="r">'+yen(x[1])+'</td><td>'+(ok?'入る'+cheap:'<span style="color:#aaa">入らない</span>')+'</td></tr>'}).join('');
+}
+function tbl(){var t='';TIERS.forEach(function(g,i){t+='<tr><td>'+wt(g)+'まで</td><td class="r">'+(i===0?'110円':'-')+'</td><td class="r">'+(KI[i]?yen(KI[i]):'-')+'</td><td class="r">'+yen(KG[i])+'</td></tr>'});$('tbl').innerHTML=t}
+function tabs(id,attr,cb){[].forEach.call($(id).querySelectorAll('button'),function(e){e.addEventListener('click',function(){if(id!=='preset'){[].forEach.call($(id).querySelectorAll('button'),function(x){x.classList.remove('on')});e.classList.add('on')}cb(e.getAttribute(attr))})})}
+tabs('kind','data-k',function(v){K=v;$('dims').querySelectorAll('.g').forEach(function(e){e.style.display=K==='f'?'':'none'});$('preset').style.display=K==='f'?'':'none';draw()});
+tabs('preset','data-p',function(v){var p=v.split(',');$('L').value=p[0];$('W').value=p[1];$('T').value=p[2];$('G').value=p[3];draw()});
+['L','W','T','G','hosho','kaki','soku'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var s=$('cls').textContent+' '+$('oT').textContent+'\n'+location.origin+location.pathname;if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){$('copy').textContent='コピーしました'},function(){})});
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){$('L').value=sv.L;$('W').value=sv.W;$('T').value=sv.T;$('G').value=sv.G;$('soku').checked=!!sv.s;$('kaki').value=sv.ka||'';$('hosho').value=sv.h||0;if(sv.k&&sv.k!=='f'){var b=$('kind').querySelector('[data-k="'+sv.k+'"]');if(b)b.click()}}}catch(e){}
+tbl();draw();
+</script>
+</body>
+</html>
