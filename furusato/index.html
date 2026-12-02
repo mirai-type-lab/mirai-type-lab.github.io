@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ふるさと納税の上限額計算｜年収・家族から自己負担2,000円で済む寄付額の目安</title>
+<meta name="description" content="年収と家族構成を入れるだけで、ふるさと納税で自己負担2,000円に収まる寄付の上限額（控除上限）を計算。所得税の還付・住民税の基本分・特例分の内訳、寄付額ごとの自己負担、年収×家族の早見表つき。2026年の所得税の改正に対応。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/furusato/">
+<meta property="og:title" content="ふるさと納税の上限額計算｜いくらまで寄付できる？">
+<meta property="og:description" content="年収と家族構成から、自己負担2,000円で済むふるさと納税の上限額の目安を計算。内訳と早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/furusato/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ふるさと納税の上限額計算","url":"https://mirai-type-lab.github.io/furusato/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ふるさと納税の上限額はどう決まる？","acceptedAnswer":{"@type":"Answer","text":"住民税の所得割額の20％までが特例分として控除されるため、上限額＝住民税所得割額×20％÷（90％−所得税率×1.021）＋2,000円で計算します。"}},{"@type":"Question","name":"上限を超えて寄付するとどうなる？","acceptedAnswer":{"@type":"Answer","text":"超えた分は住民税の特例分が増えないため、自己負担が2,000円より多くなります。寄付自体はできます。"}},{"@type":"Question","name":"ワンストップ特例の期限は？","acceptedAnswer":{"@type":"Answer","text":"寄付した翌年の1月10日までに寄付先の自治体に届く必要があります。寄付先が5自治体以内で、確定申告をしない会社員などが使えます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.g .u{display:flex;gap:4px;align-items:center}
+.g .u em{font-style:normal;font-size:12px;color:#666;white-space:nowrap}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+input.n{text-align:right}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+table.h td small{color:#888;font-size:11px}
+table.h tr.t td{font-weight:700;border-top:2px solid #222}
+.tip{font-size:13px;margin:4px 0 0 1.2em}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ふるさと納税の上限額計算</h1>
+<p class="sub">自己負担2,000円で済む寄付の上限（控除上限）の目安<br>会社員・公務員など給与の人向け。<span id="yr"></span></p>
+
+<div class="card">
+<div class="g">
+<span>年収（額面）<small>源泉徴収票の「支払金額」。今年の見込みでOK</small></span><div class="u"><input class="n" id="nen" type="number" inputmode="numeric" min="0" step="100000" value="5000000"><em>円</em></div>
+<span>社会保険料（1年）<small>源泉徴収票の「社会保険料等の金額」。空なら年収の15％で計算</small></span><div class="u"><input class="n" id="sha" type="number" inputmode="numeric" min="0" step="10000" placeholder="自動"><em>円</em></div>
+<span>配偶者<small>配偶者の年収が123万円以下なら「控除あり」</small></span><select id="hai"><option value="0">いない・控除なし</option><option value="1">配偶者控除あり</option><option value="2">配偶者控除あり（70歳以上）</option></select>
+<span>扶養：16〜18歳・23〜69歳<small>高校生など（一般の扶養）</small></span><div class="u"><input class="n" id="f1" type="number" inputmode="numeric" min="0" max="9" value="0"><em>人</em></div>
+<span>扶養：19〜22歳<small>大学生など（特定扶養）</small></span><div class="u"><input class="n" id="f2" type="number" inputmode="numeric" min="0" max="9" value="0"><em>人</em></div>
+<span>扶養：70歳以上<small>老人扶養（同居でない場合で計算）</small></span><div class="u"><input class="n" id="f3" type="number" inputmode="numeric" min="0" max="9" value="0"><em>人</em></div>
+<span>iDeCo・小規模企業共済（1年）</span><div class="u"><input class="n" id="ideco" type="number" inputmode="numeric" min="0" step="1000" value="0"><em>円</em></div>
+<span>生命保険料控除<small>源泉徴収票の金額（所得税は12万円まで）</small></span><div class="u"><input class="n" id="seiho" type="number" inputmode="numeric" min="0" max="120000" step="1000" value="0"><em>円</em></div>
+</div>
+<p class="note">16歳未満の子は扶養控除がないので人数に入れません（上限額は変わりません）。</p>
+</div>
+
+<h2>寄付の上限額（目安）</h2>
+<div class="card">
+<div class="big">上限 <b id="lim">-</b> 円</div>
+<p class="note" style="text-align:center">安全に使うなら <b id="safe">-</b> 円くらいまで（千円単位で1割ほど少なめ）</p>
+<div class="res">
+<div>所得税から戻る<b id="r1">-</b></div>
+<div>住民税（基本分）<b id="r2">-</b></div>
+<div>住民税（特例分）<b id="r3">-</b></div>
+</div>
+<table class="h" id="tbl"></table>
+<p style="margin-top:10px"><button class="c" id="copy">結果をコピー</button> <span id="copied" class="note"></span></p>
+<p class="note">ワンストップ特例を使うと、所得税から戻る分も住民税から引かれます（合計は同じ）。</p>
+</div>
+
+<h2>この金額を寄付したら自己負担は？</h2>
+<div class="card">
+<div class="g">
+<span>寄付する合計額（1年）</span><div class="u"><input class="n" id="kifu" type="number" inputmode="numeric" min="0" step="1000" value="50000"><em>円</em></div>
+</div>
+<table class="h" id="tbl2"></table>
+</div>
+
+<h2>年収・家族ごとの早見表</h2>
+<div class="card">
+<p class="note">社会保険料は年収の15％、iDeCo・生命保険料控除なしで計算。高校生は16〜18歳、大学生は19〜22歳、配偶者は控除ありの場合。</p>
+<div style="overflow-x:auto"><table class="h" id="haya"></table></div>
+</div>
+
+<h2>計算のしかた</h2>
+<div class="card">
+<p class="tip">・<b>上限額</b>＝住民税の所得割額×20％÷（90％−所得税率×1.021）＋2,000円。住民税の「特例分」が所得割額の20％までなので、ここで上限が決まります。</p>
+<p class="tip">・<b>所得税から戻る分</b>＝（寄付額−2,000円）×所得税率×1.021（復興特別所得税を含む）。</p>
+<p class="tip">・<b>住民税の基本分</b>＝（寄付額−2,000円）×10％。<b>特例分</b>＝（寄付額−2,000円）×（90％−所得税率×1.021）。</p>
+<p class="tip">・<b>住民税の所得割額</b>：（年収−給与所得控除〔最低65万円〕−社会保険料−住民税の基礎控除43万円など）×10％−調整控除。</p>
+<p class="tip">・<b>所得税率</b>：所得税の課税所得（基礎控除は令和8年分の改正後の額、給与所得控除は最低74万円）で5〜45％を判定。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="card faq">
+<dt>いつの寄付が、いつの税金から引かれる？</dt>
+<dd id="itsu">1月1日〜12月31日に寄付した分が、その年の所得税と、翌年6月からの住民税から引かれます。年が変わるとページの年も自動で切りかわります。</dd>
+<dt>ワンストップ特例の期限は？</dt>
+<dd id="one">寄付した翌年の1月10日までに、寄付先の自治体に申請書が届く必要があります。使えるのは寄付先が5自治体以内で、確定申告をしない人です。医療費控除などで確定申告をするときは、ふるさと納税も確定申告に書きます。</dd>
+<dt>上限を超えて寄付するとどうなる？</dt>
+<dd>寄付はできますが、超えた分は住民税の特例分が増えないので、自己負担が2,000円より多くなります。上の「自己負担は？」で確かめられます。</dd>
+<dt>住宅ローン控除を受けていると？</dt>
+<dd>住宅ローン控除は所得税から先に引かれ、残りが住民税から引かれます。確定申告をする年は所得税の還付が減って上限が少し下がることがあり、このページの数字より控えめにしてください。</dd>
+<dt>2026年の所得税の改正の影響は？</dt>
+<dd>所得税の基礎控除などが上がると、所得税率が一段下がる人がいます。所得税率が下がると上限額は少し下がります。このページは令和8年分の改正後のしくみで所得税率を判定しています。住民税の基礎控除（43万円）は変わっていません。</dd>
+<dt>入れた数字は送られますか？</dt>
+<dd>送りません。計算はこのページの中だけで行い、保存もしません。</dd>
+</dl>
+<p class="note">金額は目安です。医療費控除・住宅ローン控除・配偶者特別控除・寡婦/ひとり親控除・障害者控除・給与以外の所得・自治体ごとの差は入っていません（合計所得900万円超の配偶者控除の減額、2,400万円超の基礎控除の減額は入れています）。正確な額は、源泉徴収票と住民税の決定通知書、お住まいの市区町村の案内で確かめてください。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/tedori/?utm_source=furusato&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/gensen/?utm_source=furusato&amp;utm_medium=site&amp;utm_campaign=gensen">源泉徴収の計算</a><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=furusato&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金の税金計算</a><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=furusato&amp;utm_medium=site&amp;utm_campaign=zeikomi">税込・税抜計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
+function yen(n){return Math.round(n).toLocaleString('ja-JP')}
+// 給与所得控除（min：所得税は令和8年分74万円、住民税は65万円）
+function kyuyoKojo(s,min){var k;if(s<=3600000)k=s*0.3+80000;else if(s<=6600000)k=s*0.2+440000;else if(s<=8500000)k=s*0.1+1100000;else k=1950000;k=Math.max(min,k);return Math.min(s,Math.floor(k))}
+// 所得税の基礎控除（令和8年分の改正後）
+function kisoI(g){if(g<=1320000)return 1040000;if(g<=3360000)return 880000;if(g<=4890000)return 680000;if(g<=6550000)return 670000;if(g<=23500000)return 620000;if(g<=24000000)return 480000;if(g<=24500000)return 320000;if(g<=25000000)return 160000;return 0}
+function kisoJ(g){if(g<=24000000)return 430000;if(g<=24500000)return 290000;if(g<=25000000)return 150000;return 0}
+function rate(t){t=Math.floor(t/1000)*1000;if(t<=0)return 0;if(t<=1950000)return .05;if(t<=3300000)return .10;if(t<=6950000)return .20;if(t<=9000000)return .23;if(t<=18000000)return .33;if(t<=40000000)return .40;return .45}
+function calc(o){
+  var sha=o.sha>0?o.sha:Math.floor(o.nen*0.15);
+  var gI=o.nen-kyuyoKojo(o.nen,740000), gJ=o.nen-kyuyoKojo(o.nen,650000);
+  // 配偶者控除（本人の合計所得で減る）
+  var hI=0,hJ=0,hS=0,old=o.hai===2;
+  if(o.hai){if(gJ<=9000000){hI=old?480000:380000;hJ=old?380000:330000;hS=old?100000:50000}else if(gJ<=9500000){hI=old?320000:260000;hJ=old?260000:220000;hS=old?60000:40000}else if(gJ<=10000000){hI=old?160000:130000;hJ=old?130000:110000;hS=old?30000:20000}}
+  var seihoJ=Math.min(70000,Math.round(Math.min(o.seiho,120000)*7/12));
+  var dI=sha+o.ideco+Math.min(o.seiho,120000)+kisoI(gI)+hI+380000*o.f1+630000*o.f2+480000*o.f3;
+  var dJ=sha+o.ideco+seihoJ+kisoJ(gJ)+hJ+330000*o.f1+450000*o.f2+380000*o.f3;
+  var tI=Math.max(0,gI-dI), r=rate(tI);
+  var jt=Math.floor(Math.max(0,gJ-dJ)/1000)*1000;
+  var sa=(gJ<=25000000?50000:0)+hS+50000*o.f1+180000*o.f2+100000*o.f3, ch=0;
+  if(jt>0&&gJ<=25000000){if(jt<=2000000)ch=Math.min(sa,jt)*0.05;else ch=Math.max(2500,Math.max(0,sa-(jt-2000000))*0.05)}
+  var sho=Math.max(0,Math.floor(jt*0.1-ch));
+  var k=0.9-r*1.021, lim=sho>0?Math.floor(sho*0.2/k)+2000:0;
+  return {sha:sha,gI:gI,gJ:gJ,tI:tI,r:r,jt:jt,sho:sho,k:k,lim:lim};
+}
+function kojo(x,d){ // 寄付額dのときの控除の内訳
+  if(d<=2000)return {i:0,j1:0,j2:0,self:d};
+  var b=d-2000;
+  var i=Math.floor(Math.max(0,Math.min(d,x.gI*0.4)-2000)*x.r*1.021);
+  var j1=Math.floor(Math.max(0,Math.min(d,x.gJ*0.3)-2000)*0.1);
+  var j2=Math.floor(Math.min(b*x.k,x.sho*0.2));
+  return {i:i,j1:j1,j2:j2,self:d-i-j1-j2};
+}
+function opts(){return {nen:num('nen'),sha:num('sha'),hai:+$('hai').value,f1:Math.floor(num('f1')),f2:Math.floor(num('f2')),f3:Math.floor(num('f3')),ideco:num('ideco'),seiho:num('seiho')}}
+var Y=new Date().getFullYear();
+$('yr').textContent=Y+'年の寄付（'+Y+'年分の所得税・'+(Y+1)+'年度の住民税）で計算';
+$('itsu').textContent=Y+'年1月1日〜12月31日に寄付した分が、'+Y+'年分の所得税（確定申告した場合）と、'+(Y+1)+'年6月からの住民税から引かれます。年が変わるとページの年も自動で切りかわります。';
+$('one').textContent='寄付した翌年の1月10日（'+Y+'年の寄付なら'+(Y+1)+'年1月10日）までに、寄付先の自治体に申請書が届く必要があります。使えるのは寄付先が5自治体以内で、確定申告をしない人です。医療費控除などで確定申告をするときは、ふるさと納税も確定申告に書きます。';
+function draw(){
+  var o=opts(),x=calc(o);window.__last=x;
+  $('lim').textContent=x.lim?yen(x.lim):'0';
+  $('safe').textContent=x.lim?yen(Math.floor(x.lim*0.9/1000)*1000):'0';
+  var b=kojo(x,x.lim);
+  $('r1').textContent=yen(b.i);$('r2').textContent=yen(b.j1);$('r3').textContent=yen(b.j2);
+  $('tbl').innerHTML='<tr><td>社会保険料</td><td class="r">'+yen(x.sha)+'円</td></tr><tr><td>所得税の課税所得（目安）</td><td class="r">'+yen(x.tI)+'円</td></tr><tr><td>所得税率</td><td class="r">'+Math.round(x.r*100)+'％</td></tr><tr><td>住民税の課税所得（目安）</td><td class="r">'+yen(x.jt)+'円</td></tr><tr><td>住民税の所得割額（目安）</td><td class="r">'+yen(x.sho)+'円</td></tr>'+(x.lim?'':'<tr><td colspan="2" class="warn">住民税の所得割がかからない見込みのため、ふるさと納税で税金は減りません。</td></tr>');
+  var d=num('kifu'),c=kojo(x,d);
+  $('tbl2').innerHTML='<tr><td>所得税から戻る</td><td class="r">'+yen(c.i)+'円</td></tr><tr><td>住民税（基本分）</td><td class="r">'+yen(c.j1)+'円</td></tr><tr><td>住民税（特例分）</td><td class="r">'+yen(c.j2)+'円</td></tr><tr class="t"><td>自己負担</td><td class="r">'+yen(c.self)+'円</td></tr>'+(d>x.lim&&x.lim?'<tr><td colspan="2" class="warn">上限（'+yen(x.lim)+'円）を '+yen(d-x.lim)+'円 超えています。</td></tr>':'');
+  var fam=[['独身・共働き',[0,0,0,0]],['夫婦（配偶者控除）',[1,0,0,0]],['共働き＋高校生',[0,1,0,0]],['共働き＋大学生',[0,0,1,0]],['夫婦＋高校生',[1,1,0,0]],['夫婦＋大学生',[1,0,1,0]],['夫婦＋高校生＋大学生',[1,1,1,0]]];
+  var h='<tr><th>年収</th>'+fam.map(function(f){return '<th class="r">'+f[0]+'</th>'}).join('')+'</tr>';
+  [3000000,3500000,4000000,4500000,5000000,5500000,6000000,6500000,7000000,8000000,9000000,10000000,12000000,15000000,20000000,25000000].forEach(function(n){
+    h+='<tr><td style="white-space:nowrap">'+(n/10000)+'万円</td>'+fam.map(function(f){var v=calc({nen:n,sha:0,hai:f[1][0],f1:f[1][1],f2:f[1][2],f3:0,ideco:0,seiho:0}).lim;return '<td class="r">'+(v>2000?yen(Math.floor(v/1000)*1000):'—')+'</td>'}).join('')+'</tr>'});
+  $('haya').innerHTML=h;
+}
+['nen','sha','hai','f1','f2','f3','ideco','seiho','kifu'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var x=window.__last;if(!x)return;var s='ふるさと納税の上限額（目安）：'+yen(x.lim)+'円\n年収 '+yen(num('nen'))+'円／所得税率 '+Math.round(x.r*100)+'％／住民税所得割 '+yen(x.sho)+'円\nhttps://mirai-type-lab.github.io/furusato/';try{navigator.clipboard.writeText(s).then(function(){$('copied').textContent='コピーしました'})}catch(e){}});
+draw();
+window.__furusato={calc:calc,kojo:kojo};
+</script>
+</body>
+</html>
