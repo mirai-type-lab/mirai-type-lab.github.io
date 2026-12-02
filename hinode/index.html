@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>日の出・日の入り時刻計算｜今日の日の出は何時？都道府県・現在地・1か月一覧</title>
+<meta name="description" content="都道府県（県庁所在地）か現在地・緯度経度を選ぶだけで、今日の日の出・日の入り・南中の時刻、昼の長さ、明るくなり始める・暗くなる時刻（市民薄明）がわかります。1か月分の一覧、その年の日の出がいちばん早い日・日の入りがいちばん遅い日、47都道府県の一覧も。日付は今日から自動で回るので毎日使えます。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hinode/">
+<meta property="og:title" content="日の出・日の入り時刻計算｜今日は何時？">
+<meta property="og:description" content="都道府県か現在地を選ぶだけで、日の出・日の入り・昼の長さ・1か月の一覧。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hinode/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"日の出・日の入り時刻計算","url":"https://mirai-type-lab.github.io/hinode/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"日の出・日の入りはどの瞬間のこと？","acceptedAnswer":{"@type":"Answer","text":"太陽の上の端が地平線（水平線）にちょうど重なる時刻です。空気による光の曲がり（大気差）も入れて計算するのが一般的で、このページも同じ考え方です。"}},{"@type":"Question","name":"冬至なのに日の入りがいちばん早い日ではないのはなぜ？","acceptedAnswer":{"@type":"Answer","text":"昼の長さは冬至がいちばん短いですが、太陽が真南に来る時刻（南中）が12月から1月にかけて少しずつ遅くなるため、日の入りがいちばん早い日は冬至より前の12月上旬、日の出がいちばん遅い日は冬至より後の1月上旬になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row label{min-width:0}
+.g{display:grid;grid-template-columns:1fr 120px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.row input,.row select{width:auto}
+input.n{text-align:right}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left}
+table.h td.r,table.h th.r{text-align:right}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.sel{{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}}\n.res3{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}}\n.res3 div{{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}}\n.res3 b{{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}}\ntr.today td{{background:#fff4e6;font-weight:700}}\n</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>日の出・日の入り時刻計算</h1>
+<p class="sub">都道府県か現在地を選ぶだけで、日の出・日の入り・昼の長さ・1か月の一覧</p>
+
+<h2>1. 場所と日付を選ぶ</h2>
+<div class="card">
+<div class="g">
+<span>都道府県<small>県庁所在地で計算します</small></span><select id="pref"></select>
+<span>日付</span><input type="date" id="day">
+</div>
+<div class="sel"><button class="c" id="geo">現在地で計算</button><button class="c" id="today" style="background:#495057">今日にもどす</button></div>
+<div class="row"><label>緯度 <input type="number" id="lat" step="0.0001" style="width:110px" inputmode="decimal"></label><label>経度 <input type="number" id="lon" step="0.0001" style="width:120px" inputmode="decimal"></label></div>
+<p class="note" id="place"></p>
+</div>
+
+<h2>2. 結果</h2>
+<div class="card">
+<div class="res">
+<div>日の出<b id="oRise">-</b></div>
+<div>日の入り<b id="oSet">-</b></div>
+</div>
+<div class="res3">
+<div>南中（太陽が真南）<b id="oNoon">-</b></div>
+<div>昼の長さ<b id="oLen">-</b></div>
+<div>前の日より<b id="oDiff">-</b></div>
+<div>明るくなり始め<b id="oDawn">-</b></div>
+<div>暗くなる<b id="oDusk">-</b></div>
+<div>南中の高さ<b id="oAlt">-</b></div>
+</div>
+<p class="warn" id="oWarn"></p>
+<p style="text-align:center;margin-top:10px"><button class="c" id="copy">結果をコピー</button></p>
+<p class="note">時刻は日本時間です。「明るくなり始め」「暗くなる」は市民薄明（太陽が地平線の下6度）で、明かりなしで外の作業ができるくらいの明るさの境目です。</p>
+</div>
+
+<h2>3. この月の一覧</h2>
+<div class="card" style="overflow-x:auto">
+<table class="h"><thead><tr><th>日</th><th class="r">日の出</th><th class="r">南中</th><th class="r">日の入り</th><th class="r">昼の長さ</th></tr></thead><tbody id="mTbl"></tbody></table>
+</div>
+
+<h2>4. この年のいちばん</h2>
+<div class="card" style="overflow-x:auto">
+<table class="h"><tbody id="yTbl"></tbody></table>
+<p class="note">選んだ日付の年（1月1日〜12月31日）で毎回計算します。年が変わると自動で次の年になります。</p>
+</div>
+
+<h2>5. 47都道府県の日の出・日の入り（選んだ日）</h2>
+<div class="card" style="overflow-x:auto">
+<table class="h"><thead><tr><th>都道府県</th><th class="r">日の出</th><th class="r">日の入り</th><th class="r">昼の長さ</th></tr></thead><tbody id="pTbl"></tbody></table>
+<p class="note">県庁所在地の値です。同じ県の中でも、東と西のはしでは数分ちがいます。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>日の出・日の入りはどの瞬間のこと？</dt><dd>太陽の上の端が地平線（水平線）にちょうど重なる時刻です。空気による光の曲がり（大気差）も入れて計算しています。海抜0mで、山や建物のない平らな地平線での時刻です。</dd>
+<dt>実際に見える時刻とずれるのは？</dt><dd>東や西に山・建物があると、日の出は遅く、日の入りは早く見えます。高い所に登ると、日の出は早く、日の入りは遅くなります。計算の誤差は1分くらいです。</dd>
+<dt>冬至なのに日の入りがいちばん早い日ではないのはなぜ？</dt><dd>昼の長さは冬至（12月21日か22日）がいちばん短いですが、太陽が真南に来る時刻（南中）が12月から1月にかけて少しずつ遅くなるため、日の入りがいちばん早い日は12月上旬、日の出がいちばん遅い日は1月上旬になります。夏も同じで、日の出がいちばん早い日は夏至より前、日の入りがいちばん遅い日は夏至より後です。</dd>
+<dt>現在地は送られますか？</dt><dd>送りません。現在地はこのページの中だけで計算に使い、保存も送信もしません（緯度経度は小数4けたで表示します）。</dd>
+<dt>初日の出の時刻もわかりますか？</dt><dd>日付を1月1日にすると、その場所の平らな地平線での日の出時刻が出ます。毎年使えます。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/calendar/?utm_source=hinode&amp;utm_medium=site&amp;utm_campaign=calendar">祝日入りカレンダー</a><a href="https://mirai-type-lab.github.io/jisa/?utm_source=hinode&amp;utm_medium=site&amp;utm_campaign=jisa">時差計算</a><a href="https://mirai-type-lab.github.io/suimin/?utm_source=hinode&amp;utm_medium=site&amp;utm_campaign=suimin">睡眠計算</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=hinode&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=hinode&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a><a href="https://mirai-type-lab.github.io/?utm_source=hinode&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var P=[["北海道", "札幌", 43.0642, 141.3469], ["青森", "青森", 40.8244, 140.74], ["岩手", "盛岡", 39.7036, 141.1527], ["宮城", "仙台", 38.2689, 140.8721], ["秋田", "秋田", 39.7186, 140.1024], ["山形", "山形", 38.2405, 140.3634], ["福島", "福島", 37.7503, 140.4676], ["茨城", "水戸", 36.3418, 140.4468], ["栃木", "宇都宮", 36.5658, 139.8836], ["群馬", "前橋", 36.3911, 139.0608], ["埼玉", "さいたま", 35.8569, 139.6489], ["千葉", "千葉", 35.6047, 140.1233], ["東京", "新宿", 35.6895, 139.6917], ["神奈川", "横浜", 35.4478, 139.6425], ["新潟", "新潟", 37.9022, 139.0236], ["富山", "富山", 36.6953, 137.2113], ["石川", "金沢", 36.5947, 136.6256], ["福井", "福井", 36.0652, 136.2216], ["山梨", "甲府", 35.6642, 138.5684], ["長野", "長野", 36.6513, 138.181], ["岐阜", "岐阜", 35.3912, 136.7223], ["静岡", "静岡", 34.9769, 138.3831], ["愛知", "名古屋", 35.1802, 136.9066], ["三重", "津", 34.7303, 136.5086], ["滋賀", "大津", 35.0045, 135.8686], ["京都", "京都", 35.0214, 135.7556], ["大阪", "大阪", 34.6863, 135.52], ["兵庫", "神戸", 34.6913, 135.183], ["奈良", "奈良", 34.6851, 135.8329], ["和歌山", "和歌山", 34.2261, 135.1675], ["鳥取", "鳥取", 35.5036, 134.2383], ["島根", "松江", 35.4723, 133.0505], ["岡山", "岡山", 34.6618, 133.9344], ["広島", "広島", 34.3966, 132.4596], ["山口", "山口", 34.1859, 131.4714], ["徳島", "徳島", 34.0658, 134.5593], ["香川", "高松", 34.3401, 134.0434], ["愛媛", "松山", 33.8416, 132.7657], ["高知", "高知", 33.5597, 133.5311], ["福岡", "福岡", 33.6064, 130.4181], ["佐賀", "佐賀", 33.2494, 130.2988], ["長崎", "長崎", 32.7448, 129.8737], ["熊本", "熊本", 32.7898, 130.7417], ["大分", "大分", 33.2382, 131.6126], ["宮崎", "宮崎", 31.9111, 131.4239], ["鹿児島", "鹿児島", 31.5602, 130.5581], ["沖縄", "那覇", 26.2124, 127.6809]];
+var R=Math.PI/180,KEY='mtl-hinode';
+function $(i){return document.getElementById(i)}
+function sinD(x){return Math.sin(x*R)}function cosD(x){return Math.cos(x*R)}
+function jd0(y,m,d){return Date.UTC(y,m-1,d)/86400000+2440587.5}
+function sun(jd){var t=(jd-2451545)/36525;
+ var L0=(280.46646+t*(36000.76983+t*0.0003032))%360;
+ var M=357.52911+t*(35999.05029-0.0001537*t);
+ var e=0.016708634-t*(0.000042037+0.0000001267*t);
+ var C=sinD(M)*(1.914602-t*(0.004817+0.000014*t))+sinD(2*M)*(0.019993-0.000101*t)+sinD(3*M)*0.000289;
+ var om=125.04-1934.136*t,lam=L0+C-0.00569-0.00478*sinD(om);
+ var eps=23+(26+(21.448-t*(46.815+t*(0.00059-t*0.001813)))/60)/60+0.00256*cosD(om);
+ var dec=Math.asin(sinD(eps)*sinD(lam))/R;
+ var y=Math.pow(Math.tan(eps/2*R),2);
+ var eq=4*(y*sinD(2*L0)-2*e*sinD(M)+4*e*y*sinD(M)*cosD(2*L0)-0.5*y*y*sinD(4*L0)-1.25*e*e*sinD(2*M))/R;
+ return {dec:dec,eq:eq}}
+// 戻り値：その日（日本時間）の0時からの分。k=-1 日の出側 / 0 南中 / +1 日の入り側
+function ev(y,m,d,lat,lon,h,k){var J=jd0(y,m,d),T=720-4*lon,c;
+ for(var i=0;i<4;i++){var s=sun(J+T/1440);
+  var noon=720-4*lon-s.eq;
+  if(k===0){T=noon;continue}
+  c=(sinD(h)-sinD(lat)*sinD(s.dec))/(cosD(lat)*cosD(s.dec));
+  if(c>1||c<-1)return null;
+  T=noon+k*4*Math.acos(c)/R}
+ return T+540}
+function info(y,m,d,lat,lon){var n=ev(y,m,d,lat,lon,0,0),s=sun(jd0(y,m,d)+(n-540)/1440);
+ var o={rise:ev(y,m,d,lat,lon,-0.8333,-1),set:ev(y,m,d,lat,lon,-0.8333,1),noon:n,dawn:ev(y,m,d,lat,lon,-6,-1),dusk:ev(y,m,d,lat,lon,-6,1),alt:90-Math.abs(lat-s.dec)};
+ o.len=(o.rise!=null&&o.set!=null)?o.set-o.rise:null;return o}
+function hm(x){if(x==null)return 'なし';var t=Math.round(x);t=((t%1440)+1440)%1440;return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+function dur(x){if(x==null)return '-';var t=Math.round(x);return Math.floor(t/60)+'時間'+('0'+t%60).slice(-2)+'分'}
+function diff(x){if(x==null)return '-';var t=Math.round(x*60);var a=Math.abs(t);return (t>0?'＋':t<0?'−':'±')+(a>=60?Math.floor(a/60)+'分'+(a%60)+'秒':a+'秒')}
+var W='日月火水木金土';
+function pd(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return null;return [+m[1],+m[2],+m[3]]}
+function iso(t){return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+function wd(y,m,d){return W[new Date(y,m-1,d).getDay()]}
+var sel=$('pref');P.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=p[0]+'（'+p[1]+'）';sel.appendChild(o)});
+var opt=document.createElement('option');opt.value='x';opt.textContent='緯度経度を入れる／現在地';sel.appendChild(opt);
+var name='';
+function setPref(i){var p=P[i];$('lat').value=p[2];$('lon').value=p[3];name=p[0]+'（'+p[1]+'）';sel.value=i}
+function draw(){var D=pd($('day').value),lat=parseFloat($('lat').value),lon=parseFloat($('lon').value);
+ $('oWarn').textContent='';
+ if(!D||!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>89||Math.abs(lon)>180){$('oWarn').textContent='日付と緯度（-89〜89）・経度（-180〜180）を入れてください。';return}
+ var y=D[0],m=D[1],d=D[2];
+ $('place').textContent=(name||'緯度経度で指定')+'　緯度 '+lat.toFixed(4)+'・経度 '+lon.toFixed(4)+'　'+y+'年'+m+'月'+d+'日（'+wd(y,m,d)+'）';
+ var o=info(y,m,d,lat,lon),pv=new Date(y,m-1,d-1),q=info(pv.getFullYear(),pv.getMonth()+1,pv.getDate(),lat,lon);
+ $('oRise').textContent=hm(o.rise);$('oSet').textContent=hm(o.set);$('oNoon').textContent=hm(o.noon);
+ $('oLen').textContent=dur(o.len);$('oDiff').textContent=(o.len!=null&&q.len!=null)?diff(o.len-q.len):'-';
+ $('oDawn').textContent=hm(o.dawn);$('oDusk').textContent=hm(o.dusk);$('oAlt').textContent=o.alt.toFixed(1)+'度';
+ if(lon<120||lon>155||lat<20||lat>46)$('oWarn').textContent='日本の外の場所でも日本時間で表示しています。';
+ if(o.rise==null)$('oWarn').textContent='この日は太陽がしずまない、またはのぼらない日です（白夜・極夜）。';
+ window.__last={o:o,y:y,m:m,d:d};
+ var nd=new Date(y,m,0).getDate(),h='',T=new Date();
+ for(var i=1;i<=nd;i++){var x=info(y,m,i,lat,lon),c=(i===d)?'today':'';
+  h+='<tr class="'+c+'"><td>'+i+'日（'+wd(y,m,i)+'）</td><td class="r">'+hm(x.rise)+'</td><td class="r">'+hm(x.noon)+'</td><td class="r">'+hm(x.set)+'</td><td class="r">'+dur(x.len)+'</td></tr>'}
+ $('mTbl').innerHTML=h;
+ var b={er:[1e9],lr:[-1e9],es:[1e9],ls:[-1e9],ll:[-1e9],sl:[1e9]},t=new Date(y,0,1);
+ while(t.getFullYear()===y){var Y=t.getFullYear(),M=t.getMonth()+1,Dd=t.getDate(),x=info(Y,M,Dd,lat,lon),r=x.rise,s=x.set,l=x.len,k=M+'月'+Dd+'日';
+  if(x.rise!=null){if(r<b.er[0])b.er=[r,k];if(r>b.lr[0])b.lr=[r,k];if(s<b.es[0])b.es=[s,k];if(s>b.ls[0])b.ls=[s,k];if(l>b.ll[0])b.ll=[l,k];if(l<b.sl[0])b.sl=[l,k]}
+  t.setDate(t.getDate()+1)}
+ function row(a,lab,f){return '<tr><td>'+lab+'</td><td>'+(a[1]||'-')+'</td><td class="r">'+(a[1]?f(a[0]):'')+'</td></tr>'}
+ $('yTbl').innerHTML='<tr><th colspan="3">'+y+'年</th></tr>'+row(b.er,'日の出がいちばん早い日',hm)+row(b.lr,'日の出がいちばん遅い日',hm)+row(b.es,'日の入りがいちばん早い日',hm)+row(b.ls,'日の入りがいちばん遅い日',hm)+row(b.ll,'昼がいちばん長い日',dur)+row(b.sl,'昼がいちばん短い日',dur);
+ $('pTbl').innerHTML=P.map(function(p){var x=info(y,m,d,p[2],p[3]);return '<tr><td>'+p[0]+'</td><td class="r">'+hm(x.rise)+'</td><td class="r">'+hm(x.set)+'</td><td class="r">'+dur(x.len)+'</td></tr>'}).join('');
+ try{if(sel.value!=='x')localStorage.setItem(KEY,sel.value)}catch(e){}}
+sel.addEventListener('change',function(){if(sel.value!=='x'){setPref(+sel.value)}else{name=''}draw()});
+['lat','lon'].forEach(function(i){$(i).addEventListener('input',function(){sel.value='x';name='';draw()})});
+['input','change'].forEach(function(e){$('day').addEventListener(e,draw)});
+$('today').addEventListener('click',function(){$('day').value=iso(new Date());draw()});
+$('geo').addEventListener('click',function(){if(!navigator.geolocation){$('oWarn').textContent='このブラウザでは現在地を使えません。緯度経度を入れてください。';return}
+ $('geo').textContent='さがしています…';
+ navigator.geolocation.getCurrentPosition(function(p){$('geo').textContent='現在地で計算';sel.value='x';name='現在地';$('lat').value=p.coords.latitude.toFixed(4);$('lon').value=p.coords.longitude.toFixed(4);draw()},
+ function(){$('geo').textContent='現在地で計算';$('oWarn').textContent='現在地を取れませんでした。都道府県を選ぶか、緯度経度を入れてください。'},{timeout:10000,maximumAge:600000})});
+$('copy').addEventListener('click',function(){var L=window.__last;if(!L)return;var o=L.o;
+ var s=$('place').textContent+'\n日の出 '+hm(o.rise)+'／日の入り '+hm(o.set)+'／昼の長さ '+dur(o.len)+'\n'+location.origin+location.pathname;
+ if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){$('copy').textContent='コピーしました'},function(){})});
+var qs=new URLSearchParams(location.search),qp=qs.get('p'),qd=qs.get('d'),ini=12;
+try{var sv=localStorage.getItem(KEY);if(sv!==null&&P[+sv])ini=+sv}catch(e){}
+if(qp){P.forEach(function(p,i){if(p[0]===qp||p[1]===qp)ini=i})}
+setPref(ini);$('day').value=pd(qd)?qd:iso(new Date());
+draw();
+</script>
+</body>
+</html>

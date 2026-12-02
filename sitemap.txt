@@ -133,6 +133,7 @@ https://mirai-type-lab.github.io/news/shurijo/
 https://mirai-type-lab.github.io/anki/
 https://mirai-type-lab.github.io/counter/
 https://mirai-type-lab.github.io/graph/
+https://mirai-type-lab.github.io/hinode/
 https://mirai-type-lab.github.io/keisan/
 https://mirai-type-lab.github.io/kekkon/
 https://mirai-type-lab.github.io/metronome/
