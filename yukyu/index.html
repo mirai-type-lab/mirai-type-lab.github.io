@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>有給休暇の日数計算｜入社日から付与日・日数・時効を一覧（パートの比例付与も）</title>
+<meta name="description" content="入社日と週の勤務日数を入れるだけで、年次有給休暇がいつ・何日もらえるかを一覧に。正社員（週5日以上または週30時間以上）は6か月で10日〜6年6か月で20日、パート・アルバイトの比例付与（週1〜4日）にも対応。今使える日数の目安、2年の時効で消える日、年5日の取得義務の対象かも表示。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/yukyu/">
+<meta property="og:title" content="有給休暇の日数計算｜いつ・何日もらえる？">
+<meta property="og:description" content="入社日と週の勤務日数から、有給の付与日・日数・時効を一覧に。パートの比例付与も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/yukyu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"有給休暇の日数計算","url":"https://mirai-type-lab.github.io/yukyu/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"有給休暇はいつから何日もらえる？","acceptedAnswer":{"@type":"Answer","text":"雇われた日から6か月続けて勤め、全労働日の8割以上出勤すると10日もらえます。その後1年ごとに11日・12日・14日・16日・18日と増え、6年6か月以上で毎年20日です（週5日以上または週30時間以上勤める人）。"}},{"@type":"Question","name":"パート・アルバイトにも有給はある？","acceptedAnswer":{"@type":"Answer","text":"あります。週30時間未満で週4日以下（または年216日以下）の人は、勤務日数に応じて少ない日数が付与されます（比例付与）。たとえば週3日なら6か月で5日、6年6か月以上で11日です。"}},{"@type":"Question","name":"有給休暇の時効は？","acceptedAnswer":{"@type":"Answer","text":"付与された日から2年です。使わなかった分は翌年に繰り越せますが、2年たつと消えます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row label{min-width:0}
+.g{display:grid;grid-template-columns:1fr 120px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.row input,.row select{width:auto}
+input.n{text-align:right}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left}
+table.h td.r,table.h th.r{text-align:right}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>有給休暇の日数計算</h1>
+<p class="sub">入社日と週の勤務日数から、いつ・何日もらえるか、いつ消えるかを一覧に（目安）</p>
+
+<h2>1. 働き方を入れる</h2>
+<div class="card">
+<div class="g">
+<span>入社日（雇われた日）</span><input type="date" id="nyusha">
+<span>週の所定労働日数<small>シフトで週が決まっていない人は「年間で決める」</small></span>
+<select id="shu"><option value="5">週5日以上</option><option value="4">週4日</option><option value="3">週3日</option><option value="2">週2日</option><option value="1">週1日</option><option value="y">年間で決める</option></select>
+<span id="nenL" class="hide">1年の所定労働日数</span><input id="nen" class="n hide" inputmode="numeric" value="150">
+<span>週の所定労働時間<small>30時間以上なら日数に関係なく正社員と同じ日数</small></span>
+<select id="jikan"><option value="30">30時間以上</option><option value="0">30時間未満</option></select>
+<span>この1年で使った日数<small>今いちばん新しく付与された分から使った日数（任意）</small></span><input id="tsukatta" class="n" inputmode="decimal" value="0">
+<span>計算する日</span><input type="date" id="kijun">
+</div>
+</div>
+
+<h2>2. 結果</h2>
+<div class="card">
+<div class="big">今使える日数の目安 <b id="oNow">-</b></div>
+<div class="res">
+<div>次にもらえる日<b id="oNext">-</b></div>
+<div>次にもらえる日数<b id="oNextD">-</b></div>
+<div>次に消える日（時効）<b id="oExp">-</b></div>
+<div>年5日の取得義務<b id="oGimu">-</b></div>
+</div>
+<p class="warn" id="oWarn"></p>
+<table class="h"><thead><tr><th>付与日</th><th>勤続</th><th class="r">日数</th><th>使える期限（目安）</th></tr></thead><tbody id="oTbl"></tbody></table>
+<p class="note">「今使える日数」は、前の年の残り（全部残っているとして）＋今年の分−使った日数で出した目安です。前の年の分は先に消える分なので、実際の残りは会社の管理表で確かめてください。</p>
+<p style="text-align:center;margin-top:10px"><button class="c" id="copy">結果をコピー</button></p>
+</div>
+
+<h2>付与日数の表（労働基準法39条）</h2>
+<div class="card" style="overflow-x:auto">
+<table class="h"><thead><tr><th>勤続</th><th class="r">0.5年</th><th class="r">1.5</th><th class="r">2.5</th><th class="r">3.5</th><th class="r">4.5</th><th class="r">5.5</th><th class="r">6.5〜</th></tr></thead>
+<tbody id="tTbl"></tbody></table>
+<p class="note">週4日は年169〜216日、週3日は121〜168日、週2日は73〜120日、週1日は48〜72日の人と同じ。週30時間以上なら週4日以下でもいちばん上の行です。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>もらえる条件は？</dt><dd>雇われた日から6か月続けて勤め、その間の全労働日の8割以上出勤することです。その後も1年ごとに、前の1年で8割以上出勤していれば付与されます。8割に届かなかった年はその年の付与がありませんが、勤続年数は続けて数えます。</dd>
+<dt>パート・アルバイトでももらえる？</dt><dd>もらえます。週30時間未満で週4日以下の人は、表のとおり勤務日数に応じた日数（比例付与）です。</dd>
+<dt>使わなかった分は？</dt><dd>翌年に繰り越せます。付与された日から2年で時効になり消えます。</dd>
+<dt>年5日の取得義務とは？</dt><dd>1回に10日以上付与される人には、会社が付与日から1年以内に5日を取らせる義務があります（2019年4月から）。比例付与でも10日以上になった年は対象です。</dd>
+<dt>会社によって日数がちがう？</dt><dd>法律の日数は最低ラインです。入社日にすぐ付与する・全員の付与日を4月1日にそろえるなど、会社がこれより有利な決まりにしていることがあります。就業規則で確かめてください。困ったときは労働基準監督署・総合労働相談コーナーに相談できます。</dd>
+</dl>
+<p class="note">出どころ：労働基準法39条・同施行規則24条の3、厚生労働省「年次有給休暇とはどのような制度ですか」「年5日の年次有給休暇の確実な取得 わかりやすい解説」。入力はこのページの中だけで扱い、送信しません。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/zangyo/?utm_source=yukyu&amp;utm_medium=site&amp;utm_campaign=zangyo">残業代計算</a><a href="https://mirai-type-lab.github.io/jikyu/?utm_source=yukyu&amp;utm_medium=site&amp;utm_campaign=jikyu">時給・月給・年収の換算</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=yukyu&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/calendar/?utm_source=yukyu&amp;utm_medium=site&amp;utm_campaign=calendar">カレンダー</a><a href="https://mirai-type-lab.github.io/jikan/?utm_source=yukyu&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a><a href="https://mirai-type-lab.github.io//?utm_source=yukyu&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var KEY='yukyu1',IDS=['nyusha','shu','nen','jikan','tsukatta'];
+var T={5:[10,11,12,14,16,18,20],4:[7,8,9,10,12,13,15],3:[5,6,6,8,9,10,11],2:[3,4,4,5,6,6,7],1:[1,2,2,2,3,3,3]};
+function num(s){s=String(s||'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[,日\s]/g,'');var v=parseFloat(s);return isFinite(v)?v:0}
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null}
+function addM(d,n){var y=d.getFullYear(),m=d.getMonth()+n,day=d.getDate();var last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(day,last))}
+function f(d){return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function row(v){if(v.jikan>=30)return 5;if(v.shu!=='y')return +v.shu;var n=v.nen;if(n>=217)return 5;if(n>=169)return 4;if(n>=121)return 3;if(n>=73)return 2;if(n>=48)return 1;return 0}
+function kinzoku(i){var m=6+12*i;return (m>=12?Math.floor(m/12)+'年':'')+(m%12?(m%12)+'か月':'')}
+function calc(v){
+ var r=row(v),out={r:r,list:[],warn:[]};var s=v.nyusha,k=v.kijun;if(!s||!k)return out;
+ if(!r){out.warn.push('年48日未満の人には付与の決まりがありません。');return out}
+ var tb=T[r],cur=-1;
+ for(var i=0;i<60;i++){var g=addM(s,6+12*i);var e=new Date(addM(g,24).getTime()-864e5);var d=tb[Math.min(i,6)];out.list.push({i:i,g:g,e:e,d:d});if(g<=k)cur=i;if(g>k&&i>cur+1)break}
+ out.cur=cur;var nx=out.list[cur+1];out.next=nx;
+ if(cur<0){out.now=0;out.exp=null;out.gimu=null}
+ else{var c=out.list[cur],p=cur>0?out.list[cur-1]:null;var prev=(p&&p.e>=k)?p.d:0;out.now=Math.max(0,prev+c.d-v.tsukatta);out.exp=p&&p.e>=k?p:c;out.gimu=c.d>=10;out.curD=c}
+ if(r<5)out.warn.push('週'+r+'日の人と同じ比例付与で計算しています。');
+ return out}
+function read(){return{nyusha:pd($('nyusha').value),kijun:pd($('kijun').value),shu:$('shu').value,nen:num($('nen').value),jikan:+$('jikan').value,tsukatta:num($('tsukatta').value)}}
+function draw(){var y=$('shu').value==='y';$('nenL').className=y?'':'hide';$('nen').className=y?'n':'n hide';
+ var v=read(),o=calc(v);window.__last=o;
+ $('oNow').textContent=o.cur>=0?o.now+'日':(o.list.length?'0日':'-');
+ $('oNext').textContent=o.next?f(o.next.g):'-';$('oNextD').textContent=o.next?o.next.d+'日':'-';
+ $('oExp').textContent=o.exp?f(o.exp.e)+'まで（'+o.exp.d+'日分）':'-';
+ $('oGimu').textContent=o.cur>=0?(o.gimu?'対象（'+f(o.curD.g)+'から1年で5日）':'対象外'):(o.next?(o.next.d>=10?'最初の付与から対象':'対象外'):'-');
+ $('oWarn').innerHTML=o.warn.join('<br>');
+ var rows=o.list.slice(Math.max(0,o.cur-1),Math.max(0,o.cur-1)+8);
+ $('oTbl').innerHTML=rows.map(function(x){var st=x.i===o.cur?' style="background:#eef3ff;font-weight:700"':'';return'<tr'+st+'><td>'+f(x.g)+'</td><td>'+kinzoku(x.i)+'</td><td class="r">'+x.d+'日</td><td>'+f(x.e)+'</td></tr>'}).join('')||'<tr><td colspan="4">入社日を入れてください</td></tr>';
+ try{var s={};IDS.forEach(function(i){s[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var names={5:'週5日以上',4:'週4日',3:'週3日',2:'週2日',1:'週1日'};
+$('tTbl').innerHTML=[5,4,3,2,1].map(function(k){return'<tr><td>'+names[k]+'</td>'+T[k].map(function(d){return'<td class="r">'+d+'</td>'}).join('')+'</tr>'}).join('');
+$('kijun').value=iso(new Date());
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)IDS.forEach(function(i){if(s[i]!=null)$(i).value=s[i]})}catch(e){}
+if(!$('nyusha').value)$('nyusha').value=iso(addM(new Date(),-30));
+IDS.concat(['kijun']).forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var o=window.__last;if(!o||!o.list.length)return;var t='有給休暇の目安：今使える '+o.now+'日'+(o.next?'／次は '+f(o.next.g)+' に '+o.next.d+'日':'')+(o.exp?'／'+f(o.exp.e)+' に '+o.exp.d+'日分が時効':'')+'\nhttps://mirai-type-lab.github.io/yukyu/';try{navigator.clipboard.writeText(t);this.textContent='コピーしました'}catch(e){}});
+draw();
+window.__yukyu={calc:calc,pd:pd};
+</script>
+</body>
+</html>

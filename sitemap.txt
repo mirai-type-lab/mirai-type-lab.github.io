@@ -139,4 +139,5 @@ https://mirai-type-lab.github.io/suimin/
 https://mirai-type-lab.github.io/taisen/
 https://mirai-type-lab.github.io/tokuten/
 https://mirai-type-lab.github.io/typing/
+https://mirai-type-lab.github.io/yukyu/
 https://mirai-type-lab.github.io/zangyo/
