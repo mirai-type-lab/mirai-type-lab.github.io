@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手取り計算｜月給・ボーナスから社会保険料・所得税・住民税を引いた手取り</title>
+<meta name="description" content="額面の月給とボーナスを入れるだけで、健康保険・介護保険・子ども・子育て支援金・厚生年金・雇用保険・所得税・住民税を引いた手取りを計算。協会けんぽ令和8年度の47都道府県の料率、2026年の基礎控除・給与所得控除の改正に対応。月給ごとの手取り早見表つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tedori/">
+<meta property="og:title" content="手取り計算｜額面から手取りはいくら？">
+<meta property="og:description" content="月給とボーナスから、社会保険料・所得税・住民税を引いた手取りを計算。47都道府県の料率と早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tedori/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"手取り計算","url":"https://mirai-type-lab.github.io/tedori/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"手取りは額面の何割？","acceptedAnswer":{"@type":"Answer","text":"扶養なし・40歳未満の会社員なら、年収300万〜600万円でおおむね75〜80％、それより上では税率が上がるので少しずつ下がります。"}},{"@type":"Question","name":"2026年の所得税の改正は入っている？","acceptedAnswer":{"@type":"Answer","text":"入っています。2026年12月1日施行の改正（令和8年分から）で基礎控除と給与所得控除の最低保障額（74万円）が引き上げられました。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.g .u{display:flex;gap:4px;align-items:center}
+.g .u em{font-style:normal;font-size:12px;color:#666;white-space:nowrap}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+input.n{text-align:right}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+table.h td small{color:#888;font-size:11px}
+table.h tr.t td{font-weight:700;border-top:2px solid #222}
+.tip{font-size:13px;margin:4px 0 0 1.2em}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>手取り計算</h1>
+<p class="sub">額面の月給とボーナスから、社会保険料・所得税・住民税を引いた手取りを（目安）<br>会社員（協会けんぽ・厚生年金）の場合。料率は <span id="ver"></span></p>
+
+<div class="card">
+<div class="g">
+<span>月給（額面）<small>基本給＋手当＋残業代＋通勤手当</small></span><div class="u"><input class="n" id="gekkyu" type="number" inputmode="numeric" min="0" step="10000" value="300000"><em>円</em></div>
+<span>うち通勤手当<small>所得税がかからない分（月15万円まで）</small></span><div class="u"><input class="n" id="tsukin" type="number" inputmode="numeric" min="0" step="1000" value="10000"><em>円</em></div>
+<span>ボーナス（1年の合計・額面）</span><div class="u"><input class="n" id="bonus" type="number" inputmode="numeric" min="0" step="10000" value="600000"><em>円</em></div>
+<span>ボーナスの回数（1年）</span><select id="kaisu"><option value="1">1回</option><option value="2" selected>2回</option><option value="3">3回</option></select>
+<span>健康保険の都道府県<small>会社（事業所）のある所。協会けんぽの料率</small></span><select id="ken"></select>
+<span>健康保険の料率を自分で入れる<small>健康保険組合の人など（全体の％、空なら上の県）</small></span><div class="u"><input class="n" id="myrate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例 9.30"><em>％</em></div>
+<span>40歳〜64歳<small>介護保険料がかかる</small></span><select id="kaigo"><option value="0">いいえ</option><option value="1">はい</option></select>
+<span>雇用保険の事業<small>本人負担</small></span><select id="koyo"><option value="5">一般の事業（0.5％）</option><option value="6">建設・農林水産・清酒製造（0.6％）</option><option value="0">入っていない</option></select>
+<span>扶養している家族の人数<small>16歳以上。配偶者控除の対象の配偶者も入れる</small></span><div class="u"><input class="n" id="fuyo" type="number" inputmode="numeric" min="0" max="10" step="1" value="0"><em>人</em></div>
+</div>
+<p class="note">数字はよくある値を入れてあります。給与明細の数字に書きかえてください。</p>
+</div>
+
+<h2>手取り</h2>
+<div class="card">
+<div class="big">月の手取り <b id="tm">-</b> 円</div>
+<div class="res">
+<div>1年の手取り<b id="ty">-</b></div>
+<div>手取り率（額面に対して）<b id="rt">-</b></div>
+<div>額面の年収<b id="nen">-</b></div>
+<div>ボーナス1回の手取り<b id="tb">-</b></div>
+</div>
+<table class="h" id="tbl"></table>
+<p style="margin-top:10px"><button class="c" id="copy">内訳をコピー</button> <span id="copied" class="note"></span></p>
+<p class="note">月の手取りは、ボーナスの出ない月の目安です。所得税と住民税は1年分を12で割った額で、実際の毎月の天引きとは少しずれます（所得税は年末調整で、住民税は翌年6月から精算・決定されます）。</p>
+</div>
+
+<h2>月給ごとの手取り早見表</h2>
+<div class="card">
+<p class="note">上の条件（都道府県・年齢・扶養・ボーナス0円・通勤手当0円）で月給だけを変えた場合。</p>
+<table class="h" id="haya"></table>
+</div>
+
+<h2>引かれるものの中身</h2>
+<div class="card">
+<p class="tip">・<b>健康保険・介護保険・子ども・子育て支援金</b>：標準報酬月額（月給を区切った等級）×料率÷2。会社と半分ずつ。子ども・子育て支援金（0.23％）は2026年4月分から加わりました。</p>
+<p class="tip">・<b>厚生年金</b>：標準報酬月額（8.8万〜65万円）×18.3％÷2。</p>
+<p class="tip">・<b>雇用保険</b>：その月の額面（通勤手当も含む）×0.5％（建設などは0.6％）。</p>
+<p class="tip">・<b>所得税</b>：（年収−給与所得控除−社会保険料−基礎控除−扶養控除）×税率（5〜45％）×1.021（復興特別所得税）。</p>
+<p class="tip">・<b>住民税</b>：（所得−社会保険料−住民税の基礎控除43万円−扶養33万円/人）×10％−調整控除＋均等割5,000円（森林環境税1,000円を含む）。前の年の所得で決まり、6月から1年かけて引かれます。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="card faq">
+<dt>手取りは額面の何割？</dt>
+<dd>扶養なし・40歳未満の会社員なら、年収300万〜600万円でおおむね75〜80％、それより上では税率が上がるので少しずつ下がります。上の早見表で、自分の条件のときを確かめられます。</dd>
+<dt>社会保険料はいつの給料で決まる？</dt>
+<dd>健康保険と厚生年金は、ふつう4〜6月の給料の平均から決まった「標準報酬月額」で9月分から1年間計算します。そのため残業が多い月でも、その月の保険料は変わらないことが多いです。このページは、入れた月給がそのまま標準報酬月額になるとして計算しています。</dd>
+<dt>2026年の所得税の改正は入っている？</dt>
+<dd>入っています。2026年12月1日から施行の改正（令和8年分から）で、基礎控除（合計所得2,350万円以下は62万円、所得が少ない人はさらに上乗せ）と給与所得控除の最低保障額（74万円）が引き上げられました。この差は12月の年末調整で精算されます。</dd>
+<dt>ボーナスからは何が引かれる？</dt>
+<dd>健康保険・厚生年金（1回150万円まで）・雇用保険と所得税です。住民税はふつうボーナスからは引かれません。このページの所得税は1年分で計算して、月給とボーナスの額の割合で分けています。</dd>
+<dt>このページに入れた数字は送られますか？</dt>
+<dd>送りません。計算はこのページの中だけで行い、保存もしません。</dd>
+</dl>
+<p class="note">金額は目安です。料率は協会けんぽ（令和8年3月分から）・雇用保険（令和8年4月から）の公表値、所得税は令和8年分の改正後のしくみによります。生命保険料控除・iDeCo・医療費控除・配偶者特別控除・住宅ローン控除・自治体ごとの差は入っていません。合計所得が900万円を超えると配偶者控除は減りますが、このページは一律で計算しています。実際の金額は給与明細・源泉徴収票・住民税の通知で確かめてください。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/zangyo/?utm_source=tedori&amp;utm_medium=site&amp;utm_campaign=zangyo">残業代計算</a><a href="https://mirai-type-lab.github.io/jikyu/?utm_source=tedori&amp;utm_medium=site&amp;utm_campaign=jikyu">時給・月給・年収の換算</a><a href="https://mirai-type-lab.github.io/yukyu/?utm_source=tedori&amp;utm_medium=site&amp;utm_campaign=yukyu">有給休暇の日数計算</a><a href="https://mirai-type-lab.github.io/shoki/?utm_source=tedori&amp;utm_medium=site&amp;utm_campaign=shoki">賃貸の初期費用計算</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=tedori&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/tetsuzuki/?utm_source=tedori&amp;utm_medium=site&amp;utm_campaign=tetsuzuki">くらしの手続きカレンダー</a><a href="https://mirai-type-lab.github.io/?utm_source=tedori&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+// 料率（年度ごとに更新）。出どころ：協会けんぽ 令和8年度（3月分から）、雇用保険 令和8年度、国税庁 令和8年分の改正
+var VER='令和8年度（2026年3月分から）';
+var KEN=[['北海道',10.28],['青森県',9.85],['岩手県',9.51],['宮城県',10.10],['秋田県',10.01],['山形県',9.75],['福島県',9.50],['茨城県',9.52],['栃木県',9.82],['群馬県',9.68],['埼玉県',9.67],['千葉県',9.73],['東京都',9.85],['神奈川県',9.92],['新潟県',9.21],['富山県',9.59],['石川県',9.70],['福井県',9.71],['山梨県',9.55],['長野県',9.63],['岐阜県',9.80],['静岡県',9.61],['愛知県',9.93],['三重県',9.77],['滋賀県',9.88],['京都府',9.89],['大阪府',10.13],['兵庫県',10.12],['奈良県',9.91],['和歌山県',10.06],['鳥取県',9.86],['島根県',9.94],['岡山県',10.05],['広島県',9.78],['山口県',10.15],['徳島県',10.24],['香川県',10.02],['愛媛県',9.98],['高知県',10.05],['福岡県',10.11],['佐賀県',10.55],['長崎県',10.06],['熊本県',10.08],['大分県',10.08],['宮崎県',9.77],['鹿児島県',10.13],['沖縄県',9.44]];
+var KAIGO=1.62, KODOMO=0.23, NENKIN=18.3;
+// 標準報酬月額（健康保険 1〜50等級）：[その等級の下限, 標準報酬月額]
+var HY=[[0,58000],[63000,68000],[73000,78000],[83000,88000],[93000,98000],[101000,104000],[107000,110000],[114000,118000],[122000,126000],[130000,134000],[138000,142000],[146000,150000],[155000,160000],[165000,170000],[175000,180000],[185000,190000],[195000,200000],[210000,220000],[230000,240000],[250000,260000],[270000,280000],[290000,300000],[310000,320000],[330000,340000],[350000,360000],[370000,380000],[395000,410000],[425000,440000],[455000,470000],[485000,500000],[515000,530000],[545000,560000],[575000,590000],[605000,620000],[635000,650000],[665000,680000],[695000,710000],[730000,750000],[770000,790000],[810000,830000],[855000,880000],[905000,930000],[955000,980000],[1005000,1030000],[1055000,1090000],[1115000,1150000],[1175000,1210000],[1235000,1270000],[1295000,1330000],[1355000,1390000]];
+function hyo(m){var s=HY[0][1];for(var i=0;i<HY.length;i++){if(m>=HY[i][0])s=HY[i][1]}return s}
+function nenkinHyo(m){return Math.min(650000,Math.max(88000,hyo(m)))}
+function half(x){var f=Math.floor(x),r=x-f;return r>0.5+1e-9?f+1:f} // 本人負担：50銭以下切り捨て、50銭超切り上げ
+function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
+function yen(n){return Math.round(n).toLocaleString('ja-JP')}
+function kyuyoKojo(s,min){var k;if(s<=3600000)k=s*0.3+80000;else if(s<=6600000)k=s*0.2+440000;else if(s<=8500000)k=s*0.1+1100000;else k=1950000;k=Math.max(min,k);return Math.min(s,Math.floor(k))}
+function kiso(g){if(g<=1320000)return 1040000;if(g<=3360000)return 880000;if(g<=4890000)return 680000;if(g<=6550000)return 670000;if(g<=23500000)return 620000;if(g<=24000000)return 480000;if(g<=24500000)return 320000;if(g<=25000000)return 160000;return 0}
+function shotoku(t){t=Math.floor(t/1000)*1000;if(t<=0)return 0;var x;if(t<=1950000)x=t*0.05;else if(t<=3300000)x=t*0.1-97500;else if(t<=6950000)x=t*0.2-427500;else if(t<=9000000)x=t*0.23-636000;else if(t<=18000000)x=t*0.33-1536000;else if(t<=40000000)x=t*0.4-2796000;else x=t*0.45-4796000;return Math.floor(x*1.021/100)*100}
+function calc(o){
+  var rate=(o.myrate>0?o.myrate:o.kenrate)+(o.kaigo?KAIGO:0)+KODOMO;
+  var hy=hyo(o.gekkyu), ny=nenkinHyo(o.gekkyu);
+  var m={ken:half(hy*rate/100/2),nen:half(ny*NENKIN/100/2),koyo:half(o.gekkyu*o.koyo/1000)};
+  var bOne=o.kaisu?o.bonus/o.kaisu:0, sb=Math.floor(bOne/1000)*1000;
+  var b={ken:half(sb*rate/100/2),nen:half(Math.min(sb,1500000)*NENKIN/100/2),koyo:half(bOne*o.koyo/1000)};
+  if(!o.bonus)b={ken:0,nen:0,koyo:0};
+  var shaY=(m.ken+m.nen+m.koyo)*12+(b.ken+b.nen+b.koyo)*o.kaisu*(o.bonus?1:0);
+  var tsukin=Math.min(o.tsukin,150000,o.gekkyu);
+  var shunyu=(o.gekkyu-tsukin)*12+o.bonus;
+  var gs=shunyu-kyuyoKojo(shunyu,740000);
+  var taxable=gs-shaY-kiso(gs)-380000*o.fuyo;
+  var itax=shotoku(taxable);
+  // 住民税（目安）
+  var gj=shunyu-kyuyoKojo(shunyu,650000), jtax=0;
+  var hika=o.fuyo?350000*(o.fuyo+1)+310000:450000;
+  if(gj>hika){
+    var jt=Math.floor(Math.max(0,gj-shaY-430000-330000*o.fuyo)/1000)*1000;
+    var sa=50000*(1+o.fuyo), ch;
+    if(jt<=2000000)ch=Math.min(sa,jt)*0.05;else ch=Math.max(2500,Math.max(0,sa-(jt-2000000))*0.05);
+    if(jt>0&&gj>25000000)ch=0;
+    var sho=Math.max(0,Math.floor(jt*0.1-ch));
+    jtax=Math.floor(sho/100)*100+5000;
+  }
+  var nenMen=o.gekkyu*12+o.bonus;
+  var gShare=nenMen?o.gekkyu*12/nenMen:1;
+  var itaxM=Math.floor(itax*gShare/12), itaxB=o.kaisu&&o.bonus?Math.floor(itax*(1-gShare)/o.kaisu):0;
+  var jM=Math.floor(jtax/12);
+  var tm=o.gekkyu-m.ken-m.nen-m.koyo-itaxM-jM;
+  var tb=o.bonus?bOne-b.ken-b.nen-b.koyo-itaxB:0;
+  var ty=nenMen-shaY-itax-jtax;
+  return {m:m,b:b,hy:hy,ny:ny,rate:rate,itax:itax,jtax:jtax,itaxM:itaxM,itaxB:itaxB,jM:jM,tm:tm,tb:tb,ty:ty,nen:nenMen,shaY:shaY,taxable:Math.max(0,taxable),gs:gs};
+}
+function opts(){return {gekkyu:num('gekkyu'),tsukin:num('tsukin'),bonus:num('bonus'),kaisu:+$('kaisu').value,kenrate:KEN[+$('ken').value][1],myrate:num('myrate'),kaigo:$('kaigo').value==='1',koyo:+$('koyo').value,fuyo:Math.min(10,Math.floor(num('fuyo')))}}
+function draw(){
+  var o=opts(),r=calc(o);window.__last=r;
+  $('tm').textContent=yen(r.tm);
+  $('ty').textContent=yen(r.ty)+'円';
+  $('rt').textContent=r.nen?(r.ty/r.nen*100).toFixed(1)+'％':'-';
+  $('nen').textContent=yen(r.nen)+'円';
+  $('tb').textContent=o.bonus?yen(r.tb)+'円':'-';
+  var rows=[['額面',o.gekkyu,o.bonus?r.nen:o.gekkyu*12,''],
+   ['健康保険'+(o.kaigo?'・介護保険':'')+'・子ども・子育て支援金',-r.m.ken,-(r.m.ken*12+r.b.ken*(o.bonus?o.kaisu:0)),'標準報酬月額 '+yen(r.hy)+'円×'+r.rate.toFixed(2)+'％÷2'],
+   ['厚生年金',-r.m.nen,-(r.m.nen*12+r.b.nen*(o.bonus?o.kaisu:0)),'標準報酬月額 '+yen(r.ny)+'円×18.3％÷2'],
+   ['雇用保険',-r.m.koyo,-(r.m.koyo*12+r.b.koyo*(o.bonus?o.kaisu:0)),o.koyo?'額面×'+(o.koyo/10)+'％':'なし'],
+   ['所得税（復興特別所得税を含む）',-r.itaxM,-r.itax,'課税所得 '+yen(r.taxable)+'円（1年）'],
+   ['住民税',-r.jM,-r.jtax,'1年分÷12（翌年度の目安）']];
+  var h='<tr><th>項目</th><th class="r">月</th><th class="r">1年</th></tr>';
+  rows.forEach(function(x){h+='<tr><td>'+x[0]+(x[3]?'<br><small>'+x[3]+'</small>':'')+'</td><td class="r">'+yen(x[1])+'</td><td class="r">'+yen(x[2])+'</td></tr>'});
+  h+='<tr class="t"><td>手取り</td><td class="r">'+yen(r.tm)+'</td><td class="r">'+yen(r.ty)+'</td></tr>';
+  $('tbl').innerHTML=h;
+  var hk='<tr><th>月給（額面）</th><th class="r">月の手取り</th><th class="r">手取り率</th></tr>';
+  [150000,180000,200000,220000,250000,280000,300000,350000,400000,450000,500000,600000,700000,800000,1000000].forEach(function(g){var p=JSON.parse(JSON.stringify(o));p.gekkyu=g;p.bonus=0;p.tsukin=0;var x=calc(p);hk+='<tr><td>'+yen(g)+'円</td><td class="r">'+yen(x.tm)+'円</td><td class="r">'+(x.ty/x.nen*100).toFixed(1)+'％</td></tr>'});
+  $('haya').innerHTML=hk;
+}
+$('ver').textContent=VER;
+$('ken').innerHTML=KEN.map(function(k,i){return '<option value="'+i+'"'+(k[0]==='東京都'?' selected':'')+'>'+k[0]+'（'+k[1].toFixed(2)+'％）</option>'}).join('');
+['gekkyu','tsukin','bonus','kaisu','ken','myrate','kaigo','koyo','fuyo'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var r=window.__last;if(!r)return;var s='手取り計算（目安）\n月の手取り：'+yen(r.tm)+'円\n1年の手取り：'+yen(r.ty)+'円（額面 '+yen(r.nen)+'円）\n社会保険料（1年）：'+yen(r.shaY)+'円\n所得税（1年）：'+yen(r.itax)+'円\n住民税（1年）：'+yen(r.jtax)+'円\nhttps://mirai-type-lab.github.io/tedori/';try{navigator.clipboard.writeText(s).then(function(){$('copied').textContent='コピーしました'})}catch(e){}});
+draw();
+window.__tedori={calc:calc,hyo:hyo,shotoku:shotoku,kiso:kiso};
+</script>
+</body>
+</html>
