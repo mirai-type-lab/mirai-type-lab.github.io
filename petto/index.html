@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>犬・猫の年齢換算｜人間なら何歳？誕生日から自動で計算（早見表つき）</title>
+<meta name="description" content="犬・猫の年齢を人間の年齢に換算。誕生日か「何歳何か月」を入れるだけで、今の年齢・次の誕生日・人間なら何歳かを一覧に。小型犬・中型犬・大型犬・猫に対応、子犬・子猫の月齢も。人間の年齢から逆算もできる早見表つき。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/petto/">
+<meta property="og:title" content="犬・猫の年齢換算｜人間なら何歳？">
+<meta property="og:description" content="誕生日を入れるだけで、うちの子が人間なら何歳かを計算。小型犬・中型犬・大型犬・猫に対応。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/petto/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"犬・猫の年齢換算","url":"https://mirai-type-lab.github.io/petto/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"猫の1歳は人間の何歳？","acceptedAnswer":{"@type":"Answer","text":"よく使われる目安では、猫の1歳は人間の約15歳、2歳は約24歳で、その後は1年ごとに約4歳ずつ足していきます。"}},{"@type":"Question","name":"大型犬の年齢の数え方は？","acceptedAnswer":{"@type":"Answer","text":"大型犬は小型犬より早く年をとるとされ、よく使われる目安では1歳で人間の約12歳、その後は1年ごとに約7歳ずつ足していきます。"}},{"@type":"Question","name":"この換算は正確？","acceptedAnswer":{"@type":"Answer","text":"広く使われている目安の式で、品種や体の大きさ、一頭ごとの違いで変わります。健康のことは動物病院で相談してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.kid{border-top:1px dashed #e3e7ef;padding-top:8px;margin-top:8px}
+.kid:first-child{border-top:0;margin-top:0;padding-top:0}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center;margin-top:4px}
+.chk input{width:auto}
+@media(max-width:480px){.g{grid-template-columns:1fr 150px}}
+.who{{display:flex;gap:6px;flex-wrap:wrap}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>犬・猫の年齢換算</h1>
+<p class="sub">誕生日か「何歳何か月」から、人間なら何歳かを計算（小型犬・中型犬・大型犬・猫）</p>
+<h2>1. どの子？</h2>
+<div class="card">
+<div class="tabs" id="kind"><button data-k="cat" class="on">猫</button><button data-k="s">小型犬<small>（〜10kgくらい）</small></button><button data-k="m">中型犬<small>（10〜25kgくらい）</small></button><button data-k="l">大型犬<small>（25kgくらい〜）</small></button></div>
+<div class="tabs" id="mode"><button data-m="b" class="on">誕生日で</button><button data-m="a">何歳何か月で</button></div>
+<div class="g" id="byB"><span>誕生日<small>わからなければ、だいたいの日で</small></span><input type="date" id="bd"></div>
+<div id="byA" class="hide"><div class="g"><span>何歳</span><input type="number" id="ay" min="0" max="40" value="3"></div><div class="g" style="margin-top:6px"><span>何か月</span><input type="number" id="am" min="0" max="11" value="0"></div></div>
+</div>
+<h2>2. 結果</h2>
+<div class="card">
+<div class="big"><small id="lbl">人間の年齢にすると</small><b id="oH">-</b></div>
+<div class="res">
+<div>今の年齢<b id="oA">-</b></div>
+<div>次の誕生日<b id="oN">-</b></div>
+<div>次の誕生日に人間なら<b id="oNH">-</b></div>
+<div>1年で人間の<b id="oP">-</b></div>
+</div>
+<button class="c" id="copy">結果をコピー</button>
+</div>
+<h2>3. 人間の年齢から逆算</h2>
+<div class="card">
+<div class="g"><span>人間の年齢</span><input type="number" id="hu" min="1" max="120" value="40"></div>
+<div class="res" id="rev"></div>
+</div>
+<h2>4. 早見表</h2>
+<div class="card">
+<table class="h"><thead><tr><th>年齢</th><th class="r">猫</th><th class="r">小型犬</th><th class="r">中型犬</th><th class="r">大型犬</th></tr></thead><tbody id="tbl"></tbody></table>
+<p class="note">このページの式：猫・小型犬は「1歳＝15歳、2歳＝24歳、その後1年ごとに＋4歳」、中型犬は「2歳＝24歳、その後1年ごとに＋5歳」、大型犬は「1歳＝12歳、その後1年ごとに＋7歳」。1歳までは月齢で少しずつ増えるようにしています。広く使われている目安で、品種や一頭ごとに違います。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>犬と猫で数え方はちがう？</dt><dd>はじめの2年で大人になるのは同じくらいとされ、猫と小型犬は同じ目安を使うことが多いです。体の大きい犬ほど、2歳以降の1年が人間の年齢で大きくなる目安になっています。</dd>
+<dt>雑種や体重がわからない犬は？</dt><dd>今の体重に近い区分を選んでください。迷うときは2つの区分を見くらべると幅がわかります。</dd>
+<dt>健康のことも分かる？</dt><dd>このページは年齢の目安だけです。体調や食事、健康診断の時期は動物病院で相談してください。</dd>
+<dt>入力した誕生日は保存される？</dt><dd>このブラウザの中にだけ覚えておき、どこにも送りません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=petto&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢早見表</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=petto&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/calendar/?utm_source=petto&amp;utm_medium=site&amp;utm_campaign=calendar">カレンダー</a><a href="https://mirai-type-lab.github.io/?utm_source=petto&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var KEY='petto1',K='cat',M='b';
+var NAME={cat:'猫',s:'小型犬',m:'中型犬',l:'大型犬'};
+var PUP=[[0,0],[1,1],[2,3],[3,5],[6,9],[9,13],[12,15],[18,21],[24,24]];
+function lin(t,x){for(var i=1;i<t.length;i++)if(x<=t[i][0]){var a=t[i-1],b=t[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return t[t.length-1][1]}
+function hum(k,mo){if(mo<0)return 0;if(k==='l'){if(mo<=12)return lin([[0,0],[1,1],[3,4],[6,7],[12,12]],mo);return 12+(mo-12)/12*7}
+ if(mo<=24)return lin(PUP,mo);return 24+(mo-24)/12*(k==='m'?5:4)}
+function inv(k,h){var lo=0,hi=12*60;for(var i=0;i<50;i++){var md=(lo+hi)/2;if(hum(k,md)<h)lo=md;else hi=md}return lo}
+function ym(mo){mo=Math.floor(mo+1e-9);var y=Math.floor(mo/12),m=mo%12;return (y?y+'歳':'')+(m||!y?m+'か月':'')}
+function hy(h){return Math.floor(h+1e-9)+'歳'}
+function months(b,t){var m=(t.getFullYear()-b.getFullYear())*12+(t.getMonth()-b.getMonth());if(t.getDate()<b.getDate())m--;return m}
+function draw(){try{localStorage.setItem(KEY,JSON.stringify({k:K,m:M,b:$('bd').value,y:$('ay').value,mo:$('am').value}))}catch(e){}
+ var t=new Date();t.setHours(0,0,0,0);var mo,nx='-',b=null;
+ if(M==='b'){if(!/^\d{4}-\d{2}-\d{2}$/.test($('bd').value))return;var p=$('bd').value.split('-');b=new Date(+p[0],+p[1]-1,+p[2]);if(b>t){$('oH').textContent='未来の日付です';return}mo=months(b,t)}
+ else mo=(+$('ay').value||0)*12+Math.min(11,Math.max(0,+$('am').value||0));
+ var y=Math.floor(mo/12);
+ if(b){var n=new Date(t.getFullYear(),b.getMonth(),b.getDate());if(n<=t)n=new Date(t.getFullYear()+1,b.getMonth(),b.getDate());var d=Math.round((n-t)/864e5);nx=(n.getMonth()+1)+'/'+n.getDate()+'（あと'+d+'日）'}
+ else nx='あと'+(12-mo%12)+'か月';
+ $('lbl').textContent=NAME[K]+'の'+ym(mo)+'は、人間にすると';
+ $('oH').textContent='約'+hy(hum(K,mo));$('oA').textContent=ym(mo);$('oN').textContent=nx;$('oNH').textContent='約'+hy(hum(K,(y+1)*12));
+ $('oP').textContent='約'+Math.round(hum(K,mo+12)-hum(K,mo))+'歳ぶん'}
+function rev(){var h=+$('hu').value||0,s='';['cat','s','m','l'].forEach(function(k){s+='<div>'+NAME[k]+'なら<b>'+ym(inv(k,h))+'</b></div>'});$('rev').innerHTML=s}
+function tbl(){var r='',ages=[1,2,3,6,9,12,18,24,36,48,60,72,84,96,108,120,132,144,156,168,180,192,204,216,228,240];ages.forEach(function(a){r+='<tr><td>'+ym(a)+'</td>';['cat','s','m','l'].forEach(function(k){r+='<td class="r">'+hy(hum(k,a))+'</td>'});r+='</tr>'});$('tbl').innerHTML=r}
+function tabs(id,attr,cb){[].forEach.call($(id).querySelectorAll('button'),function(e){e.addEventListener('click',function(){[].forEach.call($(id).querySelectorAll('button'),function(x){x.classList.remove('on')});e.classList.add('on');cb(e.getAttribute(attr))})})}
+function setOn(id,attr,v){[].forEach.call($(id).querySelectorAll('button'),function(x){x.classList.toggle('on',x.getAttribute(attr)===v)})}
+tabs('kind','data-k',function(v){K=v;draw()});
+tabs('mode','data-m',function(v){M=v;$('byB').classList.toggle('hide',M!=='b');$('byA').classList.toggle('hide',M!=='a');draw()});
+['bd','ay','am'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('hu').addEventListener('input',rev);
+$('copy').addEventListener('click',function(){var s=$('lbl').textContent+$('oH').textContent+'\n'+location.origin+location.pathname;if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){$('copy').textContent='コピーしました'},function(){})});
+var t0=new Date();$('bd').value=(t0.getFullYear()-3)+'-'+('0'+(t0.getMonth()+1)).slice(-2)+'-01';
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){K=sv.k||K;M=sv.m||M;if(sv.b)$('bd').value=sv.b;if(sv.y)$('ay').value=sv.y;if(sv.mo)$('am').value=sv.mo}}catch(e){}
+setOn('kind','data-k',K);setOn('mode','data-m',M);$('byB').classList.toggle('hide',M!=='b');$('byA').classList.toggle('hide',M!=='a');
+tbl();rev();draw();
+</script>
+</body>
+</html>
