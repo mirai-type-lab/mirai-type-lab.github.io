@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法定相続分・遺留分の計算｜相続人は誰？何分の1？相続税の基礎控除も</title>
+<meta name="description" content="家族の状況を選ぶだけで、法定相続人が誰か・法定相続分（何分の1）・遺留分・金額の目安を一覧に。配偶者と子・親・兄弟姉妹の組み合わせ、亡くなった子の代わりの孫（代襲相続）、甥・姪、父母の一方だけが同じ兄弟姉妹、相続放棄、養子に対応。相続税の基礎控除（3,000万円＋600万円×法定相続人の数）と相続税の総額の目安も。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/souzoku/">
+<meta property="og:title" content="法定相続分・遺留分の計算｜相続人は誰？何分の1？">
+<meta property="og:description" content="家族の状況を選ぶだけで、法定相続人・法定相続分・遺留分・相続税の基礎控除の目安を一覧に。代襲相続・相続放棄・養子にも対応。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/souzoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"法定相続分・遺留分の計算","url":"https://mirai-type-lab.github.io/souzoku/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"法定相続分はどう決まる？","acceptedAnswer":{"@type":"Answer","text":"配偶者はいつも相続人です。配偶者と子なら2分の1ずつ、配偶者と親（直系尊属）なら配偶者3分の2・親3分の1、配偶者と兄弟姉妹なら配偶者4分の3・兄弟姉妹4分の1です（民法900条）。同じ順位の人が何人かいれば、その分を等しく分けます。"}},{"@type":"Question","name":"遺留分とは？","acceptedAnswer":{"@type":"Answer","text":"遺言があっても、配偶者・子・親に最低限保障される取り分です。全体で遺産の2分の1（相続人が親だけのときは3分の1）で、それを法定相続分で分けます。兄弟姉妹には遺留分はありません（民法1042条）。"}},{"@type":"Question","name":"相続税の基礎控除はいくら？","acceptedAnswer":{"@type":"Answer","text":"3,000万円＋600万円×法定相続人の数です。相続放棄した人も数に入れます。養子は、実子がいれば1人まで、いなければ2人までしか数えません（国税庁 タックスアンサーNo.4152）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+h3{font-size:14px;margin:14px 0 4px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;margin:6px 0}
+.p{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px dashed #e3e7ef}
+.p b{min-width:64px}
+select,input{font-size:16px;padding:5px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0}
+input.n{text-align:right;width:6em}
+input.k{text-align:right;width:3.5em}
+label.ck{display:inline-flex;gap:4px;align-items:center;font-size:13px}
+button.c,button.s{font-size:14px;padding:6px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+button.s{background:#e9edf6;color:#222}
+button.x{font-size:13px;padding:2px 8px;border:0;border-radius:6px;background:#f1f3f5;color:#c92a2a;cursor:pointer}
+.big{text-align:center;margin:6px 0;font-size:14px}
+.big b{font-size:22px}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;word-break:break-all}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>法定相続分・遺留分の計算</h1>
+<p class="sub">亡くなった人の家族を選ぶだけで、相続人・何分の1・遺留分・相続税の基礎控除の目安を一覧に</p>
+
+<h2>1. 家族を入れる（亡くなった人から見て）</h2>
+<div class="card">
+<h3>配偶者（夫・妻）</h3>
+<div class="row"><select id="sp"><option value="1">いる</option><option value="0">いない（死別・離婚・未婚）</option><option value="r">相続放棄した</option></select></div>
+<p class="note">内縁（籍を入れていない）のパートナーは相続人になりません。</p>
+
+<h3>子ども（第1順位）</h3>
+<div id="kids"></div>
+<div class="row"><button class="s" id="addKid">＋ 子どもを足す</button></div>
+<p class="note">先に亡くなった子は、その子の子（孫）が代わりに相続します（代襲相続）。養子・前の結婚の子・認知した子も、実子と同じ取り分です。</p>
+
+<div id="ascBox">
+<h3>親・祖父母（第2順位：子も孫もいないとき）</h3>
+<div class="row">父 <select id="fa"><option value="1">健在</option><option value="0" selected>亡くなっている</option><option value="r">相続放棄</option></select>
+母 <select id="mo"><option value="1">健在</option><option value="0" selected>亡くなっている</option><option value="r">相続放棄</option></select></div>
+<div class="row">父母がどちらもいないとき、健在の祖父母 <input class="k" id="gp" inputmode="numeric" value="0"> 人</div>
+</div>
+
+<div id="sibBox">
+<h3>兄弟姉妹（第3順位：子・孫も親・祖父母もいないとき）</h3>
+<div id="sibs"></div>
+<div class="row"><button class="s" id="addSib">＋ 兄弟姉妹を足す</button></div>
+<p class="note">先に亡くなった兄弟姉妹は、その子（甥・姪）が代わりに相続します（甥・姪の子へは続きません）。父母の一方だけが同じ兄弟姉妹は、両方が同じ兄弟姉妹の半分です。</p>
+</div>
+
+<h3>遺産の額（任意）</h3>
+<div class="row"><input class="n" id="isan" inputmode="numeric" value="5000"> 万円 <span class="note" style="margin:0">（借金などを引いた後。入れると金額も出ます）</span></div>
+</div>
+
+<h2>2. 結果</h2>
+<div class="card">
+<div class="big">相続人 <b id="oWho">-</b></div>
+<table class="h"><thead><tr><th>相続人</th><th class="r">法定相続分</th><th class="r">金額の目安</th><th class="r">遺留分</th></tr></thead><tbody id="oTbl"></tbody></table>
+<div class="warn" id="oWarn"></div>
+<div class="res">
+<div>相続税の基礎控除<b id="oKiso">-</b></div>
+<div>基礎控除に数える人数<b id="oNin">-</b></div>
+<div>課税される遺産<b id="oKazei">-</b></div>
+<div>相続税の総額の目安<b id="oZei">-</b></div>
+</div>
+<p class="note" id="oZeiNote"></p>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="c" id="copy">結果をコピー</button></div>
+</div>
+
+<h2>法定相続分の早見表（民法900条）</h2>
+<div class="card" style="overflow-x:auto">
+<table class="h" style="min-width:420px"><thead><tr><th style="min-width:8em">相続人</th><th class="r">配偶者</th><th class="r">ほかの人（全員で）</th><th class="r">遺留分（全体）</th></tr></thead>
+<tbody>
+<tr><td>配偶者と子</td><td class="r">1/2</td><td class="r">子 1/2</td><td class="r">1/2</td></tr>
+<tr><td>配偶者と親</td><td class="r">2/3</td><td class="r">親 1/3</td><td class="r">1/2</td></tr>
+<tr><td>配偶者と兄弟姉妹</td><td class="r">3/4</td><td class="r">兄弟姉妹 1/4</td><td class="r">1/2（配偶者の分だけ）</td></tr>
+<tr><td>配偶者だけ</td><td class="r">全部</td><td class="r">-</td><td class="r">1/2</td></tr>
+<tr><td>子だけ</td><td class="r">-</td><td class="r">全部</td><td class="r">1/2</td></tr>
+<tr><td>親だけ</td><td class="r">-</td><td class="r">全部</td><td class="r">1/3</td></tr>
+<tr><td>兄弟姉妹だけ</td><td class="r">-</td><td class="r">全部</td><td class="r">なし</td></tr>
+</tbody></table>
+</div>
+
+<h2>相続税の速算表（国税庁）</h2>
+<div class="card" style="overflow-x:auto">
+<table class="h"><thead><tr><th>法定相続分の取得金額</th><th class="r">税率</th><th class="r">控除額</th></tr></thead><tbody id="rTbl"></tbody></table>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>相続人になる順番は？</dt><dd>配偶者はいつも相続人です。そのほかは、①子（亡くなっていれば孫・ひ孫）、②親（いなければ祖父母）、③兄弟姉妹（亡くなっていれば甥・姪）の順で、前の順位の人が1人でもいれば後の順位の人は相続人になりません（民法887条・889条・890条）。</dd>
+<dt>相続放棄するとどうなる？</dt><dd>はじめから相続人でなかったことになり、その人の子が代わりに相続することもありません。子が全員放棄すると、次の順位（親・兄弟姉妹）に移ります。ただし相続税の基礎控除の人数は、放棄がなかったものとして数えます。</dd>
+<dt>遺言があったら？</dt><dd>遺言や、相続人全員の話し合い（遺産分割協議）で法定相続分と違う分け方にできます。ただし配偶者・子・親は、遺留分より少ない取り分のとき、多くもらった人にお金で請求できます（遺留分侵害額請求）。</dd>
+<dt>相続税の総額はこれで払う額？</dt><dd>いいえ。このページの総額は、法定相続分どおりに分けたと仮定した「相続税の総額」の目安です。実際に払う額は、実際の取り分で総額を分けたうえで、配偶者の税額軽減（1億6千万円か法定相続分まで非課税）、未成年者控除、兄弟姉妹など2割加算、生命保険金の非課税枠、小規模宅地の特例などで大きく変わります。</dd>
+</dl>
+<p class="note">このページは民法と国税庁の公開情報にもとづく目安です。相続欠格・廃除、胎児、ひ孫より先の代襲、養子縁組前に生まれた養子の子（代襲しない）などには対応していません。実際の手続きは、司法書士・弁護士・税理士などの専門家や、法務局・税務署にご確認ください。<br>出どころ：民法887条・889条・890条・900条・901条・1042条、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm" rel="noopener">国税庁 タックスアンサーNo.4152 相続税の計算</a></p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=souzoku&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=souzoku&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=souzoku&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=souzoku&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢計算</a><a href="https://mirai-type-lab.github.io/tetsuzuki/?utm_source=souzoku&amp;utm_medium=site&amp;utm_campaign=tetsuzuki">手続きリスト</a><a href="https://mirai-type-lab.github.io/?utm_source=souzoku&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信も保存もしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function F(n,d){var g=gcd(n,d);return[n/g,d/g]}
+function mul(a,b){return F(a[0]*b[0],a[1]*b[1])}
+function sub(a,b){return F(a[0]*b[1]-b[0]*a[1],a[1]*b[1])}
+function fs(a){return a[0]===0?'0':(a[0]===a[1]?'全部':a[0]+'/'+a[1])}
+function num(s){s=String(s||'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[,\s万円人]/g,'');var v=parseFloat(s);return isFinite(v)&&v>0?v:0}
+var ABC='ABCDEFGHIJKLMNOPQRST';
+/* 状態：a=健在, d=先に死亡（代わりの人数 k）, r=相続放棄 */
+function heirs(m){
+ var out=[],sp=m.sp==='1',units=[],w=0,tot,rank=0;
+ m.kids.forEach(function(c,i){var nm='子'+ABC[i]+(c.yoshi?'（養子）':'');
+  if(c.st==='a')units.push({w:1,list:[{name:nm,yoshi:c.yoshi}]});
+  else if(c.st==='d'&&c.k>0){var l=[];for(var j=0;j<c.k;j++)l.push({name:'孫（'+nm+'の子）'+(j+1)});units.push({w:1,list:l})}});
+ if(units.length){rank=1;tot=sp?[1,2]:[1,1]}
+ else{var p=[];if(m.fa==='1')p.push('父');if(m.mo==='1')p.push('母');
+  if(!p.length){for(var g=0;g<m.gp;g++)p.push('祖父母'+(g+1))}
+  if(p.length){rank=2;tot=sp?[1,3]:[1,1];p.forEach(function(n){units.push({w:1,list:[{name:n}]})})}
+  else{m.sibs.forEach(function(s,i){var nm='兄弟姉妹'+ABC[i]+(s.han?'（父母の一方だけ同じ）':''),wt=s.han?1:2;
+    if(s.st==='a')units.push({w:wt,list:[{name:nm}]});
+    else if(s.st==='d'&&s.k>0){var l=[];for(var j=0;j<s.k;j++)l.push({name:'甥・姪（'+nm.replace(/（.*）/,'')+'の子）'+(j+1)});units.push({w:wt,list:l})}});
+   if(units.length){rank=3;tot=sp?[1,4]:[1,1]}}}
+ if(sp)out.push({name:'配偶者',sh:units.length?sub([1,1],tot):[1,1],rank:0});
+ units.forEach(function(u){w+=u.w});
+ units.forEach(function(u){var per=mul(tot,[u.w,w*u.list.length]);u.list.forEach(function(x){out.push({name:x.name,sh:per,rank:rank,yoshi:x.yoshi})})});
+ var ir=rank===3?null:(!sp&&rank===2?[1,3]:[1,2]);
+ out.forEach(function(x){x.iryu=(x.rank===3||!ir)?[0,1]:mul(ir,x.sh)});
+ return{list:out,rank:rank,sp:sp}}
+/* 相続税：放棄はなかったものとして数え、養子は実子がいれば1人・いなければ2人まで */
+function taxModel(m){
+ var t=JSON.parse(JSON.stringify(m));if(t.sp==='r')t.sp='1';if(t.fa==='r')t.fa='1';if(t.mo==='r')t.mo='1';
+ t.kids.forEach(function(c){if(c.st==='r')c.st='a'});t.sibs.forEach(function(s){if(s.st==='r')s.st='a'});
+ var jitsu=t.kids.some(function(c){return(!c.yoshi&&(c.st==='a'||c.st==='d'&&c.k>0))||(c.yoshi&&c.st==='d'&&c.k>0)});
+ var lim=jitsu?1:2,cnt=0,cut=0;
+ t.kids=t.kids.filter(function(c){if(c.yoshi&&c.st==='a'){cnt++;if(cnt>lim){cut++;return false}}return true});
+ var h=heirs(t);h.cut=cut;return h}
+var RT=[[1000,10,0],[3000,15,50],[5000,20,200],[10000,30,700],[20000,40,1700],[30000,45,2700],[60000,50,4200],[Infinity,55,7200]];
+function sokusan(yen){var man=yen/1e4;for(var i=0;i<RT.length;i++)if(man<=RT[i][0])return Math.max(0,yen*RT[i][1]/100-RT[i][2]*1e4);return 0}
+function calc(m){
+ var h=heirs(m),t=taxModel(m),n=t.list.length,kiso=(3000+600*n)*1e4,isan=m.isan*1e4,kz=Math.max(0,isan-kiso),zei=0;
+ if(kz>0){t.list.forEach(function(x){var a=Math.floor(kz*x.sh[0]/x.sh[1]/1000)*1000;zei+=sokusan(a)});zei=Math.floor(zei/100)*100}
+ return{h:h,t:t,n:n,kiso:kiso,isan:isan,kz:kz,zei:zei}}
+function yen(v){if(v>=1e8){var o=Math.floor(v/1e8),r=Math.round((v-o*1e8)/1e4);return o+'億'+(r?r.toLocaleString()+'万':'')+'円'}if(v>=1e4)return(Math.round(v/1e3)/10).toLocaleString()+'万円';return Math.round(v).toLocaleString()+'円'}
+var kids=[{st:'a',k:1,yoshi:false},{st:'a',k:1,yoshi:false}],sibs=[{st:'a',k:1,han:false}];
+var ST='<option value="a">健在</option><option value="d">先に亡くなった</option><option value="r">相続放棄</option>';
+function rowsKid(){$('kids').innerHTML=kids.map(function(c,i){return'<div class="p"><b>子'+ABC[i]+'</b><select data-t="kid" data-i="'+i+'" data-f="st">'+ST.replace('value="'+c.st+'"','value="'+c.st+'" selected')+'</select><span class="'+(c.st==='d'?'':'hide')+'">その子（孫） <input class="k" data-t="kid" data-i="'+i+'" data-f="k" inputmode="numeric" value="'+c.k+'"> 人</span><label class="ck"><input type="checkbox" data-t="kid" data-i="'+i+'" data-f="yoshi"'+(c.yoshi?' checked':'')+'>養子</label><button class="x" data-t="kid" data-i="'+i+'" data-f="del">消す</button></div>'}).join('')||'<p class="note">子どもはいない（「＋子どもを足す」で追加）</p>'}
+function rowsSib(){$('sibs').innerHTML=sibs.map(function(s,i){return'<div class="p"><b>兄弟姉妹'+ABC[i]+'</b><select data-t="sib" data-i="'+i+'" data-f="st">'+ST.replace('value="'+s.st+'"','value="'+s.st+'" selected')+'</select><span class="'+(s.st==='d'?'':'hide')+'">その子（甥・姪） <input class="k" data-t="sib" data-i="'+i+'" data-f="k" inputmode="numeric" value="'+s.k+'"> 人</span><label class="ck"><input type="checkbox" data-t="sib" data-i="'+i+'" data-f="han"'+(s.han?' checked':'')+'>父母の一方だけ同じ</label><button class="x" data-t="sib" data-i="'+i+'" data-f="del">消す</button></div>'}).join('')||'<p class="note">兄弟姉妹はいない（「＋兄弟姉妹を足す」で追加）</p>'}
+function model(){return{sp:$('sp').value,kids:kids,sibs:sibs,fa:$('fa').value,mo:$('mo').value,gp:Math.min(4,Math.floor(num($('gp').value))),isan:num($('isan').value)}}
+var last=null;
+function draw(){
+ var m=model(),o=calc(m),h=o.h;last=o;
+ var lab={0:'',1:'（子・孫）',2:'（親・祖父母）',3:'（兄弟姉妹・甥姪）'};
+ $('oWho').textContent=h.list.length?(h.sp?'配偶者':'')+(h.sp&&h.rank?'と':'')+(h.rank===1?'子':h.rank===2?'親':h.rank===3?'兄弟姉妹':'')+(h.rank?'':'だけ'):'いない';
+ $('oTbl').innerHTML=h.list.map(function(x){return'<tr><td>'+x.name+'</td><td class="r">'+fs(x.sh)+'</td><td class="r">'+(o.isan?yen(o.isan*x.sh[0]/x.sh[1]):'-')+'</td><td class="r">'+(x.iryu[0]?fs(x.iryu)+(o.isan?'<br><small>'+yen(o.isan*x.iryu[0]/x.iryu[1])+'</small>':''):'なし')+'</td></tr>'}).join('')||'<tr><td colspan="4">相続人がいません。特別縁故者への分与や、最後は国のものになります（民法958条の2・959条）。</td></tr>';
+ var w=[];
+ if(h.rank===3)w.push('兄弟姉妹・甥姪には遺留分がありません。相続税は2割加算になります。');
+ if(m.kids.length&&m.kids.every(function(c){return c.st==='r'||c.st==='d'&&!c.k})&&m.kids.some(function(c){return c.st==='r'}))w.push('子が全員相続放棄（または代わりの孫がいない）ので、次の順位に移っています。');
+ if(o.t.cut)w.push('養子のうち'+o.t.cut+'人は、相続税の基礎控除の人数に数えません（実子がいれば1人・いなければ2人まで）。');
+ $('oWarn').innerHTML=w.join('<br>');
+ $('oKiso').textContent=yen(o.kiso);$('oNin').textContent=o.n+'人';
+ $('oKazei').textContent=o.isan?(o.kz?yen(o.kz):'0円（基礎控除以内）'):'-';
+ $('oZei').textContent=o.isan?yen(o.zei):'-';
+ $('oZeiNote').textContent=o.isan?(o.kz?'法定相続分どおりに分けたと仮定した相続税の総額（配偶者の税額軽減・各種控除・2割加算の前）。':'遺産が基礎控除以内なら相続税はかからず、申告もふつう要りません（小規模宅地の特例などを使う場合は申告が要ります）。'):''}
+document.addEventListener('input',onc);document.addEventListener('change',onc);
+function onc(e){var el=e.target,t=el.getAttribute('data-t');
+ if(t){var arr=t==='kid'?kids:sibs,i=+el.getAttribute('data-i'),f=el.getAttribute('data-f');
+  if(f==='st'){arr[i].st=el.value;if(e.type==='change'){t==='kid'?rowsKid():rowsSib()}}
+  else if(f==='k')arr[i].k=Math.min(20,Math.floor(num(el.value)));
+  else if(f==='yoshi'||f==='han')arr[i][f]=el.checked}
+ draw()}
+document.addEventListener('click',function(e){var el=e.target;if(el.getAttribute('data-f')==='del'){var t=el.getAttribute('data-t');(t==='kid'?kids:sibs).splice(+el.getAttribute('data-i'),1);t==='kid'?rowsKid():rowsSib();draw()}});
+$('addKid').addEventListener('click',function(){if(kids.length<20)kids.push({st:'a',k:1,yoshi:false});rowsKid();draw()});
+$('addSib').addEventListener('click',function(){if(sibs.length<20)sibs.push({st:'a',k:1,han:false});rowsSib();draw()});
+$('copy').addEventListener('click',function(){if(!last)return;var t='法定相続分の目安\n'+last.h.list.map(function(x){return x.name+'：'+fs(x.sh)+(last.isan?'（'+yen(last.isan*x.sh[0]/x.sh[1])+'）':'')}).join('\n')+'\n相続税の基礎控除：'+yen(last.kiso)+'\nhttps://mirai-type-lab.github.io/souzoku/';try{navigator.clipboard.writeText(t);this.textContent='コピーしました'}catch(e){}});
+$('rTbl').innerHTML=RT.map(function(r,i){var lo=i?RT[i-1][0]:0;return'<tr><td>'+(r[0]===Infinity?yen(lo*1e4)+'超':yen(r[0]*1e4)+'以下')+'</td><td class="r">'+r[1]+'%</td><td class="r">'+(r[2]?yen(r[2]*1e4):'-')+'</td></tr>'}).join('');
+rowsKid();rowsSib();draw();
+window.__souzoku={calc:calc,heirs:heirs};
+</script>
+</body>
+</html>
