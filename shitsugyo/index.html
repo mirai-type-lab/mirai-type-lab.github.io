@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>失業保険の計算｜基本手当日額・もらえる日数・合計いくら（令和8年8月〜の額）</title>
+<meta name="description" content="辞める前6か月の月給・年齢・雇用保険の加入期間・辞めた理由を入れるだけで、失業保険（雇用保険の基本手当）の1日の額・28日ごとの額・もらえる日数・合計の目安を計算。自己都合の給付制限（1か月）・待期7日、上限額・下限額、月給ごとの早見表つき。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shitsugyo/">
+<meta property="og:title" content="失業保険の計算｜1日いくら・何日・合計いくら？">
+<meta property="og:description" content="月給・年齢・加入期間・辞めた理由から、失業保険（基本手当）の日額・給付日数・合計の目安を計算します。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shitsugyo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"失業保険の計算","url":"https://mirai-type-lab.github.io/shitsugyo/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"失業保険は1日いくらもらえる？","acceptedAnswer":{"@type":"Answer","text":"辞める前6か月の賃金（ボーナスを除く）÷180で出した賃金日額の50〜80%（60〜64歳は45〜80%）です。賃金が低いほど率が高くなります。令和8年8月1日からの1日の上限は、30歳未満7,450円・30〜44歳8,270円・45〜59歳9,110円・60〜64歳7,830円、下限は2,562円です。上限・下限は毎年8月1日に見直されます。"}},{"@type":"Question","name":"失業保険は何日もらえる？","acceptedAnswer":{"@type":"Answer","text":"自己都合や定年で辞めた場合は、雇用保険に入っていた期間が10年未満で90日、10年以上20年未満で120日、20年以上で150日です。倒産・解雇など会社都合の場合は年齢と加入期間により90〜330日です。"}},{"@type":"Question","name":"自己都合で辞めるといつからもらえる？","acceptedAnswer":{"@type":"Answer","text":"ハローワークで申し込んだ日から7日間の待期のあと、さらに1か月の給付制限があります（2025年4月から。5年間に3回以上自己都合で辞めた場合は3か月）。会社都合なら給付制限はありません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.g .u{display:flex;gap:4px;align-items:center}
+.g .u em{font-style:normal;font-size:12px;color:#666;white-space:nowrap}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+input.n{text-align:right}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+table.h td small{color:#888;font-size:11px}
+table.h tr.t td{font-weight:700;border-top:2px solid #222}
+.tip{font-size:13px;margin:4px 0 0 1.2em}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;font-size:14px;padding:8px;border:1px solid #3b5bdb;border-radius:6px;background:#fff;color:#3b5bdb;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+.hide{display:none}
+.tabs2{display:flex;gap:6px;margin-bottom:10px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<body>
+<div class="wrap">
+<h1>失業保険の計算</h1>
+<p class="sub">雇用保険の基本手当｜1日いくら・何日・合計いくら｜令和8年8月1日からの上限・下限｜入力は送信しません</p>
+
+<div class="card">
+<div class="g">
+<span>辞める前6か月の月給の平均<small>残業代・通勤手当を含む額面（ボーナスは含めない）</small></span><span class="u"><input class="n" id="gek" inputmode="numeric" value="300000"><em>円</em></span>
+<span>辞めた日の年齢</span><span class="u"><input class="n" id="age" inputmode="numeric" value="35"><em>歳</em></span>
+<span>雇用保険に入っていた期間<small>前の会社の分も、あいだが1年以内で失業保険をもらっていなければ通算</small></span><span><select id="ki"><option value="0">1年未満</option><option value="1">1年以上5年未満</option><option value="5" selected>5年以上10年未満</option><option value="10">10年以上20年未満</option><option value="20">20年以上</option></select></span>
+<span>辞めた理由</span><span><select id="riyu"><option value="j">自己都合・定年・契約満了など</option><option value="t">会社都合（倒産・解雇など）・正当な理由のある自己都合</option><option value="k">障害があるなど就職が難しい人</option></select></span>
+<span>5年間に自己都合で辞めたのが3回目以上<small>自己都合のときだけ</small></span><span><label><input type="checkbox" id="kai3"> はい（給付制限3か月）</label></span>
+<span>ハローワークで申し込む日<small>辞めた後、離職票を持って行く日</small></span><span><input type="date" id="mo"></span>
+</div>
+</div>
+
+<div class="card" style="margin-top:12px">
+<p class="big">合計（目安）<br><b id="tot">-</b> 円</p>
+<div class="res">
+<div>1日の額<br>（基本手当日額）<b id="nd">-</b></div>
+<div>もらえる日数<br>（所定給付日数）<b id="ns">-</b></div>
+<div>4週間（28日）<br>ごとの額<b id="n28">-</b></div>
+</div>
+<div style="overflow-x:auto"><table class="h" id="tbl"></table></div>
+<p style="margin-top:10px"><button class="c" id="copy">結果をコピー</button> <span id="copied" class="note"></span></p>
+</div>
+
+<h2>月給ごとの早見表（1日の額）</h2>
+<div class="card">
+<p class="note" id="hn"></p>
+<div style="overflow-x:auto"><table class="h" id="haya"></table></div>
+</div>
+
+<h2>もらえる日数の表（所定給付日数）</h2>
+<div class="card">
+<div style="overflow-x:auto"><table class="h" id="nis"></table></div>
+<p class="note">自己都合・定年・契約満了などは年齢にかかわらず、1年以上10年未満90日・10年以上20年未満120日・20年以上150日（1年未満は原則もらえません）。就職が難しい人は1年未満150日、1年以上は45歳未満300日・45〜64歳360日。</p>
+</div>
+
+<h2>計算のしかた</h2>
+<div class="card">
+<p class="tip">・<b>賃金日額</b>＝辞める前の6か月の賃金（ボーナスを除く）の合計÷180。年齢ごとに上限があり、下限は3,203円です（令和8年8月1日から）。</p>
+<p class="tip">・<b>基本手当日額</b>＝賃金日額×給付率。賃金日額が5,480円未満は80%、5,480円〜13,490円は80%から50%へ少しずつ下がり、それより上は50%。60〜64歳は12,120円までで80%→45%、それより上は45%。1円未満は切り捨て。</p>
+<p class="tip">・<b>1日の上限</b>：30歳未満7,450円・30〜44歳8,270円・45〜59歳9,110円・60〜64歳7,830円。<b>下限</b>：2,562円。上限・下限・区切りの額は<b>毎年8月1日</b>に見直されます。このページは今日の日付で使う額を自動で選びます。</p>
+<p class="tip">・<b>いつから</b>：申し込んだ日から7日間は待期（出ません）。自己都合はさらに1か月（5年間に3回目以上は3か月）の給付制限。そのあと4週間に1回の認定日ごとに、28日分ずつ振り込まれます。</p>
+<p class="tip">・65歳以上で辞めた人は基本手当ではなく<b>高年齢求職者給付金</b>（一時金、加入1年未満30日分・1年以上50日分）になります。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="card faq">
+<dt>手取りと比べるとどれくらい？</dt>
+<dd>失業保険（基本手当）は非課税です。ただし国民健康保険・国民年金（または任意継続）・住民税は自分で払うので、その分は別に考えておきましょう。</dd>
+<dt>自己都合でも給付制限がなくなる場合は？</dt>
+<dd>2025年4月から、辞める前1年以内や辞めた後に、雇用保険の教育訓練給付の対象講座などを受けると給付制限がなくなります。体調・介護・通勤できなくなった引っ越しなど正当な理由のある自己都合は、給付制限がなく、日数も会社都合と同じになることがあります（ハローワークが判断）。</dd>
+<dt>早く就職したらどうなる？</dt>
+<dd>もらえる日数が3分の1以上残っていれば再就職手当が出ます（残り3分の2以上なら残りの日数×基本手当日額の70%、3分の1以上なら60%。こちらにも別の上限があります）。</dd>
+<dt>受け取れる期間は？</dt>
+<dd>原則、辞めた日の翌日から1年以内です。この期間を過ぎると、日数が残っていても受け取れません。早めに申し込みましょう。病気・出産・育児などですぐ働けないときは延長の申請ができます。</dd>
+<dt>パート・アルバイトでももらえる？</dt>
+<dd>雇用保険に入っていて、辞める前2年間に賃金が出た日が11日以上（または80時間以上）ある月が12か月以上あればもらえます（会社都合などは1年間に6か月以上）。</dd>
+<dt>入れた数字は送られますか？</dt>
+<dd>送りません。計算はこのページの中だけで行い、保存もしません。</dd>
+</dl>
+<p class="note">金額は目安です。実際は6か月の賃金の合計・離職理由の判定・認定日の日数などで変わります。上限・下限・給付率の区切りは毎年8月1日に変わり、このページの額は厚生労働省「雇用保険の基本手当日額の変更」（令和8年7月31日発表、8月1日から）で確かめたものです。正確な額はハローワークに確かめてください。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=shitsugyo&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金の税金・手取り計算</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=shitsugyo&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/yukyu/?utm_source=shitsugyo&amp;utm_medium=site&amp;utm_campaign=yukyu">有給休暇の日数計算</a><a href="https://mirai-type-lab.github.io/teate/?utm_source=shitsugyo&amp;utm_medium=site&amp;utm_campaign=teate">傷病手当金・出産手当金の計算</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=shitsugyo&amp;utm_medium=site&amp;utm_campaign=nenkin">年金の繰上げ・繰下げ計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+// 毎年8月1日に見直し。新しい額が出たら先頭に足す。
+// [開始日, 賃金日額の下限, 80%の上の区切り, 50%への区切り, 60-64歳の45%への区切り, 賃金日額の上限{<30,30-44,45-59,60-64}, 日額の上限{同}]
+var P=[{from:'2026-08-01',low:3203,b1:5480,b2:13490,b60:12120,wcap:[14900,16540,18220,17400],ycap:[7450,8270,9110,7830],ymin:2562}];
+function para(d){var s=iso(d);for(var i=0;i<P.length;i++)if(s>=P[i].from)return P[i];return P[P.length-1]}
+function num(v){v=String(v).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[^0-9.]/g,'');return parseFloat(v)||0}
+function yen(n){return Math.round(n).toLocaleString('ja-JP')}
+function pd(s){if(!s)return null;var a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function fmt(d){return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}
+function add(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function addM(d,m){var y=d.getFullYear(),mo=d.getMonth()+m,day=d.getDate(),last=new Date(y,mo+1,0).getDate();return new Date(y,mo,Math.min(day,last))}
+function ag(a){return a<30?0:a<45?1:a<60?2:3}
+function nichigaku(g,a,p){var w=Math.floor(g*6/180),i=ag(a);w=Math.min(Math.max(w,p.low),p.wcap[i]);var y;
+  if(w<p.b1)y=0.8*w;
+  else if(i<3){y=w<=p.b2?0.8*w-0.3*((w-p.b1)/(p.b2-p.b1))*w:0.5*w}
+  else{y=w<=p.b60?Math.min(0.8*w-0.35*((w-p.b1)/(p.b60-p.b1))*w,0.05*w+p.b60*0.4):0.45*w}
+  y=Math.floor(y+1e-9);y=Math.min(Math.max(y,p.ymin),p.ycap[i]);return {w:w,y:y,r:y/w}}
+// 特定受給資格者：行=年齢帯、列=1年未満,1-5,5-10,10-20,20+
+var TK=[[90,90,120,180,null],[90,120,180,210,240],[90,150,180,240,270],[90,180,240,270,330],[90,150,180,210,240]];
+function nissu(r,a,k){var c=k==0?0:k==1?1:k==5?2:k==10?3:4;
+  if(r==='j')return c===0?0:c<=2?90:c===3?120:150;
+  if(r==='k')return c===0?150:(a<45?300:360);
+  var row=a<30?0:a<35?1:a<45?2:a<60?3:4;var v=TK[row][c];return v===null?TK[row][3]:v}
+function draw(){
+  var g=num($('gek').value),a=num($('age').value),k=+$('ki').value,r=$('riyu').value,mo=pd($('mo').value)||new Date();
+  var p=para(new Date()),h='';
+  if(a>=65){$('tbl').innerHTML='<tr><td class="warn">65歳以上で辞めた人は基本手当ではなく高年齢求職者給付金（一時金）です。加入1年未満は30日分・1年以上は50日分が一度に出ます。</td></tr>';$('tot').textContent='-';$('nd').textContent='-';$('ns').textContent='-';$('n28').textContent='-';haya(p,g);return}
+  var n=nichigaku(g,a,p),d=nissu(r,a,k),tot=n.y*d;
+  h+='<tr><td>賃金日額<br><small>月給×6÷180（下限'+yen(p.low)+'円・この年齢の上限'+yen(p.wcap[ag(a)])+'円、'+p.from.replace(/-/g,'/')+'から）</small></td><td class="r">'+yen(n.w)+'円</td></tr>';
+  h+='<tr><td>給付率</td><td class="r">'+(n.r*100).toFixed(1)+'%</td></tr>';
+  h+='<tr><td>基本手当日額</td><td class="r">'+yen(n.y)+'円</td></tr>';
+  if(n.y>=p.ycap[ag(a)])h+='<tr><td colspan="2" class="warn">1日の上限（'+yen(p.ycap[ag(a)])+'円）で計算しています。</td></tr>';
+  if(d===0)h+='<tr><td colspan="2" class="warn">自己都合などで加入1年未満は、原則もらえません（2年間に12か月以上の加入が必要）。</td></tr>';
+  h+='<tr><td>もらえる日数</td><td class="r">'+d+'日</td></tr>';
+  var t1=add(mo,7),seigen=r==='j'?($('kai3').checked?3:1):0,st=seigen?addM(t1,seigen):t1;
+  h+='<tr><td>待期（7日）<small><br>'+fmt(mo)+'〜'+fmt(add(mo,6))+'</small></td><td class="r">出ません</td></tr>';
+  if(seigen)h+='<tr><td>給付制限（'+seigen+'か月）<small><br>'+fmt(t1)+'〜'+fmt(add(st,-1))+'</small></td><td class="r">出ません</td></tr>';
+  h+='<tr><td>支給の対象になる日<small><br>'+fmt(st)+'から'+d+'日（認定日ごとに28日分ずつ）</small></td><td class="r">'+yen(n.y*28)+'円/28日</td></tr>';
+  h+='<tr class="t"><td>合計</td><td class="r">'+yen(tot)+'円</td></tr>';
+  $('tbl').innerHTML=h;$('tot').textContent=yen(tot);$('nd').textContent=yen(n.y);$('ns').textContent=d+'日';$('n28').textContent=yen(n.y*28);
+  window.__last={y:n.y,d:d,tot:tot};haya(p,g);
+  if(!window.__sent){window.__sent=1;try{gtag('event','shitsugyo_calc',{riyu:r})}catch(e){}}
+}
+function haya(p,g){var t='<tr><th>月給</th><th class="r">〜29歳</th><th class="r">30〜44歳</th><th class="r">45〜59歳</th><th class="r">60〜64歳</th></tr>';
+  for(var m=150000;m<=600000;m+=25000){t+='<tr'+(Math.abs(m-g)<12500?' style="background:#fff3bf"':'')+'><td>'+yen(m)+'円</td>';[25,35,50,62].forEach(function(a){t+='<td class="r">'+yen(nichigaku(m,a,p).y)+'円</td>'});t+='</tr>'}
+  $('haya').innerHTML=t;$('hn').textContent='1日の額（基本手当日額）。28倍すると4週間ごとの振込額の目安です。'+p.from.replace(/-/g,'/')+'からの額で計算しています。'}
+(function(){var t='<tr><th>会社都合など</th><th class="r">1年未満</th><th class="r">1〜5年</th><th class="r">5〜10年</th><th class="r">10〜20年</th><th class="r">20年以上</th></tr>',L=['30歳未満','30〜34歳','35〜44歳','45〜59歳','60〜64歳'];
+  TK.forEach(function(r,i){t+='<tr><td>'+L[i]+'</td>';r.forEach(function(v){t+='<td class="r">'+(v===null?'－':v+'日')+'</td>'});t+='</tr>'});$('nis').innerHTML=t})();
+$('mo').value=iso(new Date());
+['gek','age','ki','riyu','kai3','mo'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+$('copy').addEventListener('click',function(){var x=window.__last;if(!x)return;var s='失業保険（目安）：1日 '+yen(x.y)+'円×'+x.d+'日＝合計 '+yen(x.tot)+'円\nhttps://mirai-type-lab.github.io/shitsugyo/';try{navigator.clipboard.writeText(s).then(function(){$('copied').textContent='コピーしました'})}catch(e){}});
+draw();
+window.__shitsugyo={nichigaku:nichigaku,nissu:nissu,para:para};
+</script>
+</body>
+</html>
