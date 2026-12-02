@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>退職金の税金・手取り計算｜退職所得控除・所得税・住民税を勤続年数から</title>
+<meta name="description" content="退職金の額と勤続年数（入社日・退職日からも可）を入れるだけで、退職所得控除額・退職所得・所得税（復興税込み）・住民税・手取りを計算。役員等・勤続5年以下の短期退職手当等・障害者退職・申告書を出さないとき（20.42％）にも対応。勤続年数ごとの早見表つき。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/taishoku/">
+<meta property="og:title" content="退職金の税金・手取り計算｜退職所得控除から">
+<meta property="og:description" content="退職金と勤続年数から、退職所得控除・所得税・住民税・手取りを計算。早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/taishoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "退職金の税金・手取り計算", "url": "https://mirai-type-lab.github.io/taishoku/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "退職所得控除額はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "勤続年数20年以下は40万円×勤続年数（80万円未満なら80万円）、20年を超えると800万円＋70万円×（勤続年数−20年）です。1年未満の端数は1年に切り上げます。障害者になったことが直接の原因で退職した場合は100万円を足します。"}}, {"@type": "Question", "name": "退職金の所得税はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "（退職金−退職所得控除額）×1/2 を退職所得（1,000円未満切り捨て）とし、所得税の速算表で税額を出して、復興特別所得税として2.1％を足します。勤続5年以下の役員等は1/2をかけず、勤続5年以下の役員等以外の人は、控除後300万円を超えた部分に1/2をかけません。"}}, {"@type": "Question", "name": "住民税はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "退職所得×10％（市町村民税6％・道府県民税4％、それぞれ100円未満切り捨て）が、退職金から差し引かれるのがふつうです。"}}, {"@type": "Question", "name": "「退職所得の受給に関する申告書」を出さないと？", "acceptedAnswer": {"@type": "Answer", "text": "出さないと、退職金の額に一律20.42％の所得税が源泉徴収されます。払いすぎた分は確定申告で戻ります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.g .u{display:flex;gap:4px;align-items:center}
+.g .u em{font-style:normal;font-size:12px;color:#666;white-space:nowrap}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+input.n{text-align:right}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer}
+.big{text-align:center;margin:6px 0}
+.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+table.h td small{color:#888;font-size:11px}
+table.h tr.t td{font-weight:700;border-top:2px solid #222}
+.tip{font-size:13px;margin:4px 0 0 1.2em}
+.warn{font-size:13px;color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+#mY,#mD{margin-top:6px}
+.g{grid-template-columns:1fr 170px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>退職金の税金・手取り計算</h1>
+<p class="sub">退職金と勤続年数から、退職所得控除・所得税・住民税・手取りを（目安）</p>
+
+<div class="card">
+<div class="g">
+<span>退職金の額（額面）</span><div class="u"><input class="n" id="pay" inputmode="numeric" value="20000000"><em>円</em></div>
+<span>勤続年数の入れ方</span><select id="mode"><option value="y">年数で入れる</option><option value="d">入社日・退職日で入れる</option></select>
+</div>
+<div class="g" id="mY">
+<span>勤続年数<small>1年未満の端数は1年に切り上げ</small></span><div class="u"><input class="n" id="yrs" inputmode="numeric" value="30"><em>年</em><input class="n" id="mon" inputmode="numeric" value="0"><em>か月</em></div>
+</div>
+<div class="g hide" id="mD">
+<span>入社日</span><input type="date" id="d1" value="1996-04-01">
+<span>退職日</span><input type="date" id="d2">
+</div>
+<div class="g">
+<span>立場<small>役員等＝取締役・執行役・監査役、議員、公務員</small></span><select id="kind"><option value="n">会社員など（役員等以外）</option><option value="y">役員等</option></select>
+<span>障害者になったことが直接の原因の退職</span><select id="sho"><option value="0">いいえ</option><option value="1">はい（控除＋100万円）</option></select>
+<span>「退職所得の受給に関する申告書」</span><select id="shin"><option value="1">会社に出す（ふつう）</option><option value="0">出さない（20.42％）</option></select>
+</div>
+</div>
+
+<div class="card" style="margin-top:12px">
+<div class="big">手取りの目安<br><b id="oNet">-</b></div>
+<div class="res">
+<div>退職所得控除額<b id="oKoj">-</b></div>
+<div>退職所得<b id="oSho">-</b></div>
+<div>所得税（復興税込み）<b id="oTax">-</b></div>
+<div>住民税<b id="oJu">-</b></div>
+</div>
+<p class="warn" id="oWarn"></p>
+<table class="h"><tbody id="oTbl"></tbody></table>
+<p style="text-align:right;margin-top:8px"><button class="c" id="copy">結果をコピー</button></p>
+</div>
+
+<h2>勤続年数ごとの早見表（退職金 <span id="hPay"></span>・会社員）</h2>
+<div class="card"><table class="h"><thead><tr><th>勤続</th><th class="r">控除額</th><th class="r">税金の合計</th><th class="r">手取り</th></tr></thead><tbody id="hTbl"></tbody></table>
+<p class="note">「税金の合計」は所得税（復興税込み）＋住民税。退職金が控除額以下なら税金は0円です。</p></div>
+
+<h2>計算のしかた</h2>
+<div class="card" style="font-size:13px">
+<p>① 退職所得控除額：勤続20年以下は 40万円×年数（最低80万円）、20年超は 800万円＋70万円×（年数−20）。障害者退職は＋100万円。</p>
+<p>② 退職所得：（退職金−控除額）×1/2、1,000円未満切り捨て。<br>・役員等で勤続5年以下（特定役員退職手当等）は1/2なし。<br>・役員等以外で勤続5年以下（短期退職手当等）は、控除後300万円までは1/2、超えた分は1/2なし。</p>
+<p>③ 所得税：速算表（5％〜45％）で計算し、2.1％の復興特別所得税を足す（1円未満切り捨て）。</p>
+<p>④ 住民税：退職所得×6％（市町村）＋×4％（道府県）、それぞれ100円未満切り捨て。</p>
+<table class="h"><thead><tr><th>退職所得</th><th class="r">税率</th><th class="r">控除額</th></tr></thead><tbody id="sokusan"></tbody></table>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>退職所得控除額はいくら？</dt><dd>勤続年数20年以下は40万円×勤続年数（80万円未満なら80万円）、20年を超えると800万円＋70万円×（勤続年数−20年）です。1年未満の端数は1年に切り上げます。障害者になったことが直接の原因で退職した場合は100万円を足します。</dd><dt>退職金の所得税はどう計算する？</dt><dd>（退職金−退職所得控除額）×1/2 を退職所得（1,000円未満切り捨て）とし、所得税の速算表で税額を出して、復興特別所得税として2.1％を足します。勤続5年以下の役員等は1/2をかけず、勤続5年以下の役員等以外の人は、控除後300万円を超えた部分に1/2をかけません。</dd><dt>住民税はいくら？</dt><dd>退職所得×10％（市町村民税6％・道府県民税4％、それぞれ100円未満切り捨て）が、退職金から差し引かれるのがふつうです。</dd><dt>「退職所得の受給に関する申告書」を出さないと？</dt><dd>出さないと、退職金の額に一律20.42％の所得税が源泉徴収されます。払いすぎた分は確定申告で戻ります。</dd>
+<dt>この計算に入らないこと</dt><dd>同じ年にほかの退職金をもらった場合、前年以前4年（iDeCoなどの一時金は9年）以内に退職金をもらっていて勤続期間が重なる場合は、控除額の調整があります。会社の源泉徴収票・税務署・税理士で確かめてください。</dd>
+</dl>
+<p class="note">出どころ：所得税法30条・別表第六、国税庁タックスアンサー No.1420・No.2732、地方税法（分離課税の退職所得）。入力はこのページの中だけで扱い、送信しません。税金の目安で、確定した金額ではありません。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/tedori/?utm_source=taishoku&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/gensen/?utm_source=taishoku&amp;utm_medium=site&amp;utm_campaign=gensen">源泉徴収税額計算</a><a href="https://mirai-type-lab.github.io/yukyu/?utm_source=taishoku&amp;utm_medium=site&amp;utm_campaign=yukyu">有給休暇の日数計算</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=taishoku&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/souzoku/?utm_source=taishoku&amp;utm_medium=site&amp;utm_campaign=souzoku">法定相続分の計算</a><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=taishoku&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a><a href="https://mirai-type-lab.github.io/?utm_source=taishoku&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},KEY='taishoku1';
+var SK=[[1950000,.05,0],[3300000,.10,97500],[6950000,.20,427500],[9000000,.23,636000],[18000000,.33,1536000],[40000000,.40,2796000],[Infinity,.45,4796000]];
+function num(s){s=String(s||'').replace(/[,，円\s]/g,'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)});var n=parseFloat(s);return isFinite(n)?n:0}
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
+function man(n){return n%10000===0?(n/10000).toLocaleString('ja-JP')+'万円':yen(n)}
+function kojo(y,sho){var k=y<=20?Math.max(400000*y,800000):8000000+700000*(y-20);return k+(sho?1000000:0)}
+function calc(pay,y,yaku,sho,shin){
+ var k=kojo(y,sho),base=Math.max(pay-k,0),s;
+ if(y<=5&&yaku)s=base;else if(y<=5&&!yaku)s=base<=3000000?base/2:1500000+(base-3000000);else s=base/2;
+ s=Math.floor(s/1000)*1000;
+ var t=0;for(var i=0;i<SK.length;i++)if(s<SK[i][0]){t=s*SK[i][1]-SK[i][2];break}
+ t=Math.floor(Math.max(t,0)*1.021);
+ var tNo=Math.floor(pay*0.2042);
+ var ju=Math.floor(s*.06/100)*100+Math.floor(s*.04/100)*100;
+ var it=shin?t:tNo;
+ return {k:k,s:s,t:it,tTrue:t,ju:ju,net:pay-it-ju,type:y<=5?(yaku?'特定役員退職手当等（1/2なし）':(base>3000000?'短期退職手当等（300万円超の部分は1/2なし）':'短期退職手当等（300万円以下なので1/2あり）')):'一般の退職手当等（1/2あり）'}}
+function years(){if($('mode').value==='y'){var y=Math.floor(num($('yrs').value)),m=Math.floor(num($('mon').value));return Math.max(1,y+(m>0?1:0))}
+ var a=new Date($('d1').value+'T00:00:00'),b=new Date($('d2').value+'T00:00:00');if(isNaN(a)||isNaN(b)||b<a)return 1;
+ b.setDate(b.getDate()+1);var y=0;while(true){var e=new Date(a);e.setFullYear(a.getFullYear()+y+1);if(e<=b)y++;else break}
+ var e2=new Date(a);e2.setFullYear(a.getFullYear()+y);return Math.max(1,y+(e2<b?1:0))}
+function draw(){
+ var pay=num($('pay').value),y=years(),yaku=$('kind').value==='y',sho=$('sho').value==='1',shin=$('shin').value==='1';
+ var r=calc(pay,y,yaku,sho,shin);
+ $('oNet').textContent=yen(r.net);$('oKoj').textContent=yen(r.k);$('oSho').textContent=yen(r.s);$('oTax').textContent=yen(r.t);$('oJu').textContent=yen(r.ju);
+ var w=[];if(!shin)w.push('申告書を出さないので所得税は退職金×20.42％。正しい税額は '+yen(r.tTrue)+'、差額 '+yen(r.t-r.tTrue)+' は確定申告で戻ります。');
+ $('oWarn').textContent=w.join(' ');
+ $('oTbl').innerHTML=[['勤続年数（計算に使う）',y+'年'],['区分',r.type],['退職金',yen(pay)],['退職所得控除額',yen(r.k)],['退職所得',yen(r.s)],['所得税＋復興特別所得税',yen(r.t)],['住民税',yen(r.ju)],['手取り',yen(r.net)]].map(function(x,i){return'<tr'+(i===7?' class="t"':'')+'><td>'+x[0]+'</td><td class="r">'+x[1]+'</td></tr>'}).join('');
+ $('hPay').textContent=man(pay);
+ var h='';[3,5,10,15,20,25,30,35,38,40,42,45].forEach(function(n){var q=calc(pay,n,false,false,true);h+='<tr><td>'+n+'年</td><td class="r">'+yen(q.k)+'</td><td class="r">'+yen(q.t+q.ju)+'</td><td class="r">'+yen(q.net)+'</td></tr>'});$('hTbl').innerHTML=h;
+ window.__last={r:r,pay:pay,y:y};
+ try{var s={};['pay','mode','yrs','mon','d1','d2','kind','sho','shin'].forEach(function(i){s[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+$('sokusan').innerHTML=SK.map(function(x,i){var lo=i?SK[i-1][0]:1000;return'<tr><td>'+lo.toLocaleString()+'円'+(x[0]===Infinity?'以上':'〜'+(x[0]-1000).toLocaleString()+'円')+'</td><td class="r">'+Math.round(x[1]*100)+'％</td><td class="r">'+x[2].toLocaleString()+'円</td></tr>'}).join('');
+(function(){var t=new Date();$('d2').value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')})();
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)Object.keys(s).forEach(function(i){if($(i)&&s[i]!=null&&s[i]!=='')$(i).value=s[i]})}catch(e){}
+function mode(){$('mY').className='g'+($('mode').value==='y'?'':' hide');$('mD').className='g'+($('mode').value==='d'?'':' hide');draw()}
+['pay','yrs','mon','d1','d2','kind','sho','shin'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});$('mode').addEventListener('change',mode);
+$('copy').addEventListener('click',function(){var o=window.__last;if(!o)return;var r=o.r;var t='退職金 '+yen(o.pay)+'（勤続'+o.y+'年）の手取りの目安 '+yen(r.net)+'\n控除 '+yen(r.k)+'／退職所得 '+yen(r.s)+'／所得税 '+yen(r.t)+'／住民税 '+yen(r.ju)+'\nhttps://mirai-type-lab.github.io/taishoku/';try{navigator.clipboard.writeText(t);this.textContent='コピーしました'}catch(e){}});
+mode();
+window.__taishoku={calc:calc,years:years};
+</script>
+</body>
+</html>
