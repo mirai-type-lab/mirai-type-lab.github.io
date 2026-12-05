@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>湿度・露点・不快指数の計算｜絶対湿度・結露・体感温度・暖房後の湿度</title>
+<meta name="description" content="気温と湿度から露点温度・絶対湿度（g/m³）・不快指数・体感温度を計算。部屋を暖めたり冷やしたりしたあとの湿度、窓や壁が結露しやすいか、加湿器で足す水の量の目安、露点の早見表も。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shitsudo/">
+<meta property="og:title" content="湿度・露点・不快指数の計算">
+<meta property="og:description" content="気温と湿度を入れるだけで露点・絶対湿度・不快指数・結露しやすさがわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shitsudo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "湿度・露点・不快指数の計算", "url": "https://mirai-type-lab.github.io/shitsudo/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "露点温度とは？", "acceptedAnswer": {"@type": "Answer", "text": "空気を冷やしていったとき、ふくまれている水蒸気が水になり始める温度です。窓ガラスや壁の表面の温度がこれより低いと、そこに結露ができやすくなります。"}}, {"@type": "Question", "name": "不快指数の計算式は？", "acceptedAnswer": {"@type": "Answer", "text": "不快指数＝0.81×気温＋0.01×湿度×（0.99×気温−14.3）＋46.3 です。75をこえるとやや暑く、80をこえると多くの人が暑くて汗が出ると感じるといわれます（感じ方には個人差があります）。"}}, {"@type": "Question", "name": "暖房をつけると湿度が下がるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "空気中の水蒸気の量は同じでも、温度が上がると空気がふくめる水蒸気の上限（飽和水蒸気量）が増えるため、割合である相対湿度が下がります。このページの「温度を変えたら」で計算できます。"}}, {"@type": "Question", "name": "絶対湿度と相対湿度のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "絶対湿度は空気1m³にふくまれる水蒸気の重さ（g）、相対湿度はその温度でふくめる上限に対する割合（％）です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>湿度・露点・不快指数の計算</h1>
+<p class="sub">気温と湿度を入れるだけ・絶対湿度・結露・暖房/冷房のあとの湿度</p>
+<h2>1. 気温と湿度から計算</h2>
+<div class="card">
+<div class="g"><span>気温（℃）</span><input id="t" type="number" step="0.1" value="20" inputmode="decimal">
+<span>相対湿度（％）</span><input id="rh" type="number" step="1" min="1" max="100" value="50" inputmode="decimal">
+<span>風の速さ（m/秒）<small>体感温度に使う・室内は0</small></span><input id="v" type="number" step="0.5" min="0" value="0" inputmode="decimal"></div>
+<div class="res">
+<div>露点温度<b id="o_td">-</b></div>
+<div>絶対湿度<b id="o_ah">-</b></div>
+<div>不快指数<b id="o_di">-</b><span id="o_dik"></span></div>
+<div>体感温度（目安）<b id="o_tf">-</b></div>
+<div>飽和水蒸気量<b id="o_sat">-</b></div>
+<div>水蒸気圧<b id="o_e">-</b></div>
+</div>
+<p class="warn hide" id="err">気温は−40〜60℃、湿度は1〜100％で入れてください。</p>
+<p class="note">露点・飽和水蒸気量はテテンの式（水の上）で計算した目安です。体感温度はミスナールの式で、日なたや服装は入りません。</p>
+</div>
+<h2>2. 温度を変えたら湿度はいくつ？（暖房・冷房・外の空気）</h2>
+<div class="card">
+<div class="g"><span>変えたあとの温度（℃）<small>上の空気をそのまま温める／冷やす</small></span><input id="t2" type="number" step="0.1" value="24" inputmode="decimal"></div>
+<div class="big"><small>そのときの相対湿度</small><b id="o_rh2">-</b></div>
+<p class="note" id="o_rh2n"></p>
+</div>
+<h2>3. 窓・壁は結露しやすい？</h2>
+<div class="card">
+<div class="g"><span>窓や壁の表面の温度（℃）<small>放射温度計などで測った値</small></span><input id="ts" type="number" step="0.1" value="10" inputmode="decimal"></div>
+<div class="big"><small>判定</small><b id="o_ket" style="font-size:22px">-</b></div>
+<p class="note" id="o_ketn"></p>
+</div>
+<h2>4. 加湿で足す水の量の目安</h2>
+<div class="card">
+<div class="g"><span>部屋の広さ（畳）</span><input id="jo" type="number" step="0.5" min="1" value="8" inputmode="decimal">
+<span>天井の高さ（m）</span><input id="h" type="number" step="0.1" min="1" value="2.4" inputmode="decimal">
+<span>目標の湿度（％）</span><input id="rht" type="number" step="1" min="1" max="100" value="50" inputmode="decimal"></div>
+<div class="big"><small>今の気温のまま目標にするのに足りない水蒸気</small><b id="o_w">-</b></div>
+<p class="note">1畳＝1.62m²で計算。換気や壁・家具への吸いこみで実際はもっと多く要ります。部屋の空気を1回分だけ変えるのに要る量の目安です。</p>
+</div>
+<h2>5. 露点の早見表（℃）</h2>
+<div class="card scroll"><table class="h" id="tbl"></table>
+<p class="note">表面の温度がこの数字より低いと結露しやすくなります。</p></div>
+<h2>6. 不快指数の目安</h2>
+<div class="card"><table class="h"><thead><tr><th>不快指数</th><th>感じ方の目安</th></tr></thead><tbody>
+<tr><td>55未満</td><td>寒い</td></tr><tr><td>55〜60</td><td>肌寒い</td></tr><tr><td>60〜65</td><td>何も感じない</td></tr><tr><td>65〜70</td><td>快い</td></tr><tr><td>70〜75</td><td>暑くない</td></tr><tr><td>75〜80</td><td>やや暑い</td></tr><tr><td>80〜85</td><td>暑くて汗が出る</td></tr><tr><td>85以上</td><td>暑くてたまらない</td></tr>
+</tbody></table>
+<p class="note">感じ方には個人差があります。熱中症の警戒は不快指数ではなく、環境省の<a href="https://www.wbgt.env.go.jp/">熱中症予防情報サイト（暑さ指数）</a>で確かめてください。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>露点温度とは？</dt><dd>空気を冷やしていったとき、ふくまれている水蒸気が水になり始める温度です。窓ガラスや壁の表面の温度がこれより低いと、そこに結露ができやすくなります。</dd><dt>不快指数の計算式は？</dt><dd>不快指数＝0.81×気温＋0.01×湿度×（0.99×気温−14.3）＋46.3 です。75をこえるとやや暑く、80をこえると多くの人が暑くて汗が出ると感じるといわれます（感じ方には個人差があります）。</dd><dt>暖房をつけると湿度が下がるのはなぜ？</dt><dd>空気中の水蒸気の量は同じでも、温度が上がると空気がふくめる水蒸気の上限（飽和水蒸気量）が増えるため、割合である相対湿度が下がります。このページの「温度を変えたら」で計算できます。</dd><dt>絶対湿度と相対湿度のちがいは？</dt><dd>絶対湿度は空気1m³にふくまれる水蒸気の重さ（g）、相対湿度はその温度でふくめる上限に対する割合（％）です。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=shitsudo&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代の計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=shitsudo&amp;utm_medium=site&amp;utm_campaign=tani">単位変換</a><a href="https://mirai-type-lab.github.io/suimin/?utm_source=shitsudo&amp;utm_medium=site&amp;utm_campaign=suimin">睡眠の計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=shitsudo&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

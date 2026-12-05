@@ -141,6 +141,7 @@ https://mirai-type-lab.github.io/news/npa-sms/
 https://mirai-type-lab.github.io/news/shurijo/
 https://mirai-type-lab.github.io/anki/
 https://mirai-type-lab.github.io/bowling/
+https://mirai-type-lab.github.io/shitsudo/
 https://mirai-type-lab.github.io/counter/
 https://mirai-type-lab.github.io/furusato/
 https://mirai-type-lab.github.io/gamen/
