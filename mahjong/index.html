@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>麻雀の点数計算｜翻と符から子・親のロン/ツモの点数、符の計算、早見表</title>
+<meta name="description" content="麻雀の点数を翻と符を選ぶだけで計算。子・親のロンとツモ（だれがいくら払うか）、本場・リーチ棒込みの受け取り、満貫・跳満・倍満、切り上げ満貫の切りかえ。刻子・待ち・雀頭から符を数える計算と、子・親の点数早見表も。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/mahjong/">
+<meta property="og:title" content="麻雀の点数計算">
+<meta property="og:description" content="翻と符を選ぶだけで子・親のロン/ツモの点数。符の計算と早見表も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/mahjong/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "麻雀の点数計算", "url": "https://mirai-type-lab.github.io/mahjong/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "点数の計算のしかたは？", "acceptedAnswer": {"@type": "Answer", "text": "まず基本点＝符×2の（翻＋2）乗を出します。子のロンは基本点×4、親のロンは基本点×6を、100点未満を切り上げた点です。ツモは子が払う分が基本点×1、親が払う分が基本点×2（どちらも100点未満切り上げ）です。基本点が2000点をこえると満貫になります。"}}, {"@type": "Question", "name": "満貫・跳満・倍満は何点？", "acceptedAnswer": {"@type": "Answer", "text": "子は満貫8000・跳満12000・倍満16000・三倍満24000・役満32000点、親はその1.5倍で満貫12000・跳満18000・倍満24000・三倍満36000・役満48000点です。5翻は満貫、6〜7翻は跳満、8〜10翻は倍満、11〜12翻は三倍満、13翻以上は数え役満（ルールによって三倍満どまり）です。"}}, {"@type": "Question", "name": "符はどう数える？", "acceptedAnswer": {"@type": "Answer", "text": "土台の20符（副底）に、門前ロン10符、ツモ2符、待ち（嵌張・辺張・単騎）2符、役牌の雀頭2符、刻子・槓子の符を足して、10符未満を切り上げます。七対子は25符でかため、平和ツモは20符、平和ロンは30符です。鳴いて符が20符のままのとき（喰い平和の形）は30符にします。"}}, {"@type": "Question", "name": "切り上げ満貫とは？", "acceptedAnswer": {"@type": "Answer", "text": "4翻30符（子7700・親11600）と3翻60符を満貫として扱うルールです。お店や仲間内で決まっているので、このページでは選べるようにしています。"}}, {"@type": "Question", "name": "本場と供託は？", "acceptedAnswer": {"@type": "Answer", "text": "積み棒1本につき、ロンは300点、ツモは1人100点ずつ多く払います。場に出ているリーチ棒（1本1000点）は和了った人がもらいます。"}}, {"@type": "Question", "name": "入力は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "どこにも送りません。保存もしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.kid{border-top:1px dashed #e3e7ef;padding-top:8px;margin-top:8px}
+.kid:first-child{border-top:0;margin-top:0;padding-top:0}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center;margin-top:4px}
+.chk input{width:auto}
+@media(max-width:480px){.g{grid-template-columns:1fr 150px}}
+.pad3{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px}
+@media(max-width:480px){table.h{font-size:12px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>麻雀の点数計算</h1>
+<p class="sub">翻と符を選ぶだけ・子/親のロンとツモ・本場とリーチ棒・符の計算・早見表</p>
+<h2>1. 翻と符から点数</h2>
+<div class="card">
+<div class="tabs" id="oya"><button data-v="0" class="on">子</button><button data-v="1">親</button></div>
+<div class="g">
+<span>翻（ドラも足す）</span><select id="han"><option value="1" selected>1翻</option><option value="2">2翻</option><option value="3">3翻</option><option value="4">4翻</option><option value="5">5翻</option><option value="6">6翻</option><option value="7">7翻</option><option value="8">8翻</option><option value="9">9翻</option><option value="10">10翻</option><option value="11">11翻</option><option value="12">12翻</option><option value="13">13翻（数え役満）</option></select>
+<span>符<small>わからなければ下の2で数える</small></span><select id="fu"><option value="20">20符</option><option value="25">25符</option><option value="30" selected>30符</option><option value="40">40符</option><option value="50">50符</option><option value="60">60符</option><option value="70">70符</option><option value="80">80符</option><option value="90">90符</option><option value="100">100符</option><option value="110">110符</option></select>
+<span>本場（積み棒）</span><select id="hon"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
+<span>場のリーチ棒<small>自分の分も含む</small></span><select id="kyo"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
+</div>
+<label class="chk"><input type="checkbox" id="kiri">切り上げ満貫（4翻30符・3翻60符を満貫にする）</label>
+<label class="chk"><input type="checkbox" id="kazoe" checked>13翻以上を数え役満にする（はずすと三倍満）</label>
+<div class="big"><small id="oName">-</small><b id="oRon">-</b><small id="oRonD"></small></div>
+<div class="res">
+<div>ツモのとき<b id="oTsumo">-</b></div>
+<div>ツモの合計<b id="oTsumoT">-</b></div>
+<div>ロンでもらう（本場・リーチ棒込み）<b id="oRonG">-</b></div>
+<div>ツモでもらう（本場・リーチ棒込み）<b id="oTsumoG">-</b></div>
+</div>
+<p class="warn" id="oW"></p>
+<p class="note" id="oCalc"></p>
+</div>
+<h2>2. 符を数える</h2>
+<div class="card">
+<div class="tabs" id="agari"><button data-v="ron" class="on">ロン</button><button data-v="tsumo">ツモ</button></div>
+<label class="chk"><input type="checkbox" id="menzen" checked>門前（鳴いていない。暗槓はしていても門前）</label>
+<label class="chk"><input type="checkbox" id="chiitoi">七対子（25符でかため）</label>
+<div class="g" style="margin-top:8px">
+<span>待ち</span><select id="machi"><option value="0">両面・シャンポン（0符）</option><option value="2">嵌張・辺張・単騎（2符）</option></select>
+<span>雀頭（アタマ）</span><select id="atama"><option value="0">数牌・客風牌（0符）</option><option value="2">役牌：三元牌・場風・自風（2符）</option><option value="4">連風牌：場風かつ自風（4符）</option></select>
+<span>明刻（鳴いた刻子）・2〜8<small>1つ2符</small></span><select id="m2"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span>明刻・1/9/字牌<small>1つ4符</small></span><select id="m4"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span>暗刻・2〜8<small>1つ4符</small></span><select id="a4"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span>暗刻・1/9/字牌<small>1つ8符</small></span><select id="a8"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span>明槓・2〜8<small>1つ8符</small></span><select id="k8"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span>明槓・1/9/字牌<small>1つ16符</small></span><select id="k16"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span>暗槓・2〜8<small>1つ16符</small></span><select id="q16"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><span>暗槓・1/9/字牌<small>1つ32符</small></span><select id="q32"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+</div>
+<div class="big"><small>この手の符</small><b id="fOut">30符</b><small id="fD"></small></div>
+<button class="c" id="fUse">この符で上の1を計算</button>
+<p class="note">連風牌の雀頭は2符とするルールもあります。平和（ピンフ）は門前で、刻子なし・両面待ち・役牌でない雀頭の形です。この計算では、門前で足す符が何もないときを平和の形として数えます。</p>
+</div>
+<h2>3. 点数早見表</h2>
+<div class="card">
+<div class="tabs" id="tb"><button data-v="0" class="on">子</button><button data-v="1">親</button></div>
+<div style="overflow-x:auto"><table class="h" id="tbl"></table></div>
+<p class="note">上段がロン、下段がツモ（子は「子の払い/親の払い」、親は「1人の払い」）。「-」はその組み合わせが出ない所です。切り上げ満貫は1の切りかえに合わせます。</p>
+<table class="h" style="margin-top:12px"><thead><tr><th>名前</th><th>翻</th><th class="r">子</th><th class="r">親</th></tr></thead><tbody>
+<tr><td>満貫</td><td>5翻（または4翻40符以上・3翻70符以上）</td><td class="r">8,000</td><td class="r">12,000</td></tr>
+<tr><td>跳満</td><td>6〜7翻</td><td class="r">12,000</td><td class="r">18,000</td></tr>
+<tr><td>倍満</td><td>8〜10翻</td><td class="r">16,000</td><td class="r">24,000</td></tr>
+<tr><td>三倍満</td><td>11〜12翻</td><td class="r">24,000</td><td class="r">36,000</td></tr>
+<tr><td>役満</td><td>役満・数え役満（13翻〜）</td><td class="r">32,000</td><td class="r">48,000</td></tr>
+</tbody></table>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>点数の計算のしかたは？</dt><dd>まず基本点＝符×2の（翻＋2）乗を出します。子のロンは基本点×4、親のロンは基本点×6を、100点未満を切り上げた点です。ツモは子が払う分が基本点×1、親が払う分が基本点×2（どちらも100点未満切り上げ）です。基本点が2000点をこえると満貫になります。</dd><dt>満貫・跳満・倍満は何点？</dt><dd>子は満貫8000・跳満12000・倍満16000・三倍満24000・役満32000点、親はその1.5倍で満貫12000・跳満18000・倍満24000・三倍満36000・役満48000点です。5翻は満貫、6〜7翻は跳満、8〜10翻は倍満、11〜12翻は三倍満、13翻以上は数え役満（ルールによって三倍満どまり）です。</dd><dt>符はどう数える？</dt><dd>土台の20符（副底）に、門前ロン10符、ツモ2符、待ち（嵌張・辺張・単騎）2符、役牌の雀頭2符、刻子・槓子の符を足して、10符未満を切り上げます。七対子は25符でかため、平和ツモは20符、平和ロンは30符です。鳴いて符が20符のままのとき（喰い平和の形）は30符にします。</dd><dt>切り上げ満貫とは？</dt><dd>4翻30符（子7700・親11600）と3翻60符を満貫として扱うルールです。お店や仲間内で決まっているので、このページでは選べるようにしています。</dd><dt>本場と供託は？</dt><dd>積み棒1本につき、ロンは300点、ツモは1人100点ずつ多く払います。場に出ているリーチ棒（1本1000点）は和了った人がもらいます。</dd><dt>入力は保存される？</dt><dd>どこにも送りません。保存もしません。</dd></dl>
+<p class="note">ルールはお店や仲間内で少しずつちがいます（切り上げ満貫・連風牌の符・数え役満など）。はじめに決めたルールを優先してください。点数の計算のためのページで、お金を賭けることはすすめません。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/saikoro/?utm_source=mahjong&amp;utm_medium=site&amp;utm_campaign=saikoro">サイコロ</a><a href="https://mirai-type-lab.github.io/tokuten/?utm_source=mahjong&amp;utm_medium=site&amp;utm_campaign=tokuten">得点板（スコアボード）</a><a href="https://mirai-type-lab.github.io/bowling/?utm_source=mahjong&amp;utm_medium=site&amp;utm_campaign=bowling">ボウリングのスコア計算</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=mahjong&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率の計算</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=mahjong&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=mahjong&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
