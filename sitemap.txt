@@ -160,6 +160,7 @@ https://mirai-type-lab.github.io/souzoku/
 https://mirai-type-lab.github.io/suimin/
 https://mirai-type-lab.github.io/taisen/
 https://mirai-type-lab.github.io/taishoku/
+https://mirai-type-lab.github.io/taiya/
 https://mirai-type-lab.github.io/teate/
 https://mirai-type-lab.github.io/tedori/
 https://mirai-type-lab.github.io/tokuten/

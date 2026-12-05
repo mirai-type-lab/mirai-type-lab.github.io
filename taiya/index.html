@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>タイヤサイズ外径計算｜インチアップの外径差・速度計のずれ・候補サイズ</title>
+<meta name="description" content="205/55R16 のようなタイヤサイズから外径・側面の高さ・1回転の距離を計算。純正と新しいサイズを比べて外径差・速度計の表示と実際の速度・車高の変化、インチアップ/ダウンの外径が近い候補サイズを一覧。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/taiya/">
+<meta property="og:title" content="タイヤサイズ外径計算">
+<meta property="og:description" content="タイヤの外径・インチアップの外径差・速度計のずれ・候補サイズを計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/taiya/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "タイヤサイズ外径計算", "url": "https://mirai-type-lab.github.io/taiya/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "タイヤの外径はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "外径（mm）＝ホイールのインチ×25.4＋タイヤの幅×扁平率÷100×2 です。205/55R16 なら 16×25.4＋205×0.55×2＝406.4＋225.5＝631.9mm です。"}}, {"@type": "Question", "name": "「205/55R16 91V」の読み方は？", "acceptedAnswer": {"@type": "Answer", "text": "205がタイヤの幅（mm）、55が扁平率（側面の高さが幅の55%）、Rはラジアル構造、16がホイールの直径（インチ）、91はロードインデックス（1本で支えられる重さの目安）、Vは速度記号です。"}}, {"@type": "Question", "name": "インチアップで外径はどれくらいまで変えてよい？", "acceptedAnswer": {"@type": "Answer", "text": "一般に純正の外径に近いほど、速度計のずれや車体・フェンダーとの当たりが少なくなります。このページでは差が小さい順に候補を並べます。車検に通るか・車体に当たらないかは、車の取扱説明書やタイヤ店・整備工場で確かめてください。"}}, {"@type": "Question", "name": "外径が大きくなると速度計はどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "タイヤが1回転で進む距離が長くなるので、速度計の表示より実際の速度が速くなります。外径が2%大きければ、60km/h表示で実際は約61.2km/hです。小さくなると逆に表示より遅くなります。"}}, {"@type": "Question", "name": "ロードインデックスは下げてもよい？", "acceptedAnswer": {"@type": "Answer", "text": "サイズを変えるときは、純正と同じかそれ以上の負荷能力にするのが基本です。指数の表（荷重）はメーカー・規格（JATMA・XL規格など）によって空気圧で変わるので、タイヤ店で確かめてください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.kid{border-top:1px dashed #e3e7ef;padding-top:8px;margin-top:8px}
+.kid:first-child{border-top:0;margin-top:0;padding-top:0}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center;margin-top:4px}
+.chk input{width:auto}
+@media(max-width:480px){.g{grid-template-columns:1fr 150px}}
+.sheet{display:grid;grid-template-columns:repeat(9,1fr) 1.5fr;border:1px solid #333;border-radius:6px;overflow:hidden;margin-top:8px;font-variant-numeric:tabular-nums}
+.sheet>div{border-right:1px solid #333;text-align:center;min-width:0}
+.sheet>div:last-child{border-right:0}
+.sheet .fn{font-size:11px;background:#f3f6fb;border-bottom:1px solid #333}
+.sheet .rl{display:flex;justify-content:flex-end;font-size:13px;min-height:22px}
+.sheet .rl span{flex:0 0 auto;min-width:1.2em;border-left:1px solid #ccc;padding:0 2px}
+.sheet .tt{font-size:15px;font-weight:700;min-height:26px}
+.sheet .cur{background:#fff4e6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two label{font-size:12px;color:#666}
+.sz{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4px;align-items:center;font-size:14px}
+.up{color:#c92a2a}.dn{color:#1971c2}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>タイヤサイズ外径計算</h1>
+<p class="sub">外径・インチアップの外径差・速度計のずれ・近いサイズの候補</p>
+<h2>1. いまのタイヤ（純正）と新しいタイヤ</h2>
+<div class="card">
+<p class="note" style="margin-top:0">タイヤの側面の「205/55R16」の数字を選びます。下の欄に貼りつけても入ります。</p>
+<div class="g" style="margin-top:6px"><span>まとめて入力<small>例：205/55R16 91V</small></span><input id="t1" placeholder="205/55R16" inputmode="text"></div>
+<p style="font-size:13px;margin-top:10px"><b>いまのタイヤ</b></p><div class="sz"><select id="aw"></select><span>/</span><select id="aa"></select><span>R</span><select id="ar"></select></div>
+<p style="font-size:13px;margin-top:10px"><b>新しいタイヤ</b></p><div class="sz"><select id="bw"></select><span>/</span><select id="ba"></select><span>R</span><select id="br"></select></div>
+<div class="g" style="margin-top:6px"><span>まとめて入力（新しい方）</span><input id="t2" placeholder="215/45R17"></div>
+<div class="res" id="cmp"></div>
+<table class="h" id="spd"></table>
+<p class="warn" id="wn"></p>
+</div>
+<h2>2. 外径が近いサイズの候補（インチアップ・ダウン）</h2>
+<div class="card">
+<div class="g"><span>外径の差がこの範囲まで</span><select id="tol"><option value="1">±1%</option><option value="2" selected>±2%</option><option value="3">±3%</option></select></div>
+<table class="h" id="cand"></table>
+<p class="note">幅はいまの幅から −10〜＋30mm、扁平率は25〜80%の一般的な組み合わせです。実際に売られていないサイズもあります。</p>
+</div>
+<h2>3. よくあるサイズの外径の早見表</h2>
+<div class="card"><table class="h" id="hy"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>タイヤの外径はどう計算する？</dt><dd>外径（mm）＝ホイールのインチ×25.4＋タイヤの幅×扁平率÷100×2 です。205/55R16 なら 16×25.4＋205×0.55×2＝406.4＋225.5＝631.9mm です。</dd><dt>「205/55R16 91V」の読み方は？</dt><dd>205がタイヤの幅（mm）、55が扁平率（側面の高さが幅の55%）、Rはラジアル構造、16がホイールの直径（インチ）、91はロードインデックス（1本で支えられる重さの目安）、Vは速度記号です。</dd><dt>インチアップで外径はどれくらいまで変えてよい？</dt><dd>一般に純正の外径に近いほど、速度計のずれや車体・フェンダーとの当たりが少なくなります。このページでは差が小さい順に候補を並べます。車検に通るか・車体に当たらないかは、車の取扱説明書やタイヤ店・整備工場で確かめてください。</dd><dt>外径が大きくなると速度計はどうなる？</dt><dd>タイヤが1回転で進む距離が長くなるので、速度計の表示より実際の速度が速くなります。外径が2%大きければ、60km/h表示で実際は約61.2km/hです。小さくなると逆に表示より遅くなります。</dd><dt>ロードインデックスは下げてもよい？</dt><dd>サイズを変えるときは、純正と同じかそれ以上の負荷能力にするのが基本です。指数の表（荷重）はメーカー・規格（JATMA・XL規格など）によって空気圧で変わるので、タイヤ店で確かめてください。</dd><dt>入力は保存される？</dt><dd>どこにも送りません。保存もしません。</dd></dl>
+<p class="note">計算は規格の呼び寸法による目安です。実際の外径はメーカー・銘柄・空気圧・すり減りで数mm変わります。車検・車体への当たり・荷重は、取扱説明書やタイヤ店・整備工場で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nenpi/?utm_source=taiya&amp;utm_medium=site&amp;utm_campaign=nenpi">燃費計算</a><a href="https://mirai-type-lab.github.io/jidoushazei/?utm_source=taiya&amp;utm_medium=site&amp;utm_campaign=jidoushazei">自動車税の計算</a><a href="https://mirai-type-lab.github.io/hayasa/?utm_source=taiya&amp;utm_medium=site&amp;utm_campaign=hayasa">速さ・時間・距離</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=taiya&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/gamen/?utm_source=taiya&amp;utm_medium=site&amp;utm_campaign=gamen">アスペクト比・画面サイズ</a><a href="https://mirai-type-lab.github.io/news/?utm_source=taiya&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
