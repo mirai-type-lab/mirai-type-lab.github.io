@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>単価比較計算｜どっちがお得？100gあたり・1個あたりの値段</title>
+<meta name="description" content="値段と内容量（g・kg・ml・L・個・枚・m・ロール）・入数から、100gあたり・100mlあたり・1個あたりの単価を出して、いちばんお得な物がわかる。大容量と小分け、まとめ買い、税抜と税込のまざり、ポイント還元も。最大6つまで。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tanka/">
+<meta property="og:title" content="単価比較計算（どっちがお得？）">
+<meta property="og:description" content="値段と量を入れるだけで、100gあたり・1個あたりの値段を比べて、いちばんお得な物がわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tanka/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "単価比較計算（どっちがお得？）", "url": "https://mirai-type-lab.github.io/tanka/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "単価比較はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "価格÷内容量で1gあたり・1mlあたりの値段を出し、100gあたり・100mlあたりなどにそろえて比べます。入数がある物（3個パックなど）は内容量×入数で全体の量を出してから割ります。"}}, {"@type": "Question", "name": "kgとg、Lとmlがまざっていても比べられる？", "acceptedAnswer": {"@type": "Answer", "text": "はい。このページでは kg は1000g、L は1000ml に直してからそろえて計算します。重さ（g）と量（ml）の物どうしは、そのままでは比べられないので別のグループとして表示します。"}}, {"@type": "Question", "name": "ポイント還元も入れられる？", "acceptedAnswer": {"@type": "Answer", "text": "入れられます。還元率（%）を入れると、価格からポイント分を引いた「実質の価格」で単価を出します。ポイントの使い道や上限は店ごとに違うので目安です。"}}, {"@type": "Question", "name": "税抜と税込がまざっていたら？", "acceptedAnswer": {"@type": "Answer", "text": "商品ごとに「税抜」を選び、税率（食品などの軽減税率8%・ほか10%）を選ぶと、税込にそろえてから比べます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.it{border-top:1px solid #e3e7ef;padding-top:10px;margin-top:10px}.it:first-child{border-top:0;margin-top:0;padding-top:0}.it h3{font-size:14px;margin-bottom:6px}.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row label{font-size:12px;color:#555}tr.best td{background:#ebfbee;font-weight:700}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>単価比較計算（どっちがお得？）</h1>
+<p class="sub">値段と量を入れるだけ・100gあたり／100mlあたり／1個あたりで比べる</p>
+<h2>1. 比べる物</h2>
+<div class="card" id="items"></div>
+<button class="c" id="add">＋ 比べる物を足す（最大6つ）</button>
+<h2>2. 結果</h2>
+<div class="card">
+<div class="big"><small id="o_s">いちばんお得</small><b id="o_b">-</b></div>
+<p class="note" id="o_n"></p>
+<div class="scroll"><table class="h" id="tbl"></table></div>
+<p class="note">端数は四捨五入して表示しています。量の単位が「重さ（g）」「量（ml）」「数（個・枚・m など）」で違う物どうしは、別のグループで比べます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>単価比較はどう計算する？</dt><dd>価格÷内容量で1gあたり・1mlあたりの値段を出し、100gあたり・100mlあたりなどにそろえて比べます。入数がある物（3個パックなど）は内容量×入数で全体の量を出してから割ります。</dd><dt>kgとg、Lとmlがまざっていても比べられる？</dt><dd>はい。このページでは kg は1000g、L は1000ml に直してからそろえて計算します。重さ（g）と量（ml）の物どうしは、そのままでは比べられないので別のグループとして表示します。</dd><dt>ポイント還元も入れられる？</dt><dd>入れられます。還元率（%）を入れると、価格からポイント分を引いた「実質の価格」で単価を出します。ポイントの使い道や上限は店ごとに違うので目安です。</dd><dt>税抜と税込がまざっていたら？</dt><dd>商品ごとに「税抜」を選び、税率（食品などの軽減税率8%・ほか10%）を選ぶと、税込にそろえてから比べます。</dd><dt>安い方を買えばいい？</dt><dd>単価が安くても、使い切れずに捨てる分があれば割高になります。賞味期限・置き場所・1回に使う量も合わせて考えてください。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/waribiki/?utm_source=tanka&amp;utm_medium=site&amp;utm_campaign=waribiki">割引計算</a><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=tanka&amp;utm_medium=site&amp;utm_campaign=zeikomi">消費税計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=tanka&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/keiryo/?utm_source=tanka&amp;utm_medium=site&amp;utm_campaign=keiryo">計量換算</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=tanka&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘計算</a><a href="https://mirai-type-lab.github.io/nenpi/?utm_source=tanka&amp;utm_medium=site&amp;utm_campaign=nenpi">燃費・ガソリン代</a><a href="https://mirai-type-lab.github.io/news/?utm_source=tanka&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
