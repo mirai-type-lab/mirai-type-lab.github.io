@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ボウリングのスコア計算｜1投ずつ入れて自動で点数・ストライク/スペアの計算・アベレージ</title>
+<meta name="description" content="ボウリングの点数を1投ずつボタンで入れるだけで、ストライク・スペアのボーナスを入れたフレームごとの合計を自動計算。今から全部ストライクなら何点までいけるか、「X 9/ 81」のような書き方の貼り付け、何ゲームかのアベレージも。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bowling/">
+<meta property="og:title" content="ボウリングのスコア計算">
+<meta property="og:description" content="1投ずつ入れるだけでボウリングの点数を自動計算。最高何点までいけるか・アベレージも。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bowling/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ボウリングのスコア計算", "url": "https://mirai-type-lab.github.io/bowling/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ストライクの点数の数え方は？", "acceptedAnswer": {"@type": "Answer", "text": "ストライクのフレームは「10点＋次の2投で倒した本数」です。たとえば次のフレームで7本・2本なら10＋7＋2＝19点になります。"}}, {"@type": "Question", "name": "スペアの点数の数え方は？", "acceptedAnswer": {"@type": "Answer", "text": "スペアのフレームは「10点＋次の1投で倒した本数」です。次の1投目が8本なら18点です。"}}, {"@type": "Question", "name": "パーフェクトは何点？", "acceptedAnswer": {"@type": "Answer", "text": "12投すべてストライクで300点です。10フレーム目はストライクなら3投目まで投げられます。"}}, {"@type": "Question", "name": "10フレーム目はどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "1投目がストライクか、2投目までにスペアをとると3投目が投げられます。どちらでもなければ2投で終わりです。10フレーム目は倒した本数をそのまま足します。"}}, {"@type": "Question", "name": "ガターやファウルは？", "acceptedAnswer": {"@type": "Answer", "text": "どちらも0本として数えます。入力では「G」「F」「-」のどれでも0本になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.kid{border-top:1px dashed #e3e7ef;padding-top:8px;margin-top:8px}
+.kid:first-child{border-top:0;margin-top:0;padding-top:0}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center;margin-top:4px}
+.chk input{width:auto}
+@media(max-width:480px){.g{grid-template-columns:1fr 150px}}
+.sheet{display:grid;grid-template-columns:repeat(9,1fr) 1.5fr;border:1px solid #333;border-radius:6px;overflow:hidden;margin-top:8px;font-variant-numeric:tabular-nums}
+.sheet>div{border-right:1px solid #333;text-align:center;min-width:0}
+.sheet>div:last-child{border-right:0}
+.sheet .fn{font-size:11px;background:#f3f6fb;border-bottom:1px solid #333}
+.sheet .rl{display:flex;justify-content:flex-end;font-size:13px;min-height:22px}
+.sheet .rl span{flex:0 0 auto;min-width:1.2em;border-left:1px solid #ccc;padding:0 2px}
+.sheet .tt{font-size:15px;font-weight:700;min-height:26px}
+.sheet .cur{background:#fff4e6}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.pad button{font-size:17px;padding:10px 0;border:0;border-radius:8px;background:#e9edf6;font-family:inherit;cursor:pointer;color:#222}
+.pad button:disabled{opacity:.3;cursor:default}
+.pad button.x{background:#3b5bdb;color:#fff}
+.pad button.u{background:#ffe3e3}
+textarea{width:100%;font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;min-height:70px}
+@media(max-width:480px){.sheet .rl{font-size:11px}.sheet .tt{font-size:13px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ボウリングのスコア計算</h1>
+<p class="sub">1投ずつ入れるだけ・ストライク/スペアも自動・最高何点まで・アベレージ</p>
+<h2>1. 1投ずつ入れる</h2>
+<div class="card">
+<div class="sheet" id="sh"></div>
+<div class="res">
+<div>いまの合計<b id="oT">0</b></div>
+<div>このあと全部ストライクなら<b id="oM">300</b></div>
+<div>ストライク / スペア<b id="oS">0 / 0</b></div>
+<div>次に倒せる本数<b id="oN">0〜10本</b></div>
+</div>
+<div class="pad" id="pad"></div>
+<p class="note">倒した本数のボタンを押します。「X」はストライク、「/」はスペア（残りを全部倒した）、「1つ戻す」で直せます。決まりに合わない本数は押せません。</p>
+</div>
+<h2>2. 書き方を貼りつけて計算</h2>
+<div class="card">
+<input type="text" id="tx" placeholder="例：X 9/ 81 X X 7- 9/ X 8/ X9/">
+<button class="c" id="tb">この内容で計算</button>
+<p class="note">X＝ストライク、/＝スペア、-・G・F＝0本、数字＝倒した本数。空白やカンマはあってもなくてもかまいません。計算すると上の表に入ります。</p>
+<p class="warn" id="te"></p>
+</div>
+<h2>3. アベレージ（平均スコア）</h2>
+<div class="card">
+<textarea id="av" placeholder="1ゲームずつ点数を入れる（改行・空白・カンマ区切り）例：132 158 121"></textarea>
+<div class="res">
+<div>アベレージ<b id="aA">-</b></div>
+<div>ゲーム数・合計<b id="aN">-</b></div>
+<div>ハイスコア<b id="aH">-</b></div>
+<div>いちばん低い<b id="aL">-</b></div>
+</div>
+<p class="note">アベレージは合計÷ゲーム数（小数第2位を四捨五入）です。お店や大会によって端数の扱いがちがうことがあります。</p>
+</div>
+<h2>4. ことばと点数の早見表</h2>
+<div class="card">
+<table class="h"><thead><tr><th>ことば</th><th>意味</th></tr></thead><tbody>
+<tr><td>ストライク（X）</td><td>1投目で10本全部。10点＋次の2投</td></tr>
+<tr><td>スペア（/）</td><td>2投で10本全部。10点＋次の1投</td></tr>
+<tr><td>ダブル</td><td>ストライク2回つづけて</td></tr>
+<tr><td>ターキー</td><td>ストライク3回つづけて（1フレームで30点）</td></tr>
+<tr><td>フォース〜</td><td>4回つづけて以上（フォース・フィフス…）</td></tr>
+<tr><td>パーフェクト</td><td>12回つづけてストライクで300点</td></tr>
+<tr><td>オープン</td><td>2投で10本倒せなかったフレーム</td></tr>
+<tr><td>ガター（G）・ファウル（F）</td><td>0本として数える</td></tr>
+</tbody></table>
+<table class="h" style="margin-top:12px"><thead><tr><th>こんなゲーム</th><th class="r">点数</th></tr></thead><tbody>
+<tr><td>全部ストライク</td><td class="r">300</td></tr>
+<tr><td>全部スペア（毎回9本→1本、最後も9本）</td><td class="r">190</td></tr>
+<tr><td>全部9本でスペアなし（9-）</td><td class="r">90</td></tr>
+<tr><td>全部5本→5本のスペア（最後も5本）</td><td class="r">150</td></tr>
+</tbody></table>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>ストライクの点数の数え方は？</dt><dd>ストライクのフレームは「10点＋次の2投で倒した本数」です。たとえば次のフレームで7本・2本なら10＋7＋2＝19点になります。</dd><dt>スペアの点数の数え方は？</dt><dd>スペアのフレームは「10点＋次の1投で倒した本数」です。次の1投目が8本なら18点です。</dd><dt>パーフェクトは何点？</dt><dd>12投すべてストライクで300点です。10フレーム目はストライクなら3投目まで投げられます。</dd><dt>10フレーム目はどうなる？</dt><dd>1投目がストライクか、2投目までにスペアをとると3投目が投げられます。どちらでもなければ2投で終わりです。10フレーム目は倒した本数をそのまま足します。</dd><dt>ガターやファウルは？</dt><dd>どちらも0本として数えます。入力では「G」「F」「-」のどれでも0本になります。</dd><dt>入力は保存される？</dt><dd>どこにも送りません。保存もしません。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/tokuten/?utm_source=bowling&amp;utm_medium=site&amp;utm_campaign=tokuten">得点板（スコアボード）</a><a href="https://mirai-type-lab.github.io/taisen/?utm_source=bowling&amp;utm_medium=site&amp;utm_campaign=taisen">トーナメント表・総当たり表</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=bowling&amp;utm_medium=site&amp;utm_campaign=heikin">平均・偏差値計算</a><a href="https://mirai-type-lab.github.io/kuji/?utm_source=bowling&amp;utm_medium=site&amp;utm_campaign=kuji">くじ引き・チーム分け</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=bowling&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=bowling&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
