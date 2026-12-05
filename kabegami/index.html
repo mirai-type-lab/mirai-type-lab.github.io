@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>壁紙・ペンキ・床材の必要量計算｜クロス何m・塗料何L・クッションフロア何m</title>
+<meta name="description" content="部屋の幅・奥行き・天井の高さ、ドア・窓から、壁・天井・床の面積と、壁紙（クロス）が何m・何本、ペンキが何L・何缶、クッションフロア・フロアタイル・フローリングが何m・何ケース要るかを計算。柄の送り・ロス・塗る回数も。畳数の早見表つき。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kabegami/">
+<meta property="og:title" content="壁紙・ペンキ・床材の必要量計算">
+<meta property="og:description" content="部屋の寸法を入れるだけで、壁紙が何m・ペンキが何L・床材が何m要るかがわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kabegami/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "壁紙・ペンキ・床材の必要量計算", "url": "https://mirai-type-lab.github.io/kabegami/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "壁紙は何m買えばいい？", "acceptedAnswer": {"@type": "Answer", "text": "よく使われる幅92cmの壁紙なら、部屋のまわりの長さ÷0.92で縦に貼る本数を出し、1本の長さ（天井の高さ＋上下の切りしろ約10cm、柄があれば柄の送りの倍数に切り上げ）をかけたものが目安です。このページで自動で計算できます。"}}, {"@type": "Question", "name": "6畳の部屋の壁紙は何m？", "acceptedAnswer": {"@type": "Answer", "text": "天井の高さ2.4m・910mmの柱割りの6畳（約2.73m×3.64m）なら、まわり約12.7mで14本、1本2.5mとして約35mが目安です（ドア・窓は引かない多めの数字）。"}}, {"@type": "Question", "name": "ペンキは何リットル要る？", "acceptedAnswer": {"@type": "Answer", "text": "塗る面積×塗る回数÷1リットルで塗れる面積です。缶に書いてある「塗れる面積（m²/L）」を入れると正確になります。水性塗料はおおむね1Lで1回あたり6〜10m²くらいの物が多いです。"}}, {"@type": "Question", "name": "クッションフロアは何m要る？", "acceptedAnswer": {"@type": "Answer", "text": "幅182cmの物なら、部屋の短い辺÷1.82で何枚並べるかを出し、長い辺＋切りしろ約10cmをかけた長さが目安です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>壁紙・ペンキ・床材の必要量計算</h1>
+<p class="sub">部屋の寸法を入れるだけ・クロス何m／塗料何L／床材何m・何ケース</p>
+<h2>1. 部屋の寸法</h2>
+<div class="card">
+<div class="tabs" id="jo"><button data-w="2.73" data-d="2.73">4.5畳</button><button data-w="2.73" data-d="3.64" class="on">6畳</button><button data-w="3.64" data-d="3.64">8畳</button><button data-w="3.64" data-d="4.55">10畳</button><button data-w="3.64" data-d="5.46">12畳</button></div>
+<div class="g">
+<span>幅（m）</span><input id="w" value="2.73" inputmode="decimal">
+<span>奥行き（m）</span><input id="d" value="3.64" inputmode="decimal">
+<span>天井の高さ（m）<small>マンション・戸建てはおおむね2.4m前後</small></span><input id="h" value="2.4" inputmode="decimal">
+<span>ドアの数<small>1枚 幅0.8×高さ2.0mで引く</small></span><input id="nd" value="1" inputmode="numeric">
+<span>窓の数</span><input id="nw" value="1" inputmode="numeric">
+<span>窓1つの幅（m）</span><input id="ww" value="1.69" inputmode="decimal">
+<span>窓1つの高さ（m）</span><input id="wh" value="1.1" inputmode="decimal">
+<span>そのほか引く面積（m²）<small>クローゼットの扉・押入れなど</small></span><input id="ox" value="0" inputmode="decimal">
+</div>
+<p class="warn hide" id="err">幅・奥行き・天井の高さを入れてください（0.5〜30m）。</p>
+<div class="res">
+<div>床の面積<b id="o_f">-</b><span id="o_fj"></span></div>
+<div>まわりの長さ<b id="o_p">-</b></div>
+<div>壁の面積（全部）<b id="o_wa">-</b></div>
+<div>壁の面積（ドア・窓を引く）<b id="o_wn">-</b></div>
+<div>天井の面積<b id="o_c">-</b></div>
+<div>引いた面積<b id="o_op">-</b></div>
+</div>
+</div>
+<h2>2. 壁紙（クロス）</h2>
+<div class="card">
+<div class="g">
+<span>壁紙の幅（cm）<small>国産の量産品は92cmが多い</small></span><input id="kw" value="92" inputmode="decimal">
+<span>柄の送り（cm）<small>無地は0。柄合わせが要る物は商品の表示</small></span><input id="rp" value="0" inputmode="decimal">
+<span>上下の切りしろ（cm）</span><input id="cut" value="10" inputmode="decimal">
+<span>天井も貼る</span><select id="ce"><option value="0">貼らない</option><option value="1">貼る</option></select>
+</div>
+<div class="big"><small>壁に貼る本数×1本の長さ（ドア・窓は引かない、多めの数）</small><b id="o_k">-</b></div>
+<div class="res">
+<div>縦に貼る本数<b id="o_kn">-</b></div>
+<div>1本の長さ<b id="o_kl">-</b></div>
+<div>面積から（開口部を引く・ロス15%）<b id="o_ka">-</b></div>
+<div>天井<b id="o_kc">-</b></div>
+</div>
+<p class="note" id="o_kt"></p>
+<p class="note">1m単位で売っている物が多いので、多めの数を切り上げて買うと足りなくなりにくいです。失敗や張りかえ用に1〜2本分（2〜5m）の予備があると安心です。ドア・窓の上下の小さい部分は切れはしで貼れることが多いです。</p>
+</div>
+<h2>3. ペンキ（塗料）</h2>
+<div class="card">
+<div class="g">
+<span>塗る場所</span><select id="pt"><option value="w">壁（ドア・窓を引く）</option><option value="wc">壁＋天井</option><option value="c">天井だけ</option><option value="m">面積を直接入れる</option></select>
+<span>面積（m²）<small>「直接入れる」のとき</small></span><input id="pm" value="10" inputmode="decimal">
+<span>塗る回数</span><select id="pn"><option>1</option><option selected>2</option><option>3</option></select>
+<span>1Lで1回塗れる面積（m²/L）<small>缶の表示を入れてください。水性はおおむね6〜10</small></span><input id="pr" value="8" inputmode="decimal">
+<span>売っている缶の大きさ（L）<small>カンマで区切る</small></span><input id="pc" value="0.7,1.6,4,14">
+</div>
+<div class="big"><small>要る量</small><b id="o_pl">-</b></div>
+<div class="res">
+<div>塗る面積<b id="o_pa">-</b></div>
+<div>いちばん余りが少ない缶<b id="o_pk" style="font-size:15px">-</b></div>
+</div>
+<p class="note">ローラー・はけに残る分や、凹凸のある壁ではもっと要ります。下地の色が濃い・はじめて塗る壁は2回塗りが基本です。</p>
+</div>
+<h2>4. 床材</h2>
+<div class="card">
+<div class="tabs" id="ft"><button data-t="cf" class="on">クッションフロア（長さ売り）</button><button data-t="cs">フロアタイル・フローリング（ケース売り）</button></div>
+<div class="g" id="g_cf">
+<span>床材の幅（cm）<small>182cmが多い</small></span><input id="cfw" value="182" inputmode="decimal">
+<span>はしの切りしろ（cm）</span><input id="cfc" value="10" inputmode="decimal">
+</div>
+<div class="g hide" id="g_cs">
+<span>1ケースで貼れる面積（m²）</span><input id="csa" value="3.3" inputmode="decimal">
+<span>ロス（%）<small>まっすぐ貼るなら5〜10%</small></span><input id="csl" value="10" inputmode="decimal">
+</div>
+<div class="big"><small id="o_fl_s">要る長さ</small><b id="o_fl">-</b></div>
+<p class="note" id="o_fln"></p>
+<p class="note">巾木・敷居・柱の出っぱりは入れていません。賃貸は原状回復のきまりを先に確かめてください。</p>
+</div>
+<h2>5. 早見表（天井 <span id="th">2.4</span>m、ドア1・窓1）</h2>
+<div class="card scroll"><table class="h" id="tbl"></table>
+<p class="note">910mmの柱割りでの目安です（4.5畳 2.73×2.73m、6畳 2.73×3.64m、8畳 3.64×3.64m、10畳 3.64×4.55m、12畳 3.64×5.46m）。壁紙は幅92cm・無地・ドア窓を引かない数、ペンキは2回塗り・8m²/Lで壁だけ。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>壁紙は何m買えばいい？</dt><dd>よく使われる幅92cmの壁紙なら、部屋のまわりの長さ÷0.92で縦に貼る本数を出し、1本の長さ（天井の高さ＋上下の切りしろ約10cm、柄があれば柄の送りの倍数に切り上げ）をかけたものが目安です。このページで自動で計算できます。</dd><dt>6畳の部屋の壁紙は何m？</dt><dd>天井の高さ2.4m・910mmの柱割りの6畳（約2.73m×3.64m）なら、まわり約12.7mで14本、1本2.5mとして約35mが目安です（ドア・窓は引かない多めの数字）。</dd><dt>ペンキは何リットル要る？</dt><dd>塗る面積×塗る回数÷1リットルで塗れる面積です。缶に書いてある「塗れる面積（m²/L）」を入れると正確になります。水性塗料はおおむね1Lで1回あたり6〜10m²くらいの物が多いです。</dd><dt>クッションフロアは何m要る？</dt><dd>幅182cmの物なら、部屋の短い辺÷1.82で何枚並べるかを出し、長い辺＋切りしろ約10cmをかけた長さが目安です。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=kabegami&amp;utm_medium=site&amp;utm_campaign=hirosa">広さの換算（畳・坪・m²）</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=kabegami&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=kabegami&amp;utm_medium=site&amp;utm_campaign=tani">単位変換</a><a href="https://mirai-type-lab.github.io/shitsudo/?utm_source=kabegami&amp;utm_medium=site&amp;utm_campaign=shitsudo">湿度・結露の計算</a><a href="https://mirai-type-lab.github.io/yachin/?utm_source=kabegami&amp;utm_medium=site&amp;utm_campaign=yachin">家賃の目安と初期費用</a><a href="https://mirai-type-lab.github.io/news/?utm_source=kabegami&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
