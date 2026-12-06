@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用紙サイズ一覧と拡大・縮小コピーの倍率計算｜A4→B5は何%・A判B判のmmとピクセル</title>
+<meta name="description" content="A0〜A8・B0〜B8（JIS・ISO）、はがき・L判・名刺・封筒・レター・本の判型のmm・インチ・ピクセル（dpi指定）一覧と、A4→B5・B4→A4など拡大縮小コピーの倍率（%）、自由な寸法の倍率、1枚に何枚とれるか（面付け）を計算。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/yoshi/">
+<meta property="og:title" content="用紙サイズ一覧と拡大・縮小コピーの倍率計算">
+<meta property="og:description" content="A4→B5は86%？ 用紙を選ぶだけでコピーの倍率・mm・ピクセルがわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/yoshi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "用紙サイズ一覧と拡大・縮小コピーの倍率計算", "url": "https://mirai-type-lab.github.io/yoshi/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A4からB5に縮小するときの倍率は？", "acceptedAnswer": {"@type": "Answer", "text": "86%です（182÷210＝0.867、257÷297＝0.865で、小さいほうに合わせて切り捨て）。B5からA4に拡大するときは115%です。"}}, {"@type": "Question", "name": "A4からA3に拡大する倍率は？", "acceptedAnswer": {"@type": "Answer", "text": "141%です。A判・B判は縦横の比が1:√2なので、1つ大きいサイズへは約141%、1つ小さいサイズへは約70%になります。"}}, {"@type": "Question", "name": "B4からA4にするときは？", "acceptedAnswer": {"@type": "Answer", "text": "81%です。A4からB4は122%です。"}}, {"@type": "Question", "name": "B5はJIS とISOでちがう？", "acceptedAnswer": {"@type": "Answer", "text": "ちがいます。日本のコピー用紙・ノートのB5はJIS B5（182×257mm）、海外のB5はISO B5（176×250mm）です。このページはJISを基本にし、ISOも選べます。"}}, {"@type": "Question", "name": "名刺はA4に何枚とれる？", "acceptedAnswer": {"@type": "Answer", "text": "名刺91×55mmは、A4（210×297mm）に余白なしなら2列×5段＝10枚です。印刷の余白やすき間を入れると減ります。このページの「何枚とれるか」で余白とすき間を入れて確かめられます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.pair{display:flex;gap:6px}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>用紙サイズ一覧と拡大・縮小コピーの倍率</h1>
+<p class="sub">A4→B5は何%？・mm／インチ／ピクセル・1枚に何枚とれるか</p>
+<h2>1. コピーの倍率（元 → 仕上がり）</h2>
+<div class="card">
+<div class="g">
+<span>元の大きさ</span><select id="s1"></select>
+<span id="l_c1" class="hide">元の寸法 横×縦（mm）</span><span id="c1" class="pair hide"><input id="w1" value="210" inputmode="decimal"><input id="h1" value="297" inputmode="decimal"></span>
+<span>仕上がりの大きさ</span><select id="s2"></select>
+<span id="l_c2" class="hide">仕上がり 横×縦（mm）</span><span id="c2" class="pair hide"><input id="w2" value="182" inputmode="decimal"><input id="h2" value="257" inputmode="decimal"></span>
+<span>合わせ方<small>ふつうは「全体が入る」。コピー機と同じ考え方です</small></span><select id="fit"><option value="in">全体が入る（はみ出さない）</option><option value="out">すき間なく埋める（はみ出す）</option></select>
+</div>
+<p class="warn hide" id="err">寸法を0より大きい数で入れてください。</p>
+<div class="big"><small>コピー機に入れる倍率</small><b id="o_r">-</b></div>
+<div class="res">
+<div>くわしい倍率<b id="o_rx">-</b></div>
+<div>仕上がりの絵の大きさ<b id="o_sz">-</b></div>
+<div>余る・切れる幅（横）<b id="o_mw">-</b></div>
+<div>余る・切れる幅（縦）<b id="o_mh">-</b></div>
+</div>
+<p class="note" id="o_note"></p>
+<button class="c" id="swap">元と仕上がりを入れかえる</button>
+</div>
+<h2>2. よく使う倍率の早見表</h2>
+<div class="card scroll"><table class="h" id="tq"></table>
+<p class="note">JIS B判（日本のコピー用紙）での値。コピー機の表示は小数を切り捨てた%です。</p></div>
+<h2>3. 用紙サイズ一覧（mm・インチ・ピクセル）</h2>
+<div class="card">
+<div class="g">
+<span>ピクセルにする解像度（dpi）<small>家庭の印刷300、画面72〜96、高品質の印刷350</small></span><input id="dpi" value="300" inputmode="numeric">
+<span>種類</span><select id="grp"><option value="all">すべて</option><option value="A">A判</option><option value="B">B判（JIS）</option><option value="I">B判（ISO・海外）</option><option value="O">はがき・写真・名刺・封筒・本・海外</option></select>
+</div>
+<div class="scroll"><table class="h" id="tl"></table></div>
+<p class="note">横×縦（たて置き）。A判は面積1m²のA0を半分にしていった大きさ、JIS B判は1.5m²のB0から。どちらも縦横比は1:√2です。</p>
+</div>
+<h2>4. 1枚に何枚とれるか（面付け）</h2>
+<div class="card">
+<div class="g">
+<span>とりたい物</span><select id="p1"></select>
+<span id="l_p1c" class="hide">とりたい物 横×縦（mm）</span><span id="p1c" class="pair hide"><input id="pw" value="91" inputmode="decimal"><input id="ph" value="55" inputmode="decimal"></span>
+<span>用紙</span><select id="p2"></select>
+<span>用紙のまわりの余白（mm）<small>家庭のプリンターは3〜5mmくらい印刷できない所があります</small></span><input id="pm" value="0" inputmode="decimal">
+<span>物と物のすき間（mm）</span><input id="pg" value="0" inputmode="decimal">
+</div>
+<div class="big"><small>とれる枚数（多いほうの向き）</small><b id="o_n">-</b></div>
+<p class="note" id="o_nn"></p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>A4からB5に縮小するときの倍率は？</dt><dd>86%です（182÷210＝0.867、257÷297＝0.865で、小さいほうに合わせて切り捨て）。B5からA4に拡大するときは115%です。</dd><dt>A4からA3に拡大する倍率は？</dt><dd>141%です。A判・B判は縦横の比が1:√2なので、1つ大きいサイズへは約141%、1つ小さいサイズへは約70%になります。</dd><dt>B4からA4にするときは？</dt><dd>81%です。A4からB4は122%です。</dd><dt>B5はJIS とISOでちがう？</dt><dd>ちがいます。日本のコピー用紙・ノートのB5はJIS B5（182×257mm）、海外のB5はISO B5（176×250mm）です。このページはJISを基本にし、ISOも選べます。</dd><dt>名刺はA4に何枚とれる？</dt><dd>名刺91×55mmは、A4（210×297mm）に余白なしなら2列×5段＝10枚です。印刷の余白やすき間を入れると減ります。このページの「何枚とれるか」で余白とすき間を入れて確かめられます。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/gamen/?utm_source=yoshi&amp;utm_medium=site&amp;utm_campaign=gamen">アスペクト比・解像度・画面サイズ</a><a href="https://mirai-type-lab.github.io/font/?utm_source=yoshi&amp;utm_medium=site&amp;utm_campaign=font">文字サイズ換算（pt・px・mm・級）</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=yoshi&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=yoshi&amp;utm_medium=site&amp;utm_campaign=tani">単位変換</a><a href="https://mirai-type-lab.github.io/kabegami/?utm_source=yoshi&amp;utm_medium=site&amp;utm_campaign=kabegami">壁紙・ペンキ・床材の必要量</a><a href="https://mirai-type-lab.github.io/news/?utm_source=yoshi&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
