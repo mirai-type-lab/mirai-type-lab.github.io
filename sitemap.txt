@@ -185,3 +185,4 @@ https://mirai-type-lab.github.io/recipe/
 https://mirai-type-lab.github.io/suido/
 https://mirai-type-lab.github.io/jari/
 https://mirai-type-lab.github.io/battery/
+https://mirai-type-lab.github.io/font/

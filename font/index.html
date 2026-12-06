@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文字サイズ換算｜pt・px・mm・級（Q）・em・rem の変換と早見表</title>
+<meta name="description" content="文字の大きさの単位をまとめて換算。pt（ポイント）⇔px⇔mm⇔級（Q）・歯（H）⇔インチ⇔em・rem・%。印刷のdpiでのピクセル数、行送り・行間、1行に何文字入るか、pt早見表つき。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/font/">
+<meta property="og:title" content="文字サイズ換算（pt・px・mm・級・em）">
+<meta property="og:description" content="12ptは何px？10ptは何mm？文字の大きさをまとめて換算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/font/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "文字サイズ換算（pt・px・mm・級・em）", "url": "https://mirai-type-lab.github.io/font/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "12ptは何px？", "acceptedAnswer": {"@type": "Answer", "text": "CSSでは1インチ＝96px、1pt＝1/72インチなので、1pt＝4/3px（約1.333px）です。12ptは16pxになります。"}}, {"@type": "Question", "name": "10ptは何mm？", "acceptedAnswer": {"@type": "Answer", "text": "1pt＝1/72インチ＝25.4÷72＝約0.3528mmなので、10ptは約3.53mmです。印刷物の文字の大きさの目安になります。"}}, {"@type": "Question", "name": "級（Q）とptの換算は？", "acceptedAnswer": {"@type": "Answer", "text": "1級は0.25mm（1Q＝1/4mm）です。1pt≒0.3528mmなので、1pt≒1.41級、10級＝2.5mm≒7.09ptになります。写植やDTPで使う単位で、行送りの「歯（H）」も同じ0.25mmです。"}}, {"@type": "Question", "name": "emやremは何px？", "acceptedAnswer": {"@type": "Answer", "text": "emはその要素の文字サイズ、remはページの一番もとの文字サイズを1とした倍率です。多くのブラウザの初期値は16pxなので、1.5remは24pxです。もとのサイズは設定やCSSで変わります。"}}, {"@type": "Question", "name": "印刷用の画像でptは何ピクセル？", "acceptedAnswer": {"@type": "Answer", "text": "印刷ではピクセル数＝インチ×dpiです。12pt（1/6インチ）を350dpiで刷るなら12÷72×350≒58ピクセルになります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+.pv{border:1px dashed #ccc;border-radius:8px;padding:8px;margin-top:10px;overflow:hidden;word-break:break-all;line-height:1.5}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>文字サイズ換算（pt・px・mm・級・em）</h1>
+<p class="sub">Word・印刷・Webの文字の大きさをまとめて直す</p>
+<h2>1. 大きさを入れる</h2>
+<div class="card">
+<div class="g">
+<span>大きさ</span><input id="v" value="12" inputmode="decimal">
+<span>単位</span><select id="u"><option value="pt" selected>pt（ポイント）</option><option value="px">px（CSSピクセル）</option><option value="mm">mm</option><option value="q">級（Q）・歯（H）</option><option value="in">インチ</option><option value="em">em・rem</option><option value="pc">%（もとの大きさに対して）</option></select>
+<span>もとの文字サイズ（px）<small>em・rem・%の基準。ブラウザの初期値はふつう16px</small></span><input id="b" value="16" inputmode="decimal">
+</div>
+<p class="warn hide" id="err">0より大きい数を入れてください。</p>
+<div class="res">
+<div>pt<b id="o_pt">-</b></div>
+<div>px（CSS）<b id="o_px">-</b></div>
+<div>mm<b id="o_mm">-</b></div>
+<div>級（Q）・歯（H）<b id="o_q">-</b></div>
+<div>インチ<b id="o_in">-</b></div>
+<div>em・rem<b id="o_em">-</b><span id="o_pc"></span></div>
+</div>
+<div class="pv" id="pv">あいうABC123 永</div>
+<p class="note">見本は画面の上での大きさです（CSSの1px＝1/96インチ）。画面の拡大率や機種で実際の長さは変わります。</p>
+</div>
+<h2>2. 印刷・画像で何ピクセル？</h2>
+<div class="card">
+<div class="g">
+<span>解像度（dpi）<small>印刷用は300〜350dpi、画面用の書き出しは72・96・144など</small></span><input id="dpi" value="350" inputmode="decimal">
+</div>
+<div class="big"><small>この大きさの文字の高さ</small><b id="o_dpx">-</b></div>
+</div>
+<h2>3. 行送り・1行の文字数</h2>
+<div class="card">
+<div class="g">
+<span>行の高さ（倍）<small>CSSの line-height。1.5〜1.8が読みやすい目安</small></span><input id="lh" value="1.7" inputmode="decimal">
+<span>文字の間（字送りの増し、％）<small>ベタ組みは0</small></span><input id="ls" value="0" inputmode="decimal">
+<span>行の長さ（mm）<small>A4縦の左右余白25mmなら160mm</small></span><input id="w" value="160" inputmode="decimal">
+<span>ページの高さ（mm）<small>A4縦の上下余白30mmなら237mm</small></span><input id="h" value="237" inputmode="decimal">
+</div>
+<div class="res">
+<div>行送り<b id="o_lf">-</b><span id="o_lf2"></span></div>
+<div>行の間（すき間）<b id="o_gap">-</b></div>
+<div>1行に入る全角文字<b id="o_cpl">-</b></div>
+<div>1ページの行数<b id="o_lpp">-</b><span id="o_cpp"></span></div>
+</div>
+<p class="note">全角の文字は文字サイズと同じ幅として数えた目安です。半角の英数字はおよそ半分の幅です。</p>
+</div>
+<h2>早見表：pt と px・mm・級</h2>
+<div class="card scroll"><table class="h" id="tb"></table>
+<p class="note">1pt＝1/72インチ（DTPポイント）、1px＝1/96インチ、1級＝0.25mm で計算しています。</p></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>12ptは何px？</dt><dd>CSSでは1インチ＝96px、1pt＝1/72インチなので、1pt＝4/3px（約1.333px）です。12ptは16pxになります。</dd><dt>10ptは何mm？</dt><dd>1pt＝1/72インチ＝25.4÷72＝約0.3528mmなので、10ptは約3.53mmです。印刷物の文字の大きさの目安になります。</dd><dt>級（Q）とptの換算は？</dt><dd>1級は0.25mm（1Q＝1/4mm）です。1pt≒0.3528mmなので、1pt≒1.41級、10級＝2.5mm≒7.09ptになります。写植やDTPで使う単位で、行送りの「歯（H）」も同じ0.25mmです。</dd><dt>emやremは何px？</dt><dd>emはその要素の文字サイズ、remはページの一番もとの文字サイズを1とした倍率です。多くのブラウザの初期値は16pxなので、1.5remは24pxです。もとのサイズは設定やCSSで変わります。</dd><dt>印刷用の画像でptは何ピクセル？</dt><dd>印刷ではピクセル数＝インチ×dpiです。12pt（1/6インチ）を350dpiで刷るなら12÷72×350≒58ピクセルになります。</dd></dl>
+<p class="note">単位の決まり：1インチ＝25.4mm、1pt＝1/72インチ、CSSの1px＝1/96インチ、1級（Q）＝1歯（H）＝0.25mm。Wordなどのアプリで使うptはこの1/72インチのポイントです。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/gamen/?utm_source=font&amp;utm_medium=site&amp;utm_campaign=gamen">アスペクト比・解像度</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=font&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=font&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/tategaki/?utm_source=font&amp;utm_medium=site&amp;utm_campaign=tategaki">縦書き変換</a><a href="https://mirai-type-lab.github.io/iro/?utm_source=font&amp;utm_medium=site&amp;utm_campaign=iro">カラーコード変換</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
