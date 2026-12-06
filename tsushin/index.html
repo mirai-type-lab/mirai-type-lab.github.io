@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>データ通信量・ダウンロード時間の計算｜動画1時間で何ギガ？残りギガで何時間？</title>
+<meta name="description" content="ファイルの大きさと回線速度（Mbps）からダウンロード時間、動画・音楽・ビデオ通話・SNSの使い方から1か月の通信量（ギガ）、残りのギガで動画を何時間見られるかを計算。MB・GBとMbpsの換算、1000/1024の切りかえも。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tsushin/">
+<meta property="og:title" content="データ通信量・ダウンロード時間の計算（ギガ計算）">
+<meta property="og:description" content="動画1時間で何ギガ？残りギガで何時間見られる？ダウンロードに何分かかる？をまとめて計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tsushin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "データ通信量・ダウンロード時間の計算（ギガ計算）", "url": "https://mirai-type-lab.github.io/tsushin/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ダウンロード時間はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "ファイルの大きさ（バイト）を8倍してビットにし、回線の速さ（bps）で割ります。たとえば1GB（=8,000メガビット）を100Mbpsなら80秒です。実際は混み具合や電波で落ちるので、このページでは「実効の割合」を入れて目安を出します。"}}, {"@type": "Question", "name": "MBとMbpsのちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "MB（メガバイト）はデータの量、Mbps（メガビット毎秒）は1秒に送れるビットの数です。1バイト＝8ビットなので、100Mbpsは1秒に約12.5MBです。"}}, {"@type": "Question", "name": "1GBは1000MB？1024MB？", "acceptedAnswer": {"@type": "Answer", "text": "数え方が2通りあります。このページは初めは1GB＝1000MBで計算し、「1024で数える」に切りかえられます。通信会社・OS・アプリで数え方が違うので、正確な量は契約先の案内を見てください。"}}, {"@type": "Question", "name": "動画1時間で何ギガ使う？", "acceptedAnswer": {"@type": "Answer", "text": "画質とサービスで大きく変わります。このページでは YouTube のヘルプにある推奨速度（4K 20Mbps・1080p 5Mbps・720p 2.5Mbps・480p 1.1Mbps・360p 0.7Mbps）を目安の初期値にしていて、1080pで1時間なら最大約2.25GBです。実際はこれより少ないことが多いので、数字は自分で変えられます。"}}, {"@type": "Question", "name": "入れた数字は送られる？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。計算はすべてこのページの中（お使いの端末）で行います。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.scroll{overflow-x:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row label{font-size:12px;color:#555}
+.ac{display:grid;grid-template-columns:1fr 70px 60px;gap:6px;align-items:center;font-size:13px;border-top:1px solid #e3e7ef;padding:6px 0}.ac:first-child{border-top:0}
+.pre button{font-size:12px;padding:5px 8px;border:0;border-radius:6px;background:#e9edf6;margin:4px 4px 0 0;font-family:inherit;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>データ通信量・ダウンロード時間の計算</h1>
+<p class="sub">ダウンロードに何分？1か月に何ギガ？残りギガで何時間？</p>
+<p class="note" style="text-align:right"><label><input type="checkbox" id="bin" style="width:auto"> 1GB＝1024MBで数える</label></p>
+<h2>1. ダウンロード・アップロードにかかる時間</h2>
+<div class="card">
+<div class="row">
+<label>ファイルの大きさ<input id="d_s" value="5" inputmode="decimal"></label>
+<label>単位<select id="d_su"><option value="1e-3">KB</option><option value="1">MB</option><option value="1000" selected>GB</option><option value="1e6">TB</option></select></label>
+<label>回線の速さ<input id="d_v" value="100" inputmode="decimal"></label>
+<label>単位<select id="d_vu"><option value="1e-3">kbps</option><option value="1" selected>Mbps</option><option value="1000">Gbps</option><option value="8">MB/秒</option></select></label>
+<label>実効の割合（%）<input id="d_e" value="70" inputmode="decimal"></label>
+</div>
+<div class="big"><small>かかる時間の目安</small><b id="d_o">-</b></div>
+<p class="note" id="d_n"></p>
+<div class="scroll"><table class="h" id="d_t"></table></div>
+</div>
+<h2>2. 1か月の通信量（ギガ）</h2>
+<div class="card">
+<p class="note">1日に使う時間（分）と、1時間あたりの量を入れます。量は目安の初期値なので、使っているアプリの設定に合わせて変えてください。</p>
+<div id="acts"></div>
+<div class="row" style="margin-top:8px">
+<label>1か月の日数<input id="m_d" value="30" inputmode="numeric"></label>
+<label>契約のギガ（GB）<input id="m_p" value="20" inputmode="decimal"></label>
+</div>
+<div class="big"><small>1か月の合計の目安</small><b id="m_o">-</b></div>
+<div class="bar"><i id="m_bar" style="width:0"></i></div>
+<p class="note" id="m_n"></p>
+<div class="scroll"><table class="h" id="m_t"></table></div>
+</div>
+<h2>3. 残りのギガで何時間？</h2>
+<div class="card">
+<div class="row">
+<label>残りのギガ（GB）<input id="r_g" value="3" inputmode="decimal"></label>
+<label>月末までの日数<input id="r_d" value="" inputmode="numeric"></label>
+</div>
+<p class="note" id="r_dn"></p>
+<div class="scroll"><table class="h" id="r_t"></table></div>
+</div>
+<h2>4. 速さの換算・早見表</h2>
+<div class="card">
+<div class="row"><label>速さ（Mbps）<input id="c_v" value="100" inputmode="decimal"></label><label>&nbsp;<span id="c_o" style="display:block;font-size:14px"></span></label></div>
+<div class="scroll"><table class="h" id="h_t"></table></div>
+<p class="note">表は実効100%（理論値）です。実際はWi-Fiの電波・混む時間帯・サーバーの速さで遅くなります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>ダウンロード時間はどう計算する？</dt><dd>ファイルの大きさ（バイト）を8倍してビットにし、回線の速さ（bps）で割ります。たとえば1GB（=8,000メガビット）を100Mbpsなら80秒です。実際は混み具合や電波で落ちるので、このページでは「実効の割合」を入れて目安を出します。</dd><dt>MBとMbpsのちがいは？</dt><dd>MB（メガバイト）はデータの量、Mbps（メガビット毎秒）は1秒に送れるビットの数です。1バイト＝8ビットなので、100Mbpsは1秒に約12.5MBです。</dd><dt>1GBは1000MB？1024MB？</dt><dd>数え方が2通りあります。このページは初めは1GB＝1000MBで計算し、「1024で数える」に切りかえられます。通信会社・OS・アプリで数え方が違うので、正確な量は契約先の案内を見てください。</dd><dt>動画1時間で何ギガ使う？</dt><dd>画質とサービスで大きく変わります。このページでは YouTube のヘルプにある推奨速度（4K 20Mbps・1080p 5Mbps・720p 2.5Mbps・480p 1.1Mbps・360p 0.7Mbps）を目安の初期値にしていて、1080pで1時間なら最大約2.25GBです。実際はこれより少ないことが多いので、数字は自分で変えられます。</dd><dt>入れた数字は送られる？</dt><dd>送られません。計算はすべてこのページの中（お使いの端末）で行います。</dd><dt>ギガを減らすには？</dt><dd>動画の画質を下げる・自動再生を止める・アプリの更新や写真のバックアップをWi-Fiのときだけにする、が効きます。</dd></dl>
+<p class="note">動画の初期値の出どころ：<a href="https://support.google.com/youtube/answer/78358?hl=ja">YouTube ヘルプ「システム要件」</a>の推奨される持続速度。ほかの項目はよくある設定から出したおおまかな目安です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/hayasa/?utm_source=tsushin&amp;utm_medium=site&amp;utm_campaign=hayasa">速さ・時間・距離</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=tsushin&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/gazou/?utm_source=tsushin&amp;utm_medium=site&amp;utm_campaign=gazou">画像縮小・圧縮</a><a href="https://mirai-type-lab.github.io/gamen/?utm_source=tsushin&amp;utm_medium=site&amp;utm_campaign=gamen">解像度・画面サイズ</a><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=tsushin&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代</a><a href="https://mirai-type-lab.github.io/tanka/?utm_source=tsushin&amp;utm_medium=site&amp;utm_campaign=tanka">単価比較</a><a href="https://mirai-type-lab.github.io/jikan/?utm_source=tsushin&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=tsushin&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
