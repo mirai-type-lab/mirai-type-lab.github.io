@@ -182,3 +182,4 @@ https://mirai-type-lab.github.io/zangyo/
 https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/tsushin/
 https://mirai-type-lab.github.io/recipe/
+https://mirai-type-lab.github.io/suido/

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お風呂・シャワーの水道代・ガス代の計算｜1回・1か月・1年でいくら？</title>
+<meta name="description" content="浴槽の量・シャワーの分数・水温とお湯の温度から、お風呂とシャワー1回の水道代・ガス代（都市ガス・LPガス・電気温水器・エコキュート）を計算。1か月・1年の合計、シャワー1分短くしたら・温度1℃下げたらいくら減るかも。送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/suido/">
+<meta property="og:title" content="お風呂・シャワーの水道代・ガス代の計算">
+<meta property="og:description" content="お風呂とシャワー1回・1か月・1年の水道代とガス代（電気）を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/suido/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "お風呂・シャワーの水道代・ガス代の計算", "url": "https://mirai-type-lab.github.io/suido/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "お風呂1回の水道代・ガス代はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "水道代は「使う水の量（L）÷1000×水道の単価（円/m³）」、ガス代は「水の量×（お湯の温度−水の温度）×4.186÷1000」で温めるのに要る熱（MJ）を出し、ガスの発熱量（都市ガスは約45MJ/m³）と給湯器の効率で割ってガスの量にし、単価をかけます。このページはこの式をそのまま使っています。"}}, {"@type": "Question", "name": "シャワー何分で浴槽1杯と同じ？", "acceptedAnswer": {"@type": "Answer", "text": "1分あたりの量で浴槽の量を割ります。シャワー1分10L、浴槽200Lなら20分です。節水シャワーヘッドで1分の量が減ると、同じ分数でも水もガスも減ります。"}}, {"@type": "Question", "name": "冬にガス代が上がるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "水道から来る水が冷たくなり、同じ温度のお湯にするのに多くの熱が要るからです。水温15℃を40℃にするのに比べ、水温7℃からだと約1.3倍の熱が要ります。季節の切りかえで水温を変えて比べられます。"}}, {"@type": "Question", "name": "単価はどこで分かる？", "acceptedAnswer": {"@type": "Answer", "text": "水道・ガスの検針票（使用量のお知らせ）にある「請求額」と「使用量（m³）」で、請求額÷使用量がだいたいの単価です（基本料金も含んだ平均）。このページの「検針票から単価を出す」に入れると計算できます。初期値は目安なので、お住まいの料金に合わせて入れ直してください。"}}, {"@type": "Question", "name": "入れた数字は送られる？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。計算はすべてこのページの中（お使いの端末）で行い、次に開いたときのために端末の中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.scroll{overflow-x:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row label{font-size:12px;color:#555}
+.ac{display:grid;grid-template-columns:1fr 70px 60px;gap:6px;align-items:center;font-size:13px;border-top:1px solid #e3e7ef;padding:6px 0}.ac:first-child{border-top:0}
+.pre button{font-size:12px;padding:5px 8px;border:0;border-radius:6px;background:#e9edf6;margin:4px 4px 0 0;font-family:inherit;cursor:pointer}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row label{font-size:12px;color:#555}
+textarea{font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;width:100%;min-height:180px;line-height:1.6}
+.pre button{font-size:12px;padding:5px 8px;border:0;border-radius:6px;background:#e9edf6;margin:4px 4px 0 0;font-family:inherit;cursor:pointer}
+.scroll{overflow-x:auto}
+td.ch{color:#3b5bdb;font-weight:700}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>お風呂・シャワーの水道代・ガス代</h1>
+<p class="sub">1回・1か月・1年でいくら？ 水温の季節の切りかえ・節約の比べ方も</p>
+<h2>1. 料金と給湯器</h2>
+<div class="card">
+<div class="g">
+<span>お湯をわかすもの</span><select id="kind"><option value="toshi">都市ガス</option><option value="lp">LPガス（プロパン）</option><option value="den">電気温水器</option><option value="eco">エコキュート</option></select>
+<span>水道の単価（円/m³）<small>上下水道あわせて。検針票で直せます</small></span><input id="wp" value="260" inputmode="decimal">
+<span id="gl">ガスの単価（円/m³）</span><input id="gp" value="180" inputmode="decimal">
+<span id="cl">ガスの発熱量（MJ/m³）<small>都市ガス約45・LPガス約100</small></span><input id="cal" value="45" inputmode="decimal">
+<span>効率（%）<small id="effn">従来型80・エコジョーズ95くらい</small></span><input id="eff" value="80" inputmode="decimal">
+</div>
+<details style="margin-top:10px"><summary style="font-size:13px;cursor:pointer">検針票から単価を出す</summary>
+<div class="row" style="margin-top:6px"><label>請求額（円）<input id="bk" inputmode="decimal" placeholder="例 5200"></label><label>使用量（m³）<input id="bm" inputmode="decimal" placeholder="例 20"></label></div>
+<p class="note" id="bo">請求額÷使用量＝基本料金も含んだ平均の単価です。</p>
+<button class="c" id="bw">水道の単価に入れる</button> <button class="c" id="bg">ガスの単価に入れる</button></details>
+</div>
+<h2>2. お風呂とシャワー</h2>
+<div class="card">
+<div class="tabs" id="sea"><button data-t="7">冬（水温7℃）</button><button data-t="15" class="on">春・秋（15℃）</button><button data-t="23">夏（23℃）</button></div>
+<div class="g">
+<span>水道の水温（℃）<small>地域・季節で変わる目安</small></span><input id="tw" value="15" inputmode="decimal">
+<span>浴槽のお湯（L）<small>ふつうの家で180〜200Lくらい</small></span><input id="bl" value="200" inputmode="decimal">
+<span>お風呂の温度（℃）</span><input id="bt" value="40" inputmode="decimal">
+<span>お湯をはる回数（週）</span><input id="bn" value="7" inputmode="decimal">
+<span>シャワー 1分の量（L）<small>ふつう10L前後・節水型は少なめ</small></span><input id="sl" value="10" inputmode="decimal">
+<span>シャワーの温度（℃）</span><input id="st" value="42" inputmode="decimal">
+<span>シャワー 1日の合計（分）<small>家族みんなの合計</small></span><input id="sm" value="10" inputmode="decimal">
+</div>
+<div class="big"><small>1か月（30日）の合計</small><b id="o_m">-</b></div>
+<div class="res"><div>お風呂1回<b id="o_b">-</b><span id="o_b2"></span></div><div>シャワー1日<b id="o_s">-</b><span id="o_s2"></span></div><div>1年<b id="o_y">-</b></div><div>シャワーで浴槽1杯<b id="o_e">-</b></div></div>
+<div class="scroll"><table class="h" id="det"></table></div>
+<p class="warn" id="w"></p>
+</div>
+<h2>3. 節約するといくら？（1年）</h2>
+<div class="card"><div class="scroll"><table class="h" id="sv"></table></div>
+<p class="note">上の条件から1つだけ変えたときの差です。</p></div>
+<h2>4. シャワーの分数 早見表（1回・今の単価で）</h2>
+<div class="card"><div class="scroll"><table class="h" id="tb"></table></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>お風呂1回の水道代・ガス代はどう計算する？</dt><dd>水道代は「使う水の量（L）÷1000×水道の単価（円/m³）」、ガス代は「水の量×（お湯の温度−水の温度）×4.186÷1000」で温めるのに要る熱（MJ）を出し、ガスの発熱量（都市ガスは約45MJ/m³）と給湯器の効率で割ってガスの量にし、単価をかけます。このページはこの式をそのまま使っています。</dd><dt>シャワー何分で浴槽1杯と同じ？</dt><dd>1分あたりの量で浴槽の量を割ります。シャワー1分10L、浴槽200Lなら20分です。節水シャワーヘッドで1分の量が減ると、同じ分数でも水もガスも減ります。</dd><dt>冬にガス代が上がるのはなぜ？</dt><dd>水道から来る水が冷たくなり、同じ温度のお湯にするのに多くの熱が要るからです。水温15℃を40℃にするのに比べ、水温7℃からだと約1.3倍の熱が要ります。季節の切りかえで水温を変えて比べられます。</dd><dt>単価はどこで分かる？</dt><dd>水道・ガスの検針票（使用量のお知らせ）にある「請求額」と「使用量（m³）」で、請求額÷使用量がだいたいの単価です（基本料金も含んだ平均）。このページの「検針票から単価を出す」に入れると計算できます。初期値は目安なので、お住まいの料金に合わせて入れ直してください。</dd><dt>入れた数字は送られる？</dt><dd>送られません。計算はすべてこのページの中（お使いの端末）で行い、次に開いたときのために端末の中にだけ保存します。</dd></dl>
+<p class="note">計算は理論の目安です。配管で冷める分、追いだき・保温、基本料金・段階料金・燃料費調整などで実際の請求とは違います。電気は1kWh＝3.6MJ、エコキュートは効率（COP）約3として計算します（季節で変わります）。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=suido&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代の計算</a><a href="https://mirai-type-lab.github.io/shitsudo/?utm_source=suido&amp;utm_medium=site&amp;utm_campaign=shitsudo">湿度・露点</a><a href="https://mirai-type-lab.github.io/tanka/?utm_source=suido&amp;utm_medium=site&amp;utm_campaign=tanka">単価比較</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=suido&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=suido&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=suido&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘</a><a href="https://mirai-type-lab.github.io/news/?utm_source=suido&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
