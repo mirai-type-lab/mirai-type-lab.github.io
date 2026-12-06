@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カーテンのサイズ計算｜レールの長さから幅、窓の種類から丈、生地の量まで</title>
+<meta name="description" content="カーテンレールの長さと窓の種類（掃き出し窓・腰窓・出窓）を入れるだけで、カーテン1枚の幅（レール×1.05）と丈（床−1cm・窓枠下＋15〜20cm）、レースの丈、近い既製サイズの例、手づくりのときの生地の量（ひだ1.5倍・2倍）を計算。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/curtain/">
+<meta property="og:title" content="カーテンのサイズ計算（幅・丈・生地の量）">
+<meta property="og:description" content="レールの長さと窓の種類から、買うカーテンの幅と丈がすぐわかる。レースの丈・手づくりの生地の量も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/curtain/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"カーテンのサイズ計算","url":"https://mirai-type-lab.github.io/curtain/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"カーテンの幅はどう決める？","acceptedAnswer":{"@type":"Answer","text":"カーテンレールの両はしの固定ランナー（いちばん外の輪）の間の長さに、ゆとりの5%を足します（×1.05）。両開きなら、それを2で割った幅を2枚。レール180cmなら 180×1.05＝189cm、両開き1枚は約95cmなので、幅100cmの既製品が合います。"}},{"@type":"Question","name":"カーテンの丈はどう決める？","acceptedAnswer":{"@type":"Answer","text":"ランナーの輪の下（カン下）から測ります。床まである掃き出し窓は、床までの長さから1cm引きます。腰窓は窓枠の下から15〜20cm長く、出窓は台から1cm引くのが目安です。レースはカーテンより1cm短くすると、表から見えにくくなります。"}},{"@type":"Question","name":"既製サイズで少し合わないときは？","acceptedAnswer":{"@type":"Answer","text":"丈が数cm合わないときは、アジャスターフックで上下を少し動かせることが多いです。それ以上ちがうときは、サイズを指定できるオーダーカーテンを考えます。既製品の丈の種類は店ごとにちがうので、買う店の一覧で確かめてください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.pair{display:flex;gap:6px}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>カーテンのサイズ計算</h1>
+<p class="sub">レールの長さと窓の種類から、幅・丈・生地の量</p>
+
+<h2>1. 測った長さを入れる</h2>
+<div class="card">
+<div class="g">
+<span>窓の種類</span><select id="mado"><option value="h">掃き出し窓（床まで）</option><option value="k">腰窓（腰の高さの窓）</option><option value="d">出窓</option></select>
+<span>開き方</span><select id="hiraki"><option value="2">両開き（2枚）</option><option value="1">片開き（1枚）</option></select>
+<span>レールの長さ（cm）<small>両はしの固定ランナーの間</small></span><input id="rail" value="180" inputmode="decimal">
+<span id="lbH">カン下から床まで（cm）<small>ランナーの輪の下から</small></span><input id="hh" value="200" inputmode="decimal">
+<span>ゆとり（幅）</span><select id="yutori"><option value="1.05">5%（ふつう）</option><option value="1.03">3%（すっきり）</option><option value="1.1">10%（たっぷり）</option></select>
+<span id="lbK">窓枠の下から長くする（cm）<small>腰窓だけ。15〜20がめやす</small></span><input id="kosh" value="15" inputmode="decimal">
+</div>
+<p class="warn hide" id="err">長さは0より大きい数を入れてください。</p>
+<div class="big"><small>買うカーテン（1枚あたり）</small><b id="o_main">-</b></div>
+<div class="res">
+<div>1枚の幅<b id="o_w">-</b></div>
+<div>カーテンの丈<b id="o_h">-</b></div>
+<div>レースの丈<b id="o_l">-</b></div>
+<div>枚数<b id="o_n">-</b></div>
+</div>
+<p class="note" id="o_note"></p>
+</div>
+
+<h2>2. 近い既製サイズの例</h2>
+<div class="card scroll"><table class="h" id="kisei"></table>
+<p class="note">既製品でよくある幅100・150・200cm、丈の例から近いものを出しています。売っている丈は店ごとにちがうので、買う店の一覧で確かめてください。丈は長すぎると床にすれるので、短い方を選んでアジャスターフックで合わせるのが無難です。</p></div>
+
+<h2>3. 手づくりのとき：生地の量</h2>
+<div class="card">
+<div class="g">
+<span>ひだ</span><select id="hida"><option value="2">2倍ひだ（3つ山）</option><option value="1.5">1.5倍ひだ（2つ山）</option><option value="1.3">1.3倍（ゆるいひだ）</option><option value="1">フラット（ひだなし）</option></select>
+<span>生地の幅（cm）<small>よくあるのは100・110・150</small></span><input id="kiji" value="150" inputmode="decimal">
+<span>上下の縫いしろ（cm）<small>上15＋下20など</small></span><input id="nui" value="35" inputmode="decimal">
+<span>左右の縫いしろ（cm、1枚分）</span><input id="nuiw" value="10" inputmode="decimal">
+</div>
+<div class="res">
+<div>1枚に要る生地の幅<b id="o_kw">-</b></div>
+<div>1枚に何はば<b id="o_kn">-</b></div>
+<div>1枚の生地の長さ<b id="o_kl">-</b></div>
+<div>全部で買う長さ<b id="o_kt">-</b></div>
+</div>
+<p class="note">柄合わせが要る生地は、柄の1回分（リピート）×はば数だけ多めに買います。</p>
+</div>
+
+<h2>レールの長さ→1枚の幅の早見（両開き・ゆとり5%）</h2>
+<div class="card scroll"><table class="h" id="tq"></table></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>カーテンの幅はどう決める？</dt><dd>カーテンレールの両はしの固定ランナー（いちばん外の輪）の間の長さに、ゆとりの5%を足します（×1.05）。両開きなら、それを2で割った幅を2枚。レール180cmなら 180×1.05＝189cm、両開き1枚は約95cmなので、幅100cmの既製品が合います。</dd>
+<dt>カーテンの丈はどう決める？</dt><dd>ランナーの輪の下（カン下）から測ります。床まである掃き出し窓は、床までの長さから1cm引きます。腰窓は窓枠の下から15〜20cm長く、出窓は台から1cm引くのが目安です。レースはカーテンより1cm短くすると、表から見えにくくなります。</dd>
+<dt>既製サイズで少し合わないときは？</dt><dd>丈が数cm合わないときは、アジャスターフックで上下を少し動かせることが多いです。それ以上ちがうときは、サイズを指定できるオーダーカーテンを考えます。</dd>
+<dt>Aフック・Bフックのちがいは？</dt><dd>Aフックはレールが見える付け方、Bフックはカーテンの上でレールをかくす付け方です。どちらでも、丈はカン下から測った長さで選びます。カーテンボックスや天井付けのレールはAフックがふつうです。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/kabegami/?utm_source=curtain&amp;utm_medium=site&amp;utm_campaign=kabegami">壁紙の必要量</a><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=curtain&amp;utm_medium=site&amp;utm_campaign=hirosa">広さの換算（畳・坪・m²）</a><a href="https://mirai-type-lab.github.io/shitsudo/?utm_source=curtain&amp;utm_medium=site&amp;utm_campaign=shitsudo">湿度・結露の計算</a><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=curtain&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代の計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=curtain&amp;utm_medium=site&amp;utm_campaign=tani">単位変換</a><a href="https://mirai-type-lab.github.io/news/?utm_source=curtain&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ids=['mado','hiraki','rail','hh','yutori','kosh','hida','kiji','nui','nuiw'];
+var q=new URLSearchParams(location.search);ids.forEach(function(k){if(q.has(k))$(k).value=q.get(k)});
+function n(v){v=String(v).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[,，\s]/g,'');return parseFloat(v)}
+function f(x,d){return (Math.round(x*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ja-JP')}
+var WS=[100,150,200],HS=[80,90,105,110,115,120,135,150,165,178,185,200,210,220,230,250];
+function calc(){
+var m=$('mado').value,p=+$('hiraki').value,r=n($('rail').value),h=n($('hh').value),y=+$('yutori').value,k=n($('kosh').value);
+$('lbH').innerHTML=m=='h'?'カン下から床まで（cm）<small>ランナーの輪の下から</small>':m=='k'?'カン下から窓枠の下まで（cm）<small>ランナーの輪の下から</small>':'カン下から出窓の台まで（cm）<small>ランナーの輪の下から</small>';
+$('kosh').disabled=m!='k';
+if(!(r>0)||!(h>0)||(m=='k'&&!(k>=0))){$('err').classList.remove('hide');return}
+$('err').classList.add('hide');
+var w=r*y/p,cw=Math.ceil(w);
+var ch=m=='k'?h+k:h-1, lh=ch-1;
+$('o_w').textContent=cw+' cm';$('o_h').textContent=f(ch,1)+' cm';$('o_l').textContent=f(lh,1)+' cm';$('o_n').textContent=p+'枚（レースも'+p+'枚）';
+$('o_main').textContent='幅'+cw+' × 丈'+f(ch,1)+' cm';
+$('o_note').textContent='幅＝'+f(r,1)+'×'+y+(p==2?'÷2':'')+'＝'+f(w,1)+'cm（切り上げ）。丈＝'+(m=='h'?'床まで'+f(h,1)+'−1cm':m=='k'?'窓枠下まで'+f(h,1)+'＋'+f(k,1)+'cm':'台まで'+f(h,1)+'−1cm')+'。レースはカーテンより1cm短く。';
+// kisei
+var bw=null;WS.forEach(function(x){if(bw===null&&x*p>=r*1.0&&x>=w-3)bw=x});
+var rows='<tr><th>候補</th><th class="r">幅×丈</th><th>合い方</th></tr>';
+var lo=null,hi=null;HS.forEach(function(x){if(x<=ch)lo=x;if(hi===null&&x>ch)hi=x});
+var wtxt=bw?bw+'':'—';
+function fit(x){var d=x-ch;return d==0?'<span class="ok">ちょうど</span>':d<0?(d>=-4?'<span class="ok">'+(-d)+'cm短い（アジャスターで調整）</span>':'<span class="ng">'+(-d)+'cm短い</span>'):(d<=2?'<span class="ok">'+d+'cm長い（アジャスターで調整）</span>':'<span class="ng">'+d+'cm長い（床・窓台にすれる）</span>')}
+if(!bw){rows+='<tr><td colspan="3"><span class="ng">1枚'+cw+'cmは既製の幅（最大200cm）では足りません。枚数をふやすかオーダーを。</span></td></tr>'}
+else{function good(x){var d=x-ch;return x&&d>=-4&&d<=2}var pick=good(lo)?0:good(hi)?1:0;
+[lo,hi].forEach(function(x,i){if(x)rows+='<tr'+(i==pick?' class="nx"':'')+'><td>'+(i==0?'短い方':'長い方')+(i==pick?'（おすすめ）':'')+'</td><td class="r">'+bw+'×'+x+'</td><td>'+fit(x)+'</td></tr>'});
+rows+='<tr><td>オーダー</td><td class="r">'+cw+'×'+f(ch,1)+'</td><td>ぴったり</td></tr>'}
+$('kisei').innerHTML=rows;
+// kiji
+var hd=+$('hida').value,kj=n($('kiji').value),nu=n($('nui').value),nw=n($('nuiw').value);
+if(kj>0&&nu>=0&&nw>=0){var need=cw*hd+nw,kn=Math.ceil(need/kj),kl=ch+nu;
+$('o_kw').textContent=f(need,1)+' cm';$('o_kn').textContent=kn+'はば';$('o_kl').textContent=f(kl,1)+' cm';$('o_kt').textContent=f(kl*kn*p/100,2)+' m'}
+}
+function tq(){var t='<tr><th class="r">レール</th><th class="r">1枚の幅</th><th class="r">既製の幅</th></tr>';
+for(var r=100;r<=400;r+=20){var w=Math.ceil(r*1.05/2),b=WS.filter(function(x){return x>=w-3})[0];t+='<tr><td class="r">'+r+'cm</td><td class="r">'+w+'cm</td><td class="r">'+(b?b+'cm×2':'オーダー')+'</td></tr>'}
+$('tq').innerHTML=t}
+ids.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+$('cp').addEventListener('click',function(){var u=new URL(location.href);ids.forEach(function(k){u.searchParams.set(k,$(k).value)});
+var s=u.toString();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){$('cp').textContent='コピーしました'},function(){prompt('このURLをコピー',s)})});
+tq();calc();
+})();
+</script>
+</body>
+</html>
