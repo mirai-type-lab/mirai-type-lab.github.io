@@ -161,6 +161,7 @@ https://mirai-type-lab.github.io/gpa/
 https://mirai-type-lab.github.io/graph/
 https://mirai-type-lab.github.io/hinode/
 https://mirai-type-lab.github.io/hosu/
+https://mirai-type-lab.github.io/ketsueki/
 https://mirai-type-lab.github.io/ikukyu/
 https://mirai-type-lab.github.io/iryohi/
 https://mirai-type-lab.github.io/jari/
