@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>縮尺の計算｜地図・図面・模型の長さと面積、1/25000で1cmは何m</title>
+<meta name="description" content="縮尺（1/25000・1/100・1/144など）から、図の上の長さ⇄実際の長さ、図の上の面積⇄実際の面積、2つの長さから縮尺、拡大・縮小コピー後の縮尺、徒歩の分数のめやすを計算。早見表つき。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shukushaku/">
+<meta property="og:title" content="縮尺の計算">
+<meta property="og:description" content="地図・図面・模型の縮尺で、長さと面積を実際の大きさに換算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shukushaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "縮尺の計算", "url": "https://mirai-type-lab.github.io/shukushaku/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1/25000の地図で1cmは何m？", "acceptedAnswer": {"@type": "Answer", "text": "1cm×25000＝25000cm＝250mです。4cmなら1km。2万5千分1地形図の目安です。"}}, {"@type": "Question", "name": "1/50000の地図で1cmは何m？", "acceptedAnswer": {"@type": "Answer", "text": "1cm×50000＝500mです。2cmで1kmになります。"}}, {"@type": "Question", "name": "1/100の図面で1cmは何m？", "acceptedAnswer": {"@type": "Answer", "text": "1cm×100＝100cm＝1mです。1/50なら1cmで50cm、1/200なら2mです。"}}, {"@type": "Question", "name": "縮尺のちがう地図の面積は？", "acceptedAnswer": {"@type": "Answer", "text": "面積は縮尺の2乗でかわります。1/25000の地図で1cm²は250m×250m＝62500m²（6.25ha）です。"}}, {"@type": "Question", "name": "縮尺の地図を拡大コピーしたら？", "acceptedAnswer": {"@type": "Answer", "text": "倍率をかけた分だけ縮尺の分母が小さくなります。1/25000を200%にすると1/12500です。コピーした地図は、まず図の中の「スケールバー」で確かめるのが確実です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>縮尺の計算</h1>
+<p class="sub">地図・図面・模型の長さと面積を、実際の大きさに</p>
+<h2>1. 縮尺を選ぶ</h2>
+<div class="card">
+<div class="g">
+<span>よく使う縮尺</span><select id="pre"><optgroup label="地図"><option value="2500">1/2,500</option><option value="10000">1/10,000</option><option value="25000" selected>1/25,000</option><option value="50000">1/50,000</option><option value="200000">1/200,000</option></optgroup><optgroup label="図面・間取り"><option value="20">1/20</option><option value="30">1/30</option><option value="50">1/50</option><option value="100">1/100</option><option value="200">1/200</option><option value="500">1/500</option></optgroup><optgroup label="模型・フィギュア"><option value="6">1/6</option><option value="12">1/12</option><option value="24">1/24</option><option value="35">1/35</option><option value="72">1/72</option><option value="80">1/80</option><option value="87">1/87</option><option value="144">1/144</option><option value="150">1/150</option><option value="700">1/700</option></optgroup><option value="x">自分で入れる</option></select>
+<span>縮尺 1/<small>分母の数（例 25000）</small></span><input id="n" value="25000" inputmode="numeric">
+</div>
+<p class="warn hide" id="err">縮尺の分母に正の数を入れてください。</p>
+<div class="big"><small>図の上の 1cm は</small><b id="o_1cm">-</b></div>
+<p class="note" id="o_1km"></p>
+</div>
+<h2>2. 長さを換算</h2>
+<div class="card">
+<div class="tabs" id="dirTabs"><button data-v="f" class="on">図の上 → 実際</button><button data-v="r">実際 → 図の上</button></div>
+<div class="g">
+<span id="lv">長さ</span><input id="v" value="4" inputmode="decimal">
+<span>単位</span><select id="vu"><option value="1">mm</option><option value="10" selected>cm</option><option value="1000">m</option><option value="1000000">km</option></select>
+</div>
+<div class="big"><small id="o_ls">実際の長さ</small><b id="o_len">-</b></div>
+<div class="res"><div>ほかの単位<b id="o_len2">-</b></div><div>徒歩のめやす<small>80m＝1分</small><b id="o_walk">-</b></div></div>
+<p class="note">徒歩の分数は、不動産広告の決まり（道路距離80mを1分、端数は切り上げ）と同じ数え方のめやすです。地図の直線の長さは、実際に歩く道のりより短くなります。</p>
+</div>
+<h2>3. 面積を換算</h2>
+<div class="card">
+<div class="g">
+<span>図の上のたて<small>cm</small></span><input id="ah" value="2" inputmode="decimal">
+<span>図の上のよこ<small>cm（面積を直接なら空に）</small></span><input id="aw" value="3" inputmode="decimal">
+</div>
+<p class="note">よこを空にすると、たての欄を「図の上の面積（cm²）」として計算します。</p>
+<div class="res"><div>実際の面積<b id="o_a1">-</b></div><div>ほかの単位<b id="o_a2">-</b></div><div>畳・坪<b id="o_a3">-</b></div><div>実際のたて×よこ<b id="o_a4">-</b></div></div>
+</div>
+<h2>4. 縮尺を求める・コピーしたとき</h2>
+<div class="card">
+<div class="g">
+<span>図の上の長さ<small>cm</small></span><input id="m1" value="3" inputmode="decimal">
+<span>実際の長さ<small>m</small></span><input id="m2" value="750" inputmode="decimal">
+</div>
+<div class="big"><small>この図の縮尺</small><b id="o_sc">-</b></div>
+<div class="g">
+<span>拡大・縮小コピーの倍率<small>%（1で選んだ縮尺の図を）</small></span><input id="pc" value="200" inputmode="decimal">
+</div>
+<div class="res"><div>コピー後の縮尺<b id="o_pc">-</b></div><div>コピー後の1cm<b id="o_pc2">-</b></div></div>
+<p class="note">コピーやスマホの拡大では縮尺がかわります。図の中のスケールバー（ものさし）があれば、それで確かめるのが確実です。</p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>5. 早見表</h2>
+<div class="card">
+<div class="scroll"><table class="h" id="tb"></table></div>
+<p class="note">表は計算で出しています。よく使われる縮尺の例：国土地理院の地形図は1/25000・1/50000、建物の図面は1/50・1/100、模型は1/144や1/35など（鉄道模型のNゲージは日本型1/150・海外型1/160、HOは1/87、日本の16番は1/80が多い）。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>1/25000の地図で1cmは何m？</dt><dd>1cm×25000＝25000cm＝250mです。4cmなら1km。2万5千分1地形図の目安です。</dd><dt>1/50000の地図で1cmは何m？</dt><dd>1cm×50000＝500mです。2cmで1kmになります。</dd><dt>1/100の図面で1cmは何m？</dt><dd>1cm×100＝100cm＝1mです。1/50なら1cmで50cm、1/200なら2mです。</dd><dt>縮尺のちがう地図の面積は？</dt><dd>面積は縮尺の2乗でかわります。1/25000の地図で1cm²は250m×250m＝62500m²（6.25ha）です。</dd><dt>縮尺の地図を拡大コピーしたら？</dt><dd>倍率をかけた分だけ縮尺の分母が小さくなります。1/25000を200%にすると1/12500です。コピーした地図は、まず図の中の「スケールバー」で確かめるのが確実です。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/tani/?utm_source=shukushaku&amp;utm_medium=site&amp;utm_campaign=tani">単位の換算</a><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=shukushaku&amp;utm_medium=site&amp;utm_campaign=hirosa">広さの換算</a><a href="https://mirai-type-lab.github.io/yoshi/?utm_source=shukushaku&amp;utm_medium=site&amp;utm_campaign=yoshi">用紙サイズと拡大コピー</a><a href="https://mirai-type-lab.github.io/pace/?utm_source=shukushaku&amp;utm_medium=site&amp;utm_campaign=pace">ペースの計算</a><a href="https://mirai-type-lab.github.io/?utm_source=shukushaku&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var dir='f';
+function num(v){v=String(v).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');return v===''?NaN:parseFloat(v)}
+function f(x,d){return x.toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:0})}
+function g(x){var a=Math.abs(x);return f(x,a>=100?0:(a>=10?1:(a>=1?2:3)))}
+function L(mm){var a=Math.abs(mm);if(a>=1e6)return g(mm/1e6)+' km';if(a>=1000)return g(mm/1000)+' m';if(a>=10)return g(mm/10)+' cm';return g(mm)+' mm'}
+function A(mm2){var m2=mm2/1e6;if(m2>=1e6)return g(m2/1e6)+' km²';if(m2>=1e4)return g(m2/1e4)+' ha';if(m2>=1)return g(m2)+' m²';return g(mm2/100)+' cm²'}
+function calc(){
+ var n=num($('n').value),ok=n>0;$('err').classList.toggle('hide',ok);
+ var pre=$('pre');var hit=false;for(var i=0;i<pre.options.length;i++){if(pre.options[i].value===String(n)){pre.value=String(n);hit=true}}if(!hit)pre.value='x';
+ var ids=['o_1cm','o_len','o_len2','o_walk','o_a1','o_a2','o_a3','o_a4','o_pc','o_pc2'];
+ if(!ok){ids.forEach(function(id){$(id).textContent='-'});$('o_1km').textContent='';$('tb').innerHTML='';}
+ else{
+ $('o_1cm').textContent='実際の '+L(10*n);
+ $('o_1km').textContent='実際の1kmは図の上で '+L(1e6/n)+'、実際の1mは '+L(1000/n)+'。';
+ var v=num($('v').value),u=num($('vu').value);
+ $('lv').textContent=dir==='f'?'図の上の長さ':'実際の長さ';$('o_ls').textContent=dir==='f'?'実際の長さ':'図の上の長さ';
+ if(v>0){var mm=v*u,real=dir==='f'?mm*n:mm,map=dir==='f'?mm:mm/n,out=dir==='f'?real:map;
+  $('o_len').textContent=L(out);
+  $('o_len2').textContent=f(out/10,4)+' cm／'+f(out/1000,4)+' m';
+  $('o_walk').textContent=real>=1000?'約'+Math.ceil(real/1000/80)+'分':'1分未満';
+ }else{['o_len','o_len2','o_walk'].forEach(function(id){$(id).textContent='-'})}
+ var ah=num($('ah').value),aw=num($('aw').value),c2=NaN;
+ if(ah>0&&aw>0)c2=ah*aw;else if(ah>0&&String($('aw').value).trim()==='')c2=ah;
+ if(c2>0){var mm2=c2*100*n*n,m2=mm2/1e6;$('o_a1').textContent=A(mm2);$('o_a2').textContent=f(m2,m2<10?2:0)+' m²';
+  $('o_a3').textContent=f(m2/1.62,1)+'畳・'+f(m2/(400/121),1)+'坪';
+  $('o_a4').textContent=(ah>0&&aw>0)?L(ah*10*n)+' × '+L(aw*10*n):'-';
+ }else{['o_a1','o_a2','o_a3','o_a4'].forEach(function(id){$(id).textContent='-'})}
+ var pc=num($('pc').value);
+ if(pc>0){var n2=n/(pc/100);$('o_pc').textContent='1/'+f(n2,n2<100?1:0);$('o_pc2').textContent='実際の '+L(10*n2)}else{$('o_pc').textContent='-';$('o_pc2').textContent='-'}
+ var t='<tr><th>図の上</th><th class="r">実際</th><th>実際</th><th class="r">図の上</th></tr>';
+ var a=[1,5,10,50,100,200],b=[1000,10000,100000,1000000,5000000,10000000];
+ for(var k=0;k<a.length;k++)t+='<tr><td>'+L(a[k])+'</td><td class="r">'+L(a[k]*n)+'</td><td>'+L(b[k])+'</td><td class="r">'+L(b[k]/n)+'</td></tr>';
+ $('tb').innerHTML=t;
+ }
+ var m1=num($('m1').value),m2b=num($('m2').value);
+ $('o_sc').textContent=(m1>0&&m2b>0)?'1/'+f(m2b*100/m1,m2b*100/m1<100?1:0):'-';
+}
+$('pre').addEventListener('change',function(){if(this.value!=='x')$('n').value=this.value;calc()});
+document.querySelectorAll('#dirTabs button').forEach(function(bt){bt.onclick=function(){dir=bt.dataset.v;document.querySelectorAll('#dirTabs button').forEach(function(x){x.classList.toggle('on',x===bt)});$('vu').value=dir==='f'?'10':'1000';calc()}});
+var IDS=['n','v','vu','ah','aw','m1','m2','pc'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){p.set(id,$(id).value)});p.set('d',dir);var u=location.origin+location.pathname+'?'+p.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}};
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(id){if(q.get(id)!==null)$(id).value=q.get(id)});if(q.get('d')==='r'){dir='r';document.querySelectorAll('#dirTabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==='r')})}}catch(e){}
+calc();
+})();
+</script>
+</body>
+</html>
