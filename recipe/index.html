@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>レシピの分量換算｜人数・ケーキ型のサイズ（15cm→18cm）に合わせて計算</title>
+<meta name="description" content="レシピの材料を貼りつけるだけで、2人分→3人分などの人数や、ケーキ型の直径（15cm→18cmなど）・角型・高さに合わせて分量をまとめて換算。大さじ・小さじ・カップ・g・個、分数（1/2）にも対応。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/recipe/">
+<meta property="og:title" content="レシピの分量換算（人数・ケーキ型のサイズ）">
+<meta property="og:description" content="材料を貼りつけて、人数や型のサイズに合わせた分量をまとめて計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/recipe/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "レシピの分量換算（人数・ケーキ型のサイズ）", "url": "https://mirai-type-lab.github.io/recipe/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "レシピの分量を人数に合わせるには？", "acceptedAnswer": {"@type": "Answer", "text": "元の人数で割って、作りたい人数をかけます。2人分を3人分にするなら全部の分量を1.5倍です。このページでは材料を貼りつけると、数字だけをまとめて何倍かにします。「少々」「適量」「ひとつまみ」はそのままにします。"}}, {"@type": "Question", "name": "ケーキ型のサイズを変えたら分量はどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "型の底の面積の比で考えます。丸型は直径の2乗の比なので、15cm→18cmは(18÷15)²＝1.44倍、18cm→15cmは約0.69倍です。高さも変えるときは高さの比もかけます。"}}, {"@type": "Question", "name": "卵が1.5個などになったら？", "acceptedAnswer": {"@type": "Answer", "text": "卵1個はからを除いておよそ50g（Mサイズの目安）です。このページでは卵の個数の横にグラムの目安も出すので、といた卵をはかって入れるとずれが小さくなります。"}}, {"@type": "Question", "name": "焼き時間や煮る時間も同じ倍率？", "acceptedAnswer": {"@type": "Answer", "text": "同じ倍率にはなりません。量を増やすと時間は少しのびることが多いですが、型の厚み・オーブン・鍋によって違うので、様子を見て調整してください。調味料は少なめに入れて味見しながら足すのがおすすめです。"}}, {"@type": "Question", "name": "入れた材料は送られる？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。計算はすべてこのページの中（お使いの端末）で行い、閉じても同じ端末で続きから使えるように、端末の中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.scroll{overflow-x:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row label{font-size:12px;color:#555}
+.ac{display:grid;grid-template-columns:1fr 70px 60px;gap:6px;align-items:center;font-size:13px;border-top:1px solid #e3e7ef;padding:6px 0}.ac:first-child{border-top:0}
+.pre button{font-size:12px;padding:5px 8px;border:0;border-radius:6px;background:#e9edf6;margin:4px 4px 0 0;font-family:inherit;cursor:pointer}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row label{font-size:12px;color:#555}
+textarea{font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;width:100%;min-height:180px;line-height:1.6}
+.pre button{font-size:12px;padding:5px 8px;border:0;border-radius:6px;background:#e9edf6;margin:4px 4px 0 0;font-family:inherit;cursor:pointer}
+.scroll{overflow-x:auto}
+td.ch{color:#3b5bdb;font-weight:700}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>レシピの分量換算</h1>
+<p class="sub">人数・ケーキ型のサイズに合わせて、材料をまとめて何倍かに</p>
+<h2>1. 何倍にする？</h2>
+<div class="card">
+<div class="tabs" id="mode"><button data-m="p" class="on">人数で</button><button data-m="r">丸型（直径）</button><button data-m="s">角型・パウンド型</button><button data-m="x">倍率を直接</button></div>
+<div id="m_p" class="row"><label>元のレシピ（人分）<input id="p_a" value="2" inputmode="decimal"></label><label>作りたい（人分）<input id="p_b" value="3" inputmode="decimal"></label></div>
+<div id="m_r" class="row" hidden><label>元の型の直径（cm）<input id="r_a" value="15" inputmode="decimal"></label><label>使う型の直径（cm）<input id="r_b" value="18" inputmode="decimal"></label><label>元の高さ（cm・空でも可）<input id="r_ha" inputmode="decimal"></label><label>使う型の高さ（cm）<input id="r_hb" inputmode="decimal"></label></div>
+<div id="m_s" hidden><div class="row"><label>元の型 たて（cm）<input id="s_a1" value="18" inputmode="decimal"></label><label>元の型 よこ（cm）<input id="s_a2" value="8" inputmode="decimal"></label><label>使う型 たて（cm）<input id="s_b1" value="21" inputmode="decimal"></label><label>使う型 よこ（cm）<input id="s_b2" value="8" inputmode="decimal"></label></div><p class="note"><label><input type="checkbox" id="s_rnd" style="width:auto"> 元のレシピは丸型（直径＝「たて」に入れる）</label></p></div>
+<div id="m_x" class="row" hidden><label>倍率<input id="x_v" value="1.5" inputmode="decimal"></label><label>&nbsp;</label></div>
+<div class="big"><small>分量の倍率</small><b id="k_o">-</b></div>
+<p class="note" id="k_n"></p>
+</div>
+<h2>2. 材料を貼りつける</h2>
+<div class="card">
+<p class="note">1行に1つ。「薄力粉 100g」「砂糖 大さじ1と1/2」「卵 2個」のように書くと、数字だけ倍率をかけます。「少々」「適量」はそのままです。</p>
+<textarea id="src"></textarea>
+<div class="pre"><button data-ex="cake">例：ショートケーキ（15cm）</button><button data-ex="curry">例：カレー（4人分）</button><button data-ex="clear">消す</button></div>
+<p class="note"><label><input type="checkbox" id="rnd" checked style="width:auto"> 大さじ・小さじ・個は 1/4 刻みに丸める（g・ml は整数）</label></p>
+<div class="scroll"><table class="h" id="out"></table></div>
+<button class="c" id="copy">換算後をコピー</button> <span class="note" id="cp"></span>
+</div>
+<h2>3. 丸型の倍率 早見表</h2>
+<div class="card"><div class="scroll"><table class="h" id="tb"></table></div>
+<p class="note">底の面積の比（高さは同じとして）。行が元の型、列が使う型です。たとえば15cm→18cmは1.44倍。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>レシピの分量を人数に合わせるには？</dt><dd>元の人数で割って、作りたい人数をかけます。2人分を3人分にするなら全部の分量を1.5倍です。このページでは材料を貼りつけると、数字だけをまとめて何倍かにします。「少々」「適量」「ひとつまみ」はそのままにします。</dd><dt>ケーキ型のサイズを変えたら分量はどうなる？</dt><dd>型の底の面積の比で考えます。丸型は直径の2乗の比なので、15cm→18cmは(18÷15)²＝1.44倍、18cm→15cmは約0.69倍です。高さも変えるときは高さの比もかけます。</dd><dt>卵が1.5個などになったら？</dt><dd>卵1個はからを除いておよそ50g（Mサイズの目安）です。このページでは卵の個数の横にグラムの目安も出すので、といた卵をはかって入れるとずれが小さくなります。</dd><dt>焼き時間や煮る時間も同じ倍率？</dt><dd>同じ倍率にはなりません。量を増やすと時間は少しのびることが多いですが、型の厚み・オーブン・鍋によって違うので、様子を見て調整してください。調味料は少なめに入れて味見しながら足すのがおすすめです。</dd><dt>入れた材料は送られる？</dt><dd>送られません。計算はすべてこのページの中（お使いの端末）で行い、閉じても同じ端末で続きから使えるように、端末の中にだけ保存します。</dd></dl>
+<p class="note">卵の重さ（M玉 からを除いて約50g）、大さじ15ml・小さじ5ml・1カップ200mlは一般的な目安です。重さへの換算は<a href="https://mirai-type-lab.github.io/keiryo/?utm_source=recipe&amp;utm_medium=site&amp;utm_campaign=keiryo">計量換算</a>で。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/keiryo/?utm_source=recipe&amp;utm_medium=site&amp;utm_campaign=keiryo">計量換算（大さじ⇔g）</a><a href="https://mirai-type-lab.github.io/kishaku/?utm_source=recipe&amp;utm_medium=site&amp;utm_campaign=kishaku">希釈計算</a><a href="https://mirai-type-lab.github.io/tanka/?utm_source=recipe&amp;utm_medium=site&amp;utm_campaign=tanka">単価比較</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=recipe&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=recipe&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=recipe&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=recipe&amp;utm_medium=site&amp;utm_campaign=timer">タイマー</a><a href="https://mirai-type-lab.github.io/news/?utm_source=recipe&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
