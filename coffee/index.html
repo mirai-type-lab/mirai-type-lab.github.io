@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コーヒーの豆とお湯の量の計算｜何杯で豆何g・比率1:15・水出し・アイス・1杯いくら</title>
+<meta name="description" content="杯数・1杯の量と淹れ方（ハンドドリップ・フレンチプレス・水出し・急冷アイス・エスプレッソ・カフェオレ用）から、コーヒー豆が何グラム・お湯が何mLかを計算。豆の量からお湯、お湯から豆の逆算、メジャースプーン何杯、できあがり量、1袋で何杯・1杯いくら、1〜6杯の早見表も。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/coffee/">
+<meta property="og:title" content="コーヒーの豆とお湯の量の計算">
+<meta property="og:description" content="杯数と淹れ方で、豆何g・お湯何mL・スプーン何杯・1杯いくらがわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/coffee/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "コーヒーの豆とお湯の量の計算", "url": "https://mirai-type-lab.github.io/coffee/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "コーヒー豆とお湯の比率は？", "acceptedAnswer": {"@type": "Answer", "text": "ハンドドリップは豆1に対してお湯15前後（1:15、豆10gでお湯150g）がよく言われるめやすです。濃いめが好きなら1:12〜13、うすめなら1:16〜17にします。好みで変えてかまいません。"}}, {"@type": "Question", "name": "できあがりの量がお湯より少ないのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "コーヒーの粉がお湯を吸うためです。粉は自分の重さの約2倍のお湯を含んだまま残るので、豆20gでお湯300gなら、できあがりは約260mLになります（めやす）。"}}, {"@type": "Question", "name": "アイスコーヒー（急冷式）の量は？", "acceptedAnswer": {"@type": "Answer", "text": "できあがりの量のうち、約6割をお湯、約4割を氷にして、氷の上に濃いめに落とす方法がよく使われます。氷がとけて薄まる分、豆はホットより多めにします。"}}, {"@type": "Question", "name": "メジャースプーン1杯は何グラム？", "acceptedAnswer": {"@type": "Answer", "text": "コーヒー用のメジャースプーンすりきり1杯で約10gのものが多いですが、製品によって8〜12gほどちがいます。スプーンに書かれた量か、はかりで確かめてください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>コーヒーの豆とお湯の量の計算</h1>
+<p class="sub">何杯で豆何g・お湯何mL・スプーン何杯・1杯いくら</p>
+<h2>1. 淹れ方と量を入れる</h2>
+<div class="card">
+<p class="tabs" id="mt"><button data-r="15" data-k="drip" class="on">ハンドドリップ</button><button data-r="15" data-k="press">フレンチプレス</button><button data-r="10" data-k="cold">水出し</button><button data-r="12" data-k="ice">急冷アイス</button><button data-r="10" data-k="aulait">カフェオレ用（濃いめ）</button><button data-r="2" data-k="esp">エスプレッソ</button></p>
+<div class="g">
+<span>何から計算する</span><select id="mode"><option value="cup">杯数と1杯の量から</option><option value="bean">豆の量（g）から</option><option value="water">お湯・水の量（mL）から</option></select>
+<span id="l1">杯数</span><input id="cups" value="2" inputmode="decimal">
+<span id="l2">1杯の量（mL）<small>マグカップ200〜250・コーヒーカップ120〜150</small></span><input id="cupml" value="150" inputmode="decimal">
+<span>比率（豆1：お湯 何）<small>濃いめ12〜13・ふつう15・うすめ16〜17</small></span><input id="ratio" value="15" inputmode="decimal">
+<span>メジャースプーン1杯（g）<small>製品の表示で。多くは約10g</small></span><input id="spoon" value="10" inputmode="decimal">
+<span>豆1袋の重さ（g）</span><input id="bag" value="200" inputmode="decimal">
+<span>豆1袋の値段（円）<small>空なら1杯いくらは出しません</small></span><input id="price" value="1200" inputmode="numeric">
+</div>
+<p class="warn hide" id="err">数字を入れてください。</p>
+<div class="big"><small>コーヒー豆（粉）</small><b id="o_bean">-</b></div>
+<div class="res">
+<div id="d_w">お湯<b id="o_water">-</b></div>
+<div id="d_ice" class="hide">氷<b id="o_ice">-</b></div>
+<div>メジャースプーン<b id="o_sp">-</b></div>
+<div>できあがり（めやす）<b id="o_out">-</b></div>
+<div>1袋で何回いれられる<b id="o_bags">-</b></div>
+<div>1杯あたりの豆代<b id="o_yen">-</b></div>
+</div>
+<p class="note" id="hint"></p>
+<p class="note">お湯の量は水1mL＝1gとして計算します。粉は自分の重さの約2倍のお湯を吸うとして、できあがりの量を出しています（めやす）。豆の種類・ひき方・好みで味は変わるので、比率は少しずつ変えて合わせてください。</p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>2. 早見表（いまの比率）</h2>
+<div class="card">
+<div class="scroll"><table class="h" id="tb"></table></div>
+<p class="note">1杯の量と比率は上の1.の値を使います。豆の量は0.5g単位で丸めています。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>コーヒー豆とお湯の比率は？</dt><dd>ハンドドリップは豆1に対してお湯15前後（1:15、豆10gでお湯150g）がよく言われるめやすです。濃いめが好きなら1:12〜13、うすめなら1:16〜17にします。好みで変えてかまいません。</dd><dt>できあがりの量がお湯より少ないのはなぜ？</dt><dd>コーヒーの粉がお湯を吸うためです。粉は自分の重さの約2倍のお湯を含んだまま残るので、豆20gでお湯300gなら、できあがりは約260mLになります（めやす）。</dd><dt>アイスコーヒー（急冷式）の量は？</dt><dd>できあがりの量のうち、約6割をお湯、約4割を氷にして、氷の上に濃いめに落とす方法がよく使われます。氷がとけて薄まる分、豆はホットより多めにします。</dd><dt>メジャースプーン1杯は何グラム？</dt><dd>コーヒー用のメジャースプーンすりきり1杯で約10gのものが多いですが、製品によって8〜12gほどちがいます。スプーンに書かれた量か、はかりで確かめてください。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/recipe/?utm_source=coffee&amp;utm_medium=site&amp;utm_campaign=recipe">レシピの分量換算</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=coffee&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=coffee&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/genka/?utm_source=coffee&amp;utm_medium=site&amp;utm_campaign=genka">原価・利益の計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=coffee&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var kind='drip';
+var HINT={drip:'ハンドドリップ：中細びき、90℃前後のお湯で、最初に少し注いで20〜30秒蒸らしてから数回に分けて注ぐのがよく言われる手順です。',press:'フレンチプレス：粗びきにして、お湯を全部注いで約4分おいてからプランジャーを下ろすのがよくある手順です。',cold:'水出し：お湯ではなく水の量です。粗め〜中びきで、冷蔵庫で8時間前後おくのがよくあるめやす。豆の量はホットより多めにします。',ice:'急冷アイス：できあがりの約6割をお湯、約4割を氷にして、氷の上に濃いめに落とします。お湯と氷の合計を比率で計算しています。',aulait:'カフェオレ用：牛乳で割る前の濃いコーヒーの量です。牛乳と1:1で割るなら、1杯の量はできあがりの半分で入れてください。',esp:'エスプレッソ：専用の機械で、豆1に対して抽出液約2（ダブル18gで約36g）がよく言われるめやすです。できあがりは抽出液の量で出します。'};
+function num(v){v=String(v).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');return v===''?NaN:parseFloat(v)}
+function f(x,d){return x.toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:0})}
+function h(x){return Math.round(x*2)/2}
+function absorb(b){return (kind==='esp')?0:b*2}
+function calc(){
+ var mode=$('mode').value,r=num($('ratio').value),sp=num($('spoon').value),bag=num($('bag').value),pr=num($('price').value);
+ var ice=(kind==='ice');
+ $('l1').innerHTML=mode==='cup'?'杯数':(mode==='bean'?'豆の量（g）':(kind==='cold'?'水の量（mL）':(ice?'お湯＋氷の合計（mL）':(kind==='esp'?'抽出液の量（g）':'お湯の量（mL）'))));
+ $('l2').parentNode&&($('cupml').style.display=$('l2').style.display=(mode==='cup')?'':'none');
+ var a=num($('cups').value),c=num($('cupml').value),bean,total,out,n=1;
+ if(!(r>0)||(kind!=='esp'&&r<=2)||!(a>0)||(mode==='cup'&&!(c>0))){$('err').classList.remove('hide');return}
+ $('err').classList.add('hide');
+ if(mode==='cup'){n=a;out=a*c;
+   if(kind==='esp'){bean=out/r;total=out}
+   else if(ice){bean=out/(r-2);total=bean*r}
+   else{bean=out/(r-2);total=bean*r}
+ }else if(mode==='bean'){bean=a;total=a*r;out=total-absorb(bean)}
+ else{total=a;bean=a/r;out=total-absorb(bean)}
+ if(mode==='cup'&&kind!=='esp'){out=total-absorb(bean)}
+ $('o_bean').textContent=f(bean,1)+' g';
+ var w=ice?total*0.6:total, ic=ice?total*0.4:0;
+ $('d_w').firstChild.nodeValue=(kind==='cold'?'水':(kind==='esp'?'抽出液':(ice?'お湯（約6割）':'お湯')));
+ $('o_water').textContent=f(w,0)+(kind==='esp'?' g':' mL');
+ $('d_ice').classList.toggle('hide',!ice);$('o_ice').textContent=f(ic,0)+' g';
+ $('o_sp').textContent=sp>0?f(bean/sp,1)+' 杯':'-';
+ $('o_out').textContent=out>0?f(out,0)+' mL':'-';
+ $('o_bags').textContent=bag>0?f(Math.floor(bag/bean*10)/10,1)+' 回分':'-';
+ $('o_yen').textContent=(pr>0&&bag>0)?f(pr/bag*bean/(mode==='cup'?n:1),1)+' 円'+(mode==='cup'?'':'（1回分）'):'-';
+ $('hint').textContent=HINT[kind];
+ var t='<tr><th>杯数</th><th class="r">豆（g）</th><th class="r">'+(kind==='cold'?'水':(kind==='esp'?'抽出液':'お湯'))+'</th><th class="r">できあがり</th></tr>',cc=(c>0?c:150);
+ for(var i=1;i<=6;i++){var o=i*cc,b=kind==='esp'?o/r:o/(r-2),tt=kind==='esp'?o:b*r;t+='<tr'+(mode==='cup'&&i===a?' class="nx"':'')+'><td>'+i+'杯</td><td class="r">'+f(h(b),1)+'</td><td class="r">'+f(ice?tt*0.6:tt,0)+(ice?'（氷'+f(tt*0.4,0)+'）':'')+'</td><td class="r">'+f(o,0)+'</td></tr>'}
+ $('tb').innerHTML=t;
+}
+var bs=document.querySelectorAll('#mt button');
+for(var i=0;i<bs.length;i++)bs[i].onclick=function(){for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');this.classList.add('on');kind=this.getAttribute('data-k');$('ratio').value=this.getAttribute('data-r');if(kind==='esp'){$('cupml').value='36'}else if($('cupml').value==='36'){$('cupml').value='150'}calc()};
+['mode','cups','cupml','ratio','spoon','bag','price'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();p.set('k',kind);['mode','cups','cupml','ratio','spoon','bag','price'].forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}};
+try{var q=new URLSearchParams(location.search);if(q.get('k')){for(var j=0;j<bs.length;j++){if(bs[j].getAttribute('data-k')===q.get('k')){bs[j].click()}}}['mode','cups','cupml','ratio','spoon','bag','price'].forEach(function(id){if(q.get(id)!==null)$(id).value=q.get(id)})}catch(e){}
+calc();
+})();
+</script>
+</body>
+</html>
