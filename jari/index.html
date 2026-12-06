@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>砂利・砂・土・コンクリートの必要量計算｜何kg・何袋・何m³</title>
+<meta name="description" content="敷く場所の広さ（四角・円・三角）と厚さから、砂利・砕石・砂・土が何m³・何kg・何袋、培養土が何L・何袋、コンクリート・モルタルが何m³・何袋要るか、費用の合計まで計算。比重は変えられる。防草シートの枚数・長さ、早見表つき。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jari/">
+<meta property="og:title" content="砂利・砂・土・コンクリートの必要量計算">
+<meta property="og:description" content="広さと厚さを入れるだけで、砂利・土・コンクリートが何kg・何袋要るかがわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jari/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "砂利・砂・土・コンクリートの必要量計算", "url": "https://mirai-type-lab.github.io/jari/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "砂利は1m²に何kg要る？", "acceptedAnswer": {"@type": "Answer", "text": "厚さ×比重で出せます。比重1.6（t/m³）の砂利を厚さ5cmで敷くなら、1m²×0.05m×1.6＝0.08t＝約80kg、20kg袋で4袋が目安です。防草目的なら厚さ3〜5cmくらいがよく使われます。"}}, {"@type": "Question", "name": "砂利の比重はいくつ？", "acceptedAnswer": {"@type": "Answer", "text": "砂利・砕石はおおむね1.5〜1.8t/m³くらいで、石の種類・大きさ・乾き具合で変わります。このページは目安の値を入れてあるので、買う商品の表示や販売店の値に変えてください。"}}, {"@type": "Question", "name": "コンクリートは何袋要る？", "acceptedAnswer": {"@type": "Answer", "text": "打つ体積（面積×厚さ）を、1袋で作れる量で割ります。1袋で何Lできるかは商品ごとにちがうので、袋の表示を入れてください。生コンを頼むときは体積（m³）に少し余裕を足して伝えます。"}}, {"@type": "Question", "name": "培養土は何袋要る？", "acceptedAnswer": {"@type": "Answer", "text": "土は体積（L）で売られていることが多いので、面積×深さをLになおし（1m³＝1000L）、1袋のL数で割ります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>砂利・砂・土・コンクリートの必要量計算</h1>
+<p class="sub">広さと厚さを入れるだけ・何m³／何kg／何袋／いくら</p>
+<h2>1. 敷く場所の広さ</h2>
+<div class="card">
+<div class="tabs" id="sh"><button data-s="r" class="on">四角</button><button data-s="c">円</button><button data-s="t">三角</button><button data-s="a">面積を直接</button></div>
+<div class="g">
+<span id="l_a">縦（m）</span><input id="a" value="3" inputmode="decimal">
+<span id="l_b">横（m）</span><input id="b" value="2" inputmode="decimal">
+<span>厚さ・深さ（cm）<small>防草の砂利は3〜5cm、駐車場は10cm前後がよく使われます</small></span><input id="t" value="5" inputmode="decimal">
+<span>同じ場所の数</span><input id="n" value="1" inputmode="numeric">
+</div>
+<p class="warn hide" id="err">広さと厚さを0より大きい数で入れてください。</p>
+<div class="res">
+<div>面積<b id="o_a">-</b><span id="o_aj"></span></div>
+<div>体積<b id="o_v">-</b><span id="o_vl"></span></div>
+</div>
+</div>
+<h2>2. 材料と袋</h2>
+<div class="card">
+<div class="g">
+<span>材料</span><select id="m"><option value="jari">砂利（玉砂利・化粧砂利）</option><option value="saiseki">砕石</option><option value="suna">砂</option><option value="tsuchi">土（黒土・真砂土など）</option><option value="baiyo">培養土・腐葉土（L売り）</option><option value="con">コンクリート・モルタル（インスタント袋）</option><option value="nama">生コン（m³で注文）</option></select>
+<span id="l_d">比重（t/m³）<small>目安の値。商品・販売店の値に変えてください</small></span><input id="d" value="1.6" inputmode="decimal">
+<span id="l_bag">1袋の重さ（kg）</span><input id="bag" value="20" inputmode="decimal">
+<span>1袋の値段（円）<small>0なら費用は出しません</small></span><input id="p" value="400" inputmode="decimal">
+<span>余裕（%）<small>沈みこみ・ならし・こぼれ分</small></span><input id="mg" value="10" inputmode="decimal">
+</div>
+<div class="big"><small id="o_bs">要る袋の数（余裕込み・切り上げ）</small><b id="o_bn">-</b></div>
+<div class="res">
+<div id="b_w">重さ<b id="o_w">-</b></div>
+<div>余裕込みの体積<b id="o_vm">-</b></div>
+<div>費用の目安<b id="o_c">-</b></div>
+<div>余裕なしなら<b id="o_b0">-</b></div>
+</div>
+<p class="note" id="o_note"></p>
+<p class="note">比重は石の種類・粒の大きさ・湿り気で変わります（砂利・砕石はおおむね1.5〜1.8）。トラックや車で運ぶときは、積める重さ（最大積載量）を先に確かめてください。</p>
+</div>
+<h2>3. 防草シート</h2>
+<div class="card">
+<div class="g">
+<span>シートの幅（m）<small>1mのロールが多い</small></span><input id="sw" value="1" inputmode="decimal">
+<span>重ねる幅（cm）<small>10cm以上がよく使われます</small></span><input id="so" value="10" inputmode="decimal">
+</div>
+<div class="big"><small>要る長さ（四角の場所・長い辺の向きに並べる）</small><b id="o_s">-</b></div>
+<p class="note" id="o_sn"></p>
+</div>
+<h2>4. 早見表（砂利・比重1.6・20kg袋・余裕なし）</h2>
+<div class="card scroll"><table class="h" id="tbl"></table>
+<p class="note">1m²＝約0.6畳。袋の数は切り上げです。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>砂利は1m²に何kg要る？</dt><dd>厚さ×比重で出せます。比重1.6（t/m³）の砂利を厚さ5cmで敷くなら、1m²×0.05m×1.6＝0.08t＝約80kg、20kg袋で4袋が目安です。防草目的なら厚さ3〜5cmくらいがよく使われます。</dd><dt>砂利の比重はいくつ？</dt><dd>砂利・砕石はおおむね1.5〜1.8t/m³くらいで、石の種類・大きさ・乾き具合で変わります。このページは目安の値を入れてあるので、買う商品の表示や販売店の値に変えてください。</dd><dt>コンクリートは何袋要る？</dt><dd>打つ体積（面積×厚さ）を、1袋で作れる量で割ります。1袋で何Lできるかは商品ごとにちがうので、袋の表示を入れてください。生コンを頼むときは体積（m³）に少し余裕を足して伝えます。</dd><dt>培養土は何袋要る？</dt><dd>土は体積（L）で売られていることが多いので、面積×深さをLになおし（1m³＝1000L）、1袋のL数で割ります。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/kabegami/?utm_source=jari&amp;utm_medium=site&amp;utm_campaign=kabegami">壁紙・ペンキ・床材の必要量計算</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=jari&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積計算</a><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=jari&amp;utm_medium=site&amp;utm_campaign=hirosa">広さの換算（畳・坪・m²）</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=jari&amp;utm_medium=site&amp;utm_campaign=tani">単位変換</a><a href="https://mirai-type-lab.github.io/tanka/?utm_source=jari&amp;utm_medium=site&amp;utm_campaign=tanka">単価比較（どっちがお得？）</a><a href="https://mirai-type-lab.github.io/news/?utm_source=jari&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

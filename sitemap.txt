@@ -183,3 +183,4 @@ https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/tsushin/
 https://mirai-type-lab.github.io/recipe/
 https://mirai-type-lab.github.io/suido/
+https://mirai-type-lab.github.io/jari/
