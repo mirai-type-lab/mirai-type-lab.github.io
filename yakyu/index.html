@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>野球の成績計算｜打率・出塁率・長打率・OPS・防御率・WHIPと、あと何本で3割か</title>
+<meta name="description" content="打数・安打・四球などを入れると打率・出塁率・長打率・OPSを、投球回・自責点などから防御率・WHIP・奪三振率を計算。あと何本で目標の打率になるか、規定打席のめやすも。少年野球・ソフトボールの7回にも対応。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/yakyu/">
+<meta property="og:title" content="野球の成績計算（打率・OPS・防御率）">
+<meta property="og:description" content="打率・出塁率・OPS・防御率・WHIPをまとめて計算。あと何本で3割かもわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/yakyu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "野球の成績計算", "url": "https://mirai-type-lab.github.io/yakyu/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "打率の「3割1分2厘」とは？", "acceptedAnswer": {"@type": "Answer", "text": "打率は小数3けたで「.312」のように書き、上から割・分・厘と読みます。.312 は3割1分2厘で、だいたい10打数で3本ちょっとヒットを打つ割合です。"}}, {"@type": "Question", "name": "四球や犠打は打率に入る？", "acceptedAnswer": {"@type": "Answer", "text": "入りません。四球・死球・犠打・犠飛は打数に数えないので、打率は変わりません。出塁率には四球・死球が入り、犠飛は分母にだけ入ります。"}}, {"@type": "Question", "name": "投球回の「.1」「.2」とは？", "acceptedAnswer": {"@type": "Answer", "text": "アウト1つが1/3回なので、「45.1」は45回1/3、「45.2」は45回2/3のことです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.pair{display:flex;gap:6px}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>野球の成績計算</h1>
+<p class="sub">打率・出塁率・長打率・OPS・防御率・WHIPをまとめて</p>
+
+<div class="tabs"><button id="tb_b" class="on">打者</button><button id="tb_p">投手</button></div>
+
+<div id="pb">
+<h2>1. 打者の数字を入れる</h2>
+<div class="card">
+<div class="g">
+<span>打数<small>打席から四死球・犠打・犠飛などを引いた数</small></span><input id="ab" value="120" inputmode="numeric">
+<span>安打<small>本塁打・二塁打・三塁打もふくめた全部</small></span><input id="hh" value="36" inputmode="numeric">
+<span>二塁打</span><input id="d2" value="7" inputmode="numeric">
+<span>三塁打</span><input id="d3" value="1" inputmode="numeric">
+<span>本塁打</span><input id="hr" value="4" inputmode="numeric">
+<span>四球</span><input id="bb" value="14" inputmode="numeric">
+<span>死球</span><input id="hbp" value="2" inputmode="numeric">
+<span>犠打（バント）</span><input id="sh" value="3" inputmode="numeric">
+<span>犠飛</span><input id="sf" value="1" inputmode="numeric">
+<span>三振<small>なければ0</small></span><input id="so" value="22" inputmode="numeric">
+</div>
+<p class="warn hide" id="errb">打数を1以上にし、安打は打数以下、二塁打＋三塁打＋本塁打は安打以下にしてください。</p>
+<div class="big"><small>打率</small><b id="o_avg">-</b></div>
+<div class="res">
+<div>出塁率<b id="o_obp">-</b></div>
+<div>長打率<b id="o_slg">-</b></div>
+<div>OPS<b id="o_ops">-</b></div>
+<div>打席（めやす）<b id="o_pa">-</b></div>
+<div>塁打<b id="o_tb">-</b></div>
+<div>三振率（三振÷打席）<b id="o_k">-</b></div>
+</div>
+<p class="note" id="o_bn"></p>
+</div>
+
+<h2>2. あと何本で目標の打率？</h2>
+<div class="card">
+<div class="g">
+<span>目標の打率<small>「.300」「3割」「0.3」どれでも</small></span><input id="tg" value=".300">
+<span>これからの打数</span><input id="rest" value="30" inputmode="numeric">
+</div>
+<p class="note" id="o_tg"></p>
+<div class="scroll"><table class="h" id="ttg"></table></div>
+</div>
+</div>
+
+<div id="pp" class="hide">
+<h2>1. 投手の数字を入れる</h2>
+<div class="card">
+<div class="g">
+<span>投球回<small>「45 2/3」「45.2」（.1＝1/3回、.2＝2/3回）</small></span><input id="ip" value="45 2/3">
+<span>自責点</span><input id="er" value="14" inputmode="numeric">
+<span>失点<small>なければ空でよい</small></span><input id="r" value="17" inputmode="numeric">
+<span>被安打</span><input id="ph" value="40" inputmode="numeric">
+<span>与四球</span><input id="pbb" value="15" inputmode="numeric">
+<span>与死球</span><input id="phb" value="2" inputmode="numeric">
+<span>奪三振</span><input id="pk" value="38" inputmode="numeric">
+<span>被本塁打</span><input id="phr" value="3" inputmode="numeric">
+<span>勝・敗<small>なければ0</small></span><div class="pair"><input id="w" value="4" inputmode="numeric"><input id="l" value="3" inputmode="numeric"></div>
+<span>1試合の回数<small>プロ・高校は9、少年野球・ソフトは7など</small></span><select id="inn"><option>9</option><option>7</option><option>6</option><option>5</option></select>
+</div>
+<p class="warn hide" id="errp">投球回を0より大きくしてください（「.1」「.2」以外の小数は使えません）。</p>
+<div class="big"><small>防御率</small><b id="o_era">-</b></div>
+<div class="res">
+<div>WHIP<b id="o_whip">-</b></div>
+<div>奪三振率<b id="o_k9">-</b></div>
+<div>与四球率<b id="o_bb9">-</b></div>
+<div>K/BB<b id="o_kbb">-</b></div>
+<div>被打率（めやす）<b id="o_bavg">-</b></div>
+<div>勝率<b id="o_wp">-</b></div>
+</div>
+<p class="note" id="o_pn"></p>
+</div>
+</div>
+
+<h2>規定打席・規定投球回のめやす</h2>
+<div class="card">
+<div class="g"><span>チームの試合数</span><input id="gm" value="143" inputmode="numeric"></div>
+<p class="note" id="o_reg"></p>
+</div>
+
+<button class="c" id="cp">この条件のURLをコピー</button>
+
+<h2>計算のしかた</h2>
+<div class="card scroll"><table class="h">
+<tr><th>数字</th><th>式</th></tr>
+<tr><td>打率</td><td>安打 ÷ 打数</td></tr>
+<tr><td>出塁率</td><td>（安打＋四球＋死球）÷（打数＋四球＋死球＋犠飛）</td></tr>
+<tr><td>長打率</td><td>塁打 ÷ 打数（塁打＝単打＋二塁打×2＋三塁打×3＋本塁打×4）</td></tr>
+<tr><td>OPS</td><td>出塁率＋長打率</td></tr>
+<tr><td>防御率</td><td>自責点 × 1試合の回数 ÷ 投球回</td></tr>
+<tr><td>WHIP</td><td>（被安打＋与四球）÷ 投球回</td></tr>
+<tr><td>奪三振率</td><td>奪三振 × 1試合の回数 ÷ 投球回</td></tr>
+<tr><td>勝率</td><td>勝 ÷（勝＋敗）</td></tr>
+</table>
+<p class="note">打席は「打数＋四球＋死球＋犠打＋犠飛」で出しています（打撃妨害・走塁妨害は入れていません）。被打率は打者の数（被安打÷（投球回×3＋被安打））からのめやすです。端数の切り方や規定の数は、リーグ・大会ごとに決まりがあるので、公式の記録はそちらで確かめてください。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>打率の「3割1分2厘」とは？</dt><dd>打率は小数3けたで「.312」のように書き、上から割・分・厘と読みます。.312 は3割1分2厘で、だいたい10打数で3本ちょっとヒットを打つ割合です。</dd><dt>四球や犠打は打率に入る？</dt><dd>入りません。四球・死球・犠打・犠飛は打数に数えないので、打率は変わりません。出塁率には四球・死球が入り、犠飛は分母にだけ入ります。</dd><dt>投球回の「.1」「.2」とは？</dt><dd>アウト1つが1/3回なので、「45.1」は45回1/3、「45.2」は45回2/3のことです。このページでは「45 2/3」とも入れられます。</dd><dt>少年野球やソフトボールの防御率は？</dt><dd>1試合が7回なら、自責点×7÷投球回で出すことが多いです。「1試合の回数」を変えてください。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/wariai/?utm_source=yakyu&amp;utm_medium=site&amp;utm_campaign=wariai">割合・百分率の計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=yakyu&amp;utm_medium=site&amp;utm_campaign=heikin">平均の計算</a><a href="https://mirai-type-lab.github.io/tokuten/?utm_source=yakyu&amp;utm_medium=site&amp;utm_campaign=tokuten">得点板（スコアボード）</a><a href="https://mirai-type-lab.github.io/bowling/?utm_source=yakyu&amp;utm_medium=site&amp;utm_campaign=bowling">ボウリングのスコア計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=yakyu&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ids=['ab','hh','d2','d3','hr','bb','hbp','sh','sf','so','tg','rest','ip','er','r','ph','pbb','phb','pk','phr','w','l','inn','gm','t'];
+var q=new URLSearchParams(location.search);ids.forEach(function(k){if(k!=='t'&&q.has(k))$(k).value=q.get(k)});
+var mode=q.get('t')==='p'?'p':'b';
+function z(v){return String(v).replace(/[０-９．／]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[,，]/g,'').trim()}
+function n(v){var s=z(v);if(s==='')return 0;var x=Number(s);return x>=0?x:NaN}
+function rate(x){if(!isFinite(x))return '-';var s=(Math.round(x*1000)/1000).toFixed(3);return s.charAt(0)==='0'?s.slice(1):s}
+function wari(x){var m=Math.round(x*1000);if(m>=1000)return '10割';return Math.floor(m/100)+'割'+Math.floor(m%100/10)+'分'+(m%10)+'厘'}
+function f(x,d){return isFinite(x)?(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d):'-'}
+function ipv(v){var s=z(v).replace(/\s+/g,' ');var m=s.match(/^(\d+)(?:\s+([12])\/3)?$/);if(m)return +m[1]+(m[2]?m[2]/3:0);
+ m=s.match(/^([12])\/3$/);if(m)return m[1]/3;m=s.match(/^(\d+)\.([012])$/);if(m)return +m[1]+m[2]/3;return NaN}
+function ipt(x){var o=Math.round(x*3),w=Math.floor(o/3),r=o%3;return w+(r?' '+r+'/3':'')+'回'}
+function tgv(v){var s=z(v);var m=s.match(/^(\d+)割(?:(\d)分)?(?:(\d)厘)?$/);if(m)return (+m[1]*100+(+m[2]||0)*10+(+m[3]||0))/1000;var x=Number(s);if(x>1)x=x/1000;return x}
+function bat(){
+ var ab=n($('ab').value),h=n($('hh').value),d2=n($('d2').value),d3=n($('d3').value),hr=n($('hr').value),bb=n($('bb').value),hbp=n($('hbp').value),sh=n($('sh').value),sf=n($('sf').value),so=n($('so').value);
+ var bad=!(ab>=1)||!(h<=ab)||!(d2+d3+hr<=h)||[h,d2,d3,hr,bb,hbp,sh,sf,so].some(function(x){return isNaN(x)});
+ $('errb').classList.toggle('hide',!bad);
+ if(bad){['o_avg','o_obp','o_slg','o_ops','o_pa','o_tb','o_k'].forEach(function(k){$(k).textContent='-'});$('o_bn').textContent='';$('o_tg').textContent='';$('ttg').innerHTML='';return}
+ var tb=(h-d2-d3-hr)+2*d2+3*d3+4*hr,avg=h/ab,od=ab+bb+hbp+sf,obp=(h+bb+hbp)/od,slg=tb/ab,pa=ab+bb+hbp+sh+sf;
+ $('o_avg').textContent=rate(avg);$('o_obp').textContent=rate(obp);$('o_slg').textContent=rate(slg);$('o_ops').textContent=rate(obp+slg);
+ $('o_pa').textContent=pa;$('o_tb').textContent=tb;$('o_k').textContent=pa?f(so/pa*100,1)+'%':'-';
+ $('o_bn').textContent=h+'安打 ÷ '+ab+'打数 ＝ '+rate(avg)+'（'+wari(avg)+'）。出塁率は（'+h+'＋'+bb+'＋'+hbp+'）÷（'+ab+'＋'+bb+'＋'+hbp+'＋'+sf+'）、長打率は '+tb+'塁打 ÷ '+ab+'打数。';
+ var t=tgv($('tg').value),rs=n($('rest').value);
+ if(!(t>0&&t<=1)||!(rs>=0)){$('o_tg').textContent='目標は .001〜1.000 の間で入れてください。';$('ttg').innerHTML='';return}
+ var need=Math.max(0,Math.ceil(t*(ab+rs)-h-1e-9));
+ $('o_tg').innerHTML=need===0?'<span class="ok">いまの成績のまま、これからの'+rs+'打数でヒット0本でも '+rate(t)+' 以上です。</span>':(need>rs?'<span class="ng">これからの'+rs+'打数を全部ヒットにしても、'+rate((h+rs)/(ab+rs))+' までで '+rate(t)+' には届きません。</span>':'これからの'+rs+'打数で <b>あと'+need+'本</b>（'+rate(need/rs)+'のペース）打てば、'+(ab+rs)+'打数'+(h+need)+'安打で '+rate((h+need)/(ab+rs))+' になります。');
+ var rows='<tr><th>これからの安打</th><th class="r">打率</th></tr>',st=Math.max(0,need-3),en=Math.min(rs,need+3);
+ for(var k=st;k<=en;k++)rows+='<tr'+(k===need?' class="nx"':'')+'><td>'+rs+'打数'+k+'安打</td><td class="r">'+rate((h+k)/(ab+rs))+'</td></tr>';
+ $('ttg').innerHTML=rows;
+}
+function pit(){
+ var ip=ipv($('ip').value),er=n($('er').value),r=n($('r').value),ph=n($('ph').value),bb=n($('pbb').value),hb=n($('phb').value),k=n($('pk').value),hr=n($('phr').value),w=n($('w').value),l=n($('l').value),inn=n($('inn').value);
+ var bad=!(ip>0)||[er,r,ph,bb,hb,k,hr,w,l].some(function(x){return isNaN(x)});
+ $('errp').classList.toggle('hide',!bad);
+ if(bad){['o_era','o_whip','o_k9','o_bb9','o_kbb','o_bavg','o_wp'].forEach(function(x){$(x).textContent='-'});$('o_pn').textContent='';return}
+ var era=er*inn/ip;
+ $('o_era').textContent=f(era,2);$('o_whip').textContent=f((ph+bb)/ip,2);$('o_k9').textContent=f(k*inn/ip,2);$('o_bb9').textContent=f(bb*inn/ip,2);
+ $('o_kbb').textContent=bb?f(k/bb,2):'-';$('o_bavg').textContent=rate(ph/(Math.round(ip*3)+ph));$('o_wp').textContent=(w+l)?rate(w/(w+l)):'-';
+ $('o_pn').textContent='投球回 '+ipt(ip)+'（'+f(ip,3)+'回）。防御率は 自責点'+er+' × '+inn+' ÷ '+f(ip,3)+' ＝ '+f(era,2)+'。'+(r>0?'失点で数えると '+f(r*inn/ip,2)+'（失点率）。':'');
+}
+function reg(){var g=n($('gm').value);$('o_reg').textContent=g>0?'NPB（日本のプロ野球）の決まりでは、規定打席は試合数×3.1＝'+Math.round(g*3.1)+'打席、規定投球回は試合数×1＝'+g+'回です（端数は四捨五入で表示）。アマチュアの大会やリーグは別の決まりのことがあります。':''}
+function calc(){bat();pit();reg()}
+function setMode(m){mode=m;$('pb').classList.toggle('hide',m!=='b');$('pp').classList.toggle('hide',m!=='p');$('tb_b').classList.toggle('on',m==='b');$('tb_p').classList.toggle('on',m==='p')}
+$('tb_b').onclick=function(){setMode('b')};$('tb_p').onclick=function(){setMode('p')};
+ids.forEach(function(k){if(k!=='t')$(k).addEventListener('input',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();p.set('t',mode);ids.forEach(function(k){if(k!=='t')p.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+p.toString();
+ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){$('cp').textContent='コピーしました'},function(){prompt('このURLをコピーしてください',u)})};
+setMode(mode);calc();
+})();
+</script>
+</body>
+</html>

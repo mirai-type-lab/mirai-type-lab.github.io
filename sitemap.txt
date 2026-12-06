@@ -13,7 +13,6 @@ https://mirai-type-lab.github.io/mojisu/
 https://mirai-type-lab.github.io/zeikomi/
 https://mirai-type-lab.github.io/warikan/
 https://mirai-type-lab.github.io/wariai/
-https://mirai-type-lab.github.io/curtain/
 https://mirai-type-lab.github.io/denkidai/
 https://mirai-type-lab.github.io/tani/
 https://mirai-type-lab.github.io/kuji/
@@ -147,6 +146,7 @@ https://mirai-type-lab.github.io/anki/
 https://mirai-type-lab.github.io/battery/
 https://mirai-type-lab.github.io/bowling/
 https://mirai-type-lab.github.io/counter/
+https://mirai-type-lab.github.io/curtain/
 https://mirai-type-lab.github.io/font/
 https://mirai-type-lab.github.io/furusato/
 https://mirai-type-lab.github.io/gamen/
@@ -166,6 +166,7 @@ https://mirai-type-lab.github.io/koteishisan/
 https://mirai-type-lab.github.io/mahjong/
 https://mirai-type-lab.github.io/metronome/
 https://mirai-type-lab.github.io/nenkin/
+https://mirai-type-lab.github.io/penki/
 https://mirai-type-lab.github.io/petto/
 https://mirai-type-lab.github.io/recipe/
 https://mirai-type-lab.github.io/shitsudo/
@@ -178,6 +179,7 @@ https://mirai-type-lab.github.io/suiso/
 https://mirai-type-lab.github.io/taisen/
 https://mirai-type-lab.github.io/taishoku/
 https://mirai-type-lab.github.io/taiya/
+https://mirai-type-lab.github.io/takuhai/
 https://mirai-type-lab.github.io/tanka/
 https://mirai-type-lab.github.io/teate/
 https://mirai-type-lab.github.io/tedori/
@@ -187,11 +189,10 @@ https://mirai-type-lab.github.io/tsushin/
 https://mirai-type-lab.github.io/typing/
 https://mirai-type-lab.github.io/yachin/
 https://mirai-type-lab.github.io/yakudoshi/
+https://mirai-type-lab.github.io/yakyu/
 https://mirai-type-lab.github.io/yoshi/
 https://mirai-type-lab.github.io/yoteibi/
 https://mirai-type-lab.github.io/yubin/
 https://mirai-type-lab.github.io/yukyu/
 https://mirai-type-lab.github.io/zangyo/
 https://mirai-type-lab.github.io/zouyo/
-https://mirai-type-lab.github.io/takuhai/
-https://mirai-type-lab.github.io/penki/
