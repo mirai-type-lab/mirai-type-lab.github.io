@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>歩数の計算｜歩数⇔距離・時間・消費カロリー（歩幅のめやす）</title>
+<meta name="description" content="歩数から歩いた距離・時間・消費カロリーを、距離から歩数を計算。歩幅は身長から出すめやすか自分の歩幅で。今日の目標まであと何歩・何分もわかります。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hosu/">
+<meta property="og:title" content="歩数の計算">
+<meta property="og:description" content="1万歩は何km？何分？何kcal？歩数⇔距離をすぐ計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hosu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "歩数の計算", "url": "https://mirai-type-lab.github.io/hosu/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1万歩は何km？", "acceptedAnswer": {"@type": "Answer", "text": "歩幅70cmなら10000×0.7m＝7kmです。歩幅は人と歩き方でちがうので、自分の歩幅で計算してください。"}}, {"@type": "Question", "name": "歩幅はどう調べる？", "acceptedAnswer": {"@type": "Answer", "text": "長さのわかる所（例 10m）をふだんどおり歩き、歩数で割ります。身長×0.45はよく使われる大まかなめやすです。"}}, {"@type": "Question", "name": "消費カロリーはどう計算している？", "acceptedAnswer": {"@type": "Answer", "text": "METs×体重kg×時間×1.05 の式で、歩く速さごとのMETs（身体活動の強さ）を使ったおおよその値です。体格や坂道などで変わります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>歩数の計算</h1>
+<p class="sub">歩数⇔距離・時間・消費カロリー（おおよそ）</p>
+
+<h2>1. からだと歩き方</h2>
+<div class="card">
+<div class="g">
+<span>身長（cm）</span><input id="ht" value="165" inputmode="decimal">
+<span>歩幅（cm）<small>空なら身長×0.45のめやす</small></span><input id="st" value="" inputmode="decimal" placeholder="">
+<span>体重（kg）<small>カロリーの計算だけに使います</small></span><input id="wt" value="60" inputmode="decimal">
+<span>歩く速さ</span><select id="sp"><option value="3.2">ゆっくり（時速3.2km）</option><option value="4" selected>ふつう（時速4km）</option><option value="4.8">やや速め（時速4.8km）</option><option value="5.6">速歩き（時速5.6km）</option><option value="6.4">とても速い（時速6.4km）</option></select>
+</div>
+<p class="note" id="o_st"></p>
+<p class="warn hide" id="err">身長（または歩幅）・体重に正の数を入れてください。</p>
+</div>
+
+<h2>2. 歩数から</h2>
+<div class="card">
+<div class="g"><span>歩数</span><input id="steps" value="8000" inputmode="numeric"></div>
+<div class="big"><small>歩いた距離</small><b id="o_km">-</b></div>
+<div class="res">
+<div>かかる時間<b id="o_min">-</b></div>
+<div>消費カロリー（おおよそ）<b id="o_kc">-</b></div>
+</div>
+<p class="note" id="o_kc2"></p>
+</div>
+
+<h2>3. 距離から歩数</h2>
+<div class="card">
+<div class="g"><span>距離（km）<small>例 駅まで1.2km</small></span><input id="dist" value="1.2" inputmode="decimal"></div>
+<div class="res">
+<div>歩数<b id="o_ds">-</b></div>
+<div>かかる時間<b id="o_dm">-</b></div>
+</div>
+</div>
+
+<h2>4. 今日の目標まで</h2>
+<div class="card">
+<div class="g">
+<span>今日いままでの歩数</span><input id="now" value="4500" inputmode="numeric">
+<span>目標の歩数</span><input id="goal" value="8000" inputmode="numeric">
+</div>
+<div class="big"><small>あと</small><b id="o_g">-</b></div>
+<div class="res">
+<div>距離にすると<b id="o_gk">-</b></div>
+<div>歩く時間<b id="o_gm">-</b></div>
+</div>
+<div class="bar"><i id="o_bar" style="width:0"></i></div>
+</div>
+
+<h2>5. 早見表</h2>
+<div class="card scroll"><table class="h" id="tb"></table>
+<p class="note">上の歩幅・体重・速さで計算。坂道・階段・荷物があると時間とカロリーは変わります。</p></div>
+
+<p style="text-align:center"><button class="c" id="cp">この条件のURLをコピー</button></p>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>1万歩は何km？</dt><dd>歩幅70cmなら 10000×0.7m＝7km です。歩幅は人と歩き方でちがうので、自分の歩幅で計算してください。</dd>
+<dt>歩幅はどう調べる？</dt><dd>長さのわかる所（例 10m）をふだんどおり歩き、距離÷歩数で出します。身長×0.45はよく使われる大まかなめやすです。</dd>
+<dt>消費カロリーはどう計算している？</dt><dd>METs（身体活動の強さ）×体重kg×時間×1.05 の式で、歩く速さごとのMETs（ゆっくり2.8・ふつう3.0・やや速め3.5・速歩き4.3・とても速い5.0、身体活動の表の値）を使ったおおよその値です。「歩いて増えた分」は、じっとしていても使う分（1METs）を引いた値です。</dd>
+<dt>入力した内容は保存されますか？</dt><dd>いいえ。計算はこのページの中だけで行い、送信も保存もしません。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/hayasa/?utm_source=hosu&amp;utm_medium=site&amp;utm_campaign=hayasa">速さ・時間・距離</a><a href="https://mirai-type-lab.github.io/pace/?utm_source=hosu&amp;utm_medium=site&amp;utm_campaign=pace">ペース計算</a><a href="https://mirai-type-lab.github.io/bmi/?utm_source=hosu&amp;utm_medium=site&amp;utm_campaign=bmi">BMI計算</a><a href="https://mirai-type-lab.github.io/shukushaku/?utm_source=hosu&amp;utm_medium=site&amp;utm_campaign=shukushaku">縮尺の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=hosu&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function num(v){v=String(v).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');return v===''?NaN:Number(v)}
+function f(x,d){return x.toLocaleString('ja-JP',{maximumFractionDigits:d||0})}
+function T(min){if(!(min>=0))return '-';var m=Math.round(min);if(m<60)return m+'分';var h=Math.floor(m/60),r=m%60;return h+'時間'+(r?r+'分':'')}
+function K(km){return km<1?f(km*1000)+'m':f(km,2)+'km'}
+var METS={'3.2':2.8,'4':3.0,'4.8':3.5,'5.6':4.3,'6.4':5.0};
+function calc(){
+ var ht=num($('ht').value),st=num($('st').value),wt=num($('wt').value),v=$('sp').value,kmh=Number(v),me=METS[v];
+ var auto=!(st>0);if(auto)st=ht*0.45;
+ $('st').placeholder=ht>0?f(ht*0.45,1):'';
+ var ok=st>0&&wt>0;$('err').classList.toggle('hide',ok);
+ var ids=['o_km','o_min','o_kc','o_ds','o_dm','o_g','o_gk','o_gm'];
+ if(!ok){ids.forEach(function(id){$(id).textContent='-'});$('tb').innerHTML='';$('o_kc2').textContent='';$('o_st').textContent='';return}
+ $('o_st').textContent='歩幅 '+f(st,1)+'cm'+(auto?'（身長×0.45のめやす）':'')+'・1kmは約'+f(100000/st)+'歩・1分に約'+f(kmh*100000/60/st)+'歩';
+ function km(s){return s*st/100000}
+ function mn(s){return km(s)/kmh*60}
+ function kc(s){return me*wt*mn(s)/60*1.05}
+ var s=num($('steps').value);
+ if(s>=0){$('o_km').textContent=K(km(s));$('o_min').textContent=T(mn(s));$('o_kc').textContent='約'+f(kc(s))+'kcal';$('o_kc2').textContent='このうち歩いて増えた分（じっとしている分を引く）は約'+f(kc(s)*(me-1)/me)+'kcal。'}
+ else{['o_km','o_min','o_kc'].forEach(function(id){$(id).textContent='-'});$('o_kc2').textContent=''}
+ var d=num($('dist').value);
+ if(d>=0){var ds=d*100000/st;$('o_ds').textContent='約'+f(Math.round(ds))+'歩';$('o_dm').textContent=T(d/kmh*60)}else{$('o_ds').textContent=$('o_dm').textContent='-'}
+ var n=num($('now').value),g=num($('goal').value);
+ if(n>=0&&g>0){var r=Math.max(g-n,0);$('o_g').textContent=r===0?'達成しました':f(r)+'歩';$('o_gk').textContent=K(km(r));$('o_gm').textContent=T(mn(r));$('o_bar').style.width=Math.min(n/g,1)*100+'%'}
+ else{['o_g','o_gk','o_gm'].forEach(function(id){$(id).textContent='-'});$('o_bar').style.width='0'}
+ var t='<tr><th>歩数</th><th class="r">距離</th><th class="r">時間</th><th class="r">kcal</th></tr>';
+ [1000,2000,3000,5000,6000,8000,10000,12000,15000,20000].forEach(function(x){t+='<tr><td>'+f(x)+'歩</td><td class="r">'+K(km(x))+'</td><td class="r">'+T(mn(x))+'</td><td class="r">'+f(kc(x))+'</td></tr>'});
+ $('tb').innerHTML=t;
+}
+var IDS=['ht','st','wt','sp','steps','dist','now','goal'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}};
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(id){if(q.get(id)!==null)$(id).value=q.get(id)});if(!METS[$('sp').value])$('sp').value='4'}catch(e){}
+calc();
+})();
+</script>
+</body>
+</html>

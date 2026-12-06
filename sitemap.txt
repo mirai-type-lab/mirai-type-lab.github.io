@@ -202,3 +202,4 @@ https://mirai-type-lab.github.io/zangyo/
 https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/shukushaku/
 https://mirai-type-lab.github.io/dokusho/
+https://mirai-type-lab.github.io/hosu/
