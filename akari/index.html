@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>照明の明るさ計算｜何畳に何ルーメン・今の照明は何畳向け・ルクスと電気代</title>
+<meta name="description" content="部屋の畳数・広さから、シーリングライトに要るルーメン（日本照明器具工業会ガイドA121：2023の適用畳数表のめやす）を表示。今の照明のルーメンから何畳向けか、床の明るさ（ルクス）の目安、消費電力から1か月の電気代も。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/akari/">
+<meta property="og:title" content="照明の明るさ計算">
+<meta property="og:description" content="何畳に何ルーメン・今の照明は何畳向け・ルクスと電気代がわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/akari/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "照明の明るさ計算", "url": "https://mirai-type-lab.github.io/akari/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "6畳の部屋には何ルーメン？", "acceptedAnswer": {"@type": "Answer", "text": "日本照明器具工業会のガイドA121：2023では、6畳の基準定格光束は3200lm、範囲は2700〜3699lmとされています（照明器具メーカーの解説ページより）。製品の箱やカタログの「適用畳数」とあわせて確かめてください。"}}, {"@type": "Question", "name": "8畳・10畳・12畳は？", "acceptedAnswer": {"@type": "Answer", "text": "同じ表で、8畳は3800lm（3300〜4299lm）、10畳は4400lm（3900〜4899lm）、12畳は5000lm（4500〜5499lm）、14畳は5600lm（5100〜6099lm）です。"}}, {"@type": "Question", "name": "ルーメンとルクスのちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "ルーメン（lm）は照明が出す光の量、ルクス（lx）は床や机の面に届く明るさです。同じルーメンでも部屋が広いほどルクスは下がります。"}}, {"@type": "Question", "name": "16畳以上の部屋は？", "acceptedAnswer": {"@type": "Answer", "text": "ガイドでは16畳以上は1台での畳数表示を設けていません。照明を2台以上に分けるか、メーカーの大きな部屋向けの製品の表示を確かめてください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>照明の明るさ計算</h1>
+<p class="sub">何畳に何ルーメン・今の照明は何畳向け・ルクスと電気代</p>
+<h2>1. 部屋の広さを入れる</h2>
+<div class="card">
+<div class="g">
+<span>広さの入れ方</span><select id="mode"><option value="jo">畳数</option><option value="m2">m²</option><option value="wd">たて×よこ（m）</option></select>
+<span id="l1">畳数</span><input id="a" value="6" inputmode="decimal">
+<span id="l2" class="hide">よこ（m）</span><input id="b" value="" inputmode="decimal" class="hide">
+<span>1畳の広さ（m²）<small>めやす1.62（江戸間1.55・団地間1.45・京間1.82）</small></span><input id="jm" value="1.62" inputmode="decimal">
+</div>
+<p class="warn hide" id="err">数字を入れてください。</p>
+<div class="big"><small>選ぶシーリングライトの明るさ（めやす）</small><b id="o_lm">-</b></div>
+<div class="res">
+<div>部屋の広さ<b id="o_area">-</b></div>
+<div>表のどの段か<b id="o_rank">-</b></div>
+</div>
+<p class="note" id="hint"></p>
+</div>
+<h2>2. 今の照明（買う照明）を入れる</h2>
+<div class="card">
+<div class="g">
+<span>明るさ（lm）<small>箱・本体・カタログの「定格光束」「全光束」</small></span><input id="lm" value="3500" inputmode="numeric">
+<span>消費電力（W）<small>空なら電気代は出しません</small></span><input id="w" value="30" inputmode="decimal">
+<span>1日につける時間</span><input id="h" value="6" inputmode="decimal">
+<span>電気の単価（円/kWh）<small>検針票の請求額÷使用量で入れると近くなります</small></span><input id="yen" value="31" inputmode="decimal">
+<span>照明率×保守率<small>床に届く割合のめやす。初期0.5</small></span><input id="u" value="0.5" inputmode="decimal">
+</div>
+<div class="res">
+<div>何畳向けの明るさか<b id="o_fit">-</b></div>
+<div>床の明るさ（平均の目安）<b id="o_lx">-</b></div>
+<div>1Wあたりの明るさ<b id="o_eff">-</b></div>
+<div>1か月（30日）の電気代<b id="o_mon">-</b></div>
+<div>1年の電気代<b id="o_yr">-</b></div>
+<div>この部屋の目安との差<b id="o_diff">-</b></div>
+</div>
+<div class="bar"><i id="bar" style="width:0"></i></div>
+<p class="note">床の明るさ＝明るさ（lm）×照明率×保守率÷床の面積（m²）で出す、ざっくりした目安です。天井の高さ・壁の色・照明の形で変わります。</p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>3. 適用畳数と明るさの表</h2>
+<div class="card">
+<div class="scroll"><table class="h" id="tb"></table></div>
+<p class="note">日本照明器具工業会 ガイドA121：2023 の適用畳数表示基準（<a href="https://www.motom-jp.com/2024/02/21/%E5%A4%B1%E6%95%97%E3%81%97%E3%81%AA%E3%81%84%E3%82%B7%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%A9%E3%82%A4%E3%83%88%E3%81%AE%E9%81%B8%E3%81%B3%E6%96%B9%E3%82%92%E5%BE%B9%E5%BA%95%E8%A7%A3%E8%AA%AC/" rel="nofollow">照明器具メーカーの解説ページ</a>に載っている値）。以前の2011年版とは値がちがうので、古いカタログとは合わないことがあります。いちばん確かなのは製品の「適用畳数」の表示です。16畳以上は1台での畳数表示がありません。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>6畳の部屋には何ルーメン？</dt><dd>日本照明器具工業会のガイドA121：2023では、6畳の基準定格光束は3200lm、範囲は2700〜3699lmとされています（照明器具メーカーの解説ページより）。製品の箱やカタログの「適用畳数」とあわせて確かめてください。</dd><dt>8畳・10畳・12畳は？</dt><dd>同じ表で、8畳は3800lm（3300〜4299lm）、10畳は4400lm（3900〜4899lm）、12畳は5000lm（4500〜5499lm）、14畳は5600lm（5100〜6099lm）です。</dd><dt>ルーメンとルクスのちがいは？</dt><dd>ルーメン（lm）は照明が出す光の量、ルクス（lx）は床や机の面に届く明るさです。同じルーメンでも部屋が広いほどルクスは下がります。</dd><dt>16畳以上の部屋は？</dt><dd>ガイドでは16畳以上は1台での畳数表示を設けていません。照明を2台以上に分けるか、メーカーの大きな部屋向けの製品の表示を確かめてください。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=akari&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代の計算</a><a href="https://mirai-type-lab.github.io/curtain/?utm_source=akari&amp;utm_medium=site&amp;utm_campaign=curtain">カーテンのサイズ計算</a><a href="https://mirai-type-lab.github.io/kabegami/?utm_source=akari&amp;utm_medium=site&amp;utm_campaign=kabegami">壁紙・床材の量</a><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=akari&amp;utm_medium=site&amp;utm_campaign=hirosa">広さの換算</a><a href="https://mirai-type-lab.github.io/?utm_source=akari&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var T=[[4.5,2700,2200,3199],[6,3200,2700,3699],[8,3800,3300,4299],[10,4400,3900,4899],[12,5000,4500,5499],[14,5600,5100,6099]];
+function num(v){v=String(v).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');return v===''?NaN:parseFloat(v)}
+function f(x,d){return x.toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:0})}
+function calc(){
+ var mode=$('mode').value,a=num($('a').value),b=num($('b').value),jm=num($('jm').value);
+ $('l1').textContent=mode==='jo'?'畳数':(mode==='m2'?'広さ（m²）':'たて（m）');
+ $('l2').classList.toggle('hide',mode!=='wd');$('b').classList.toggle('hide',mode!=='wd');
+ var ok=a>0&&jm>0&&(mode!=='wd'||b>0);
+ $('err').classList.toggle('hide',ok);
+ var jo=NaN,m2=NaN,row=null;
+ if(ok){
+  if(mode==='jo'){jo=a;m2=a*jm}else if(mode==='m2'){m2=a;jo=a/jm}else{m2=a*b;jo=m2/jm}
+  for(var i=0;i<T.length;i++){if(jo<=T[i][0]+1e-9){row=T[i];break}}
+  $('o_area').textContent=f(jo,1)+'畳・'+f(m2,1)+'m²';
+  if(row){$('o_lm').textContent=f(row[1],0)+' lm';$('o_rank').textContent='〜'+row[0]+'畳';$('hint').textContent='範囲は'+f(row[2],0)+'〜'+f(row[3],0)+'lm。この範囲で「〜'+row[0]+'畳」と表示された製品がめやすです。調光で暗くできるので、迷ったら1つ上の段を選ぶ人も多いです。'}
+  else{$('o_lm').textContent='1台では表示なし';$('o_rank').textContent='14畳より広い';$('hint').textContent='14畳より広い部屋は、1台での畳数表示がありません。2台以上に分けるか、メーカーの大きな部屋向け製品の表示を確かめてください（参考：14畳は5600lm）。'}
+ }else{['o_lm','o_area','o_rank'].forEach(function(id){$(id).textContent='-'});$('hint').textContent=''}
+ var lm=num($('lm').value),w=num($('w').value),h=num($('h').value),yen=num($('yen').value),u=num($('u').value);
+ if(lm>0){
+  var fit='4.5畳より小さい部屋向け';for(var k=T.length-1;k>=0;k--){if(lm>=T[k][2]){fit='〜'+T[k][0]+'畳'+(lm>T[k][3]&&k===T.length-1?'以上の明るさ':'');break}}
+  $('o_fit').textContent=fit;
+  $('o_lx').textContent=(m2>0&&u>0)?f(lm*u/m2,0)+' lx':'-';
+  $('o_eff').textContent=w>0?f(lm/w,0)+' lm/W':'-';
+  if(w>0&&h>=0&&yen>0){var d=w/1000*h*yen;$('o_mon').textContent=f(d*30,0)+' 円';$('o_yr').textContent=f(d*365,0)+' 円'}else{$('o_mon').textContent='-';$('o_yr').textContent='-'}
+  if(row){var df=lm-row[1];$('o_diff').textContent=(df>=0?'+':'')+f(df,0)+' lm';$('bar').style.width=Math.min(100,lm/row[1]*50)+'%'}else{$('o_diff').textContent='-';$('bar').style.width='0'}
+ }else{['o_fit','o_lx','o_eff','o_mon','o_yr','o_diff'].forEach(function(id){$(id).textContent='-'})}
+ var t='<tr><th>適用畳数</th><th class="r">基準（lm）</th><th class="r">範囲（lm）</th><th class="r">床の目安</th></tr>';
+ T.forEach(function(r){t+='<tr'+(row===r?' class="nx"':'')+'><td>〜'+r[0]+'畳</td><td class="r">'+f(r[1],0)+'</td><td class="r">'+f(r[2],0)+'〜'+f(r[3],0)+'</td><td class="r">'+((jm>0&&u>0)?f(r[1]*u/(r[0]*jm),0)+'lx':'-')+'</td></tr>'});
+ $('tb').innerHTML=t;
+}
+var IDS=['mode','a','b','jm','lm','w','h','yen','u'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}};
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(id){if(q.get(id)!==null)$(id).value=q.get(id)})}catch(e){}
+calc();
+})();
+</script>
+</body>
+</html>
