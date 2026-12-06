@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>血液型の遺伝の計算｜両親の血液型から子どもは何型？（確率・組み合わせ表）</title>
+<meta name="description" content="父と母の血液型（ABO式・Rh式）から、生まれる子の血液型の組み合わせと確率を計算。AOかAAかわからない時は、ありうる範囲で表示。子と親1人の血液型から、もう1人の親でありうる型も。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/ketsueki/">
+<meta property="og:title" content="血液型の遺伝の計算">
+<meta property="og:description" content="A型×B型の子は何型？両親の血液型から子の血液型と確率をすぐ計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/ketsueki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "血液型の遺伝の計算", "url": "https://mirai-type-lab.github.io/ketsueki/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A型とB型の親から、どの血液型の子が生まれる？", "acceptedAnswer": {"@type": "Answer", "text": "親の遺伝子の組み合わせ（AAかAOか、BBかBOか）しだいで、A・B・O・ABのどれも生まれる可能性があります。両親ともAO・BOなら、それぞれ25%です。"}}, {"@type": "Question", "name": "O型どうしの親からA型の子は生まれる？", "acceptedAnswer": {"@type": "Answer", "text": "ふつうのABO式の遺伝ではO型どうしの子はO型だけです。ただし、ごくまれにcisAB型やボンベイ型など、この表に当てはまらない例が知られています。"}}, {"@type": "Question", "name": "AB型の親からO型の子は生まれる？", "acceptedAnswer": {"@type": "Answer", "text": "ふつうはAB型の親はAかBの遺伝子を必ず渡すので、子はO型になりません。まれな例外はあります。"}}, {"@type": "Question", "name": "この結果で親子関係がわかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。血液型は遺伝のしくみを知るためのめやすで、親子関係の判定には使えません。まれな例外もあります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.pill{display:inline-block;margin:3px 4px 0 0;padding:3px 10px;border-radius:12px;font-size:13px;background:#e9edf6}
+.pill.ok{background:#3b5bdb;color:#fff}
+.pill.ng{background:#f1f3f5;color:#aaa;text-decoration:line-through}
+.res{grid-template-columns:repeat(4,1fr)}
+.res.r2{grid-template-columns:repeat(2,1fr)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>血液型の遺伝の計算</h1>
+<p class="sub">両親の血液型から、子どもの血液型と確率（ABO式・Rh式）</p>
+
+<h2>1. 両親の血液型</h2>
+<div class="card">
+<div class="g">
+<span>父（または親1）</span><select id="p1"><option>A</option><option>B</option><option>O</option><option>AB</option></select>
+<span>遺伝子の組み合わせ<small>わからなければ「わからない」</small></span><select id="g1"></select>
+<span>母（または親2）</span><select id="p2"><option>A</option><option selected>B</option><option>O</option><option>AB</option></select>
+<span>遺伝子の組み合わせ</span><select id="g2"></select>
+</div>
+<p class="note">A型の人の遺伝子はAAかAO、B型はBBかBO、O型はOO、AB型はABです。ふつうは血液検査ではわからないので「わからない」のままで大丈夫です。</p>
+</div>
+
+<h2>2. 子どもの血液型（ABO式）</h2>
+<div class="card">
+<div class="res" id="o_abo"></div>
+<p class="note" id="o_abo2"></p>
+</div>
+
+<h2>3. Rh式（＋／−）</h2>
+<div class="card">
+<div class="g">
+<span>父（または親1）</span><select id="r1"><option value="u">Rh＋（＋＋か＋−かわからない）</option><option value="pp">Rh＋（＋＋）</option><option value="pn">Rh＋（＋−）</option><option value="nn">Rh−</option></select>
+<span>母（または親2）</span><select id="r2"><option value="u">Rh＋（＋＋か＋−かわからない）</option><option value="pp">Rh＋（＋＋）</option><option value="pn">Rh＋（＋−）</option><option value="nn">Rh−</option></select>
+</div>
+<div class="res r2" id="o_rh"></div>
+</div>
+
+<h2>4. 子と親1人から、もう1人の親の型</h2>
+<div class="card">
+<div class="g">
+<span>子の血液型</span><select id="c"><option>A</option><option>B</option><option selected>O</option><option>AB</option></select>
+<span>わかっている親の血液型</span><select id="k"><option selected>A</option><option>B</option><option>O</option><option>AB</option></select>
+</div>
+<p style="margin-top:8px" id="o_rev"></p>
+</div>
+
+<h2>5. 組み合わせ表（ABO式）</h2>
+<div class="card scroll"><table class="h" id="tb"></table>
+<p class="note">○＝生まれる可能性がある、−＝ふつうは生まれない。確率は遺伝子の組み合わせで変わるので、表では可能性だけを示しています。</p></div>
+
+<p style="text-align:center"><button class="c" id="cp">この条件のURLをコピー</button></p>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>A型とB型の親から、どの血液型の子が生まれる？</dt><dd>親の遺伝子の組み合わせ（AAかAOか、BBかBOか）しだいで、A・B・O・ABのどれも生まれる可能性があります。両親ともAO・BOなら、それぞれ25%です。</dd>
+<dt>O型どうしの親からA型の子は生まれる？</dt><dd>ふつうのABO式の遺伝ではO型どうしの子はO型だけです。ただし、ごくまれにcisAB型やボンベイ型など、この表に当てはまらない例が知られています。</dd>
+<dt>AB型の親からO型の子は生まれる？</dt><dd>ふつうはAB型の親はAかBの遺伝子を必ず渡すので、子はO型になりません。まれな例外はあります。</dd>
+<dt>この結果で親子関係がわかりますか？</dt><dd>いいえ。血液型は遺伝のしくみを知るためのめやすで、親子関係の判定には使えません。まれな例外もあります。</dd>
+<dt>「わからない」の時の確率はどう出している？</dt><dd>AAとAO（BBとBO）のどちらの場合も計算し、いちばん低い〜いちばん高い確率を「〜」で表示しています。人口の中での割合は使っていません。</dd>
+<dt>入力した内容は保存されますか？</dt><dd>いいえ。計算はこのページの中だけで行い、送信も保存もしません。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=ketsueki&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率の計算</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=ketsueki&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢の計算</a><a href="https://mirai-type-lab.github.io/shindan/?utm_source=ketsueki&amp;utm_medium=site&amp;utm_campaign=shindan">診断</a><a href="https://mirai-type-lab.github.io/?utm_source=ketsueki&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var G={A:['AA','AO'],B:['BB','BO'],O:['OO'],AB:['AB']};
+var T=['A','B','O','AB'];
+function ph(a,b){var s=a+b;if(s.indexOf('A')>=0&&s.indexOf('B')>=0)return 'AB';if(s.indexOf('A')>=0)return 'A';if(s.indexOf('B')>=0)return 'B';return 'O'}
+function dist(x,y){var r={A:0,B:0,O:0,AB:0};for(var i=0;i<2;i++)for(var j=0;j<2;j++)r[ph(x[i],y[j])]+=.25;return r}
+function fill(sel,t,keep){var o=G[t],h=o.length>1?'<option value="u">わからない</option>':'';o.forEach(function(g){h+='<option value="'+g+'">'+g+'</option>'});sel.innerHTML=h;if(keep&&o.indexOf(keep)>=0)sel.value=keep}
+function gl(t,g){return g&&g!=='u'?[g]:G[t]}
+function pc(x){return Math.round(x*1000)/10+'%'}
+function calc(){
+ var p1=$('p1').value,p2=$('p2').value;
+ var L1=gl(p1,$('g1').value),L2=gl(p2,$('g2').value),mn={},mx={};
+ T.forEach(function(t){mn[t]=1;mx[t]=0});
+ L1.forEach(function(a){L2.forEach(function(b){var d=dist(a,b);T.forEach(function(t){mn[t]=Math.min(mn[t],d[t]);mx[t]=Math.max(mx[t],d[t])})})});
+ var h='';T.forEach(function(t){var v=mx[t]===0?'0%':(mn[t]===mx[t]?pc(mn[t]):pc(mn[t])+'〜'+pc(mx[t]));h+='<div>'+t+'型<b style="font-size:16px'+(mx[t]===0?';color:#bbb':'')+'">'+v+'</b></div>'});
+ $('o_abo').innerHTML=h;
+ var pos=T.filter(function(t){return mx[t]>0});
+ $('o_abo2').textContent=p1+'型×'+p2+'型の子でありうるのは '+pos.map(function(t){return t+'型'}).join('・')+'。'+((L1.length>1||L2.length>1)?'「〜」は遺伝子の組み合わせ（AA/AO・BB/BO）しだいで変わる範囲です。':'')+'ごくまれに例外（cisAB型など）があります。';
+ var R={u:['++','+-'],pp:['++'],pn:['+-'],nn:['--']},a=R[$('r1').value],b=R[$('r2').value],lo=1,hi=0;
+ a.forEach(function(x){b.forEach(function(y){var n=0;for(var i=0;i<2;i++)for(var j=0;j<2;j++)if(x[i]==='-'&&y[j]==='-')n+=.25;lo=Math.min(lo,n);hi=Math.max(hi,n)})});
+ function rg(l,h){return l===h?pc(l):pc(l)+'〜'+pc(h)}
+ $('o_rh').innerHTML='<div>Rh＋<b>'+rg(1-hi,1-lo)+'</b></div><div>Rh−<b'+(hi===0?' style="color:#bbb"':'')+'>'+rg(lo,hi)+'</b></div>';
+ var c=$('c').value,k=$('k').value,ok=[];
+ T.forEach(function(t){var can=G[k].some(function(x){return G[t].some(function(y){return dist(x,y)[c]>0})});if(can)ok.push(t)});
+ $('o_rev').innerHTML=(ok.length?'もう1人の親でありうる型：':'')+T.map(function(t){return '<span class="pill '+(ok.indexOf(t)>=0?'ok':'ng')+'">'+t+'型</span>'}).join('')+(ok.length?'':'<br><span class="warn">ふつうの遺伝では、この親から'+c+'型の子は生まれません（まれな例外あり）。</span>');
+ var tb='<tr><th>親の組み合わせ</th>'+T.map(function(t){return '<th class="r">'+t+'</th>'}).join('')+'</tr>';
+ for(var i=0;i<4;i++)for(var j=i;j<4;j++){var x=T[i],y=T[j],m={};G[x].forEach(function(a){G[y].forEach(function(b){var d=dist(a,b);T.forEach(function(t){if(d[t]>0)m[t]=1})})});
+  var on=(x===p1&&y===p2)||(x===p2&&y===p1);tb+='<tr'+(on?' class="nx"':'')+'><td>'+x+'×'+y+'</td>'+T.map(function(t){return '<td class="r">'+(m[t]?'○':'−')+'</td>'}).join('')+'</tr>'}
+ $('tb').innerHTML=tb;
+}
+function sync(n){fill($('g'+n),$('p'+n).value,$('g'+n).value)}
+['p1','p2'].forEach(function(id,ix){$(id).addEventListener('change',function(){sync(ix+1);calc()})});
+['g1','g2','r1','r2','c','k'].forEach(function(id){$(id).addEventListener('change',calc)});
+try{var q=new URLSearchParams(location.search);['p1','p2','r1','r2','c','k'].forEach(function(id){var v=q.get(id);if(v&&[].some.call($(id).options,function(o){return o.value===v}))$(id).value=v})}catch(e){}
+sync(1);sync(2);
+try{var q2=new URLSearchParams(location.search);['g1','g2'].forEach(function(id){var v=q2.get(id);if(v&&[].some.call($(id).options,function(o){return o.value===v}))$(id).value=v})}catch(e){}
+calc();
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();['p1','g1','p2','g2','r1','r2','c','k'].forEach(function(id){q.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);$('cp').textContent='コピーしました'}catch(e){prompt('URL',u)}});
+})();
+</script>
+</body>
+</html>
