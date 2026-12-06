@@ -208,3 +208,4 @@ https://mirai-type-lab.github.io/yukyu/
 https://mirai-type-lab.github.io/zangyo/
 https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/pan/
+https://mirai-type-lab.github.io/onkai/

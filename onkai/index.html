@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音の周波数・音程の計算｜音名⇔Hz・セントのずれ・音程・ギターのフレット位置</title>
+<meta name="description" content="ドレミ・C4・A#3などの音名から周波数（Hz）を、周波数から近い音名とセントのずれを計算。基準のラ（A4＝440Hz・442Hzなど）を変えられます。2つの音の音程（半音の数・セント・純正律との差）、ギター・ベースのフレットの位置、音名と周波数の早見表、その場で音を鳴らす機能つき。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/onkai/">
+<meta property="og:title" content="音の周波数・音程の計算">
+<meta property="og:description" content="ラ＝440Hzならドは何Hz？この音は何セントずれてる？フレットの位置は？その場で計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/onkai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "音の周波数・音程の計算", "url": "https://mirai-type-lab.github.io/onkai/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "音名から周波数はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "12平均律では、半音1つで周波数が2の12乗根（約1.0595）倍になります。基準のA4（ラ）からの半音の数をnとすると、周波数＝基準×2^(n/12)です。"}}, {"@type": "Question", "name": "セントとは？", "acceptedAnswer": {"@type": "Answer", "text": "半音を100に分けた音程の単位で、1オクターブは1200セントです。チューナーの「±○セント」は、いちばん近い音からのずれを表します。"}}, {"@type": "Question", "name": "中央のドはC4？C3？", "acceptedAnswer": {"@type": "Answer", "text": "国際的によく使われる書き方ではC4、ヤマハなど一部の機器ではC3と書きます。このページでは切りかえられます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>音の周波数・音程の計算</h1>
+<p class="sub">音名⇔Hz・セントのずれ・音程・フレットの位置・早見表</p>
+<h2>0. 基準</h2>
+<div class="card">
+<div class="g">
+<span>基準のラ（A4）の周波数（Hz）<small>ふつう440。オーケストラは442・443、古楽は415なども</small></span><input id="ref" value="440" inputmode="decimal">
+<span>オクターブの書き方</span><select id="oc"><option value="0">国際式（中央のド＝C4）</option><option value="1">ヤマハ式（中央のド＝C3）</option></select>
+<span>音の速さ用の気温（℃）<small>波長の計算に使う</small></span><input id="tc" value="20" inputmode="decimal">
+</div>
+</div>
+<h2>1. 音名か周波数を入れる</h2>
+<div class="card">
+<div class="g"><span>音名か周波数<small>例：A4・C#5・Bb3・ド4・ファ♯3・261.6</small></span><input id="q1" value="ド4"></div>
+<div class="big"><small id="o1h">周波数</small><b id="o1">-</b></div>
+<div class="res">
+<div>近い音（英語）<b id="o1e">-</b></div>
+<div>ドレミ<b id="o1j">-</b></div>
+<div>日本の音名<b id="o1i">-</b></div>
+<div>近い音からのずれ<b id="o1c">-</b></div>
+<div>MIDIノート番号<b id="o1m">-</b></div>
+<div>近い音の周波数<b id="o1n">-</b></div>
+<div>波長<b id="o1w">-</b></div>
+<div>周期（1回の波）<b id="o1p">-</b></div>
+</div>
+<div class="bar"><i id="o1b" style="width:50%"></i></div>
+<p class="note">上のバーは、近い音から −50〜＋50セントのどこにあるか（真ん中＝ぴったり）。</p>
+<p class="warn hide" id="e1">「A4」「C#5」「ド4」のような音名か、0より大きい周波数（Hz）を入れてください。</p>
+<button class="c" id="pl1">この音を鳴らす（1秒）</button>
+<p class="note">音が出ます。音量を下げてから押してください。</p>
+</div>
+<h2>2. 2つの音の音程</h2>
+<div class="card">
+<div class="g">
+<span>低い方の音（音名かHz）</span><input id="qa" value="C4">
+<span>高い方の音（音名かHz）</span><input id="qb" value="G4">
+</div>
+<div class="big"><small>音程</small><b id="o2">-</b></div>
+<div class="res">
+<div>半音の数<b id="o2s">-</b></div>
+<div>セント<b id="o2c">-</b></div>
+<div>周波数の比<b id="o2r">-</b></div>
+<div>純正律の比（一例）<b id="o2j">-</b></div>
+</div>
+<p class="note" id="o2n"></p>
+<button class="c" id="pl2">2つ同時に鳴らす</button>
+</div>
+<h2>3. ギター・ベースのフレットの位置</h2>
+<div class="card">
+<div class="g">
+<span>楽器（弦の長さの例）</span><select id="ins"><option value="648">エレキギター 648mm（25.5インチ）</option><option value="628">エレキギター 628mm（24.75インチ）</option><option value="650">クラシックギター 650mm</option><option value="864">エレキベース 864mm（34インチ）</option><option value="350">ウクレレ（ソプラノ）約350mm</option><option value="">自分で入れる</option></select>
+<span>弦の長さ（ナット〜サドル、mm）<small>楽器ごとにちがう。測った値を入れると確か</small></span><input id="sl" value="648" inputmode="decimal">
+<span>フレットの数</span><input id="fn" value="22" inputmode="numeric">
+</div>
+<div class="scroll"><table class="h" id="ft"></table></div>
+<p class="note">12平均律の式（ナットから n フレット＝弦の長さ×(1−1/2^(n/12))）の値です。実際の楽器は、弦の太さや高さのために、サドル側で長さを少し調整（オクターブ調整）しています。</p>
+</div>
+<h2>4. 音名と周波数の早見表</h2>
+<div class="card scroll"><table class="h" id="tb"></table>
+<p class="note">上の基準（A4）で計算した12平均律の値（Hz）。太字は基準のA4。</p></div>
+<p style="text-align:center"><button class="c" id="cp">この設定のURLをコピー</button></p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>音名から周波数はどう計算する？</dt><dd>12平均律では、半音1つで周波数が2の12乗根（約1.0595）倍、1オクターブで2倍になります。基準のA4からの半音の数をnとすると、周波数＝基準×2^(n/12)。例：A4＝440Hzなら、C4（中央のド）は 440×2^(−9/12)＝約261.63Hz。</dd>
+<dt>セントとは？</dt><dd>半音を100に分けた音程の単位です。1オクターブ＝1200セント。2つの周波数 f1・f2 のへだたりは 1200×log2(f2÷f1) セントです。チューナーの「±○セント」は、いちばん近い音からのずれです。</dd>
+<dt>純正律とのちがいは？</dt><dd>純正律は、周波数が簡単な整数の比（完全5度＝3:2、長3度＝5:4など）になるように合わせる方法です。12平均律の長3度（400セント）は純正律の長3度（約386セント）より約14セント高くなります。純正律の比には何通りかあり、ここに出しているのは一例です。</dd>
+<dt>中央のドはC4？C3？</dt><dd>国際的によく使われる書き方（MIDIノート番号60＝C4）ではC4、ヤマハなど一部の機器やソフトではC3と書きます。上の「オクターブの書き方」で切りかえられます。</dd>
+<dt>波長はどう出している？</dt><dd>空気中の音の速さのめやす 331.5＋0.6×気温（m/秒）を周波数で割っています。湿度などで少し変わります。</dd>
+<dt>入力した内容は保存されますか？</dt><dd>いいえ。計算はこのページの中だけで行い、送信も保存もしません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/metronome/?utm_source=onkai&amp;utm_medium=site&amp;utm_campaign=metronome">メトロノーム</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=onkai&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=onkai&amp;utm_medium=site&amp;utm_campaign=tani">単位の換算</a><a href="https://mirai-type-lab.github.io/?utm_source=onkai&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function z2h(v){return String(v).normalize('NFKC')}
+function num(v){v=z2h(v).replace(/[,\s]/g,'');return v===''||!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v)?NaN:Number(v)}
+function f(x,d){if(!isFinite(x))return '-';d=d===undefined?2:d;return x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})}
+var EN=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],ENb=['','D♭','','E♭','','','G♭','','A♭','','B♭',''];
+var JP=['ド','ド♯','レ','レ♯','ミ','ファ','ファ♯','ソ','ソ♯','ラ','ラ♯','シ'],JPb=['','レ♭','','ミ♭','','','ソ♭','','ラ♭','','シ♭',''];
+var IR=['ハ','嬰ハ','ニ','嬰ニ','ホ','ヘ','嬰ヘ','ト','嬰ト','イ','嬰イ','ロ'],IRb=['','変ニ','','変ホ','','','変ト','','変イ','','変ロ',''];
+var LB={C:0,D:2,E:4,F:5,G:7,A:9,B:11},JB={'ド':0,'レ':2,'ミ':4,'ファ':5,'ソ':7,'ラ':9,'シ':11};
+var IV=['完全1度（同じ音）','短2度','長2度','短3度','長3度','完全4度','増4度（減5度）','完全5度','短6度','長6度','短7度','長7度','完全8度（1オクターブ）'];
+var JR=[[1,1],[16,15],[9,8],[6,5],[5,4],[4,3],[45,32],[3,2],[8,5],[5,3],[9,5],[15,8],[2,1]];
+function ref(){var r=num($('ref').value);return r>0?r:NaN}
+function off(){return $('oc').value==='1'?1:0}
+function hz(m){return ref()*Math.pow(2,(m-69)/12)}
+function oct(m){return Math.floor(m/12)-1-off()}
+function nm(m,a,b){var i=((m%12)+12)%12;return a[i]+oct(m)+(b[i]?'／'+b[i]+oct(m):'')}
+function parse(s){s=z2h(s).replace(/\s/g,'');if(s==='')return null;
+ var h=s.replace(/hz$/i,'');var n=num(h);if(isFinite(n))return n>0?{f:n}:null;
+ var mm=s.match(/^([A-Ga-g])([#♯b♭]?)(-?\d)?$/),b,a=0,o;
+ if(mm){b=LB[mm[1].toUpperCase()];a=mm[2]?(/[#♯]/.test(mm[2])?1:-1):0;o=mm[3]}
+ else{mm=s.match(/^(ド|レ|ミ|ファ|ソ|ラ|シ)([#♯b♭]?)(-?\d)?$/);if(!mm)return null;b=JB[mm[1]];a=mm[2]?(/[#♯]/.test(mm[2])?1:-1):0;o=mm[3]}
+ o=o===undefined?4:Number(o);var m=12*(o+1+off())+b+a;return {f:hz(m),m:m}}
+function snd(){var c=$('tc').value;var t=num(c);return 331.5+0.6*(isFinite(t)?t:20)}
+var AC=null;function play(fs){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var now=AC.currentTime;
+ fs.forEach(function(fr){if(!(fr>15&&fr<20000))return;var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(0.2/fs.length,now+0.03);g.gain.setValueAtTime(0.2/fs.length,now+0.85);g.gain.linearRampToValueAtTime(0,now+1);o.connect(g);g.connect(AC.destination);o.start(now);o.stop(now+1.05)})}catch(e){}}
+var cur1=NaN,curA=NaN,curB=NaN;
+function calc(){
+ var R=ref();
+ var p=parse($('q1').value);var ok=p&&isFinite(R);$('e1').classList.toggle('hide',!!ok);
+ if(ok){var fr=p.f,mf=69+12*Math.log2(fr/R),m=Math.round(mf),c=(mf-m)*100;cur1=fr;
+  $('o1h').textContent=p.m!==undefined?'周波数':'入れた周波数';$('o1').textContent=f(fr,2)+' Hz';
+  $('o1e').textContent=nm(m,EN,ENb);$('o1j').textContent=nm(m,JP,JPb);$('o1i').textContent=nm(m,IR,IRb);
+  $('o1c').textContent=Math.abs(c)<0.05?'±0セント（ぴったり）':(c>0?'＋':'−')+f(Math.abs(c),1)+'セント';$('o1m').textContent=m>=0&&m<=127?String(m):m+'（範囲外）';
+  $('o1n').textContent=f(hz(m),2)+' Hz';var w=snd()/fr;$('o1w').textContent=w>=1?f(w,2)+' m':f(w*100,1)+' cm';$('o1p').textContent=f(1000/fr,3)+' ms';
+  $('o1b').style.width=Math.max(0,Math.min(100,50+c))+'%'}
+ else{cur1=NaN;['o1','o1e','o1j','o1i','o1c','o1m','o1n','o1w','o1p'].forEach(function(id){$(id).textContent='-'})}
+ var A=parse($('qa').value),B=parse($('qb').value);
+ if(A&&B&&isFinite(R)){var lo=Math.min(A.f,B.f),hi=Math.max(A.f,B.f);curA=lo;curB=hi;var ce=1200*Math.log2(hi/lo),st=ce/100,sr=Math.round(st),k=((sr%12)+12)%12,ov=Math.floor(sr/12);
+  var name=sr%12===0&&sr>0?(sr/12===1?IV[12]:(sr/12)+'オクターブ'):(ov>0?ov+'オクターブ＋':'')+IV[k];
+  $('o2').textContent=(Math.abs(st-sr)>0.05?'約':'')+name;$('o2s').textContent=f(st,2);$('o2c').textContent=f(ce,1);$('o2r').textContent='1 : '+f(hi/lo,4);
+  var jr=sr%12===0&&sr>0?[Math.pow(2,sr/12),1]:[JR[k][0]*Math.pow(2,ov),JR[k][1]];var jc=1200*Math.log2(jr[0]/jr[1]);
+  $('o2j').textContent=jr[1]+' : '+jr[0];$('o2n').textContent='平均律の'+name+'（'+(sr*100)+'セント）と純正律の比 '+jr[0]+'/'+jr[1]+'（約'+f(jc,1)+'セント）の差は '+f(sr*100-jc,1)+'セント。入れた2音の高い方・低い方は自動で並べかえます。'+(Math.abs(st-sr)>0.05?' 半音の整数からずれているので、いちばん近い音程を表示しています。':'')}
+ else{curA=curB=NaN;['o2','o2s','o2c','o2r','o2j'].forEach(function(id){$(id).textContent='-'});$('o2n').textContent='2つとも音名か周波数を入れてください。'}
+ var L=num($('sl').value),N=Math.floor(num($('fn').value));if(!(N>=1))N=22;if(N>36)N=36;
+ if(L>0){var t='<tr><th>フレット</th><th class="r">ナットから</th><th class="r">前のフレットから</th><th class="r">サドルまで</th></tr>',pv=0;
+  for(var n=1;n<=N;n++){var d=L*(1-1/Math.pow(2,n/12));t+='<tr'+(n===12?' class="nx"':'')+'><td>'+n+'</td><td class="r">'+f(d,1)+' mm</td><td class="r">'+f(d-pv,1)+' mm</td><td class="r">'+f(L-d,1)+' mm</td></tr>';pv=d}
+  $('ft').innerHTML=t}else $('ft').innerHTML='<tr><td>弦の長さに0より大きい数を入れてください。</td></tr>';
+ if(isFinite(R)){var os=[1,2,3,4,5,6,7].map(function(o){return o-off()}),t2='<tr><th>音</th>'+os.map(function(o){return '<th class="r">'+o+'</th>'}).join('')+'</tr>';
+  for(var i=0;i<12;i++){t2+='<tr><td>'+EN[i]+' '+JP[i]+'</td>';os.forEach(function(o){var m=12*(o+1+off())+i;var v=f(hz(m),m<48?2:1);t2+='<td class="r">'+(m===69?'<b>'+v+'</b>':v)+'</td>'});t2+='</tr>'}
+  $('tb').innerHTML=t2}else $('tb').innerHTML='<tr><td>基準の周波数に0より大きい数を入れてください。</td></tr>';
+}
+$('ins').addEventListener('change',function(){if($('ins').value){$('sl').value=$('ins').value;calc()}});
+var IDS=['ref','oc','tc','q1','qa','qb','sl','fn'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('pl1').onclick=function(){if(isFinite(cur1))play([cur1])};
+$('pl2').onclick=function(){if(isFinite(curA))play([curA,curB])};
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この設定のURLをコピー'},1500)};
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(id){if(q.get(id)!==null)$(id).value=q.get(id).slice(0,40)});if(['0','1'].indexOf($('oc').value)<0)$('oc').value='0';
+ var s=$('sl').value,o=[].slice.call($('ins').options).some(function(x){return x.value===s});$('ins').value=o?s:''}catch(e){}
+calc();
+})();
+</script>
+</body>
+</html>
