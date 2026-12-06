@@ -150,6 +150,7 @@ https://mirai-type-lab.github.io/curtain/
 https://mirai-type-lab.github.io/font/
 https://mirai-type-lab.github.io/furusato/
 https://mirai-type-lab.github.io/gamen/
+https://mirai-type-lab.github.io/gear/
 https://mirai-type-lab.github.io/gpa/
 https://mirai-type-lab.github.io/graph/
 https://mirai-type-lab.github.io/hinode/
