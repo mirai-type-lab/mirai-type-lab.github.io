@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ペンキ・塗料の必要量計算｜壁の面積と塗る回数から何L・何缶いるか</title>
+<meta name="description" content="壁の幅・高さ・面の数から窓やドアを引いた塗る面積を出し、塗る回数と製品の「1Lで何㎡」から要るペンキの量（L）と缶の数を計算。多めの割合・缶の大きさを選べます。DIY・模様替えに。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/penki/">
+<meta property="og:title" content="ペンキ・塗料の必要量計算（何L・何缶）">
+<meta property="og:description" content="壁の大きさと塗る回数から、ペンキが何L・何缶いるかすぐわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/penki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ペンキ・塗料の必要量計算", "url": "https://mirai-type-lab.github.io/penki/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ペンキは何㎡にどれだけ要る？", "acceptedAnswer": {"@type": "Answer", "text": "缶やラベルに「1Lで約〇㎡（1回塗り）」のように塗れる広さが書いてあります。この数字で、塗る面積×塗る回数を割ると要る量になります。塗料の種類・塗る面のざらつき・道具で大きく変わるので、使う製品の表示を入れてください。"}}, {"@type": "Question", "name": "何回塗ればいい？", "acceptedAnswer": {"@type": "Answer", "text": "多くの水性塗料は2回塗りがすすめられています。色を大きく変えるとき、下地がすけるときは回数がふえることがあります。下塗り（シーラー・プライマー）が要るかは、製品の説明で確かめてください。"}}, {"@type": "Question", "name": "どのくらい多めに買う？", "acceptedAnswer": {"@type": "Answer", "text": "塗りむら・道具にのこる分・すい込みやすい面のために、1〜2割ほど多めに見ておくと足りなくなりにくいです。同じ色を足すと色味がずれることがあるので、はじめにまとめて用意するのが安心です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.pair{display:flex;gap:6px}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ペンキ・塗料の必要量計算</h1>
+<p class="sub">壁の大きさと塗る回数から、何L・何缶いるか</p>
+
+<h2>1. 部屋の壁から</h2>
+<div class="card">
+<div class="g">
+<span>壁1面の幅（m）<small>面ごとにちがうときは平均か「2.」へ</small></span><input id="w" value="3.6" inputmode="decimal">
+<span>壁の高さ（m）<small>床から天井まで。ふつう2.4前後</small></span><input id="h" value="2.4" inputmode="decimal">
+<span>面の数</span><input id="m" value="4" inputmode="decimal">
+<span>窓の数<small>1つ 幅×高さ</small></span><div class="pair"><input id="wn" value="1" inputmode="decimal"><input id="ws" value="1.8×1.2" inputmode="decimal"></div>
+<span>ドアの数<small>1つ 幅×高さ</small></span><div class="pair"><input id="dn" value="1" inputmode="decimal"><input id="ds" value="0.8×2.0" inputmode="decimal"></div>
+</div>
+<p class="note" id="o_wa"></p>
+</div>
+
+<h2>2. 面積を直接入れる（天井・棚・ふすまなどを足す）</h2>
+<div class="card"><div class="g">
+<span>足す面積（㎡）<small>なければ0。「1.2×0.9」のようにかけ算も可</small></span><input id="ex" value="0" inputmode="decimal">
+</div></div>
+
+<h2>3. 塗料と塗り方</h2>
+<div class="card">
+<div class="g">
+<span>1Lで塗れる広さ（㎡・1回）<small>缶の表示を入れる。下の数は例</small></span><input id="cov" value="7" inputmode="decimal">
+<span>塗る回数</span><select id="n"><option>1</option><option selected>2</option><option>3</option></select>
+<span>多めに見る割合（%）<small>10〜20がめやす</small></span><input id="loss" value="10" inputmode="decimal">
+<span>缶の大きさ（L）<small>売っている大きさを入れる</small></span><input id="can" value="1.6" inputmode="decimal">
+</div>
+<p class="warn hide" id="err">数を0より大きくしてください（窓・ドア・足す面積は0でもよい）。</p>
+<div class="big"><small>要るペンキの量</small><b id="o_l">-</b></div>
+<div class="res">
+<div>塗る面積<b id="o_a">-</b></div>
+<div>のべ面積（×回数）<b id="o_t">-</b></div>
+<div>缶の数<b id="o_c">-</b></div>
+<div>あまる量（めやす）<b id="o_r">-</b></div>
+</div>
+<p class="note" id="o_note"></p>
+</div>
+
+<h2>缶の組み合わせの早見</h2>
+<div class="card scroll"><table class="h" id="tq"></table>
+<p class="note">缶の大きさ・1Lで塗れる広さは、メーカーと製品ごとにちがいます。表は計算の例です。買う前に、使う製品の表示で確かめてください。</p></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>ペンキは何㎡にどれだけ要る？</dt><dd>缶やラベルに「1Lで約〇㎡（1回塗り）」のように塗れる広さが書いてあります。この数字で、塗る面積×塗る回数を割ると要る量になります。塗料の種類・塗る面のざらつき・道具で大きく変わるので、使う製品の表示を入れてください。</dd><dt>何回塗ればいい？</dt><dd>多くの水性塗料は2回塗りがすすめられています。色を大きく変えるとき、下地がすけるときは回数がふえることがあります。下塗り（シーラー・プライマー）が要るかは、製品の説明で確かめてください。</dd><dt>どのくらい多めに買う？</dt><dd>塗りむら・道具にのこる分・すい込みやすい面のために、1〜2割ほど多めに見ておくと足りなくなりにくいです。同じ色を足すと色味がずれることがあるので、はじめにまとめて用意するのが安心です。</dd><dt>天井や床も計算できる？</dt><dd>「2. 面積を直接入れる」に、天井や床・棚の面積（たて×よこ）を足して入れてください。天井は塗りにくく、たれやすいので、製品の注意をよく読んでください。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/kabegami/?utm_source=penki&amp;utm_medium=site&amp;utm_campaign=kabegami">壁紙の量の計算</a><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=penki&amp;utm_medium=site&amp;utm_campaign=hirosa">広さの換算</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=penki&amp;utm_medium=site&amp;utm_campaign=menseki">面積の計算</a><a href="https://mirai-type-lab.github.io/curtain/?utm_source=penki&amp;utm_medium=site&amp;utm_campaign=curtain">カーテンのサイズ計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=penki&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ids=['w','h','m','wn','ws','dn','ds','ex','cov','n','loss','can'];
+var q=new URLSearchParams(location.search);ids.forEach(function(k){if(q.has(k))$(k).value=q.get(k)});
+function z(v){return String(v).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[,，\s]/g,'')}
+function n(v){return parseFloat(z(v))}
+function mul(v){var p=z(v).split(/[×xX＊*]/);var r=1;for(var i=0;i<p.length;i++){var x=parseFloat(p[i]);if(!(x>=0))return NaN;r*=x}return r}
+function f(x,d){return (Math.round(x*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ja-JP')}
+function calc(){
+ var w=n($('w').value),h=n($('h').value),m=n($('m').value),wn=n($('wn').value)||0,ws=mul($('ws').value)||0,dn=n($('dn').value)||0,ds=mul($('ds').value)||0,ex=mul($('ex').value)||0;
+ var cov=n($('cov').value),k=n($('n').value),loss=n($('loss').value)||0,can=n($('can').value);
+ var wall=(w>0&&h>0&&m>0)?w*h*m:0,hole=wn*ws+dn*ds,wa=Math.max(0,wall-hole);
+ $('o_wa').textContent='壁 '+f(wall,2)+'㎡ − 窓・ドア '+f(hole,2)+'㎡ ＝ '+f(wa,2)+'㎡'+(hole>wall&&wall>0?'（窓・ドアが壁より大きくなっています。数を見直してください）':'');
+ var a=wa+ex;
+ if(!(a>0&&cov>0&&can>0)){$('err').classList.remove('hide');return}
+ $('err').classList.add('hide');
+ var t=a*k,L=t/cov*(1+loss/100),c=Math.ceil(L/can-1e-9);
+ $('o_l').textContent=f(L,2)+' L';$('o_a').textContent=f(a,2)+'㎡';$('o_t').textContent=f(t,2)+'㎡';
+ $('o_c').textContent=f(can,2)+'L × '+c+'缶';$('o_r').textContent=f(c*can-L,2)+' L';
+ $('o_note').textContent=f(a,2)+'㎡ × '+k+'回 ＝ '+f(t,2)+'㎡。'+f(t,2)+' ÷ '+f(cov,2)+'㎡/L ＝ '+f(t/cov,2)+'L、'+f(loss,0)+'%多めに見て '+f(L,2)+'L。';
+ var S=[0.2,0.7,1.6,4,8,16],rows='<tr><th>缶の大きさ</th><th class="r">缶の数</th><th class="r">合計</th><th class="r">あまり</th></tr>';
+ S.forEach(function(s){var cc=Math.ceil(L/s-1e-9);rows+='<tr'+(Math.abs(s-can)<1e-9?' class="nx"':'')+'><td>'+s+'L</td><td class="r">'+cc+'缶</td><td class="r">'+f(cc*s,1)+'L</td><td class="r">'+f(cc*s-L,2)+'L</td></tr>'});
+ var big=Math.floor(L/4),rest=L-big*4;if(big>0&&rest>0){var sm=Math.ceil(rest/0.7-1e-9);rows+='<tr><td>4L＋0.7L</td><td class="r">'+big+'＋'+sm+'缶</td><td class="r">'+f(big*4+sm*0.7,1)+'L</td><td class="r">'+f(big*4+sm*0.7-L,2)+'L</td></tr>'}
+ $('tq').innerHTML=rows;
+}
+ids.forEach(function(k){$(k).addEventListener('input',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();ids.forEach(function(k){p.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+p.toString();
+ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){$('cp').textContent='コピーしました'},function(){prompt('このURLをコピーしてください',u)})};
+calc();
+})();
+</script>
+</body>
+</html>
