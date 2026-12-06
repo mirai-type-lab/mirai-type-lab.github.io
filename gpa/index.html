@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>評定平均・GPAの計算｜5段階の評定平均と大学のGPA、目標まであと何点</title>
+<meta name="description" content="高校の評定平均（5段階）を5・4・3・2・1の数から計算、小数第2位四捨五入の値と概評の目安。大学のGPAは科目ごとの単位数と評価（S・A・B・C・不可）から単位の重みつきで計算、配点は変えられる。目標の評定平均・GPAまでこれから平均いくつ必要かも。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/gpa/">
+<meta property="og:title" content="評定平均・GPAの計算（目標まであといくつ）">
+<meta property="og:description" content="5段階の評定平均も、大学のGPA（単位の重みつき）も、数を入れるだけ。目標まであと何点かもわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/gpa/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"評定平均・GPAの計算","url":"https://mirai-type-lab.github.io/gpa/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"評定平均の出し方は？","acceptedAnswer":{"@type":"Answer","text":"すべての科目の評定（5段階）を足して、科目の数で割ります。たとえば5が4つ・4が6つ・3が2つなら、(20+24+6)÷12＝4.166…で、小数第2位を四捨五入すると4.2です。どの学年・どの科目を入れるかは、学校や募集要項の決まりで確かめてください。"}},{"@type":"Question","name":"GPAの出し方は？","acceptedAnswer":{"@type":"Answer","text":"科目ごとに「評価の点（GP）×単位数」を出して全部足し、単位数の合計で割ります。S=4・A=3・B=2・C=1・不可=0の大学が多いですが、配点や不可・履修中止の扱いは大学ごとにちがうので、学生便覧で確かめてください。"}},{"@type":"Question","name":"概評A・B・Cの区分は？","acceptedAnswer":{"@type":"Answer","text":"調査書でよく使われる区分では、評定平均がA 5.0〜4.3、B 4.2〜3.5、C 3.4〜2.7、D 2.6〜1.9、E 1.8以下です。このページは目安として表示しています。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.pair{display:flex;gap:6px}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>評定平均・GPAの計算</h1>
+<p class="sub">高校の評定平均（5段階）と大学のGPA、目標まであといくつ</p>
+<div class="tabs" id="tabs"><button data-s="hs" class="on">高校の評定平均</button><button data-s="uni">大学のGPA</button></div>
+
+<div id="p_hs">
+<h2>1. 評定の数を入れる</h2>
+<div class="card">
+<div class="g">
+<span>評定 5 の科目数</span><input id="n5" value="4" inputmode="numeric">
+<span>評定 4 の科目数</span><input id="n4" value="6" inputmode="numeric">
+<span>評定 3 の科目数</span><input id="n3" value="2" inputmode="numeric">
+<span>評定 2 の科目数</span><input id="n2" value="0" inputmode="numeric">
+<span>評定 1 の科目数</span><input id="n1" value="0" inputmode="numeric">
+</div>
+<p class="note">または、評定を並べて貼りつけ（例：5 4 4 3 5、全角・カンマ区切りも可）。入れると上の数に入ります。</p>
+<input id="paste" placeholder="5 4 4 3 5 …">
+<p class="warn hide" id="err1">科目数は0以上の整数で、合計1つ以上にしてください。</p>
+<div class="big"><small>評定平均（小数第2位を四捨五入）</small><b id="o_avg">-</b></div>
+<div class="res">
+<div>くわしい値<b id="o_raw">-</b></div>
+<div>評定の合計／科目数<b id="o_sum">-</b></div>
+<div>概評の目安<b id="o_gai">-</b></div>
+<div>次の区分まで<b id="o_nx">-</b></div>
+</div>
+<p class="note">概評の目安：A 5.0〜4.3・B 4.2〜3.5・C 3.4〜2.7・D 2.6〜1.9・E 1.8以下（調査書でよく使われる区分）。推薦などの基準は募集要項で確かめてください。</p>
+</div>
+<h2>2. 目標の評定平均まで</h2>
+<div class="card">
+<div class="g">
+<span>目標の評定平均<small>例 4.0（四捨五入して届けばよい、で計算）</small></span><input id="tg" value="4.3" inputmode="decimal">
+<span>これから評定がつく科目数</span><input id="rest" value="12" inputmode="numeric">
+</div>
+<div class="big"><small>これからの科目で必要な平均</small><b id="o_need">-</b></div>
+<p class="note" id="o_needn"></p>
+</div>
+</div>
+
+<div id="p_uni" class="hide">
+<h2>1. 評価の点（GP）</h2>
+<div class="card">
+<div class="g">
+<span>よくある配点</span><select id="sc"><option value="s">S4・A3・B2・C1・不可0</option><option value="y">秀4・優3・良2・可1・不可0</option><option value="a">A+4.3・A4・B3・C2・D1・F0</option></select>
+</div>
+<p class="note" id="gpnote"></p>
+</div>
+<h2>2. 科目を入れる</h2>
+<div class="card scroll">
+<table class="h" id="rows"></table>
+<button class="c" id="add">科目を5つ増やす</button>
+<div class="big"><small>GPA（単位の重みつき）</small><b id="o_gpa">-</b></div>
+<div class="res">
+<div>単位数の合計<b id="o_cr">-</b></div>
+<div>GP×単位の合計<b id="o_qp">-</b></div>
+<div>単位がとれた数（不可以外）<b id="o_ok">-</b></div>
+<div>評価ごとの単位<b id="o_dist" style="font-size:13px">-</b></div>
+</div>
+<p class="note">「数えない」を選んだ科目（履修中止・認定など）は計算から外します。不可を数えるかどうかは大学ごとにちがいます。</p>
+</div>
+<h2>3. 前までのGPAと合わせる・目標まで</h2>
+<div class="card">
+<div class="g">
+<span>前までのGPA<small>なければ0のまま</small></span><input id="pg" value="0" inputmode="decimal">
+<span>前までの単位数（GPA対象）</span><input id="pc" value="0" inputmode="decimal">
+<span>目標の通算GPA</span><input id="ug" value="3.0" inputmode="decimal">
+<span>このあと取る単位数</span><input id="uc" value="20" inputmode="decimal">
+</div>
+<div class="res">
+<div>上の科目を足した通算GPA<b id="o_tot">-</b></div>
+<div>通算の単位数<b id="o_totc">-</b></div>
+</div>
+<div class="big"><small>目標に届くために、このあと必要なGPA</small><b id="o_uneed">-</b></div>
+<p class="note" id="o_uneedn"></p>
+</div>
+</div>
+
+<h2>評定平均の早見（科目数×合計）</h2>
+<div class="card scroll"><table class="h" id="tq"></table>
+<p class="note">「全科目4で、何科目を5にすると平均いくつ」の表。小数第2位を四捨五入。</p></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>評定平均の出し方は？</dt><dd>すべての科目の評定（5段階）を足して、科目の数で割ります。たとえば5が4つ・4が6つ・3が2つなら、(20+24+6)÷12＝4.166…で、小数第2位を四捨五入すると4.2です。どの学年・どの科目を入れるかは、学校や募集要項の決まりで確かめてください。</dd><dt>GPAの出し方は？</dt><dd>科目ごとに「評価の点（GP）×単位数」を出して全部足し、単位数の合計で割ります。S=4・A=3・B=2・C=1・不可=0の大学が多いですが、配点や不可・履修中止の扱いは大学ごとにちがうので、学生便覧で確かめてください。</dd><dt>概評A・B・Cの区分は？</dt><dd>調査書でよく使われる区分では、評定平均がA 5.0〜4.3、B 4.2〜3.5、C 3.4〜2.7、D 2.6〜1.9、E 1.8以下です。このページは目安として表示しています。</dd><dt>単位数がちがう科目はどう数える？</dt><dd>GPAは単位数で重みをつけます。2単位のSと4単位のBなら (4×2+2×4)÷6＝2.67 です。高校の評定平均は、ふつう科目ごとに1つとして数えます（単位数で重みはつけません）。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/heikin/?utm_source=gpa&amp;utm_medium=site&amp;utm_campaign=heikin">平均の計算</a><a href="https://mirai-type-lab.github.io/hensachi/?utm_source=gpa&amp;utm_medium=site&amp;utm_campaign=hensachi">偏差値の計算</a><a href="https://mirai-type-lab.github.io/tokuten/?utm_source=gpa&amp;utm_medium=site&amp;utm_campaign=tokuten">得点の計算</a><a href="https://mirai-type-lab.github.io/anki/?utm_source=gpa&amp;utm_medium=site&amp;utm_campaign=anki">暗記カード</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=gpa&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=gpa&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
