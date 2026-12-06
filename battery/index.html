@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>モバイルバッテリー何回充電できる？計算｜mAh・Wh換算・ポータブル電源の使える時間</title>
+<meta name="description" content="モバイルバッテリーの容量（mAh）でスマホ・タブレットが何回充電できるか、mAhとWhの換算、ポータブル電源で電気毛布やノートPCが何時間使えるか、充電にかかる時間、飛行機に持ちこめるWhの目安まで計算。早見表つき。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/battery/">
+<meta property="og:title" content="モバイルバッテリー・ポータブル電源の計算">
+<meta property="og:description" content="容量を入れるだけで、スマホが何回充電できるか・何時間使えるかがわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/battery/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "モバイルバッテリー・ポータブル電源の計算", "url": "https://mirai-type-lab.github.io/battery/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "モバイルバッテリー10000mAhでスマホは何回充電できる？", "acceptedAnswer": {"@type": "Answer", "text": "10000mAh（3.7V）は約37Whです。電圧の変換や熱で失われる分があり、実際に使えるのは6〜7割くらいが目安なので約24Wh。4000mAh（3.85V、約15Wh）のスマホなら約1.6回です。機種と使い方で変わります。"}}, {"@type": "Question", "name": "mAhからWhへの直し方は？", "acceptedAnswer": {"@type": "Answer", "text": "Wh＝mAh×電圧（V）÷1000です。モバイルバッテリーの電池はふつう3.6〜3.7Vなので、10000mAhなら約37Whになります。本体の表示にWhが書いてあればその数字を使ってください。"}}, {"@type": "Question", "name": "ポータブル電源で何時間使える？", "acceptedAnswer": {"@type": "Answer", "text": "容量（Wh）×出力の効率（AC出力なら8〜9割が目安）÷使う機器の消費電力（W）で出せます。500Whで50Wの電気毛布なら、500×0.85÷50＝約8.5時間です。機器の消費電力は強さや温度で上下します。"}}, {"@type": "Question", "name": "飛行機に持ちこめる？", "acceptedAnswer": {"@type": "Answer", "text": "多くの航空会社では、100Wh以下のモバイルバッテリーは機内持ちこみができ、100Whをこえて160Wh以下は個数に制限があり、160Whをこえる物は持ちこめません。預け荷物には入れられません。決まりは航空会社・国で変わるので、乗る便の案内で確かめてください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>モバイルバッテリー・ポータブル電源の計算</h1>
+<p class="sub">何回充電できる？・何時間使える？・充電に何時間？</p>
+<h2>1. バッテリーの容量</h2>
+<div class="card">
+<div class="tabs" id="mode"><button data-m="mah" class="on">mAhで入れる</button><button data-m="wh">Whで入れる</button></div>
+<div class="g">
+<span id="l_c">容量（mAh）<small>本体や箱の「電池容量」「定格容量」でなく、大きいほうの数字（電池容量）</small></span><input id="c" value="10000" inputmode="decimal">
+<span id="l_v">電池の電圧（V）<small>ふつう3.6〜3.7V</small></span><input id="v" value="3.7" inputmode="decimal">
+<span>使える割合（％）<small>変換や熱で減る分。モバイルバッテリーは60〜70％、ポータブル電源のAC出力は80〜90％が目安</small></span><input id="e" value="65" inputmode="decimal">
+</div>
+<p class="warn hide" id="err">容量・電圧・割合を0より大きい数で入れてください。</p>
+<div class="res">
+<div>電力量<b id="o_wh">-</b><span id="o_mah"></span></div>
+<div>実際に使える量<b id="o_use">-</b><span>目安</span></div>
+</div>
+<p class="note" id="o_air"></p>
+</div>
+<h2>2. スマホ・タブレットが何回充電できる？</h2>
+<div class="card">
+<div class="g">
+<span>充電する機器</span><select id="dev"><option value="3000">スマホ（3000mAh）</option><option value="4000" selected>スマホ（4000mAh）</option><option value="5000">スマホ（5000mAh）</option><option value="8000">タブレット（8000mAh）</option><option value="500">ワイヤレスイヤホンのケース（500mAh）</option><option value="300">スマートウォッチ（300mAh）</option><option value="x">自分で入れる</option></select>
+<span>機器の電池（mAh）<small>機種の仕様に書いてあります</small></span><input id="dm" value="4000" inputmode="decimal">
+<span>機器の電圧（V）<small>スマホは3.85V前後が多い</small></span><input id="dv" value="3.85" inputmode="decimal">
+<span>0％から何％まで？</span><input id="dp" value="100" inputmode="decimal">
+</div>
+<div class="big"><small>充電できる回数（目安）</small><b id="o_n">-</b></div>
+<p class="note" id="o_n2"></p>
+</div>
+<h2>3. ポータブル電源・バッテリーで何時間使える？</h2>
+<div class="card">
+<div class="g">
+<span>使う機器</span><select id="ap"><option value="50">電気毛布（50W）</option><option value="15">スマホの充電（15W）</option><option value="60" selected>ノートPC（60W）</option><option value="30">扇風機（30W）</option><option value="10">LEDランタン（10W）</option><option value="100">テレビ（100W）</option><option value="40">電気ひざかけ（40W）</option><option value="x">自分で入れる</option></select>
+<span>消費電力（W）<small>本体のラベルや説明書の数字。強さで変わります</small></span><input id="w" value="60" inputmode="decimal">
+<span>同時に使う台数</span><input id="wn" value="1" inputmode="numeric">
+<span>電源の定格出力（W）<small>空なら確かめません</small></span><input id="mx" value="" inputmode="decimal">
+</div>
+<div class="big"><small>使える時間（目安）</small><b id="o_h">-</b></div>
+<p class="warn hide" id="o_over">消費電力の合計が定格出力をこえています。この電源では動かない・止まるおそれがあります。</p>
+<div class="bar"><i id="o_bar" style="width:0"></i></div>
+</div>
+<h2>4. バッテリーを満タンにするのにかかる時間</h2>
+<div class="card">
+<div class="g">
+<span>充電器の出力（W）<small>5V2A＝10W、USB PD 20W・30W・65Wなど。本体の入力の上限が低いと、その数字で決まります</small></span><input id="cw" value="20" inputmode="decimal">
+<span>充電の効率（％）</span><input id="ce" value="80" inputmode="decimal">
+</div>
+<div class="big"><small>0％から満タンまで（目安）</small><b id="o_t">-</b></div>
+<p class="note">満タンに近づくと速さを落とす機器が多いので、実際は少し長くかかります。</p>
+</div>
+<h2>早見表：スマホが何回充電できる？（使える割合 <span id="t_e">65</span>％）</h2>
+<div class="card scroll"><table class="h" id="tb"></table>
+<p class="note">バッテリーは3.7V、スマホは3.85V・0→100％で計算した目安です。</p></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>モバイルバッテリー10000mAhでスマホは何回充電できる？</dt><dd>10000mAh（3.7V）は約37Whです。電圧の変換や熱で失われる分があり、実際に使えるのは6〜7割くらいが目安なので約24Wh。4000mAh（3.85V、約15Wh）のスマホなら約1.6回です。機種と使い方で変わります。</dd><dt>mAhからWhへの直し方は？</dt><dd>Wh＝mAh×電圧（V）÷1000です。モバイルバッテリーの電池はふつう3.6〜3.7Vなので、10000mAhなら約37Whになります。本体の表示にWhが書いてあればその数字を使ってください。</dd><dt>ポータブル電源で何時間使える？</dt><dd>容量（Wh）×出力の効率（AC出力なら8〜9割が目安）÷使う機器の消費電力（W）で出せます。500Whで50Wの電気毛布なら、500×0.85÷50＝約8.5時間です。機器の消費電力は強さや温度で上下します。</dd><dt>飛行機に持ちこめる？</dt><dd>多くの航空会社では、100Wh以下のモバイルバッテリーは機内持ちこみができ、100Whをこえて160Wh以下は個数に制限があり、160Whをこえる物は持ちこめません。預け荷物には入れられません。決まりは航空会社・国で変わるので、乗る便の案内で確かめてください。</dd></dl>
+<p class="note">計算は目安です。電池は古くなると使える量が減り、寒い所でも一時的に減ります。ふくらんだ・熱い・においがするバッテリーは使うのをやめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=battery&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代の計算</a><a href="https://mirai-type-lab.github.io/tsushin/?utm_source=battery&amp;utm_medium=site&amp;utm_campaign=tsushin">ギガ計算（通信量）</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=battery&amp;utm_medium=site&amp;utm_campaign=tani">単位変換</a><a href="https://mirai-type-lab.github.io/tanka/?utm_source=battery&amp;utm_medium=site&amp;utm_campaign=tanka">単価比較（どっちがお得？）</a><a href="https://mirai-type-lab.github.io/sonae/?utm_source=battery&amp;utm_medium=site&amp;utm_campaign=sonae">防災の備え</a><a href="https://mirai-type-lab.github.io/news/?utm_source=battery&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
