@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宅配便のサイズ計算｜箱の3辺の合計から60・80・100サイズ、品物から要る箱の大きさ</title>
+<meta name="description" content="箱のたて・よこ・高さを入れるだけで、3辺の合計と宅配便の何サイズ（60〜200）になるか、次のサイズまであと何cmかを計算。品物の大きさとすきまから要る箱の内寸・外寸、箱の容積（L）も。フリマの発送・引っ越しに。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/takuhai/">
+<meta property="og:title" content="宅配便のサイズ計算（3辺の合計・何サイズ）">
+<meta property="og:description" content="箱のたて・よこ・高さから、宅配便の何サイズになるかすぐわかる。品物から要る箱の大きさも。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/takuhai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"宅配便のサイズ計算","url":"https://mirai-type-lab.github.io/takuhai/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"宅配便の「60サイズ」とは？","acceptedAnswer":{"@type":"Answer","text":"箱のたて・よこ・高さの3辺を足した長さが60cm以内という意味です。80サイズは80cm以内、100サイズは100cm以内…と20cmきざみで上がります。重さの上限もサイズごとに決まっているので、送る会社の表で確かめてください。"}},{"@type":"Question","name":"3辺はどこを測る？","acceptedAnswer":{"@type":"Answer","text":"箱の外側を測ります（外寸）。段ボールの厚みの分、中の寸法（内寸）より少し大きくなります。ふくらんだ箱やテープのはみ出しも含めて、いちばん長いところを測ります。"}},{"@type":"Question","name":"サイズを1つ下げるには？","acceptedAnswer":{"@type":"Answer","text":"3辺の合計が境め（60・80・100cm…）を少しこえているときは、高さを切りつめる、品物に合った小さい箱にかえる、すきまのつめものをへらす、などで1つ下のサイズに入ることがあります。品物がこわれないことを先に考えてください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.pair{display:flex;gap:6px}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>宅配便のサイズ計算</h1>
+<p class="sub">箱の3辺の合計から何サイズ、品物から要る箱の大きさ</p>
+
+<h2>1. 箱の大きさから何サイズか</h2>
+<div class="card">
+<div class="g">
+<span>たて（cm）<small>箱の外側を測る</small></span><input id="a" value="32" inputmode="decimal">
+<span>よこ（cm）</span><input id="b" value="24" inputmode="decimal">
+<span>高さ（cm）</span><input id="c" value="15" inputmode="decimal">
+</div>
+<p class="warn hide" id="err">長さは0より大きい数を入れてください。</p>
+<div class="big"><small>3辺の合計</small><b id="o_s">-</b></div>
+<div class="res">
+<div>サイズ<b id="o_z">-</b></div>
+<div>次のサイズまで<b id="o_n">-</b></div>
+<div>下のサイズまで<b id="o_d">-</b></div>
+<div>箱の容積<b id="o_v">-</b></div>
+</div>
+<div class="bar"><i id="o_bar" style="width:0"></i></div>
+<p class="note" id="o_note"></p>
+</div>
+
+<h2>2. 品物の大きさから要る箱</h2>
+<div class="card">
+<div class="g">
+<span>品物のたて（cm）</span><input id="pa" value="28" inputmode="decimal">
+<span>品物のよこ（cm）</span><input id="pb" value="20" inputmode="decimal">
+<span>品物の高さ（cm）</span><input id="pc" value="10" inputmode="decimal">
+<span>まわりのすきま（cm、片側）<small>つめもの・プチプチの分。1〜3がめやす</small></span><input id="gap" value="2" inputmode="decimal">
+<span>段ボールの厚み（cm）<small>ふつうの箱は約0.5</small></span><input id="th" value="0.5" inputmode="decimal">
+</div>
+<div class="res">
+<div>要る箱の内寸<b id="o_in" style="font-size:16px">-</b></div>
+<div>箱の外寸（めやす）<b id="o_out" style="font-size:16px">-</b></div>
+<div>3辺の合計（外寸）<b id="o_ps">-</b></div>
+<div>サイズ<b id="o_pz">-</b></div>
+</div>
+<p class="note" id="o_pn"></p>
+</div>
+
+<h2>サイズと3辺の合計の早見</h2>
+<div class="card scroll"><table class="h" id="tq"></table>
+<p class="note">「〇〇サイズ」は3辺の合計の上限（cm）です。重さの上限・料金・いちばん大きいサイズ・1辺の長さの決まりは、宅配便の会社とサービスごとにちがいます。送る前に、使う会社の表で確かめてください。</p></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>宅配便の「60サイズ」とは？</dt><dd>箱のたて・よこ・高さの3辺を足した長さが60cm以内という意味です。80サイズは80cm以内、100サイズは100cm以内…と20cmきざみで上がります。重さの上限もサイズごとに決まっているので、送る会社の表で確かめてください。</dd>
+<dt>3辺はどこを測る？</dt><dd>箱の外側を測ります（外寸）。段ボールの厚みの分、中の寸法（内寸）より少し大きくなります。ふくらんだ箱やテープのはみ出しも含めて、いちばん長いところを測ります。</dd>
+<dt>サイズを1つ下げるには？</dt><dd>3辺の合計が境め（60・80・100cm…）を少しこえているときは、高さを切りつめる、品物に合った小さい箱にかえる、すきまのつめものをへらす、などで1つ下のサイズに入ることがあります。品物がこわれないことを先に考えてください。</dd>
+<dt>紙袋や封筒でも同じ？</dt><dd>多くの宅配便は袋でも3辺の合計で測ります。ただし、ポストに入れる小さな荷物のサービスは「長さ・厚さ・重さ」で決まるものが多く、測り方がちがいます。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/yoshi/?utm_source=takuhai&amp;utm_medium=site&amp;utm_campaign=yoshi">用紙サイズ一覧</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=takuhai&amp;utm_medium=site&amp;utm_campaign=tani">単位変換</a><a href="https://mirai-type-lab.github.io/yubin/?utm_source=takuhai&amp;utm_medium=site&amp;utm_campaign=yubin">郵便番号</a><a href="https://mirai-type-lab.github.io/genka/?utm_source=takuhai&amp;utm_medium=site&amp;utm_campaign=genka">原価・利益の計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=takuhai&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ids=['a','b','c','pa','pb','pc','gap','th'];
+var q=new URLSearchParams(location.search);ids.forEach(function(k){if(q.has(k))$(k).value=q.get(k)});
+function n(v){v=String(v).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[,，\s]/g,'');return parseFloat(v)}
+function f(x,d){return (Math.round(x*Math.pow(10,d||0))/Math.pow(10,d||0)).toLocaleString('ja-JP')}
+var Z=[60,80,100,120,140,160,180,200];
+function size(s){for(var i=0;i<Z.length;i++)if(s<=Z[i]+1e-9)return Z[i];return null}
+function calc(){
+ var a=n($('a').value),b=n($('b').value),c=n($('c').value);
+ if(!(a>0&&b>0&&c>0)){$('err').classList.remove('hide')}else{
+ $('err').classList.add('hide');
+ var s=a+b+c,z=size(s);
+ $('o_s').textContent=f(s,1)+' cm';
+ $('o_z').textContent=z?z+'サイズ':'200こえ';
+ $('o_n').textContent=z?(z==200?'—（最大）':'あと'+f(Z[Z.indexOf(z)+1]-s,1)+'cm入る'):'—';
+ var lower=z?Z[Z.indexOf(z)-1]:200;
+ $('o_d').textContent=z==60?'—':(lower?f(s-lower,1)+'cm へらす':'—');
+ $('o_v').textContent=f(a*b*c/1000,1)+' L';
+ var lo=z==60?0:(z?Z[Z.indexOf(z)-1]:200),hi=z||200;$('o_bar').style.width=Math.min(100,Math.max(0,(s-lo)/(hi-lo)*100))+'%';
+ $('o_note').textContent=f(a,1)+'＋'+f(b,1)+'＋'+f(c,1)+'＝'+f(s,1)+'cm。'+(z?z+'cm以内なので'+z+'サイズ。':'200cmをこえるので、ふつうの宅配便では送れないことがあります。大型の荷物のサービスを確かめてください。')+(z&&z>60&&s-lower<=5?'　あと'+f(s-lower,1)+'cmで'+lower+'サイズに入ります。':'');
+ }
+ var pa=n($('pa').value),pb=n($('pb').value),pc=n($('pc').value),g=n($('gap').value),t=n($('th').value);
+ if(pa>0&&pb>0&&pc>0&&g>=0&&t>=0){
+  var ia=pa+2*g,ib=pb+2*g,ic=pc+2*g,oa=ia+2*t,ob=ib+2*t,oc=ic+2*t,ps=oa+ob+oc,pz=size(ps);
+  $('o_in').textContent=f(ia,1)+'×'+f(ib,1)+'×'+f(ic,1);
+  $('o_out').textContent=f(oa,1)+'×'+f(ob,1)+'×'+f(oc,1);
+  $('o_ps').textContent=f(ps,1)+' cm';$('o_pz').textContent=pz?pz+'サイズ':'200こえ';
+  var sl=(pz&&pz>60)?ps-Z[Z.indexOf(pz)-1]:0;
+  $('o_pn').textContent='内寸＝品物＋すきま'+f(g,1)+'cm×2、外寸＝内寸＋厚み'+f(t,1)+'cm×2 で計算。'+(pz&&pz>60&&sl<=2*3*g&&g>0?'　すきまを片側'+f(Math.max(0,Math.floor((g-sl/6)*10+1e-9)/10),1)+'cmにすると'+Z[Z.indexOf(pz)-1]+'サイズに入る計算です（品物がこわれないかを先に考えてください）。':'');
+ }
+ var rows='<tr><th>サイズ</th><th class="r">3辺の合計</th><th class="r">立方体なら1辺</th><th>箱の例（外寸cm）</th></tr>';
+ var ex={60:'25×20×15',80:'35×25×20',100:'40×30×30',120:'50×40×30',140:'60×45×35',160:'65×50×45',180:'70×60×50',200:'80×65×55'};
+ Z.forEach(function(x){rows+='<tr'+(x==size(a+b+c)?' class="nx"':'')+'><td>'+x+'サイズ</td><td class="r">'+x+'cm以内</td><td class="r">'+f(x/3,1)+'cm</td><td>'+ex[x]+'</td></tr>'});
+ $('tq').innerHTML=rows;
+}
+ids.forEach(function(k){$(k).addEventListener('input',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();ids.forEach(function(k){p.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+p.toString();
+ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){$('cp').textContent='コピーしました'},function(){prompt('このURLをコピーしてください',u)})};
+calc();
+})();
+</script>
+</body>
+</html>
