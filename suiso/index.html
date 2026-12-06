@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水槽の水量計算｜60cm水槽は何リットル？実際の水量・重さ・水かえ・カルキ抜きの量</title>
+<meta name="description" content="水槽の縦・横・高さ（cm）から、容量と実際の水量（ガラスの厚み・水位・底砂を引く）、水の重さ、水かえ1回分の量、カルキ抜き・人工海水の素の量、ガロン換算を計算。丸い水槽（円柱）やすり鉢形のメダカ鉢にも。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/suiso/">
+<meta property="og:title" content="水槽の水量計算（実際の水量・重さ・水かえ・カルキ抜き）">
+<meta property="og:description" content="60cm水槽は実際何L？寸法を入れるだけで水量・重さ・水かえの量がわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/suiso/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "水槽の水量計算", "url": "https://mirai-type-lab.github.io/suiso/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "60cm水槽は何リットル？", "acceptedAnswer": {"@type": "Answer", "text": "よくある60cm水槽（外寸 60×30×36cm）は、外寸のままだと約64.8L。ガラスの厚み5mm・水面を上から3cm下げ・底砂3cmで計算すると、実際の水は約50Lです。水槽の寸法は製品ごとにちがうので、手元の水槽の寸法を入れてください。"}}, {"@type": "Question", "name": "水の重さは？", "acceptedAnswer": {"@type": "Answer", "text": "淡水は1L＝約1kgとして計算しています（海水は約1.02〜1.03kg）。これに水槽・砂・石・台の重さが加わります。置く台や床が耐えられるかは、製品の表示で確かめてください。"}}, {"@type": "Question", "name": "カルキ抜きの量は？", "acceptedAnswer": {"@type": "Answer", "text": "製品ごとに「水○Lに○mL」と決まっています。このページの「製品の表示」に、手元のボトルに書いてある量を入れると、水槽ぜんぶ・水かえ1回分の量がわかります。"}}, {"@type": "Question", "name": "水かえは何Lすればいい？", "acceptedAnswer": {"@type": "Answer", "text": "このページでは、入れた割合（たとえば3分の1）で水かえ1回分の量を出します。割合や回数は、飼っている生き物や水槽の状態で変わります。"}}, {"@type": "Question", "name": "ガロンでは？", "acceptedAnswer": {"@type": "Answer", "text": "1米ガロン＝3.785L、1英ガロン＝4.546Lで換算しています。海外の水槽や薬の表示を見るときに使えます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+
+.ok{color:#2b8a3e;font-weight:700}.ng{color:#c92a2a;font-weight:700}
+.scroll{overflow-x:auto}
+.pair{display:flex;gap:6px}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>水槽の水量計算</h1>
+<p class="sub">容量と実際の水量・水の重さ・水かえ・カルキ抜きの量</p>
+<h2>1. 水槽の形と寸法</h2>
+<div class="card">
+<div class="tabs" id="tabs"><button data-s="box" class="on">四角い水槽</button><button data-s="cyl">丸い水槽・鉢（円柱）</button><button data-s="bowl">すり鉢形の鉢</button></div>
+<div class="g">
+<span>よくある寸法の例<small>選ぶと下に入ります。手元の水槽に合わせて直してください</small></span><select id="pre"></select>
+<span id="l_w">横幅（cm）</span><input id="w" value="60" inputmode="decimal">
+<span id="l_d">奥行き（cm）</span><input id="d" value="30" inputmode="decimal">
+<span id="l_d2" class="hide">底の直径（cm）</span><input id="d2" class="hide" value="25" inputmode="decimal">
+<span>高さ（cm）</span><input id="h" value="36" inputmode="decimal">
+<span>寸法のはかり方</span><select id="mode"><option value="out">外側の寸法（ガラスの厚みを引く）</option><option value="in">内側の寸法</option></select>
+<span id="l_t">ガラス・アクリルの厚み（mm）</span><input id="t" value="5" inputmode="decimal">
+<span>水面は上から何cm下げる</span><input id="gap" value="3" inputmode="decimal">
+<span>底砂の厚み（cm）<small>砂のすき間の水は数えない目安</small></span><input id="sand" value="3" inputmode="decimal">
+<span>水の種類</span><select id="kind"><option value="1">淡水（1L＝1kg）</option><option value="1.025">海水（1L＝約1.025kg）</option></select>
+</div>
+<p class="warn hide" id="err">寸法は0より大きい数で入れてください。水位・底砂が高さを超えていないかも見てください。</p>
+<div class="big"><small>実際に入る水の量（目安）</small><b id="o_l">-</b></div>
+<div class="res">
+<div>水槽の容量（すきまなく満水）<b id="o_full">-</b></div>
+<div>水の重さ<b id="o_kg">-</b></div>
+<div>底砂の量（体積）<b id="o_sand">-</b></div>
+<div>米ガロン／英ガロン<b id="o_gal">-</b></div>
+</div>
+<p class="note" id="o_note"></p>
+</div>
+<h2>2. 水かえ・カルキ抜き・人工海水</h2>
+<div class="card">
+<div class="g">
+<span>水かえの割合（%）</span><input id="pct" value="30" inputmode="decimal">
+<span>バケツの大きさ（L）</span><input id="bk" value="10" inputmode="decimal">
+<span>カルキ抜きの表示：水（L）<small>ボトルに書いてある「水○Lに」</small></span><input id="cw" value="10" inputmode="decimal">
+<span>カルキ抜きの表示：量（mL）<small>「○mL」</small></span><input id="cm" value="1" inputmode="decimal">
+<span>人工海水の素：水1Lに（g）<small>海水のときだけ。製品の表示を入れる</small></span><input id="salt" value="35" inputmode="decimal">
+</div>
+<div class="res">
+<div>水かえ1回の量<b id="o_ch">-</b></div>
+<div>バケツで何杯<b id="o_bk">-</b></div>
+<div>カルキ抜き（水槽ぜんぶ）<b id="o_c1">-</b></div>
+<div>カルキ抜き（水かえ1回）<b id="o_c2">-</b></div>
+<div>人工海水の素（ぜんぶ）<b id="o_s1">-</b></div>
+<div>人工海水の素（水かえ1回）<b id="o_s2">-</b></div>
+</div>
+<p class="note">カルキ抜き・人工海水の素の量は製品ごとにちがいます。最初に入っている数は例なので、必ず手元の製品の表示に直してください。</p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>3. よくある寸法の水量（早見表）</h2>
+<div class="card scroll"><table class="h" id="tq"></table>
+<p class="note">外寸・ガラス5mm・水面3cm下・底砂3cmで計算した目安。寸法は例で、同じ「60cm」でも製品によってちがいます。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>60cm水槽は何リットル？</dt><dd>よくある60cm水槽（外寸 60×30×36cm）は、外寸のままだと約64.8L。ガラスの厚み5mm・水面を上から3cm下げ・底砂3cmで計算すると、実際の水は約50Lです。水槽の寸法は製品ごとにちがうので、手元の水槽の寸法を入れてください。</dd><dt>水の重さは？</dt><dd>淡水は1L＝約1kgとして計算しています（海水は約1.02〜1.03kg）。これに水槽・砂・石・台の重さが加わります。置く台や床が耐えられるかは、製品の表示で確かめてください。</dd><dt>カルキ抜きの量は？</dt><dd>製品ごとに「水○Lに○mL」と決まっています。このページの「製品の表示」に、手元のボトルに書いてある量を入れると、水槽ぜんぶ・水かえ1回分の量がわかります。</dd><dt>水かえは何Lすればいい？</dt><dd>このページでは、入れた割合（たとえば3分の1）で水かえ1回分の量を出します。割合や回数は、飼っている生き物や水槽の状態で変わります。</dd><dt>ガロンでは？</dt><dd>1米ガロン＝3.785L、1英ガロン＝4.546Lで換算しています。海外の水槽や薬の表示を見るときに使えます。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/tani/?utm_source=suiso&amp;utm_medium=site&amp;utm_campaign=tani">単位換算（ガロン・インチ）</a><a href="https://mirai-type-lab.github.io/petto/?utm_source=suiso&amp;utm_medium=site&amp;utm_campaign=petto">犬・猫の年齢換算</a><a href="https://mirai-type-lab.github.io/jari/?utm_source=suiso&amp;utm_medium=site&amp;utm_campaign=jari">砂利・砂・土の必要量</a><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=suiso&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代の計算</a><a href="https://mirai-type-lab.github.io/kabegami/?utm_source=suiso&amp;utm_medium=site&amp;utm_campaign=kabegami">壁紙・ペンキ・床材の必要量</a><a href="https://mirai-type-lab.github.io/news/?utm_source=suiso&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
