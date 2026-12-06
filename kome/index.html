@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お米と水の量の計算｜1合は何g・水何mL・茶碗何杯・5kgで何合・1杯いくら</title>
+<meta name="description" content="合数・食べる杯数・お米のgから、炊くお米の量と水の量（白米・無洗米・玄米、かため・やわらかめ）を計算。炊き上がりの重さ、茶碗何杯・おにぎり何個、5kg袋で何合・何日もつか、1杯あたりのお米代、0.5〜5合の早見表も。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kome/">
+<meta property="og:title" content="お米と水の量の計算">
+<meta property="og:description" content="何合で水何mL・茶碗何杯・5kgで何日・1杯いくらがわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kome/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "お米と水の量の計算", "url": "https://mirai-type-lab.github.io/kome/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "お米1合は何グラム？", "acceptedAnswer": {"@type": "Answer", "text": "1合は体積で180mLです。白米ならおよそ150g（無洗米もほぼ同じ）がめやすです。品種や乾き具合で少し変わります。"}}, {"@type": "Question", "name": "白米1合の水の量は？", "acceptedAnswer": {"@type": "Answer", "text": "お米の体積の約1.2倍（1合で約216mL、重さなら米の約1.4〜1.5倍）がよく言われるめやすです。かためなら1.1倍、やわらかめなら1.3倍くらいにします。炊飯器なら内釜の目盛りに合わせるのがいちばん確かです。"}}, {"@type": "Question", "name": "1合で茶碗何杯分？", "acceptedAnswer": {"@type": "Answer", "text": "白米1合は炊くと約2.2倍の重さ、約330gになります。茶碗1杯を150gとすると約2杯分です。おにぎり（1個100g）なら約3個分です。"}}, {"@type": "Question", "name": "無洗米・玄米の水は？", "acceptedAnswer": {"@type": "Answer", "text": "無洗米は同じ目盛りで、1合あたり大さじ1（15mL）ほど多めにするのがよく言われるめやすです。玄米は体積の約1.5倍で、炊飯器の玄米モードと玄米の目盛りを使ってください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>お米と水の量の計算</h1>
+<p class="sub">何合で水何mL・茶碗何杯・5kgで何日・1杯いくら</p>
+<h2>1. お米の種類と量を入れる</h2>
+<div class="card">
+<p class="tabs" id="mt"><button data-w="1.2" data-k="haku" class="on">白米</button><button data-w="1.2" data-k="musen">無洗米</button><button data-w="1.5" data-k="gen">玄米</button></p>
+<div class="g">
+<span>何から計算する</span><select id="mode"><option value="go">合数から</option><option value="hai">食べる杯数から</option><option value="g">お米の重さ（g）から</option></select>
+<span id="l1">合数</span><input id="a" value="2" inputmode="decimal">
+<span>かたさ（水＝米の体積の何倍）<small>かため1.1・ふつう1.2・やわらかめ1.3（玄米1.5）</small></span><input id="wr" value="1.2" inputmode="decimal">
+<span>茶碗1杯（g）<small>小盛り100・ふつう150・大盛り200</small></span><input id="cup" value="150" inputmode="decimal">
+<span>1日に食べる杯数<small>家族全員の合計</small></span><input id="day" value="4" inputmode="decimal">
+<span>お米1袋（kg）</span><input id="bag" value="5" inputmode="decimal">
+<span>1袋の値段（円）<small>空なら1杯いくらは出しません</small></span><input id="price" value="" inputmode="numeric" placeholder="例 4000">
+</div>
+<p class="warn hide" id="err">数字を入れてください。</p>
+<div class="big"><small>水の量</small><b id="o_w">-</b></div>
+<div class="res">
+<div>お米<b id="o_go">-</b></div>
+<div>お米の重さ<b id="o_g">-</b></div>
+<div>炊き上がり（めやす）<b id="o_out">-</b></div>
+<div>茶碗何杯<b id="o_hai">-</b></div>
+<div>おにぎり（1個100g）<b id="o_oni">-</b></div>
+<div>1袋で何合・何日<b id="o_bag">-</b></div>
+<div>1杯あたりのお米代<b id="o_yen">-</b></div>
+<div>計量カップ（200mL）<b id="o_cupml">-</b></div>
+</div>
+<p class="note" id="hint"></p>
+<p class="note">1合＝180mL・お米約150g、水1mL＝1gとして計算します。炊き上がりは白米・無洗米で米の重さの約2.2倍、玄米で約2倍としています（めやす）。炊飯器を使うときは、内釜の目盛りに合わせるのがいちばん確かです。</p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>2. 早見表（いまの種類とかたさ）</h2>
+<div class="card">
+<div class="scroll"><table class="h" id="tb"></table></div>
+<p class="note">茶碗の杯数は上の1.の「茶碗1杯」の値で出しています。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>お米1合は何グラム？</dt><dd>1合は体積で180mLです。白米ならおよそ150g（無洗米もほぼ同じ）がめやすです。品種や乾き具合で少し変わります。</dd><dt>白米1合の水の量は？</dt><dd>お米の体積の約1.2倍（1合で約216mL、重さなら米の約1.4〜1.5倍）がよく言われるめやすです。かためなら1.1倍、やわらかめなら1.3倍くらいにします。炊飯器なら内釜の目盛りに合わせるのがいちばん確かです。</dd><dt>1合で茶碗何杯分？</dt><dd>白米1合は炊くと約2.2倍の重さ、約330gになります。茶碗1杯を150gとすると約2杯分です。おにぎり（1個100g）なら約3個分です。</dd><dt>無洗米・玄米の水は？</dt><dd>無洗米は同じ目盛りで、1合あたり大さじ1（15mL）ほど多めにするのがよく言われるめやすです。玄米は体積の約1.5倍で、炊飯器の玄米モードと玄米の目盛りを使ってください。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/recipe/?utm_source=kome&amp;utm_medium=site&amp;utm_campaign=recipe">レシピの分量換算</a><a href="https://mirai-type-lab.github.io/keiryo/?utm_source=kome&amp;utm_medium=site&amp;utm_campaign=keiryo">計量スプーン・カップ換算</a><a href="https://mirai-type-lab.github.io/coffee/?utm_source=kome&amp;utm_medium=site&amp;utm_campaign=coffee">コーヒーの豆とお湯</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=kome&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=kome&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var kind='haku',GOML=180,GOG=150;
+var HINT={haku:'白米：とぎ終わったら水に30分〜1時間ほどひたしてから炊くと、ふっくらしやすいと言われます。新米は水分が多いので、少し少なめの水から試してください。',musen:'無洗米：とがずにそのまま炊けます。白米より実際のお米が少し多く入るぶん、1合あたり大さじ1（15mL）ほど水を多めにしています。',gen:'玄米：水は体積の約1.5倍がめやすです。6時間以上ひたしてから、炊飯器の玄米モードで炊くのがよくある方法です。'};
+function num(v){v=String(v).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');return v===''?NaN:parseFloat(v)}
+function f(x,d){return x.toLocaleString('ja-JP',{maximumFractionDigits:d,minimumFractionDigits:0})}
+function grow(){return kind==='gen'?2.0:2.2}
+function water(go,wr){return go*GOML*wr+(kind==='musen'?go*15:0)}
+function calc(){
+ var mode=$('mode').value,a=num($('a').value),wr=num($('wr').value),cup=num($('cup').value),day=num($('day').value),bag=num($('bag').value),pr=num($('price').value);
+ $('l1').textContent=mode==='go'?'合数':(mode==='hai'?'食べる杯数':'お米の重さ（g）');
+ if(!(a>0)||!(wr>0)||!(cup>0)){$('err').classList.remove('hide');return}
+ $('err').classList.add('hide');
+ var go;
+ if(mode==='go')go=a;else if(mode==='g')go=a/GOG;else go=a*cup/grow()/GOG;
+ var g=go*GOG,w=water(go,wr),out=g*grow();
+ $('o_w').textContent=f(w,0)+' mL';
+ $('o_go').textContent=f(go,2)+' 合'+(mode==='hai'?'（'+f(Math.ceil(go*2)/2,1)+'合で炊く）':'');
+ $('o_g').textContent=f(g,0)+' g';
+ $('o_out').textContent=f(out,0)+' g';
+ $('o_hai').textContent=f(out/cup,1)+' 杯';
+ $('o_oni').textContent=f(Math.floor(out/100),0)+' 個';
+ $('o_cupml').textContent=f(w/200,2)+' 杯';
+ if(bag>0){var bg=bag*1000/GOG,txt=f(Math.floor(bg*10)/10,1)+' 合';if(day>0){txt+='・'+f(Math.floor(bag*1000*grow()/cup/day*10)/10,1)+' 日'}$('o_bag').textContent=txt}else $('o_bag').textContent='-';
+ $('o_yen').textContent=(pr>0&&bag>0)?f(pr/(bag*1000)*cup/grow(),1)+' 円':'-';
+ $('hint').textContent=HINT[kind];
+ var t='<tr><th>合数</th><th class="r">お米（g）</th><th class="r">水（mL）</th><th class="r">炊き上がり</th><th class="r">茶碗</th></tr>';
+ [0.5,1,1.5,2,2.5,3,4,5].forEach(function(x){var gg=x*GOG,o=gg*grow();t+='<tr'+(mode==='go'&&x===a?' class="nx"':'')+'><td>'+x+'合</td><td class="r">'+f(gg,0)+'</td><td class="r">'+f(water(x,wr),0)+'</td><td class="r">'+f(o,0)+'g</td><td class="r">'+f(o/cup,1)+'杯</td></tr>'});
+ $('tb').innerHTML=t;
+}
+var bs=document.querySelectorAll('#mt button');
+for(var i=0;i<bs.length;i++)bs[i].onclick=function(){for(var j=0;j<bs.length;j++)bs[j].classList.remove('on');this.classList.add('on');kind=this.getAttribute('data-k');$('wr').value=this.getAttribute('data-w');calc()};
+var IDS=['mode','a','wr','cup','day','bag','price'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();p.set('k',kind);IDS.forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}};
+try{var q=new URLSearchParams(location.search);if(q.get('k')){for(var j=0;j<bs.length;j++){if(bs[j].getAttribute('data-k')===q.get('k')){bs[j].click()}}}IDS.forEach(function(id){if(q.get(id)!==null)$(id).value=q.get(id)})}catch(e){}
+calc();
+})();
+</script>
+</body>
+</html>
