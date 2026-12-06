@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>読書時間の計算｜この本は何時間で読める？1日何ページで何日</title>
+<meta name="description" content="ページ数と1ページの字数、読む速さ（字/分）から、本を読み終えるまでの時間、1日○分なら何日、○日までに読むなら1日何ページかを計算。自分の読む速さも1ページを計って求められます。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/dokusho/">
+<meta property="og:title" content="読書時間の計算">
+<meta property="og:description" content="この本は何時間で読める？1日何ページで何日で読み終わる？">
+<meta property="og:url" content="https://mirai-type-lab.github.io/dokusho/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "読書時間の計算", "url": "https://mirai-type-lab.github.io/dokusho/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "300ページの本は何時間で読める？", "acceptedAnswer": {"@type": "Answer", "text": "1ページ600字・1分500字で読むとすると、300×600÷500＝360分で約6時間です。字数と速さは本と人によってちがうので、このページで自分の数字を入れてください。"}}, {"@type": "Question", "name": "自分の読む速さ（字/分）はどう調べる？", "acceptedAnswer": {"@type": "Answer", "text": "ふだんの読み方で1ページを読み、かかった秒数を計ります。1ページの字数÷秒数×60が1分あたりの字数です。数ページ計って平均すると安定します。"}}, {"@type": "Question", "name": "1ページの字数はどう数える？", "acceptedAnswer": {"@type": "Answer", "text": "文字がつまったページで、1行の字数×1ページの行数をかけます。会話や改行で空白が多い本は、実際の字数はそれより少なめです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>読書時間の計算</h1>
+<p class="sub">この本は何時間で読める？ 1日何ページで何日？</p>
+
+<h2>1. 本と読む速さ</h2>
+<div class="card">
+<div class="g">
+<span>本のかたち<small>1ページの字数の初期値（めやす）</small></span><select id="kind"><option value="680" selected>文庫（40字×17行）</option><option value="670">新書（42字×16行）</option><option value="770">単行本（43字×18行）</option><option value="1200">2段組の本（25字×24行×2）</option><option value="300">ライトノベル・会話の多い本（少なめ）</option><option value="x">自分で入れる</option></select>
+<span>1ページの字数<small>1行の字数×行数</small></span><input id="cpp" value="680" inputmode="numeric">
+<span>ページ数（全部）</span><input id="pages" value="300" inputmode="numeric">
+<span>いま読み終えたページ<small>まだなら 0</small></span><input id="done" value="0" inputmode="numeric">
+<span>読む速さ（字/分）<small>下の「2.」で計れます</small></span><input id="spd" value="500" inputmode="numeric">
+</div>
+<p class="warn hide" id="err">ページ数・字数・速さに正の数を入れてください。</p>
+<div class="big"><small>読み終えるまで（残り）</small><b id="o_t">-</b></div>
+<div class="res">
+<div>残りのページ<b id="o_p">-</b></div>
+<div>残りの字数<b id="o_c">-</b></div>
+<div>1ページあたり<b id="o_pp">-</b></div>
+<div>1時間で読めるページ<b id="o_ph">-</b></div>
+</div>
+<div class="bar"><i id="o_bar" style="width:0"></i></div>
+<p class="note" id="o_pct"></p>
+</div>
+
+<h2>2. 自分の読む速さを計る</h2>
+<div class="card">
+<p class="note" style="margin-top:0">ふだんの読み方で1ページ（上の字数のページ）を読み、かかった時間を入れるか、ストップウォッチを使ってください。</p>
+<div class="g">
+<span>1ページにかかった時間（秒）</span><input id="sec" value="" inputmode="decimal" placeholder="例 80">
+</div>
+<button class="c" id="sw">スタート</button> <button class="c" id="use" style="background:#2b8a3e">この速さを使う</button>
+<div class="big"><small>あなたの速さ</small><b id="o_s">-</b></div>
+</div>
+
+<h2>3. 何日で読み終わる？</h2>
+<div class="card">
+<div class="tabs" id="mTabs"><button data-v="m" class="on">1日に読む分数から</button><button data-v="p">1日に読むページから</button><button data-v="d">読み終えたい日数から</button></div>
+<div class="g">
+<span id="lx">1日に読む時間（分）</span><input id="x" value="30" inputmode="decimal">
+</div>
+<div class="res">
+<div id="ly1">何日で読み終わる<b id="o_d1">-</b></div>
+<div id="ly2">1日のページ<b id="o_d2">-</b></div>
+<div>読み終わる日（今日から）<b id="o_d3">-</b></div>
+<div>月に何冊（同じ本なら）<b id="o_d4">-</b></div>
+</div>
+</div>
+
+<h2>4. 早見表（全ページを読む時間）</h2>
+<div class="card scroll"><table class="h" id="tb"></table>
+<p class="note">1ページの字数は上の入力のまま。会話や挿絵が多い本は、実際はもっと早く読めます。</p></div>
+
+<p style="text-align:center"><button class="c" id="cp">この条件のURLをコピー</button></p>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>300ページの本は何時間で読める？</dt><dd>1ページ600字・1分500字なら、300×600÷500＝360分で約6時間です。字数と速さは本と人でちがうので、自分の数字を入れてください。</dd>
+<dt>自分の読む速さはどう調べる？</dt><dd>1ページを読んだ秒数を計り、1ページの字数÷秒数×60で1分あたりの字数が出ます。数ページ計って平均すると安定します。</dd>
+<dt>1ページの字数はどう数える？</dt><dd>文字がつまったページで、1行の字数×行数をかけます。本のかたちごとの初期値は一例で、出版社や本によってちがいます。</dd>
+<dt>入力した内容は保存されますか？</dt><dd>いいえ。計算はこのページの中だけで行い、送信も保存もしません。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=dokusho&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=dokusho&amp;utm_medium=site&amp;utm_campaign=timer">タイマー</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=dokusho&amp;utm_medium=site&amp;utm_campaign=nissu">日数の計算</a><a href="https://mirai-type-lab.github.io/suimin/?utm_source=dokusho&amp;utm_medium=site&amp;utm_campaign=suimin">睡眠の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=dokusho&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function num(v){v=String(v).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');return v===''?NaN:Number(v)}
+function f(x,d){return x.toLocaleString('ja-JP',{maximumFractionDigits:d||0})}
+function T(min){if(!(min>=0))return '-';var m=Math.round(min);if(m<60)return m+'分';var h=Math.floor(m/60),r=m%60;return h+'時間'+(r?r+'分':'')}
+var mode='m',t0=0,tm=null;
+function calc(){
+ var cpp=num($('cpp').value),pg=num($('pages').value),dn=num($('done').value),sp=num($('spd').value);
+ if(!(dn>=0))dn=0;
+ var k=$('kind');var hit=false;for(var i=0;i<k.options.length;i++){if(k.options[i].value===String(cpp)){k.value=String(cpp);hit=true}}if(!hit)k.value='x';
+ var ok=cpp>0&&pg>0&&sp>0;$('err').classList.toggle('hide',ok);
+ var ids=['o_t','o_p','o_c','o_pp','o_ph','o_d1','o_d2','o_d3','o_d4'];
+ if(!ok){ids.forEach(function(id){$(id).textContent='-'});$('tb').innerHTML='';$('o_pct').textContent='';$('o_bar').style.width='0';return}
+ var rp=Math.max(pg-dn,0),mpp=cpp/sp,rm=rp*mpp,all=pg*mpp;
+ $('o_t').textContent=rp===0?'読み終わりました':T(rm);
+ $('o_p').textContent=f(rp)+'ページ';$('o_c').textContent='約'+f(rp*cpp)+'字';
+ $('o_pp').textContent=f(mpp*60)+'秒';$('o_ph').textContent=f(60/mpp,1)+'ページ';
+ var pct=Math.min(dn/pg,1)*100;$('o_bar').style.width=pct+'%';
+ $('o_pct').textContent=f(pct,1)+'％ 読みました。全部で '+T(all)+'。';
+ var x=num($('x').value),days=NaN,ppd=NaN;
+ if(x>0&&rp>0){
+  if(mode==='m'){days=Math.ceil(rm/x-1e-9);ppd=x/mpp}
+  else if(mode==='p'){days=Math.ceil(rp/x-1e-9);ppd=x}
+  else{days=Math.ceil(x);ppd=rp/x}
+ }
+ if(days>0){
+  $('o_d1').textContent=mode==='d'?T(rm/days)+'/日':days+'日';
+  $('o_d2').textContent=f(Math.ceil(ppd-1e-9))+'ページ';
+  var d=new Date();d.setDate(d.getDate()+days-1);$('o_d3').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日';
+  var perDay=mode==='m'?x:(mode==='p'?x*mpp:rm/days);$('o_d4').textContent='約'+f(30*perDay/all,1)+'冊';
+ }else{['o_d1','o_d2','o_d3','o_d4'].forEach(function(id){$(id).textContent=rp===0&&id==='o_d1'?'0日':'-'})}
+ var t='<tr><th>ページ数</th><th class="r">300字/分</th><th class="r">500字/分</th><th class="r">800字/分</th><th class="r">あなた</th></tr>';
+ [100,200,300,400,500,800].forEach(function(p){t+='<tr><td>'+p+'ページ</td>';[300,500,800,sp].forEach(function(s){t+='<td class="r">'+T(p*cpp/s)+'</td>'});t+='</tr>'});
+ $('tb').innerHTML=t;
+ var sec=num($('sec').value);$('o_s').textContent=sec>0?f(cpp/sec*60)+' 字/分':'-';
+}
+function setMode(v){mode=v;document.querySelectorAll('#mTabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});
+ $('lx').textContent={m:'1日に読む時間（分）',p:'1日に読むページ数',d:'読み終えたい日数（今日を入れて）'}[v];
+ $('ly1').firstChild.textContent=v==='d'?'1日に読む時間':'何日で読み終わる';calc()}
+document.querySelectorAll('#mTabs button').forEach(function(bt){bt.onclick=function(){var v=bt.dataset.v;$('x').value={m:30,p:20,d:7}[v];setMode(v)}});
+$('kind').addEventListener('change',function(){if(this.value!=='x')$('cpp').value=this.value;calc()});
+$('sw').onclick=function(){if(!tm){t0=Date.now();this.textContent='ストップ';tm=setInterval(function(){$('sec').value=((Date.now()-t0)/1000).toFixed(0);calc()},500)}else{clearInterval(tm);tm=null;$('sec').value=((Date.now()-t0)/1000).toFixed(1);this.textContent='スタート';calc()}};
+$('use').onclick=function(){var cpp=num($('cpp').value),sec=num($('sec').value);if(cpp>0&&sec>0){$('spd').value=Math.round(cpp/sec*60);calc()}};
+var IDS=['cpp','pages','done','spd','x','sec'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();['cpp','pages','done','spd','x'].forEach(function(id){p.set(id,$(id).value)});p.set('m',mode);var u=location.origin+location.pathname+'?'+p.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}};
+try{var q=new URLSearchParams(location.search);['cpp','pages','done','spd','x'].forEach(function(id){if(q.get(id)!==null)$(id).value=q.get(id)});var qm=q.get('m');if(qm==='p'||qm==='d'){mode=qm}}catch(e){}
+setMode(mode);
+})();
+</script>
+</body>
+</html>
