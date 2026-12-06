@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>パンの配合計算｜ベーカーズパーセント⇔グラム・型の生地量・分割・水温</title>
+<meta name="description" content="ベーカーズパーセント（粉＝100%）からグラムを、グラムのレシピから%を計算。粉の量・生地全体・型の大きさ・個数×1個の重さのどれからでも材料を出せます。分割の重さ、仕込み水の温度のめやすも。保存・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/pan/">
+<meta property="og:title" content="パンの配合計算（ベーカーズパーセント）">
+<meta property="og:description" content="粉300gなら水は何g？型に合う生地の量は？配合をすぐ計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/pan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "パンの配合計算（ベーカーズパーセント）", "url": "https://mirai-type-lab.github.io/pan/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ベーカーズパーセントとは？", "acceptedAnswer": {"@type": "Answer", "text": "粉の重さを100%として、ほかの材料を粉に対する割合で表す書き方です。合計は100%をこえます。粉の量を変えても配合をそのまま使えます。"}}, {"@type": "Question", "name": "型に入れる生地の量はどう決める？", "acceptedAnswer": {"@type": "Answer", "text": "型の容積（mL）÷比容積で出します。比容積はパンの種類や好みで変わるので、このページでは入力する形にしています（例として3.5〜4.5を表示）。"}}, {"@type": "Question", "name": "仕込み水の温度の式は？", "acceptedAnswer": {"@type": "Answer", "text": "よく使われるめやすとして、(こね上げ温度−こねて上がる温度)×3−室温−粉温 で計算しています。季節や道具で変わるので、こね上げの温度を測って調整してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>パンの配合計算</h1>
+<p class="sub">ベーカーズパーセント⇔グラム・型の生地量・分割・水温</p>
+<h2>1. 配合（粉＝100%）</h2>
+<div class="card">
+<div class="tabs" id="mode"><button data-m="p" class="on">%で入れる</button><button data-m="g">gで入れて%にする</button></div>
+<div class="tabs" id="pre"><button data-p="shoku">食パン</button><button data-p="roll">バターロール</button><button data-p="france">フランスパン風</button><button data-p="pizza">ピザ生地</button></div>
+<div class="scroll"><table class="h rc" id="rc"></table></div>
+<button class="c" id="add">材料を1行ふやす</button>
+<p class="note" id="o_sum"></p>
+<p class="note">1行目を「粉」（100%）として計算します。粉を2種類使うときは、%で入れる場合は合計が100%になるよう分けてください。上の例の配合はよくある形の一例で、決まった正解ではありません。</p>
+</div>
+<h2>2. 何から決める？</h2>
+<div class="card">
+<div class="g">
+<span>決め方</span><select id="base"><option value="flour">粉の量（g）から</option><option value="dough">生地全体の重さ（g）から</option><option value="pan">型の大きさから</option><option value="pcs">個数×1個の重さから</option></select>
+</div>
+<div class="g" id="b_flour"><span>粉（g）</span><input id="flour" value="250" inputmode="decimal"></div>
+<div class="g hide" id="b_dough"><span>生地全体（g）</span><input id="dough" value="500" inputmode="decimal"></div>
+<div class="g hide" id="b_pan">
+<span>型の内側 たて（cm）</span><input id="pl" value="18" inputmode="decimal">
+<span>よこ（cm）</span><input id="pw" value="9" inputmode="decimal">
+<span>高さ（cm）</span><input id="ph" value="9" inputmode="decimal">
+<span>容積（mL）<small>わかれば。入れるとたて×よこ×高さより優先</small></span><input id="pv" value="" inputmode="decimal">
+<span>比容積<small>めやす：ふんわり4〜4.5・ふつう3.8前後・ずっしり3.5くらい</small></span><input id="sv" value="3.8" inputmode="decimal">
+</div>
+<div class="g hide" id="b_pcs">
+<span>個数</span><input id="pn" value="8" inputmode="numeric">
+<span>1個の重さ（g）</span><input id="pg" value="50" inputmode="decimal">
+</div>
+<div class="g"><span>多めにする（%）<small>ボウルやこね台に残る分。0でもよい</small></span><input id="loss" value="0" inputmode="decimal"></div>
+<p class="note" id="o_pan"></p>
+<div class="big"><small>粉の量</small><b id="o_flour">-</b></div>
+<div class="res">
+<div>生地全体<b id="o_dough">-</b></div>
+<div>水分の割合<b id="o_hyd">-</b></div>
+</div>
+<p class="warn hide" id="err">数字を正しく入れてください（粉・重さ・型の大きさ・比容積は0より大きい数）。</p>
+</div>
+<h2>3. 分割</h2>
+<div class="card">
+<div class="g"><span>何個に分ける</span><input id="dv" value="8" inputmode="numeric"></div>
+<div class="res"><div>1個の重さ<b id="o_dv">-</b></div><div>1個あたりの粉<b id="o_dvf">-</b></div></div>
+</div>
+<h2>4. 仕込み水の温度（めやす）</h2>
+<div class="card">
+<div class="g">
+<span>こね上げたい温度（℃）</span><input id="kt" value="27" inputmode="decimal">
+<span>室温（℃）</span><input id="rt" value="20" inputmode="decimal">
+<span>粉の温度（℃）</span><input id="ft" value="18" inputmode="decimal">
+<span>こねて上がる温度（℃）<small>手ごねやこね機で変わる。測ってなおす</small></span><input id="mt" value="3" inputmode="decimal">
+</div>
+<div class="big"><small>仕込み水の温度</small><b id="o_wt">-</b></div>
+<p class="note" id="o_wt2"></p>
+</div>
+<h2>5. 粉の量の早見表</h2>
+<div class="card scroll"><table class="h" id="tb"></table>
+<p class="note">上の配合で、粉の量ごとの生地全体の重さ。</p></div>
+<p style="text-align:center"><button class="c" id="cp">この配合のURLをコピー</button></p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ベーカーズパーセントとは？</dt><dd>粉の重さを100%として、ほかの材料を粉に対する割合で表す書き方です。合計は100%をこえます。例：粉250gで水65%なら 250×0.65＝162.5g。</dd>
+<dt>型に入れる生地の量はどう決める？</dt><dd>型の容積（mL）÷比容積です。比容積は「焼いたパンの体積÷生地の重さ」で、パンの種類や好みで変わります。ここでは入力する形にしています。型の容積は、水を入れて量ると確かです（ふたつき・角の丸みで計算とずれます）。</dd>
+<dt>水分の割合とは？</dt><dd>水・牛乳・卵など、名前に「水」「牛乳」「卵」「豆乳」「ヨーグルト」「生クリーム」が入っている材料の合計の%です。牛乳や卵は全部が水ではないので、だいたいの値です。</dd>
+<dt>仕込み水の温度の式は？</dt><dd>よく使われるめやすの (こね上げ温度−こねて上がる温度)×3−室温−粉温 で計算しています。0℃より下や50℃より上になるときは、水だけでは合わせにくいので、室温や粉の温度を変えてください。</dd>
+<dt>入力した内容は保存されますか？</dt><dd>いいえ。計算はこのページの中だけで行い、送信も保存もしません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/recipe/?utm_source=pan&amp;utm_medium=site&amp;utm_campaign=recipe">レシピの分量換算</a><a href="https://mirai-type-lab.github.io/keiryo/?utm_source=pan&amp;utm_medium=site&amp;utm_campaign=keiryo">計量の換算</a><a href="https://mirai-type-lab.github.io/kome/?utm_source=pan&amp;utm_medium=site&amp;utm_campaign=kome">お米と水の量</a><a href="https://mirai-type-lab.github.io/coffee/?utm_source=pan&amp;utm_medium=site&amp;utm_campaign=coffee">コーヒーの豆とお湯</a><a href="https://mirai-type-lab.github.io/?utm_source=pan&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function num(v){v=String(v).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');return v===''?NaN:Number(v)}
+function f(x,d){return x.toLocaleString('ja-JP',{maximumFractionDigits:d===undefined?1:d})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var PRE={
+ shoku:[['強力粉',100],['水',68],['砂糖',6],['塩',2],['バター',5],['スキムミルク',3],['インスタントドライイースト',1.2]],
+ roll:[['強力粉',100],['牛乳',50],['卵',15],['砂糖',10],['塩',1.6],['バター',15],['インスタントドライイースト',2]],
+ france:[['準強力粉',100],['水',68],['塩',2],['インスタントドライイースト',0.5],['モルトパウダー',0.3]],
+ pizza:[['強力粉',100],['水',60],['オリーブ油',4],['塩',2],['砂糖',2],['インスタントドライイースト',1]]
+};
+var rows=PRE.shoku.map(function(r){return {n:r[0],v:r[1]}}),mode='p';
+var WET=/水|牛乳|卵|豆乳|ヨーグルト|生クリーム/;
+function pcts(){if(mode==='p')return rows.map(function(r){return num(r.v)});var b=num(rows[0].v);return rows.map(function(r){return num(r.v)/b*100})}
+function draw(){
+ var t='<tr><th>材料</th><th class="r">'+(mode==='p'?'%':'g（レシピ）')+'</th><th class="r">'+(mode==='p'?'g':'%')+'</th><th class="r">計算g</th><th></th></tr>';
+ rows.forEach(function(r,i){t+='<tr><td><input data-i="'+i+'" data-k="n" value="'+esc(r.n)+'"></td><td class="r"><input data-i="'+i+'" data-k="v" value="'+esc(r.v)+'" inputmode="decimal" style="width:80px"></td><td class="r" id="c1_'+i+'">-</td><td class="r" id="c2_'+i+'">-</td><td>'+(i?'<button class="del" data-d="'+i+'" aria-label="消す">×</button>':'')+'</td></tr>'});
+ $('rc').innerHTML=t;
+ $('rc').querySelectorAll('input').forEach(function(el){el.addEventListener('input',function(){rows[+el.dataset.i][el.dataset.k]=el.value;calc()})});
+ $('rc').querySelectorAll('.del').forEach(function(el){el.onclick=function(){rows.splice(+el.dataset.d,1);draw()}});
+ calc();
+}
+function calc(){
+ var P=pcts(),ok=P.every(function(x){return x>=0})&&P[0]>0;
+ var sum=ok?P.reduce(function(a,b){return a+b},0):NaN,wet=0;
+ rows.forEach(function(r,i){if(i>0&&WET.test(r.n)&&P[i]>=0)wet+=P[i]});
+ var bm=$('base').value;['flour','dough','pan','pcs'].forEach(function(k){$('b_'+k).classList.toggle('hide',k!==bm)});
+ var loss=num($('loss').value);if(!(loss>=0))loss=NaN;
+ var fl=NaN,pantxt='';
+ if(bm==='flour'){fl=num($('flour').value)}
+ else if(bm==='dough'){fl=num($('dough').value)/(sum/100)}
+ else if(bm==='pan'){var v=num($('pv').value);if(!(v>0))v=num($('pl').value)*num($('pw').value)*num($('ph').value);var sv=num($('sv').value);var dg=v/sv;fl=dg/(sum/100);pantxt=v>0&&sv>0?'型の容積 約'+f(v,0)+'mL ÷ 比容積'+f(sv,2)+' ＝ 生地 約'+f(dg,0)+'g（多めにする前）':''}
+ else{var dg2=num($('pn').value)*num($('pg').value);fl=dg2/(sum/100);pantxt=dg2>0?'生地 '+f(dg2,0)+'g（多めにする前）':''}
+ $('o_pan').textContent=pantxt;
+ fl=fl*(1+loss/100);
+ var good=ok&&fl>0&&isFinite(fl);$('err').classList.toggle('hide',good);
+ rows.forEach(function(r,i){var c1=$('c1_'+i),c2=$('c2_'+i);if(!c1)return;
+  if(mode==='p'){c1.textContent=good&&P[i]>=0?f(fl*P[i]/100):'-'}else{c1.textContent=ok&&P[i]>=0?f(P[i],1)+'%':'-'}
+  c2.textContent=good&&P[i]>=0?f(fl*P[i]/100):'-'});
+ $('o_sum').textContent=ok?'合計 '+f(sum,1)+'%（粉100%＋ほか'+f(sum-100,1)+'%）・水分の割合 約'+f(wet,1)+'%':'1行目（粉）に0より大きい数、ほかは0以上の数を入れてください。';
+ if(good){var dough=fl*sum/100;$('o_flour').textContent=f(fl)+'g';$('o_dough').textContent=f(dough)+'g';$('o_hyd').textContent='約'+f(wet,1)+'%';
+  var n=num($('dv').value);if(n>=1&&Math.floor(n)===n){$('o_dv').textContent=f(dough/n)+'g';$('o_dvf').textContent=f(fl/n)+'g'}else{$('o_dv').textContent=$('o_dvf').textContent='-'}}
+ else{['o_flour','o_dough','o_hyd','o_dv','o_dvf'].forEach(function(id){$(id).textContent='-'})}
+ var kt=num($('kt').value),rt=num($('rt').value),ft=num($('ft').value),mt=num($('mt').value);
+ if([kt,rt,ft,mt].every(isFinite)){var w=(kt-mt)*3-rt-ft;$('o_wt').textContent=f(w,1)+'℃';$('o_wt2').textContent='('+f(kt,1)+'−'+f(mt,1)+')×3−'+f(rt,1)+'−'+f(ft,1)+' ＝ '+f(w,1)+'℃'+(w<0?'。0℃より下なので、氷水を使っても届きません。粉や材料を冷やしてください。':w>50?'。高すぎるとイーストが弱るので、粉や室温を上げてください。':'')}
+ else{$('o_wt').textContent='-';$('o_wt2').textContent=''}
+ var t='<tr><th>粉</th><th class="r">生地全体</th><th class="r">8分割の1個</th></tr>';
+ if(ok)[100,150,200,250,280,300,350,400,500,1000].forEach(function(x){var d=x*sum/100;t+='<tr><td>'+x+'g</td><td class="r">'+f(d,0)+'g</td><td class="r">'+f(d/8,1)+'g</td></tr>'});
+ $('tb').innerHTML=ok?t:'';
+}
+$('mode').querySelectorAll('button').forEach(function(b){b.onclick=function(){if(mode===b.dataset.m)return;
+ var P=pcts(),fl=num($('flour').value)>0?num($('flour').value):100;
+ if(b.dataset.m==='g'){rows.forEach(function(r,i){r.v=P[i]>=0?String(Math.round(fl*P[i]/100*10)/10):''})}
+ else{rows.forEach(function(r,i){r.v=P[i]>=0?String(Math.round(P[i]*10)/10):''})}
+ mode=b.dataset.m;$('mode').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});draw()}});
+$('pre').querySelectorAll('button').forEach(function(b){b.onclick=function(){rows=PRE[b.dataset.p].map(function(r){return {n:r[0],v:String(r[1])}});mode='p';$('mode').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.m==='p')});draw()}});
+$('add').onclick=function(){rows.push({n:'',v:''});draw()};
+var IDS=['base','flour','dough','pl','pw','ph','pv','sv','pn','pg','loss','dv','kt','rt','ft','mt'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){p.set(id,$(id).value)});p.set('m',mode);p.set('r',rows.map(function(r){return r.n.replace(/[~|]/g,'')+'~'+r.v}).join('|'));var u=location.origin+location.pathname+'?'+p.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}};
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(id){if(q.get(id)!==null)$(id).value=q.get(id)});
+ if(['flour','dough','pan','pcs'].indexOf($('base').value)<0)$('base').value='flour';
+ if(q.get('m')==='g'||q.get('m')==='p'){mode=q.get('m');$('mode').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.m===mode)})}
+ if(q.get('r')){var rr=q.get('r').split('|').slice(0,30).map(function(s){var a=s.split('~');return {n:a[0]||'',v:a[1]||''}});if(rr.length)rows=rr}}catch(e){}
+draw();
+})();
+</script>
+</body>
+</html>
