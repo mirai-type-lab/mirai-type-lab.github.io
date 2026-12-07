@@ -225,3 +225,4 @@ https://mirai-type-lab.github.io/fuusoku/
 https://mirai-type-lab.github.io/kami/
 https://mirai-type-lab.github.io/hyoko/
 https://mirai-type-lab.github.io/kaidan/
+https://mirai-type-lab.github.io/kobai/
