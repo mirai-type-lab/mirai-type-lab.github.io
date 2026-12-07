@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>オームの法則・抵抗の計算｜電圧・電流・抵抗・電力、LEDの抵抗、合成抵抗、カラーコード</title>
+<meta name="description" content="電圧・電流・抵抗・電力のうち2つを入れると残りを計算（V=IR・P=VI）。LEDにつなぐ抵抗（5V・赤LED・10mAで約300Ω）と抵抗のW数のめやす、直列・並列の合成抵抗、4本線のカラーコードの読み取り。電子工作・理科の確認に。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/ohm/">
+<meta property="og:title" content="オームの法則・抵抗の計算">
+<meta property="og:description" content="V・I・R・Pの計算、LEDの抵抗、合成抵抗、カラーコードをまとめて。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/ohm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "オームの法則・抵抗の計算", "url": "https://mirai-type-lab.github.io/ohm/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "5Vで赤いLEDを光らせる抵抗は？", "acceptedAnswer": {"@type": "Answer", "text": "順電圧2.0V・10mAなら(5−2.0)÷0.010＝300Ω。300ΩはE24の並びにあり、E12の並びしか無い時は330Ω（約9.1mA）がめやすです。"}}, {"@type": "Question", "name": "直列と並列の合成抵抗の求め方は？", "acceptedAnswer": {"@type": "Answer", "text": "直列は足し算（R1＋R2＋…）、並列は1÷(1/R1＋1/R2＋…)です。同じ値2本の並列は半分になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>オームの法則・抵抗の計算</h1>
+<p class="sub">電圧・電流・抵抗・電力／LEDの抵抗／直列・並列の合成抵抗／カラーコード</p>
+<h2>1. オームの法則（2つ入れると残りが出る）</h2>
+<div class="card">
+<div class="g"><span>電圧 V<small>ボルト</small></span><input id="V" value="5" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>電流 mA<small>ミリアンペア（1A＝1000mA）</small></span><input id="I" value="" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>抵抗 Ω<small>オーム（1kΩ＝1000Ω）</small></span><input id="R" value="220" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>電力 W<small>ワット</small></span><input id="P" value="" inputmode="decimal"></div>
+<div class="res"><div>電圧<b id="oV">-</b></div><div>電流<b id="oI">-</b></div><div>抵抗<b id="oR">-</b></div><div>電力<b id="oP">-</b></div></div>
+<p class="warn hide" id="e1">4つのうち、ちょうど2つに0より大きい数を入れてください（残りは空らん）。</p>
+<p class="note">電圧＝電流×抵抗（V＝IR）、電力＝電圧×電流（P＝VI＝I²R＝V²÷R）。</p>
+</div>
+<h2>2. LEDにつなぐ抵抗</h2>
+<div class="card">
+<div class="g"><span>電源の電圧 V<small>USB 5V・乾電池2本 3V など</small></span><input id="Vs" value="5" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>LEDの順電圧 Vf<small>赤 約2.0・緑/青/白 約3.0〜3.2（データシートの値）</small></span><input id="Vf" value="2" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>流す電流 mA<small>ふつうのLEDは10〜20mA</small></span><input id="If" value="10" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>LEDの数（直列）</span><input id="Nl" value="1" inputmode="numeric"></div>
+<div class="big"><small>計算上の抵抗</small><b id="oLR">-</b></div>
+<div class="res"><div>売っている値（E24で上の値）<b id="oE">-</b></div><div>その時の電流<b id="oEI">-</b></div><div>抵抗で使う電力<b id="oEP">-</b></div><div>抵抗のW数のめやす<b id="oEW">-</b></div></div>
+<p class="warn hide" id="e2">電源の電圧は「順電圧×LEDの数」より大きくしてください。</p>
+<p class="note">抵抗＝(電源の電圧−順電圧×個数)÷電流。少し大きい値を選ぶと電流が減って安全側です。W数のめやすは使う電力の2倍以上（1/8・1/4・1/2・1・2W）。LEDの最大電流はデータシートで確かめてください。</p>
+</div>
+<h2>3. 直列・並列の合成抵抗</h2>
+<div class="card">
+<div class="g"><span>抵抗の値 Ω<small>カンマか空白で区切る（1k・4.7k も可）</small></span><input id="L" value="100, 220, 330"></div>
+<div class="res"><div>直列（足し算）<b id="oS">-</b></div><div>並列<b id="oPa">-</b></div></div>
+<p class="warn hide" id="e3">0より大きい値を1つ以上入れてください。</p>
+<p class="note">直列＝R1＋R2＋…、並列＝1÷(1/R1＋1/R2＋…)。同じ値2本の並列は半分になります。</p>
+</div>
+<h2>4. カラーコード（4本線）</h2>
+<div class="card">
+<div class="g"><span>1本目（10の位）</span><select id="c1"></select></div>
+<div class="g" style="margin-top:8px"><span>2本目（1の位）</span><select id="c2"></select></div>
+<div class="g" style="margin-top:8px"><span>3本目（かける数）</span><select id="c3"></select></div>
+<div class="g" style="margin-top:8px"><span>4本目（誤差）</span><select id="c4"><option value="1">茶 ±1%</option><option value="2">赤 ±2%</option><option value="5" selected>金 ±5%</option><option value="10">銀 ±10%</option></select></div>
+<div class="big"><small>抵抗の値</small><b id="oC">-</b></div>
+<p class="note" id="oCr"></p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>5Vで赤いLEDを光らせる抵抗は？</dt><dd>順電圧2.0V・10mAなら (5−2.0)÷0.010＝300Ω。300ΩはE24の並びにあり、E12の並びしか無い時は330Ω（約9.1mA）がめやすです。</dd><dt>電流が空らんだと計算できない？</dt><dd>オームの法則の欄は、電圧・電流・抵抗・電力のうち2つが分かれば残りの2つが出ます。分からない所は空らんにしてください。</dd><dt>E24って何？</dt><dd>抵抗器が売られている決まった値の並び（1.0・1.1・1.2・1.3・1.5・1.6・1.8・2.0・2.2・2.4・2.7・3.0・3.3・3.6・3.9・4.3・4.7・5.1・5.6・6.2・6.8・7.5・8.2・9.1 の10倍・100倍…）です。</dd><dt>家のコンセントの計算に使える？</dt><dd>電圧・電流・電力の関係の確認には使えますが、コンセントの配線や分解は感電・火災の危険があるので、工事は電気工事士に頼んでください。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/konsento/?utm_source=ohm&amp;utm_medium=site&amp;utm_campaign=konsento">電源タップのW数</a><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=ohm&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代の計算</a><a href="https://mirai-type-lab.github.io/battery/?utm_source=ohm&amp;utm_medium=site&amp;utm_campaign=battery">モバイルバッテリー</a><a href="https://mirai-type-lab.github.io/?utm_source=ohm&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．，－]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/,/g,'').trim();if(s==='')return NaN;var m=s.match(/^([0-9.]+)\s*([kKmM]?)$/);if(!m)return NaN;var v=Number(m[1]);if(m[2]==='k'||m[2]==='K')v*=1e3;if(m[2]==='M')v*=1e6;if(m[2]==='m')v/=1e3;return v}
+function f(x,d){return x.toLocaleString('ja-JP',{minimumFractionDigits:0,maximumFractionDigits:d})}
+function ohm(r){return r>=1e6?f(r/1e6,3)+' MΩ':r>=1e3?f(r/1e3,3)+' kΩ':f(r,2)+' Ω'}
+function amp(a){return a>=1?f(a,3)+' A':f(a*1e3,2)+' mA'}
+function watt(w){return w>=1?f(w,3)+' W':f(w*1e3,2)+' mW'}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','ohm_calc')}catch(e){}}}
+function law(){
+ var V=num($('V').value),I=num($('I').value)/1e3,R=num($('R').value),P=num($('P').value);
+ var k=[V>0,I>0,R>0,P>0],n=k.filter(Boolean).length,ok=n===2;
+ if(ok){
+  if(k[0]&&k[1]){R=V/I;P=V*I}else if(k[0]&&k[2]){I=V/R;P=V*I}else if(k[0]&&k[3]){I=P/V;R=V/I}
+  else if(k[1]&&k[2]){V=I*R;P=V*I}else if(k[1]&&k[3]){V=P/I;R=V/I}else{I=Math.sqrt(P/R);V=I*R}
+  $('oV').textContent=f(V,3)+' V';$('oI').textContent=amp(I);$('oR').textContent=ohm(R);$('oP').textContent=watt(P);ev()
+ }else{['oV','oI','oR','oP'].forEach(function(i){$(i).textContent='-'})}
+ $('e1').classList.toggle('hide',ok);
+}
+var E24=[1.0,1.1,1.2,1.3,1.5,1.6,1.8,2.0,2.2,2.4,2.7,3.0,3.3,3.6,3.9,4.3,4.7,5.1,5.6,6.2,6.8,7.5,8.2,9.1];
+function e24up(r){var d=Math.pow(10,Math.floor(Math.log10(r)));for(var j=0;j<2;j++){for(var i=0;i<E24.length;i++){var v=Math.round(E24[i]*d*1000)/1000;if(v>=r*0.9999)return v}d*=10}return r}
+function led(){
+ var Vs=num($('Vs').value),Vf=num($('Vf').value),I=num($('If').value)/1e3,N=Math.max(1,Math.round(num($('Nl').value)||1));
+ var drop=Vs-Vf*N,ok=Vs>0&&Vf>0&&I>0&&drop>0;$('e2').classList.toggle('hide',ok||!(Vs>0&&Vf>0&&I>0));
+ if(!ok){['oLR','oE','oEI','oEP','oEW'].forEach(function(i){$(i).textContent='-'});return}
+ var R=drop/I,E=e24up(R),Ie=drop/E,Pe=Ie*Ie*E,W=[0.125,0.25,0.5,1,2,5].filter(function(w){return w>=Pe*2})[0];
+ $('oLR').textContent=ohm(R);$('oE').textContent=ohm(E);$('oEI').textContent=amp(Ie);$('oEP').textContent=watt(Pe);
+ $('oEW').textContent=W?({0.125:'1/8 W',0.25:'1/4 W',0.5:'1/2 W',1:'1 W',2:'2 W',5:'5 W'})[W]+' 以上':'5 W超（見直しを）';ev()
+}
+function comb(){
+ var a=z2h($('L').value).split(/[,\s、，]+/).map(num).filter(function(x){return x>0}),ok=a.length>0;
+ $('e3').classList.toggle('hide',ok);
+ if(!ok){$('oS').textContent=$('oPa').textContent='-';return}
+ var s=0,p=0;a.forEach(function(r){s+=r;p+=1/r});$('oS').textContent=ohm(s);$('oPa').textContent=ohm(1/p);ev()
+}
+var CN=['黒','茶','赤','橙','黄','緑','青','紫','灰','白'];
+function fill(id,list,sel){$(id).innerHTML=list.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===sel?' selected':'')+'>'+o[1]+'</option>'}).join('')}
+fill('c1',CN.map(function(c,i){return [String(i),c+'（'+i+'）']}),'2');
+fill('c2',CN.map(function(c,i){return [String(i),c+'（'+i+'）']}),'2');
+fill('c3',[['-2','銀（×0.01）'],['-1','金（×0.1）']].concat(CN.slice(0,7).map(function(c,i){return [String(i),c+'（×'+Math.pow(10,i).toLocaleString('ja-JP')+'）']})),'1');
+function color(){
+ var v=(Number($('c1').value)*10+Number($('c2').value))*Math.pow(10,Number($('c3').value));v=Math.round(v*100)/100;var t=Number($('c4').value);
+ $('oC').textContent=ohm(v)+' ±'+t+'%';$('oCr').textContent='範囲：'+ohm(v*(1-t/100))+' 〜 '+ohm(v*(1+t/100))+'。1本目は端に近い線、誤差の金・銀は反対側です。';
+}
+function all(){law();led();comb();color()}
+var IDS=['V','I','R','P','Vs','Vf','If','Nl','L','c1','c2','c3','c4'],P0=new URLSearchParams(location.search);
+IDS.forEach(function(id){if(P0.has(id))$(id).value=P0.get(id)});
+IDS.forEach(function(id){$(id).addEventListener('input',all);$(id).addEventListener('change',all)});
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){if($(id).value!=='')p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この条件のURLをコピー'},1500)};
+all();
+})();
+</script>
+</body>
+</html>
