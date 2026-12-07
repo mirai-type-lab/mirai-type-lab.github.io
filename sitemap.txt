@@ -89,6 +89,9 @@ https://mirai-type-lab.github.io/news/c/kenkyu/
 https://mirai-type-lab.github.io/news/koureisha-pt-1204/
 https://mirai-type-lab.github.io/news/shouhi-doko-1202/
 https://mirai-type-lab.github.io/news/tenki-1207/
+https://mirai-type-lab.github.io/news/yobou-sesshu-bukai-1214/
+https://mirai-type-lab.github.io/news/iryohoken-bukai-1209/
+https://mirai-type-lab.github.io/news/shouhi-katsudo-1207/
 https://mirai-type-lab.github.io/news/gyokaku-kaigi-1204/
 https://mirai-type-lab.github.io/news/kojin-kokusai-1204/
 https://mirai-type-lab.github.io/news/tenki-1206/
@@ -146,7 +149,9 @@ https://mirai-type-lab.github.io/news/kuma-buna/
 https://mirai-type-lab.github.io/news/npa-sms/
 https://mirai-type-lab.github.io/news/shurijo/
 https://mirai-type-lab.github.io/akari/
+https://mirai-type-lab.github.io/ami/
 https://mirai-type-lab.github.io/anki/
+https://mirai-type-lab.github.io/arukoru/
 https://mirai-type-lab.github.io/battery/
 https://mirai-type-lab.github.io/bowling/
 https://mirai-type-lab.github.io/coffee/
@@ -172,18 +177,19 @@ https://mirai-type-lab.github.io/keisan/
 https://mirai-type-lab.github.io/kekkon/
 https://mirai-type-lab.github.io/ketsueki/
 https://mirai-type-lab.github.io/kome/
+https://mirai-type-lab.github.io/konsento/
 https://mirai-type-lab.github.io/koteishisan/
 https://mirai-type-lab.github.io/mahjong/
 https://mirai-type-lab.github.io/metronome/
 https://mirai-type-lab.github.io/nenkin/
 https://mirai-type-lab.github.io/onkai/
+https://mirai-type-lab.github.io/oyu/
 https://mirai-type-lab.github.io/pan/
 https://mirai-type-lab.github.io/penki/
 https://mirai-type-lab.github.io/petto/
+https://mirai-type-lab.github.io/pizza/
 https://mirai-type-lab.github.io/recipe/
 https://mirai-type-lab.github.io/renji/
-https://mirai-type-lab.github.io/oyu/
-https://mirai-type-lab.github.io/ami/
 https://mirai-type-lab.github.io/shitsudo/
 https://mirai-type-lab.github.io/shitsugyo/
 https://mirai-type-lab.github.io/shoki/
@@ -201,6 +207,7 @@ https://mirai-type-lab.github.io/teate/
 https://mirai-type-lab.github.io/tedori/
 https://mirai-type-lab.github.io/toho/
 https://mirai-type-lab.github.io/tokuten/
+https://mirai-type-lab.github.io/tsuchi/
 https://mirai-type-lab.github.io/tsuki/
 https://mirai-type-lab.github.io/tsushin/
 https://mirai-type-lab.github.io/typing/
@@ -213,7 +220,3 @@ https://mirai-type-lab.github.io/yubin/
 https://mirai-type-lab.github.io/yukyu/
 https://mirai-type-lab.github.io/zangyo/
 https://mirai-type-lab.github.io/zouyo/
-https://mirai-type-lab.github.io/tsuchi/
-https://mirai-type-lab.github.io/pizza/
-https://mirai-type-lab.github.io/arukoru/
-https://mirai-type-lab.github.io/konsento/
