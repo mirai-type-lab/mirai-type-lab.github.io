@@ -161,7 +161,6 @@ https://mirai-type-lab.github.io/gpa/
 https://mirai-type-lab.github.io/graph/
 https://mirai-type-lab.github.io/hinode/
 https://mirai-type-lab.github.io/hosu/
-https://mirai-type-lab.github.io/ketsueki/
 https://mirai-type-lab.github.io/ikukyu/
 https://mirai-type-lab.github.io/iryohi/
 https://mirai-type-lab.github.io/jari/
@@ -171,11 +170,14 @@ https://mirai-type-lab.github.io/jumin/
 https://mirai-type-lab.github.io/kabegami/
 https://mirai-type-lab.github.io/keisan/
 https://mirai-type-lab.github.io/kekkon/
+https://mirai-type-lab.github.io/ketsueki/
 https://mirai-type-lab.github.io/kome/
 https://mirai-type-lab.github.io/koteishisan/
 https://mirai-type-lab.github.io/mahjong/
 https://mirai-type-lab.github.io/metronome/
 https://mirai-type-lab.github.io/nenkin/
+https://mirai-type-lab.github.io/onkai/
+https://mirai-type-lab.github.io/pan/
 https://mirai-type-lab.github.io/penki/
 https://mirai-type-lab.github.io/petto/
 https://mirai-type-lab.github.io/recipe/
@@ -194,6 +196,7 @@ https://mirai-type-lab.github.io/takuhai/
 https://mirai-type-lab.github.io/tanka/
 https://mirai-type-lab.github.io/teate/
 https://mirai-type-lab.github.io/tedori/
+https://mirai-type-lab.github.io/toho/
 https://mirai-type-lab.github.io/tokuten/
 https://mirai-type-lab.github.io/tsuki/
 https://mirai-type-lab.github.io/tsushin/
@@ -207,5 +210,3 @@ https://mirai-type-lab.github.io/yubin/
 https://mirai-type-lab.github.io/yukyu/
 https://mirai-type-lab.github.io/zangyo/
 https://mirai-type-lab.github.io/zouyo/
-https://mirai-type-lab.github.io/pan/
-https://mirai-type-lab.github.io/onkai/

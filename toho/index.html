@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>駅徒歩○分の計算｜距離⇔徒歩分数（80m＝1分）・自分の速さで何分・早見表</title>
+<meta name="description" content="不動産広告の「駅徒歩○分」を距離から計算（道路距離80mにつき1分、1分未満は切り上げ）。徒歩○分は何mから何mか、自分の歩く速さ・自転車だと実際は何分か、徒歩1〜30分の距離の早見表。物件えらび・引っ越しに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/toho/">
+<meta property="og:title" content="駅徒歩○分の計算">
+<meta property="og:description" content="徒歩10分は何m？650mは徒歩何分？自分の速さだと実際は？その場で計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/toho/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "駅徒歩○分の計算", "url": "https://mirai-type-lab.github.io/toho/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "不動産広告の徒歩1分は何メートル？", "acceptedAnswer": {"@type": "Answer", "text": "不動産の表示に関する公正競争規約施行規則で、徒歩の所要時間は道路距離80メートルにつき1分として計算し、1分未満の端数は1分に切り上げると決められています。"}}, {"@type": "Question", "name": "徒歩10分は何メートル？", "acceptedAnswer": {"@type": "Answer", "text": "切り上げで計算するので、徒歩10分と書ける道路距離は721メートル〜800メートルです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>駅徒歩○分の計算</h1>
+<p class="sub">距離⇔徒歩分数（80m＝1分）・自分の速さで何分・早見表</p>
+<h2>1. 距離から「徒歩○分」</h2>
+<div class="card">
+<div class="g"><span>道路距離（m）<small>地図アプリの徒歩ルートの距離など。直線距離ではない</small></span><input id="d" value="650" inputmode="decimal"></div>
+<div class="big"><small>広告の書き方では</small><b id="o1">-</b></div>
+<div class="res">
+<div>割り算そのまま<b id="o1r">-</b></div>
+<div>次の分になるまで<b id="o1n">-</b></div>
+</div>
+<p class="warn hide" id="e1">0より大きい距離（m）を入れてください。</p>
+</div>
+<h2>2. 「徒歩○分」は何mから何mか</h2>
+<div class="card">
+<div class="g"><span>広告の徒歩分数（分）</span><input id="m" value="10" inputmode="numeric"></div>
+<div class="big"><small>道路距離</small><b id="o2">-</b></div>
+<p class="note">1分未満は切り上げなので、たとえば徒歩10分は「721m〜800m」のどこかです。</p>
+<p class="warn hide" id="e2">1以上の整数（分）を入れてください。</p>
+</div>
+<h2>3. 自分の速さだと実際は何分</h2>
+<div class="card">
+<div class="g">
+<span>距離（m）<small>空なら 1 の距離を使う</small></span><input id="d3" value="" inputmode="decimal" placeholder="1と同じ">
+<span>歩く速さ<small>広告の80m/分＝時速4.8km</small></span><select id="sp"><option value="3.0">ゆっくり（時速3.0km）</option><option value="4.0">ふつう（時速4.0km）</option><option value="4.8" selected>広告と同じ（時速4.8km）</option><option value="5.5">速め（時速5.5km）</option><option value="6.0">急ぎ足（時速6.0km）</option></select>
+<span>自転車の速さ（時速km）<small>めやす。信号・坂で変わる</small></span><input id="bk" value="15" inputmode="decimal">
+<span>信号・踏切などの待ち（分）<small>道によってちがう。わかる分だけ</small></span><input id="w" value="0" inputmode="decimal">
+</div>
+<div class="res">
+<div>歩いて<b id="o3w">-</b></div>
+<div>自転車で<b id="o3b">-</b></div>
+<div>1日往復（歩き）<b id="o3d">-</b></div>
+<div>月20日の往復（歩き）<b id="o3m">-</b></div>
+</div>
+</div>
+<h2>4. 徒歩分数と距離の早見表</h2>
+<div class="card scroll"><table class="h" id="tb"></table>
+<p class="note">「歩くと」は上の 3 で選んだ速さで、範囲のいちばん長い距離を歩いた時の時間（待ち時間は入れていない）。</p></div>
+<p style="text-align:center"><button class="c" id="cp">この設定のURLをコピー</button></p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>不動産広告の「徒歩1分」は何メートル？</dt><dd>不動産の表示に関する公正競争規約施行規則で、徒歩の所要時間は「道路距離80メートルにつき1分」として計算し、1分未満の端数は1分に切り上げると決められています。たとえば 650m なら 650÷80＝8.125 で、徒歩9分と書きます。</dd>
+<dt>信号や坂は入っている？</dt><dd>入っていません。道路距離だけで計算するので、信号待ち・踏切・坂道・駅の構内を歩く時間は含まれません。実際の時間は上の 3 で、自分の速さと待ち時間を入れてめやすを出せます。</dd>
+<dt>どこからどこまでの距離？</dt><dd>物件（大きな団地などでは、その区画のうち駅にいちばん近い所）から駅の出入口までの道路距離が使われます。自分の部屋・ホームまではさらに時間がかかることがあります。</dd>
+<dt>入力した内容は保存されますか？</dt><dd>いいえ。計算はこのページの中だけで行い、送信も保存もしません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hosu/?utm_source=toho&amp;utm_medium=site&amp;utm_campaign=hosu">歩数の計算</a><a href="https://mirai-type-lab.github.io/yachin/?utm_source=toho&amp;utm_medium=site&amp;utm_campaign=yachin">家賃の計算</a><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=toho&amp;utm_medium=site&amp;utm_campaign=hirosa">広さ換算（坪・畳）</a><a href="https://mirai-type-lab.github.io/hayasa/?utm_source=toho&amp;utm_medium=site&amp;utm_campaign=hayasa">速さの計算</a><a href="https://mirai-type-lab.github.io/?utm_source=toho&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function z2h(v){return String(v).normalize('NFKC')}
+function num(v){v=z2h(v).replace(/[,\s]/g,'');return v===''||!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v)?NaN:Number(v)}
+function f(x,d){if(!isFinite(x))return '-';d=d===undefined?0:d;return x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function mins(t){if(!isFinite(t))return '-';var s=Math.round(t*60);if(s<60)return s+'秒';var h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return (h?h+'時間':'')+(m?m+'分':'')+(r&&!h?r+'秒':'')}
+function toho(d){return Math.max(1,Math.ceil(d/80-1e-9))}
+var gt=false;
+function calc(){
+ var d=num($('d').value),ok=d>0;$('e1').classList.toggle('hide',ok);
+ if(ok){var t=toho(d);$('o1').textContent='徒歩'+t+'分';$('o1r').textContent=f(d/80,2)+'分';$('o1n').textContent=(t*80-d)<1e-9?'ちょうど':'あと'+f(t*80-d,0)+'m'}
+ else{['o1','o1r','o1n'].forEach(function(i){$(i).textContent='-'})}
+ var m=num($('m').value),ok2=m>=1&&Math.floor(m)===m&&m<=1000;$('e2').classList.toggle('hide',ok2);
+ $('o2').textContent=ok2?(m===1?'80m以下':f((m-1)*80+1)+'m〜'+f(m*80)+'m'):'-';
+ var d3=num($('d3').value);if(!(d3>0))d3=d;var sp=num($('sp').value),bk=num($('bk').value),w=num($('w').value);if(!(w>=0))w=0;
+ if(d3>0){var tw=d3/1000/sp*60+w;$('o3w').textContent=mins(tw);$('o3b').textContent=bk>0?mins(d3/1000/bk*60+w):'-';$('o3d').textContent=mins(tw*2);$('o3m').textContent=mins(tw*40)}
+ else{['o3w','o3b','o3d','o3m'].forEach(function(i){$(i).textContent='-'})}
+ var tb='<tr><th>広告</th><th class="r">道路距離</th><th class="r">歩くと（最長）</th></tr>',hi=ok?toho(d):-1;
+ for(var n=1;n<=30;n++){tb+='<tr'+(n===hi?' class="nx"':'')+'><td>徒歩'+n+'分</td><td class="r">'+(n===1?'80m以下':f((n-1)*80+1)+'〜'+f(n*80)+'m')+'</td><td class="r">'+mins(n*80/1000/sp*60)+'</td></tr>'}
+ $('tb').innerHTML=tb;
+ if(!gt&&ok){gt=true;try{gtag('event','toho_calc')}catch(e){}}
+}
+var IDS=['d','m','d3','sp','bk','w'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この設定のURLをコピー'},1500)};
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(id){if(q.get(id)!==null)$(id).value=q.get(id).slice(0,20)});if(!$('sp').value)$('sp').value='4.8'}catch(e){}
+calc();
+})();
+</script>
+</body>
+</html>
