@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>階段の寸法計算｜蹴上げ・踏面・段数・角度と建築基準法の住宅の基準</title>
+<meta name="description" content="階高（床から上の床まで）と段数・踏面から、蹴上げ・階段の角度・水平の長さ・上りやすさ（蹴上げ×2＋踏面）を計算。建築基準法の住宅の基準（蹴上げ23cm以下・踏面15cm以上・幅75cm以上）に合うかも表示。段数ごとの早見表つき。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kaidan/">
+<meta property="og:title" content="階段の寸法計算（蹴上げ・踏面・段数・角度）">
+<meta property="og:description" content="階高280cmなら何段？1段の高さは？角度は？住宅の基準に合う？をまとめて計算します。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kaidan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "階段の寸法計算", "url": "https://mirai-type-lab.github.io/kaidan/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "住宅の階段の蹴上げと踏面の決まりは？", "acceptedAnswer": {"@type": "Answer", "text": "建築基準法施行令第23条で、住宅の階段（共同住宅の共用階段を除く）は蹴上げ23cm以下・踏面15cm以上・幅75cm以上と決められています。これは最低限の基準で、実際の家ではもっとゆるやかに作るのがふつうです。"}}, {"@type": "Question", "name": "上りやすい階段の寸法のめやすは？", "acceptedAnswer": {"@type": "Answer", "text": "「蹴上げ×2＋踏面＝60〜65cm」が歩幅に合いやすいめやすとして広く使われています。例えば蹴上げ18cm・踏面26cmで62cmです。"}}, {"@type": "Question", "name": "階段の段数はどう決める？", "acceptedAnswer": {"@type": "Answer", "text": "床から上の階の床までの高さ（階高）を、なりたい蹴上げで割って切り上げます。階高280cmで蹴上げ20cm以下にしたいなら14段（1段20cm）です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>階段の寸法計算</h1>
+<p class="sub">階高と段数から、1段の高さ（蹴上げ）・角度・水平の長さ・上りやすさ・住宅の基準</p>
+<h2>1. 条件を入れる</h2>
+<div class="card">
+<div class="g"><span>階高 cm<small>下の床から上の床までの高さ</small></span><input id="H" value="280" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>段数（蹴上げの数）<small>空けると蹴上げ20cm以下になる段数</small></span><input id="N" value="" inputmode="numeric" placeholder="自動"></div>
+<div class="g" style="margin-top:8px"><span>踏面 cm<small>1段の奥行き（足をのせる面）</small></span><input id="T" value="24" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>階段の幅 cm<small>手すりは幅10cmまでないものとみなせます</small></span><input id="W" value="78" inputmode="decimal"></div>
+<p class="warn hide" id="e1">階高は30〜600cm、段数は1〜40段、踏面は10〜60cm、幅は30〜400cmの数を入れてください。</p>
+<div class="big"><small>1段の高さ（蹴上げ）</small><b id="oR">-</b></div>
+<div class="res">
+<div>段数<b id="oN">-</b></div>
+<div>階段の角度<b id="oA">-</b></div>
+<div>水平の長さ（まっすぐの時）<b id="oL">-</b></div>
+<div>蹴上げ×2＋踏面<b id="oS">-</b></div>
+<div>住宅の基準<b id="oK">-</b></div>
+<div>上りやすさ<b id="oE">-</b></div>
+</div>
+<p class="note" id="omsg"></p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>2. 段数ごとの早見表（いまの階高・踏面で）</h2>
+<div class="card"><div class="scroll"><table class="h" id="tq"></table></div>
+<p class="note">水平の長さは「踏面×（段数−1）」で、いちばん上の段を上の階の床とした、まっすぐな階段の計算です。折り返し・回り階段では、回る部分の踏面を狭い方の端から30cmの所で測ります。住宅の基準は建築基準法施行令第23条の住宅の階段（共同住宅の共用階段を除く）の最低限の値で、手すり（第25条）などほかの決まりもあります。実際の設計・リフォームは建築士や施工会社に確かめてください。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>住宅の階段の蹴上げと踏面の決まりは？</dt><dd>建築基準法施行令第23条で、住宅の階段（共同住宅の共用階段を除く）は蹴上げ23cm以下・踏面15cm以上・幅75cm以上と決められています。これは最低限の基準で、実際の家ではもっとゆるやかに作るのがふつうです。</dd><dt>上りやすい階段の寸法のめやすは？</dt><dd>「蹴上げ×2＋踏面＝60〜65cm」が歩幅に合いやすいめやすとして広く使われています。例えば蹴上げ18cm・踏面26cmで62cmです。</dd><dt>階段の段数はどう決める？</dt><dd>床から上の階の床までの高さ（階高）を、なりたい蹴上げで割って切り上げます。階高280cmで蹴上げ20cm以下にしたいなら14段（1段20cm）です。</dd><dt>階段の角度は何度くらい？</dt><dd>住宅の基準ぎりぎり（蹴上げ23cm・踏面15cm）だと約57度とかなり急です。蹴上げ18cm・踏面26cmなら約35度で、上り下りしやすい階段になります。</dd></dl>
+<p class="links"><a href="https://laws.e-gov.go.jp/law/325CO0000000338">e-Gov法令検索 建築基準法施行令</a></p>
+<p class="links"><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=kaidan&amp;utm_medium=site&amp;utm_campaign=hirosa">広さ換算</a><a href="https://mirai-type-lab.github.io/kabegami/?utm_source=kaidan&amp;utm_medium=site&amp;utm_campaign=kabegami">壁紙の計算</a><a href="https://mirai-type-lab.github.io/penki/?utm_source=kaidan&amp;utm_medium=site&amp;utm_campaign=penki">ペンキの量</a><a href="https://mirai-type-lab.github.io/?utm_source=kaidan&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function num(s){s=String(s).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/,/g,'').trim();return s===''?NaN:Number(s)}
+function f(x,d){return x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function ease(s){return s>=60&&s<=65?'◎ ちょうどよい':(s>=57&&s<=68?'○ ふつう':(s<57?'△ 歩幅より短い':'△ 歩幅より長い'))}
+var gt=false;
+function calc(){
+ var H=num($('H').value),Ni=num($('N').value),T=num($('T').value),W=num($('W').value);
+ var auto=isNaN(Ni);var N=auto?Math.ceil(H/20-1e-9):Math.round(Ni);
+ var ok=H>=30&&H<=600&&N>=1&&N<=40&&T>=10&&T<=60&&W>=30&&W<=400;
+ $('e1').classList.toggle('hide',ok);
+ if(!ok){['oR','oN','oA','oL','oS','oK','oE'].forEach(function(i){$(i).textContent='-'});$('omsg').textContent='';$('tq').innerHTML='';return}
+ var R=H/N,A=Math.atan(R/T)*180/Math.PI,L=T*(N-1),S=2*R+T;
+ var bad=[];if(R>23)bad.push('蹴上げが23cmを超える');if(T<15)bad.push('踏面が15cm未満');if(W<75)bad.push('幅が75cm未満');
+ $('oR').textContent=f(R,1)+' cm';$('oN').textContent=N+' 段'+(auto?'（自動）':'');$('oA').textContent=f(A,1)+' 度';$('oL').textContent=f(L,0)+' cm';$('oS').textContent=f(S,1)+' cm';
+ $('oK').textContent=bad.length?'× 合わない':'○ 合う';$('oK').style.color=bad.length?'#c92a2a':'#2f9e44';$('oE').textContent=ease(S);
+ var m=bad.length?'住宅の基準に合わない点：'+bad.join('・')+'。':'住宅の最低限の基準（蹴上げ23cm以下・踏面15cm以上・幅75cm以上）には合っています。';
+ if(A>45)m+='角度が45度を超える急な階段です。手すりと滑り止めがあると安心です。';
+ $('omsg').textContent=m;
+ var q='<tr><th class="r">段数</th><th class="r">蹴上げ</th><th class="r">角度</th><th class="r">水平の長さ</th><th class="r">2R+T</th><th>判定</th></tr>';
+ var lo=Math.max(1,Math.ceil(H/23-1e-9)-1),hi=lo+8;if(N>hi)hi=N;if(N<lo)lo=N;
+ for(var n=lo;n<=hi;n++){var r=H/n,s=2*r+T,k=(r<=23&&T>=15&&W>=75);q+='<tr'+(n===N?' class="nx"':'')+'><td class="r">'+n+'段</td><td class="r">'+f(r,1)+'cm</td><td class="r">'+f(Math.atan(r/T)*180/Math.PI,1)+'°</td><td class="r">'+f(T*(n-1),0)+'cm</td><td class="r">'+f(s,1)+'</td><td>'+(k?'○':'×')+' '+ease(s).slice(2)+'</td></tr>'}
+ $('tq').innerHTML=q;
+ if(!gt){gt=true;try{gtag('event','kaidan_calc')}catch(e){}}
+}
+var P=new URLSearchParams(location.search);
+['H','N','T','W'].forEach(function(id){if(P.has(id))$(id).value=P.get(id)});
+['H','N','T','W'].forEach(function(id){$(id).addEventListener('input',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();['H','N','T','W'].forEach(function(id){if($(id).value!=='')p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この条件のURLをコピー'},1500)};
+calc();
+})();
+</script>
+</body>
+</html>
