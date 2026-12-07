@@ -216,3 +216,4 @@ https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/tsuchi/
 https://mirai-type-lab.github.io/pizza/
 https://mirai-type-lab.github.io/arukoru/
+https://mirai-type-lab.github.io/konsento/
