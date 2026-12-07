@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙の重さの計算｜A4 1枚は何グラム？連量kg⇔坪量g/m²、定形郵便に何枚入るか</title>
+<meta name="description" content="紙の重さを計算。連量（四六判・A判・B判・菊判kg）と坪量（g/m²）の換算、用紙サイズ×枚数で何グラム、封筒込みで定形郵便50g・定形外1kgに収まるか、何枚まで入るか、束の厚さ。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kami/">
+<meta property="og:title" content="紙の重さの計算">
+<meta property="og:description" content="A4 1枚は何グラム？上質紙70kgは何g/m²？封筒に何枚入れたら50gをこえる？をまとめて計算します。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kami/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "紙の重さの計算", "url": "https://mirai-type-lab.github.io/kami/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A4コピー用紙1枚は何グラム？", "acceptedAnswer": {"@type": "Answer", "text": "一般的なコピー用紙（坪量64〜67g/m²前後）ならA4（0.0624m²）1枚で約4〜4.2gです。上質紙70kg（四六判、約81.4g/m²）なら約5.1gです。"}}, {"@type": "Question", "name": "連量と坪量（米坪）のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "連量は決まった大きさの紙1000枚の重さ（kg）で、判（四六判・A判など）によって数字が変わります。坪量は1m²あたりの重さ（g/m²）で、判に関係なく比べられます。坪量＝連量kg÷その判の1枚の面積m²です。"}}, {"@type": "Question", "name": "定形郵便には紙が何枚入る？", "acceptedAnswer": {"@type": "Answer", "text": "定形郵便物は重さ50g以内・厚さ1cm以内です（日本郵便）。封筒の重さを引いた残りを紙1枚の重さで割ると目安が出ます。たとえば封筒5g・A4上質紙70kg（約5.1g）なら8枚までです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>紙の重さの計算</h1>
+<p class="sub">連量と坪量の換算・1枚と束の重さ・封筒に入れて郵便の重さに収まるか</p>
+<h2>1. 紙の厚さ（重さ）を入れる</h2>
+<div class="card">
+<div class="g"><span>入れ方</span><select id="m"><option value="kg">連量（kg）で入れる</option><option value="gsm">坪量（g/m²）で入れる</option></select></div>
+<div class="g" style="margin-top:8px" id="rowban"><span>判（連量の基準の大きさ）<small>紙の袋やカタログの「四六判70kg」などの判</small></span><select id="ban"></select></div>
+<div class="g" style="margin-top:8px"><span id="lv">連量 kg<small>その判の紙1000枚の重さ</small></span><input id="v" value="70" inputmode="decimal"></div>
+<p class="warn hide" id="e1">0より大きい数を入れてください。</p>
+<div class="big"><small>坪量（1m²あたり）</small><b id="ogsm">-</b></div>
+<div class="scroll"><table class="h" id="tban"></table></div>
+<p class="note">坪量＝連量kg÷その判1枚の面積m²。四六判788×1091mm、A判625×880mm、B判765×1085mm、菊判636×939mm、ハトロン判900×1200mm。同じ紙でも判がちがうと連量の数字がちがいます。</p>
+</div>
+<h2>2. 何枚で何グラム？郵便に収まる？</h2>
+<div class="card">
+<div class="g"><span>用紙サイズ</span><select id="sz"></select></div>
+<div class="g hide" style="margin-top:8px" id="rowcus"><span>たて×よこ mm</span><span style="display:flex;gap:4px"><input id="cw" value="210" inputmode="decimal"><input id="ch" value="297" inputmode="decimal"></span></div>
+<div class="g" style="margin-top:8px"><span>枚数</span><input id="n" value="10" inputmode="numeric"></div>
+<div class="g" style="margin-top:8px"><span>封筒・ほかの同封物 g<small>封筒だけなら長形3号で約4〜6g（キッチンスケールで量るのが確か）</small></span><input id="env" value="5" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>1枚の厚さ mm<small>めやす：コピー用紙0.09前後。製品の表示を入れる</small></span><input id="th" value="0.09" inputmode="decimal"></div>
+<p class="warn hide" id="e2">枚数・重さ・厚さは0以上の数を入れてください。</p>
+<div class="res">
+<div>1枚の重さ<b id="o1">-</b></div>
+<div>紙の合計<b id="osum">-</b></div>
+<div>封筒こみ<b id="otot">-</b></div>
+<div>束の厚さ<b id="oth">-</b></div>
+</div>
+<div class="bar"><i id="bar" style="width:0"></i></div>
+<p class="note" id="opost"></p>
+<div class="res">
+<div>定形（50g以内）に入る枚数<b id="omax50">-</b></div>
+<div>定形外 規格内（1kg以内）に入る枚数<b id="omax1k">-</b></div>
+</div>
+<p class="note">日本郵便の決まり：定形郵便物は長さ14〜23.5cm・幅9〜12cm・厚さ1cm以内・重さ50g以内。定形外の規格内は長辺34cm以内・短辺25cm以内・厚さ3cm以内・1kg以内、規格外は4kg以内。料金や条件は変わることがあるので、出す前に日本郵便のページで確かめてください。重さはインクやのり・湿気で少し変わる計算上の値です。</p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>3. 早見表（いまの紙で）</h2>
+<div class="card"><div class="scroll"><table class="h" id="tq"></table></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>A4コピー用紙1枚は何グラム？</dt><dd>一般的なコピー用紙（坪量64〜67g/m²前後）ならA4（0.0624m²）1枚で約4〜4.2gです。上質紙70kg（四六判、約81.4g/m²）なら約5.1gです。</dd><dt>連量と坪量（米坪）のちがいは？</dt><dd>連量は決まった大きさの紙1000枚の重さ（kg）で、判（四六判・A判など）によって数字が変わります。坪量は1m²あたりの重さ（g/m²）で、判に関係なく比べられます。坪量＝連量kg÷その判の1枚の面積m²です。</dd><dt>定形郵便には紙が何枚入る？</dt><dd>定形郵便物は重さ50g以内・厚さ1cm以内です（日本郵便）。封筒の重さを引いた残りを紙1枚の重さで割ると目安が出ます。たとえば封筒5g・A4上質紙70kg（約5.1g）なら8枚までです。</dd></dl>
+<p class="links"><a href="https://www.post.japanpost.jp/service/send/domestic/mail/letter/index.html">日本郵便 手紙・はがき</a><a href="https://www.post.japanpost.jp/service/send/domestic/list/index.html">日本郵便 サービス比較表</a></p>
+<p class="links"><a href="https://mirai-type-lab.github.io/yoshi/?utm_source=kami&amp;utm_medium=site&amp;utm_campaign=yoshi">用紙サイズ一覧</a><a href="https://mirai-type-lab.github.io/takuhai/?utm_source=kami&amp;utm_medium=site&amp;utm_campaign=takuhai">宅配便のサイズ計算</a><a href="https://mirai-type-lab.github.io/shukushaku/?utm_source=kami&amp;utm_medium=site&amp;utm_campaign=shukushaku">縮尺の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=kami&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function num(s){s=String(s).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[,，\s]/g,'');if(s==='')return NaN;return Number(s)}
+var BAN=[['shiroku','四六判',788,1091],['a','A判',625,880],['b','B判',765,1085],['kiku','菊判',636,939],['hatoron','ハトロン判',900,1200]];
+var SZ=[['A3',297,420],['A4',210,297],['A5',148,210],['A6',105,148],['B4',257,364],['B5',182,257],['B6',128,182],['hagaki','はがき',100,148],['L','写真L判',89,127],['letter','レター',216,279],['custom','自分で入れる',0,0]];
+BAN.forEach(function(b){var o=document.createElement('option');o.value=b[0];o.textContent=b[1]+'（'+b[2]+'×'+b[3]+'mm）';$('ban').appendChild(o)});
+SZ.forEach(function(s){var o=document.createElement('option');o.value=s[0];var nm=s.length>3?s[1]:s[0];o.textContent=s[0]==='custom'?'自分で入れる':nm+'（'+s[s.length-2]+'×'+s[s.length-1]+'mm）';$('sz').appendChild(o)});
+$('sz').value='A4';
+function sz(k){for(var i=0;i<SZ.length;i++)if(SZ[i][0]===k)return SZ[i];return SZ[1]}
+function ban(k){for(var i=0;i<BAN.length;i++)if(BAN[i][0]===k)return BAN[i];return BAN[0]}
+function f(x,d){return x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function g(x){return x>=1000?f(x/1000,3)+' kg':f(x,x<10?2:1)+' g'}
+var gt=false;
+function calc(){
+ var m=$('m').value,v=num($('v').value);
+ $('lv').innerHTML=m==='kg'?'連量 kg<small>その判の紙1000枚の重さ</small>':'坪量 g/m²<small>米坪とも言う</small>';
+ $('rowban').classList.toggle('hide',m!=='kg');
+ var ok=isFinite(v)&&v>0;$('e1').classList.toggle('hide',ok);
+ var gsm=NaN;
+ if(ok){if(m==='kg'){var b=ban($('ban').value);gsm=v/(b[2]*b[3]/1e6)}else gsm=v}
+ $('ogsm').textContent=ok?f(gsm,1)+' g/m²':'-';
+ var t='<tr><th>判</th><th class="r">同じ紙の連量</th><th class="r">1枚の重さ</th></tr>';
+ BAN.forEach(function(b){var a=b[2]*b[3]/1e6;t+='<tr><td>'+b[1]+'</td><td class="r">'+(ok?f(gsm*a,1)+' kg':'-')+'</td><td class="r">'+(ok?f(gsm*a,1)+' g':'-')+'</td></tr>'});
+ $('tban').innerHTML=t;
+ var k=$('sz').value;$('rowcus').classList.toggle('hide',k!=='custom');
+ var s=sz(k),w=k==='custom'?num($('cw').value):s[s.length-2],h=k==='custom'?num($('ch').value):s[s.length-1];
+ var n=num($('n').value),env=num($('env').value),th=num($('th').value);
+ var ok2=ok&&w>0&&h>0&&n>=0&&env>=0&&th>=0&&isFinite(n+env+th+w+h);
+ $('e2').classList.toggle('hide',ok2||!ok);
+ if(!ok2){['o1','osum','otot','oth','omax50','omax1k'].forEach(function(i){$(i).textContent='-'});$('opost').textContent='';$('tq').innerHTML='';return}
+ var one=gsm*w*h/1e6,sum=one*n,tot=sum+env,thk=th*n;
+ $('o1').textContent=g(one);$('osum').textContent=g(sum);$('otot').textContent=g(tot);$('oth').textContent=f(thk,thk<10?2:1)+' mm';
+ var msg;
+ if(tot<=50&&thk<=10)msg='重さ50g以内・紙の厚さ1cm以内：定形郵便の重さと厚さに収まります（封筒の大きさが定形サイズなら）。あと'+f(50-tot,1)+'gの余裕。';
+ else if(tot<=1000&&thk<=30)msg='定形（50g・1cm）はこえます。定形外の規格内（1kg・3cm以内）の重さと厚さに収まります'+(tot>50?'（50gより'+f(tot-50,1)+'g重い）':'（厚さが1cmをこえる）')+'。';
+ else if(tot<=4000)msg='定形外の規格内（1kg・3cm）はこえます。規格外（4kg以内）の重さです。';
+ else msg='4kgをこえています。郵便（定形外）では送れない重さなので、ゆうパックや宅配便を考えます。';
+ $('opost').textContent=msg+'（封筒の大きさの条件もあります）';
+ $('bar').style.width=Math.min(100,tot/50*100)+'%';$('bar').style.background=tot<=50?'#2f9e44':'#f08c00';
+ function mx(lim,tl){if(one<=0)return '-';var a=Math.floor((lim-env)/one+1e-9),b=th>0?Math.floor(tl/th+1e-9):Infinity;var r=Math.max(0,Math.min(a,b));return f(r,0)+' 枚'+(b<a?'（厚さで決まる）':'')}
+ $('omax50').textContent=mx(50,10);$('omax1k').textContent=mx(1000,30);
+ var q='<tr><th class="r">枚数</th><th class="r">紙</th><th class="r">封筒こみ</th><th class="r">厚さ</th></tr>';
+ [1,2,3,5,8,10,20,50,100,200,500].forEach(function(c){var tt=one*c+env;q+='<tr'+(c===n?' class="nx"':'')+'><td class="r">'+c+'枚</td><td class="r">'+g(one*c)+'</td><td class="r">'+g(tt)+(tt<=50?' ✓50g':'')+'</td><td class="r">'+f(th*c,1)+' mm</td></tr>'});
+ $('tq').innerHTML=q;
+ if(!gt){gt=true;try{gtag('event','kami_calc')}catch(e){}}
+}
+var P=new URLSearchParams(location.search);
+['m','ban','v','sz','cw','ch','n','env','th'].forEach(function(id){if(P.has(id))$(id).value=P.get(id)});
+['m','ban','v','sz','cw','ch','n','env','th'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();['m','ban','v','sz','cw','ch','n','env','th'].forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この条件のURLをコピー'},1500)};
+calc();
+})();
+</script>
+</body>
+</html>
