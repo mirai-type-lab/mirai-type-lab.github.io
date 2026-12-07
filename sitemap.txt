@@ -183,6 +183,7 @@ https://mirai-type-lab.github.io/petto/
 https://mirai-type-lab.github.io/recipe/
 https://mirai-type-lab.github.io/renji/
 https://mirai-type-lab.github.io/oyu/
+https://mirai-type-lab.github.io/ami/
 https://mirai-type-lab.github.io/shitsudo/
 https://mirai-type-lab.github.io/shitsugyo/
 https://mirai-type-lab.github.io/shoki/
