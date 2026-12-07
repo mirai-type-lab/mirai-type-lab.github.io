@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>食塩水の濃度計算｜濃度・食塩・水の量、混ぜた濃度、水を足す・蒸発させる量（途中式つき）</title>
+<meta name="description" content="食塩水の濃度（％）を計算。食塩と水の量から濃度、濃度と量から食塩と水、2つの食塩水を混ぜた濃度、目標の濃度にするために足す水・蒸発させる水・足す食塩・混ぜる食塩水の量を途中式つきで。中学受験・中学数学の確かめに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/noudo/">
+<meta property="og:title" content="食塩水の濃度計算（途中式つき）">
+<meta property="og:description" content="濃度・食塩・水の量、混ぜた濃度、水を足す・蒸発させる量を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/noudo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "食塩水の濃度計算", "url": "https://mirai-type-lab.github.io/noudo/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "食塩20gを水180gにとかすと何％？", "acceptedAnswer": {"@type": "Answer", "text": "食塩水は20＋180＝200g。20÷200×100＝10％です。"}}, {"@type": "Question", "name": "8％の食塩水300gと3％の食塩水200gを混ぜると何％？", "acceptedAnswer": {"@type": "Answer", "text": "食塩は24g＋6g＝30g、全体は500g。30÷500×100＝6％です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>食塩水の濃度計算</h1>
+<p class="sub">濃度＝食塩÷食塩水（食塩＋水）×100　途中式つき</p>
+<h2>1. 食塩と水から濃度</h2>
+<div class="card">
+<div class="g"><span>食塩（g）</span><input id="s1" value="20" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>水（g）</span><input id="w1" value="180" inputmode="decimal"></div>
+<div class="big"><small>濃度</small><b id="o1">-</b></div>
+<div class="steps" id="x1"></div>
+</div>
+<h2>2. 濃度と量から食塩・水</h2>
+<div class="card">
+<div class="g"><span>濃度（％）</span><input id="p2" value="5" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>食塩水の量（g）</span><input id="t2" value="300" inputmode="decimal"></div>
+<div class="res"><div>食塩<b id="o2s">-</b></div><div>水<b id="o2w">-</b></div></div>
+<div class="steps" id="x2"></div>
+</div>
+<h2>3. 2つの食塩水を混ぜる</h2>
+<div class="card">
+<div class="g"><span>A の濃度（％）</span><input id="pa" value="8" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>A の量（g）</span><input id="ta" value="300" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>B の濃度（％）<small>水だけなら 0</small></span><input id="pb" value="3" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>B の量（g）</span><input id="tb" value="200" inputmode="decimal"></div>
+<div class="big"><small>混ぜた濃度</small><b id="o3">-</b></div>
+<div class="steps" id="x3"></div>
+</div>
+<h2>4. 目標の濃度にするには</h2>
+<div class="card">
+<div class="g"><span>今の濃度（％）</span><input id="p4" value="10" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>今の量（g）</span><input id="t4" value="200" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>目標の濃度（％）</span><input id="q4" value="8" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>混ぜる食塩水の濃度（％）<small>下の「混ぜる」用</small></span><input id="r4" value="5" inputmode="decimal"></div>
+<p class="warn hide" id="e4"></p>
+<div class="scroll"><table class="h"><thead><tr><th>やり方</th><th class="r">量</th><th>途中式</th></tr></thead><tbody id="o4"></tbody></table></div>
+<p class="note">濃くするには「水を蒸発させる」「食塩を足す」「もっと濃い食塩水を混ぜる」、うすくするには「水を足す」「うすい食塩水を混ぜる」。できないやり方は「—」になります。</p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>濃度の公式は？</dt><dd>濃度（％）＝食塩の重さ÷食塩水の重さ×100。食塩水の重さは「食塩＋水」です。水の重さで割らないのがよくあるまちがいです。</dd><dt>食塩20gを水180gにとかすと何％？</dt><dd>食塩水は20＋180＝200g。20÷200×100＝10％です。</dd><dt>8％の食塩水300gと3％の食塩水200gを混ぜると？</dt><dd>食塩は300×0.08＝24gと200×0.03＝6gで30g、全体は500g。30÷500×100＝6％です。</dd><dt>水を蒸発させると？</dt><dd>水が減っても食塩の重さは変わりません。10％の食塩水200g（食塩20g）を12.5％にするには、20÷0.125＝160gにすればよいので、40gの水を蒸発させます。</dd><dt>食塩を足して濃くする時は？</dt><dd>足した食塩は食塩にも全体にも加わります。足す量＝（目標×全体−食塩）÷（1−目標）で求めます（目標は小数）。</dd><dt>料理の塩分にも使える？</dt><dd>考え方は同じですが、しょうゆやみその塩分は商品で違います。塩分の量が気になる方は、表示や医師・栄養士の指示を見てください。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/kishaku/?utm_source=noudo&amp;utm_medium=site&amp;utm_campaign=kishaku">希釈計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=noudo&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=noudo&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式を解く</a><a href="https://mirai-type-lab.github.io/?utm_source=noudo&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/,/g,'').trim();if(s===''||!/^[0-9.]+$/.test(s))return NaN;return Number(s)}
+function f(x,d){if(Math.abs(x)<1e-9)x=0;return x.toLocaleString('ja-JP',{minimumFractionDigits:0,maximumFractionDigits:d==null?3:d})}
+function g(x){return f(x)+'g'}function pc(x){return f(x)+'％'}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','noudo_calc')}catch(e){}}}
+function okP(p){return p>=0&&p<100}
+function one(){var s=num($('s1').value),w=num($('w1').value);if(!(s>=0&&w>=0&&s+w>0)){$('o1').textContent='-';$('x1').textContent='';return}
+ var t=s+w,p=s/t*100;$('o1').textContent=pc(p);$('x1').innerHTML='食塩水＝'+g(s)+'＋'+g(w)+'＝'+g(t)+'<br>濃度＝'+f(s)+'÷'+f(t)+'×100＝'+pc(p);ev()}
+function two(){var p=num($('p2').value),t=num($('t2').value);if(!(okP(p)&&t>0)){$('o2s').textContent=$('o2w').textContent='-';$('x2').textContent='';return}
+ var s=t*p/100;$('o2s').textContent=g(s);$('o2w').textContent=g(t-s);$('x2').innerHTML='食塩＝'+f(t)+'×'+f(p/100,5)+'＝'+g(s)+'<br>水＝'+f(t)+'−'+f(s)+'＝'+g(t-s);ev()}
+function three(){var a=num($('pa').value),A=num($('ta').value),b=num($('pb').value),B=num($('tb').value);
+ if(!(okP(a)&&okP(b)&&A>=0&&B>=0&&A+B>0)){$('o3').textContent='-';$('x3').textContent='';return}
+ var sa=A*a/100,sb=B*b/100,s=sa+sb,t=A+B,p=s/t*100;$('o3').textContent=pc(p);
+ $('x3').innerHTML='食塩：'+f(A)+'×'+f(a/100,5)+'＝'+g(sa)+'、'+f(B)+'×'+f(b/100,5)+'＝'+g(sb)+'、合計'+g(s)+'<br>全体：'+g(t)+'　濃度＝'+f(s)+'÷'+f(t)+'×100＝'+pc(p)+'<br>（食塩水は全体で '+g(t)+'、うち水 '+g(t-s)+'）';ev()}
+function row(n,v,x){return '<tr><td>'+n+'</td><td class="r">'+v+'</td><td>'+x+'</td></tr>'}
+function four(){var p=num($('p4').value),T=num($('t4').value),q=num($('q4').value),r=num($('r4').value),e=$('e4');
+ if(!(okP(p)&&T>0&&okP(q))){e.textContent='濃度は0以上100未満、量は0より大きい数を入れてください。';e.classList.remove('hide');$('o4').innerHTML='';return}
+ e.classList.add('hide');var S=T*p/100,P=p/100,Q=q/100,h='',D='—';
+ h+=row('今の食塩',g(S),f(T)+'×'+f(P,5));
+ if(q===p){$('o4').innerHTML=h+row('—','そのまま','今と同じ濃度です');return}
+ if(q<p){var tt=q>0?S/Q:NaN;h+=row('水を足す',q>0?g(tt-T):D,q>0?f(S)+'÷'+f(Q,5)+'＝'+g(tt)+'にする → '+f(tt)+'−'+f(T):'0％にはできません');
+  h+=row('水を蒸発',D,'蒸発させると濃くなります');h+=row('食塩を足す',D,'足すと濃くなります')}
+ else{var t2=S/Q;h+=row('水を蒸発',p>0?g(T-t2):D,p>0?f(S)+'÷'+f(Q,5)+'＝'+g(t2)+'にする → '+f(T)+'−'+f(t2):'食塩が0gなので蒸発では濃くなりません');
+  var y=(Q*T-S)/(1-Q);h+=row('食塩を足す',g(y),'（'+f(Q,5)+'×'+f(T)+'−'+f(S)+'）÷（1−'+f(Q,5)+'）');h+=row('水を足す',D,'足すとうすくなります')}
+ var mx='';if(okP(r)&&r!==q&&(q-p)*(r-q)>0){var x=T*(q-p)/(r-q);mx=row('混ぜる（'+pc(r)+'）',g(x),f(T)+'×（'+f(q)+'−'+f(p)+'）÷（'+f(r)+'−'+f(q)+'）')}
+ else mx=row('混ぜる（'+(okP(r)?pc(r):'?')+'）',D,'目標が今の濃度と混ぜる濃度の間にある時だけできます');
+ $('o4').innerHTML=h+mx;ev()}
+function all(){one();two();three();four()}
+var IDS=['s1','w1','p2','t2','pa','ta','pb','tb','p4','t4','q4','r4'],P0=new URLSearchParams(location.search);
+IDS.forEach(function(id){if(P0.has(id))$(id).value=P0.get(id)});
+IDS.forEach(function(id){$(id).addEventListener('input',all);$(id).addEventListener('change',all)});
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){if($(id).value!=='')p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var bb=this;try{navigator.clipboard.writeText(u);bb.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){bb.textContent='この条件のURLをコピー'},1500)};
+all();
+})();
+</script>
+</body>
+</html>
