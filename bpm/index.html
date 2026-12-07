@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPM⇔ms計算（ディレイタイム）｜音符の長さ・付点・3連符・曲の長さ・テンポ変更</title>
+<meta name="description" content="BPMから4分・8分・16分音符などの長さ（ms・秒・Hz）を計算。付点・3連符つきでディレイやリバーブのプリディレイ設定に。ms→BPMの逆算、小節数と拍子から曲の長さ、テンポを変えた時の速さ%と半音のずれも。DTM・作曲・練習に。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bpm/">
+<meta property="og:title" content="BPM⇔ms計算（ディレイタイム・曲の長さ）">
+<meta property="og:description" content="BPMから音符の長さ（ms）、ms→BPM、曲の長さ、テンポ変更を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bpm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "BPM⇔ms計算（ディレイタイム）", "url": "https://mirai-type-lab.github.io/bpm/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "BPM120の4分音符は何ms？", "acceptedAnswer": {"@type": "Answer", "text": "60000÷120＝500msです。8分音符は250ms、付点8分は375ms、8分3連は約166.7msです。"}}, {"@type": "Question", "name": "BPM128で32小節（4/4拍子）は何秒？", "acceptedAnswer": {"@type": "Answer", "text": "32小節×4拍＝128拍、128拍×60÷128＝60秒（1分ちょうど）です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>BPM⇔ms計算</h1>
+<p class="sub">音符の長さ（ディレイタイム）／ms→BPM／曲の長さ／テンポ変更</p>
+<h2>1. BPMから音符の長さ</h2>
+<div class="card">
+<div class="g"><span>BPM<small>4分音符＝1拍</small></span><input id="b" value="120" inputmode="decimal"></div>
+<p class="warn hide" id="e1">BPMは1〜999の数を入れてください。</p>
+<div class="big"><small>4分音符（1拍）</small><b id="oQ">-</b></div>
+<div class="scroll"><table class="h"><thead><tr><th>音符</th><th class="r">ふつう</th><th class="r">付点</th><th class="r">3連符</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">ms＝1000分の1秒。（ ）内は1秒に何回か（Hz）。LFOやトレモロの速さ合わせにも。</p>
+</div>
+<h2>2. ms（長さ）からBPM</h2>
+<div class="card">
+<div class="g"><span>長さ（ms）</span><input id="ms" value="375" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>その長さは何の音符？</span><select id="mn"></select></div>
+<div class="big"><small>BPM</small><b id="oB">-</b></div>
+</div>
+<h2>3. 曲・フレーズの長さ</h2>
+<div class="card">
+<div class="g"><span>BPM</span><input id="b2" value="128" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>拍子</span><select id="ts"><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option><option value="5">5/4</option><option value="3e">6/8（4分音符3つ分）</option><option value="6">6/4</option><option value="3.5">7/8（4分音符3.5つ分）</option><option value="6e">12/8（4分音符6つ分）</option></select></div>
+<div class="g" style="margin-top:8px"><span>小節数</span><input id="bars" value="32" inputmode="decimal"></div>
+<div class="big"><small>長さ</small><b id="oT">-</b></div>
+<div class="res"><div>拍の数<b id="oBe">-</b></div><div>1小節<b id="o1">-</b></div></div>
+<div class="g" style="margin-top:12px"><span>目標の長さ（秒）<small>→何小節になるか</small></span><input id="sec" value="30" inputmode="decimal"></div>
+<div class="res"><div>小節数<b id="oBar">-</b></div><div>ちょうど区切るBPM<small id="oBpmL"></small><b id="oBpm">-</b></div></div>
+</div>
+<h2>4. テンポを変えると</h2>
+<div class="card">
+<div class="g"><span>もとのBPM</span><input id="t0" value="120" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>新しいBPM</span><input id="t1" value="100" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>もとの曲の長さ（分:秒）</span><input id="len" value="3:30"></div>
+<div class="res"><div>速さ<b id="oP">-</b></div><div>新しい長さ<b id="oL">-</b></div><div>再生速度ごと変えた時の音の高さ<b id="oS">-</b></div><div>練習のめやす（80%・90%）<b id="oR">-</b></div></div>
+<p class="note">音の高さは、テープやレコードのように速さといっしょに高さも変わる時の値。タイムストレッチでは変わりません。</p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>BPM120の4分音符は何ms？</dt><dd>60000÷120＝500ms。8分音符は250ms、付点8分は375ms、8分3連は約166.7msです。</dd><dt>付点・3連符の計算は？</dt><dd>付点はもとの長さの1.5倍、3連符はもとの長さの2/3倍です。</dd><dt>BPM128で32小節（4/4拍子）は何秒？</dt><dd>32小節×4拍＝128拍。128拍×60÷128＝60秒です。</dd><dt>テンポを変えた時の「半音」は？</dt><dd>テープやレコードのように、再生の速さを変えると音の高さもいっしょに変わる場合のずれです（12×log₂(速さの比)）。音の高さを保ったまま伸び縮みさせるソフトの機能（タイムストレッチ）では高さは変わりません。</dd><dt>拍子の分母が8の時（6/8など）は？</dt><dd>このページのBPMは4分音符を1拍とした値です。6/8拍子の1小節は8分音符6つ＝4分音符3つ分で計算します。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/metronome/?utm_source=bpm&amp;utm_medium=site&amp;utm_campaign=metronome">メトロノーム</a><a href="https://mirai-type-lab.github.io/onkai/?utm_source=bpm&amp;utm_medium=site&amp;utm_campaign=onkai">音の周波数・音程</a><a href="https://mirai-type-lab.github.io/db/?utm_source=bpm&amp;utm_medium=site&amp;utm_campaign=db">デシベルの計算</a><a href="https://mirai-type-lab.github.io/?utm_source=bpm&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．：]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/,/g,'').trim();if(s===''||!/^[0-9.]+$/.test(s))return NaN;return Number(s)}
+function f(x,d){return x.toLocaleString('ja-JP',{minimumFractionDigits:0,maximumFractionDigits:d})}
+var N=[['全音符',4],['2分音符',2],['4分音符',1],['8分音符',0.5],['16分音符',0.25],['32分音符',0.125]];
+var ok0=function(v){return v>0&&v<1000};
+function ms(x){return f(x,1)+' ms'}
+function cell(x){return ms(x)+'<br><small>'+f(1000/x,2)+' Hz</small>'}
+var sel=[];N.forEach(function(n){[['',1],['付点',1.5],['3連',2/3]].forEach(function(k){sel.push([(k[0]?k[0]+' ':'')+n[0],n[1]*k[1]])})});
+$('mn').innerHTML=sel.map(function(s,i){return '<option value="'+i+'"'+(s[0]==='付点 8分音符'?' selected':'')+'>'+s[0]+'</option>'}).join('');
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','bpm_calc')}catch(e){}}}
+function tsb(v){return v==='3e'?3:v==='6e'?6:Number(v)}
+function tm(s){s=Math.round(s*10)/10;var m=Math.floor(s/60),r=s-m*60;return m+'分'+f(r,1)+'秒'}
+function one(){var b=num($('b').value),ok=ok0(b);$('e1').classList.toggle('hide',ok);
+ if(!ok){$('oQ').textContent='-';$('tb').innerHTML='';return}
+ var q=60000/b;$('oQ').textContent=ms(q);
+ $('tb').innerHTML=N.map(function(n){var x=q*n[1];return '<tr><td>'+n[0]+'</td><td class="r">'+cell(x)+'</td><td class="r">'+cell(x*1.5)+'</td><td class="r">'+cell(x*2/3)+'</td></tr>'}).join('');ev()}
+function two(){var m=num($('ms').value),k=sel[Number($('mn').value)][1];$('oB').textContent=m>0?f(60000*k/m,2):'-'}
+function three(){var b=num($('b2').value),bt=tsb($('ts').value),n=num($('bars').value),s=num($('sec').value);
+ if(!ok0(b)){['oT','oBe','o1','oBar','oBpm'].forEach(function(i){$(i).textContent='-'});$('oBpmL').textContent='';return}
+ var bar=bt*60/b;$('o1').textContent=f(bar,3)+' 秒';
+ if(n>0){$('oT').textContent=tm(n*bar);$('oBe').textContent=f(n*bt,1)+' 拍'}else{$('oT').textContent=$('oBe').textContent='-'}
+ if(s>0){var k=s/bar;$('oBar').textContent=f(k,2)+' 小節';var r=Math.max(1,Math.round(k));$('oBpm').textContent=f(r*bt*60/s,2);$('oBpmL').textContent='（'+r+'小節で'+f(s,1)+'秒）'}else{$('oBar').textContent=$('oBpm').textContent='-';$('oBpmL').textContent=''}}
+function four(){var a=num($('t0').value),b=num($('t1').value),L=z2h($('len').value).trim(),sec=NaN,mm=L.match(/^(\d+)[:分](\d+(?:\.\d+)?)秒?$/);
+ if(mm)sec=Number(mm[1])*60+Number(mm[2]);else if(/^\d+(\.\d+)?$/.test(L))sec=Number(L);
+ if(!(ok0(a)&&ok0(b))){['oP','oL','oS','oR'].forEach(function(i){$(i).textContent='-'});return}
+ var r=b/a,st=12*Math.log2(r);$('oP').textContent=f(r*100,1)+' %';$('oL').textContent=sec>0?tm(sec/r):'-';
+ $('oS').textContent=(st>0?'+':st<0?'−':'')+f(Math.abs(st),2)+' 半音';$('oR').textContent=f(a*0.8,1)+'・'+f(a*0.9,1)}
+function all(){one();two();three();four()}
+var IDS=['b','ms','mn','b2','ts','bars','sec','t0','t1','len'],P0=new URLSearchParams(location.search);
+IDS.forEach(function(id){if(P0.has(id))$(id).value=P0.get(id)});
+IDS.forEach(function(id){$(id).addEventListener('input',all);$(id).addEventListener('change',all)});
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){if($(id).value!=='')p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var bb=this;try{navigator.clipboard.writeText(u);bb.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){bb.textContent='この条件のURLをコピー'},1500)};
+all();
+})();
+</script>
+</body>
+</html>
