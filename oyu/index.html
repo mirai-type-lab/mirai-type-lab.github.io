@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お湯と水を混ぜた温度の計算｜何℃になる？・40℃にするには何mL</title>
+<meta name="description" content="熱湯と水、お湯とお湯を混ぜると何℃になるかを量と温度から計算。40℃・50℃・70℃など目標の温度にするには水を何mL足すか、合計の量から熱湯と水の内訳も。早見表つき。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/oyu/">
+<meta property="og:title" content="お湯と水を混ぜた温度の計算">
+<meta property="og:description" content="熱湯300mLと水200mLで何℃？40℃にするには水を何mL？その場で計算・早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/oyu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "お湯と水を混ぜた温度の計算", "url": "https://mirai-type-lab.github.io/oyu/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "お湯と水を混ぜた温度の計算方法は？", "acceptedAnswer": {"@type": "Answer", "text": "（量A×温度A＋量B×温度B）÷（量A＋量B）で、混ぜたあとの温度のめやすが出ます。100℃の熱湯200mLと20℃の水200mLなら、（200×100＋200×20）÷400＝60℃です。実際は容器や空気に熱が逃げるので、これより少し低くなります。"}}, {"@type": "Question", "name": "熱湯に水を足して40℃にするには？", "acceptedAnswer": {"@type": "Answer", "text": "足す水の量＝お湯の量×（お湯の温度−40）÷（40−水の温度）です。100℃の熱湯100mLに20℃の水なら、100×60÷20＝300mLが計算上のめやすです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<body>
+<div class="wrap">
+<h1>お湯と水を混ぜた温度の計算</h1>
+<p class="sub">何℃になる？・目標の温度にするには何mL足す？・早見表</p>
+<h2>1. 2つを混ぜると何℃？</h2>
+<div class="card">
+<div class="g">
+<span>A の量<small>mL（お風呂などは L のまま入れてもOK。AとBで単位をそろえる）</small></span><input id="a1" value="300" inputmode="decimal">
+<span>A の温度（℃）<small>沸かしたての熱湯は約95〜100℃</small></span><input id="a2" value="100" inputmode="decimal">
+<span>B の量</span><input id="b1" value="200" inputmode="decimal">
+<span>B の温度（℃）<small>水道水は季節でおよそ5〜30℃</small></span><input id="b2" value="20" inputmode="decimal">
+</div>
+<div class="big"><small>混ぜたあとの温度（計算上）</small><b id="o1">-</b></div>
+<div class="res"><div>合計の量<b id="o1v">-</b></div><div>Aの割合<b id="o1p">-</b></div></div>
+<p class="warn hide" id="e1">量は0より大きい数、温度は0〜100℃で入れてください。</p>
+</div>
+<h2>2. 目標の温度にするには、何を何mL足す？</h2>
+<div class="card">
+<div class="g">
+<span>いまある量</span><input id="c1" value="100" inputmode="decimal">
+<span>いまある温度（℃）</span><input id="c2" value="100" inputmode="decimal">
+<span>足すものの温度（℃）<small>水なら水温、お湯ならお湯の温度</small></span><input id="c3" value="20" inputmode="decimal">
+<span>目標の温度（℃）</span><input id="c4" value="40" inputmode="decimal">
+</div>
+<div class="big"><small>足す量（計算上）</small><b id="o2">-</b></div>
+<div class="res"><div>できあがりの量<b id="o2v">-</b></div><div>いまある量との比<b id="o2r">-</b></div></div>
+<p class="warn hide" id="e2"></p>
+</div>
+<h2>3. 合計の量から内訳を出す</h2>
+<div class="card">
+<div class="g">
+<span>作りたい合計の量</span><input id="d1" value="500" inputmode="decimal">
+<span>熱い方の温度（℃）</span><input id="d2" value="100" inputmode="decimal">
+<span>冷たい方の温度（℃）</span><input id="d3" value="20" inputmode="decimal">
+<span>目標の温度（℃）</span><input id="d4" value="60" inputmode="decimal">
+</div>
+<div class="res"><div>熱い方<b id="o3h">-</b></div><div>冷たい方<b id="o3c">-</b></div></div>
+<div class="bar"><i id="o3b" style="width:0"></i></div>
+<p class="warn hide" id="e3">目標の温度は、熱い方と冷たい方の間にしてください。</p>
+</div>
+<h2>4. 早見表（熱い方と冷たい方の温度は3.の値）</h2>
+<div class="card scroll"><table class="h" id="tb"></table>
+<p class="note">「熱い方1に対して冷たい方」の比と、合計500mL・1L・200L（お風呂のめやす）を作るときの内訳です。</p></div>
+<p class="note">計算は、水とお湯の重さあたりの温まりやすさ（比熱）と密度を同じとみなし、容器や空気へ逃げる熱を入れない理論値です。実際は少し低めになるので、最後は温度計や手で確かめてください。</p>
+<p style="text-align:center"><button class="c" id="cp">この設定のURLをコピー</button></p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>混ぜた温度はどう計算する？</dt><dd>（量A×温度A＋量B×温度B）÷（量A＋量B）です。100℃の熱湯200mLと20℃の水200mLなら、（200×100＋200×20）÷400＝60℃。同じ量なら、ちょうど真ん中の温度になります。</dd>
+<dt>40℃にするには水を何mL足す？</dt><dd>足す量＝いまある量×（いまある温度−目標）÷（目標−足すものの温度）。100℃の熱湯100mLに20℃の水なら 100×60÷20＝300mL で、できあがりは400mLです。</dd>
+<dt>計算より温度が低くなるのはなぜ？</dt><dd>容器（とくに冷たいカップや陶器）や空気に熱が逃げるためです。注いでから時間がたつほど下がります。予熱した容器を使うと計算に近づきます。</dd>
+<dt>氷を入れる時は？</dt><dd>氷はとける時にたくさん熱をうばうので、この計算（0℃の水として扱う）よりさらに冷えます。このページは水どうしの計算です。</dd>
+<dt>赤ちゃんのミルクや飲み物の温度は？</dt><dd>やけどに気をつけ、ミルクなどは製品の表示や作り方の案内に従ってください。このページはあくまで計算のめやすです。</dd>
+<dt>入力した内容は保存されますか？</dt><dd>いいえ。計算はこのページの中だけで行い、送信も保存もしません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/renji/?utm_source=oyu&amp;utm_medium=site&amp;utm_campaign=renji">電子レンジのW数換算</a><a href="https://mirai-type-lab.github.io/recipe/?utm_source=oyu&amp;utm_medium=site&amp;utm_campaign=recipe">レシピの分量計算</a><a href="https://mirai-type-lab.github.io/suido/?utm_source=oyu&amp;utm_medium=site&amp;utm_campaign=suido">水道代の計算</a><a href="https://mirai-type-lab.github.io/coffee/?utm_source=oyu&amp;utm_medium=site&amp;utm_campaign=coffee">コーヒーの計算</a><a href="https://mirai-type-lab.github.io/?utm_source=oyu&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function n(id){var v=String($(id).value).normalize('NFKC').replace(/[,\s]/g,'');return v===''?NaN:+v}
+function T(x){return x>=0&&x<=100}
+function f(x,d){d=d===undefined?1:d;var s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);return s.replace(/\.0+$/,'')}
+function q(x){return x>=10000?f(x/1000,2)+'L相当（'+f(x,0)+'）':f(x,x<100?1:0)}
+var gt=false;
+function calc(){
+ var a1=n('a1'),a2=n('a2'),b1=n('b1'),b2=n('b2'),ok=a1>0&&b1>0&&T(a2)&&T(b2);$('e1').classList.toggle('hide',ok);
+ if(ok){var t=(a1*a2+b1*b2)/(a1+b1);$('o1').textContent='約 '+f(t)+' ℃';$('o1v').textContent=f(a1+b1,1);$('o1p').textContent=f(a1/(a1+b1)*100)+'％'}else{['o1','o1v','o1p'].forEach(function(i){$(i).textContent='-'})}
+ var c1=n('c1'),c2=n('c2'),c3=n('c3'),c4=n('c4'),e2=$('e2'),m='';
+ if(!(c1>0&&T(c2)&&T(c3)&&T(c4)))m='量は0より大きい数、温度は0〜100℃で入れてください。';
+ else if(Math.abs(c4-c2)<1e-9)m='いまの温度がもう目標の温度です。';
+ else if((c4-c2)*(c4-c3)>=0)m=(c4<c2?'目標まで冷ますには、目標より冷たいもの（'+f(c4)+'℃より低い）を足してください。':'目標まで温めるには、目標より熱いもの（'+f(c4)+'℃より高い）を足してください。');
+ e2.textContent=m;e2.classList.toggle('hide',!m);
+ if(!m){var x=c1*(c2-c4)/(c4-c3);$('o2').textContent=q(x);$('o2v').textContent=q(c1+x);$('o2r').textContent='1 : '+f(x/c1,2)}else{['o2','o2v','o2r'].forEach(function(i){$(i).textContent='-'})}
+ var d1=n('d1'),dh=n('d2'),dc=n('d3'),dt=n('d4'),ok3=d1>0&&T(dh)&&T(dc)&&T(dt)&&dh>dc&&dt>=dc&&dt<=dh;$('e3').classList.toggle('hide',ok3);
+ if(ok3){var h=d1*(dt-dc)/(dh-dc);$('o3h').textContent=q(h)+'（'+f(dh)+'℃）';$('o3c').textContent=q(d1-h)+'（'+f(dc)+'℃）';$('o3b').style.width=(h/d1*100)+'%'}else{$('o3h').textContent=$('o3c').textContent='-';$('o3b').style.width=0}
+ var tb='<tr><th>目標</th><th class="r">熱:冷</th><th class="r">500mL</th><th class="r">1L</th><th class="r">200L</th></tr>';
+ if(T(dh)&&T(dc)&&dh>dc){[30,35,38,40,42,45,50,60,70,80,90].forEach(function(g){if(g<=dc||g>=dh)return;var r=(dh-g)/(g-dc),p=1/(1+r);
+  tb+='<tr'+(g===dt?' class="nx"':'')+'><td>'+g+'℃</td><td class="r">1 : '+f(r,2)+'</td><td class="r">'+f(500*p,0)+' + '+f(500*(1-p),0)+'mL</td><td class="r">'+f(1000*p,0)+' + '+f(1000*(1-p),0)+'mL</td><td class="r">'+f(200*p,0)+' + '+f(200*(1-p),0)+'L</td></tr>'})}
+ $('tb').innerHTML=tb;
+ if(!gt&&ok){gt=true;try{gtag('event','oyu_calc')}catch(e){}}
+}
+var IDS=['a1','a2','b1','b2','c1','c2','c3','c4','d1','d2','d3','d4'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この設定のURLをコピー'},1500)};
+try{var qs=new URLSearchParams(location.search);IDS.forEach(function(id){var v=qs.get(id);if(v!==null)$(id).value=v.slice(0,12)})}catch(e){}
+calc();
+})();
+</script>
+</body>
+</html>
