@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ローマ数字変換｜数字⇔ローマ数字（Ⅰ・Ⅱ・Ⅲ／I・V・X）と1〜100・年号の早見表</title>
+<meta name="description" content="ふつうの数字（1〜3999）をローマ数字に、ローマ数字を数字に変換。分け方の途中式つき、Ⅻまでの全角の記号（Ⅰ〜Ⅻ）と半角英字、1〜100の早見表、西暦年のローマ数字も。時計・映画のシリーズ・章番号に。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/roman/">
+<meta property="og:title" content="ローマ数字変換（数字⇔ローマ数字・早見表）">
+<meta property="og:description" content="1〜3999の数字とローマ数字を相互に変換。途中式・早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/roman/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ローマ数字変換", "url": "https://mirai-type-lab.github.io/roman/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "4はローマ数字でIIIIとIVどっち？", "acceptedAnswer": {"@type": "Answer", "text": "今のふつうの書き方はIV（5の1つ前）です。時計の文字盤では見やすさのためにIIIIと書くことも多くあります。"}}, {"@type": "Question", "name": "2026をローマ数字で書くと？", "acceptedAnswer": {"@type": "Answer", "text": "2000＝MM、20＝XX、6＝VIで、MMXXVIです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ローマ数字変換</h1>
+<p class="sub">I＝1　V＝5　X＝10　L＝50　C＝100　D＝500　M＝1000</p>
+<h2>1. 数字 → ローマ数字</h2>
+<div class="card">
+<div class="g"><span>数字<small>1〜3999（全角可）</small></span><input id="n1" value="2026" inputmode="numeric"></div>
+<div class="big"><small>ローマ数字</small><b id="o1">-</b></div>
+<div class="res"><div>小文字<b id="o1l">-</b></div><div>全角の記号<b id="o1z">-</b></div></div>
+<div class="steps" id="x1"></div>
+<button class="c" id="cp1">ローマ数字をコピー</button>
+</div>
+<h2>2. ローマ数字 → 数字</h2>
+<div class="card">
+<div class="g"><span>ローマ数字<small>I・V・X…、小文字・Ⅳなどの記号も可</small></span><input id="r2" value="MCMXCIX" autocapitalize="characters" autocomplete="off"></div>
+<div class="big"><small>数字</small><b id="o2">-</b></div>
+<p class="warn hide" id="e2"></p>
+<div class="steps" id="x2"></div>
+</div>
+<h2>3. 1〜100の早見表</h2>
+<div class="card scroll"><table class="h" id="tb"></table></div>
+<h2>4. よく使う数</h2>
+<div class="card scroll"><table class="h"><thead><tr><th>数</th><th>ローマ数字</th><th>使われ方の例</th></tr></thead><tbody id="tc"></tbody></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>書き方のきまりは？</dt><dd>大きい記号から順に並べて足します（VI＝5＋1）。4・9・40・90・400・900だけは、小さい記号を左に置いて引きます（IV＝5−1、IX＝10−1、XL＝40、XC＝90、CD＝400、CM＝900）。同じ記号は3つまで続けます。</dd><dt>4はIIIIとIVどっち？</dt><dd>今のふつうの書き方はIVです。時計の文字盤では見やすさなどのためにIIIIと書くものも多くあります。このページの「数字→ローマ数字」はIVで出し、「ローマ数字→数字」ではIIIIも読めます（ふつうの書き方ではないと表示します）。</dd><dt>0や4000以上は？</dt><dd>ローマ数字に0はありません。4000以上は、上に線を引いて1000倍にする書き方などがありますが、決まった書き方がないため、このページは1〜3999にしています。</dd><dt>全角のⅠ・Ⅱ・Ⅲと半角のI・IIは同じ？</dt><dd>意味は同じです。全角の記号（Ⅰ〜Ⅻ）は1文字で12まであり、機種によって表示が変わることがあります。ネットやファイル名では半角英字のほうが安心です。</dd><dt>2026をローマ数字で書くと？</dt><dd>2000＝MM、20＝XX、6＝VIで、MMXXVIです。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/kansuji/?utm_source=roman&amp;utm_medium=site&amp;utm_campaign=kansuji">漢数字変換</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=roman&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a><a href="https://mirai-type-lab.github.io/wareki/?utm_source=roman&amp;utm_medium=site&amp;utm_campaign=wareki">和暦・西暦</a><a href="https://mirai-type-lab.github.io/?utm_source=roman&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var V=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+var Z=['','Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ','Ⅸ','Ⅹ','Ⅺ','Ⅻ'],ZL=['','ⅰ','ⅱ','ⅲ','ⅳ','ⅴ','ⅵ','ⅶ','ⅷ','ⅸ','ⅹ','ⅺ','ⅻ'];
+var ZM={'Ⅼ':'L','Ⅽ':'C','Ⅾ':'D','Ⅿ':'M','ⅼ':'L','ⅽ':'C','ⅾ':'D','ⅿ':'M'};
+function z2h(s){return String(s).replace(/[０-９Ａ-Ｚａ-ｚ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function toR(n){var s='';V.forEach(function(v){while(n>=v[0]){s+=v[1];n-=v[0]}});return s}
+function parts(n){var a=[],p=[1000,100,10,1];p.forEach(function(k){var d=Math.floor(n/k)%10;if(d)a.push([d*k,toR(d*k)])});return a}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','roman_calc')}catch(e){}}}
+function one(){var s=z2h($('n1').value).replace(/,/g,'').trim(),n=Number(s);
+ if(!/^[0-9]+$/.test(s)||n<1||n>3999){$('o1').textContent='-';$('o1l').textContent=$('o1z').textContent='-';$('x1').textContent=s===''?'':'1〜3999の整数を入れてください（ローマ数字に0はありません）。';return}
+ var r=toR(n);$('o1').textContent=r;$('o1l').textContent=r.toLowerCase();$('o1z').textContent=n<=12?Z[n]:'（12まで）';
+ $('x1').innerHTML=parts(n).map(function(p){return p[0].toLocaleString()+'＝'+p[1]}).join('　＋　')+'<br>→ '+r;ev()}
+function fromR(raw){var s=z2h(raw).trim().replace(/\s/g,'');var t='';
+ for(var i=0;i<s.length;i++){var c=s[i],k=Z.indexOf(c),k2=ZL.indexOf(c);if(k>0)t+=toR(k);else if(k2>0)t+=toR(k2);else if(ZM[c])t+=ZM[c];else t+=c}
+ t=t.toUpperCase();if(t==='')return{e:''};if(!/^[IVXLCDM]+$/.test(t))return{e:'I・V・X・L・C・D・Mだけで入れてください。'};
+ var m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000},sum=0,st=[];
+ for(var j=0;j<t.length;j++){var a=m[t[j]],b=j+1<t.length?m[t[j+1]]:0;if(a<b){sum+=b-a;st.push(t[j]+t[j+1]+'＝'+(b-a));j++}else{sum+=a;st.push(t[j]+'＝'+a)}}
+ return{n:sum,t:t,st:st}}
+function two(){var r=fromR($('r2').value),e=$('e2');
+ if(r.e!=null){$('o2').textContent='-';$('x2').textContent='';if(r.e){e.textContent=r.e;e.classList.remove('hide')}else e.classList.add('hide');return}
+ $('o2').textContent=r.n.toLocaleString();$('x2').innerHTML=r.st.join('　＋　')+'<br>＝ '+r.n.toLocaleString();
+ if(r.n>=1&&r.n<=3999&&toR(r.n)!==r.t){e.textContent='ふつうの書き方ではありません（ふつうは '+toR(r.n)+'）。時計のIIIIなどはこの形です。';e.classList.remove('hide')}
+ else if(r.n>3999){e.textContent='3999をこえる数は決まった書き方がありません。足し算した値を出しています。';e.classList.remove('hide')}
+ else e.classList.add('hide');ev()}
+var h='<thead><tr>';for(var c=0;c<5;c++)h+='<th class="r">数</th><th>ローマ</th>';h+='</tr></thead><tbody>';
+for(var i=1;i<=20;i++){h+='<tr>';for(var c=0;c<5;c++){var n=i+c*20;h+='<td class="r">'+n+'</td><td>'+toR(n)+'</td>'}h+='</tr>'}$('tb').innerHTML=h+'</tbody>';
+var C=[[4,'時計はIIIIの物も多い'],[12,'時計の12時'],[50,''],[100,''],[500,''],[1000,''],[1999,''],[2000,''],[new Date().getFullYear(),'今年'],[new Date().getFullYear()+1,'来年'],[3999,'ふつうの書き方の最大']];
+$('tc').innerHTML=C.map(function(x){return '<tr><td class="r">'+x[0]+'</td><td>'+toR(x[0])+'</td><td>'+x[1]+'</td></tr>'}).join('');
+var P0=new URLSearchParams(location.search);['n1','r2'].forEach(function(id){if(P0.has(id))$(id).value=P0.get(id)});
+['n1','r2'].forEach(function(id){$(id).addEventListener('input',function(){one();two()})});
+$('cp1').onclick=function(){var t=$('o1').textContent,b=this;if(t==='-')return;try{navigator.clipboard.writeText(t);b.textContent='コピーしました'}catch(e){prompt('コピー',t)}setTimeout(function(){b.textContent='ローマ数字をコピー'},1500)};
+one();two();
+})();
+</script>
+</body>
+</html>
