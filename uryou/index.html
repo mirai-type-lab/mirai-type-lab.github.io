@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雨量の計算｜1時間○mmの雨はどれくらい？屋根・ベランダに降る水の量・雨水タンクが満杯になる時間</title>
+<meta name="description" content="降水量○mmが1㎡あたり何リットルか、屋根・ベランダ・庭に降る雨の量、雨水タンクが何時間でいっぱいになるか、1時間の雨量と気象庁「雨の強さと降り方」の表（やや強い雨〜猛烈な雨）を並べて表示。防災・雨どい・家庭菜園に。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/uryou/">
+<meta property="og:title" content="雨量の計算">
+<meta property="og:description" content="1時間30mmの雨はどれくらい？屋根に何リットル？雨水タンクは何時間で満杯？その場で計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/uryou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "雨量の計算", "url": "https://mirai-type-lab.github.io/uryou/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "降水量1mmは何リットル？", "acceptedAnswer": {"@type": "Answer", "text": "降水量1mmは、1平方メートルに深さ1mmの水がたまる量で、1リットルです。10mmなら1㎡に10リットル、100㎡の屋根なら1,000リットルになります。"}}, {"@type": "Question", "name": "1時間に30mmの雨はどれくらいの強さ？", "acceptedAnswer": {"@type": "Answer", "text": "気象庁の「雨の強さと降り方」では、1時間雨量30mm以上50mm未満を「激しい雨」とし、バケツをひっくり返したように降るとしています。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>雨量の計算</h1>
+<p class="sub">○mmの雨は何リットル・どれくらいの強さ・雨水タンクは何時間で満杯</p>
+<h2>1. 雨量と広さから、降る水の量</h2>
+<div class="card">
+<div class="g"><span>雨量（mm）<small>天気予報の「1時間○mm」「24時間○mm」など</small></span><input id="r" value="30" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>受ける広さ（㎡）<small>屋根は真上から見た面積（傾きは入れない）</small></span><input id="a" value="60" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>時間（時間）<small>雨量が「1時間あたり」の時に何時間続くか</small></span><input id="h" value="1" inputmode="decimal"></div>
+<p class="warn hide" id="e1">雨量と広さに0より大きい数を入れてください。</p>
+<div class="big"><small>降る水の量</small><b id="o1">-</b></div>
+<div class="res">
+<div>1㎡あたり<b id="o1a">-</b></div>
+<div>2Lペットボトル<b id="o1p">-</b></div>
+<div>お風呂（200L）<b id="o1b">-</b></div>
+<div>重さ<b id="o1w">-</b></div>
+</div>
+</div>
+<h2>2. 1時間の雨量の強さ（気象庁の表）</h2>
+<div class="card">
+<div class="big"><small>1時間に<span id="o2r">-</span>mmなら</small><b id="o2">-</b></div>
+<p class="note" id="o2t"></p>
+<div class="scroll"><table class="h" id="tb2"></table></div>
+<p class="note">出典：気象庁「雨の強さと降り方」。1時間雨量10mm未満はこの表にありません。表は1時間あたりの雨量で見るもので、24時間の合計に当てはめるものではありません。</p>
+</div>
+<h2>3. 雨水タンク・バケツが満杯になるまで</h2>
+<div class="card">
+<div class="g"><span>タンクの容量（L）</span><input id="t" value="200" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>集める屋根の面積（㎡）<small>雨どい1本が受け持つ分など</small></span><input id="ta" value="30" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>集まる割合（%）<small>はね・蒸発・取り付けの分を引く。めやすを入力</small></span><input id="k" value="80" inputmode="decimal"></div>
+<p class="warn hide" id="e3">容量・面積・割合に0より大きい数を入れてください。</p>
+<div class="big"><small>1時間<span id="o3r">-</span>mmの雨で満杯まで</small><b id="o3">-</b></div>
+<div class="res">
+<div>1時間に集まる量<b id="o3h">-</b></div>
+<div>満杯に必要な雨量<b id="o3m">-</b></div>
+</div>
+<div class="scroll"><table class="h" id="tb3"></table></div>
+<p class="note">計算は「雨量mm×面積㎡×集まる割合＝リットル」の理論値です。実際は雨の降り方・風・雨どいの詰まりで変わります。あふれた水の逃げ道を用意しておきましょう。</p>
+<button class="c" id="cp">この設定のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>降水量1mmは何リットル？</dt><dd>1平方メートルに深さ1mmの水がたまる量なので、1リットルです。10mmなら1㎡に10リットル、100㎡の屋根なら1,000リットルです。</dd>
+<dt>1時間に30mmの雨はどれくらい？</dt><dd>気象庁の表では30mm以上50mm未満が「激しい雨」。バケツをひっくり返したように降り、道路が川のようになるとされています。</dd>
+<dt>強い雨の予報が出たら？</dt><dd>住んでいる場所の危険は市区町村のハザードマップで、いまの危険度は気象庁の「キキクル」で確かめられます。避難の情報は市区町村から出ます。</dd>
+</dl>
+<p class="links"><a href="https://www.jma.go.jp/jma/kishou/know/yougo_hp/amehyo.html">気象庁 雨の強さと降り方</a><a href="https://www.jma.go.jp/bosai/risk/">気象庁 キキクル</a><a href="https://disaportal.gsi.go.jp/">ハザードマップポータル</a></p>
+<p class="links"><a href="https://mirai-type-lab.github.io/suiso/?utm_source=uryou&amp;utm_medium=site&amp;utm_campaign=suiso">水槽の水量計算</a><a href="https://mirai-type-lab.github.io/sonae/?utm_source=uryou&amp;utm_medium=site&amp;utm_campaign=sonae">備えの計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=uryou&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよニュース</a><a href="https://mirai-type-lab.github.io/?utm_source=uryou&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function z2h(v){return String(v).normalize('NFKC')}
+function num(v){v=z2h(v).replace(/[,\s]/g,'');return v===''||!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v)?NaN:Number(v)}
+function f(x,d){if(!isFinite(x))return '-';d=d===undefined?0:d;return x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function hm(t){if(!isFinite(t))return '-';var m=Math.round(t*60);if(m<1)return '1分未満';var h=Math.floor(m/60),r=m%60;return (h?f(h)+'時間':'')+(r?r+'分':'')}
+var T=[[10,20,'やや強い雨','ザーザーと降る','地面からの跳ね返りで足元がぬれる'],[20,30,'強い雨','どしゃ降り','傘をさしていてもぬれる'],[30,50,'激しい雨','バケツをひっくり返したように降る','道路が川のようになる'],[50,80,'非常に激しい雨','滝のように降る（ゴーゴーと降り続く）','傘は全く役に立たなくなる'],[80,1e9,'猛烈な雨','息苦しくなるような圧迫感がある。恐怖を感ずる','傘は全く役に立たなくなる']];
+var gt=false;
+function calc(){
+ var r=num($('r').value),a=num($('a').value),h=num($('h').value);if(!(h>0))h=1;var ok=r>0&&a>0;$('e1').classList.toggle('hide',ok);
+ if(ok){var L=r*a*h;$('o1').textContent=f(L,L<10?1:0)+' L';$('o1a').textContent=f(r*h,1)+' L';$('o1p').textContent=f(L/2,1)+'本';$('o1b').textContent=f(L/200,2)+'杯分';$('o1w').textContent=L>=1000?f(L/1000,2)+' t':f(L,0)+' kg'}
+ else{['o1','o1a','o1p','o1b','o1w'].forEach(function(i){$(i).textContent='-'})}
+ $('o2r').textContent=r>0?f(r,1):'-';var hit=-1;
+ if(r>0){for(var i=0;i<T.length;i++)if(r>=T[i][0]&&r<T[i][1])hit=i;}
+ if(hit>=0){$('o2').textContent=T[hit][2];$('o2t').textContent='降り方：'+T[hit][3]+'。屋外では：'+T[hit][4]+'。'}else{$('o2').textContent=r>0?'表の対象外（10mm未満）':'-';$('o2t').textContent=''}
+ var tb='<tr><th>1時間雨量</th><th>予報用語</th><th>降り方</th></tr>';T.forEach(function(x,i){tb+='<tr'+(i===hit?' class="nx"':'')+'><td>'+x[0]+'mm以上'+(x[1]<1e8?x[1]+'mm未満':'')+'</td><td>'+x[2]+'</td><td>'+x[3]+'</td></tr>'});$('tb2').innerHTML=tb;
+ var t=num($('t').value),ta=num($('ta').value),k=num($('k').value),ok3=t>0&&ta>0&&k>0&&k<=100;$('e3').classList.toggle('hide',ok3);
+ $('o3r').textContent=r>0?f(r,1):'-';
+ if(ok3){var per=ta*k/100;$('o3m').textContent=f(t/per,1)+' mm';if(r>0){$('o3h').textContent=f(r*per,1)+' L';$('o3').textContent=hm(t/(r*per))}else{$('o3h').textContent='-';$('o3').textContent='-'}
+  var tb3='<tr><th>1時間雨量</th><th class="r">1時間に集まる</th><th class="r">満杯まで</th></tr>';[1,3,5,10,20,30,50,80].forEach(function(x){tb3+='<tr><td>'+x+'mm</td><td class="r">'+f(x*per,1)+' L</td><td class="r">'+hm(t/(x*per))+'</td></tr>'});$('tb3').innerHTML=tb3}
+ else{['o3','o3h','o3m'].forEach(function(i){$(i).textContent='-'});$('tb3').innerHTML=''}
+ if(!gt&&ok){gt=true;try{gtag('event','uryou_calc')}catch(e){}}
+}
+var IDS=['r','a','h','t','ta','k'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この設定のURLをコピー'},1500)};
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(id){if(q.get(id)!==null)$(id).value=q.get(id).slice(0,20)})}catch(e){}
+calc();
+})();
+</script>
+</body>
+</html>

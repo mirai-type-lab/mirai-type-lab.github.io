@@ -211,6 +211,7 @@ https://mirai-type-lab.github.io/tsuchi/
 https://mirai-type-lab.github.io/tsuki/
 https://mirai-type-lab.github.io/tsushin/
 https://mirai-type-lab.github.io/typing/
+https://mirai-type-lab.github.io/uryou/
 https://mirai-type-lab.github.io/yachin/
 https://mirai-type-lab.github.io/yakudoshi/
 https://mirai-type-lab.github.io/yakyu/
