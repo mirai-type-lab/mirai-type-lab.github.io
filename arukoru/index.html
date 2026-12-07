@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>純アルコール量の計算｜ビール・チューハイ・日本酒・ワインは何グラム？</title>
+<meta name="description" content="飲む量（mL）と度数（%）から純アルコール量（g）を計算。ビール350mL・ストロング缶・日本酒1合・ワイン・焼酎・ハイボールを並べて1日・1週間の合計を出し、厚生労働省の飲酒ガイドラインの数字（1日平均 男性40g・女性20g）と並べて見られます。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/arukoru/">
+<meta property="og:title" content="純アルコール量の計算">
+<meta property="og:description" content="ストロング缶1本は何グラム？量と度数から純アルコール量を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/arukoru/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"純アルコール量の計算","url":"https://mirai-type-lab.github.io/arukoru/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"純アルコール量の計算式は？","acceptedAnswer":{"@type":"Answer","text":"飲む量（mL）×度数（%）÷100×0.8（アルコールの比重）で、グラムが出ます。度数5%のビール500mLなら 500×0.05×0.8＝20gです。"}},{"@type":"Question","name":"ストロング缶1本の純アルコール量は？","acceptedAnswer":{"@type":"Answer","text":"度数9%・350mLなら 350×0.09×0.8＝25.2g、500mLなら36gです。"}},{"@type":"Question","name":"お酒が抜ける時間も計算できますか？","acceptedAnswer":{"@type":"Answer","text":"このページでは計算しません。分解の速さは体質・体格・体調で大きく違います。飲んだら運転はしないでください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<body>
+<div class="wrap">
+<h1>純アルコール量の計算</h1>
+<p class="sub">ビール・チューハイ・日本酒・ワインは何グラム？</p>
+<h2>1. 飲む物を入れる</h2>
+<div class="card">
+<div class="tabs" id="pre"></div>
+<p class="note">上のボタンで行を足せます。量と度数はあとで直せます（缶やラベルの表示を見て入れてください）。</p>
+</div>
+<div class="card scroll" style="margin-top:8px">
+<table class="h rc" id="it"><thead><tr><th>名前</th><th>量（mL）</th><th>度数（%）</th><th>本数・杯</th><th class="r">純アルコール</th><th></th></tr></thead><tbody></tbody></table>
+<button class="c" id="add">＋ 空の行を足す</button>
+</div>
+<h2>2. 合計</h2>
+<div class="card">
+<div class="big"><small>この日の純アルコール量</small><b id="tot">-</b></div>
+<div class="g">
+<span>この量を飲む日は1週間に何日？</span><select id="days"></select>
+</div>
+<div class="res">
+<div>1週間の合計<b id="wk">-</b></div>
+<div>1日平均にすると<b id="avg">-</b></div>
+<div>度数5%のビール500mL換算<b id="beer">-</b></div>
+<div>日本酒1合（15%・180mL）換算<b id="go">-</b></div>
+</div>
+<div class="bar"><i id="br" style="width:0"></i></div>
+<p class="note" id="cmp"></p>
+<p class="warn hide" id="e1">量と度数は0より大きい数で入れてください。</p>
+</div>
+<h2>3. ガイドラインの数字</h2>
+<div class="card">
+<p class="note" style="margin-top:0">厚生労働省「健康に配慮した飲酒に関するガイドライン」（2024年2月）では、生活習慣病のリスクを高める飲酒量を、1日あたりの純アルコール摂取量で<b>男性40g以上・女性20g以上</b>としています。ただし少ない量でもリスクが上がる病気があり、体質（お酒に弱い人）・年齢・体調でも違うと書かれています。ここでの比べは目安で、体への影響を判定するものではありません。</p>
+<p class="note"><a href="https://www.mhlw.go.jp/stf/newpage_38541.html" rel="noopener">厚生労働省：健康に配慮した飲酒に関するガイドラインについて</a></p>
+</div>
+<h2>4. 20gになる量の早見表</h2>
+<div class="card scroll"><table class="h" id="hy"></table>
+<p class="note">計算式：量（mL）×度数（%）÷100×0.8。度数は商品ごとに違うので、実際の表示で計算してください。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>純アルコール量の計算式は？</dt><dd>量（mL）×度数（%）÷100×0.8（アルコールの比重）です。5%のビール500mLなら 500×0.05×0.8＝20g。</dd>
+<dt>ストロング缶1本は何グラム？</dt><dd>9%・350mLで25.2g、9%・500mLで36gです。</dd>
+<dt>お酒が抜ける時間は？</dt><dd>このページでは計算しません。分解の速さは人によって大きく違います。飲んだら運転はしないでください。</dd>
+<dt>入れた内容は送られますか？</dt><dd>送りません。計算はこのページの中だけで行い、条件はURLにだけ入ります（URLをコピーすると同じ条件で開けます）。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/warikan/?utm_source=arukoru&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘</a><a href="https://mirai-type-lab.github.io/kishaku/?utm_source=arukoru&amp;utm_medium=site&amp;utm_campaign=kishaku">希釈計算</a><a href="https://mirai-type-lab.github.io/tanka/?utm_source=arukoru&amp;utm_medium=site&amp;utm_campaign=tanka">単価比較</a><a href="https://mirai-type-lab.github.io/suimin/?utm_source=arukoru&amp;utm_medium=site&amp;utm_campaign=suimin">睡眠の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=arukoru&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。20歳未満の飲酒は法律で禁止されています。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var P=[['ビール 350mL',350,5],['ビール 500mL',500,5],['ビール 中ジョッキ',350,5],['チューハイ 350mL',350,5],['ストロング缶 350mL',350,9],['ストロング缶 500mL',500,9],['ハイボール 350mL',350,7],['日本酒 1合',180,15],['ワイン グラス',120,12],['焼酎 水割り(60mL)',60,25],['ウイスキー シングル',30,40],['梅酒 ロック',60,12]];
+function $(i){return document.getElementById(i)}
+function num(s){s=String(s).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[,，\s]/g,'');var v=parseFloat(s);return isFinite(v)?v:NaN}
+function f(v,d){return v.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function g(ml,pc){return ml*pc/100*0.8}
+function row(n,ml,pc,q){var tr=document.createElement('tr');tr.innerHTML='<td><input value="'+esc(n)+'" style="width:9em"></td><td><input value="'+esc(ml)+'" inputmode="decimal" style="width:5em"></td><td><input value="'+esc(pc)+'" inputmode="decimal" style="width:4em"></td><td><input value="'+esc(q)+'" inputmode="decimal" style="width:4em"></td><td class="r"></td><td><button class="del" aria-label="消す">×</button></td>';
+ tr.querySelector('.del').onclick=function(){tr.remove();calc()};tr.querySelectorAll('input').forEach(function(i){i.oninput=calc});$('it').tBodies[0].appendChild(tr)}
+function read(){var a=[];Array.prototype.forEach.call($('it').tBodies[0].rows,function(tr){var v=tr.querySelectorAll('input');a.push([v[0].value,v[1].value,v[2].value,v[3].value])});return a}
+function calc(){var t=0,bad=false;Array.prototype.forEach.call($('it').tBodies[0].rows,function(tr){var v=tr.querySelectorAll('input');var ml=num(v[1].value),pc=num(v[2].value),q=num(v[3].value);if(!(q>=0))q=1;var c=tr.cells[4];
+ if(ml>0&&pc>0&&pc<=100){var x=g(ml,pc)*q;t+=x;c.textContent=f(x,1)+'g'}else{c.textContent='-';if(v[1].value||v[2].value)bad=true}});
+ $('e1').classList.toggle('hide',!bad);
+ var d=+$('days').value,w=t*d,av=w/7;
+ $('tot').textContent=f(t,1)+'g';$('wk').textContent=f(w,1)+'g';$('avg').textContent=f(av,1)+'g';
+ $('beer').textContent=f(t/20,2)+'本';$('go').textContent=f(t/21.6,2)+'合';
+ $('br').style.width=Math.min(100,t/60*100)+'%';
+ $('cmp').textContent='この日の量は、ガイドラインの数字の 20g の '+f(t/20*100,0)+'%、40g の '+f(t/40*100,0)+'% です（棒の右端は60g）。';
+ save()}
+function save(){try{var q=new URLSearchParams();read().forEach(function(r){q.append('i',r.join('~'))});q.set('d',$('days').value);history.replaceState(null,'','?'+q.toString())}catch(e){}}
+(function(){var s='';for(var i=1;i<=7;i++)s+='<option value="'+i+'">'+i+'日</option>';$('days').innerHTML=s;
+ var b='';P.forEach(function(p,i){b+='<button data-i="'+i+'">'+esc(p[0])+'</button>'});$('pre').innerHTML=b;
+ $('pre').querySelectorAll('button').forEach(function(x){x.onclick=function(){var p=P[+x.dataset.i];row(p[0],p[1],p[2],1);calc()}});
+ $('add').onclick=function(){row('','','',1);calc()};$('days').onchange=calc;
+ var h='<tr><th>お酒（度数）</th><th class="r">20gになる量</th><th class="r">よくある1杯</th></tr>';
+ [['ビール・チューハイ',5,350],['ハイボール',7,350],['ストロング系',9,350],['ワイン',12,120],['日本酒',15,180],['焼酎',25,60],['ウイスキー',40,30]].forEach(function(r){h+='<tr><td>'+r[0]+'（'+r[1]+'%）</td><td class="r">'+f(20/(r[1]/100*0.8),0)+'mL</td><td class="r">'+r[2]+'mL＝'+f(g(r[2],r[1]),1)+'g</td></tr>'});
+ $('hy').innerHTML=h;
+ var u;try{u=new URLSearchParams(location.search)}catch(e){}
+ var it=u?u.getAll('i'):[];
+ if(it.length){it.slice(0,20).forEach(function(s){var r=s.split('~');row(r[0]||'',r[1]||'',r[2]||'',r[3]||1)})}else{row('ビール 350mL',350,5,2)}
+ var d=u&&u.get('d');if(d&&+d>=1&&+d<=7)$('days').value=d;
+ calc()})();
+</script>
+</body>
+</html>
