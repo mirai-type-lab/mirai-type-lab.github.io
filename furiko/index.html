@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>振り子の周期と落下の計算｜長さ→周期・高さ→落ちる時間と速さ・投げ上げ</title>
+<meta name="description" content="振り子の周期（長さ1mで約2.0秒）・周期から必要な長さ、高さから落ちるまでの時間と速さ（10mで約1.43秒・約50km/h）、真上に投げた時の最高点と戻る時間を計算。月・火星の重力も選べる。中学・高校の理科の確認に。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/furiko/">
+<meta property="og:title" content="振り子の周期と落下の計算">
+<meta property="og:description" content="1mの振り子は何秒？10mから落とすと何秒・何km/h？をまとめて計算します。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/furiko/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "振り子の周期と落下の計算", "url": "https://mirai-type-lab.github.io/furiko/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "振り子の周期は何で決まる？", "acceptedAnswer": {"@type": "Answer", "text": "振れ幅が小さいときは、ひもの長さと重力の強さだけで決まり、おもりの重さには関係しません（周期＝2π√(長さ÷重力加速度)）。長さが4倍で周期は2倍です。"}}, {"@type": "Question", "name": "10mの高さから落とすと何秒で地面に着く？", "acceptedAnswer": {"@type": "Answer", "text": "空気の抵抗を考えないと約1.43秒で、そのときの速さは約14m/s（約50km/h）です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>振り子の周期と落下の計算</h1>
+<p class="sub">振り子の長さ⇔周期／高さ→落ちる時間と速さ／真上に投げた時</p>
+<div class="card">
+<div class="g"><span>重力加速度 g<small>場所を選ぶ</small></span><select id="G"><option value="9.80665">地球（標準 9.80665 m/s²）</option><option value="9.8">地球（教科書 9.8 m/s²）</option><option value="1.62">月（1.62 m/s²）</option><option value="3.71">火星（3.71 m/s²）</option></select></div>
+</div>
+<h2>1. 振り子（長さ⇔周期）</h2>
+<div class="card">
+<div class="g"><span>ひもの長さ m<small>支点からおもりの中心まで</small></span><input id="L" value="1" inputmode="decimal"></div>
+<div class="res"><div>周期（行って戻る）<b id="oT">-</b></div><div>片道<b id="oH">-</b></div><div>1分間に<b id="oN">-</b></div><div>振動数<b id="oF">-</b></div></div>
+<div class="g" style="margin-top:12px"><span>ほしい周期 秒<small>行って戻るまで</small></span><input id="T" value="2" inputmode="decimal"></div>
+<div class="big"><small>必要なひもの長さ</small><b id="oL">-</b></div>
+<p class="warn hide" id="e1">0より大きい数を入れてください。</p>
+<div class="scroll"><table class="h" id="tL"></table></div>
+<p class="note">周期＝2π√(長さ÷g)。振れ幅が小さい（だいたい15度以内）時のめやすで、大きく振ると少し長くなります。おもりの重さは周期に関係しません。</p>
+</div>
+<h2>2. 落下（高さ→時間と速さ）</h2>
+<div class="card">
+<div class="g"><span>落とす高さ m<small>建物の1階分はおよそ3m</small></span><input id="D" value="10" inputmode="decimal"></div>
+<div class="res"><div>地面に着くまで<b id="oD">-</b></div><div>着く時の速さ<b id="oV">-</b></div></div>
+<p class="warn hide" id="e2">0より大きい数を入れてください。</p>
+<div class="scroll"><table class="h" id="tD"></table></div>
+<p class="note">空気の抵抗がない時の値（時間＝√(2×高さ÷g)、速さ＝g×時間）。紙・羽根・人など空気の影響が大きい物は、実際にはもっと遅くなります。</p>
+</div>
+<h2>3. 真上に投げた時</h2>
+<div class="card">
+<div class="g"><span>投げる速さ km/h</span><input id="U" value="36" inputmode="decimal"></div>
+<div class="res"><div>いちばん高い所<b id="oU">-</b></div><div>手に戻るまで<b id="oR">-</b></div></div>
+<p class="note">最高点＝速さ²÷(2g)、戻るまで＝2×速さ÷g（空気の抵抗なし）。36km/h＝秒速10mです。</p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>振り子の周期は何で決まる？</dt><dd>振れ幅が小さいときは、ひもの長さと重力の強さだけで決まり、おもりの重さには関係しません。長さが4倍で周期は2倍になります。</dd><dt>片道1秒の振り子の長さは？</dt><dd>地球で約0.994m（約99cm）です。昔の柱時計の「秒振り子」はこの長さです。</dd><dt>10mの高さから落とすと何秒？</dt><dd>空気の抵抗を考えないと約1.43秒、着く時の速さは約14m/s（約50km/h）です。</dd><dt>月だとどう変わる？</dt><dd>月の重力は地球の約6分の1なので、同じ長さの振り子の周期は約2.5倍、同じ高さから落ちる時間も約2.5倍になります。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hayasa/?utm_source=furiko&amp;utm_medium=site&amp;utm_campaign=hayasa">速さ・時間・距離</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=furiko&amp;utm_medium=site&amp;utm_campaign=tani">単位の換算</a><a href="https://mirai-type-lab.github.io/hyoko/?utm_source=furiko&amp;utm_medium=site&amp;utm_campaign=hyoko">標高と気温</a><a href="https://mirai-type-lab.github.io/?utm_source=furiko&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．，－]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/,/g,'').trim();return s===''?NaN:Number(s)}
+function f(x,d){return x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function len(m){return m<1?f(m*100,1)+' cm':f(m,3)+' m'}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','furiko_calc')}catch(e){}}}
+function g(){return Number($('G').value)}
+function pend(){
+ var G=g(),L=num($('L').value),T=num($('T').value),ok=true;
+ if(L>0){var P=2*Math.PI*Math.sqrt(L/G);$('oT').textContent=f(P,3)+' 秒';$('oH').textContent=f(P/2,3)+' 秒';$('oN').textContent=f(60/P,1)+' 往復';$('oF').textContent=f(1/P,3)+' Hz';ev()}else{ok=false;['oT','oH','oN','oF'].forEach(function(i){$(i).textContent='-'})}
+ if(T>0){$('oL').textContent=len(G*Math.pow(T/(2*Math.PI),2))}else{ok=false;$('oL').textContent='-'}
+ $('e1').classList.toggle('hide',ok);
+ var q='<tr><th class="r">長さ</th><th class="r">周期</th><th class="r">片道</th></tr>';
+ [0.1,0.25,0.5,1,2,4,10].forEach(function(m){var P=2*Math.PI*Math.sqrt(m/G);q+='<tr'+(m===L?' class="nx"':'')+'><td class="r">'+len(m)+'</td><td class="r">'+f(P,2)+' 秒</td><td class="r">'+f(P/2,2)+' 秒</td></tr>'});
+ $('tL').innerHTML=q;
+}
+function fall(){
+ var G=g(),D=num($('D').value),ok=D>0;$('e2').classList.toggle('hide',ok);
+ if(ok){var t=Math.sqrt(2*D/G),v=G*t;$('oD').textContent=f(t,2)+' 秒';$('oV').textContent=f(v,1)+' m/s（'+f(v*3.6,0)+' km/h）';ev()}else{$('oD').textContent=$('oV').textContent='-'}
+ var q='<tr><th class="r">高さ</th><th class="r">時間</th><th class="r">速さ</th></tr>';
+ [1,3,5,10,20,50,100].forEach(function(h){var t=Math.sqrt(2*h/G),v=G*t;q+='<tr'+(h===D?' class="nx"':'')+'><td class="r">'+h+' m</td><td class="r">'+f(t,2)+' 秒</td><td class="r">'+f(v*3.6,0)+' km/h</td></tr>'});
+ $('tD').innerHTML=q;
+}
+function up(){
+ var G=g(),U=num($('U').value)/3.6;
+ if(U>0){$('oU').textContent=len(U*U/(2*G));$('oR').textContent=f(2*U/G,2)+' 秒';ev()}else{$('oU').textContent=$('oR').textContent='-'}
+}
+function all(){pend();fall();up()}
+var IDS=['G','L','T','D','U'],P0=new URLSearchParams(location.search);
+IDS.forEach(function(id){if(P0.has(id))$(id).value=P0.get(id)});
+['L','T','D','U'].forEach(function(id){$(id).addEventListener('input',all)});$('G').addEventListener('change',all);
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){if($(id).value!=='')p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この条件のURLをコピー'},1500)};
+all();
+})();
+</script>
+</body>
+</html>
