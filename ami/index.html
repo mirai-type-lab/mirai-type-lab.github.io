@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>編み物のゲージ計算｜作り目は何目・何段？・ゲージ違いの直し方・増減目の割り振り</title>
+<meta name="description" content="編み物・かぎ針のゲージ（10cm角の目数・段数）から、作りたい寸法の作り目と段数を計算。編み図とゲージが違う時の目数の直し方、試し編みの大きさから10cmゲージを出す計算、増し目・減らし目を均等に割り振る計算も。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/ami/">
+<meta property="og:title" content="編み物のゲージ計算">
+<meta property="og:description" content="ゲージ22目30段で幅50cmなら何目？編み図とゲージが違う時は？増し目の割り振りも、その場で計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/ami/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "編み物のゲージ計算", "url": "https://mirai-type-lab.github.io/ami/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ゲージから作り目の数はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "作り目＝作りたい幅（cm）×10cmあたりの目数÷10です。ゲージ22目で幅50cmなら、50×22÷10＝110目が計算上のめやすです。模様の繰り返しや端の目に合わせて、近い数に調整します。"}}, {"@type": "Question", "name": "編み図とゲージが違う時はどうする？", "acceptedAnswer": {"@type": "Answer", "text": "自分の目数＝編み図の目数×自分のゲージ÷編み図のゲージです。編み図が20目・作り目100目で、自分が22目なら100×22÷20＝110目にすると、同じ幅になります。針の太さを変えてゲージを合わせる方法もあります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.step{white-space:pre-line;background:#fff4e6;border-radius:8px;padding:8px 10px;font-size:14px;margin-top:8px}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<body>
+<div class="wrap">
+<h1>編み物のゲージ計算</h1>
+<p class="sub">作り目は何目・何段？・ゲージ違いの直し方・増減目の割り振り（棒針・かぎ針）</p>
+<h2>1. ゲージ（10cm角）</h2>
+<div class="card">
+<div class="g">
+<span>10cmあたりの目数<small>横方向。毛糸のラベルの「標準ゲージ」か、自分の試し編み</small></span><input id="gs" value="22" inputmode="decimal">
+<span>10cmあたりの段数<small>縦方向</small></span><input id="gr" value="30" inputmode="decimal">
+</div>
+<p class="note">試し編みが10cmでない時は、下の「4.」で10cmあたりに直せます。</p>
+</div>
+<h2>2. 作りたい大きさ → 何目・何段？</h2>
+<div class="card">
+<div class="g">
+<span>幅（cm）</span><input id="w" value="50" inputmode="decimal">
+<span>長さ（cm）</span><input id="l" value="30" inputmode="decimal">
+<span>目数のそろえ方<small>模様の繰り返しや左右対称に合わせる</small></span><select id="rd"><option value="1">そのまま四捨五入</option><option value="2">偶数</option><option value="o">奇数</option><option value="4">4の倍数（2目ゴムなど）</option><option value="6">6の倍数</option><option value="8">8の倍数</option><option value="10">10の倍数</option><option value="12">12の倍数</option></select>
+<span>端に足す目<small>とじしろ・端の目など（なければ0）</small></span><input id="ex" value="0" inputmode="numeric">
+</div>
+<div class="big"><small>作り目（計算上）</small><b id="o1">-</b></div>
+<div class="res"><div>段数<b id="o1r">-</b></div><div>そろえた目数での幅<b id="o1w">-</b></div></div>
+<p class="warn hide" id="e1">ゲージと大きさは0より大きい数で入れてください。</p>
+</div>
+<h2>3. 編み図とゲージが違う時</h2>
+<div class="card">
+<div class="g">
+<span>編み図のゲージ・目数<small>10cmあたり</small></span><input id="ps" value="20" inputmode="decimal">
+<span>編み図のゲージ・段数</span><input id="pr" value="28" inputmode="decimal">
+<span>編み図の目数</span><input id="pn" value="100" inputmode="decimal">
+<span>編み図の段数</span><input id="pm" value="84" inputmode="decimal">
+</div>
+<div class="res"><div>同じ大きさにするなら<b id="o2n">-</b></div><div>段数は<b id="o2m">-</b></div><div>編み図どおりの目数だと幅<b id="o2w">-</b></div><div>編み図どおりの段数だと長さ<b id="o2l">-</b></div></div>
+<p class="note">自分のゲージは「1.」の値を使います。編み図の幅は 目数×10÷ゲージ で計算しています。</p>
+<p class="warn hide" id="e2">数は0より大きい値で入れてください。</p>
+</div>
+<h2>4. 試し編みの大きさ → 10cmあたりのゲージ</h2>
+<div class="card">
+<div class="g">
+<span>数えた目数</span><input id="sn" value="26" inputmode="decimal">
+<span>その幅（cm）</span><input id="sw" value="12" inputmode="decimal">
+<span>数えた段数</span><input id="sm" value="35" inputmode="decimal">
+<span>その長さ（cm）</span><input id="sl" value="11.5" inputmode="decimal">
+</div>
+<div class="res"><div>10cmあたり目数<b id="o4s">-</b></div><div>10cmあたり段数<b id="o4r">-</b></div></div>
+<p style="text-align:center"><button class="c" id="use">このゲージを「1.」に入れる</button></p>
+</div>
+<h2>5. 増し目・減らし目を均等に割り振る</h2>
+<div class="card">
+<div class="g">
+<span>いまの目数</span><input id="m1" value="100" inputmode="numeric">
+<span>目標の目数</span><input id="m2" value="112" inputmode="numeric">
+<span>編み方<small>輪は最初と最後がつながる</small></span><select id="mk"><option value="f">往復編み（平編み）</option><option value="c">輪編み</option></select>
+</div>
+<div class="big"><small id="o5t">増やす目</small><b id="o5">-</b></div>
+<div class="step" id="o5s">-</div>
+<p class="warn hide" id="e5"></p>
+<p class="note">［＋1］は増し目、［2目一度］は減らし目の位置です。数字はその間に編む目の数です（2目一度の2目は数に入れていません）。往復編みは両端にも目を残します。</p>
+</div>
+<h2>6. 早見表（「1.」のゲージ）</h2>
+<div class="card scroll"><table class="h" id="tb"></table></div>
+<p class="note">計算は、ゲージが全体で同じとみなしためやすです。模様編み・洗ったあと・ブロッキングで大きさは変わるので、試し編みは本番と同じ糸・針・模様で編み、洗い方も同じにしてから測るのがおすすめです。</p>
+<p style="text-align:center"><button class="c" id="cp">この設定のURLをコピー</button></p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ゲージから作り目の数はどう計算する？</dt><dd>作り目＝幅（cm）×10cmあたりの目数÷10。ゲージ22目で幅50cmなら 50×22÷10＝110目。段数も同じで、長さ30cm・30段なら 30×30÷10＝90段です。</dd>
+<dt>編み図とゲージが違う時は？</dt><dd>自分の目数＝編み図の目数×自分のゲージ÷編み図のゲージ。編み図20目で作り目100目、自分が22目なら 110目にすると同じ幅になります。目数を変えたくない時は、針の太さを変えてゲージを編み図に近づける方法もあります（細い針で目が増え、太い針で目が減るのが一般的）。</dd>
+<dt>試し編みは何cm編めばいい？</dt><dd>端の目はゆがみやすいので、15cm角くらい編んで、真ん中の10cmを数えるのが一般的です。10cmぴったりで数えにくい時は「4.」で、数えた目数と幅から10cmあたりに直せます。</dd>
+<dt>かぎ針でも使える？</dt><dd>使えます。かぎ針はゲージを「10cmで細編み○目・○段」や「模様○模様」で表すことが多いので、目数・段数（模様の時は模様の数）で入れてください。</dd>
+<dt>増し目をきれいに割り振るには？</dt><dd>いまの目数÷増やす数で、何目ごとに増やすかが決まります。割り切れない時は「a目ごとにb回、c目ごとにd回」と2種類の間隔をまぜます。往復編みは両端に半分ずつ余りを置くと左右がそろいます。</dd>
+<dt>入力した内容は保存されますか？</dt><dd>いいえ。計算はこのページの中だけで行い、送信も保存もしません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/shukushaku/?utm_source=ami&amp;utm_medium=site&amp;utm_campaign=shukushaku">縮尺の計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=ami&amp;utm_medium=site&amp;utm_campaign=wariai">割合の計算</a><a href="https://mirai-type-lab.github.io/curtain/?utm_source=ami&amp;utm_medium=site&amp;utm_campaign=curtain">カーテンのサイズ</a><a href="https://mirai-type-lab.github.io/size/?utm_source=ami&amp;utm_medium=site&amp;utm_campaign=size">サイズ換算</a><a href="https://mirai-type-lab.github.io/?utm_source=ami&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function n(id){var v=String($(id).value).normalize('NFKC').replace(/[,\s]/g,'');return v===''?NaN:+v}
+function f(x,d){d=d===undefined?1:d;var s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);return s.replace(/\.0+$/,'')}
+function rnd(x,m){if(m==='o'){var a=Math.floor(x);if(a%2===0)a=(x-a<.5&&a>0)?a-1:a+1;if(a<1)a=1;return a}m=+m;var r=Math.round(x/m)*m;return r<m?m:r}
+var gt=false;
+function calc(){
+ var gs=n('gs'),gr=n('gr'),w=n('w'),l=n('l'),ex=n('ex');if(!(ex>=0))ex=0;
+ var ok=gs>0&&gr>0&&w>0&&l>0;$('e1').classList.toggle('hide',ok);
+ if(ok){var raw=w*gs/10,st=rnd(raw,$('rd').value),rw=l*gr/10;
+  $('o1').textContent=(st+ex)+' 目';$('o1r').textContent=Math.round(rw)+' 段';$('o1w').textContent=f(st*10/gs)+' cm';
+  $('o1').title='計算そのまま '+f(raw)+' 目'}else{['o1','o1r','o1w'].forEach(function(i){$(i).textContent='-'})}
+ var ps=n('ps'),pr=n('pr'),pn=n('pn'),pm=n('pm'),ok2=gs>0&&gr>0&&ps>0&&pr>0&&pn>0&&pm>0;$('e2').classList.toggle('hide',ok2);
+ if(ok2){$('o2n').textContent=Math.round(pn*gs/ps)+' 目';$('o2m').textContent=Math.round(pm*gr/pr)+' 段';
+  $('o2w').textContent=f(pn*10/gs)+' cm（編み図 '+f(pn*10/ps)+'）';$('o2l').textContent=f(pm*10/gr)+' cm（編み図 '+f(pm*10/pr)+'）'}else{['o2n','o2m','o2w','o2l'].forEach(function(i){$(i).textContent='-'})}
+ var sn=n('sn'),sw=n('sw'),sm=n('sm'),sl=n('sl');
+ $('o4s').textContent=(sn>0&&sw>0)?f(sn*10/sw)+' 目':'-';$('o4r').textContent=(sm>0&&sl>0)?f(sm*10/sl)+' 段':'-';
+ var m1=Math.round(n('m1')),m2=Math.round(n('m2')),e5=$('e5'),msg='';
+ if(!(m1>0&&m2>0))msg='目数は1以上で入れてください。';else if(m1===m2)msg='いまの目数と目標が同じです。';
+ else if(m2>m1*2)msg='一度に2倍より多くは増やせません（1目ごとに1目増やすと2倍）。何段かに分けてください。';
+ else if(m2<Math.ceil(m1/2))msg='一度に半分より少なくは減らせません（2目一度だけで半分）。何段かに分けてください。';
+ e5.textContent=msg;e5.classList.toggle('hide',!msg);
+ if(!msg){var inc=m2>m1,k=Math.abs(m2-m1),base=m1,word=inc?'増やす':'減らす';
+  $('o5t').textContent=inc?'増やす目':'減らす目';$('o5').textContent=k+' 目';
+  var circ=$('mk').value==='c',u=inc?base:base-2*k,gp=circ?k:k+1,q=Math.floor(u/gp),r=u%gp,gs2=[];
+  for(var i=0;i<gp;i++){var t=Math.floor((i+1)*r/gp+.5)-Math.floor(i*r/gp+.5);gs2.push(q+t)}
+  var mk=inc?'＋1':'2目一度',cnt={};gs2.forEach(function(g){cnt[g]=(cnt[g]||0)+1});
+  var s=(circ?'1周を':'端から端までを')+' '+gp+'か所に分け、'+(circ?'それぞれのあとで':'その間で')+'1目'+word+'を '+k+'回。';
+  s+=(inc?'編む目':'2目一度のほかに編む目')+'は '+Object.keys(cnt).sort().map(function(g){return g+'目×'+cnt[g]+'か所'}).join('、')+'。';
+  if(gp<=40){s+='\n順番：'+gs2.map(function(g,i){return g+(i<gp-1||circ?' ['+mk+'] ':'')}).join('')}
+  else s+='\n（'+(r? (q+1)+'目と'+q+'目を交互にまぜると均等です':q+'目ごとにくり返します')+'）';
+  $('o5s').textContent=s}else{$('o5').textContent='-';$('o5s').textContent='-'}
+ var tb='<tr><th>幅・長さ</th><th class="r">目数</th><th class="r">段数</th></tr>';
+ if(gs>0&&gr>0){[5,10,15,20,25,30,40,50,60,80,100,150].forEach(function(c){tb+='<tr><td>'+c+' cm</td><td class="r">'+f(c*gs/10)+' 目</td><td class="r">'+f(c*gr/10)+' 段</td></tr>'})}
+ $('tb').innerHTML=tb;
+ if(!gt&&ok){gt=true;try{gtag('event','ami_calc')}catch(e){}}
+}
+var IDS=['gs','gr','w','l','rd','ex','ps','pr','pn','pm','sn','sw','sm','sl','m1','m2','mk'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('use').onclick=function(){var sn=n('sn'),sw=n('sw'),sm=n('sm'),sl=n('sl');if(sn>0&&sw>0)$('gs').value=f(sn*10/sw);if(sm>0&&sl>0)$('gr').value=f(sm*10/sl);calc();$('gs').scrollIntoView({behavior:'smooth',block:'center'})};
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この設定のURLをコピー'},1500)};
+try{var qs=new URLSearchParams(location.search);IDS.forEach(function(id){var v=qs.get(id);if(v!==null)$(id).value=v.slice(0,12)})}catch(e){}
+calc();
+})();
+</script>
+</body>
+</html>
