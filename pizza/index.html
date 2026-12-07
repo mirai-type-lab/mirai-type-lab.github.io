@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ピザ・ケーキの大きさ比べ｜Lは Mの何枚分？どれがお得？</title>
+<meta name="description" content="ピザのS・M・L（cm・インチ）、ホールケーキの号数、四角い物の縦横から、面積と「何枚分・何倍」、値段から1cm²あたり・100cm²あたりの値段を比べて、どれがお得かを計算。何人分のめやすも。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/pizza/">
+<meta property="og:title" content="ピザ・ケーキの大きさ比べ">
+<meta property="og:description" content="Lピザ1枚とMピザ2枚、どっちが多い？直径から面積と100cm²あたりの値段を比べる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/pizza/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ピザ・ケーキの大きさ比べ","url":"https://mirai-type-lab.github.io/pizza/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Lサイズのピザ1枚はMサイズの何枚分？","acceptedAnswer":{"@type":"Answer","text":"丸い物の広さは直径の2乗に比例します。直径36cmと25cmなら（36÷25）²＝約2.07で、Lは Mの約2.07枚分です。店ごとに直径がちがうので、実際の直径で比べてください。"}},{"@type":"Question","name":"ケーキの号数とは？","acceptedAnswer":{"@type":"Answer","text":"ホールケーキの直径の呼び方で、1号がおよそ3cmです。5号は約15cm、6号は約18cmです。"}},{"@type":"Question","name":"どちらがお得かの比べ方は？","acceptedAnswer":{"@type":"Answer","text":"値段を面積で割り、100cm²あたりの値段にすると比べられます。厚みや具の量は面積に入らないので、同じ種類どうしで比べるのがめやすです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<body>
+<div class="wrap">
+<h1>ピザ・ケーキの大きさ比べ</h1>
+<p class="sub">Lは Mの何枚分？・どれがお得？・何人分？</p>
+<h2>1. 比べる物を入れる</h2>
+<div class="card scroll">
+<table class="h rc" id="it"><thead><tr><th>名前</th><th>形</th><th>大きさ</th><th>単位</th><th>枚数</th><th>値段（円）</th><th></th></tr></thead><tbody></tbody></table>
+<button class="c" id="add">＋ 行を足す</button>
+<p class="note">丸：直径を入れます。単位は cm・インチ（1インチ＝2.54cm）・号（ケーキ、1号＝3cm）。四角：「30x20」のように縦×横（cm）。値段は空でもかまいません。</p>
+</div>
+<h2>2. 結果</h2>
+<div class="card">
+<div class="big"><small id="o0s">いちばん広い物</small><b id="o0">-</b></div>
+<div class="scroll"><table class="h" id="rt"></table></div>
+<p class="warn hide" id="e1">大きさは0より大きい数で入れてください（四角は 30x20 のように）。</p>
+<p class="note">「1行目の何枚分」は、1行目の1枚を1としたときの広さの倍。値段は枚数ぶんの合計の値段として扱います。厚みや具の量は広さに入りません。</p>
+</div>
+<h2>3. 何人分のめやす</h2>
+<div class="card">
+<div class="g">
+<span>1人分の広さ（cm²）<small>初めは、5号（直径15cm）を5人で分けた時の広さ</small></span><input id="pp" value="35" inputmode="decimal">
+</div>
+<div class="res" id="ppr"></div>
+<p class="note">切り方や食べる量で変わります。ケーキ屋さんの「何人分」の表示があればそちらを優先してください。</p>
+</div>
+<h2>4. 早見表</h2>
+<div class="card scroll"><table class="h" id="t1"></table><p class="note">ケーキの号数：直径（1号＝3cm）と広さ、4号を1とした広さの倍。</p></div>
+<div class="card scroll" style="margin-top:10px"><table class="h" id="t2"></table><p class="note">ピザ：インチ表示の直径（cm）と広さ、10インチを1とした広さの倍。</p></div>
+<p style="text-align:center"><button class="c" id="cp">この設定のURLをコピー</button></p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>Lピザ1枚とMピザ2枚、どっちが多い？</dt><dd>丸い物の広さは直径の2乗に比例するので、直径が1.42倍（√2倍）より大きければL1枚のほうが広くなります。Mが25cmなら、Lが約35.4cmより大きければL1枚の勝ちです。</dd>
+<dt>直径が2倍になると広さは？</dt><dd>4倍です。直径が1.5倍なら2.25倍。見た目より差が大きくなります。</dd>
+<dt>ケーキの号数と直径は？</dt><dd>1号がおよそ3cmで、4号12cm・5号15cm・6号18cm・7号21cmがめやすです。</dd>
+<dt>ピザのインチは何cm？</dt><dd>1インチ＝2.54cmです。10インチ＝25.4cm、12インチ＝30.5cm、14インチ＝35.6cm。</dd>
+<dt>四角いピザと丸いピザも比べられる？</dt><dd>はい。形を「四角」にして縦×横（cm）を入れると、同じ広さの物差しで比べます。</dd>
+<dt>入力した内容は保存されますか？</dt><dd>いいえ。計算はこのページの中だけで行い、送信も保存もしません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/tanka/?utm_source=pizza&amp;utm_medium=site&amp;utm_campaign=tanka">単価比較</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=pizza&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘</a><a href="https://mirai-type-lab.github.io/recipe/?utm_source=pizza&amp;utm_medium=site&amp;utm_campaign=recipe">レシピの分量</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=pizza&amp;utm_medium=site&amp;utm_campaign=menseki">面積の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=pizza&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function num(v){v=String(v).normalize('NFKC').replace(/[,\s円]/g,'');return v===''?NaN:+v}
+function f(x,d){d=d===undefined?1:d;var s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);return s.indexOf('.')>=0?s.replace(/0+$/,'').replace(/\.$/,''):s}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var tb=$('it').tBodies[0];
+var DEF=[['M','c','25','cm','1','1800'],['L','c','36','cm','1','2800'],['Mを2枚','c','25','cm','2','3600']];
+function row(a){var tr=document.createElement('tr');
+tr.innerHTML='<td><input class="nm" value="'+esc(a[0])+'" style="width:90px"></td><td><select class="sh"><option value="c">丸</option><option value="s">四角</option></select></td><td><input class="sz" value="'+esc(a[2])+'" inputmode="decimal" style="width:80px"></td><td><select class="un"><option value="cm">cm</option><option value="in">インチ</option><option value="go">号</option></select></td><td><input class="qt" value="'+esc(a[4])+'" inputmode="numeric" style="width:50px"></td><td><input class="pr" value="'+esc(a[5])+'" inputmode="numeric" style="width:80px"></td><td><button class="del" title="消す">×</button></td>';
+tr.querySelector('.sh').value=a[1]==='s'?'s':'c';var u=tr.querySelector('.un');u.value=['cm','in','go'].indexOf(a[3])>=0?a[3]:'cm';
+tr.querySelector('.del').onclick=function(){if(tb.rows.length>1){tr.remove();calc()}};
+tr.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+tb.appendChild(tr)}
+function areaOf(sh,sz,un){
+ if(sh==='s'){var m=String(sz).normalize('NFKC').toLowerCase().split(/[x×*]/);if(m.length!==2)return NaN;var a=num(m[0]),b=num(m[1]);var k=un==='in'?2.54:un==='go'?3:1;if(!(a>0&&b>0))return NaN;return a*k*b*k}
+ var d=num(sz);if(!(d>0))return NaN;d*=un==='in'?2.54:un==='go'?3:1;return Math.PI*d*d/4}
+function read(){return Array.prototype.map.call(tb.rows,function(tr){return[tr.querySelector('.nm').value,tr.querySelector('.sh').value,tr.querySelector('.sz').value,tr.querySelector('.un').value,tr.querySelector('.qt').value,tr.querySelector('.pr').value]})}
+function calc(){
+ var rs=read(),bad=false,out=[];
+ rs.forEach(function(r,i){var a=areaOf(r[1],r[2],r[3]);var q=num(r[4]);if(!(q>0))q=1;var p=num(r[5]);if(!(a>0)){bad=true;return}
+  out.push({i:i,name:r[0]||('#'+(i+1)),a1:a,q:q,a:a*q,p:p>0?p:NaN})});
+ $('e1').classList.toggle('hide',!bad);
+ if(!out.length){$('rt').innerHTML='';$('o0').textContent='-';$('ppr').innerHTML='';return}
+ var base=out[0].a1,mx=out[0],best=null;
+ out.forEach(function(o){if(o.a>mx.a)mx=o;if(o.p>0){o.u=o.p/o.a*100;if(!best||o.u<best.u)best=o}});
+ $('o0s').textContent='いちばん広い物';$('o0').textContent=mx.name+'（'+f(mx.a,0)+'cm²）';
+ var h='<tr><th>名前</th><th class="r">広さ</th><th class="r">1行目の何枚分</th><th class="r">100cm²あたり</th></tr>';
+ out.forEach(function(o){h+='<tr'+(best&&o===best?' class="nx"':'')+'><td>'+esc(o.name)+(o.q!==1?' ×'+f(o.q,2):'')+(best&&o===best?'（お得）':'')+'</td><td class="r">'+f(o.a,0)+'cm²</td><td class="r">'+f(o.a/base,2)+'</td><td class="r">'+(o.u?f(o.u,1)+'円':'-')+'</td></tr>'});
+ $('rt').innerHTML=h;
+ var pp=num($('pp').value);var s='';
+ out.forEach(function(o){s+='<div>'+esc(o.name)+'<b>'+(pp>0?f(o.a/pp,1)+'人分':'-')+'</b></div>'});
+ $('ppr').innerHTML=s;
+ save();
+}
+function save(){try{var q=new URLSearchParams();read().forEach(function(r){q.append('i',r.join('~'))});q.set('pp',$('pp').value);history.replaceState(null,'','?'+q.toString())}catch(e){}}
+function tables(){
+ var h='<tr><th>号数</th><th class="r">直径</th><th class="r">広さ</th><th class="r">4号の何倍</th></tr>',b=Math.PI*144/4;
+ for(var g=3;g<=10;g++){var d=g*3,a=Math.PI*d*d/4;h+='<tr><td>'+g+'号</td><td class="r">'+d+'cm</td><td class="r">'+f(a,0)+'cm²</td><td class="r">'+f(a/b,2)+'</td></tr>'}
+ $('t1').innerHTML=h;
+ h='<tr><th>インチ</th><th class="r">直径</th><th class="r">広さ</th><th class="r">10インチの何倍</th></tr>';var b2=Math.PI*Math.pow(25.4,2)/4;
+ [6,8,9,10,12,14,16,18].forEach(function(n){var d=n*2.54,a=Math.PI*d*d/4;h+='<tr><td>'+n+'インチ</td><td class="r">'+f(d,1)+'cm</td><td class="r">'+f(a,0)+'cm²</td><td class="r">'+f(a/b2,2)+'</td></tr>'});
+ $('t2').innerHTML=h}
+var init=DEF;
+try{var q=new URLSearchParams(location.search);var it=q.getAll('i');if(it.length){init=it.slice(0,8).map(function(s){var a=s.split('~');while(a.length<6)a.push('');return a})}if(q.get('pp'))$('pp').value=q.get('pp')}catch(e){}
+init.forEach(row);
+$('add').onclick=function(){if(tb.rows.length<8){row(['','c','','cm','1',''])}};
+$('pp').addEventListener('input',calc);
+$('cp').onclick=function(){var u=location.href;function ok(){$('cp').textContent='コピーしました'}try{navigator.clipboard.writeText(u).then(ok,function(){prompt('URL',u)})}catch(e){prompt('URL',u)}};
+tables();calc();
+})();
+</script>
+</body>
+</html>
