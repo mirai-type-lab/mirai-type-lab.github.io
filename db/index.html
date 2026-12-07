@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>デシベルの計算｜音の足し算・距離で何dB下がる・環境基準</title>
+<meta name="description" content="騒音のデシベル（dB）を計算。60dB＋60dBは何dB？（63dB）・暗騒音を引いた音・距離が2倍で何dB下がるか（点音源6dB・線音源3dB）・音圧Pa⇔dB・dBの差が何倍か、騒音に係る環境基準（環境省）の昼夜の値つき。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/db/">
+<meta property="og:title" content="デシベルの計算（音の足し算・距離・環境基準）">
+<meta property="og:description" content="60dBの音が2つで何dB？距離が2倍で何dB下がる？をまとめて計算します。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/db/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "デシベルの計算", "url": "https://mirai-type-lab.github.io/db/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "60dBの音が2つ同時に鳴ると何dB？", "acceptedAnswer": {"@type": "Answer", "text": "約63dBです。デシベルは対数なので120dBにはならず、同じ大きさの音が2つ重なると約3dB上がります。"}}, {"@type": "Question", "name": "距離が2倍になると何dB下がる？", "acceptedAnswer": {"@type": "Answer", "text": "点音源（工事の機械・スピーカーなど）は約6dB、線音源（交通量の多い道路・線路など）は約3dB下がるのが理論上のめやすです。壁・地面・風で実際は変わります。"}}, {"@type": "Question", "name": "住宅地の騒音の環境基準は？", "acceptedAnswer": {"@type": "Answer", "text": "環境省の騒音に係る環境基準では、主に住居用の地域（A・B類型）で昼間（6時〜22時）55dB以下、夜間（22時〜翌6時）45dB以下です。道路に面する地域などは別の値があります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>デシベルの計算</h1>
+<p class="sub">音の足し算・引き算／距離で何dB下がる／音圧Pa⇔dB／騒音の環境基準</p>
+<h2>1. 音を足す（いくつかの音が同時に鳴ると）</h2>
+<div class="card">
+<div class="g"><span>それぞれの音 dB<small>カンマか空白で区切る（全角も可）</small></span><input id="S" value="60, 60" inputmode="text"></div>
+<p class="warn hide" id="e1">0〜200の数を1つ以上入れてください。</p>
+<div class="big"><small>合わせた大きさ</small><b id="oS">-</b></div>
+<p class="note" id="mS"></p>
+<h2 style="margin-top:12px;font-size:14px">暗騒音を引く（測った値から周りの音を除く）</h2>
+<div class="g"><span>測った値（全部）dB</span><input id="T" value="65" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>その音を止めた時（暗騒音）dB</span><input id="B" value="60" inputmode="decimal"></div>
+<div class="big"><small>対象の音だけの大きさ</small><b id="oT">-</b></div>
+<p class="note" id="mT"></p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>2. 距離で何dB下がる</h2>
+<div class="card">
+<div class="g"><span>音源の種類</span><select id="K"><option value="p">点音源（機械・スピーカー・室外機）</option><option value="l">線音源（交通量の多い道路・線路）</option></select></div>
+<div class="g" style="margin-top:8px"><span>測った所の大きさ dB</span><input id="L1" value="80" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>音源から測った所まで m</span><input id="R1" value="10" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>知りたい所まで m</span><input id="R2" value="40" inputmode="decimal"></div>
+<p class="warn hide" id="e2">距離は0より大きい数を入れてください。</p>
+<div class="big"><small>知りたい所での大きさ（めやす）</small><b id="oL">-</b></div>
+<p class="note" id="mL"></p>
+<div class="scroll"><table class="h" id="tL"></table></div>
+<p class="note">何もさえぎる物がない所での理論上の値です。壁・塀・建物・地面・風・気温で実際の値は変わります。</p>
+</div>
+<h2>3. 音圧（Pa）とdB・dBの差は何倍？</h2>
+<div class="card">
+<div class="g"><span>dB</span><input id="P" value="60" inputmode="decimal"></div>
+<div class="res">
+<div>音圧<b id="oP">-</b></div>
+<div>音の強さ（エネルギー）<b id="oI">-</b></div>
+</div>
+<div class="g" style="margin-top:10px"><span>2つの音の差 dB</span><input id="DF" value="10" inputmode="decimal"></div>
+<div class="res">
+<div>エネルギーで<b id="oE">-</b></div>
+<div>音圧で<b id="oA">-</b></div>
+</div>
+<p class="note">音圧レベルは基準20μPa（0dB）に対する値です。「10dB上がると、聞こえ方はおよそ2倍」とよく言われますが、人や音の高さで変わるめやすです。</p>
+</div>
+<h2>4. 騒音に係る環境基準（一般の地域）</h2>
+<div class="card">
+<div class="g"><span>比べたい値 dB</span><input id="J" value="50" inputmode="decimal"></div>
+<div class="scroll"><table class="h" id="tJ"></table></div>
+<p class="note">環境省「騒音に係る環境基準」の一般地域の値（等価騒音レベル LAeq）。昼間は6時〜22時、夜間は22時〜翌6時。どの地域がどの類型かは都道府県・市が決めます。道路に面する地域・幹線道路の近くは別の値があります。一瞬の音の大きさではなく、時間の平均で比べる基準です。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>60dBの音が2つ同時に鳴ると何dB？</dt><dd>約63dBです。デシベルは対数なので120dBにはならず、同じ大きさの音が2つ重なると約3dB上がります。10dB以上差がある音を足しても、大きい方はほとんど変わりません。</dd><dt>距離が2倍になると何dB下がる？</dt><dd>点音源（工事の機械・スピーカーなど）は約6dB、線音源（交通量の多い道路・線路など）は約3dB下がるのが理論上のめやすです。壁・地面・風で実際は変わります。</dd><dt>住宅地の騒音の環境基準は？</dt><dd>環境省の騒音に係る環境基準では、主に住居用の地域（A・B類型）で昼間（6時〜22時）55dB以下、夜間（22時〜翌6時）45dB以下です。道路に面する地域などは別の値があります。</dd><dt>暗騒音とは？</dt><dd>測りたい音を止めた時にも聞こえている周りの音のことです。測った値と暗騒音の差が小さい（3dB未満など）と、対象の音だけの大きさは正しく出しにくくなります。</dd></dl>
+<p class="links"><a href="https://www.env.go.jp/kijun/oto1-1.html">環境省 騒音に係る環境基準について</a></p>
+<p class="links"><a href="https://mirai-type-lab.github.io/fuusoku/?utm_source=db&amp;utm_medium=site&amp;utm_campaign=fuusoku">風速の換算</a><a href="https://mirai-type-lab.github.io/hyoko/?utm_source=db&amp;utm_medium=site&amp;utm_campaign=hyoko">標高と気温</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=db&amp;utm_medium=site&amp;utm_campaign=tani">単位の換算</a><a href="https://mirai-type-lab.github.io/?utm_source=db&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．，－]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/,/g,'').trim();return s===''?NaN:Number(s)}
+function f(x,d){return x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function lg(x){return Math.log(x)/Math.LN10}
+function big(x){if(x>=1e6||x<1e-3){var e=Math.floor(lg(x));return f(x/Math.pow(10,e),2)+'×10^'+e}return f(x,x<10?3:1)}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','db_calc')}catch(e){}}}
+function add(){
+ var a=z2h($('S').value).split(/[,、\s]+/).filter(function(s){return s!==''}).map(Number);
+ var ok=a.length>0&&a.every(function(v){return isFinite(v)&&v>=0&&v<=200});$('e1').classList.toggle('hide',ok);
+ if(!ok){$('oS').textContent='-';$('mS').textContent='';}else{
+ var s=0;a.forEach(function(v){s+=Math.pow(10,v/10)});var L=10*lg(s),mx=Math.max.apply(null,a);
+ $('oS').textContent=f(L,1)+' dB';$('mS').textContent=a.length+'つの音の合計。いちばん大きい音（'+f(mx,1)+'dB）より'+f(L-mx,1)+'dB大きくなります。';ev()}
+ var T=num($('T').value),B=num($('B').value);
+ if(!(isFinite(T)&&isFinite(B))){$('oT').textContent='-';$('mT').textContent='';return}
+ if(T<=B){$('oT').textContent='-';$('mT').textContent='測った値が暗騒音以下なので、対象の音は出せません。';return}
+ var d=T-B,X=10*lg(Math.pow(10,T/10)-Math.pow(10,B/10));
+ $('oT').textContent=f(X,1)+' dB';
+ $('mT').textContent='差は'+f(d,1)+'dB（引く量 '+f(T-X,1)+'dB）。'+(d<3?'差が3dB未満なので、この値は信用しにくいです（暗騒音の影響が大きい）。':(d>=10?'差が10dB以上あるので、暗騒音の影響はほぼありません。':''));
+}
+function dist(){
+ var k=$('K').value==='p'?20:10,L1=num($('L1').value),r1=num($('R1').value),r2=num($('R2').value);
+ var ok=r1>0&&r2>0&&isFinite(L1);$('e2').classList.toggle('hide',ok);
+ if(!ok){$('oL').textContent='-';$('mL').textContent='';$('tL').innerHTML='';return}
+ var L2=L1-k*lg(r2/r1);$('oL').textContent=f(L2,1)+' dB';
+ $('mL').textContent=(L2<=L1?f(L1-L2,1)+'dB下がる':f(L2-L1,1)+'dB上がる')+'（距離'+f(r2/r1,2)+'倍、'+($('K').value==='p'?'点音源は距離2倍で約6dB':'線音源は距離2倍で約3dB')+'）。';
+ var q='<tr><th class="r">距離</th><th class="r">大きさ</th></tr>';
+ [0.5,1,2,4,8,16].forEach(function(m){var r=r1*m;q+='<tr'+(m===1?' class="nx"':'')+'><td class="r">'+f(r,r<10?1:0)+' m</td><td class="r">'+f(L1-k*lg(m),1)+' dB</td></tr>'});
+ $('tL').innerHTML=q;ev();
+}
+function pa(){
+ var P=num($('P').value);
+ if(isFinite(P)){$('oP').textContent=big(20e-6*Math.pow(10,P/20))+' Pa';$('oI').textContent=big(1e-12*Math.pow(10,P/10))+' W/m²'}else{$('oP').textContent=$('oI').textContent='-'}
+ var D=num($('DF').value);
+ if(isFinite(D)){$('oE').textContent=big(Math.pow(10,D/10))+' 倍';$('oA').textContent=big(Math.pow(10,D/20))+' 倍'}else{$('oE').textContent=$('oA').textContent='-'}
+}
+var KJ=[['AA（療養施設などが集まる、特に静かさが要る地域）',50,40],['A（もっぱら住居用の地域）',55,45],['B（主に住居用の地域）',55,45],['C（住居と商業・工業が混ざる地域）',60,50]];
+function kj(){
+ var J=num($('J').value),q='<tr><th>地域の類型</th><th class="r">昼間</th><th class="r">夜間</th></tr>';
+ KJ.forEach(function(x){function c(v){return isFinite(J)?(J<=v?' ○':' ×'):''}q+='<tr><td>'+x[0]+'</td><td class="r">'+x[1]+'dB以下'+c(x[1])+'</td><td class="r">'+x[2]+'dB以下'+c(x[2])+'</td></tr>'});
+ $('tJ').innerHTML=q;
+}
+var IDS=['S','T','B','K','L1','R1','R2','P','DF','J'],P0=new URLSearchParams(location.search);
+IDS.forEach(function(id){if(P0.has(id))$(id).value=P0.get(id)});
+['S','T','B'].forEach(function(id){$(id).addEventListener('input',add)});
+['L1','R1','R2'].forEach(function(id){$(id).addEventListener('input',dist)});$('K').addEventListener('change',dist);
+['P','DF'].forEach(function(id){$(id).addEventListener('input',pa)});$('J').addEventListener('input',kj);
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){if($(id).value!=='')p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この条件のURLをコピー'},1500)};
+add();dist();pa();kj();
+})();
+</script>
+</body>
+</html>
