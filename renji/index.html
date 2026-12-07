@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電子レンジのW数と時間の換算｜500W⇔600W⇔700W・1000W・早見表</title>
+<meta name="description" content="レシピや冷凍食品の「600Wで2分」を、自分のレンジの500W・700W・1000Wなら何分何秒かに換算（時間×表示のW÷使うW）。分・秒や「2:30」で入力、10秒単位のめやす、表示W別の早見表。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/renji/">
+<meta property="og:title" content="電子レンジのW数と時間の換算">
+<meta property="og:description" content="600Wで3分は500Wだと何分？700W・1000Wなら？その場で換算・早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/renji/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "電子レンジのW数と時間の換算", "url": "https://mirai-type-lab.github.io/renji/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "電子レンジのW数が違う時の時間の計算方法は？", "acceptedAnswer": {"@type": "Answer", "text": "表示の時間×表示のW数÷使うレンジのW数で、めやすの時間が出ます。たとえば600Wで2分（120秒）なら、500Wでは120×600÷500＝144秒で約2分24秒です。"}}, {"@type": "Question", "name": "600Wで3分は500Wだと何分？", "acceptedAnswer": {"@type": "Answer", "text": "180秒×600÷500＝216秒なので、約3分36秒がめやすです。様子を見て足りなければ少しずつ足してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<body>
+<div class="wrap">
+<h1>電子レンジのW数と時間の換算</h1>
+<p class="sub">500W⇔600W⇔700W・1000W・早見表</p>
+<h2>1. 表示の時間を、自分のレンジのW数に</h2>
+<div class="card">
+<div class="g">
+<span>表示のW数<small>レシピ・パッケージに書いてある出力</small></span><select id="w1"><option>200</option><option>500</option><option selected>600</option><option>700</option><option>800</option><option>900</option><option>1000</option><option>1500</option></select>
+<span>表示の時間<small>「2分30秒」「2:30」「150秒」でも可</small></span><input id="t" value="2分" inputmode="text">
+<span>自分のレンジのW数</span><select id="w2"><option>200</option><option selected>500</option><option>600</option><option>700</option><option>800</option><option>900</option><option>1000</option><option>1500</option></select>
+</div>
+<div class="big"><small>めやすの時間（10秒単位に丸め）</small><b id="o1">-</b></div>
+<div class="res">
+<div>計算そのまま<b id="o1x">-</b></div>
+<div>表示との差<b id="o1d">-</b></div>
+</div>
+<p class="warn hide" id="e1">時間を「2分」「2分30秒」「2:30」「150秒」のように入れてください。</p>
+<p class="note">計算は「表示の時間 × 表示のW ÷ 使うW」。丸めは短いほうから様子を見る前提で、10秒単位に四捨五入しています。</p>
+</div>
+<h2>2. ほかのW数だと</h2>
+<div class="card scroll"><table class="h" id="all"></table></div>
+<h2>3. 早見表（表示のW数から）</h2>
+<div class="card scroll">
+<div class="tabs" id="tabs"></div>
+<table class="h" id="tb"></table>
+<p class="note">めやすの時間（10秒単位）。食品の量・温度・容器・機種で変わります。</p></div>
+<p style="text-align:center"><button class="c" id="cp">この設定のURLをコピー</button></p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>W数が違う時はどう計算する？</dt><dd>電子レンジで食品に入る熱の量は「出力（W）×時間」に比例すると考えて、「表示の時間 × 表示のW ÷ 使うW」でめやすを出します。600Wで2分（120秒）なら、500Wでは 120×600÷500＝144秒で約2分24秒、700Wでは約1分43秒です。</dd>
+<dt>ぴったり合わないのはなぜ？</dt><dd>食品の量・はじめの温度（冷凍・冷蔵・常温）・容器・ターンテーブルの有無・機種によって温まり方が変わるためです。短めに設定して、足りなければ少しずつ足すのが安全です。</dd>
+<dt>1000Wや1500Wで長く温めてもいい？</dt><dd>高い出力は短い時間しか使えない機種が多く、決まった時間を過ぎると自動で出力が下がることがあります。使い方は機種の取扱説明書を確かめてください。</dd>
+<dt>気をつけることは？</dt><dd>殻つきの卵・ゆで卵の温め直しは破裂のおそれがあります。液体を温めすぎると、取り出した時に急に沸きあがる（突沸）ことがあります。金属や電子レンジに使えない容器は入れないでください。冷凍食品はパッケージの表示を優先してください。</dd>
+<dt>入力した内容は保存されますか？</dt><dd>いいえ。計算はこのページの中だけで行い、送信も保存もしません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/recipe/?utm_source=renji&amp;utm_medium=site&amp;utm_campaign=recipe">レシピの分量計算</a><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=renji&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代の計算</a><a href="https://mirai-type-lab.github.io/pan/?utm_source=renji&amp;utm_medium=site&amp;utm_campaign=pan">パンの配合計算</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=renji&amp;utm_medium=site&amp;utm_campaign=timer">タイマー</a><a href="https://mirai-type-lab.github.io/?utm_source=renji&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var WS=[200,500,600,700,800,900,1000,1500];
+function parseT(v){v=String(v).normalize('NFKC').replace(/\s/g,'');if(!v)return NaN;var m;
+ if(m=v.match(/^(\d+):(\d{1,2})$/))return +m[1]*60+ +m[2];
+ if(m=v.match(/^(?:(\d+(?:\.\d+)?)分)?(?:(\d+(?:\.\d+)?)秒?)?$/)){if(m[1]===undefined&&m[2]===undefined)return NaN;
+  if(m[1]===undefined&&!/秒/.test(v)&&v.indexOf('分')<0)return +m[2]*60;return (m[1]?+m[1]*60:0)+(m[2]?+m[2]:0)}
+ return NaN}
+function fmt(s){s=Math.round(s);var mm=Math.floor(s/60),ss=s%60;return mm?(mm+'分'+(ss?ss+'秒':'')):ss+'秒'}
+function r10(s){return Math.max(10,Math.round(s/10)*10)}
+var gt=false,base=600;
+function calc(){
+ var w1=+$('w1').value,w2=+$('w2').value,t=parseT($('t').value),ok=t>0&&t<=36000;$('e1').classList.toggle('hide',ok);
+ if(ok){var x=t*w1/w2;$('o1').textContent=w2+'Wで 約'+fmt(r10(x));$('o1x').textContent=fmt(x)+(Math.abs(x-Math.round(x))>1e-9?'（'+x.toFixed(1)+'秒）':'');var d=x-t;$('o1d').textContent=Math.abs(d)<0.5?'同じ':(d>0?'+':'−')+fmt(Math.abs(d))}
+ else{['o1','o1x','o1d'].forEach(function(i){$(i).textContent='-'})}
+ var a='<tr><th>W数</th><th class="r">めやす</th><th class="r">計算そのまま</th></tr>';
+ WS.forEach(function(w){a+='<tr'+(w===w2?' class="nx"':'')+'><td>'+w+'W'+(w===w1?'（表示）':'')+'</td><td class="r">'+(ok?'約'+fmt(r10(t*w1/w)):'-')+'</td><td class="r">'+(ok?fmt(t*w1/w):'-')+'</td></tr>'});
+ $('all').innerHTML=a;
+ var tb='<tr><th>'+base+'Wで</th>',cols=[500,600,700,1000].filter(function(w){return w!==base});if(base!==500&&cols.length>3)cols=cols.slice(0,3);
+ cols.forEach(function(w){tb+='<th class="r">'+w+'W</th>'});tb+='</tr>';
+ [30,60,90,120,150,180,240,300,360,420,480,600].forEach(function(s){tb+='<tr><td>'+fmt(s)+'</td>';cols.forEach(function(w){tb+='<td class="r">'+fmt(r10(s*base/w))+'</td>'});tb+='</tr>'});
+ $('tb').innerHTML=tb;
+ var tbs='';[500,600,700,1000].forEach(function(w){tbs+='<button data-w="'+w+'"'+(w===base?' class="on"':'')+'>'+w+'Wの表示</button>'});$('tabs').innerHTML=tbs;
+ if(!gt&&ok){gt=true;try{gtag('event','renji_calc')}catch(e){}}
+}
+$('tabs').addEventListener('click',function(ev){var w=ev.target.getAttribute&&ev.target.getAttribute('data-w');if(w){base=+w;calc()}});
+var IDS=['w1','t','w2'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();IDS.forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この設定のURLをコピー'},1500)};
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(id){var v=q.get(id);if(v===null)return;v=v.slice(0,20);if(id==='t'||WS.indexOf(+v)>=0)$(id).value=v})}catch(e){}
+base=WS.indexOf(+$('w1').value)>=0&&[500,600,700,1000].indexOf(+$('w1').value)>=0?+$('w1').value:600;
+calc();
+})();
+</script>
+</body>
+</html>

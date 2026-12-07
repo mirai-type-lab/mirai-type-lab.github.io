@@ -181,6 +181,7 @@ https://mirai-type-lab.github.io/pan/
 https://mirai-type-lab.github.io/penki/
 https://mirai-type-lab.github.io/petto/
 https://mirai-type-lab.github.io/recipe/
+https://mirai-type-lab.github.io/renji/
 https://mirai-type-lab.github.io/shitsudo/
 https://mirai-type-lab.github.io/shitsugyo/
 https://mirai-type-lab.github.io/shoki/
