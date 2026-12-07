@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>標高と気温・気圧・沸点の計算｜山頂は何℃？100mで0.6℃、富士山で水は何℃で沸く？</title>
+<meta name="description" content="標高から気温・気圧・水の沸点・酸素の量（海辺との比）を計算。ふもとの気温を入れると山頂は何℃か、100mで0.6℃下がるめやすで表示。富士山・北アルプスなど主な山の早見表つき。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hyoko/">
+<meta property="og:title" content="標高と気温・気圧・沸点の計算">
+<meta property="og:description" content="ふもとが10℃なら山頂は何℃？気圧は何hPa？水は何℃で沸く？をまとめて計算します。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hyoko/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "標高と気温・気圧・沸点の計算", "url": "https://mirai-type-lab.github.io/hyoko/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "標高が100m上がると気温は何度下がる？", "acceptedAnswer": {"@type": "Answer", "text": "めやすは約0.6℃です（標準大気では0.65℃）。1000m上がると約6℃、富士山頂（3776m）と海辺では約22〜25℃の差になります。実際の気温は天気・風・時刻で変わります。"}}, {"@type": "Question", "name": "富士山の頂上で水は何℃で沸騰する？", "acceptedAnswer": {"@type": "Answer", "text": "山頂の気圧は約630〜640hPaで、水は約87〜88℃で沸騰します。気圧が低いほど沸点が下がるため、ご飯が芯残りしやすく、圧力鍋が使われます。"}}, {"@type": "Question", "name": "標高が高いと酸素はどれくらい薄い？", "acceptedAnswer": {"@type": "Answer", "text": "空気中の酸素の割合（約21％）は変わりませんが、気圧が下がるので1回の呼吸で入る酸素の量が減ります。標高3000mで海辺の約7割、3776mで約6割強です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>標高と気温・気圧・沸点の計算</h1>
+<p class="sub">ふもとの気温から山頂の気温・その高さの気圧・水の沸点・酸素の量（海辺との比）</p>
+<h2>1. 条件を入れる</h2>
+<div class="card">
+<div class="g"><span>いる場所の標高 m<small>ふもと・家・駅など</small></span><input id="h0" value="0" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>そこの気温 ℃<small>天気予報や温度計の値</small></span><input id="t0" value="15" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>行き先の標高 m<small>下の山のボタンでも入ります</small></span><input id="h1" value="3776" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>気温の下がり方<small>100mあたり</small></span><select id="lr"><option value="0.6">0.6℃（一般的なめやす）</option><option value="0.65">0.65℃（標準大気）</option><option value="1">1.0℃（晴れて乾いた日の最大に近い）</option><option value="0.5">0.5℃（湿った空気）</option></select></div>
+<div class="g" style="margin-top:8px"><span>海面の気圧 hPa<small>天気図の値。ふつうは1013のまま</small></span><input id="p0" value="1013" inputmode="decimal"></div>
+<div class="tabs" id="mt" style="margin-top:10px"></div>
+<p class="warn hide" id="e1">標高は-500〜9000m、気温は-60〜50℃、気圧は870〜1090hPaの数を入れてください。</p>
+<div class="big"><small>行き先の気温（めやす）</small><b id="ot">-</b></div>
+<div class="res">
+<div>高さの差<b id="od">-</b></div>
+<div>気温の差<b id="odt">-</b></div>
+<div>行き先の気圧<b id="op">-</b></div>
+<div>水の沸点<b id="ob">-</b></div>
+<div>酸素の量（海辺＝100％）<b id="oo">-</b></div>
+<div>いる場所の気圧・沸点<b id="op0">-</b></div>
+</div>
+<div class="bar"><i id="bar" style="width:0"></i></div>
+<p class="note" id="omsg"></p>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>2. 早見表（いまの条件で）</h2>
+<div class="card"><div class="scroll"><table class="h" id="tq"></table></div>
+<p class="note">気圧は国際標準大気の式（高さ11kmまで）で、海面の気温は「いる場所の気温＋下がり方×標高」として求めた計算上の値です。沸点は水の蒸気圧の式（アントワン式）から出しています。実際の気温は天気・風・日なたと日かげ・時刻で大きく変わり、風が1m/s強いと体感はおよそ1℃下がると言われます。山に行く前は気象庁や山の天気予報で確かめてください。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>標高が100m上がると気温は何度下がる？</dt><dd>めやすは約0.6℃です（標準大気では0.65℃）。1000m上がると約6℃、富士山頂（3776m）と海辺では約22〜25℃の差になります。実際の気温は天気・風・時刻で変わります。</dd><dt>富士山の頂上で水は何℃で沸騰する？</dt><dd>山頂の気圧は約630〜640hPaで、水は約87〜88℃で沸騰します。気圧が低いほど沸点が下がるため、ご飯が芯残りしやすく、圧力鍋が使われます。</dd><dt>標高が高いと酸素はどれくらい薄い？</dt><dd>空気中の酸素の割合（約21％）は変わりませんが、気圧が下がるので1回の呼吸で入る酸素の量が減ります。標高3000mで海辺の約7割、3776mで約6割強です。</dd><dt>高い所でご飯や麺がうまく煮えないのは？</dt><dd>沸点が下がって、ぐらぐら煮立っていても100℃にならないためです。標高1000mで約96.7℃、2000mで約93℃です。ふたをして長めに煮る、圧力鍋を使うと芯が残りにくくなります。</dd></dl>
+<p class="links"><a href="https://www.jma.go.jp/jma/kishou/know/yougo_hp/kion.html">気象庁 予報用語（気温）</a><a href="https://www.jma.go.jp/bosai/forecast/">気象庁 天気予報</a></p>
+<p class="links"><a href="https://mirai-type-lab.github.io/fuusoku/?utm_source=hyoko&amp;utm_medium=site&amp;utm_campaign=fuusoku">風速の換算</a><a href="https://mirai-type-lab.github.io/shitsudo/?utm_source=hyoko&amp;utm_medium=site&amp;utm_campaign=shitsudo">湿度の計算</a><a href="https://mirai-type-lab.github.io/hinode/?utm_source=hyoko&amp;utm_medium=site&amp;utm_campaign=hinode">日の出・日の入り</a><a href="https://mirai-type-lab.github.io/?utm_source=hyoko&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function num(s){s=String(s).replace(/[０-９．－]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/ー/g,'-').replace(/,/g,'').trim();return s===''?NaN:Number(s)}
+function f(x,d){return x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})}
+var M=[['高尾山',599],['筑波山',877],['六甲山',931],['大山',1729],['八ヶ岳 赤岳',2899],['立山 雄山',3003],['乗鞍岳',3026],['槍ヶ岳',3180],['北岳',3193],['富士山',3776]];
+M.forEach(function(m){var b=document.createElement('button');b.textContent=m[0]+' '+m[1].toLocaleString()+'m';b.onclick=function(){$('h1').value=m[1];calc()};$('mt').appendChild(b)});
+function pres(h,p0,ts){return p0*Math.pow(1-0.0065*h/ts,5.25588)}
+function boil(p){var mm=p*0.750062;return 1730.63/(8.07131-Math.log10(mm))-233.426}
+var gt=false;
+function calc(){
+ var h0=num($('h0').value),t0=num($('t0').value),h1=num($('h1').value),lr=Number($('lr').value)/100,p0=num($('p0').value);
+ var ok=h0>=-500&&h0<=9000&&h1>=-500&&h1<=9000&&t0>=-60&&t0<=50&&p0>=870&&p0<=1090;
+ $('e1').classList.toggle('hide',ok);
+ [].forEach.call($('mt').children,function(b){b.classList.toggle('on',b.textContent.indexOf(' '+h1.toLocaleString()+'m')>0)});
+ if(!ok){['ot','od','odt','op','ob','oo','op0'].forEach(function(i){$(i).textContent='-'});$('omsg').textContent='';$('tq').innerHTML='';return}
+ var ts=t0+273.15+0.0065*h0;
+ function T(h){return t0-lr*(h-h0)}
+ var t1=T(h1),p1=pres(h1,p0,ts),pa=pres(h0,p0,ts),seaP=p0;
+ $('ot').textContent=f(t1,1)+' ℃';$('od').textContent=(h1-h0>=0?'+':'')+f(h1-h0,0)+' m';$('odt').textContent=(t1-t0>=0?'+':'')+f(t1-t0,1)+' ℃';
+ $('op').textContent=f(p1,0)+' hPa';$('ob').textContent=f(boil(p1),1)+' ℃';$('oo').textContent=f(p1/1013.25*100,0)+' ％';$('op0').textContent=f(pa,0)+'hPa・'+f(boil(pa),1)+'℃';
+ $('bar').style.width=Math.max(0,Math.min(100,p1/1013.25*100))+'%';$('bar').style.background=p1/1013.25<0.75?'#f08c00':'#2f9e44';
+ var m='';
+ if(t1<=0)m='行き先は0℃以下のめやすです。凍結・雪に備え、手袋・防寒着を。';
+ else if(t1<10)m='行き先は10℃を下回るめやすです。上着が1枚あると安心です。';
+ else m='気温の差は'+f(Math.abs(t1-t0),1)+'℃のめやすです。';
+ if(h1>=2500)m+='標高2500m前後から高山病（頭痛・吐き気）が出ることがあります。ゆっくり登り、具合が悪いときは下りることが一番です。';
+ $('omsg').textContent=m;
+ var q='<tr><th class="r">標高</th><th class="r">気温</th><th class="r">気圧</th><th class="r">沸点</th><th class="r">酸素</th></tr>';
+ var hs=[0,500,1000,1500,2000,2500,3000,3500,3776,4000,5000];if(hs.indexOf(h1)<0)hs.push(h1);if(hs.indexOf(h0)<0)hs.push(h0);hs.sort(function(a,b){return a-b});
+ hs.forEach(function(h){var p=pres(h,p0,ts);q+='<tr'+(h===h1?' class="nx"':'')+'><td class="r">'+f(h,0)+' m'+(h===h0?'（いま）':'')+'</td><td class="r">'+f(T(h),1)+'℃</td><td class="r">'+f(p,0)+'</td><td class="r">'+f(boil(p),1)+'℃</td><td class="r">'+f(p/1013.25*100,0)+'％</td></tr>'});
+ $('tq').innerHTML=q;
+ if(!gt){gt=true;try{gtag('event','hyoko_calc')}catch(e){}}
+}
+var P=new URLSearchParams(location.search);
+['h0','t0','h1','lr','p0'].forEach(function(id){if(P.has(id))$(id).value=P.get(id)});
+['h0','t0','h1','lr','p0'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();['h0','t0','h1','lr','p0'].forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この条件のURLをコピー'},1500)};
+calc();
+})();
+</script>
+</body>
+</html>
