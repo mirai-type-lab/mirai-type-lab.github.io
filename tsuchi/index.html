@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>プランター・鉢・花壇の土の量の計算｜何リットル？何袋？</title>
+<meta name="description" content="プランターの内寸、丸い鉢の口と底の直径（号数からも）、花壇の縦横と深さから、必要な土の量（L）と14L・25Lなどの袋の数を計算。鉢底石・堆肥・石灰の量も。早見表つき。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tsuchi/">
+<meta property="og:title" content="プランター・鉢・花壇の土の量の計算">
+<meta property="og:description" content="65cmプランターに何L？8号鉢に何L？花壇1㎡を20cmなら？袋の数までその場で計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tsuchi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"プランター・鉢・花壇の土の量の計算","url":"https://mirai-type-lab.github.io/tsuchi/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"プランターの土の量の計算方法は？","acceptedAnswer":{"@type":"Answer","text":"内寸の幅×奥行×土を入れる高さ（cm）÷1000で、リットル（L）が出ます。幅60cm・奥行18cm・土の高さ17cmなら 60×18×17÷1000＝約18.4Lです。上が広く下がせまい形は、上と下の平均の幅・奥行を使うと近くなります。"}},{"@type":"Question","name":"花壇の土は何リットル必要？","acceptedAnswer":{"@type":"Answer","text":"縦（m）×横（m）×深さ（cm）×10でリットルです。1m×1mを深さ20cmにするなら 1×1×20×10＝200Lです。"}},{"@type":"Question","name":"鉢の号数と直径の関係は？","acceptedAnswer":{"@type":"Answer","text":"1号はおよそ直径3cmで、号数×3cmが鉢の口の直径のめやすです。8号鉢なら約24cmです。土の量は鉢の形（深さ・底の広さ）で変わります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:#e9edf6;border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:#f08c00}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+tr.nx td{background:#fff4e6;font-weight:700}
+tr.past td{color:#aaa}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+table.rc input{font-size:15px;padding:4px 6px}
+table.rc td{padding:4px 3px}
+.del{border:0;background:none;color:#c92a2a;font-size:18px;cursor:pointer}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<body>
+<div class="wrap">
+<h1>プランター・鉢・花壇の土の量の計算</h1>
+<p class="sub">何リットル？・何袋？・鉢底石や堆肥・石灰の量も</p>
+<h2>1. 入れ物の形と大きさ</h2>
+<div class="card">
+<div class="tabs" id="tabs"><button data-k="r" class="on">四角いプランター</button><button data-k="c">丸い鉢</button><button data-k="b">花壇・畑</button></div>
+<div class="g" id="fr">
+<span>内寸の幅（cm）<small>上と下で違う時は平均</small></span><input id="rw" value="60" inputmode="decimal">
+<span>内寸の奥行（cm）</span><input id="rd" value="18" inputmode="decimal">
+<span>内寸の深さ（cm）</span><input id="rh" value="20" inputmode="decimal">
+</div>
+<div class="g hide" id="fc">
+<span>号数から口の直径を入れる<small>1号＝約3cm</small></span><select id="go"><option value="">選ぶ</option></select>
+<span>口（上）の内径（cm）</span><input id="ct" value="24" inputmode="decimal">
+<span>底の内径（cm）<small>わからなければ口の7〜8割くらい</small></span><input id="cb" value="18" inputmode="decimal">
+<span>内寸の深さ（cm）</span><input id="ch" value="21" inputmode="decimal">
+<span>同じ鉢の数</span><input id="cn" value="1" inputmode="numeric">
+</div>
+<div class="g hide" id="fb">
+<span>縦（m）</span><input id="bl" value="1" inputmode="decimal">
+<span>横（m）</span><input id="bw" value="1" inputmode="decimal">
+<span>土を入れる深さ（cm）<small>花壇の土の入れかえ・盛り土の厚さ</small></span><input id="bh" value="20" inputmode="decimal">
+</div>
+<div class="g" id="fs">
+<span>上のすき間（cm）<small>水やりのためのウォータースペース。鉢・プランターは2〜3cmがよく使われる</small></span><input id="ws" value="3" inputmode="decimal">
+<span>鉢底石の厚さ（cm）<small>入れない時は0</small></span><input id="ps" value="2" inputmode="decimal">
+</div>
+</div>
+<h2>2. 必要な土の量と袋の数</h2>
+<div class="card">
+<div class="g">
+<span>多めに見る割合（％）<small>水やりで沈む・ふかふかの土は押すと減る分</small></span><input id="ex" value="10" inputmode="decimal">
+<span>1袋の量（L）</span><select id="bag"><option>2</option><option>5</option><option>12</option><option selected>14</option><option>20</option><option>25</option><option>40</option><option>50</option></select>
+</div>
+<div class="big"><small>土の量（多めの分こみ）</small><b id="o1">-</b></div>
+<div class="res"><div>計算そのまま<b id="o1a">-</b></div><div>袋の数<b id="o1b">-</b></div><div>鉢底石<b id="o1c">-</b></div><div>入れ物の容積<b id="o1d">-</b></div></div>
+<p class="warn hide" id="e1">大きさは0より大きい数で、すき間と鉢底石の合計は深さより小さくしてください。</p>
+</div>
+<h2>3. 混ぜるもの（花壇・畑の土づくり）</h2>
+<div class="card">
+<div class="g">
+<span>堆肥・腐葉土を混ぜる割合（％）<small>土全体のうち何割にするか。使う物の袋の説明に合わせて</small></span><input id="mx" value="20" inputmode="decimal">
+<span>石灰・肥料など（g／㎡）<small>袋に書いてある1㎡あたりの量</small></span><input id="li" value="100" inputmode="decimal">
+</div>
+<div class="res"><div>堆肥・腐葉土<b id="o2a">-</b></div><div>もとの土<b id="o2b">-</b></div><div>土の表面の広さ<b id="o2c">-</b></div><div>石灰・肥料など<b id="o2d">-</b></div></div>
+<p class="note">広さは、プランターは幅×奥行、丸い鉢は口の円（×鉢の数）、花壇は縦×横で出しています。</p>
+</div>
+<h2>4. 早見表</h2>
+<div class="card scroll"><table class="h" id="t1"></table><p class="note">花壇・畑：1㎡あたりの土の量（L）と14L・25L・40L袋の数（多めの分なし）。</p></div>
+<div class="card scroll" style="margin-top:10px"><table class="h" id="t2"></table><p class="note">丸い鉢：号数ごとの口の直径と、底＝口の0.75倍・深さ＝口の0.85倍・上のすき間2cmとした時の土のめやす。鉢の形で大きく変わるので、手元の鉢は上の1.で測って計算してください。</p></div>
+<p class="note">計算は内寸どおりの体積です。土は袋の表示の量（L）で比べています。袋の量は湿りぐあいで多少かわります。</p>
+<p style="text-align:center"><button class="c" id="cp">この設定のURLをコピー</button></p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>プランターの土は何リットル？</dt><dd>内寸の幅×奥行×土を入れる高さ（cm）÷1000＝L。幅60cm・奥行18cm・深さ20cmで上を3cmあけるなら 60×18×17÷1000＝約18.4L。14L袋なら2袋です。</dd>
+<dt>丸い鉢の土の量は？</dt><dd>口と底の直径がちがう鉢は「円すい台」として、深さ×π×（口の半径²＋口の半径×底の半径＋底の半径²）÷3 で計算します。このページは、土を入れる高さで口の直径を下げて計算しています。</dd>
+<dt>花壇の土は何袋いる？</dt><dd>縦（m）×横（m）×深さ（cm）×10＝L。1m×1mを20cmなら200Lで、25L袋なら8袋、40L袋なら5袋です。</dd>
+<dt>なぜ多めに買う？</dt><dd>袋の土はふかふかで、入れて水をやると沈んで減ることが多いからです。このページは初めは1割多めにしています。0％にすると計算そのままになります。</dd>
+<dt>鉢の号数とは？</dt><dd>鉢の口の直径の呼び方で、1号がおよそ3cmです。8号なら約24cm。深さや底の広さは鉢ごとにちがいます。</dd>
+<dt>入力した内容は保存されますか？</dt><dd>いいえ。計算はこのページの中だけで行い、送信も保存もしません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=tsuchi&amp;utm_medium=site&amp;utm_campaign=hirosa">広さの換算</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=tsuchi&amp;utm_medium=site&amp;utm_campaign=menseki">面積の計算</a><a href="https://mirai-type-lab.github.io/jari/?utm_source=tsuchi&amp;utm_medium=site&amp;utm_campaign=jari">砂利の量</a><a href="https://mirai-type-lab.github.io/penki/?utm_source=tsuchi&amp;utm_medium=site&amp;utm_campaign=penki">ペンキの量</a><a href="https://mirai-type-lab.github.io/?utm_source=tsuchi&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+function n(id){var v=String($(id).value).normalize('NFKC').replace(/[,\s]/g,'');return v===''?NaN:+v}
+function f(x,d){d=d===undefined?1:d;var s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);return s.indexOf('.')>=0?s.replace(/0+$/,'').replace(/\.$/,''):s}
+function L(x){return f(x,x<10?2:1)+' L'}
+var K='r',gt=false;
+for(var i=1;i<=15;i++){var o=document.createElement('option');o.value=i;o.textContent=i+'号（約'+i*3+'cm）';$('go').appendChild(o)}
+function cone(R,r,h){return Math.PI*h*(R*R+R*r+r*r)/3}
+function calc(){
+ var ws=n('ws'),ps=n('ps');if(K==='b'){ws=0;ps=0}
+ var vol=NaN,fill=NaN,stone=NaN,area=NaN,ok=ws>=0&&ps>=0;
+ if(K==='r'){var w=n('rw'),d=n('rd'),h=n('rh');ok=ok&&w>0&&d>0&&h>0&&ws+ps<h;if(ok){vol=w*d*h/1000;fill=w*d*(h-ws-ps)/1000;stone=w*d*ps/1000;area=w*d/10000}}
+ else if(K==='c'){var t=n('ct'),b=n('cb'),h2=n('ch'),cn=Math.floor(n('cn'));ok=ok&&t>0&&b>0&&h2>0&&cn>=1&&ws+ps<h2;
+  if(ok){var R=t/2,r=b/2,rp=r+(R-r)*ps/h2,rt=r+(R-r)*(h2-ws)/h2;vol=cone(R,r,h2)/1000*cn;stone=cone(rp,r,ps)/1000*cn;fill=(cone(rt,r,h2-ws)/1000*cn)-stone;area=Math.PI*R*R/10000*cn}}
+ else{var bl=n('bl'),bw=n('bw'),bh=n('bh');ok=bl>0&&bw>0&&bh>0;if(ok){vol=fill=bl*bw*bh*10;stone=0;area=bl*bw}}
+ var ex=n('ex');if(!(ex>=0))ex=0;
+ $('e1').classList.toggle('hide',ok);
+ var bag=+$('bag').value,mx=n('mx'),li=n('li');
+ if(ok){var need=fill*(1+ex/100);$('o1').textContent='約 '+L(need);$('o1a').textContent=L(fill);$('o1b').textContent=Math.ceil(need/bag-1e-9)+'袋（'+bag+'L）';$('o1c').textContent=K==='b'?'—':(stone>0?L(stone):'なし');$('o1d').textContent=L(vol);
+  var m=(mx>=0&&mx<=100)?mx:0;$('o2a').textContent=L(need*m/100);$('o2b').textContent=L(need*(1-m/100));$('o2c').textContent=f(area,area<1?3:2)+' ㎡';$('o2d').textContent=(li>=0)?f(area*li,area*li<10?1:0)+' g':'-';
+  if(!gt){gt=true;try{gtag('event','tsuchi_calc')}catch(e){}}}
+ else{['o1','o1a','o1b','o1c','o1d','o2a','o2b','o2c','o2d'].forEach(function(i){$(i).textContent='-'})}
+}
+function tables(){
+ var s='<tr><th>深さ</th><th class="r">1㎡あたり</th><th class="r">14L袋</th><th class="r">25L袋</th><th class="r">40L袋</th></tr>';
+ [5,10,15,20,25,30,40,50].forEach(function(h){var v=h*10;s+='<tr><td>'+h+'cm</td><td class="r">'+v+' L</td><td class="r">'+Math.ceil(v/14)+'</td><td class="r">'+Math.ceil(v/25)+'</td><td class="r">'+Math.ceil(v/40)+'</td></tr>'});
+ $('t1').innerHTML=s;
+ s='<tr><th>号数</th><th class="r">口の直径</th><th class="r">土のめやす</th></tr>';
+ for(var g=3;g<=15;g++){var D=g*3,R=D/2,r=R*0.75,h=D*0.85,rt=r+(R-r)*(h-2)/h;s+='<tr><td>'+g+'号</td><td class="r">約'+D+'cm</td><td class="r">約 '+f(cone(rt,r,h-2)/1000,1)+' L</td></tr>'}
+ $('t2').innerHTML=s;
+}
+function setK(k){K=k;[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-k')===k)});$('fr').classList.toggle('hide',k!=='r');$('fc').classList.toggle('hide',k!=='c');$('fb').classList.toggle('hide',k!=='b');$('fs').classList.toggle('hide',k==='b');calc()}
+[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){setK(b.getAttribute('data-k'))}});
+$('go').onchange=function(){var g=+this.value;if(g){$('ct').value=g*3;$('cb').value=f(g*3*0.75,1);$('ch').value=f(g*3*0.85,1);calc()}};
+var IDS=['rw','rd','rh','ct','cb','ch','cn','bl','bw','bh','ws','ps','ex','bag','mx','li'];
+IDS.forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('cp').onclick=function(){var p=new URLSearchParams();p.set('k',K);IDS.forEach(function(id){p.set(id,$(id).value)});var u=location.origin+location.pathname+'?'+p.toString();var b=this;try{navigator.clipboard.writeText(u);b.textContent='コピーしました'}catch(e){prompt('URL',u)}setTimeout(function(){b.textContent='この設定のURLをコピー'},1500)};
+var k0='r';try{var qs=new URLSearchParams(location.search);IDS.forEach(function(id){var v=qs.get(id);if(v!==null)$(id).value=v.slice(0,12)});var kk=qs.get('k');if(kk==='c'||kk==='b')k0=kk}catch(e){}
+tables();setK(k0);
+})();
+</script>
+</body>
+</html>
