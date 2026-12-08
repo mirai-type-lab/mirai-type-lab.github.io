@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不等式の計算｜1次不等式・連立不等式・2次不等式を途中式つきで解く（数直線つき）</title>
+<meta name="description" content="1次不等式（負の数でわると向きが逆）、連立不等式の共通範囲、2次不等式（判別式・解の公式つき）を途中式と数直線で解きます。分数のまま答えます。中学・高校数学Iの答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/futoushiki/">
+<meta property="og:title" content="不等式の計算（1次・連立・2次不等式、途中式つき）">
+<meta property="og:description" content="1次・連立・2次不等式を途中式と数直線で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/futoushiki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "不等式の計算（1次不等式・連立不等式・2次不等式）", "url": "https://mirai-type-lab.github.io/futoushiki/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1次不等式の解き方は？", "acceptedAnswer": {"@type": "Answer", "text": "方程式と同じように x の項を左、数を右に移して ax ＞ b の形にし、両辺を x の係数 a でわります。a が負の数のときは、わったときに不等号の向きが逆になります。"}}, {"@type": "Question", "name": "不等号の向きが変わるのはどんなとき？", "acceptedAnswer": {"@type": "Answer", "text": "両辺に負の数をかける・負の数でわるときです。たとえば −2x ＜ 6 は両辺を −2 でわって x ＞ −3 になります。正の数でかける・わる、同じ数を足す・引くときは向きは変わりません。"}}, {"@type": "Question", "name": "連立不等式の解き方は？", "acceptedAnswer": {"@type": "Answer", "text": "2つの不等式をそれぞれ解き、両方を満たす x の範囲（共通部分）を答えます。数直線に2つの範囲をかくと重なりが分かります。重なりがなければ「解なし」です。"}}, {"@type": "Question", "name": "2次不等式の解き方は？", "acceptedAnswer": {"@type": "Answer", "text": "x² の係数を正にしてから ax²＋bx＋c＝0 の解 α＜β を求めます。＞0 なら x＜α, β＜x（外側）、＜0 なら α＜x＜β（内側）です。≧・≦ なら端の値も含みます。"}}, {"@type": "Question", "name": "判別式が0や負のときの2次不等式は？", "acceptedAnswer": {"@type": "Answer", "text": "x² の係数が正で D＝0（解 α が1つ）なら、＞0 は α 以外のすべての実数、≧0 はすべての実数、＜0 は解なし、≦0 は x＝α。D＜0 なら ＞0・≧0 はすべての実数、＜0・≦0 は解なしです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;background:#fff;border:1px solid #e3e7ef;border-radius:8px;margin-top:8px;display:block}
+.nl{width:100%;height:auto;display:block;margin-top:8px}
+.g.one{grid-template-columns:1fr}
+.g.one select{width:64px;flex:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>不等式の計算</h1>
+<p class="sub">1次不等式・連立不等式・2次不等式を、途中式と数直線で（分数のまま）</p>
+<h2>1. 1次不等式（ax＋b ？ cx＋d）</h2>
+<div class="card">
+<div class="g">
+<span>左辺 ax＋b<small>a・b（整数・分数・小数）</small></span><span style="display:flex;gap:6px"><input id="la" inputmode="text" value="-2"><input id="lb" inputmode="text" value="3"></span>
+<span>不等号</span><select id="lo" aria-label="不等号"><option value="lt" selected>＜</option><option value="le">≦</option><option value="gt">＞</option><option value="ge">≧</option></select>
+<span>右辺 cx＋d<small>c・d（x がなければ c＝0）</small></span><span style="display:flex;gap:6px"><input id="lc" inputmode="text" value="0"><input id="ld" inputmode="text" value="9"></span>
+</div>
+<button class="c" id="lgo">解く</button>
+<div class="big"><small id="lq"></small><b id="lr"></b></div>
+<div class="steps" id="ls"></div>
+<svg class="nl" id="ln" viewBox="0 0 640 70" aria-label="数直線"></svg>
+<div class="warn" id="lw"></div>
+</div>
+<h2>2. 連立不等式（2つとも満たす範囲）</h2>
+<div class="card">
+<div class="g one">
+<span>① ax＋b ？ cx＋d<small>a・b ／ 不等号 ／ c・d</small></span><span style="display:flex;gap:4px"><input id="aa" value="3"><input id="ab" value="-1"><select id="ao" aria-label="不等号"><option value="lt">＜</option><option value="le">≦</option><option value="gt" selected>＞</option><option value="ge">≧</option></select><input id="ac" value="1"><input id="ad" value="5"></span>
+<span>② ax＋b ？ cx＋d</span><span style="display:flex;gap:4px"><input id="ba" value="1"><input id="bb" value="2"><select id="bo" aria-label="不等号"><option value="lt">＜</option><option value="le" selected>≦</option><option value="gt">＞</option><option value="ge">≧</option></select><input id="bc" value="0"><input id="bd" value="8"></span>
+</div>
+<button class="c" id="sgo">共通の範囲を出す</button>
+<div class="big"><small id="sq"></small><b id="sr"></b></div>
+<div class="steps" id="ss"></div>
+<svg class="nl" id="sn" viewBox="0 0 640 100" aria-label="数直線"></svg>
+<div class="warn" id="sw"></div>
+</div>
+<h2>3. 2次不等式（ax²＋bx＋c ？ 0）</h2>
+<div class="card">
+<div class="g">
+<span>a・b・c<small>ax²＋bx＋c</small></span><span style="display:flex;gap:6px"><input id="qa" inputmode="text" value="1"><input id="qb" inputmode="text" value="-5"><input id="qc" inputmode="text" value="6"></span>
+<span>不等号<small>右辺は 0</small></span><select id="qo" aria-label="不等号"><option value="lt" selected>＜</option><option value="le">≦</option><option value="gt">＞</option><option value="ge">≧</option></select>
+</div>
+<button class="c" id="qgo">解く</button>
+<div class="big"><small id="qq"></small><b id="qr"></b></div>
+<div class="steps" id="qs"></div>
+<svg class="nl" id="qn" viewBox="0 0 640 70" aria-label="数直線"></svg>
+<div class="warn" id="qw"></div>
+</div>
+<h2>解き方のまとめ</h2>
+<div class="card scroll"><table class="h">
+<tr><th>形</th><th>答え（α＜β、x² の係数は正にしてから）</th></tr>
+<tr><td>ax ＞ b（a＞0）</td><td>x ＞ b/a</td></tr>
+<tr><td>ax ＞ b（a＜0）</td><td>x ＜ b/a（向きが逆になる）</td></tr>
+<tr><td>(x−α)(x−β) ＞ 0</td><td>x ＜ α, β ＜ x（外側）</td></tr>
+<tr><td>(x−α)(x−β) ＜ 0</td><td>α ＜ x ＜ β（内側）</td></tr>
+<tr><td>D＝0（x＝α で接する）</td><td>＞0：α以外すべて ／ ≧0：すべて ／ ＜0：なし ／ ≦0：x＝α</td></tr>
+<tr><td>D＜0</td><td>＞0・≧0：すべての実数 ／ ＜0・≦0：解なし</td></tr>
+</table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>1次不等式の解き方は？</dt><dd>方程式と同じように x の項を左、数を右に移して ax ＞ b の形にし、両辺を x の係数 a でわります。a が負の数のときは、わったときに不等号の向きが逆になります。</dd><dt>不等号の向きが変わるのはどんなとき？</dt><dd>両辺に負の数をかける・負の数でわるときです。たとえば −2x ＜ 6 は両辺を −2 でわって x ＞ −3 になります。正の数でかける・わる、同じ数を足す・引くときは向きは変わりません。</dd><dt>連立不等式の解き方は？</dt><dd>2つの不等式をそれぞれ解き、両方を満たす x の範囲（共通部分）を答えます。数直線に2つの範囲をかくと重なりが分かります。重なりがなければ「解なし」です。</dd><dt>2次不等式の解き方は？</dt><dd>x² の係数を正にしてから ax²＋bx＋c＝0 の解 α＜β を求めます。＞0 なら x＜α, β＜x（外側）、＜0 なら α＜x＜β（内側）です。≧・≦ なら端の値も含みます。</dd><dt>判別式が0や負のときの2次不等式は？</dt><dd>x² の係数が正で D＝0（解 α が1つ）なら、＞0 は α 以外のすべての実数、≧0 はすべての実数、＜0 は解なし、≦0 は x＝α。D＜0 なら ＞0・≧0 はすべての実数、＜0・≦0 は解なしです。</dd></dl>
+<p class="note">x の1文字の不等式に対応しています。答えは分数のまま（約分済み）、2次不等式でルートが残るときは近似値もそえます。数直線はめやすの位置です（●はその数をふくむ、○はふくまない）。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=futoushiki&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式（解の公式）</a><a href="https://mirai-type-lab.github.io/nijikansu/?utm_source=futoushiki&amp;utm_medium=site&amp;utm_campaign=nijikansu">2次関数（平方完成）</a><a href="https://mirai-type-lab.github.io/inbunkai/?utm_source=futoushiki&amp;utm_medium=site&amp;utm_campaign=inbunkai">展開・因数分解</a><a href="https://mirai-type-lab.github.io/kansu/?utm_source=futoushiki&amp;utm_medium=site&amp;utm_campaign=kansu">1次関数</a><a href="https://mirai-type-lab.github.io/heihokon/?utm_source=futoushiki&amp;utm_medium=site&amp;utm_campaign=heihokon">平方根（ルート）</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="calc.js"></script>
+</body>
+</html>
