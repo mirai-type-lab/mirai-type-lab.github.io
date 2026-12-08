@@ -179,6 +179,7 @@ https://mirai-type-lab.github.io/hinode/
 https://mirai-type-lab.github.io/hosu/
 https://mirai-type-lab.github.io/hyoko/
 https://mirai-type-lab.github.io/ikukyu/
+https://mirai-type-lab.github.io/inbunkai/
 https://mirai-type-lab.github.io/iryohi/
 https://mirai-type-lab.github.io/jari/
 https://mirai-type-lab.github.io/jidoushazei/

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>展開・因数分解の計算｜乗法公式・たすきがけを途中式つきで（2次式）</title>
+<meta name="description" content="(2x＋1)(x−3) の展開、x²＋5x＋6・6x²−x−2 などの因数分解を途中式つきで計算。共通因数のくくり出し、乗法公式（和と積・平方・和と差）、たすきがけ、できない時の判別式まで。中学・高校数学の答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/inbunkai/">
+<meta property="og:title" content="展開・因数分解の計算（乗法公式・たすきがけ、途中式つき）">
+<meta property="og:description" content="2次式の展開と因数分解を途中式つきで。たすきがけも。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/inbunkai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "展開・因数分解の計算", "url": "https://mirai-type-lab.github.io/inbunkai/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "因数分解のやり方は？", "acceptedAnswer": {"@type": "Answer", "text": "まず全部の項に共通な数（共通因数）をくくり出し、残りの ax²＋bx＋c を (px＋q)(rx＋s) の形にします。a＝1 なら「かけて c、たして b になる2つの数」を探し、a が1でないときは たすきがけ（p×s＋q×r＝b になる組）を探します。"}}, {"@type": "Question", "name": "たすきがけとは？", "acceptedAnswer": {"@type": "Answer", "text": "ax²＋bx＋c で、a＝p×r、c＝q×s となる組を書き出し、たすきにかけた p×s と q×r の和が b になる組を探す方法です。例：2x²＋7x＋3 は 1×3＋3×2… ではなく (2x＋1)(x＋3)（2×3＋1×1＝7）。"}}, {"@type": "Question", "name": "乗法公式は？", "acceptedAnswer": {"@type": "Answer", "text": "(x＋a)(x＋b)＝x²＋(a＋b)x＋ab、(x＋a)²＝x²＋2ax＋a²、(x−a)²＝x²−2ax＋a²、(x＋a)(x−a)＝x²−a² の4つです。因数分解はこの逆向きです。"}}, {"@type": "Question", "name": "因数分解できないのはどんなとき？", "acceptedAnswer": {"@type": "Answer", "text": "整数の範囲では、b²−4ac（判別式）が平方数（0,1,4,9,…）でないとき、因数分解できません。そのときは解の公式で x を求めます。"}}, {"@type": "Question", "name": "x²−9 の因数分解は？", "acceptedAnswer": {"@type": "Answer", "text": "x²−9＝x²−3² なので、和と差の公式で (x＋3)(x−3) です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>展開・因数分解の計算</h1>
+<p class="sub">2次式の因数分解（たすきがけ）と展開を、途中式つきで</p>
+<h2>1. 因数分解する（ax²＋bx＋c）</h2>
+<div class="card">
+<div class="g">
+<span>x² の係数 a<small>整数（マイナス可）</small></span><input id="fa" inputmode="numeric" value="6">
+<span>x の係数 b</span><input id="fb" inputmode="numeric" value="-1">
+<span>数の項 c</span><input id="fc" inputmode="numeric" value="-2">
+</div>
+<button class="c" id="fgo">因数分解する</button>
+<div class="big"><small id="fq"></small><b id="fr"></b></div>
+<div class="steps" id="fs"></div>
+<div class="warn" id="fw"></div>
+</div>
+<h2>2. 展開する（(ax＋b)(cx＋d)）</h2>
+<div class="card">
+<div class="g">
+<span>はじめのかっこ ( a x ＋ b )<small>a と b</small></span><span style="display:flex;gap:6px"><input id="ea" inputmode="numeric" value="2"><input id="eb" inputmode="numeric" value="1"></span>
+<span>うしろのかっこ ( c x ＋ d )<small>c と d</small></span><span style="display:flex;gap:6px"><input id="ec" inputmode="numeric" value="1"><input id="ed" inputmode="numeric" value="-3"></span>
+</div>
+<button class="c" id="ego">展開する</button>
+<div class="big"><small id="eq"></small><b id="er"></b></div>
+<div class="steps" id="es"></div>
+<div class="warn" id="ew"></div>
+<p class="note">(x−3)² は a=1,b=−3,c=1,d=−3 と入れます。</p>
+</div>
+<h2>乗法公式（因数分解はこの逆）</h2>
+<div class="card scroll"><table class="h">
+<tr><th>名前</th><th>展開</th></tr>
+<tr><td>和と積</td><td>(x＋a)(x＋b)＝x²＋(a＋b)x＋ab</td></tr>
+<tr><td>和の平方</td><td>(x＋a)²＝x²＋2ax＋a²</td></tr>
+<tr><td>差の平方</td><td>(x−a)²＝x²−2ax＋a²</td></tr>
+<tr><td>和と差</td><td>(x＋a)(x−a)＝x²−a²</td></tr>
+<tr><td>一般形</td><td>(ax＋b)(cx＋d)＝acx²＋(ad＋bc)x＋bd</td></tr>
+</table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>因数分解のやり方は？</dt><dd>まず全部の項に共通な数（共通因数）をくくり出し、残りの ax²＋bx＋c を (px＋q)(rx＋s) の形にします。a＝1 なら「かけて c、たして b になる2つの数」を探し、a が1でないときは たすきがけ（p×s＋q×r＝b になる組）を探します。</dd><dt>たすきがけとは？</dt><dd>ax²＋bx＋c で、a＝p×r、c＝q×s となる組を書き出し、たすきにかけた p×s と q×r の和が b になる組を探す方法です。例：2x²＋7x＋3 は 1×3＋3×2… ではなく (2x＋1)(x＋3)（2×3＋1×1＝7）。</dd><dt>乗法公式は？</dt><dd>(x＋a)(x＋b)＝x²＋(a＋b)x＋ab、(x＋a)²＝x²＋2ax＋a²、(x−a)²＝x²−2ax＋a²、(x＋a)(x−a)＝x²−a² の4つです。因数分解はこの逆向きです。</dd><dt>因数分解できないのはどんなとき？</dt><dd>整数の範囲では、b²−4ac（判別式）が平方数（0,1,4,9,…）でないとき、因数分解できません。そのときは解の公式で x を求めます。</dd><dt>x²−9 の因数分解は？</dt><dd>x²−9＝x²−3² なので、和と差の公式で (x＋3)(x−3) です。</dd></dl>
+<p class="note">整数の係数の2次式（x の1文字）に対応しています。答えは「整数の範囲で」の因数分解です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=inbunkai&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式（解の公式）</a><a href="https://mirai-type-lab.github.io/heihokon/?utm_source=inbunkai&amp;utm_medium=site&amp;utm_campaign=heihokon">平方根（ルート）</a><a href="https://mirai-type-lab.github.io/sosu/?utm_source=inbunkai&amp;utm_medium=site&amp;utm_campaign=sosu">素数・素因数分解</a><a href="https://mirai-type-lab.github.io/kansu/?utm_source=inbunkai&amp;utm_medium=site&amp;utm_campaign=kansu">比例・反比例・1次関数</a><a href="https://mirai-type-lab.github.io/suuretsu/?utm_source=inbunkai&amp;utm_medium=site&amp;utm_campaign=suuretsu">数列</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="calc.js"></script>
+</body>
+</html>
