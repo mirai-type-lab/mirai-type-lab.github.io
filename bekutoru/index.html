@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ベクトルの計算｜大きさ・内積・なす角・垂直平行・面積を途中式つきで</title>
+<meta name="description" content="平面・空間ベクトルの成分を入れると、大きさ、和・差・実数倍、内積、なす角（cosθ をルートの形で）、垂直・平行の判定、単位ベクトル、三角形の面積、外積、2点からベクトルABと距離・中点を途中式つきで求めます。数学Cの答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bekutoru/">
+<meta property="og:title" content="ベクトルの計算（内積・なす角・面積、途中式つき）">
+<meta property="og:description" content="大きさ・内積・なす角・垂直平行・面積を平面も空間も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bekutoru/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ベクトルの計算", "url": "https://mirai-type-lab.github.io/bekutoru/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ベクトルの大きさの求め方は？", "acceptedAnswer": {"@type": "Answer", "text": "a＝(a₁, a₂) なら |a|＝√(a₁²＋a₂²)。空間なら √(a₁²＋a₂²＋a₃²)。たとえば (3, 4) の大きさは 5。"}}, {"@type": "Question", "name": "内積の計算は？", "acceptedAnswer": {"@type": "Answer", "text": "成分どうしをかけて足します。a・b＝a₁b₁＋a₂b₂（空間は＋a₃b₃）。また a・b＝|a||b|cosθ でもあります。"}}, {"@type": "Question", "name": "なす角の求め方は？", "acceptedAnswer": {"@type": "Answer", "text": "cosθ＝a・b／(|a||b|) を計算し、0°≦θ≦180° の範囲で角を読みます。cosθ＝1/2 なら 60°、0 なら 90°。"}}, {"@type": "Question", "name": "垂直・平行の条件は？", "acceptedAnswer": {"@type": "Answer", "text": "垂直は a・b＝0。平行は b＝ka となる数 k があること（平面なら a₁b₂−a₂b₁＝0）。"}}, {"@type": "Question", "name": "ベクトルでつくる三角形の面積は？", "acceptedAnswer": {"@type": "Answer", "text": "S＝(1/2)√(|a|²|b|²−(a・b)²)。平面の成分なら S＝(1/2)|a₁b₂−a₂b₁| でも求められます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;background:#fff;border:1px solid #e3e7ef;border-radius:8px;margin-top:8px;display:block}
+.nl{width:100%;height:auto;display:block;margin-top:8px}
+.g.one{grid-template-columns:1fr}
+.g.one select{width:64px;flex:none}
+table.z{border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.z th,table.z td{border:1px solid #e3e7ef;padding:4px 8px;text-align:center}
+table.z td.ar{font-size:18px}
+.g.wide{grid-template-columns:1fr}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ベクトルの計算</h1>
+<p class="sub">大きさ・内積・なす角・垂直平行・面積を途中式つきで（平面・空間）</p>
+<div class="tabs"><button id="t2" class="on">平面（x, y）</button><button id="t3">空間（x, y, z）</button></div>
+<div class="card">
+<div class="g"><span>a の x 成分</span><input id="ax" inputmode="text" value="3"><span>a の y 成分</span><input id="ay" inputmode="text" value="1"><span class="zc">a の z 成分</span><input class="zc" id="az" inputmode="text" value="2"><span>b の x 成分</span><input id="bx" inputmode="text" value="1"><span>b の y 成分</span><input id="by" inputmode="text" value="2"><span class="zc">b の z 成分</span><input class="zc" id="bz" inputmode="text" value="−1"><span>a の係数 k<small>ka＋lb を計算</small></span><input id="k" inputmode="text" value="2"><span>b の係数 l</span><input id="l" inputmode="text" value="−3"></div>
+<button class="c" id="go">計算する</button> <button class="c" id="cp" style="background:#555">この条件のURLをコピー</button>
+<div class="warn" id="w"></div>
+<div id="cvw"><canvas id="cv" width="640" height="400" aria-label="ベクトル a, b, a＋b の図"></canvas>
+<p class="note">青：a、橙：b、緑：a＋b（点線は平行四辺形）</p></div>
+</div>
+<h2>1. 大きさ・和・差・内積</h2>
+<div class="card"><div class="res" id="r1"></div><div class="steps" id="s1"></div></div>
+<h2>2. なす角 θ</h2>
+<div class="card"><div id="r2"></div><div class="steps" id="s2"></div></div>
+<h2>3. 垂直・平行・単位ベクトル・面積</h2>
+<div class="card"><div id="r3"></div><div class="steps" id="s3"></div></div>
+<h2>4. 2点 A・B からベクトル AB・距離・中点</h2>
+<div class="card"><div class="g"><span>点A の x 成分</span><input id="px" inputmode="text" value="1"><span>点A の y 成分</span><input id="py" inputmode="text" value="2"><span class="zc">点A の z 成分</span><input class="zc" id="pz" inputmode="text" value="0"><span>点B の x 成分</span><input id="qx" inputmode="text" value="4"><span>点B の y 成分</span><input id="qy" inputmode="text" value="6"><span class="zc">点B の z 成分</span><input class="zc" id="qz" inputmode="text" value="0"></div>
+<button class="c" id="go2">計算する</button><div class="warn" id="pw"></div><div id="pr"></div><div class="steps" id="ps"></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>ベクトルの大きさの求め方は？</dt><dd>a＝(a₁, a₂) なら |a|＝√(a₁²＋a₂²)。空間なら √(a₁²＋a₂²＋a₃²)。たとえば (3, 4) の大きさは 5。</dd><dt>内積の計算は？</dt><dd>成分どうしをかけて足します。a・b＝a₁b₁＋a₂b₂（空間は＋a₃b₃）。また a・b＝|a||b|cosθ でもあります。</dd><dt>なす角の求め方は？</dt><dd>cosθ＝a・b／(|a||b|) を計算し、0°≦θ≦180° の範囲で角を読みます。cosθ＝1/2 なら 60°、0 なら 90°。</dd><dt>垂直・平行の条件は？</dt><dd>垂直は a・b＝0。平行は b＝ka となる数 k があること（平面なら a₁b₂−a₂b₁＝0）。</dd><dt>ベクトルでつくる三角形の面積は？</dt><dd>S＝(1/2)√(|a|²|b|²−(a・b)²)。平面の成分なら S＝(1/2)|a₁b₂−a₂b₁| でも求められます。</dd></dl>
+<p class="note">成分は分数のまま正確に計算しています。ルートの形の答えには近似値（≒）もそえています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/bibun/?utm_source=bekutoru&amp;utm_medium=site&amp;utm_campaign=bibun">微分・積分</a><a href="https://mirai-type-lab.github.io/sankakuhi/?utm_source=bekutoru&amp;utm_medium=site&amp;utm_campaign=sankakuhi">三角比（sin・cos・tan）</a><a href="https://mirai-type-lab.github.io/heihokon/?utm_source=bekutoru&amp;utm_medium=site&amp;utm_campaign=heihokon">平方根（ルート）</a><a href="https://mirai-type-lab.github.io/kansu/?utm_source=bekutoru&amp;utm_medium=site&amp;utm_campaign=kansu">1次関数</a><a href="https://mirai-type-lab.github.io/nijikansu/?utm_source=bekutoru&amp;utm_medium=site&amp;utm_campaign=nijikansu">2次関数</a><a href="https://mirai-type-lab.github.io/sankaku/?utm_source=bekutoru&amp;utm_medium=site&amp;utm_campaign=sankaku">三角形の計算</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=bekutoru&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="calc.js"></script>
+</body>
+</html>
