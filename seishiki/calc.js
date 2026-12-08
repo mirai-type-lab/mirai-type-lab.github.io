@@ -87,7 +87,7 @@ else if(rest.length>3){restS='('+ipoly(rest)+')';fac.push([restS,1]);extra.push(
 var cs=fs(cst),pre=cs==='1'?'':cs==='−1'?'−':cs+' ';
 var fstr=pre+fac.map(function(f){return f[0]+(f[1]>1?sup(f[1]):'')}).join('');
 h+=big('因数分解',fstr);
-h+='<div class="big"><small>P(x) ＝ 0 の解</small><b style="font-size:18px;word-break:break-all">x ＝ '+roots.map(function(r){return r[0]+(r[1]>1?'（'+r[1]+'重解）':'')}).join('、 ')+'</b></div>';
+h+='<div class="big"><small>P(x) ＝ 0 の解</small><b style="font-size:18px;word-break:break-all">'+(roots.length?'x ＝ '+roots.map(function(r){return r[0]+(r[1]>1?'（'+r[1]+'重解）':'')}).join('、 '):'有理数の解はありません')+'</b></div>';
 var st='';if(!(cst.n===1n&&cst.d===1n))st+='係数を整数にそろえて '+cs+' をくくり出しました。<br>';
 if(z)st+='定数項が 0 なので x'+(z>1?sup(z):'')+' でくくりました。<br>';
 if(tried)st+='因数定理：P(p/q)＝0 となる p/q をさがす（p は定数項の約数、q は最高次の係数の約数、±両方）。<br>';
