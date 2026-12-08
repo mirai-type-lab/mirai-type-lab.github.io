@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>時計算の計算｜長針と短針の角度・重なる時刻・一直線・直角になる時刻を途中式つきで</title>
+<meta name="description" content="時計算を途中式つきで計算。○時○分の長針と短針の角度、○時と○時の間で2本の針が重なる・一直線になる・直角になる・好きな角度になる時刻を、○分○/11の分数と秒で表示。中学受験・中学数学の答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tokeizan/">
+<meta property="og:title" content="時計算の計算（途中式つき）">
+<meta property="og:description" content="長針と短針の角度、重なる・一直線・直角になる時刻を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tokeizan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"時計算の計算","url":"https://mirai-type-lab.github.io/tokeizan/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"長針と短針は1分に何度進む？","acceptedAnswer":{"@type":"Answer","text":"長針は1分に6度、短針は1分に0.5度進みます。長針は短針より1分に5.5度ずつ多く進みます。"}},{"@type":"Question","name":"○時○分の針の角度の求め方は？","acceptedAnswer":{"@type":"Answer","text":"短針は 30×時＋0.5×分、長針は 6×分 の位置（12時の方向から右回りの角度）です。その差が角度で、180度より大きいときは360度から引くと小さい方の角度になります。"}},{"@type":"Question","name":"○時と○時の間で針が重なる時刻は？","acceptedAnswer":{"@type":"Answer","text":"○時ちょうどに長針は短針より 30×○ 度後ろにいます。その差を1分に5.5度ずつ縮めるので、30×○÷5.5 分後に重なります。"}},{"@type":"Question","name":"1日に長針と短針は何回重なる？","acceptedAnswer":{"@type":"Answer","text":"12時間で11回、1日（24時間）で22回です。一直線になるのも1日22回、直角になるのは1日44回です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>時計算の計算</h1>
+<p class="sub">長針と短針の角度・重なる／一直線／直角になる時刻を途中式つきで</p>
+<h2>1. ○時○分の長針と短針の角度</h2>
+<div class="card">
+<div class="g"><span>時<small>0〜23（13時は1時と同じ）</small></span><input id="h" value="3" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>分<small>小数も可（20.5分など）</small></span><input id="m" value="40" inputmode="decimal"></div>
+<div class="big"><small>2本の針の間の角度（小さい方）</small><b id="o1">-</b></div>
+<div class="steps" id="x1"></div>
+</div>
+<h2>2. ○時と○時の間で、針が□度になる時刻</h2>
+<div class="card">
+<div class="g"><span>何時と次の時の間？<small>例：4 なら 4時〜5時の間</small></span><input id="h2" value="4" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>2本の針の角度</span><select id="ap"><option value="0">重なる（0度）</option><option value="180">一直線・反対向き（180度）</option><option value="90">直角（90度）</option><option value="x">角度を入力</option></select></div>
+<div class="g hide" id="arow" style="margin-top:8px"><span>角度（0〜180度）</span><input id="a" value="60" inputmode="decimal"></div>
+<div class="big"><small>その時刻</small><b id="o2">-</b></div>
+<div class="steps" id="x2"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>長針と短針は1分に何度進む？</dt><dd>長針は60分で360度なので1分に6度、短針は12時間（720分）で360度なので1分に0.5度です。長針は短針より1分に5.5度ずつ多く進みます。</dd><dt>○時○分の角度の求め方は？</dt><dd>12時の方向から右回りに、短針は 30×時＋0.5×分 度、長針は 6×分 度の位置にあります。その差が角度で、180度をこえたら360度から引きます。</dd><dt>重なる時刻の求め方は？</dt><dd>○時ちょうどに長針は短針より 30×○ 度後ろです。この差を1分に5.5度ずつ縮めるので、30×○÷5.5＝○×60/11 分後に重なります。一直線ならあと180度、直角ならあと90度ずれた所を同じように数えます。</dd><dt>答えが「16 4/11分」のような分数になるのはなぜ？</dt><dd>5.5（＝11/2）で割るので、分母が11の分数になります。秒になおすと 4/11分＝約21.8秒です。</dd><dt>1日に何回重なる？</dt><dd>12時間で11回（11時台は12時ちょうどで重なるので数えない）、1日で22回です。一直線も1日22回、直角は1日44回です。</dd></dl>
+<p class="note">計算はこのページの中だけで行います。時計は秒針を考えず、針はなめらかに動くものとして計算しています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/tsurukame/?utm_source=tokeizan&amp;utm_medium=site&amp;utm_campaign=tsurukame">つるかめ算・和差算・年齢算・過不足算</a><a href="https://mirai-type-lab.github.io/tabibito/?utm_source=tokeizan&amp;utm_medium=site&amp;utm_campaign=tabibito">旅人算・通過算・流水算</a><a href="https://mirai-type-lab.github.io/shigoto/?utm_source=tokeizan&amp;utm_medium=site&amp;utm_campaign=shigoto">仕事算・ニュートン算・植木算</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=tokeizan&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/,/g,'').trim();if(s===''||!/^[0-9.]+$/.test(s))return NaN;return Number(s)}
+function f(x,d){if(Math.abs(x)<1e-9)x=0;return x.toLocaleString('ja-JP',{minimumFractionDigits:0,maximumFractionDigits:d==null?3:d})}
+function isI(x){return Math.abs(x-Math.round(x))<1e-9}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','tokeizan_calc')}catch(e){}}}
+function no(o,x,t){$(o).textContent='-';$(x).textContent=t||''}
+function gcd(a,b){while(b){var t=a%b;a=b;b=t}return a}
+function frac(x){/* x 分 → 「a b/11分」と秒 */
+ var n=Math.round(x*11);if(Math.abs(x*11-n)<1e-7){var w=Math.floor(n/11),r=n-w*11;if(r===0)return f(w)+'分';var g=gcd(r,11);return (w?w+' ':'')+(r/g)+'/'+(11/g)+'分'}
+ return f(x,3)+'分'}
+function hms(H,x){var tot=x*60,mm=Math.floor(tot/60+1e-9),ss=tot-mm*60;if(ss<0)ss=0;return H+'時'+mm+'分'+f(ss,1)+'秒'}
+function one(){var h=num($('h').value),m=num($('m').value);
+ if(!(h>=0&&h<24&&m>=0&&m<60)){no('o1','x1','時は0〜23、分は0〜60未満で入れてください。');return}
+ var H=h%12,S=30*H+0.5*m,L=6*m,d=Math.abs(S-L),s=d>180?360-d:d;
+ var t='短針：30×'+f(H)+'＋0.5×'+f(m)+'＝'+f(S,3)+'度'+(h>=12?'（'+f(h)+'時は'+f(H)+'時と同じ位置）':'')+'<br>長針：6×'+f(m)+'＝'+f(L,3)+'度<br>差：|'+f(S,3)+'−'+f(L,3)+'|＝'+f(d,3)+'度'+(d>180?'<br>180度より大きいので 360−'+f(d,3)+'＝'+f(s,3)+'度':'')+'<br>反対側（大きい方）の角度は '+f(360-s,3)+'度';
+ $('o1').textContent=f(s,3)+'度';$('x1').innerHTML=t;ev()}
+function two(){var h=num($('h2').value),A=$('ap').value==='x'?num($('a').value):Number($('ap').value);
+ $('arow').className=$('ap').value==='x'?'g':'g hide';
+ if(!(h>=0&&h<24&&isI(h))){no('o2','x2','時は0〜23の整数で入れてください。');return}
+ if(!(A>=0&&A<=180)){no('o2','x2','角度は0〜180度で入れてください。');return}
+ var H=h%12,g=30*H,c=[],seen={};
+ var cand=[[g-A,'長針が短針の '+f(A)+'度手前まで追いつく'],[g+A,'長針が短針を追いこして '+f(A)+'度先へ出る'],[g-A+360,'（360度回って）長針が短針の '+f(A)+'度手前'],[g+A-360,'長針が短針を追いこして '+f(A)+'度先へ出る']];
+ cand.forEach(function(p){var D=p[0];if(D<-1e-9)return;var x=D/5.5;if(x>=60-1e-9)return;var k=Math.round(x*1e6);if(seen[k])return;seen[k]=1;c.push([x,D,p[1]])});
+ c.sort(function(a,b){return a[0]-b[0]});
+ var t=f(h)+'時ちょうど：短針は '+f(g)+'度、長針は 0度 → 長針は '+f(g)+'度後ろ<br>長針は1分に 6−0.5＝5.5度ずつ短針に近づく（追いこす）';
+ if(!c.length){$('o2').textContent='この間にはない';$('x2').innerHTML=t+'<br>'+f(h)+'時〜'+f(h+1)+'時の間には、'+f(A)+'度になる時刻はありません（次の時間帯をためしてください）。';ev();return}
+ var out=[];c.forEach(function(p){var x=p[0];out.push(f(h)+'時'+frac(x));t+='<br>・'+p[2]+'：あと '+f(p[1],3)+'度 → '+f(p[1],3)+'÷5.5＝'+frac(x)+'（'+hms(f(h),x)+'）'});
+ if(A===0||A===180)t+=''; 
+ $('o2').textContent=out.join('、');$('x2').innerHTML=t;ev()}
+var K=['h','m','h2','ap','a'];
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<20)$(k).value=v})}catch(e){}
+function all(){one();two()}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s).then(function(){$('cp').textContent='コピーしました'},function(){prompt('URL',s)})}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
