@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行列の計算｜和・積・行列式・逆行列・n乗・固有値・連立方程式を途中式つきで</title>
+<meta name="description" content="行列 A・B を入れると、和・差・実数倍・積 AB と BA、転置、行列式（2×2 は ad−bc、3×3 はサラスの方法）、逆行列（掃き出し法）、n 乗（ケーリー・ハミルトン）、2×2 の固有値・固有ベクトル、連立方程式の解（解なし・無数の解も）を分数のまま途中式つきで求めます。4行4列まで。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/gyoretsu/">
+<meta property="og:title" content="行列の計算（行列式・逆行列・固有値・連立方程式、途中式つき）">
+<meta property="og:description" content="積・行列式・逆行列（掃き出し法）・n乗・固有値まで、分数のまま。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/gyoretsu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "行列の計算", "url": "https://mirai-type-lab.github.io/gyoretsu/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "行列のかけ算 AB の求め方は？", "acceptedAnswer": {"@type": "Answer", "text": "AB の (i, j) 成分は、A の第 i 行と B の第 j 列の成分を順にかけて足したものです。A の列数と B の行数が同じときだけ計算でき、ふつう AB と BA は等しくありません。"}}, {"@type": "Question", "name": "2×2 行列の行列式と逆行列は？", "acceptedAnswer": {"@type": "Answer", "text": "A＝[a b ; c d] の行列式は det A＝ad−bc。det A≠0 のとき逆行列は A⁻¹＝(1/(ad−bc))[d −b ; −c a]。det A＝0 なら逆行列はありません。"}}, {"@type": "Question", "name": "3×3 行列の行列式は？", "acceptedAnswer": {"@type": "Answer", "text": "サラスの方法で a₁₁a₂₂a₃₃＋a₁₂a₂₃a₃₁＋a₁₃a₂₁a₃₂−a₁₃a₂₂a₃₁−a₁₁a₂₃a₃₂−a₁₂a₂₁a₃₃ を計算します。4×4 以上は掃き出して三角行列にし、対角成分の積を求めます。"}}, {"@type": "Question", "name": "掃き出し法とは？", "acceptedAnswer": {"@type": "Answer", "text": "「行を入れかえる」「ある行を0でない数倍する」「ある行に別の行の何倍かを足す」の3つの操作で行列を簡単な形にする方法です。[A | E] を [E | A⁻¹] にすると逆行列、[A | b] を掃き出すと連立方程式の解が求まります。"}}, {"@type": "Question", "name": "固有値の求め方は？", "acceptedAnswer": {"@type": "Answer", "text": "det(A−λE)＝0（固有方程式）を解きます。2×2 なら λ²−(a＋d)λ＋(ad−bc)＝0 です。A＝[2 1 ; 1 2] なら λ＝1, 3。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;background:#fff;border:1px solid #e3e7ef;border-radius:8px;margin-top:8px;display:block}
+.nl{width:100%;height:auto;display:block;margin-top:8px}
+.g.one{grid-template-columns:1fr}
+.g.one select{width:64px;flex:none}
+table.z{border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.z th,table.z td{border:1px solid #e3e7ef;padding:4px 8px;text-align:center}
+table.z td.ar{font-size:18px}
+.g.wide{grid-template-columns:1fr}
+.m{border-collapse:separate;border-spacing:0;border-left:2px solid #444;border-right:2px solid #444;border-radius:6px;font-variant-numeric:tabular-nums;font-size:14px}
+.m td{padding:2px 8px;text-align:right;white-space:nowrap}
+.m td.bl{border-left:1px dashed #888}
+.mx{display:inline-flex;align-items:center;gap:6px;margin:6px 12px 6px 0;max-width:100%;overflow-x:auto}
+.mx span{font-size:14px;white-space:nowrap}
+.mrow{display:flex;flex-wrap:wrap;align-items:center}
+textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,monospace;width:100%;min-width:0;resize:vertical}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>行列の計算</h1>
+<p class="sub">和・積・行列式・逆行列・n乗・固有値・連立方程式を分数のまま途中式つきで</p>
+<div class="card">
+<div class="ab"><label>行列 A<textarea id="a" rows="4" spellcheck="false">2 1
+5 3</textarea></label><label>行列 B（なくても可）<textarea id="b" rows="4" spellcheck="false">1 2
+3 4</textarea></label></div>
+<p class="note">1行ずつ改行し、数は空白かカンマで区切ります。整数・分数（3/4）・小数が使えます。4行4列まで。</p>
+<div class="g"><span>実数倍 k<small>kA を出します</small></span><input id="k" inputmode="text" value="3"><span>例を入れる</span><select id="ex"><option value="">えらぶ</option><option value="2">2×2</option><option value="3">3×3</option><option value="4">4×4</option><option value="n">逆行列なし（解は無数）</option></select></div>
+<button class="c" id="go">計算する</button> <button class="c" id="cp" style="background:#555">この条件のURLをコピー</button>
+<div class="warn" id="w"></div>
+</div>
+<h2>1. 和・差・実数倍・積・転置</h2>
+<div class="card scroll" id="r1"></div>
+<h2>2. A の行列式・逆行列</h2>
+<div class="card scroll"><div id="r2"></div><div class="steps" id="s2"></div></div>
+<h2>3. A の n 乗</h2>
+<div class="card scroll"><div class="g"><span>n（−10〜30 の整数）<small>マイナスは逆行列の累乗</small></span><input id="n" inputmode="text" value="3"></div><button class="c" id="go3">計算する</button><div class="warn" id="nw"></div><div id="r3"></div></div>
+<h2>4. 固有値・固有ベクトル（2×2）</h2>
+<div class="card scroll" id="r4"></div>
+<h2>5. 連立方程式 Ax＝b</h2>
+<div class="card scroll"><div class="g"><span>右辺 b<small>A の行数と同じ個数をカンマ区切りで</small></span><input id="v" inputmode="text" value="5 13"></div><button class="c" id="go5">計算する</button><div class="warn" id="vw"></div><div id="r5"></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>行列のかけ算 AB の求め方は？</dt><dd>AB の (i, j) 成分は、A の第 i 行と B の第 j 列の成分を順にかけて足したものです。A の列数と B の行数が同じときだけ計算でき、ふつう AB と BA は等しくありません。</dd><dt>2×2 行列の行列式と逆行列は？</dt><dd>A＝[a b ; c d] の行列式は det A＝ad−bc。det A≠0 のとき逆行列は A⁻¹＝(1/(ad−bc))[d −b ; −c a]。det A＝0 なら逆行列はありません。</dd><dt>3×3 行列の行列式は？</dt><dd>サラスの方法で a₁₁a₂₂a₃₃＋a₁₂a₂₃a₃₁＋a₁₃a₂₁a₃₂−a₁₃a₂₂a₃₁−a₁₁a₂₃a₃₂−a₁₂a₂₁a₃₃ を計算します。4×4 以上は掃き出して三角行列にし、対角成分の積を求めます。</dd><dt>掃き出し法とは？</dt><dd>「行を入れかえる」「ある行を0でない数倍する」「ある行に別の行の何倍かを足す」の3つの操作で行列を簡単な形にする方法です。[A | E] を [E | A⁻¹] にすると逆行列、[A | b] を掃き出すと連立方程式の解が求まります。</dd><dt>固有値の求め方は？</dt><dd>det(A−λE)＝0（固有方程式）を解きます。2×2 なら λ²−(a＋d)λ＋(ad−bc)＝0 です。A＝[2 1 ; 1 2] なら λ＝1, 3。</dd></dl>
+<p class="note">成分は分数のまま正確に計算しています（小数は分数になおして計算）。固有値がルートの形になるときは近似値（≒）もそえています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=gyoretsu&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式</a><a href="https://mirai-type-lab.github.io/bekutoru/?utm_source=gyoretsu&amp;utm_medium=site&amp;utm_campaign=bekutoru">ベクトル（内積・なす角）</a><a href="https://mirai-type-lab.github.io/fukusosu/?utm_source=gyoretsu&amp;utm_medium=site&amp;utm_campaign=fukusosu">複素数</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=gyoretsu&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a><a href="https://mirai-type-lab.github.io/bibun/?utm_source=gyoretsu&amp;utm_medium=site&amp;utm_campaign=bibun">微分・積分</a><a href="https://mirai-type-lab.github.io/sankakuhi/?utm_source=gyoretsu&amp;utm_medium=site&amp;utm_campaign=sankakuhi">三角比（sin・cos・tan）</a><a href="https://mirai-type-lab.github.io/nijikansu/?utm_source=gyoretsu&amp;utm_medium=site&amp;utm_campaign=nijikansu">2次関数</a><a href="https://mirai-type-lab.github.io/baai/?utm_source=gyoretsu&amp;utm_medium=site&amp;utm_campaign=baai">順列・組み合わせ</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="calc.js"></script>
+</body>
+</html>
