@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三角関数の加法定理・2倍角・半角・合成の計算｜sin75°など正確な値を途中式つきで</title>
+<meta name="description" content="三角関数の加法定理で sin(α±β)・cos(α±β)・tan(α±β) を√のまま、sinα（またはcosα）と象限から2倍角・半角の値を、a sinθ＋b cosθ の合成と範囲つきの最大値・最小値を途中式つきで計算します。数学II。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/sankansu/">
+<meta property="og:title" content="三角関数の加法定理・2倍角・半角・合成の計算（途中式つき）">
+<meta property="og:description" content="加法定理・2倍角・半角・合成と最大最小を√のまま途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/sankansu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "三角関数の加法定理・2倍角・半角・合成の計算", "url": "https://mirai-type-lab.github.io/sankansu/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "三角関数の加法定理とは？", "acceptedAnswer": {"@type": "Answer", "text": "sin(α＋β)＝sinαcosβ＋cosαsinβ、cos(α＋β)＝cosαcosβ−sinαsinβ、tan(α＋β)＝(tanα＋tanβ)/(1−tanαtanβ) の3つの式です。α−β のときは β を −β にかえて、符号が入れかわります。"}}, {"@type": "Question", "name": "sin75° の値は？", "acceptedAnswer": {"@type": "Answer", "text": "sin75°＝sin(45°＋30°)＝sin45°cos30°＋cos45°sin30°＝(√2/2)(√3/2)＋(√2/2)(1/2)＝(√6＋√2)/4 ≈ 0.9659 です。"}}, {"@type": "Question", "name": "2倍角の公式は？", "acceptedAnswer": {"@type": "Answer", "text": "sin2α＝2sinαcosα、cos2α＝cos²α−sin²α＝1−2sin²α＝2cos²α−1、tan2α＝2tanα/(1−tan²α) です。"}}, {"@type": "Question", "name": "半角の公式は？", "acceptedAnswer": {"@type": "Answer", "text": "sin²(α/2)＝(1−cosα)/2、cos²(α/2)＝(1＋cosα)/2、tan²(α/2)＝(1−cosα)/(1＋cosα) です。符号は α/2 がどの象限にあるかで決めます。"}}, {"@type": "Question", "name": "三角関数の合成とは？", "acceptedAnswer": {"@type": "Answer", "text": "a sinθ＋b cosθ を r sin(θ＋α) の形にすることです。r＝√(a²＋b²)、cosα＝a/r、sinα＝b/r。たとえば √3 sinθ＋cosθ＝2 sin(θ＋30°) です。"}}, {"@type": "Question", "name": "√3 sinθ＋cosθ の最大値・最小値は？", "acceptedAnswer": {"@type": "Answer", "text": "合成すると 2 sin(θ＋30°) なので、θ に範囲がなければ最大値 2（θ＝60°）、最小値 −2（θ＝240°）です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;background:#fff;border:1px solid #e3e7ef;border-radius:8px;margin-top:8px;display:block}
+.nl{width:100%;height:auto;display:block;margin-top:8px}
+.g.one{grid-template-columns:1fr}
+.g.one select{width:64px;flex:none}
+table.z{border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.z th,table.z td{border:1px solid #e3e7ef;padding:4px 8px;text-align:center}
+table.z td.ar{font-size:18px}
+.g.wide{grid-template-columns:1fr}
+.m{border-collapse:separate;border-spacing:0;border-left:2px solid #444;border-right:2px solid #444;border-radius:6px;font-variant-numeric:tabular-nums;font-size:14px}
+.m td{padding:2px 8px;text-align:right;white-space:nowrap}
+.m td.bl{border-left:1px dashed #888}
+.mx{display:inline-flex;align-items:center;gap:6px;margin:6px 12px 6px 0;max-width:100%;overflow-x:auto}
+.mx span{font-size:14px;white-space:nowrap}
+.mrow{display:flex;flex-wrap:wrap;align-items:center}
+textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,monospace;width:100%;min-width:0;resize:vertical}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+
+svg.bx{width:100%;height:auto;display:block;margin-top:8px;background:#fff;border:1px solid #e3e7ef;border-radius:8px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>三角関数の加法定理・2倍角・半角・合成</h1>
+<p class="sub">sin・cos・tan の加法定理、2倍角・半角の公式、三角関数の合成と最大最小を、√のまま途中式つきで</p>
+<p class="note">角度は度（°）で入力します。15° の倍数なら √ を使った正確な値も出します。√3 は「√3」「r3」「2√3」のように入力できます。</p>
+<h2>1. 加法定理（sin・cos・tan の α±β）</h2>
+<div class="card"><div class="g"><span>α（度）</span><input id="aa" data-n="α" inputmode="numeric" value="45"><span>β（度）</span><input id="ab" data-n="β" inputmode="numeric" value="30"></div>
+<button class="c" id="go1">計算する</button> <button class="c" id="cp" style="background:#555">この条件のURLをコピー</button><div class="warn" id="w1"></div><div id="r1"></div></div>
+<h2>2. 2倍角・半角（sinα または cosα と象限から）</h2>
+<div class="card"><div class="g"><span>わかっている値</span><select id="dk"><option value="s">sin α</option><option value="c">cos α</option></select><span>その値（分数可）<small>例 3/5、-1/3</small></span><input id="dv" data-n="値" inputmode="text" value="3/5"><span>α の象限<small>0°〜360° の中で</small></span><select id="dq"><option value="1">第1象限（0°〜90°）</option><option value="2" selected>第2象限（90°〜180°）</option><option value="3">第3象限（180°〜270°）</option><option value="4">第4象限（270°〜360°）</option></select></div>
+<button class="c" id="go2">計算する</button><div class="warn" id="w2"></div><div id="r2"></div></div>
+<h2>3. 三角関数の合成と最大値・最小値</h2>
+<div class="card"><p class="note" style="margin-top:0">a sinθ ＋ b cosθ ＝ r sin(θ＋α) にします。θ の範囲を入れると、その範囲での最大・最小も出します（空欄なら範囲なし）。</p><div class="g"><span>sinθ の係数 a</span><input id="ca" data-n="a" inputmode="text" value="√3"><span>cosθ の係数 b</span><input id="cb" data-n="b" inputmode="text" value="1"><span>θ の範囲の始め（度）</span><input id="c1" data-n="始め" inputmode="numeric" value="0"><span>θ の範囲の終わり（度）</span><input id="c2" data-n="終わり" inputmode="numeric" value="180"></div>
+<button class="c" id="go3">計算する</button><div class="warn" id="w3"></div><div id="r3"></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>三角関数の加法定理とは？</dt><dd>sin(α＋β)＝sinαcosβ＋cosαsinβ、cos(α＋β)＝cosαcosβ−sinαsinβ、tan(α＋β)＝(tanα＋tanβ)/(1−tanαtanβ) の3つの式です。α−β のときは β を −β にかえて、符号が入れかわります。</dd><dt>sin75° の値は？</dt><dd>sin75°＝sin(45°＋30°)＝sin45°cos30°＋cos45°sin30°＝(√2/2)(√3/2)＋(√2/2)(1/2)＝(√6＋√2)/4 ≈ 0.9659 です。</dd><dt>2倍角の公式は？</dt><dd>sin2α＝2sinαcosα、cos2α＝cos²α−sin²α＝1−2sin²α＝2cos²α−1、tan2α＝2tanα/(1−tan²α) です。</dd><dt>半角の公式は？</dt><dd>sin²(α/2)＝(1−cosα)/2、cos²(α/2)＝(1＋cosα)/2、tan²(α/2)＝(1−cosα)/(1＋cosα) です。符号は α/2 がどの象限にあるかで決めます。</dd><dt>三角関数の合成とは？</dt><dd>a sinθ＋b cosθ を r sin(θ＋α) の形にすることです。r＝√(a²＋b²)、cosα＝a/r、sinα＝b/r。たとえば √3 sinθ＋cosθ＝2 sin(θ＋30°) です。</dd><dt>√3 sinθ＋cosθ の最大値・最小値は？</dt><dd>合成すると 2 sin(θ＋30°) なので、θ に範囲がなければ最大値 2（θ＝60°）、最小値 −2（θ＝240°）です。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/sankakuhi/?utm_source=sankansu&amp;utm_medium=site&amp;utm_campaign=sankakuhi">三角比</a><a href="https://mirai-type-lab.github.io/sankaku/?utm_source=sankansu&amp;utm_medium=site&amp;utm_campaign=sankaku">三角形の計算</a><a href="https://mirai-type-lab.github.io/seishiki/?utm_source=sankansu&amp;utm_medium=site&amp;utm_campaign=seishiki">整式の割り算・因数定理</a><a href="https://mirai-type-lab.github.io/bibun/?utm_source=sankansu&amp;utm_medium=site&amp;utm_campaign=bibun">微分・積分</a><a href="https://mirai-type-lab.github.io/taisu/?utm_source=sankansu&amp;utm_medium=site&amp;utm_campaign=taisu">対数・指数</a><a href="https://mirai-type-lab.github.io/fukusosu/?utm_source=sankansu&amp;utm_medium=site&amp;utm_campaign=fukusosu">複素数</a><a href="https://mirai-type-lab.github.io/bekutoru/?utm_source=sankansu&amp;utm_medium=site&amp;utm_campaign=bekutoru">ベクトル</a><a href="https://mirai-type-lab.github.io/zahyou/?utm_source=sankansu&amp;utm_medium=site&amp;utm_campaign=zahyou">図形と方程式</a><a href="https://mirai-type-lab.github.io/nikou/?utm_source=sankansu&amp;utm_medium=site&amp;utm_campaign=nikou">二項定理</a><a href="https://mirai-type-lab.github.io/heihokon/?utm_source=sankansu&amp;utm_medium=site&amp;utm_campaign=heihokon">平方根</a></p>
+<p class="note">正確な値は 15° の倍数の角について出します。それ以外の角は小数（4けた）で出します。</p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="calc.js"></script>
+</body>
+</html>
