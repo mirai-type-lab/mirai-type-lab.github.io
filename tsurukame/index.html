@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>つるかめ算・和差算・年齢算・過不足算の計算｜途中式つきで答え合わせ</title>
+<meta name="description" content="つるかめ算（頭の数と足の数→つる・かめの数、1つあたりの数は自由に変えられる）、和差算（和と差→大きい数・小さい数）、年齢算（何年後・何年前に何倍になる）、過不足算（配ると余る・足りない→人数と個数）を途中式つきで計算。中学受験・中学数学の答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tsurukame/">
+<meta property="og:title" content="つるかめ算・和差算・年齢算・過不足算の計算（途中式つき）">
+<meta property="og:description" content="つる・かめの数、2つの数、何年後に何倍、配る人数を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tsurukame/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"つるかめ算・和差算・年齢算・過不足算の計算","url":"https://mirai-type-lab.github.io/tsurukame/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"つるかめ算の解き方は？","acceptedAnswer":{"@type":"Answer","text":"全部つるだったとして足の数を出し、本当の足の数との差を、かめとつるの足の数の差（4−2＝2）で割るとかめの数が出ます。"}},{"@type":"Question","name":"和差算の公式は？","acceptedAnswer":{"@type":"Answer","text":"大きい数＝（和＋差）÷2、小さい数＝（和−差）÷2 です。"}},{"@type":"Question","name":"年齢算で何年後に何倍になる？","acceptedAnswer":{"@type":"Answer","text":"年齢の差は何年たっても変わりません。子の年齢が 差÷（倍−1）になる時が答えで、そこまでの年数を数えます。"}},{"@type":"Question","name":"過不足算の公式は？","acceptedAnswer":{"@type":"Answer","text":"人数＝（2つの配り方の全体の差）÷（1人あたりの差）。余りと不足のときは足し、余りどうし・不足どうしのときは引きます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>つるかめ算・和差算・年齢算・過不足算</h1>
+<p class="sub">中学受験・中学数学の「特殊算」を途中式つきで</p>
+<h2>1. つるかめ算</h2>
+<div class="card">
+<div class="g"><span>頭の数（全部で何匹・何個）</span><input id="n" value="10" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>足の数の合計<small>代金の合計なども可</small></span><input id="l" value="28" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>つる1羽の足（少ない方）<small>50円玉・1本80円など</small></span><input id="a" value="2" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>かめ1匹の足（多い方）</span><input id="b" value="4" inputmode="decimal"></div>
+<div class="big"><small>答え</small><b id="o1">-</b></div>
+<div class="steps" id="x1"></div>
+</div>
+<h2>2. 和差算（2つの数）</h2>
+<div class="card">
+<div class="g"><span>2つの数の和</span><input id="s" value="50" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>2つの数の差</span><input id="d" value="12" inputmode="decimal"></div>
+<div class="big"><small>大きい数・小さい数</small><b id="o2">-</b></div>
+<div class="steps" id="x2"></div>
+</div>
+<h2>3. 年齢算（何年後に何倍？）</h2>
+<div class="card">
+<div class="g"><span>親（大きい方）の今の年齢</span><input id="p" value="40" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>子（小さい方）の今の年齢</span><input id="c" value="10" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>親が子の何倍になる時？</span><input id="k" value="3" inputmode="decimal"></div>
+<div class="big"><small>その時は</small><b id="o3">-</b></div>
+<div class="steps" id="x3"></div>
+</div>
+<h2>4. 過不足算（配ると余る・足りない）</h2>
+<div class="card">
+<div class="g"><span>① 1人に何個ずつ</span><input id="e1" value="3" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>① で</span><div style="display:flex;gap:6px"><input id="q1" value="8" inputmode="decimal"><select id="r1"><option value="1">個余る</option><option value="-1">個足りない</option></select></div></div>
+<div class="g" style="margin-top:8px"><span>② 1人に何個ずつ</span><input id="e2" value="5" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>② で</span><div style="display:flex;gap:6px"><input id="q2" value="4" inputmode="decimal"><select id="r2"><option value="1">個余る</option><option value="-1" selected>個足りない</option></select></div></div>
+<div class="big"><small>人数と個数</small><b id="o4">-</b></div>
+<div class="steps" id="x4"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>つるかめ算の解き方は？</dt><dd>全部つるだったとして足の数を出し、本当の足の数との差を、かめとつるの足の数の差（4−2＝2）で割るとかめの数が出ます。残りがつるです。</dd><dt>和差算の公式は？</dt><dd>大きい数＝（和＋差）÷2、小さい数＝（和−差）÷2 です。</dd><dt>年齢算で何年後に何倍になる？</dt><dd>年齢の差は何年たっても変わりません。差を「倍−1」で割ると、その時の子の年齢になります。今の子の年齢との差が答えの年数です（マイナスなら何年前）。</dd><dt>過不足算の公式は？</dt><dd>人数＝（全体の差）÷（1人あたりの差）。「余る」と「足りない」なら2つの数を足し、「余る」どうし・「足りない」どうしなら引きます。</dd><dt>答えが小数やマイナスになったら？</dt><dd>問題の数字が合っていない（ありえない組み合わせ）ことが多いです。このページでは、そのときは理由を表示します。</dd></dl>
+<p class="note">計算はこのページの中だけで行います。つるかめ算は「1本80円と120円のペンを合わせて10本で1,040円」のような代金の問題にもそのまま使えます。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/shigoto/?utm_source=tsurukame&amp;utm_medium=site&amp;utm_campaign=shigoto">仕事算・ニュートン算・植木算</a><a href="https://mirai-type-lab.github.io/tabibito/?utm_source=tsurukame&amp;utm_medium=site&amp;utm_campaign=tabibito">旅人算・通過算・流水算</a><a href="https://mirai-type-lab.github.io/noudo/?utm_source=tsurukame&amp;utm_medium=site&amp;utm_campaign=noudo">食塩水の濃度</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=tsurukame&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/,/g,'').trim();if(s===''||!/^[0-9.]+$/.test(s))return NaN;return Number(s)}
+function f(x,d){if(Math.abs(x)<1e-9)x=0;return x.toLocaleString('ja-JP',{minimumFractionDigits:0,maximumFractionDigits:d==null?3:d})}
+function isI(x){return Math.abs(x-Math.round(x))<1e-9}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','tsurukame_calc')}catch(e){}}}
+function no(o,x,t){$(o).textContent='-';$(x).textContent=t||''}
+function one(){var n=num($('n').value),l=num($('l').value),a=num($('a').value),b=num($('b').value);
+ if(!(n>0&&l>=0&&a>=0&&b>0)){no('o1','x1');return}
+ if(!(b>a)){no('o1','x1','かめ（多い方）の数は、つる（少ない方）より大きくしてください。');return}
+ var all=n*a,df=l-all,k=df/(b-a),t=n-k;
+ var h='全部つるだとすると '+f(n)+'×'+f(a)+'＝'+f(all)+'<br>本当との差＝'+f(l)+'−'+f(all)+'＝'+f(df)+'<br>1匹かめにかえると増える数＝'+f(b)+'−'+f(a)+'＝'+f(b-a)+'<br>かめ＝'+f(df)+'÷'+f(b-a)+'＝'+f(k,4)+'、つる＝'+f(n)+'−'+f(k,4)+'＝'+f(t,4)+'<br>たしかめ：'+f(a)+'×'+f(t,4)+'＋'+f(b)+'×'+f(k,4)+'＝'+f(a*t+b*k,4);
+ if(k<-1e-9||t<-1e-9){$('o1').textContent='ありえない';$('x1').innerHTML=h+'<br><span class="warn">足の合計が '+f(n*a)+'〜'+f(n*b)+' の外なので、この組み合わせはできません。</span>';ev();return}
+ var w=(isI(k)&&isI(t))?'':'<br><span class="warn">整数になりません。問題の数字を確かめてください。</span>';
+ $('o1').textContent='つる '+f(t,3)+'・かめ '+f(k,3);$('x1').innerHTML=h+w;ev()}
+function two(){var s=num($('s').value),d=num($('d').value);if(!(s>=0&&d>=0)){no('o2','x2');return}
+ if(d>s){no('o2','x2','差が和より大きいと、小さい数がマイナスになります。');return}
+ var B=(s+d)/2,S=(s-d)/2;$('o2').textContent=f(B,4)+' と '+f(S,4);
+ $('x2').innerHTML='大きい数＝（'+f(s)+'＋'+f(d)+'）÷2＝'+f(B,4)+'<br>小さい数＝（'+f(s)+'−'+f(d)+'）÷2＝'+f(S,4)+'<br>たしかめ：'+f(B,4)+'＋'+f(S,4)+'＝'+f(B+S,4)+'、'+f(B,4)+'−'+f(S,4)+'＝'+f(B-S,4);ev()}
+function three(){var p=num($('p').value),c=num($('c').value),k=num($('k').value);
+ if(!(p>=0&&c>=0&&k>0)){no('o3','x3');return}
+ if(!(k>1)){no('o3','x3','「何倍」は1より大きくしてください。');return}
+ if(!(p>c)){no('o3','x3','親の年齢は子より大きくしてください。');return}
+ var g=p-c,cc=g/(k-1),x=cc-c;
+ var h='年齢の差はずっと '+f(p)+'−'+f(c)+'＝'+f(g)+'才<br>親が子の '+f(k)+'倍の時、差は子の（'+f(k)+'−1）倍<br>その時の子＝'+f(g)+'÷'+f(k-1)+'＝'+f(cc,4)+'才、親＝'+f(cc*k,4)+'才<br>'+f(cc,4)+'−'+f(c)+'＝'+f(x,4);
+ if(cc<-1e-9){$('o3').textContent='ありえない';$('x3').innerHTML=h;ev();return}
+ var r=Math.abs(x)<1e-9?'今':(x>0?f(x,4)+'年後':f(-x,4)+'年前');
+ $('o3').textContent=r;$('x3').innerHTML=h+'<br>→ '+r+'（子 '+f(cc,4)+'才・親 '+f(cc*k,4)+'才）'+(isI(x)?'':'<br><span class="warn">整数になりません。問題の数字を確かめてください。</span>');ev()}
+function four(){var e1=num($('e1').value),e2=num($('e2').value),q1=num($('q1').value),q2=num($('q2').value),r1=+$('r1').value,r2=+$('r2').value;
+ if(!(e1>=0&&e2>=0&&q1>=0&&q2>=0)){no('o4','x4');return}
+ if(Math.abs(e1-e2)<1e-9){no('o4','x4','①と②の「1人に何個ずつ」は、ちがう数にしてください。');return}
+ var s1=r1*q1,s2=r2*q2,lo=e1<e2?1:2;var eL=lo==1?e1:e2,eH=lo==1?e2:e1,sL=lo==1?s1:s2,sH=lo==1?s2:s1;
+ var dn=sL-sH,de=eH-eL,n=dn/de,tot=eL*n+sL;
+ function w(s){return s>=0?f(s)+'個余る':f(-s)+'個足りない'}
+ var how=(sL>=0&&sH<0)?'余りと不足なので足す：'+f(Math.abs(sL))+'＋'+f(Math.abs(sH))+'＝'+f(dn):(sL>=0&&sH>=0?'余りどうしなので引く：'+f(sL)+'−'+f(sH)+'＝'+f(dn):(sL<0&&sH<0?'不足どうしなので引く：'+f(-sH)+'−'+f(-sL)+'＝'+f(dn):'差＝'+f(dn)));
+ var h=f(eL)+'個ずつだと '+w(sL)+'、'+f(eH)+'個ずつだと '+w(sH)+'<br>全体の差：'+how+'<br>1人あたりの差＝'+f(eH)+'−'+f(eL)+'＝'+f(de)+'<br>人数＝'+f(dn)+'÷'+f(de)+'＝'+f(n,4)+'人<br>個数＝'+f(eL)+'×'+f(n,4)+(sL>=0?'＋':'−')+f(Math.abs(sL))+'＝'+f(tot,4)+'個';
+ if(!(n>1e-9)||tot<-1e-9){$('o4').textContent='ありえない';$('x4').innerHTML=h+'<br><span class="warn">多く配る方が「余る」が多いなど、この組み合わせはできません。</span>';ev();return}
+ $('o4').textContent=f(n,4)+'人・'+f(tot,4)+'個';$('x4').innerHTML=h+(isI(n)&&isI(tot)?'':'<br><span class="warn">整数になりません。問題の数字を確かめてください。</span>');ev()}
+var K=['n','l','a','b','s','d','p','c','k','e1','q1','r1','e2','q2','r2'];
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<20)$(k).value=v})}catch(e){}
+function all(){one();two();three();four()}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s).then(function(){$('cp').textContent='コピーしました'},function(){prompt('URL',s)})}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
