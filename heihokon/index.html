@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平方根（ルート）の計算｜√を簡単に・かけ算わり算・分母の有理化を途中式つきで</title>
+<meta name="description" content="√72＝6√2 のように√を簡単にする計算、素因数分解、近似値・整数部分と小数部分、√のかけ算・わり算・たし算、分母の有理化（1/(√3＋1) など）を途中式つきで計算。中学数学の答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/heihokon/">
+<meta property="og:title" content="平方根（ルート）の計算（√を簡単に・有理化、途中式つき）">
+<meta property="og:description" content="√を簡単に、√のかけ算・わり算、分母の有理化を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/heihokon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "平方根（ルート）の計算", "url": "https://mirai-type-lab.github.io/heihokon/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "√ を簡単にするには？", "acceptedAnswer": {"@type": "Answer", "text": "中の数を素因数分解し、2回かけた形（同じ数のペア）を √ の外に出します。例：√72＝√(2³×3²)＝√(6²×2)＝6√2。"}}, {"@type": "Question", "name": "分母の有理化とは？", "acceptedAnswer": {"@type": "Answer", "text": "分母に √ がある分数を、分子と分母に同じ数をかけて分母を √ のない形にすることです。1/√3 は分子分母に √3 をかけて √3/3、1/(√3＋1) は (√3−1) をかけて (√3−1)/2 になります。"}}, {"@type": "Question", "name": "√a×√b の計算は？", "acceptedAnswer": {"@type": "Answer", "text": "√a×√b＝√(a×b) です。√6×√15＝√90＝3√10 のように、かけたあと簡単にします。先に √ を簡単にしてからかけても同じ答えです。"}}, {"@type": "Question", "name": "√a＋√b は √(a＋b) になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "なりません。たし算・ひき算ができるのは中の数が同じもの（同類項）だけで、2√3＋5√3＝7√3 です。√2＋√3 はこれ以上まとめられません。"}}, {"@type": "Question", "name": "√n を整数にするには何をかければよい？", "acceptedAnswer": {"@type": "Answer", "text": "n を素因数分解して、指数が奇数の素数をすべてかけた数が最小です。例：n＝72＝2³×3² なら 2 をかけて √144＝12。"}}, {"@type": "Question", "name": "√n の整数部分と小数部分は？", "acceptedAnswer": {"@type": "Answer", "text": "k²＜n＜(k＋1)² となる整数 k が整数部分、√n−k が小数部分です。例：√7 は 4＜7＜9 なので整数部分2、小数部分 √7−2。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>平方根（ルート）の計算</h1>
+<p class="sub">√を簡単に・かけ算わり算・分母の有理化を、途中式つきで</p>
+<h2>1. √ を簡単にする（a√b の形）</h2>
+<div class="card">
+<div class="g"><span>√ の前の数（係数）<small>なければ 1。分数は 2/3 のように</small></span><input id="c1" value="1" inputmode="decimal"></div>
+<div class="g" style="margin-top:6px"><span>√ の中の数<small>0以上の整数</small></span><input id="n1" value="72" inputmode="numeric"></div>
+<div class="big"><small>簡単にした形</small><b id="o1">-</b></div>
+<div class="res"><div>近似値<b id="o1a">-</b></div><div>整数にする最小のかける数<b id="o1b">-</b></div><div>整数部分<b id="o1c">-</b></div><div>小数部分<b id="o1d">-</b></div></div>
+<div class="steps" id="s1"></div>
+</div>
+<h2>2. √ のかけ算・わり算・たし算・ひき算</h2>
+<div class="card">
+<div class="g"><span>1つ目の係数<small>a√b の a</small></span><input id="a2" value="2" inputmode="decimal"></div>
+<div class="g" style="margin-top:6px"><span>1つ目の √ の中<small>a√b の b</small></span><input id="b2" value="6" inputmode="numeric"></div>
+<div class="g" style="margin-top:6px"><span>計算</span><select id="p2"><option value="m">×（かける）</option><option value="d">÷（わる）</option><option value="a">＋（たす）</option><option value="s">−（ひく）</option></select></div>
+<div class="g" style="margin-top:6px"><span>2つ目の係数</span><input id="c2" value="3" inputmode="decimal"></div>
+<div class="g" style="margin-top:6px"><span>2つ目の √ の中</span><input id="d2" value="15" inputmode="numeric"></div>
+<div class="big"><small>答え</small><b id="o2">-</b></div>
+<div class="res"><div>近似値<b id="o2a">-</b></div><div>たしかめ（元の式の近似値）<b id="o2b">-</b></div></div>
+<div class="steps" id="s2"></div>
+</div>
+<h2>3. 分母の有理化</h2>
+<div class="card">
+<div class="g"><span>形</span><select id="k3"><option value="1">m ／ (a√b)</option><option value="2">m ／ (√a ＋ √b)</option><option value="3">m ／ (√a − √b)</option></select></div>
+<div class="g" style="margin-top:6px"><span>分子 m</span><input id="m3" value="1" inputmode="decimal"></div>
+<div class="g" style="margin-top:6px"><span id="la3">a</span><input id="a3" value="1" inputmode="numeric"></div>
+<div class="g" style="margin-top:6px"><span>b<small>√ の中（0以上の整数）</small></span><input id="b3" value="3" inputmode="numeric"></div>
+<div class="big"><small>有理化した形</small><b id="o3">-</b></div>
+<div class="res"><div>近似値<b id="o3a">-</b></div><div>たしかめ（元の式の近似値）<b id="o3b">-</b></div></div>
+<div class="steps" id="s3"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>早見表</h2>
+<div class="card scroll">
+<table class="h"><tr><th>√n</th><th>簡単にした形</th><th class="r">近似値</th></tr><tr><td>√2</td><td>√2</td><td class="r">1.41421</td></tr><tr><td>√3</td><td>√3</td><td class="r">1.73205</td></tr><tr><td>√4</td><td>2</td><td class="r">2.00000</td></tr><tr><td>√5</td><td>√5</td><td class="r">2.23607</td></tr><tr><td>√6</td><td>√6</td><td class="r">2.44949</td></tr><tr><td>√7</td><td>√7</td><td class="r">2.64575</td></tr><tr><td>√8</td><td>2√2</td><td class="r">2.82843</td></tr><tr><td>√9</td><td>3</td><td class="r">3.00000</td></tr><tr><td>√10</td><td>√10</td><td class="r">3.16228</td></tr><tr><td>√11</td><td>√11</td><td class="r">3.31662</td></tr><tr><td>√12</td><td>2√3</td><td class="r">3.46410</td></tr><tr><td>√13</td><td>√13</td><td class="r">3.60555</td></tr><tr><td>√14</td><td>√14</td><td class="r">3.74166</td></tr><tr><td>√15</td><td>√15</td><td class="r">3.87298</td></tr><tr><td>√16</td><td>4</td><td class="r">4.00000</td></tr><tr><td>√17</td><td>√17</td><td class="r">4.12311</td></tr><tr><td>√18</td><td>3√2</td><td class="r">4.24264</td></tr><tr><td>√19</td><td>√19</td><td class="r">4.35890</td></tr><tr><td>√20</td><td>2√5</td><td class="r">4.47214</td></tr><tr><td>√21</td><td>√21</td><td class="r">4.58258</td></tr><tr><td>√22</td><td>√22</td><td class="r">4.69042</td></tr><tr><td>√23</td><td>√23</td><td class="r">4.79583</td></tr><tr><td>√24</td><td>2√6</td><td class="r">4.89898</td></tr><tr><td>√25</td><td>5</td><td class="r">5.00000</td></tr><tr><td>√26</td><td>√26</td><td class="r">5.09902</td></tr><tr><td>√27</td><td>3√3</td><td class="r">5.19615</td></tr><tr><td>√28</td><td>2√7</td><td class="r">5.29150</td></tr><tr><td>√29</td><td>√29</td><td class="r">5.38516</td></tr><tr><td>√30</td><td>√30</td><td class="r">5.47723</td></tr></table>
+<table class="h" style="margin-top:12px"><tr><th>2乗</th><th class="r">値</th></tr><tr><td>11²</td><td class="r">121</td></tr><tr><td>12²</td><td class="r">144</td></tr><tr><td>13²</td><td class="r">169</td></tr><tr><td>14²</td><td class="r">196</td></tr><tr><td>15²</td><td class="r">225</td></tr><tr><td>16²</td><td class="r">256</td></tr><tr><td>17²</td><td class="r">289</td></tr><tr><td>18²</td><td class="r">324</td></tr><tr><td>19²</td><td class="r">361</td></tr><tr><td>20²</td><td class="r">400</td></tr><tr><td>21²</td><td class="r">441</td></tr><tr><td>22²</td><td class="r">484</td></tr><tr><td>23²</td><td class="r">529</td></tr><tr><td>24²</td><td class="r">576</td></tr><tr><td>25²</td><td class="r">625</td></tr></table>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>√ を簡単にするには？</dt><dd>中の数を素因数分解し、2回かけた形（同じ数のペア）を √ の外に出します。例：√72＝√(2³×3²)＝√(6²×2)＝6√2。</dd><dt>分母の有理化とは？</dt><dd>分母に √ がある分数を、分子と分母に同じ数をかけて分母を √ のない形にすることです。1/√3 は分子分母に √3 をかけて √3/3、1/(√3＋1) は (√3−1) をかけて (√3−1)/2 になります。</dd><dt>√a×√b の計算は？</dt><dd>√a×√b＝√(a×b) です。√6×√15＝√90＝3√10 のように、かけたあと簡単にします。先に √ を簡単にしてからかけても同じ答えです。</dd><dt>√a＋√b は √(a＋b) になりますか？</dt><dd>なりません。たし算・ひき算ができるのは中の数が同じもの（同類項）だけで、2√3＋5√3＝7√3 です。√2＋√3 はこれ以上まとめられません。</dd><dt>√n を整数にするには何をかければよい？</dt><dd>n を素因数分解して、指数が奇数の素数をすべてかけた数が最小です。例：n＝72＝2³×3² なら 2 をかけて √144＝12。</dd><dt>√n の整数部分と小数部分は？</dt><dd>k²＜n＜(k＋1)² となる整数 k が整数部分、√n−k が小数部分です。例：√7 は 4＜7＜9 なので整数部分2、小数部分 √7−2。</dd></dl>
+<p class="note">計算はこのページの中だけで行います。√ の中は1兆まで、係数は整数・小数・分数が使えます。近似値は小数第5位までの四捨五入です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kansu/?utm_source=heihokon&amp;utm_medium=site&amp;utm_campaign=kansu">比例・反比例・1次関数</a><a href="https://mirai-type-lab.github.io/sosu/?utm_source=heihokon&amp;utm_medium=site&amp;utm_campaign=sosu">素数・素因数分解</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=heihokon&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式</a><a href="https://mirai-type-lab.github.io/sankaku/?utm_source=heihokon&amp;utm_medium=site&amp;utm_campaign=sankaku">三角形の計算</a><a href="https://mirai-type-lab.github.io/takakkei/?utm_source=heihokon&amp;utm_medium=site&amp;utm_campaign=takakkei">多角形の角度・対角線</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．，－ー−／]/g,function(c){if(c==='，')return ',';if(c==='－'||c==='ー'||c==='−')return '-';if(c==='／')return '/';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function g(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function F(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d}var k=g(n,d);return {n:n/k,d:d/k}}
+function pd(s){if(!/^-?[0-9]*\.?[0-9]+$/.test(s))return null;var m=s.split('.'),k=m[1]?m[1].length:0;if(k>6)return null;var p=Math.pow(10,k);return F(Math.round(Number(s)*p),p)}
+function P(s){s=z2h(s).replace(/,/g,'').replace(/\s/g,'');if(s==='')return null;var m=s.split('/');if(m.length===1)return pd(s);if(m.length!==2)return null;var a=pd(m[0]),b=pd(m[1]);if(!a||!b||b.n===0)return null;return dv(a,b)}
+function I(s){s=z2h(s).replace(/,/g,'').replace(/\s/g,'');if(!/^[0-9]+$/.test(s))return null;var n=Number(s);return n<=1e12?n:null}
+function ad(a,b){return F(a.n*b.d+b.n*a.d,a.d*b.d)}
+function ml(a,b){return F(a.n*b.n,a.d*b.d)}
+function dv(a,b){return F(a.n*b.d,a.d*b.n)}
+function ok(a){return a&&Math.abs(a.n)<9e15&&a.d<9e15}
+function S(a){var s=(a.n<0?'−':'')+Math.abs(a.n).toLocaleString('ja-JP');if(a.d!==1)s+='/'+a.d.toLocaleString('ja-JP');return s}
+function Pn(a){return (a.n<0||a.d!==1)?'('+S(a)+')':S(a)}
+var SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';function sup(e){return e===1?'':String(e).split('').map(function(c){return SUP[+c]}).join('')}
+function fac(n){var f=[],k=2;while(k*k<=n){var e=0;while(n%k===0){n/=k;e++}if(e)f.push([k,e]);k+=(k===2?1:2)}if(n>1)f.push([n,1]);return f}
+function fs(f){return f.map(function(p){return p[0]+sup(p[1])}).join('×')}
+// n = o²×i （i は平方因数なし）
+function sim(n){if(n===0)return {o:0,i:1,f:[]};var f=fac(n),o=1,i=1;f.forEach(function(p){o*=Math.pow(p[0],Math.floor(p[1]/2));if(p[1]%2)i*=p[0]});return {o:o,i:i,f:f}}
+// 項 {c:分数, r:平方因数なし整数}
+function T(c,r,first){if(c.n===0)return '0';var neg=c.n<0,an=Math.abs(c.n),s;
+ if(r===1)s=an.toLocaleString('ja-JP')+(c.d!==1?'/'+c.d.toLocaleString('ja-JP'):'');
+ else s=(an===1?'':an.toLocaleString('ja-JP'))+'√'+r+(c.d!==1?'/'+c.d.toLocaleString('ja-JP'):'');
+ return (neg?'−':'')+s}
+function comb(ts){var m={};ts.forEach(function(t){if(t.c.n===0)return;m[t.r]=m[t.r]?ad(m[t.r],t.c):t.c});var o=[];Object.keys(m).map(Number).sort(function(a,b){return a-b}).forEach(function(r){if(m[r].n!==0)o.push({c:m[r],r:r})});return o}
+function W(ts){if(!ts.length)return '0';if(ts[0].c.n<0){var j=ts.findIndex(function(t){return t.c.n>0});if(j>0)ts=[ts[j]].concat(ts.slice(0,j),ts.slice(j+1))}if(ts.length===1)return T(ts[0].c,ts[0].r);
+ var D=1;ts.forEach(function(t){D=D/g(D,t.c.d)*t.c.d});
+ var N=ts.map(function(t){return {c:F(t.c.n*(D/t.c.d)),r:t.r}});
+ // 分子の共通因数でくくれるなら約分
+ var s=N.map(function(t,i){var x=T(t.c,t.r);return i===0?x:(t.c.n<0?' − '+x.slice(1):' ＋ '+x)}).join('');
+ return D===1?s:'('+s+')/'+D.toLocaleString('ja-JP')}
+function V(ts){var v=0;ts.forEach(function(t){v+=t.c.n/t.c.d*Math.sqrt(t.r)});return v}
+function A(v){return isFinite(v)?Number(v.toFixed(5)).toLocaleString('ja-JP',{maximumFractionDigits:5}):'-'}
+function rt(n){return '√'+n.toLocaleString('ja-JP')}
+function R0(c,n){return (c.n===c.d?'':c.n===-c.d?'−':Pn(c))+rt(n)}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','heihokon_calc')}catch(e){}}}
+function no(o,x,t){o.forEach(function(i){$(i).textContent='-'});$(x).textContent=t||''}
+function sstep(n){var s=sim(n);if(n<2)return rt(n)+'＝'+n;if(s.o===1)return rt(n)+'＝'+rt(n)+'（'+n+'＝'+fs(s.f)+'、2回かけた形がないのでこのまま）';
+ return rt(n)+'＝√('+fs(s.f)+')＝√('+s.o+'²×'+s.i+')＝'+(s.i===1?s.o:s.o+'√'+s.i)}
+function one(){var c=P($('c1').value),n=I($('n1').value);
+ if(!c||n===null){no(['o1','o1a','o1b','o1c','o1d'],'s1','係数は数、√ の中は0以上の整数（1兆まで）で入れてください。');return}
+ var s=sim(n),cc=ml(c,F(s.o));if(!ok(cc)){no(['o1','o1a','o1b','o1c','o1d'],'s1','数が大きすぎます。');return}
+ var tt=[{c:cc,r:s.i}],r=W(comb(tt));
+ $('o1').textContent=r;$('o1a').textContent=A(c.n/c.d*Math.sqrt(n));
+ var t=n>=2?n+' を素因数分解：'+n+'＝'+fs(s.f)+'<br>'+sstep(n):sstep(n);
+ if(!(c.n===1&&c.d===1))t+='<br>係数をかける：'+S(c)+'×'+(s.i===1?s.o:(s.o===1?rt(s.i):s.o+'√'+s.i))+'＝<b>'+r+'</b>';else t+='<br>→ <b>'+r+'</b>';
+ if(n===0){$('o1b').textContent='-';$('o1c').textContent='0';$('o1d').textContent='0'}
+ else{$('o1b').textContent=s.i===1?'1（もう整数）':s.i.toLocaleString('ja-JP');
+  if(s.i!==1)t+='<br>√'+n+' を整数にするには、指数が奇数の素数をかける：'+n+'×'+s.i+'＝'+(n*s.i).toLocaleString('ja-JP')+'＝'+(s.o*s.i)+'² → √'+(n*s.i).toLocaleString('ja-JP')+'＝'+(s.o*s.i);
+  var k=Math.floor(Math.sqrt(n));while(k*k>n)k--;while((k+1)*(k+1)<=n)k++;
+  $('o1c').textContent=k.toLocaleString('ja-JP');
+  if(k*k===n){$('o1d').textContent='0';t+='<br>'+n+'＝'+k+'² なので √'+n+'＝'+k+'（小数部分0）'}
+  else{$('o1d').textContent=rt(n)+'−'+k;t+='<br>'+k+'²＝'+(k*k).toLocaleString('ja-JP')+'＜'+n.toLocaleString('ja-JP')+'＜'+(k+1)+'²＝'+((k+1)*(k+1)).toLocaleString('ja-JP')+' なので '+k+'＜√'+n+'＜'+(k+1)+'：整数部分 '+k+'、小数部分 √'+n+'−'+k+'（約 '+A(Math.sqrt(n)-k)+'）'}
+  if(!(c.n===1&&c.d===1))t+='<br>（整数部分・小数部分・かける数は √'+n+' について）'}
+ $('s1').innerHTML=t;ev()}
+function two(){var a=P($('a2').value),b=I($('b2').value),c=P($('c2').value),d=I($('d2').value),op=$('p2').value;
+ if(!a||!c||b===null||d===null){no(['o2','o2a','o2b'],'s2','係数は数、√ の中は0以上の整数で入れてください。');return}
+ var sb=sim(b),sd=sim(d),A1=ml(a,F(sb.o)),C1=ml(c,F(sd.o)),p=sb.i,q=sd.i;
+ var L=W([{c:A1,r:p}]),R=W([{c:C1,r:q}]),va=a.n/a.d*Math.sqrt(b),vc=c.n/c.d*Math.sqrt(d);
+ var t='先に簡単にする：'+R0(a,b)+'＝'+L+'、'+R0(c,d)+'＝'+R,res,vo;
+ if(op==='m'){var gg=g(p,q),co=ml(ml(A1,C1),F(gg)),ri=p/gg*(q/gg);if(!ok(co)||ri>9e15){no(['o2','o2a','o2b'],'s2','数が大きすぎます。');return}
+  res=comb([{c:co,r:ri}]);vo=va*vc;
+  t+='<br>係数どうし・√ どうしをかける：'+Pn(A1)+'×'+Pn(C1)+'×√('+p+'×'+q+')＝'+S(ml(A1,C1))+'√'+(p*q);
+  if(gg>1)t+='<br>'+(p*q)+'＝'+gg+'²×'+ri+' なので＝'+S(ml(A1,C1))+'×'+gg+(ri>1?'√'+ri:'');}
+ else if(op==='d'){if(C1.n===0){no(['o2','o2a','o2b'],'s2','0 ではわれません。');return}
+  var gg=g(p,q),co=dv(ml(A1,F(gg)),ml(C1,F(q))),ri=p/gg*(q/gg);if(!ok(co)){no(['o2','o2a','o2b'],'s2','数が大きすぎます。');return}
+  res=comb([{c:co,r:ri}]);vo=va/vc;
+  t+='<br>'+L+'÷'+(R.indexOf('−')===0?'('+R+')':R)+'＝('+S(dv(A1,C1))+')×√'+p+'/√'+q;
+  if(q>1)t+='<br>分母の √'+q+' を消すため分子分母に √'+q+' をかける：('+S(dv(A1,C1))+')×√'+(p*q)+'/'+q+(gg>1?'、'+(p*q)+'＝'+gg+'²×'+ri:'');}
+ else{var sg=op==='a'?F(1):F(-1),C2=ml(C1,sg);res=comb([{c:A1,r:p},{c:C2,r:q}]);vo=op==='a'?va+vc:va-vc;
+  t+='<br>'+(p===q?'√ の中が同じ（√'+p+'）なので係数をまとめる：'+S(A1)+(op==='a'?'＋':'−')+Pn(C1)+'＝'+S(ad(A1,C2)):'√ の中が '+p+' と '+q+' でちがうので、これ以上まとめられません');}
+ var r=W(res);$('o2').textContent=r;$('o2a').textContent=A(V(res));$('o2b').textContent=A(vo);
+ t+='<br>→ <b>'+r+'</b>';$('s2').innerHTML=t;ev()}
+function thr(){var k=$('k3').value,m=P($('m3').value),a=I($('a3').value),b=I($('b3').value);
+ $('la3').innerHTML=k==='1'?'a<small>√ の前の数（整数）</small>':'a<small>√ の中（0以上の整数）</small>';
+ if(!m||a===null||b===null){no(['o3','o3a','o3b'],'s3','分子は数、a・b は0以上の整数で入れてください。');return}
+ var t,res,vo;
+ if(k==='1'||(k==='2'&&a===b)){var aa=k==='1'?a:2,bb=k==='1'?b:a;
+  if(aa===0||bb===0){no(['o3','o3a','o3b'],'s3','分母が0になります。');return}
+  var s=sim(bb),den=aa*s.o,co=dv(m,F(den*s.i));if(!ok(co)){no(['o3','o3a','o3b'],'s3','数が大きすぎます。');return}
+  res=comb([{c:co,r:s.i}]);vo=m.n/m.d/(aa*Math.sqrt(bb));
+  t=(k==='2'?'√'+a+'＋√'+a+'＝2√'+a+' なので '+S(m)+'/(2√'+a+')<br>':'')+(s.o>1?rt(bb)+'＝'+W([{c:F(s.o),r:s.i}])+' なので 分母＝'+aa+'×'+W([{c:F(s.o),r:s.i}])+'<br>':'');
+  if(s.i>1)t+='分子と分母に √'+s.i+' をかける：'+S(m)+'×√'+s.i+'/('+den+'√'+s.i+'×√'+s.i+')＝'+S(m)+'√'+s.i+'/'+(den*s.i);else t+='分母に √ が残らないので約分するだけ';}
+ else{var sg=k==='2'?1:-1;if(a===b){no(['o3','o3a','o3b'],'s3','√a−√a＝0 なので分母が0になります。');return}
+  var sa=sim(a),sb=sim(b),D=a-b,f=dv(m,F(D));
+  res=comb([{c:ml(f,F(sa.o)),r:sa.i},{c:ml(f,F(-sg*sb.o)),r:sb.i}]);vo=m.n/m.d/(Math.sqrt(a)+sg*Math.sqrt(b));
+  var o1=k==='2'?'＋':'−',o2=k==='2'?'−':'＋';
+  t='分子と分母に (√'+a+o2+'√'+b+') をかける（和と差の積）<br>分母：(√'+a+o1+'√'+b+')(√'+a+o2+'√'+b+')＝'+a+'−'+b+'＝'+D+'<br>分子：'+S(m)+'×(√'+a+o2+'√'+b+')'+((sa.o>1||sb.o>1||sa.i===1||sb.i===1)?'、√'+a+'＝'+W([{c:F(sa.o),r:sa.i}])+'、√'+b+'＝'+W([{c:F(sb.o),r:sb.i}]):'')+'<br>'+S(m)+'×(√'+a+o2+'√'+b+')/'+(D<0?'('+D+')':D);}
+ if(!res.length)res=[];var r=W(res);$('o3').textContent=r;$('o3a').textContent=A(V(res));$('o3b').textContent=A(vo);
+ t+='<br>→ <b>'+r+'</b>';$('s3').innerHTML=t;ev()}
+var K=['c1','n1','a2','b2','p2','c2','d2','k3','m3','a3','b3'];
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<40)$(k).value=v})}catch(e){}
+function all(){one();two();thr()}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s).then(function(){$('cp').textContent='コピーしました'},function(){prompt('URL',s)})}catch(e){prompt('URL',s)}};
+all();
+})();
+
+</script>
+</body>
+</html>
