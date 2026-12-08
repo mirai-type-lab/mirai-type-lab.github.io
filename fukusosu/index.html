@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>複素数の計算｜四則演算・絶対値・偏角・極形式・n乗・虚数解を途中式つきで</title>
+<meta name="description" content="z＝a＋bi と w＝c＋di を入れると、和・差・積・商（分母の実数化）、共役、絶対値（ルートの形）、偏角、極形式、ド・モアブルの定理による n 乗、2次方程式の虚数解を途中式つきで求めます。数学II・数学Cの答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/fukusosu/">
+<meta property="og:title" content="複素数の計算（四則・絶対値・偏角・n乗、途中式つき）">
+<meta property="og:description" content="わり算の実数化・極形式・ド・モアブル・虚数解まで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/fukusosu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "複素数の計算", "url": "https://mirai-type-lab.github.io/fukusosu/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "複素数の足し算・かけ算は？", "acceptedAnswer": {"@type": "Answer", "text": "実部どうし・虚部どうしを足します。かけ算は i²＝−1 を使って展開し、(a＋bi)(c＋di)＝(ac−bd)＋(ad＋bc)i。"}}, {"@type": "Question", "name": "複素数のわり算は？", "acceptedAnswer": {"@type": "Answer", "text": "分母の共役複素数を分子と分母にかけて、分母を実数にします。(a＋bi)/(c＋di)＝(a＋bi)(c−di)/(c²＋d²)。"}}, {"@type": "Question", "name": "絶対値と偏角の求め方は？", "acceptedAnswer": {"@type": "Answer", "text": "z＝a＋bi の絶対値は |z|＝√(a²＋b²)。偏角 θ は cosθ＝a/|z|、sinθ＝b/|z| をみたす角です。1＋i なら |z|＝√2、θ＝45°（π/4）。"}}, {"@type": "Question", "name": "ド・モアブルの定理とは？", "acceptedAnswer": {"@type": "Answer", "text": "z＝r(cosθ＋i sinθ) のとき zⁿ＝rⁿ(cos nθ＋i sin nθ)。(1＋i)⁸＝16 のように、n乗が角度のn倍で求まります。"}}, {"@type": "Question", "name": "2次方程式の虚数解は？", "acceptedAnswer": {"@type": "Answer", "text": "判別式 D＝b²−4ac が負のとき、x＝(−b ± √(−D) i)/(2a)。x²＋2x＋5＝0 なら x＝−1 ± 2i。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;background:#fff;border:1px solid #e3e7ef;border-radius:8px;margin-top:8px;display:block}
+.nl{width:100%;height:auto;display:block;margin-top:8px}
+.g.one{grid-template-columns:1fr}
+.g.one select{width:64px;flex:none}
+table.z{border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.z th,table.z td{border:1px solid #e3e7ef;padding:4px 8px;text-align:center}
+table.z td.ar{font-size:18px}
+.g.wide{grid-template-columns:1fr}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>複素数の計算</h1>
+<p class="sub">四則演算・共役・絶対値・偏角・極形式・n乗・虚数解を途中式つきで</p>
+<div class="card">
+<div class="g"><span>z の実部 a</span><input id="a" inputmode="text" value="3"><span>z の虚部 b<small>z＝a＋bi</small></span><input id="b" inputmode="text" value="4"><span>w の実部 c</span><input id="c" inputmode="text" value="1"><span>w の虚部 d<small>w＝c＋di</small></span><input id="d" inputmode="text" value="−2"></div>
+<button class="c" id="go">計算する</button> <button class="c" id="cp" style="background:#555">この条件のURLをコピー</button>
+<div class="warn" id="w"></div>
+<canvas id="cv" width="640" height="400" aria-label="複素数平面の z, w, z＋w"></canvas>
+<p class="note">複素数平面（横が実軸、縦が虚軸）。青：z、橙：w、緑：z＋w</p>
+</div>
+<h2>1. 和・差・積・商</h2>
+<div class="card"><div class="res" id="r1"></div><div class="steps" id="s1"></div></div>
+<h2>2. 共役・絶対値・偏角・極形式</h2>
+<div class="card"><div id="r2"></div><div class="steps" id="s2"></div></div>
+<h2>3. z の n 乗（ド・モアブルの定理）</h2>
+<div class="card"><div class="g"><span>n（−20〜60 の整数）</span><input id="n" inputmode="text" value="4"></div><button class="c" id="go3">計算する</button><div class="warn" id="nw"></div><div id="r3"></div><div class="steps" id="s3"></div></div>
+<h2>4. 2次方程式 px²＋qx＋r＝0 の解（虚数解）</h2>
+<div class="card"><div class="g"><span>p（x² の係数）</span><input id="p" inputmode="text" value="1"><span>q（x の係数）</span><input id="q" inputmode="text" value="2"><span>r（定数項）</span><input id="r" inputmode="text" value="5"></div><button class="c" id="go4">計算する</button><div class="warn" id="qw"></div><div id="r4"></div><div class="steps" id="s4"></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>複素数の足し算・かけ算は？</dt><dd>実部どうし・虚部どうしを足します。かけ算は i²＝−1 を使って展開し、(a＋bi)(c＋di)＝(ac−bd)＋(ad＋bc)i。</dd><dt>複素数のわり算は？</dt><dd>分母の共役複素数を分子と分母にかけて、分母を実数にします。(a＋bi)/(c＋di)＝(a＋bi)(c−di)/(c²＋d²)。</dd><dt>絶対値と偏角の求め方は？</dt><dd>z＝a＋bi の絶対値は |z|＝√(a²＋b²)。偏角 θ は cosθ＝a/|z|、sinθ＝b/|z| をみたす角です。1＋i なら |z|＝√2、θ＝45°（π/4）。</dd><dt>ド・モアブルの定理とは？</dt><dd>z＝r(cosθ＋i sinθ) のとき zⁿ＝rⁿ(cos nθ＋i sin nθ)。(1＋i)⁸＝16 のように、n乗が角度のn倍で求まります。</dd><dt>2次方程式の虚数解は？</dt><dd>判別式 D＝b²−4ac が負のとき、x＝(−b ± √(−D) i)/(2a)。x²＋2x＋5＝0 なら x＝−1 ± 2i。</dd></dl>
+<p class="note">実部・虚部は整数・分数（3/4）・小数で入れられ、分数のまま正確に計算しています。ルートの形の答えには近似値（≒）もそえています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/bekutoru/?utm_source=fukusosu&amp;utm_medium=site&amp;utm_campaign=bekutoru">ベクトル（内積・なす角）</a><a href="https://mirai-type-lab.github.io/sankakuhi/?utm_source=fukusosu&amp;utm_medium=site&amp;utm_campaign=sankakuhi">三角比（sin・cos・tan）</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=fukusosu&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式</a><a href="https://mirai-type-lab.github.io/nijikansu/?utm_source=fukusosu&amp;utm_medium=site&amp;utm_campaign=nijikansu">2次関数</a><a href="https://mirai-type-lab.github.io/heihokon/?utm_source=fukusosu&amp;utm_medium=site&amp;utm_campaign=heihokon">平方根（ルート）</a><a href="https://mirai-type-lab.github.io/bibun/?utm_source=fukusosu&amp;utm_medium=site&amp;utm_campaign=bibun">微分・積分</a><a href="https://mirai-type-lab.github.io/taisu/?utm_source=fukusosu&amp;utm_medium=site&amp;utm_campaign=taisu">対数・指数（log）</a><a href="https://mirai-type-lab.github.io/inbunkai/?utm_source=fukusosu&amp;utm_medium=site&amp;utm_campaign=inbunkai">因数分解</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="calc.js"></script>
+</body>
+</html>
