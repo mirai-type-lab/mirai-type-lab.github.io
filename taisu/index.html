@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>対数・指数の計算｜log の値・底の変換・累乗の桁数と小数第何位を途中式つきで</title>
+<meta name="description" content="log_a b の値（log₂8＝3、log₈4＝2/3 のような分数も）を底の変換の途中式つきで、指数 a^(m/n)・マイナス乗をルートの形と小数で、2³⁰ は何桁・(1/3)²⁰ は小数第何位・最高位の数字を log10 2＝0.3010 の途中式と正確な値で求めます。常用対数の早見表つき。数学IIの答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/taisu/">
+<meta property="og:title" content="対数・指数の計算（log・桁数、途中式つき）">
+<meta property="og:description" content="log の値、底の変換、累乗の桁数・小数第何位、常用対数表。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/taisu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "対数・指数の計算", "url": "https://mirai-type-lab.github.io/taisu/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "log_a b とは？", "acceptedAnswer": {"@type": "Answer", "text": "a を何乗すると b になるか、その指数のことです。a^x＝b のとき x＝log_a b。たとえば 2³＝8 なので log₂8＝3。底 a は正で 1 ではない数、真数 b は正の数です。"}}, {"@type": "Question", "name": "底の変換公式は？", "acceptedAnswer": {"@type": "Answer", "text": "log_a b ＝ log_c b ÷ log_c a（c は正で1でない数）。電卓では常用対数（log10）か自然対数（ln）でわります。"}}, {"@type": "Question", "name": "2の30乗は何桁？", "acceptedAnswer": {"@type": "Answer", "text": "log10 2^30 ＝ 30×log10 2 ≒ 30×0.3010 ＝ 9.03。10⁹ ≦ 2^30 ＜ 10^10 なので 10桁です（2^30＝1,073,741,824）。"}}, {"@type": "Question", "name": "小数第何位に初めて0でない数字が出るかは？", "acceptedAnswer": {"@type": "Answer", "text": "常用対数をとり、たとえば log10 N ＝ −9.54 なら 10^(−10) ≦ N ＜ 10^(−9) なので、小数第10位に初めて0でない数字が出ます。"}}, {"@type": "Question", "name": "a の −n 乗や m/n 乗は？", "acceptedAnswer": {"@type": "Answer", "text": "a^(−n)＝1/aⁿ、a^(m/n)＝ⁿ√(a^m)＝(ⁿ√a)^m、a⁰＝1 です（a＞0）。たとえば 8^(2/3)＝(∛8)²＝4、4^(−3/2)＝1/8。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;background:#fff;border:1px solid #e3e7ef;border-radius:8px;margin-top:8px;display:block}
+.nl{width:100%;height:auto;display:block;margin-top:8px}
+.g.one{grid-template-columns:1fr}
+.g.one select{width:64px;flex:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>対数・指数の計算</h1>
+<p class="sub">log の値・指数・累乗の桁数を途中式つきで</p>
+<h2>1. log<sub>a</sub> b の値</h2>
+<div class="card">
+<div class="g"><span>底 a<small>正で 1 でない数（整数・分数・小数）</small></span><input id="la" inputmode="text" value="8">
+<span>真数 b<small>正の数</small></span><input id="lb" inputmode="text" value="4"></div>
+<button class="c" id="lgo">計算する</button>
+<div class="big" id="lbig"></div>
+<div class="res" id="lr"></div>
+<div class="steps" id="ls"></div>
+<div class="warn" id="lw"></div>
+</div>
+<h2>2. 指数 a<sup>x</sup> の値</h2>
+<div class="card">
+<div class="g"><span>a<small>正の数（指数が整数ならマイナスも可）</small></span><input id="xa" inputmode="text" value="4">
+<span>指数 x<small>整数・分数（−3/2）・小数</small></span><input id="xe" inputmode="text" value="-3/2"></div>
+<button class="c" id="xgo">計算する</button>
+<div class="big" id="xbig"></div>
+<div class="steps" id="xs"></div>
+<div class="warn" id="xw"></div>
+</div>
+<h2>3. a<sup>n</sup> は何桁？小数第何位？</h2>
+<div class="card">
+<div class="g"><span>a<small>正の数（2、3、1/3、0.3、1.5 など）</small></span><input id="da" inputmode="text" value="2">
+<span>n 乗<small>1〜10000 の整数</small></span><input id="dn" inputmode="numeric" value="30"></div>
+<button class="c" id="dgo">計算する</button>
+<div class="big" id="dbig"></div>
+<div class="res" id="dr"></div>
+<div class="steps" id="ds"></div>
+<div class="warn" id="dw"></div>
+</div>
+<h2>常用対数・自然対数の早見表</h2>
+<div class="card scroll" id="tb"></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>log<sub>a</sub> b とは？</dt><dd>a を何乗すると b になるか、その指数のことです。aˣ＝b のとき x＝log<sub>a</sub> b。たとえば 2³＝8 なので log₂8＝3。底 a は正で 1 ではない数、真数 b は正の数です。</dd><dt>底の変換公式は？</dt><dd>log<sub>a</sub> b ＝ log<sub>c</sub> b ÷ log<sub>c</sub> a（c は正で1でない数）。電卓では常用対数（log10）か自然対数（ln）でわります。</dd><dt>2の30乗は何桁？</dt><dd>log10 2³⁰ ＝ 30×log10 2 ≒ 30×0.3010 ＝ 9.03。10⁹ ≦ 2³⁰ ＜ 10¹⁰ なので 10桁です（2³⁰＝1,073,741,824）。</dd><dt>小数第何位に初めて0でない数字が出るかは？</dt><dd>常用対数をとり、たとえば log10 N ＝ −9.54 なら 10⁻¹⁰ ≦ N ＜ 10⁻⁹ なので、小数第10位に初めて0でない数字が出ます。</dd><dt>a の −n 乗や m/n 乗は？</dt><dd>a⁻ⁿ＝1/aⁿ、a^(m/n)＝ⁿ√(aᵐ)＝(ⁿ√a)ᵐ、a⁰＝1 です（a＞0）。たとえば 8^(2/3)＝(∛8)²＝4、4^(−3/2)＝1/8。</dd></dl>
+<p class="note">桁数・小数第何位・最高位の数字は、整数の正確な計算で確かめています（途中式は教科書と同じ小数第4位の常用対数）。それ以外の小数は近似値です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/sankakuhi/?utm_source=taisu&amp;utm_medium=site&amp;utm_campaign=sankakuhi">三角比（sin・cos・tan）</a><a href="https://mirai-type-lab.github.io/heihokon/?utm_source=taisu&amp;utm_medium=site&amp;utm_campaign=heihokon">平方根（ルート）</a><a href="https://mirai-type-lab.github.io/suuretsu/?utm_source=taisu&amp;utm_medium=site&amp;utm_campaign=suuretsu">数列</a><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=taisu&amp;utm_medium=site&amp;utm_campaign=fukuri">複利の計算</a><a href="https://mirai-type-lab.github.io/db/?utm_source=taisu&amp;utm_medium=site&amp;utm_campaign=db">デシベル</a><a href="https://mirai-type-lab.github.io/shinsu/?utm_source=taisu&amp;utm_medium=site&amp;utm_campaign=shinsu">進数変換</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="calc.js"></script>
+</body>
+</html>
