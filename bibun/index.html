@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微分・積分の計算｜導関数・接線・増減表と極値・定積分と面積を途中式つきで</title>
+<meta name="description" content="f(x)＝x³−3x²＋2 のような整式を入れると、導関数 f′(x)・不定積分、x＝a での接線と法線、f′(x)＝0 からの増減表と極大・極小（ルートの形も）、定積分と x軸との間の面積を途中式・グラフつきで求めます。数学IIの答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bibun/">
+<meta property="og:title" content="微分・積分の計算（接線・増減表・定積分、途中式つき）">
+<meta property="og:description" content="導関数、接線、増減表と極値、定積分と面積をグラフつきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bibun/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "微分・積分の計算", "url": "https://mirai-type-lab.github.io/bibun/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "微分の公式は？", "acceptedAnswer": {"@type": "Answer", "text": "(xⁿ)′＝nxⁿ⁻¹、定数を微分すると0、(kf)′＝kf′、(f＋g)′＝f′＋g′。たとえば (x³−3x²＋2)′＝3x²−6x。"}}, {"@type": "Question", "name": "接線の方程式の求め方は？", "acceptedAnswer": {"@type": "Answer", "text": "接点 (a, f(a)) と傾き f′(a) を使って y−f(a)＝f′(a)(x−a)。たとえば f(x)＝x²、a＝1 なら y−1＝2(x−1) より y＝2x−1。"}}, {"@type": "Question", "name": "極大・極小の求め方は？", "acceptedAnswer": {"@type": "Answer", "text": "f′(x)＝0 を解き、その前後で f′(x) の符号を調べた増減表をつくります。＋→− なら極大、−→＋ なら極小、符号が変わらなければ極値ではありません。"}}, {"@type": "Question", "name": "定積分の計算は？", "acceptedAnswer": {"@type": "Answer", "text": "∫xⁿdx＝xⁿ⁺¹/(n+1)＋C で不定積分 F(x) を求め、∫[a→b]f(x)dx＝F(b)−F(a)。たとえば ∫[0→2](x²)dx＝8/3。"}}, {"@type": "Question", "name": "定積分と面積はちがう？", "acceptedAnswer": {"@type": "Answer", "text": "グラフが x軸より下にある所では定積分は負になります。面積は x軸と交わる点で区間を分け、下にある部分は −∫ にして足します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;background:#fff;border:1px solid #e3e7ef;border-radius:8px;margin-top:8px;display:block}
+.nl{width:100%;height:auto;display:block;margin-top:8px}
+.g.one{grid-template-columns:1fr}
+.g.one select{width:64px;flex:none}
+table.z{border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.z th,table.z td{border:1px solid #e3e7ef;padding:4px 8px;text-align:center}
+table.z td.ar{font-size:18px}
+.g.wide{grid-template-columns:1fr}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>微分・積分の計算</h1>
+<p class="sub">導関数・接線・増減表と極値・定積分と面積を途中式つきで</p>
+<div class="card">
+<div class="g wide"><span>f(x) ＝<small>例：x^3-3x^2+2、2x³−9x²＋12x、(1/3)x^3−x、x^4−2x^2（6次まで・分数や小数の係数も可）</small></span><input id="f" inputmode="text" value="x^3-3x^2+2"></div>
+<div class="g" style="margin-top:8px"><span>接線を引く点の x 座標 a</span><input id="ta" inputmode="text" value="3">
+<span>定積分の区間 a（下端）</span><input id="ia" inputmode="text" value="0">
+<span>定積分の区間 b（上端）</span><input id="ib" inputmode="text" value="3"></div>
+<button class="c" id="go">計算する</button> <button class="c" id="cp" style="background:#555">この条件のURLをコピー</button>
+<div class="warn" id="fw"></div>
+<canvas id="cv" width="640" height="400" aria-label="y=f(x) のグラフ"></canvas>
+<p class="note">青：y＝f(x)、橙：接線、赤い点：f′(x)＝0 の点、青い面：定積分の区間</p>
+</div>
+<h2>1. 導関数 f′(x) と不定積分</h2>
+<div class="card"><div class="res" id="d1"></div><div class="steps" id="d2"></div></div>
+<h2>2. 接線（x＝a）</h2>
+<div class="card"><div id="tr"></div><div class="steps" id="ts"></div><div class="warn" id="tw"></div></div>
+<h2>3. 増減表と極値</h2>
+<div class="card"><div id="xr"></div><div class="steps" id="xs"></div></div>
+<h2>4. 定積分と面積</h2>
+<div class="card"><div id="sr"></div><div class="steps" id="ss"></div><div class="warn" id="sw"></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>微分の公式は？</dt><dd>(xⁿ)′＝nxⁿ⁻¹、定数を微分すると0、(kf)′＝kf′、(f＋g)′＝f′＋g′。たとえば (x³−3x²＋2)′＝3x²−6x。</dd><dt>接線の方程式の求め方は？</dt><dd>接点 (a, f(a)) と傾き f′(a) を使って y−f(a)＝f′(a)(x−a)。たとえば f(x)＝x²、a＝1 なら y−1＝2(x−1) より y＝2x−1。</dd><dt>極大・極小の求め方は？</dt><dd>f′(x)＝0 を解き、その前後で f′(x) の符号を調べた増減表をつくります。＋→− なら極大、−→＋ なら極小、符号が変わらなければ極値ではありません。</dd><dt>定積分の計算は？</dt><dd>∫xⁿdx＝xⁿ⁺¹/(n+1)＋C で不定積分 F(x) を求め、∫[a→b]f(x)dx＝F(b)−F(a)。たとえば ∫[0→2](x²)dx＝8/3。</dd><dt>定積分と面積はちがう？</dt><dd>グラフが x軸より下にある所では定積分は負になります。面積は x軸と交わる点で区間を分け、下にある部分は −∫ にして足します。</dd></dl>
+<p class="note">係数・答えは分数のまま正確に計算しています。ルートの形にできない解だけ「≒」の近似値です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/taisu/?utm_source=bibun&amp;utm_medium=site&amp;utm_campaign=taisu">対数・指数（log）</a><a href="https://mirai-type-lab.github.io/nijikansu/?utm_source=bibun&amp;utm_medium=site&amp;utm_campaign=nijikansu">2次関数</a><a href="https://mirai-type-lab.github.io/suuretsu/?utm_source=bibun&amp;utm_medium=site&amp;utm_campaign=suuretsu">数列</a><a href="https://mirai-type-lab.github.io/sankakuhi/?utm_source=bibun&amp;utm_medium=site&amp;utm_campaign=sankakuhi">三角比</a><a href="https://mirai-type-lab.github.io/futoushiki/?utm_source=bibun&amp;utm_medium=site&amp;utm_campaign=futoushiki">不等式</a><a href="https://mirai-type-lab.github.io/inbunkai/?utm_source=bibun&amp;utm_medium=site&amp;utm_campaign=inbunkai">因数分解</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=bibun&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="calc.js"></script>
+</body>
+</html>
