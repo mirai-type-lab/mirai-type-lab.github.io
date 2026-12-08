@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多角形の角度と対角線の計算｜n角形の内角の和・正n角形の1つの内角・外角・対角線の本数を途中式つきで</title>
+<meta name="description" content="n角形の内角の和、正n角形の1つの内角・1つの外角、対角線の本数、1つの頂点から引ける対角線と分けられる三角形の数を途中式つきで計算。内角の和や1つの内角から何角形かを逆算、正多角形の1辺から面積・周の長さも。中学数学・中学受験の答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/takakkei/">
+<meta property="og:title" content="多角形の角度と対角線の計算（内角の和・外角・対角線の本数、途中式つき）">
+<meta property="og:description" content="n角形の内角の和・正n角形の1つの内角・外角・対角線の本数、何角形かの逆算、正多角形の面積を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/takakkei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"多角形の角度と対角線の計算","url":"https://mirai-type-lab.github.io/takakkei/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"n角形の内角の和の公式は？","acceptedAnswer":{"@type":"Answer","text":"180°×(n−2) です。1つの頂点から対角線を引くと、n角形は (n−2) 個の三角形に分けられ、三角形の内角の和は180°だからです。"}},{"@type":"Question","name":"正n角形の1つの内角は？","acceptedAnswer":{"@type":"Answer","text":"180°×(n−2)÷n です。外角から求めるなら 180°−360°÷n でも同じです。"}},{"@type":"Question","name":"多角形の外角の和は？","acceptedAnswer":{"@type":"Answer","text":"何角形でも360°です。正n角形の1つの外角は 360°÷n です。"}},{"@type":"Question","name":"対角線の本数の公式は？","acceptedAnswer":{"@type":"Answer","text":"n×(n−3)÷2 本です。1つの頂点からは自分ととなりの2つを除いた (n−3) 本引け、それが n 個の頂点にあり、1本を両はしで2回数えるので2で割ります。"}},{"@type":"Question","name":"1つの内角から何角形かを求めるには？","acceptedAnswer":{"@type":"Answer","text":"外角＝180°−内角 を出し、360°÷外角 が n です。例：内角140°なら外角40°、360÷40＝9 で正九角形です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>多角形の角度と対角線の計算</h1>
+<p class="sub">n角形の内角の和・外角・対角線の本数、何角形かの逆算、正多角形の面積を途中式つきで</p>
+<h2>1. n角形の角度と対角線</h2>
+<div class="card">
+<div class="g"><span>何角形？（n）<small>3以上の整数</small></span><input id="n1" value="6" inputmode="numeric"></div>
+<div class="big"><small>内角の和</small><b id="o1">-</b></div>
+<div class="res"><div>正n角形の1つの内角<b id="o1a">-</b></div><div>1つの外角（正n角形）<b id="o1b">-</b></div><div>対角線の本数<b id="o1c">-</b></div><div>1つの頂点からの対角線<b id="o1d">-</b></div></div>
+<div class="steps" id="x1"></div>
+</div>
+<h2>2. 角度から何角形かを求める</h2>
+<div class="card">
+<div class="g"><span>わかっているもの</span><select id="k2"><option value="s">内角の和</option><option value="i">正多角形の1つの内角</option><option value="e">正多角形の1つの外角</option><option value="d">対角線の本数</option></select></div>
+<div class="g" style="margin-top:8px"><span>その値<small>角度は°、対角線は本</small></span><input id="v2" value="1440" inputmode="decimal"></div>
+<div class="big"><small>答え</small><b id="o2">-</b></div>
+<div class="steps" id="x2"></div>
+</div>
+<h2>3. 正多角形の面積・周の長さ</h2>
+<div class="card">
+<div class="g"><span>何角形？（n）</span><input id="n3" value="6" inputmode="numeric"></div>
+<div class="g" style="margin-top:8px"><span>1辺の長さ<small>cm・m など、単位はそのまま</small></span><input id="s3" value="4" inputmode="decimal"></div>
+<div class="res"><div>面積<b id="o3a">-</b></div><div>周の長さ<b id="o3b">-</b></div><div>外接円の半径<b id="o3c">-</b></div><div>内接円の半径<b id="o3d">-</b></div></div>
+<div class="steps" id="x3"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よく使う早見表</h2>
+<div class="card scroll"><table class="h" id="tb"><thead><tr><th>n</th><th class="r">内角の和</th><th class="r">1つの内角</th><th class="r">1つの外角</th><th class="r">対角線</th></tr></thead><tbody></tbody></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>n角形の内角の和の公式は？</dt><dd>180°×(n−2) です。1つの頂点から対角線を引くと、n角形は (n−2) 個の三角形に分けられ、三角形の内角の和は180°だからです。</dd><dt>正n角形の1つの内角は？</dt><dd>180°×(n−2)÷n です。外角から求めるなら 180°−360°÷n でも同じです。</dd><dt>多角形の外角の和は？</dt><dd>何角形でも360°です。正n角形の1つの外角は 360°÷n です。</dd><dt>対角線の本数の公式は？</dt><dd>n×(n−3)÷2 本です。1つの頂点からは自分ととなりの2つを除いた (n−3) 本引け、それが n 個の頂点にあり、1本を両はしで2回数えるので2で割ります。</dd><dt>1つの内角から何角形かを求めるには？</dt><dd>外角＝180°−内角 を出し、360°÷外角 が n です。例：内角140°なら外角40°、360÷40＝9 で正九角形です。</dd><dt>星形や、へこみのある多角形は？</dt><dd>へこみのある（凹）多角形でも、辺が交わらなければ内角の和は180°×(n−2)です。外角・正多角形の計算は、へこみのない（凸）多角形が前提です。</dd></dl>
+<p class="note">計算はこのページの中だけで行います。面積・半径は小数第4位までの近い値です（正三角形・正方形・正六角形はルートの形も出します）。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/sankaku/?utm_source=takakkei&amp;utm_medium=site&amp;utm_campaign=sankaku">三角形の計算</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=takakkei&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積</a><a href="https://mirai-type-lab.github.io/tokeizan/?utm_source=takakkei&amp;utm_medium=site&amp;utm_campaign=tokeizan">時計算</a><a href="https://mirai-type-lab.github.io/suuretsu/?utm_source=takakkei&amp;utm_medium=site&amp;utm_campaign=suuretsu">数列</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．，－ー−]/g,function(c){if(c==='，')return ',';if(c==='－'||c==='ー'||c==='−')return '-';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/,/g,'').trim();if(s===''||!/^-?[0-9]*\.?[0-9]+$/.test(s))return NaN;return Number(s)}
+function cl(x){if(Math.abs(x)<1e-9)return 0;var r=Math.round(x);if(Math.abs(x-r)<1e-9*Math.max(1,Math.abs(x)))return r;return Number(x.toPrecision(12))}
+function f(x,d){x=cl(x);if(!isFinite(x))return '大きすぎ';return x.toLocaleString('ja-JP',{maximumFractionDigits:d===undefined?4:d})}
+function isI(x){return Math.abs(x-Math.round(x))<1e-9}
+function gcd(a,b){while(b){var t=a%b;a=b;b=t}return a}
+function deg(num,den){var g=gcd(num,den);num/=g;den/=g;if(den===1)return f(num)+'°';var w=Math.floor(num/den),r=num-w*den;return (w?w+'と':'')+r+'/'+den+'°（約'+f(num/den,2)+'°）'}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','takakkei_calc')}catch(e){}}}
+function no(o,x,t){o.forEach(function(i){$(i).textContent='-'});$(x).textContent=t||''}
+function one(){var n=num($('n1').value);
+ if(!(n>=3&&isI(n)&&n<=1e6)){no(['o1','o1a','o1b','o1c','o1d'],'x1','nは3〜1000000の整数で入れてください。');return}
+ var S=180*(n-2);$('o1').textContent=f(S)+'°';$('o1a').textContent=deg(S,n);$('o1b').textContent=deg(360,n);$('o1c').textContent=f(n*(n-3)/2)+'本';$('o1d').textContent=f(n-3)+'本';
+ $('x1').innerHTML='1つの頂点から対角線を引くと '+f(n-2)+' 個の三角形に分かれる<br>内角の和：180°×(n−2)＝180×('+f(n)+'−2)＝'+f(S)+'°<br>正'+f(n)+'角形の1つの内角：'+f(S)+'÷'+f(n)+'＝'+deg(S,n)+'<br>1つの外角：360÷'+f(n)+'＝'+deg(360,n)+'（外角の和はいつも360°）<br>対角線：n×(n−3)÷2＝'+f(n)+'×'+f(n-3)+'÷2＝'+f(n*(n-3)/2)+'本';ev()}
+function inv(){var k=$('k2').value,v=num($('v2').value),n,t;
+ if(!isFinite(v)||v<0){no(['o2'],'x2','値を0以上の数で入れてください。');return}
+ if(k==='s'){n=v/180+2;t='内角の和＝180×(n−2) なので<br>n＝'+f(v)+'÷180＋2＝'+f(n)}
+ else if(k==='i'){if(!(v>0&&v<180)){no(['o2'],'x2','1つの内角は0°より大きく180°より小さい数で入れてください。');return}var e=180-v;n=360/e;t='1つの外角＝180−'+f(v)+'＝'+f(e)+'°<br>n＝360÷'+f(e)+'＝'+f(n)}
+ else if(k==='e'){if(!(v>0)){no(['o2'],'x2','外角は0°より大きい数で入れてください。');return}n=360/v;t='外角の和は360°なので<br>n＝360÷'+f(v)+'＝'+f(n)}
+ else{var D=9+8*v;n=(3+Math.sqrt(D))/2;t='n×(n−3)÷2＝'+f(v)+' → n²−3n−'+f(2*v)+'＝0<br>n＝(3＋√(9＋8×'+f(v)+'))÷2＝(3＋√'+f(D)+')÷2＝'+f(n)}
+ if(isI(n)&&cl(n)>=3){$('o2').textContent=(k==='i'||k==='e'?'正':'')+f(n)+'角形';t+='<br>→ <b>'+(k==='i'||k==='e'?'正':'')+f(n)+'角形</b>'}
+ else{$('o2').textContent='なし';t+='<br>→ 3以上の整数にならないので、この値になる'+(k==='i'||k==='e'?'正':'')+'多角形はありません。'}
+ $('x2').innerHTML=t;ev()}
+function reg(){var n=num($('n3').value),s=num($('s3').value);
+ if(!(n>=3&&isI(n)&&n<=1e6&&s>0)){no(['o3a','o3b','o3c','o3d'],'x3','nは3以上の整数、1辺は0より大きい数で入れてください。');return}
+ var a=Math.PI/n,A=n*s*s/(4*Math.tan(a)),R=s/(2*Math.sin(a)),r=s/(2*Math.tan(a));
+ $('o3a').textContent=f(A);$('o3b').textContent=f(n*s);$('o3c').textContent=f(R);$('o3d').textContent=f(r);
+ var t='中心と各頂点を結ぶと、底辺 '+f(s)+'・高さ（内接円の半径）'+f(r)+' の二等辺三角形が '+f(n)+' 個<br>内接円の半径＝1辺÷2÷tan(180°÷n)＝'+f(s)+'÷2÷tan('+f(180/n)+'°)＝'+f(r)+'<br>面積＝1辺×内接円の半径÷2×n＝'+f(s)+'×'+f(r)+'÷2×'+f(n)+'＝'+f(A)+'<br>外接円の半径＝1辺÷2÷sin('+f(180/n)+'°)＝'+f(R);
+ var s2=f(s*s);if(n===3)t+='<br>正三角形の面積＝√3÷4×1辺²＝'+s2+'√3÷4';if(n===4)t+='<br>正方形の面積＝1辺²＝'+s2;if(n===6)t+='<br>正六角形の面積＝3√3÷2×1辺²＝'+s2+'×3√3÷2（正三角形6個分）';
+ $('x3').innerHTML=t;ev()}
+(function(){var h='';[3,4,5,6,7,8,9,10,12,15,18,20,24,36].forEach(function(n){h+='<tr><td>'+n+'</td><td class="r">'+f(180*(n-2))+'°</td><td class="r">'+deg(180*(n-2),n).replace(/（.*$/,'')+'</td><td class="r">'+deg(360,n).replace(/（.*$/,'')+'</td><td class="r">'+n*(n-3)/2+'本</td></tr>'});$('tb').querySelector('tbody').innerHTML=h})();
+var K=['n1','k2','v2','n3','s3'];
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v})}catch(e){}
+function all(){one();inv();reg()}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s).then(function(){$('cp').textContent='コピーしました'},function(){prompt('URL',s)})}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
