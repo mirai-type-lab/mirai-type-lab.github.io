@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>条件付き確率の計算｜P_A(B)・ベイズの定理（原因の確率）・期待値と分散を分数のまま</title>
+<meta name="description" content="条件付き確率 P_A(B)＝P(A∩B)/P(A) を分数のまま途中式つきで計算。2つの原因からの確率（全確率）とベイズの定理（原因の確率）、人数の表からの条件付き確率と独立の判定、確率変数の期待値・分散・標準偏差も。高校数学Aの確かめに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/joken/">
+<meta property="og:title" content="条件付き確率の計算（途中式つき）">
+<meta property="og:description" content="P_A(B)＝P(A∩B)/P(A)。原因の確率（ベイズ）・表から・期待値と分散まで分数のまま。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/joken/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"条件付き確率の計算","url":"https://mirai-type-lab.github.io/joken/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"条件付き確率の公式は？","acceptedAnswer":{"@type":"Answer","text":"A が起きたときに B が起きる確率は P_A(B)＝P(A∩B)/P(A) です。人数で数えられるときは n(A∩B)/n(A) と同じです。"}},{"@type":"Question","name":"原因の確率（ベイズの定理）とは？","acceptedAnswer":{"@type":"Answer","text":"B が起きたとわかったとき、その原因が A である確率で、P_B(A)＝P(A)P_A(B)/{P(A)P_A(B)＋P(Ā)P_Ā(B)} です。"}},{"@type":"Question","name":"期待値と分散の求め方は？","acceptedAnswer":{"@type":"Answer","text":"期待値 E(X)＝Σ x·p、分散 V(X)＝E(X²)−{E(X)}²、標準偏差は √V(X) です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0;overflow-wrap:anywhere}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>条件付き確率の計算</h1>
+<p class="sub">P_A(B)・原因の確率（ベイズの定理）・表から・期待値と分散を、分数のまま途中式つきで</p>
+<div class="card">
+<div class="g">
+<span>求めたいもの</span><select id="s"><option value="bayes" selected>2つの原因 → 全体の確率と原因の確率</option><option value="tbl">人数（個数）の表 → 条件付き確率</option><option value="pr">P(A)・P(B)・P(A∩B) → 条件付き確率</option><option value="ex">確率変数 → 期待値・分散・標準偏差</option></select>
+<span id="l1">1</span><input id="v1" value="3/5">
+<span id="l2">2</span><input id="v2" value="1/50">
+<span id="l3">3</span><input id="v3" value="1/20">
+<span id="l4">4</span><input id="v4" value="">
+</div>
+<div class="res" id="r"></div>
+<div class="steps" id="st"></div>
+<p class="note" id="nt"></p>
+<button class="c" id="cb">この条件のURLをコピー</button>
+</div>
+<h2>公式のまとめ</h2>
+<div class="card scroll"><table class="h"><tr><th>名前</th><th>式</th></tr>
+<tr><td>条件付き確率</td><td>P_A(B)＝P(A∩B)/P(A)＝n(A∩B)/n(A)</td></tr>
+<tr><td>乗法定理</td><td>P(A∩B)＝P(A)·P_A(B)</td></tr>
+<tr><td>全確率</td><td>P(B)＝P(A)P_A(B)＋P(Ā)P_Ā(B)</td></tr>
+<tr><td>原因の確率（ベイズ）</td><td>P_B(A)＝P(A)P_A(B)/P(B)</td></tr>
+<tr><td>独立</td><td>P(A∩B)＝P(A)P(B)（P_A(B)＝P(B) と同じ）</td></tr>
+<tr><td>期待値</td><td>E(X)＝x₁p₁＋x₂p₂＋…</td></tr>
+<tr><td>分散・標準偏差</td><td>V(X)＝E(X²)−{E(X)}²、σ(X)＝√V(X)</td></tr></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>P_A(B) と P(A∩B) のちがいは？</dt><dd>P(A∩B) は「全体の中で A も B も起きる確率」、P_A(B) は「A が起きたとわかった中で B が起きる確率」です。分母が全体か A かがちがいます。例：40人中 男子20人、自転車通学の男子12人なら P(男子∩自転車)＝12/40＝3/10、P_男子(自転車)＝12/20＝3/5。</dd>
+<dt>原因の確率はどう求める？</dt><dd>工場Aが全体の 3/5 を作り不良率 1/50、工場Bが 2/5 を作り不良率 1/20 のとき、不良品が出る確率は 3/5×1/50＋2/5×1/20＝4/125。不良品が工場Aのものである確率は (3/250)÷(4/125)＝3/8 です。</dd>
+<dt>独立かどうかの見分け方は？</dt><dd>P(A∩B)＝P(A)×P(B) が成り立てば独立です。表なら P_A(B) と P(B) が等しいかで確かめられます。</dd>
+<dt>期待値の確率の合計が 1 にならないと？</dt><dd>確率の合計は必ず 1 です。合わないときは書きまちがいか、場合の見落としがあります。このページでは合計が 1 でないと知らせます。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=joken&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率の計算</a><a href="https://mirai-type-lab.github.io/baai/?utm_source=joken&amp;utm_medium=site&amp;utm_campaign=baai">順列・組み合わせ</a><a href="https://mirai-type-lab.github.io/shugo/?utm_source=joken&amp;utm_medium=site&amp;utm_campaign=shugo">集合の要素の個数</a><a href="https://mirai-type-lab.github.io/bunpu/?utm_source=joken&amp;utm_medium=site&amp;utm_campaign=bunpu">二項分布・正規分布</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=joken&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','joken_calc')}catch(e){}}}
+function z(s){return String(s).replace(/[０-９．／％]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[−ー－]/g,'-').replace(/[,，\s＋+]/g,'')}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a}
+var BAD=false;
+function R(a,b){if(b<0){a=-a;b=-b}var g=gcd(a,b)||1;a/=g;b/=g;if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b))BAD=true;return [a,b]}
+function mul(x,y){return R(x[0]*y[0],x[1]*y[1])}
+function dv(x,y){return R(x[0]*y[1],x[1]*y[0])}
+function ad(x,y){return R(x[0]*y[1]+y[0]*x[1],x[1]*y[1])}
+function sb(x,y){return R(x[0]*y[1]-y[0]*x[1],x[1]*y[1])}
+function I(n){return [n,1]}
+function v(x){return x[0]/x[1]}
+function eq(x,y){return x[0]===y[0]&&x[1]===y[1]}
+function fp(x){return x[1]===1?String(x[0]):x[0]+'/'+x[1]}
+function ap(n){return String(Math.round(n*1e6)/1e6)}
+function fs(x){return x[1]===1?String(x[0]):fp(x)+' (≈'+ap(v(x))+')'}
+function pc(x){return ap(v(x)*100)+'%'}
+function M(s){return String(s).replace(/-/g,'−')}
+/* 分数・小数・％・整数 を分数に */
+function pf(s){s=z(s);var m;
+ if((m=s.match(/^(-?\d{1,9})\/(\d{1,9})$/))){var b=Number(m[2]);if(b===0)return null;return R(Number(m[1]),b)}
+ var pct=false;if(/%$/.test(s)){pct=true;s=s.slice(0,-1)}
+ if((m=s.match(/^(-?)(\d{1,9})(?:\.(\d{1,6}))?$/))){var d=m[3]||'',den=Math.pow(10,d.length)*(pct?100:1);var n=Number(m[2]+d);return R(m[1]?-n:n,den)}
+ return null}
+function pn(s){s=z(s);if(!/^\d{1,7}$/.test(s))return null;return Number(s)}
+function err(m){$('r').innerHTML='';$('st').innerHTML='<span style="color:#c92a2a">'+m+'</span>'}
+function RS(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+M(x[1])+'</b></div>'}).join('')}
+function isP(x){return x[0]>=0&&x[0]<=x[1]}
+var CFG={bayes:{l:['P(A)：原因Aの確率','P_A(B)：Aのとき B が起きる確率','P_Ā(B)：Aでないとき B が起きる確率',null],d:['3/5','1/50','1/20',''],n:'確率は 1/50・0.02・2% のどれでも入れられます。例は「工場Aが3/5を作り不良率1/50、残りの工場は不良率1/20」。B＝不良品。'},
+ tbl:{l:['A かつ B の数','A かつ B でない数','A でなく B の数','A でも B でもない数'],d:['12','8','6','14'],n:'人数・個数は 0 以上の整数で。例は「40人のうち A＝男子、B＝自転車通学」。'},
+ pr:{l:['P(A)','P(B)','P(A∩B)：A も B も',null],d:['1/2','1/3','1/5',''],n:'分数・小数・％で入れられます。'},
+ ex:{l:['X のとる値（, 区切り）','それぞれの確率（, 区切り）',null,null],d:['1000、100、0','1/20、3/10、13/20','',''],n:'値は整数・分数・小数（マイナス可）、確率は分数・小数・％で。区切りは「,」「、」「 」どれでも。'}};
+var F=['v1','v2','v3','v4'];
+function lab(){var c=CFG[$('s').value];F.forEach(function(id,i){var on=c.l[i]!==null;$('l'+(i+1)).classList.toggle('hide',!on);$(id).classList.toggle('hide',!on);if(on)$('l'+(i+1)).textContent=c.l[i]});$('nt').textContent=c.n;
+ ['v1','v2','v3','v4'].forEach(function(id){$(id).setAttribute('inputmode',$('s').value==='tbl'?'numeric':'text')})}
+function calc(){BAD=false;var s=$('s').value,res=[],st=[];
+ if(s==='bayes'){var a=pf($('v1').value),b=pf($('v2').value),c=pf($('v3').value);
+  if(!a||!b||!c)return err('3つとも 分数（1/50）・小数（0.02）・％（2%）で入れてください');
+  if(!isP(a)||!isP(b)||!isP(c))return err('確率は 0 から 1 の間にしてください');
+  var na=sb(I(1),a),ab=mul(a,b),nab=mul(na,c),PB=ad(ab,nab);
+  st.push(M('P(Ā)＝1−'+fp(a)+'＝'+fp(na)));
+  st.push(M('P(A∩B)＝P(A)×P_A(B)＝'+fp(a)+'×'+fp(b)+'＝'+fp(ab)));
+  st.push(M('P(Ā∩B)＝P(Ā)×P_Ā(B)＝'+fp(na)+'×'+fp(c)+'＝'+fp(nab)));
+  st.push(M('P(B)＝'+fp(ab)+'＋'+fp(nab)+'＝'+fp(PB)));
+  res.push(['P(B)：B が起きる確率',fs(PB)]);
+  if(PB[0]===0){st.push('P(B)＝0 なので「B が起きたとき」の確率は決まりません')}
+  else{var A_B=dv(ab,PB);st.push(M('原因の確率 P_B(A)＝P(A∩B)/P(B)＝'+fp(ab)+'÷'+fp(PB)+'＝'+fp(A_B)));
+   res.push(['P_B(A)：B のとき原因が A',fs(A_B)]);res.push(['P_B(Ā)：B のとき原因が A でない',fs(sb(I(1),A_B))])}
+  var nB=sb(I(1),PB);if(nB[0]>0){var anb=mul(a,sb(I(1),b)),A_nB=dv(anb,nB);
+   st.push(M('B が起きないとき原因が A：P_B̄(A)＝P(A)(1−P_A(B))/(1−P(B))＝'+fp(anb)+'÷'+fp(nB)+'＝'+fp(A_nB)));res.push(['P_B̄(A)：B でないとき A',fs(A_nB)])}
+  var N=10000;st.push(M('1万回（1万個）にすると：A∩B ≈ '+ap(v(ab)*N)+'、Ā∩B ≈ '+ap(v(nab)*N)+'、B は合計 ≈ '+ap(v(PB)*N)));
+ }else if(s==='tbl'){var x=[];for(var i=0;i<4;i++){var t=pn($(F[i]).value);if(t===null)return err('4つとも 0 以上の整数で入れてください');x.push(t)}
+  var nA=x[0]+x[1],nB=x[0]+x[2],N=x[0]+x[1]+x[2]+x[3];if(N===0)return err('合計が 0 です');
+  st.push('全体 '+N+'、n(A)＝'+x[0]+'＋'+x[1]+'＝'+nA+'、n(B)＝'+x[0]+'＋'+x[2]+'＝'+nB+'、n(A∩B)＝'+x[0]);
+  var PA=R(nA,N),PB=R(nB,N),PAB=R(x[0],N);
+  res.push(['P(A)',fs(PA)],['P(B)',fs(PB)],['P(A∩B)',fs(PAB)]);
+  st.push('P(A)＝'+nA+'/'+N+'＝'+fp(PA)+'、P(B)＝'+nB+'/'+N+'＝'+fp(PB)+'、P(A∩B)＝'+x[0]+'/'+N+'＝'+fp(PAB));
+  if(nA>0){var t1=R(x[0],nA);res.push(['P_A(B)：A の中で B',fs(t1)]);st.push('P_A(B)＝n(A∩B)/n(A)＝'+x[0]+'/'+nA+'＝'+fp(t1))}
+  if(nB>0){var t2=R(x[0],nB);res.push(['P_B(A)：B の中で A',fs(t2)]);st.push('P_B(A)＝n(A∩B)/n(B)＝'+x[0]+'/'+nB+'＝'+fp(t2))}
+  var nnA=x[2]+x[3];if(nnA>0){var t3=R(x[2],nnA);res.push(['P_Ā(B)：A でない中で B',fs(t3)]);st.push('P_Ā(B)＝'+x[2]+'/'+nnA+'＝'+fp(t3))}
+  var pp=mul(PA,PB),ind=eq(pp,PAB);st.push('独立の判定：P(A)×P(B)＝'+fp(pp)+(ind?' ＝ ':' ≠ ')+'P(A∩B)＝'+fp(PAB)+' → '+(ind?'独立':'独立ではない'));
+  res.push(['A と B',ind?'独立':'独立でない']);
+  var u=nA+nB-x[0];st.push('P(A∪B)＝P(A)＋P(B)−P(A∩B)＝'+u+'/'+N+'＝'+fp(R(u,N)));
+ }else if(s==='pr'){var a=pf($('v1').value),b=pf($('v2').value),c=pf($('v3').value);
+  if(!a||!b||!c)return err('3つとも 分数・小数・％で入れてください');
+  if(!isP(a)||!isP(b)||!isP(c))return err('確率は 0 から 1 の間にしてください');
+  if(v(c)>Math.min(v(a),v(b)))return err('P(A∩B) は P(A) と P(B) より大きくなれません');
+  var u=sb(ad(a,b),c);if(v(u)>1)return err('P(A)＋P(B)−P(A∩B) が 1 をこえます。数を確かめてください');
+  if(a[0]>0){var t1=dv(c,a);res.push(['P_A(B)',fs(t1)]);st.push(M('P_A(B)＝P(A∩B)/P(A)＝'+fp(c)+'÷'+fp(a)+'＝'+fp(t1)))}
+  if(b[0]>0){var t2=dv(c,b);res.push(['P_B(A)',fs(t2)]);st.push(M('P_B(A)＝P(A∩B)/P(B)＝'+fp(c)+'÷'+fp(b)+'＝'+fp(t2)))}
+  res.push(['P(A∪B)',fs(u)]);st.push(M('P(A∪B)＝'+fp(a)+'＋'+fp(b)+'−'+fp(c)+'＝'+fp(u)));
+  var na=sb(I(1),a);if(na[0]>0){var t3=dv(sb(b,c),na);res.push(['P_Ā(B)',fs(t3)]);st.push(M('P_Ā(B)＝(P(B)−P(A∩B))/(1−P(A))＝'+fp(sb(b,c))+'÷'+fp(na)+'＝'+fp(t3)))}
+  var pp=mul(a,b),ind=eq(pp,c);st.push(M('独立の判定：P(A)×P(B)＝'+fp(pp)+(ind?' ＝ ':' ≠ ')+'P(A∩B) → '+(ind?'独立':'独立ではない')));res.push(['A と B',ind?'独立':'独立でない']);
+ }else{var sp=function(t){return z(t).replace(/[、,，]/g,' ').trim()};
+  var xs=String($('v1').value).replace(/[、，,]/g,' ').trim().split(/\s+/),ps=String($('v2').value).replace(/[、，,]/g,' ').trim().split(/\s+/);
+  if(!xs[0]||xs.length!==ps.length)return err('値と確率の数をそろえてください（今は 値 '+(xs[0]?xs.length:0)+' 個・確率 '+(ps[0]?ps.length:0)+' 個）');
+  if(xs.length>30)return err('30個までにしてください');
+  var X=[],P=[];for(var i=0;i<xs.length;i++){var a=pf(xs[i]),p=pf(ps[i]);if(!a)return err((i+1)+'番目の値が読めません');if(!p||!isP(p))return err((i+1)+'番目の確率は 0〜1 の分数・小数・％で');X.push(a);P.push(p)}
+  var sum=[0,1],E=[0,1],E2=[0,1];for(i=0;i<X.length;i++){sum=ad(sum,P[i]);E=ad(E,mul(X[i],P[i]));E2=ad(E2,mul(mul(X[i],X[i]),P[i]))}
+  if(!eq(sum,[1,1]))return err(M('確率の合計が '+fp(sum)+' です。合計は 1 になるはずです'));
+  var V=sb(E2,mul(E,E));
+  st.push(M('E(X)＝'+X.map(function(x,i){return fp(x)+'×'+fp(P[i])}).join('＋')+'＝'+fp(E)));
+  st.push(M('E(X²)＝'+X.map(function(x,i){return '('+fp(x)+')²×'+fp(P[i])}).join('＋')+'＝'+fp(E2)));
+  st.push(M('V(X)＝E(X²)−{E(X)}²＝'+fp(E2)+'−('+fp(E)+')²＝'+fp(V)));
+  var sd=Math.sqrt(v(V)),rs=Math.round(sd*1e9)/1e9,sdt;
+  var qn=Math.round(Math.sqrt(V[0])),qd=Math.round(Math.sqrt(V[1]));
+  if(qn*qn===V[0]&&qd*qd===V[1])sdt=fp(R(qn,qd));else sdt='√('+fp(V)+') ≈ '+ap(sd);
+  st.push('σ(X)＝√V(X)＝'+sdt);
+  res.push(['期待値 E(X)',fs(E)],['分散 V(X)',fs(V)],['標準偏差 σ(X)',sdt]);
+ }
+ if(BAD)return err('数が大きすぎて正確に計算できません。分母を小さくしてください');
+ $('r').innerHTML=RS(res);$('st').innerHTML=st.join('<br>');ev()}
+var qs=new URLSearchParams(location.search);
+if(qs.has('s')&&CFG[qs.get('s')]){$('s').value=qs.get('s');var d0=CFG[$('s').value].d;F.forEach(function(id,i){$(id).value=d0[i]})}
+lab();
+F.forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+$('s').addEventListener('change',function(){var d=CFG[$('s').value].d;lab();F.forEach(function(id,i){$(id).value=d[i]});calc()});
+$('cb').onclick=function(){var u=new URL(location.href.split('?')[0]);u.searchParams.set('s',$('s').value);var c=CFG[$('s').value];F.forEach(function(id,i){if(c.l[i]!==null)u.searchParams.set(id,$(id).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'};
+gt=true;calc();gt=false;
+})();
+</script>
+</body>
+</html>

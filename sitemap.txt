@@ -275,3 +275,4 @@ https://mirai-type-lab.github.io/zettaichi/
 https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/enshukaku/
 https://mirai-type-lab.github.io/bubun/
+https://mirai-type-lab.github.io/joken/
