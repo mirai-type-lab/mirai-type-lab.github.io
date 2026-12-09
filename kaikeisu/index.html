@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解と係数の関係の計算｜α＋β・αβ・α²＋β²・α³＋β³・2数を解にもつ方程式・3次方程式を途中式つきで</title>
+<meta name="description" content="2次方程式 ax²＋bx＋c＝0 の2つの解 α, β について、α＋β・αβ・α²＋β²・α³＋β³・1/α＋1/β・(α−β)²、判別式と解の種類、2解の符号、解そのもの（√のまま）を途中式つきで計算します。2数を解にもつ方程式、和と積から2数を求める、α＋1・2α・α²・1/α を解にもつ方程式、3次方程式の解と係数の関係も。分数のまま答えます。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kaikeisu/">
+<meta property="og:title" content="解と係数の関係の計算（対称式・2数を解にもつ方程式・3次方程式、途中式つき）">
+<meta property="og:description" content="x²−3x＋1＝0 なら α＋β＝3、αβ＝1、α²＋β²＝7、α³＋β³＝18。2数 3 と −5 を解にもつ方程式は x²＋2x−15＝0。途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kaikeisu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"解と係数の関係の計算","url":"https://mirai-type-lab.github.io/kaikeisu/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"解と係数の関係とは？","acceptedAnswer":{"@type":"Answer","text":"2次方程式 ax²＋bx＋c＝0 の2つの解を α, β とすると、α＋β＝−b/a、αβ＝c/a が成り立ちます。解を求めなくても、和と積から α²＋β² などが計算できます。"}},{"@type":"Question","name":"α²＋β² と α³＋β³ の求め方は？","acceptedAnswer":{"@type":"Answer","text":"α²＋β²＝(α＋β)²−2αβ、α³＋β³＝(α＋β)³−3αβ(α＋β) です。"}},{"@type":"Question","name":"2数を解にもつ2次方程式の作り方は？","acceptedAnswer":{"@type":"Answer","text":"2数を p, q とすると、x²−(p＋q)x＋pq＝0 です。係数が分数なら両辺に分母をかけて整数にします。"}},{"@type":"Question","name":"2つの解がともに正になる条件は？","acceptedAnswer":{"@type":"Answer","text":"実数解であること（判別式 D≧0）、α＋β＞0、αβ＞0 の3つがそろうときです。αβ＜0 なら異符号の2つの実数解です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>解と係数の関係の計算</h1>
+<p class="sub">2次方程式の α＋β・αβ から対称式（α²＋β²・α³＋β³ など）、判別式と解の符号、2数を解にもつ方程式、3次方程式の解と係数の関係を途中式つきで。分数・√のまま答えます</p>
+<h2>1. 2次方程式 ax²＋bx＋c＝0 の2つの解 α, β</h2>
+<div class="card">
+<div class="g">
+<span>a<small>3・−2・1/2 など（0 以外）</small></span><input id="a1" value="1">
+<span>b</span><input id="b1" value="-3">
+<span>c</span><input id="cc1" value="1">
+</div>
+<div class="big"><small id="t1"></small><b id="r1" style="font-size:20px"></b></div>
+<div class="res" id="g1"></div>
+<div class="steps" id="s1"></div>
+<button class="c" id="cb1">この条件のURLをコピー</button>
+</div>
+<h2>2. 2数 p, q を解にもつ2次方程式</h2>
+<div class="card">
+<div class="g">
+<span>p<small>3・−5・2/3 など</small></span><input id="p2" value="3">
+<span>q</span><input id="q2" value="-5">
+</div>
+<div class="big"><small id="t2"></small><b id="r2" style="font-size:22px"></b></div>
+<div class="steps" id="s2"></div>
+<button class="c" id="cb2">この条件のURLをコピー</button>
+</div>
+<h2>3. 和と積から2数を求める</h2>
+<div class="card">
+<div class="g">
+<span>2数の和<small>和 4・積 1 なら 2±√3</small></span><input id="s3in" value="4">
+<span>2数の積</span><input id="t3in" value="1">
+</div>
+<div class="big"><small id="t3"></small><b id="r3" style="font-size:22px"></b></div>
+<div class="steps" id="s3"></div>
+<button class="c" id="cb3">この条件のURLをコピー</button>
+</div>
+<h2>4. α, β を変えた2数を解にもつ方程式</h2>
+<div class="card">
+<div class="g">
+<span>a</span><input id="a4" value="1">
+<span>b</span><input id="b4" value="-3">
+<span>c</span><input id="cc4" value="1">
+<span>新しい2数</span><select id="m4"><option value="sh">α＋k, β＋k</option><option value="sc">kα, kβ</option><option value="sq">α², β²</option><option value="rc">1/α, 1/β</option><option value="ar">α＋1/β, β＋1/α</option></select>
+<span>k<small>α＋k・kα のとき使います</small></span><input id="k4" value="1">
+</div>
+<div class="big"><small id="t4"></small><b id="r4" style="font-size:22px"></b></div>
+<div class="steps" id="s4"></div>
+<button class="c" id="cb4">この条件のURLをコピー</button>
+</div>
+<h2>5. 3次方程式 ax³＋bx²＋cx＋d＝0 の解 α, β, γ</h2>
+<div class="card">
+<div class="g">
+<span>a</span><input id="a5" value="1">
+<span>b</span><input id="b5" value="-6">
+<span>c</span><input id="cc5" value="11">
+<span>d<small>x³−6x²＋11x−6＝0 の解は 1, 2, 3</small></span><input id="d5" value="-6">
+</div>
+<div class="big"><small id="t5"></small></div>
+<div class="res" id="g5"></div>
+<div class="steps" id="s5"></div>
+<button class="c" id="cb5">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>解と係数の関係とは？</dt><dd>2次方程式 ax²＋bx＋c＝0 の2つの解を α, β とすると、α＋β＝−b/a、αβ＝c/a です。a(x−α)(x−β) を展開して係数をくらべると出てきます。解が虚数でも成り立ちます。</dd>
+<dt>α²＋β² や α³＋β³ はどう計算する？</dt><dd>α と β を入れかえても変わらない式（対称式）は、α＋β と αβ だけで表せます。α²＋β²＝(α＋β)²−2αβ、α³＋β³＝(α＋β)³−3αβ(α＋β)、1/α＋1/β＝(α＋β)/αβ、(α−β)²＝(α＋β)²−4αβ です。</dd>
+<dt>2数を解にもつ2次方程式は？</dt><dd>2数を p, q とすると x²−(p＋q)x＋pq＝0 です。例：3 と −5 なら和 −2、積 −15 なので x²＋2x−15＝0。</dd>
+<dt>2つの解がともに正・ともに負・異符号になる条件は？</dt><dd>ともに正：D≧0 かつ α＋β＞0 かつ αβ＞0。ともに負：D≧0 かつ α＋β＜0 かつ αβ＞0。異符号：αβ＜0（このときは必ず D＞0）。</dd>
+<dt>3次方程式の解と係数の関係は？</dt><dd>ax³＋bx²＋cx＋d＝0 の解を α, β, γ とすると、α＋β＋γ＝−b/a、αβ＋βγ＋γα＝c/a、αβγ＝−d/a です。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=kaikeisu&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式（解の公式）</a><a href="https://mirai-type-lab.github.io/fukusosu/?utm_source=kaikeisu&amp;utm_medium=site&amp;utm_campaign=fukusosu">複素数</a><a href="https://mirai-type-lab.github.io/seishiki/?utm_source=kaikeisu&amp;utm_medium=site&amp;utm_campaign=seishiki">整式の割り算・因数定理</a><a href="https://mirai-type-lab.github.io/nijikansu/?utm_source=kaikeisu&amp;utm_medium=site&amp;utm_campaign=nijikansu">2次関数</a><a href="https://mirai-type-lab.github.io/futoushiki/?utm_source=kaikeisu&amp;utm_medium=site&amp;utm_campaign=futoushiki">不等式</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kaikeisu_calc')}catch(e){}}}
+function ab(a){return a<0n?-a:a}
+function g(a,b){a=ab(a);b=ab(b);while(b){var t=a%b;a=b;b=t}return a}
+function F(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d}var k=g(n,d)||1n;return [n/k,d/k]}
+function add(x,y){return F(x[0]*y[1]+y[0]*x[1],x[1]*y[1])}
+function sub(x,y){return F(x[0]*y[1]-y[0]*x[1],x[1]*y[1])}
+function mul(x,y){return F(x[0]*y[0],x[1]*y[1])}
+function dv(x,y){return F(x[0]*y[1],x[1]*y[0])}
+function z(x){return x[0]===0n}
+function sg(x){return x[0]>0n?1:x[0]<0n?-1:0}
+function fs(x){return (x[0]<0n?'−':'')+(x[1]===1n?ab(x[0]).toString():ab(x[0])+'/'+x[1])}
+function pr(x){return x[1]===1n&&x[0]>=0n?fs(x):'('+fs(x)+')'}
+function K(n){return F(BigInt(n))}
+function pf(s){s=String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[−ー－]/g,'-').replace(/／/g,'/').replace(/．/g,'.').replace(/\s/g,'');
+ var m;if((m=s.match(/^([+-]?\d+)\/(\d+)$/))){if(m[2]==='0')return null;return F(BigInt(m[1]),BigInt(m[2]))}
+ if((m=s.match(/^([+-]?)(\d*)\.?(\d*)$/))&&(m[2]||m[3])){var d=10n**BigInt(m[3].length);var n=BigInt((m[2]||'0')+m[3]);return F(m[1]==='-'?-n:n,d)}return null}
+function sup(k){return k>1?'<sup>'+k+'</sup>':''}
+function poly(a,v){var d=a.length-1,o='';a.forEach(function(c,i){var k=d-i;if(z(c))return;var s=sg(c),m=[ab(c[0]),c[1]],ms=fs(m);
+ var t=(k>0&&ms==='1')?'':(k>0&&m[1]!==1n?'('+ms+')':ms);o+=(o?(s<0?'−':'＋'):(s<0?'−':''))+t+(k>0?v+sup(k):'')});return o||'0'}
+// 係数を整数に（最高次を正に）
+function intf(a){var L=1n;a.forEach(function(c){L=L/g(L,c[1])*c[1]});var n=a.map(function(c){return c[0]*(L/c[1])});var G=0n;n.forEach(function(x){G=g(G,x)});if(!G)G=1n;
+ var s=n[0]<0n?-1n:1n;return n.map(function(x){return F(x/G*s)})}
+// √n を k√m（n は 0 以上の BigInt）
+function sqs(n){var k=1n,m=n;if(n>10n**14n)return null;for(var i=2n;i*i<=m;i++){while(m%(i*i)===0n){m/=i*i;k*=i}}return [k,m]}
+// √(分数) の表示
+function sqq(x){if(z(x))return '0';var r=sqs(x[0]*x[1]);if(!r)return '√('+fs(x)+')';var k=r[0],m=r[1],d=x[1],h=g(k,d);k/=h;d/=h;
+ var t=(m===1n?k.toString():(k===1n?'':k.toString())+'√'+m);return d===1n?t:(m===1n?t+'/'+d:'('+t+')/'+d)}
+// 2次方程式の解（係数は分数）
+function roots(a,b,c){var I=intf([a,b,c]),A=I[0][0],B=I[1][0],C=I[2][0],D=B*B-4n*A*C;
+ if(D===0n)return {D:D,txt:'x＝'+fs(F(-B,2n*A))+'（重解）'};
+ var r=sqs(ab(D));if(!r)return {D:D,txt:'（数が大きすぎて√を整理できません）'};var k=r[0],m=r[1],im=D<0n;
+ if(m===1n&&!im)return {D:D,txt:'x＝'+fs(F(-B+k,2n*A))+', '+fs(F(-B-k,2n*A))};
+ var h=g(g(B,k),2n*A),bb=-B/h,kk=k/h,dd=2n*A/h,rt=(kk===1n?'':kk.toString())+(m===1n?'':'√'+m)+(im?'i':'');if(kk===1n&&m===1n&&im)rt='i';
+ var t=(bb===0n?'±':fs(F(bb))+' ± ')+rt;if(bb===0n&&dd===1n)t='±'+rt;return {D:D,txt:'x＝'+(dd===1n?t:'('+t+')／'+dd)}}
+function eqs(S,P){var I=intf([K(1),[-S[0],S[1]],P]);return poly(I,'x')+'＝0'}
+function bad(r,m,s){$(r).textContent=m;$(s).innerHTML='';return}
+function cell(l,v){return '<div>'+l+'<b>'+v+'</b></div>'}
+// 1
+function one(){var a=pf($('a1').value),b=pf($('b1').value),c=pf($('cc1').value);$('g1').innerHTML='';if(!a||!b||!c)return bad('r1','係数を数で入れてください','s1');if(z(a))return bad('r1','a は 0 以外にしてください','s1');
+ $('t1').innerHTML=poly([a,b,c],'x')+'＝0';var s=dv([-b[0],b[1]],a),p=dv(c,a),st=[];
+ var q2=sub(mul(s,s),mul(K(2),p)),q3=sub(mul(mul(s,s),s),mul(mul(K(3),p),s)),d2=sub(mul(s,s),mul(K(4),p));
+ st.push('解と係数の関係：α＋β＝−b/a＝'+fs([-b[0],b[1]])+'／'+pr(a)+'＝'+fs(s)+'、αβ＝c/a＝'+fs(c)+'／'+pr(a)+'＝'+fs(p));
+ st.push('α²＋β²＝(α＋β)²−2αβ＝'+pr(s)+'²−2×'+pr(p)+'＝'+fs(q2));
+ st.push('α³＋β³＝(α＋β)³−3αβ(α＋β)＝'+pr(s)+'³−3×'+pr(p)+'×'+pr(s)+'＝'+fs(q3));
+ var h='';
+ if(!z(p)){var r1=dv(s,p),r2=dv(q2,p);st.push('1/α＋1/β＝(α＋β)/αβ＝'+fs(s)+'／'+pr(p)+'＝'+fs(r1));st.push('β/α＋α/β＝(α²＋β²)/αβ＝'+fs(q2)+'／'+pr(p)+'＝'+fs(r2));h=cell('1/α＋1/β',fs(r1))+cell('β/α＋α/β',fs(r2))}
+ else st.push('αβ＝0（解の1つが 0）なので 1/α＋1/β は考えられません。');
+ st.push('(α−β)²＝(α＋β)²−4αβ＝'+pr(s)+'²−4×'+pr(p)+'＝'+fs(d2)+(sg(d2)>=0?'、|α−β|＝'+sqq(d2):'（負なので α, β は虚数）'));
+ var D=sub(mul(b,b),mul(mul(K(4),a),c)),sd=sg(D),kind=sd>0?'異なる2つの実数解':sd===0?'重解（実数）':'異なる2つの虚数解';
+ st.push('判別式 D＝b²−4ac＝'+pr(b)+'²−4×'+pr(a)+'×'+pr(c)+'＝'+fs(D)+' → '+kind);
+ var sgn;if(sd<0)sgn='虚数解なので正・負はない';else if(sg(p)<0)sgn='異符号（正と負が1つずつ）';else if(sg(p)===0)sgn='1つは 0'+(z(s)?'（重解 0）':'、もう1つは '+fs(s));else sgn=sg(s)>0?'ともに正':'ともに負';
+ st.push('解の符号：'+(sd<0?'D＜0 なので虚数解。':sg(p)<0?'αβ＜0 なので異符号。':sg(p)===0?'αβ＝0。':'D≧0、αβ＞0、α＋β'+(sg(s)>0?'＞0':'＜0')+' なので'+sgn+'。'));
+ var R=roots(a,b,c);st.push('解の公式で確かめ：'+R.txt);
+ $('r1').innerHTML='α＋β＝'+fs(s)+'、αβ＝'+fs(p);
+ $('g1').innerHTML=cell('α²＋β²',fs(q2))+cell('α³＋β³',fs(q3))+h+cell('(α−β)²',fs(d2))+cell('判別式 D',fs(D))+cell('解の種類',kind)+cell('解の符号',sgn)+'<div style="grid-column:1/-1">解<b>'+R.txt.replace(/^x＝/,'')+'</b></div>';
+ $('s1').innerHTML=st.join('<br>');ev()}
+// 2
+function two(){var p=pf($('p2').value),q=pf($('q2').value);if(!p||!q)return bad('r2','数を入れてください','s2');
+ var S=add(p,q),P=mul(p,q),st=[];$('t2').innerHTML='2数 '+fs(p)+' と '+fs(q)+' を解にもつ';
+ st.push('和：'+fs(p)+'＋'+pr(q)+'＝'+fs(S)+'、積：'+fs(p)+'×'+pr(q)+'＝'+fs(P));
+ st.push('x²−(和)x＋(積)＝0 → '+poly([K(1),[-S[0],S[1]],P],'x')+'＝0');
+ var e=eqs(S,P);if(S[1]!==1n||P[1]!==1n)st.push('分母をはらって係数を整数に → '+e);
+ st.push('確かめ：(x−'+pr(p)+')(x−'+pr(q)+')＝0 を展開しても同じ式になります。');
+ $('r2').innerHTML=e;$('s2').innerHTML=st.join('<br>');ev()}
+// 3
+function three(){var S=pf($('s3in').value),P=pf($('t3in').value);if(!S||!P)return bad('r3','数を入れてください','s3');
+ $('t3').innerHTML='和 '+fs(S)+'、積 '+fs(P)+' の2数';var st=[];
+ st.push('2数は x²−(和)x＋(積)＝0 の2つの解：'+eqs(S,P));
+ var R=roots(K(1),[-S[0],S[1]],P),D=sub(mul(S,S),mul(K(4),P));
+ st.push('判別式 D＝(和)²−4×(積)＝'+pr(S)+'²−4×'+pr(P)+'＝'+fs(D)+(sg(D)<0?' ＜0 なので、2数は虚数（実数の2数はありません）':sg(D)===0?'＝0 なので2数は同じ数':' ＞0 なので異なる2つの実数'));
+ st.push('解の公式で '+R.txt);
+ $('r3').innerHTML=R.txt.replace(/^x＝/,'').replace(/（重解）/,'（2つとも同じ）');$('s3').innerHTML=st.join('<br>');ev()}
+// 4
+function four(){var a=pf($('a4').value),b=pf($('b4').value),c=pf($('cc4').value),k=pf($('k4').value),m=$('m4').value;
+ if(!a||!b||!c)return bad('r4','係数を数で入れてください','s4');if(z(a))return bad('r4','a は 0 以外にしてください','s4');
+ var s=dv([-b[0],b[1]],a),p=dv(c,a),st=[],S,P,nm;
+ st.push(poly([a,b,c],'x')+'＝0 で α＋β＝'+fs(s)+'、αβ＝'+fs(p));
+ if((m==='sh'||m==='sc')&&!k)return bad('r4','k を数で入れてください','s4');
+ if((m==='rc'||m==='ar')&&z(p))return bad('r4','αβ＝0（解に 0 がある）ので 1/α は考えられません','s4');
+ if(m==='sh'){nm='α＋'+pr(k)+', β＋'+pr(k);S=add(s,mul(K(2),k));P=add(add(p,mul(k,s)),mul(k,k));
+  st.push('和：(α＋k)＋(β＋k)＝(α＋β)＋2k＝'+fs(s)+'＋2×'+pr(k)+'＝'+fs(S));st.push('積：(α＋k)(β＋k)＝αβ＋k(α＋β)＋k²＝'+fs(p)+'＋'+pr(k)+'×'+pr(s)+'＋'+pr(k)+'²＝'+fs(P))}
+ else if(m==='sc'){nm=fs(k)+'α, '+fs(k)+'β';S=mul(k,s);P=mul(mul(k,k),p);
+  st.push('和：kα＋kβ＝k(α＋β)＝'+pr(k)+'×'+pr(s)+'＝'+fs(S));st.push('積：kα·kβ＝k²αβ＝'+pr(k)+'²×'+pr(p)+'＝'+fs(P))}
+ else if(m==='sq'){nm='α², β²';S=sub(mul(s,s),mul(K(2),p));P=mul(p,p);
+  st.push('和：α²＋β²＝(α＋β)²−2αβ＝'+pr(s)+'²−2×'+pr(p)+'＝'+fs(S));st.push('積：α²β²＝(αβ)²＝'+pr(p)+'²＝'+fs(P))}
+ else if(m==='rc'){nm='1/α, 1/β';S=dv(s,p);P=dv(K(1),p);
+  st.push('和：1/α＋1/β＝(α＋β)/αβ＝'+fs(s)+'／'+pr(p)+'＝'+fs(S));st.push('積：1/(αβ)＝1／'+pr(p)+'＝'+fs(P))}
+ else {nm='α＋1/β, β＋1/α';S=add(s,dv(s,p));P=add(add(p,K(2)),dv(K(1),p));
+  st.push('和：(α＋β)＋(α＋β)/αβ＝'+fs(s)+'＋'+fs(s)+'／'+pr(p)+'＝'+fs(S));st.push('積：(α＋1/β)(β＋1/α)＝αβ＋2＋1/(αβ)＝'+fs(p)+'＋2＋1／'+pr(p)+'＝'+fs(P))}
+ $('t4').innerHTML=nm+' を解にもつ2次方程式';var e=eqs(S,P);
+ st.push('x²−(和)x＋(積)＝0 → '+poly([K(1),[-S[0],S[1]],P],'x')+'＝0'+(S[1]!==1n||P[1]!==1n?'、分母をはらって '+e:''));
+ $('r4').innerHTML=e;$('s4').innerHTML=st.join('<br>');ev()}
+// 5
+function five(){var a=pf($('a5').value),b=pf($('b5').value),c=pf($('cc5').value),d=pf($('d5').value);$('g5').innerHTML='';$('t5').innerHTML='';
+ if(!a||!b||!c||!d){$('s5').innerHTML='係数を数で入れてください';return}if(z(a)){$('s5').innerHTML='a は 0 以外にしてください';return}
+ $('t5').innerHTML=poly([a,b,c,d],'x')+'＝0';var e1=dv([-b[0],b[1]],a),e2=dv(c,a),e3=dv([-d[0],d[1]],a),st=[];
+ st.push('α＋β＋γ＝−b/a＝'+fs(e1)+'、αβ＋βγ＋γα＝c/a＝'+fs(e2)+'、αβγ＝−d/a＝'+fs(e3));
+ var q2=sub(mul(e1,e1),mul(K(2),e2)),q3=add(sub(mul(mul(e1,e1),e1),mul(mul(K(3),e1),e2)),mul(K(3),e3));
+ st.push('α²＋β²＋γ²＝(α＋β＋γ)²−2(αβ＋βγ＋γα)＝'+pr(e1)+'²−2×'+pr(e2)+'＝'+fs(q2));
+ st.push('α³＋β³＋γ³＝(α＋β＋γ)³−3(α＋β＋γ)(αβ＋βγ＋γα)＋3αβγ＝'+pr(e1)+'³−3×'+pr(e1)+'×'+pr(e2)+'＋3×'+pr(e3)+'＝'+fs(q3));
+ var h=cell('α＋β＋γ',fs(e1))+cell('αβ＋βγ＋γα',fs(e2))+cell('αβγ',fs(e3))+cell('α²＋β²＋γ²',fs(q2))+cell('α³＋β³＋γ³',fs(q3));
+ if(!z(e3)){var r=dv(e2,e3);st.push('1/α＋1/β＋1/γ＝(αβ＋βγ＋γα)/αβγ＝'+fs(e2)+'／'+pr(e3)+'＝'+fs(r));h+=cell('1/α＋1/β＋1/γ',fs(r))}
+ else st.push('αβγ＝0（解に 0 がある）ので 1/α＋1/β＋1/γ は考えられません。');
+ $('g5').innerHTML=h;$('s5').innerHTML=st.join('<br>');ev()}
+var G={1:['a1','b1','cc1'],2:['p2','q2'],3:['s3in','t3in'],4:['a4','b4','cc4','m4','k4'],5:['a5','b5','cc5','d5']},FN={1:one,2:two,3:three,4:four,5:five},BT={1:'cb1',2:'cb2',3:'cb3',4:'cb4',5:'cb5'};
+var qs=new URLSearchParams(location.search);
+Object.keys(G).forEach(function(k){G[k].forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',FN[k]);$(i).addEventListener('change',FN[k])});
+ $(BT[k]).onclick=function(){var u=new URL(location.href.split('?')[0]);G[k].forEach(function(i){u.searchParams.set(i,$(i).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'}});
+gt=true;one();two();three();four();five();gt=false;
+})();
+</script>
+</body>
+</html>
