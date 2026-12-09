@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分配算・倍数算・やりとり算・平均算・方陣算の計算｜途中式つきで答え合わせ</title>
+<meta name="description" content="分配算（AはBの何倍より多い・少ない）、やりとり算（わたした後の比から何個わたしたか）、倍数算（同じ数ずつ増えて比が変わる）、平均算（合わせた平均・てんびん図で人数）、方陣算（中実・中空、外側1周から1辺）を途中式つきで計算。中学受験・中学数学の答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/baisu/">
+<meta property="og:title" content="分配算・倍数算・やりとり算・平均算・方陣算の計算（途中式つき）">
+<meta property="og:description" content="分ける・わたす・同じ数ずつ増える・平均・正方形にならべる問題を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/baisu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"分配算・倍数算・やりとり算・平均算・方陣算の計算","url":"https://mirai-type-lab.github.io/baisu/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"分配算の解き方は？","acceptedAnswer":{"@type":"Answer","text":"「AはBの k倍より m 多い」なら、合計から m を引くと B の (k＋1) 個分になります。B＝(合計−m)÷(k＋1)、A＝合計−B です。少ない時は m を足します。"}},{"@type":"Question","name":"やりとり算（倍数算）で合計が変わらない時は？","acceptedAnswer":{"@type":"Answer","text":"AからBへわたしても2人の合計は変わりません。わたした後のAは 合計×p÷(p＋q) なので、わたした数＝はじめのA−わたした後のA です。"}},{"@type":"Question","name":"2人が同じ数ずつ増える（減る）倍数算は？","acceptedAnswer":{"@type":"Answer","text":"差が変わらないことを使います。差÷(p−q) が比の1つ分で、後のA＝p×1つ分。増えた数＝後のA−はじめのA（マイナスなら減った数）です。"}},{"@type":"Question","name":"平均算の公式は？","acceptedAnswer":{"@type":"Answer","text":"全体の平均＝(人数1×平均1＋人数2×平均2)÷(人数1＋人数2)。人数を求める時は、てんびん図の考えで 人数1:人数2＝(平均2と全体の差):(平均1と全体の差) になります。"}},{"@type":"Question","name":"方陣算の人数の公式は？","acceptedAnswer":{"@type":"Answer","text":"1辺 n 人の正方形にならべると中まで全部で n×n 人、外側1周は (n−1)×4 人。中がからの k 列の方陣は n×n−(n−2k)×(n−2k) 人です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>分配算・倍数算・平均算・方陣算</h1>
+<p class="sub">中学受験・中学数学の「比と平均の特殊算」を途中式つきで</p>
+<h2>1. 分配算（AはBの何倍より多い・少ない）</h2>
+<div class="card">
+<div class="g"><span>2人の合計<small>お金・個数など</small></span><input id="t" value="1000" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>A は B の何倍</span><input id="k" value="3" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>それより</span><div style="display:flex;gap:6px"><input id="m" value="200" inputmode="decimal"><select id="ms"><option value="1">多い</option><option value="-1">少ない</option></select></div></div>
+<div class="big"><small>A と B</small><b id="o1">-</b></div>
+<div class="steps" id="x1"></div>
+</div>
+<h2>2. やりとり算（AからBへわたして比が p:q）</h2>
+<div class="card">
+<div class="g"><span>A のはじめの数</span><input id="a" value="700" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>B のはじめの数</span><input id="b" value="500" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>わたした後の比 A : B の p</span><input id="p" value="1" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>わたした後の比 A : B の q</span><input id="q" value="2" inputmode="decimal"></div>
+<div class="big"><small>答え</small><b id="o2">-</b></div>
+<div class="steps" id="x2"></div>
+</div>
+<h2>3. 倍数算（2人が同じ数ずつ増える・減る）</h2>
+<div class="card">
+<div class="g"><span>A のはじめの数</span><input id="c" value="1200" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>B のはじめの数</span><input id="d" value="800" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>後の比 A : B の p</span><input id="r" value="5" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>後の比 A : B の q</span><input id="s" value="3" inputmode="decimal"></div>
+<div class="big"><small>答え</small><b id="o3">-</b></div>
+<div class="steps" id="x3"></div>
+</div>
+<h2>4. 平均算（2つの組を合わせた平均・人数）</h2>
+<div class="card">
+<div class="g"><span>組1の人数</span><input id="n1" value="20" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>組1の平均</span><input id="a1" value="72" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>組2の人数</span><input id="n2" value="30" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>組2の平均</span><input id="a2" value="62" inputmode="decimal"></div>
+<div class="big"><small>全体の平均</small><b id="o4">-</b></div>
+<div class="steps" id="x4"></div>
+<p class="note" style="margin-top:12px">逆に、全体の人数と平均から組ごとの人数を出す</p>
+<div class="g" style="margin-top:8px"><span>全体の人数</span><input id="N" value="40" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>全体の平均</span><input id="M" value="65" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>組1の平均</span><input id="b1" value="70" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>組2の平均</span><input id="b2" value="60" inputmode="decimal"></div>
+<div class="big"><small>組1・組2の人数</small><b id="o5">-</b></div>
+<div class="steps" id="x5"></div>
+</div>
+<h2>5. 方陣算（正方形にならべる）</h2>
+<div class="card">
+<div class="g"><span>1辺の人数（いちばん外側）<small>碁石・タイルなども可</small></span><input id="w" value="10" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>何列（中がからの方陣）<small>中までびっしりなら空のまま</small></span><input id="j" value="2" inputmode="decimal"></div>
+<div class="big"><small>全部の人数</small><b id="o6">-</b></div>
+<div class="steps" id="x6"></div>
+<p class="note" style="margin-top:12px">逆に、いちばん外側1周の人数から1辺を出す</p>
+<div class="g" style="margin-top:8px"><span>外側1周の人数</span><input id="o" value="36" inputmode="decimal"></div>
+<div class="big"><small>1辺と中まで全部の人数</small><b id="o7">-</b></div>
+<div class="steps" id="x7"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>分配算の解き方は？</dt><dd>「AはBの k倍より m 多い」なら、合計から m を引くと B の (k＋1) 個分になります。B＝(合計−m)÷(k＋1)、A＝合計−B です。少ない時は m を足します。</dd><dt>やりとり算（倍数算）で合計が変わらない時は？</dt><dd>AからBへわたしても2人の合計は変わりません。わたした後のAは 合計×p÷(p＋q) なので、わたした数＝はじめのA−わたした後のA です。</dd><dt>2人が同じ数ずつ増える（減る）倍数算は？</dt><dd>差が変わらないことを使います。差÷(p−q) が比の1つ分で、後のA＝p×1つ分。増えた数＝後のA−はじめのA（マイナスなら減った数）です。</dd><dt>平均算の公式は？</dt><dd>全体の平均＝(人数1×平均1＋人数2×平均2)÷(人数1＋人数2)。人数を求める時は、てんびん図の考えで 人数1:人数2＝(平均2と全体の差):(平均1と全体の差) になります。</dd><dt>方陣算の人数の公式は？</dt><dd>1辺 n 人の正方形にならべると中まで全部で n×n 人、外側1周は (n−1)×4 人。中がからの k 列の方陣は n×n−(n−2k)×(n−2k) 人です。</dd><dt>答えが小数やマイナスになったら？</dt><dd>問題の数字が合っていない（ありえない組み合わせ）ことが多いです。このページでは、そのときは理由を表示します。</dd></dl>
+<p class="note">計算はこのページの中だけで行います。分配算は「兄は弟の2倍より300円多く、2人で3,000円」のような問題に、やりとり算は「姉が妹に何枚あげると1:2になる」のような問題にそのまま使えます。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/tsurukame/?utm_source=baisu&amp;utm_medium=site&amp;utm_campaign=tsurukame">つるかめ算・和差算・年齢算・過不足算</a><a href="https://mirai-type-lab.github.io/shigoto/?utm_source=baisu&amp;utm_medium=site&amp;utm_campaign=shigoto">仕事算・ニュートン算・植木算</a><a href="https://mirai-type-lab.github.io/tabibito/?utm_source=baisu&amp;utm_medium=site&amp;utm_campaign=tabibito">旅人算・通過算・流水算</a><a href="https://mirai-type-lab.github.io/tokeizan/?utm_source=baisu&amp;utm_medium=site&amp;utm_campaign=tokeizan">時計算</a><a href="https://mirai-type-lab.github.io/noudo/?utm_source=baisu&amp;utm_medium=site&amp;utm_campaign=noudo">食塩水の濃度</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=baisu&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/heikin/?utm_source=baisu&amp;utm_medium=site&amp;utm_campaign=heikin">平均</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=baisu&amp;utm_medium=site&amp;utm_campaign=wariai">割合</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．－]/g,function(c){return c==='－'?'-':String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/,/g,'').trim();if(s===''||!/^-?[0-9.]+$/.test(s))return NaN;return Number(s)}
+function f(x,d){if(Math.abs(x)<1e-9)x=0;return x.toLocaleString('ja-JP',{minimumFractionDigits:0,maximumFractionDigits:d==null?3:d})}
+function isI(x){return Math.abs(x-Math.round(x))<1e-9}
+var W='<br><span class="warn">整数になりません。問題の数字を確かめてください。</span>';
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','baisu_calc')}catch(e){}}}
+function no(o,x,t){$(o).textContent='-';$(x).textContent=t||''}
+function one(){var t=num($('t').value),k=num($('k').value),m=num($('m').value),sg=+$('ms').value;
+ if(!(t>0&&k>0&&m>=0)){no('o1','x1');return}
+ var mm=sg*m,B=(t-mm)/(k+1),A=t-B;
+ var h='A＝B×'+f(k)+(sg>0?'＋':'−')+f(m)+' なので<br>合計'+(sg>0?'から '+f(m)+' を引く':'に '+f(m)+' を足す')+'と B の（'+f(k)+'＋1）個分：'+f(t)+(sg>0?'−':'＋')+f(m)+'＝'+f(t-mm)+'<br>B＝'+f(t-mm)+'÷'+f(k+1)+'＝'+f(B,4)+'<br>A＝'+f(t)+'−'+f(B,4)+'＝'+f(A,4)+'<br>たしかめ：'+f(B,4)+'×'+f(k)+(sg>0?'＋':'−')+f(m)+'＝'+f(B*k+mm,4);
+ if(B<-1e-9||A<-1e-9){$('o1').textContent='ありえない';$('x1').innerHTML=h+'<br><span class="warn">どちらかがマイナスになります。数字を確かめてください。</span>';ev();return}
+ $('o1').textContent='A '+f(A,4)+'・B '+f(B,4);$('x1').innerHTML=h+(isI(A)&&isI(B)?'':W);ev()}
+function two(){var a=num($('a').value),b=num($('b').value),p=num($('p').value),q=num($('q').value);
+ if(!(a>=0&&b>=0&&p>0&&q>0)){no('o2','x2');return}
+ var T=a+b,A2=T*p/(p+q),B2=T-A2,x=a-A2;
+ var h='わたしても合計は変わらない：'+f(a)+'＋'+f(b)+'＝'+f(T)+'<br>比の1つ分＝'+f(T)+'÷（'+f(p)+'＋'+f(q)+'）＝'+f(T/(p+q),4)+'<br>後のA＝'+f(T/(p+q),4)+'×'+f(p)+'＝'+f(A2,4)+'、後のB＝'+f(B2,4)+'<br>'+f(a)+'−'+f(A2,4)+'＝'+f(x,4);
+ var r=Math.abs(x)<1e-9?'わたさなくてよい':(x>0?'AからBへ '+f(x,4):'BからAへ '+f(-x,4));
+ $('o2').textContent=r;$('x2').innerHTML=h+'<br>→ '+r+(isI(x)?'':W);ev()}
+function three(){var a=num($('c').value),b=num($('d').value),p=num($('r').value),q=num($('s').value);
+ if(!(a>=0&&b>=0&&p>0&&q>0)){no('o3','x3');return}
+ if(Math.abs(p-q)<1e-9){no('o3','x3','p と q がおなじだと、差のある2人は同じ数ずつでは p:q になれません。');return}
+ var D=a-b,u=D/(p-q),A2=u*p,B2=u*q,x=A2-a;
+ var h='同じ数ずつ増減しても差は変わらない：'+f(a)+'−'+f(b)+'＝'+f(D)+'<br>差は比の（'+f(p)+'−'+f(q)+'）＝'+f(p-q)+' つ分<br>1つ分＝'+f(D)+'÷'+f(p-q)+'＝'+f(u,4)+'<br>後のA＝'+f(u,4)+'×'+f(p)+'＝'+f(A2,4)+'、後のB＝'+f(B2,4)+'<br>'+f(A2,4)+'−'+f(a)+'＝'+f(x,4);
+ if(u<1e-9||A2<-1e-9||B2<-1e-9){$('o3').textContent='ありえない';$('x3').innerHTML=h+'<br><span class="warn">大きい方（A か B）と比の大きい方が合っていないか、差が0です。</span>';ev();return}
+ var r=Math.abs(x)<1e-9?'増減なし':(x>0?f(x,4)+' ずつ増えた':f(-x,4)+' ずつ減った');
+ $('o3').textContent=r;$('x3').innerHTML=h+'<br>→ '+r+'（B：'+f(b)+'→'+f(B2,4)+'）'+(isI(x)?'':W);ev()}
+function four(){var n1=num($('n1').value),a1=num($('a1').value),n2=num($('n2').value),a2=num($('a2').value);
+ if(!(n1>=0&&n2>=0&&n1+n2>0&&a1>=0&&a2>=0)){no('o4','x4');return}
+ var S=n1*a1+n2*a2,M=S/(n1+n2);
+ $('o4').textContent=f(M,4);$('x4').innerHTML='合計＝'+f(n1)+'×'+f(a1)+'＋'+f(n2)+'×'+f(a2)+'＝'+f(n1*a1,4)+'＋'+f(n2*a2,4)+'＝'+f(S,4)+'<br>全体の平均＝'+f(S,4)+'÷（'+f(n1)+'＋'+f(n2)+'）＝'+f(M,4)+(isI(M)?'':'（分数なら '+f(S,4)+'/'+f(n1+n2)+'）');ev()}
+function five(){var N=num($('N').value),M=num($('M').value),b1=num($('b1').value),b2=num($('b2').value);
+ if(!(N>0&&M>=0&&b1>=0&&b2>=0)){no('o5','x5');return}
+ if(Math.abs(b1-b2)<1e-9){no('o5','x5','組1と組2の平均がおなじだと、人数は決まりません。');return}
+ var n1=N*(M-b2)/(b1-b2),n2=N-n1;
+ var h='てんびん図：組1は全体と '+f(Math.abs(b1-M),4)+'、組2は '+f(Math.abs(M-b2),4)+' はなれている<br>人数の比 組1:組2＝'+f(Math.abs(M-b2),4)+':'+f(Math.abs(b1-M),4)+'（はなれ方の逆）<br>組1＝'+f(N)+'×'+f(Math.abs(M-b2),4)+'÷'+f(Math.abs(b1-b2),4)+'＝'+f(n1,4)+'人、組2＝'+f(N)+'−'+f(n1,4)+'＝'+f(n2,4)+'人<br>たしかめ：（'+f(n1,4)+'×'+f(b1)+'＋'+f(n2,4)+'×'+f(b2)+'）÷'+f(N)+'＝'+f((n1*b1+n2*b2)/N,4);
+ if(n1<-1e-9||n2<-1e-9){$('o5').textContent='ありえない';$('x5').innerHTML=h+'<br><span class="warn">全体の平均は、2つの組の平均のあいだに入っていなければなりません。</span>';ev();return}
+ $('o5').textContent=f(n1,4)+'人・'+f(n2,4)+'人';$('x5').innerHTML=h+(isI(n1)&&isI(n2)?'':W);ev()}
+function six(){var w=num($('w').value),js=z2h($('j').value).trim(),j=js===''?0:num(js);
+ if(!(w>=1&&isI(w))||isNaN(j)||j<0||!isI(j)){no('o6','x6',isNaN(w)||isNaN(j)?'':'1辺・列の数は整数にしてください。');return}
+ var out=w===1?1:4*w-4,h='外側1周＝（'+f(w)+'−1）×4＝'+f(out)+'人';
+ if(j===0||2*j>=w){var t=w*w;$('o6').textContent=f(t)+'人';$('x6').innerHTML=h+'<br>中までびっしり：'+f(w)+'×'+f(w)+'＝'+f(t)+'人'+(j>0?'<br><span class="note">'+f(j)+'列だと中まで埋まるので、中まで全部と同じです。</span>':'');ev();return}
+ var i=w-2*j,t=w*w-i*i;
+ h+='<br>中のあいている正方形の1辺＝'+f(w)+'−'+f(j)+'×2＝'+f(i)+'<br>'+f(w)+'×'+f(w)+'−'+f(i)+'×'+f(i)+'＝'+f(w*w)+'−'+f(i*i)+'＝'+f(t)+'人<br>べつの考え：（'+f(w)+'−'+f(j)+'）×'+f(j)+'×4＝'+f((w-j)*j*4)+'人';
+ $('o6').textContent=f(t)+'人';$('x6').innerHTML=h;ev()}
+function seven(){var o=num($('o').value);if(!(o>0)){no('o7','x7');return}
+ var w=o/4+1;var h='1辺＝外側1周÷4＋1＝'+f(o)+'÷4＋1＝'+f(w,4);
+ if(!isI(w)||w<2){$('o7').textContent='ありえない';$('x7').innerHTML=h+'<br><span class="warn">外側1周の人数は4の倍数（4以上）になります。</span>';ev();return}
+ $('o7').textContent='1辺 '+f(w)+'人・全部 '+f(w*w)+'人';$('x7').innerHTML=h+'人<br>中まで全部＝'+f(w)+'×'+f(w)+'＝'+f(w*w)+'人';ev()}
+var K=['t','k','m','ms','a','b','p','q','c','d','r','s','n1','a1','n2','a2','N','M','b1','b2','w','j','o'];
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<20)$(k).value=v})}catch(e){}
+function all(){one();two();three();four();five();six();seven()}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s).then(function(){$('cp').textContent='コピーしました'},function(){prompt('URL',s)})}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
