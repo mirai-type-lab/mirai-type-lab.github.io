@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三角関数の方程式・不等式の計算｜sinθ=1/2・cosθ&lt;√3/2・tanθ≧1、2次式型も単位円と途中式つきで</title>
+<meta name="description" content="sinθ=k・cosθ=k・tanθ=k と sin(θ+α) 型の方程式・不等式を 0°≦θ&lt;360° で解きます。答えは度とラジアン（π/6 など）の両方、一般解・単位円の図・途中式つき。2sin²θ−sinθ−1=0 のような2次式型も。高校数学IIの答え合わせに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/sanhoutei/">
+<meta property="og:title" content="三角関数の方程式・不等式の計算（単位円・途中式つき）">
+<meta property="og:description" content="sinθ=k・cosθ&lt;k・tanθ≧k、θ+α 型、2次式型を度とラジアンで。単位円の図つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/sanhoutei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"三角関数の方程式・不等式の計算","url":"https://mirai-type-lab.github.io/sanhoutei/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"sinθ=1/2 の解は？","acceptedAnswer":{"@type":"Answer","text":"0≦θ<2π では θ=π/6, 5π/6（30°, 150°）です。単位円で y座標が 1/2 になる点を読みます。一般解は θ=π/6+2nπ, 5π/6+2nπ です。"}},{"@type":"Question","name":"三角関数の不等式の解き方は？","acceptedAnswer":{"@type":"Answer","text":"まず等号の方程式を解いて境目の角を出し、単位円で条件を満たす部分（sinなら直線 y=k より上か下か）を読んで範囲にします。tanは θ=90°,270° で定義されないので、その点は答えに入りません。"}},{"@type":"Question","name":"sin(θ+α) の形はどう解く？","acceptedAnswer":{"@type":"Answer","text":"θ+α=φ とおき、φ の範囲を α≦φ<360°+α にずらしてから解き、最後に θ=φ−α に戻します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>三角関数の方程式・不等式</h1>
+<p class="sub">sinθ・cosθ・tanθ ＝/＜/≦ k を 0°≦θ＜360°（0≦θ＜2π）で。度とラジアン・単位円・途中式つき</p>
+<h2>1. sin(θ＋α)・cos(θ＋α)・tan(θ＋α) と k をくらべる</h2>
+<div class="card">
+<div class="g">
+<span>関数</span><select id="f1"><option value="sin">sin</option><option value="cos">cos</option><option value="tan">tan</option></select>
+<span>ずらす角 α<small>sinθ そのままなら 0（度で入力、−30 も可）</small></span><input id="al1" value="0" inputmode="decimal">
+<span>くらべ方</span><select id="op1"><option value="=">＝</option><option value="&gt;">＞</option><option value="&gt;=">≧</option><option value="&lt;">＜</option><option value="&lt;=">≦</option></select>
+<span>k<small>1/2・√3/2・-√2/2・1/√3・0.3 など</small></span><input id="k1" value="1/2">
+</div>
+<div class="big"><small id="q1"></small><b id="a1" style="font-size:20px"></b></div>
+<div id="r1"></div>
+<div id="svg1" style="text-align:center;margin-top:8px"></div>
+<div class="steps" id="s1"></div>
+<button class="c" id="cp1">この条件のURLをコピー</button>
+</div>
+<h2>2. 2次式型：a·t²＋b·t＋c と 0 をくらべる（t＝sinθ か cosθ）</h2>
+<div class="card">
+<div class="g">
+<span>t は</span><select id="f2"><option value="sin">sinθ</option><option value="cos">cosθ</option></select>
+<span>a（t² の係数）</span><input id="a2" value="2">
+<span>b（t の係数）</span><input id="b2" value="-1">
+<span>c（定数）</span><input id="c2" value="-1">
+<span>くらべ方</span><select id="op2"><option value="=">＝ 0</option><option value="&gt;">＞ 0</option><option value="&gt;=">≧ 0</option><option value="&lt;">＜ 0</option><option value="&lt;=">≦ 0</option></select>
+</div>
+<p class="note">cos²θ が入る式は cos²θ＝1−sin²θ で sin だけの式に直してから入れます（例：2cos²θ＋sinθ−1＝0 → −2sin²θ＋sinθ＋1＝0）。</p>
+<div class="big"><small id="q2"></small><b id="ans2" style="font-size:20px"></b></div>
+<div class="steps" id="s2"></div>
+<button class="c" id="cp2">この条件のURLをコピー</button>
+</div>
+<h2>よく使う値（0°≦θ＜360°）</h2>
+<div class="card scroll"><table class="h" id="tb"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>sinθ＝1/2 の解は？</dt><dd>0≦θ＜2π では θ＝π/6, 5π/6（30°, 150°）。単位円で y座標が 1/2 になる2点です。一般解は θ＝π/6＋2nπ, 5π/6＋2nπ（n は整数）。</dd>
+<dt>不等式はどう読む？</dt><dd>まず「＝」にして境目の角を出し、単位円で sin なら直線 y＝k より上（＞）か下（＜）、cos なら x＝k より右か左の部分を読みます。≦・≧ なら境目の角も入れます。</dd>
+<dt>tan の不等式で 90°・270° は？</dt><dd>tanθ は θ＝90°, 270°（π/2, 3π/2）で定義されないので、答えの範囲にその角は入りません（「＜」で区切ります）。</dd>
+<dt>θ＋α の形は？</dt><dd>θ＋α＝φ とおくと、0°≦θ＜360° のとき α≦φ＜360°＋α。この範囲で φ を求めて、θ＝φ−α に戻します。</dd>
+<dt>きれいな角にならない k は？</dt><dd>sinθ＝0.3 のような値は、度で小数2けたまでの近い値と、ラジアンの近い値を出します（≈ つき）。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/sankansu/?utm_source=sanhoutei&amp;utm_medium=site&amp;utm_campaign=sankansu">加法定理・合成</a><a href="https://mirai-type-lab.github.io/sankakuhi/?utm_source=sanhoutei&amp;utm_medium=site&amp;utm_campaign=sankakuhi">三角比の値</a><a href="https://mirai-type-lab.github.io/futoushiki/?utm_source=sanhoutei&amp;utm_medium=site&amp;utm_campaign=futoushiki">不等式（1次・2次）</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=sanhoutei&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var E=1e-9,$=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','sanhoutei_calc')}catch(e){}}}
+function z2h(s){return String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[－−ー]/g,'-').replace(/／/g,'/').replace(/．/g,'.').replace(/＋/g,'+').replace(/ルート/g,'√').replace(/\s/g,'')}
+function num(s){s=z2h(s);if(s==='')return NaN;
+ var t=s.replace(/(\d*\.?\d+)√(\d*\.?\d+)/g,'($1*Math.sqrt($2))').replace(/√(\d*\.?\d+)/g,'Math.sqrt($1)').replace(/√\(/g,'Math.sqrt(');
+ if(!/^[0-9.+\-*/()]*$/.test(t.replace(/Math\.sqrt/g,'')))return NaN;
+ try{var v=Function('"use strict";return ('+t+')')();return (typeof v==='number'&&isFinite(v))?v:NaN}catch(e){return NaN}}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a}
+function nrm(d){d=d%360;if(d<0)d+=360;if(Math.abs(d-360)<1e-7||Math.abs(d)<1e-7)d=0;return d}
+function exact(d){return Math.abs(d-Math.round(d))<1e-7}
+function fd(d){if(exact(d))return Math.round(d)+'°';return '≈'+(Math.round(d*100)/100)+'°'}
+function fr(d){var r=d/180;if(Math.abs(r)<1e-12)return '0';var dens=[1,2,3,4,6,12,5,8,9,10,18,36];for(var i=0;i<dens.length;i++){var q=dens[i],n=r*q;if(Math.abs(n-Math.round(n))<1e-7){n=Math.round(n);var g=gcd(n,q);n/=g;var dd=q/g;var s=(n<0?'−':'')+(Math.abs(n)===1?'':Math.abs(n))+'π';return dd===1?s:s+'/'+dd}}return '≈'+(Math.round(d*Math.PI/180*10000)/10000)}
+function both(d){return fd(d)+'（'+fr(d)+'）'}
+function F(f,x){var r=x*Math.PI/180;return f==='sin'?Math.sin(r):f==='cos'?Math.cos(r):Math.tan(r)}
+// φ-solutions of f(φ)=k in [lo,lo+360)
+function base(f,k){if(f!=='tan'&&Math.abs(k)>1+E)return null;if(f!=='tan')k=Math.max(-1,Math.min(1,k));
+ var b=f==='sin'?Math.asin(k):f==='cos'?Math.acos(k):Math.atan(k);b=b*180/Math.PI;if(Math.abs(b-Math.round(b))<1e-7)b=Math.round(b);return b}
+function phiSols(f,k,lo){var b=base(f,k);if(b===null)return [];var c=f==='sin'?[b,180-b]:f==='cos'?[b,-b]:[b,b+180];var out=[];
+ c.forEach(function(x){for(var n=-3;n<=3;n++){var y=x+360*n;if(y>=lo-1e-9&&y<lo+360-1e-9){if(!out.some(function(o){return Math.abs(o-y)<1e-7}))out.push(y)}}});return out.sort(function(a,b){return a-b})}
+function cmp(v,op,k){var d=v-k;if(op==='=')return Math.abs(d)<1e-9;if(op==='>')return d>1e-9;if(op==='>=')return d>-1e-9;if(op==='<')return d<-1e-9;return d<1e-9}
+var opS={'=':'＝','>':'＞','>=':'≧','<':'＜','<=':'≦'};
+// generic: crit θ points (solutions/asymptotes), condition fn on θ, isSol(θ)
+function solveRange(pts,cond,bad){
+ var P=[0];pts.forEach(function(p){p=nrm(p);if(!P.some(function(o){return Math.abs(o-p)<1e-7}))P.push(p)});P.sort(function(a,b){return a-b});
+ var pieces=[];for(var i=0;i<P.length;i++){var p=P[i],nx=i+1<P.length?P[i+1]:360;
+  pieces.push({pt:true,a:p,ok:!bad(p)&&cond(p)});pieces.push({pt:false,a:p,b:nx,ok:cond((p+nx)/2)&&!bad((p+nx)/2)})}
+ var iv=[],cur=null;
+ pieces.forEach(function(pc){if(pc.ok){if(!cur){cur={s:pc.a,si:pc.pt,e:pc.pt?pc.a:pc.b,ei:pc.pt}}else{cur.e=pc.pt?pc.a:pc.b;cur.ei=pc.pt}}else if(cur){if(!pc.pt){}iv.push(cur);cur=null}});
+ if(cur){cur.end360=true;iv.push(cur)}
+ return iv}
+function ivText(iv){if(!iv.length)return '解なし';
+ if(iv.length===1&&iv[0].s===0&&iv[0].si&&iv[0].end360)return '0°≦θ＜360°（すべての θ）';
+ return iv.map(function(x){if(x.si&&x.ei&&Math.abs(x.s-x.e)<1e-9&&!x.end360)return 'θ＝'+both(x.s);
+  var e=x.end360?360:x.e,ei=x.end360?false:x.ei;return both(x.s)+(x.si?' ≦ ':' ＜ ')+'θ'+(ei?' ≦ ':' ＜ ')+both(e)}).join('<br>')}
+function circle(f,phis,condPhi,k){var W=240,c=120,R=95,s='<svg viewBox="0 0 '+W+' '+W+'" width="'+W+'" height="'+W+'" role="img" aria-label="単位円">';
+ s+='<line x1="10" y1="'+c+'" x2="'+(W-10)+'" y2="'+c+'" stroke="#bbb"/><line x1="'+c+'" y1="10" x2="'+c+'" y2="'+(W-10)+'" stroke="#bbb"/><circle cx="'+c+'" cy="'+c+'" r="'+R+'" fill="none" stroke="#999"/>';
+ if(condPhi){var d='',on=false;for(var t=0;t<=360;t+=1){var ok=condPhi(t);var x=c+R*Math.cos(t*Math.PI/180),y=c-R*Math.sin(t*Math.PI/180);if(ok){d+=(on?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);on=true}else on=false}if(d)s+='<path d="'+d+'" fill="none" stroke="#3b5bdb" stroke-width="5" opacity=".55"/>'}
+ if(f==='sin'&&Math.abs(k)<=1.3){var yy=c-R*k;s+='<line x1="10" y1="'+yy+'" x2="'+(W-10)+'" y2="'+yy+'" stroke="#e8590c" stroke-dasharray="4 3"/>'}
+ if(f==='cos'&&Math.abs(k)<=1.3){var xx=c+R*k;s+='<line x1="'+xx+'" y1="10" x2="'+xx+'" y2="'+(W-10)+'" stroke="#e8590c" stroke-dasharray="4 3"/>'}
+ if(f==='tan'){var b=Math.atan(k);s+='<line x1="'+(c+R*1.25*Math.cos(b))+'" y1="'+(c-R*1.25*Math.sin(b))+'" x2="'+(c-R*1.25*Math.cos(b))+'" y2="'+(c+R*1.25*Math.sin(b))+'" stroke="#e8590c" stroke-dasharray="4 3"/>';
+  var ty=c-R*k;if(ty>5&&ty<W-5)s+='<line x1="'+(c+R)+'" y1="10" x2="'+(c+R)+'" y2="'+(W-10)+'" stroke="#ccc"/><circle cx="'+(c+R)+'" cy="'+ty+'" r="3" fill="#e8590c"/>'}
+ phis.forEach(function(p){var x=c+R*Math.cos(p*Math.PI/180),y=c-R*Math.sin(p*Math.PI/180);s+='<line x1="'+c+'" y1="'+c+'" x2="'+x+'" y2="'+y+'" stroke="#3b5bdb"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#3b5bdb"/>'});
+ s+='<text x="'+(W-14)+'" y="'+(c-4)+'" font-size="11" fill="#888">x</text><text x="'+(c+4)+'" y="18" font-size="11" fill="#888">y</text></svg>';
+ return s+'<div class="note">'+(f==='sin'?'オレンジの線 y＝k':f==='cos'?'オレンジの線 x＝k':'オレンジの線は傾き k')+'、青い点が等号の角（θ＋α）、青い弧が条件を満たす部分</div>'}
+function one(){var f=$('f1').value,op=$('op1').value,al=num($('al1').value),k=num($('k1').value);
+ var lbl=f+'(θ'+(al?(al>0?'＋':'−')+Math.abs(al)+'°':'')+') '+opS[op]+' '+z2h($('k1').value);$('q1').textContent=lbl+'（0°≦θ＜360°）';
+ if(isNaN(al)||isNaN(k)){$('a1').textContent='数を入れてください';$('r1').innerHTML='';$('s1').innerHTML='';$('svg1').innerHTML='';return}
+ var st=[];var phs=phiSols(f,k,al);
+ if(al)st.push('θ＋'+al+'°＝φ とおく。0°≦θ＜360° より '+al+'°≦φ＜'+(360+al)+'°。');
+ var b=base(f,k);
+ if(b===null){st.push('−1≦'+f+'φ≦1 なので、'+f+'φ＝'+(Math.round(k*10000)/10000)+' となる φ はありません。')}
+ else{st.push((f==='sin'?'単位円で y座標が ':f==='cos'?'単位円で x座標が ':'傾き（y/x）が ')+(Math.round(k*10000)/10000)+' になる角：基本の角 '+both(b)+(f==='sin'?' と 180°−その角':f==='cos'?' と −その角':' と ＋180°')+'。');
+  st.push((al?'φ':'θ')+' の範囲で：'+phs.map(both).join(', ')+(phs.length?'':'（なし）'))}
+ var thetas=phs.map(function(p){return nrm(p-al)}).sort(function(a,b){return a-b});
+ if(al&&phs.length)st.push('θ＝φ−'+al+'° に戻す：'+thetas.map(both).join(', '));
+ var html='';
+ if(op==='='){ $('a1').innerHTML=thetas.length?thetas.map(fd).join(', '):'解なし';
+  html=thetas.length?'<div class="res"><div>度<b>'+thetas.map(fd).join(', ')+'</b></div><div>ラジアン<b>'+thetas.map(fr).join(', ')+'</b></div></div>':'';
+  if(b!==null){var g=f==='sin'?(Math.abs(Math.abs(b)-90)<1e-9?[b]:[b,180-b]):f==='cos'?(Math.abs(b)<1e-9||Math.abs(b-180)<1e-9?[b]:[b,-b]):[b];var per=f==='tan'?180:360;
+   st.push('一般解（n は整数）：'+g.map(function(x){var y=x-al;var fy=fr(y);return 'θ＝'+(fy==='0'?'':fy+'＋')+(per===360?'2nπ':'nπ')}).join('、 ')+'（度では ＋'+per+'°×n）')}
+ }else{
+  var pts=thetas.slice();if(f==='tan'){[90,270].forEach(function(a){pts.push(nrm(a-al))})}
+  var bad=function(t){if(f!=='tan')return false;var p=t+al;return Math.abs(Math.cos(p*Math.PI/180))<1e-9};
+  var cond=function(t){if(bad(t))return false;var v=F(f,t+al);if(thetas.some(function(x){return Math.abs(x-t)<1e-7}))return op.indexOf('=')>=0;return cmp(v,op,k)};
+  var iv=solveRange(pts,cond,bad);$('a1').innerHTML=ivText(iv);
+  st.push('単位円で'+(f==='sin'?'直線 y＝k より'+(op[0]==='>'?'上':'下'):f==='cos'?'直線 x＝k より'+(op[0]==='>'?'右':'左'):'tan の値が k より'+(op[0]==='>'?'大きい':'小さい'))+'部分を読む'+(op.length>1?'（境目の角もふくむ）':'（境目の角はふくまない）')+(f==='tan'?'。tan は θ＋α＝90°, 270° で定義されないのでその角は入らない':'')+'。')}
+ $('r1').innerHTML=html;
+ var cp=op==='='?null:function(p){if(f==='tan'&&Math.abs(Math.cos(p*Math.PI/180))<1e-6)return false;return cmp(F(f,p),op,k)||phs.some(function(x){return Math.abs(nrm(x)-p)<0.5})&&op.length>1};
+ $('svg1').innerHTML=circle(f,phs,cp,k);$('s1').innerHTML=st.join('<br>');ev()}
+function sq(n){var r=Math.round(Math.sqrt(n));return r*r===n?r:-1}
+function fracS(p,q){if(q<0){p=-p;q=-q}var g=gcd(p,q)||1;p/=g;q/=g;return q===1?String(p):(p<0?'−':'')+Math.abs(p)+'/'+q}
+function two(){var f=$('f2').value,op=$('op2').value,a=num($('a2').value),b=num($('b2').value),c=num($('c2').value);
+ var T=f+'θ';var st=[];
+ $('q2').textContent='a·'+T+'²＋b·'+T+'＋c '+opS[op]+' 0（0°≦θ＜360°）';
+ if([a,b,c].some(isNaN)){$('ans2').textContent='数を入れてください';$('s2').innerHTML='';return}
+ st.push(T+'＝t とおくと −1≦t≦1。 '+(a?a+'t²':'')+(b?(b>0&&a?'＋':'')+b+'t':'')+(c?(c>0?'＋':'')+c:'')+' '+opS[op]+' 0');
+ var roots=[];
+ if(Math.abs(a)<E){if(Math.abs(b)<E){st.push('t をふくまない式です。')}else{roots=[-c/b];st.push('1次式：t＝'+(Math.round(-c/b*10000)/10000))}}
+ else{var D=b*b-4*a*c;st.push('判別式 D＝b²−4ac＝'+(Math.round(D*10000)/10000));
+  if(D<-E){st.push('D＜0 なので t の実数解はありません。')}
+  else{var isInt=[a,b,c].every(function(x){return Math.abs(x-Math.round(x))<E});
+   if(Math.abs(D)<E){roots=[-b/(2*a)]}else{roots=[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)].sort(function(x,y){return x-y})}
+   var shown=roots.map(function(r,i){if(isInt){var Di=Math.round(D),s=sq(Di);if(s>=0){var nn=-Math.round(b)+(roots.length===1?0:(i===0?-1:1)*s*(a>0?1:-1));return fracS(nn,2*Math.round(a))}var kk=1;for(var u2=Math.floor(Math.sqrt(Di));u2>=1;u2--){if(Di%(u2*u2)===0){kk=u2;break}}var m=Di/(kk*kk),B=-Math.round(b),A2=2*Math.round(a);var gg=gcd(gcd(B,kk),A2)||1;var B1=B/gg,k1=kk/gg,A1=A2/gg;var sg=((i===0)===(a>0))?'−':'＋';if(A1<0){A1=-A1;B1=-B1;sg=sg==='−'?'＋':'−'}var rt=(k1===1?'':k1)+'√'+m;var nume=(B1===0?(sg==='−'?'−':'')+rt:B1+sg+rt);return (A1===1?nume:(B1===0?nume:'('+nume+')')+'/'+A1)+' ≈ '+(Math.round(r*10000)/10000)}return String(Math.round(r*10000)/10000)});
+   st.push('t＝'+shown.join(', '))}}
+ var inr=roots.filter(function(r){return r>=-1-E&&r<=1+E});
+ if(roots.length)st.push('−1≦t≦1 に入るのは：'+(inr.length?inr.map(function(r){return Math.round(r*10000)/10000}).join(', '):'なし'));
+ var th=[];inr.forEach(function(r){phiSols(f,r,0).forEach(function(p){p=nrm(p);if(!th.some(function(o){return Math.abs(o-p)<1e-7}))th.push(p)});st.push(T+'＝'+(Math.round(r*10000)/10000)+' → θ＝'+phiSols(f,r,0).map(both).join(', '))});
+ th.sort(function(x,y){return x-y});
+ var g=function(t){var v=F(f,t);return a*v*v+b*v+c};
+ if(op==='='){$('ans2').innerHTML=th.length?th.map(both).join('<br>'):'解なし'}
+ else{var cond=function(t){if(th.some(function(x){return Math.abs(x-t)<1e-7}))return op.indexOf('=')>=0;return cmp(g(t),op,0)};
+  var iv=solveRange(th,cond,function(){return false});$('ans2').innerHTML=ivText(iv);
+  st.push('t の式の符号を、境目の角で区切った各区間で調べて合わせる。')}
+ $('s2').innerHTML=st.join('<br>');ev()}
+function table(){var h='<tr><th>θ</th><th>rad</th><th class="r">sin</th><th class="r">cos</th><th class="r">tan</th></tr>';
+ var S={0:'0',30:'1/2',45:'√2/2',60:'√3/2',90:'1'},T={0:'0',30:'1/√3',45:'1',60:'√3',90:'なし',120:'−√3',135:'−1',150:'−1/√3'};
+ var neg=function(v){return v==='0'?v:'−'+v};
+ [0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330].forEach(function(d){var q=Math.floor(d/90),r=d-90*q,sr=S[r],cr=S[90-r];
+  var sn=[sr,cr,neg(sr),neg(cr)][q],cs=[cr,neg(sr),neg(cr),sr][q];
+  h+='<tr><td>'+d+'°</td><td>'+fr(d)+'</td><td class="r">'+sn+'</td><td class="r">'+cs+'</td><td class="r">'+T[d%180]+'</td></tr>'});
+ $('tb').innerHTML=h}
+function url(ids){var u=new URL(location.href.split('?')[0]);ids.forEach(function(i){u.searchParams.set(i,$(i).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString())}
+var q=new URLSearchParams(location.search);['f1','al1','op1','k1','f2','a2','b2','c2','op2'].forEach(function(i){if(q.has(i))$(i).value=q.get(i)});
+['f1','al1','op1','k1'].forEach(function(i){$(i).addEventListener('input',one);$(i).addEventListener('change',one)});
+['f2','a2','b2','c2','op2'].forEach(function(i){$(i).addEventListener('input',two);$(i).addEventListener('change',two)});
+$('cp1').onclick=function(){url(['f1','al1','op1','k1']);this.textContent='コピーしました'};
+$('cp2').onclick=function(){url(['f2','a2','b2','c2','op2']);this.textContent='コピーしました'};
+gt=true;table();one();two();gt=false;
+})();
+</script>
+</body>
+</html>
