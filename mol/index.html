@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物質量（mol）の計算｜分子量・質量・粒子の数・気体の体積・モル濃度を途中式つきで</title>
+<meta name="description" content="化学式（H2SO4・Ca(OH)2・CuSO4・5H2O など）から分子量・式量を表つきで出し、mol⇔質量⇔粒子の数（6.0×10²³）⇔気体の体積（22.4 L）を相互に計算。モル濃度、質量パーセント濃度と密度からモル濃度、うすめる量も途中式つきで。化学基礎の問題にそのまま使えます。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/mol/">
+<meta property="og:title" content="物質量（mol）の計算（途中式つき）">
+<meta property="og:description" content="分子量・mol・質量・粒子の数・気体の体積・モル濃度を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/mol/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"物質量（mol）の計算","url":"https://mirai-type-lab.github.io/mol/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"物質量（mol）とは？","acceptedAnswer":{"@type":"Answer","text":"粒子 6.0×10²³ 個を 1 mol とする数え方です。1 mol の質量は分子量（式量）に g をつけた値、気体なら 0℃・1.013×10⁵Pa で 22.4 L です。"}},{"@type":"Question","name":"CuSO4・5H2O の式量は？","acceptedAnswer":{"@type":"Answer","text":"「・」の後ろの水和水も足します。CuSO4 が 160、5H2O が 5×18＝90 で、合わせて 250 です（Cu＝64 の場合）。"}},{"@type":"Question","name":"質量パーセント濃度からモル濃度にするには？","acceptedAnswer":{"@type":"Answer","text":"水溶液 1 L（1000 cm³）で考えます。質量は 1000×密度 g、そのうち溶質は ×濃度/100 g、それを分子量で割ると 1 L 中の mol、つまりモル濃度です。"}},{"@type":"Question","name":"うすめる時の量は？","acceptedAnswer":{"@type":"Answer","text":"うすめても溶質の mol は変わらないので、もとの濃度×もとの体積＝作る濃度×作る体積 です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>物質量（mol）の計算</h1>
+<p class="sub">化学式から分子量・mol・質量・粒子の数・気体の体積・モル濃度を途中式つきで（化学基礎）</p>
+<h2>1. 化学式から分子量・式量</h2>
+<div class="card">
+<div class="g"><span>化学式<small>例 H2SO4・Ca(OH)2・CuSO4・5H2O・C6H12O6</small></span><input id="f" value="H2SO4" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+<div class="big"><small>分子量（式量）</small><b id="oM">-</b></div>
+<div class="scroll"><table class="h" id="tM"></table></div>
+<div class="steps" id="xM"></div>
+</div>
+<h2>2. mol ⇔ 質量 ⇔ 粒子の数 ⇔ 気体の体積</h2>
+<div class="card">
+<div class="g"><span>わかっている量</span><select id="kd"><option value="g">質量（g）</option><option value="mol">物質量（mol）</option><option value="n">粒子の数（個）</option><option value="L">気体の体積（L、0℃・1.013×10⁵Pa）</option></select></div>
+<div class="g" style="margin-top:8px"><span>その値<small>粒子の数は 3.0e23 や 3.0×10^23 でも可</small></span><input id="v" value="49" inputmode="decimal"></div>
+<div class="note">分子量（モル質量）は上の 1. の値を使います。</div>
+<div class="res"><div>物質量<b id="r1">-</b></div><div>質量<b id="r2">-</b></div><div>粒子の数<b id="r3">-</b></div><div>気体なら体積<b id="r4">-</b></div></div>
+<div class="steps" id="x2"></div>
+</div>
+<h2>3. モル濃度・質量パーセント濃度</h2>
+<div class="card">
+<div class="tabs" id="tb"><button data-t="a" class="on">溶質と体積→モル濃度</button><button data-t="b">％と密度→モル濃度</button><button data-t="c">うすめる</button></div>
+<div id="ta">
+<div class="g"><span>溶かした溶質（g）</span><input id="sg" value="4.0" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>水溶液の体積（mL）</span><input id="sv" value="250" inputmode="decimal"></div>
+</div>
+<div id="tb2" class="hide">
+<div class="g"><span>質量パーセント濃度（％）</span><input id="pw" value="98" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>密度（g/cm³）</span><input id="pd" value="1.84" inputmode="decimal"></div>
+</div>
+<div id="tc" class="hide">
+<div class="g"><span>もとのモル濃度（mol/L）</span><input id="c1" value="6.0" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>作りたいモル濃度（mol/L）</span><input id="c2" value="0.10" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>作りたい量（mL）</span><input id="cv" value="500" inputmode="decimal"></div>
+</div>
+<div class="big"><small id="l3">モル濃度</small><b id="o3">-</b></div>
+<div class="steps" id="x3"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>物質量（mol）とは？</dt><dd>粒子 6.0×10²³ 個を 1 mol とする数え方です。1 mol の質量は分子量（式量）に g をつけた値、気体なら 0℃・1.013×10⁵Pa で 22.4 L です。</dd><dt>CuSO4・5H2O の式量は？</dt><dd>「・」の後ろの水和水も足します。CuSO4 が 160、5H2O が 5×18＝90 で、合わせて 250 です（Cu＝64 の場合）。</dd><dt>質量パーセント濃度からモル濃度にするには？</dt><dd>水溶液 1 L（1000 cm³）で考えます。質量は 1000×密度 g、そのうち溶質は ×濃度/100 g、それを分子量で割ると 1 L 中の mol、つまりモル濃度です。</dd><dt>うすめる時の量は？</dt><dd>うすめても溶質の mol は変わらないので、もとの濃度×もとの体積＝作る濃度×作る体積 です。</dd></dl>
+<p class="note">原子量は教科書・入試でよく使う概数（H＝1.0、C＝12、N＝14、O＝16、Na＝23、Cl＝35.5、Cu＝64 など）、アボガドロ定数は 6.0×10²³/mol、気体1 mol の体積は 22.4 L（0℃・1.013×10⁵Pa）で計算します。問題で別の値が指定されたらそちらに合わせてください。計算はこのページの中だけで行います。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/noudo/?utm_source=mol&amp;utm_medium=site&amp;utm_campaign=noudo">食塩水の濃度</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=mol&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/furiko/?utm_source=mol&amp;utm_medium=site&amp;utm_campaign=furiko">振り子と落下</a><a href="https://mirai-type-lab.github.io/ohm/?utm_source=mol&amp;utm_medium=site&amp;utm_campaign=ohm">オームの法則</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=mol&amp;utm_medium=site&amp;utm_campaign=tani">単位の変換</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','mol_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/，/g,',').trim()}
+function aw(e){return AW[e]===1?'1.0':String(AW[e])}
+var AW={H:1.0,He:4.0,Li:6.9,Be:9.0,B:10.8,C:12,N:14,O:16,F:19,Ne:20,Na:23,Mg:24,Al:27,Si:28,P:31,S:32,Cl:35.5,Ar:40,K:39,Ca:40,Cr:52,Mn:55,Fe:56,Co:59,Ni:59,Cu:64,Zn:65,Br:80,Ag:108,Sn:119,I:127,Ba:137,Au:197,Hg:201,Pb:207};
+var NA=6.0e23,VM=22.4;
+function r4(x){if(!isFinite(x))return '-';var a=Math.abs(x);if(a!==0&&(a>=1e6||a<1e-3))return sci(x);return String(+x.toPrecision(4))}
+function sci(x){if(x===0)return '0';var e=Math.floor(Math.log10(Math.abs(x)));var m=x/Math.pow(10,e);m=+m.toFixed(2);if(Math.abs(m)>=10){m=+(m/10).toFixed(2);e++}return m+'×10<sup>'+e+'</sup>'}
+function num(s){s=z2h(s).replace(/\s/g,'').replace(/[×x\*]10\^?(-?\d+)/,'e$1');if(s==='')return NaN;return Number(s)}
+// 化学式の読み取り：要素ごとの個数
+function parse(f){f=z2h(f).replace(/\s/g,'').replace(/[·•･・\.]/g,'*').replace(/[₀-₉]/g,function(c){return String(c.charCodeAt(0)-0x2080)});
+ if(!f)throw '化学式を入れてください';
+ var parts=f.split('*'),tot={},order=[];
+ parts.forEach(function(p){var m=p.match(/^(\d+)(.*)$/),k=1;if(m&&m[2]){k=+m[1];p=m[2]}
+  var c=grp(p);Object.keys(c).forEach(function(e){if(!(e in tot)){tot[e]=0;order.push(e)}tot[e]+=c[e]*k})});
+ return {tot:tot,order:order}}
+function grp(s){var st=[{}],i=0,ord=[];
+ while(i<s.length){var ch=s[i];
+  if(ch==='('||ch==='['){st.push({});i++;continue}
+  if(ch===')'||ch===']'){if(st.length<2)throw 'かっこの数が合いません';var g=st.pop();i++;var n='';while(i<s.length&&/\d/.test(s[i]))n+=s[i++];var k=n?+n:1;var t=st[st.length-1];Object.keys(g).forEach(function(e){t[e]=(t[e]||0)+g[e]*k});continue}
+  var m=s.slice(i).match(/^([A-Z][a-z]?)(\d*)/);
+  if(!m)throw '「'+s.slice(i,i+3)+'」が読めません（元素記号は大文字で始めます）';
+  if(!(m[1] in AW))throw '元素「'+m[1]+'」はこのページの原子量の表にありません';
+  var t2=st[st.length-1];t2[m[1]]=(t2[m[1]]||0)+(m[2]?+m[2]:1);i+=m[0].length}
+ if(st.length!==1)throw 'かっこの数が合いません';return st[0]}
+var M=NaN,FN='';
+function calcM(){var f=$('f').value;M=NaN;FN=z2h(f).replace(/\s/g,'');
+ try{var r=parse(f);var h='<tr><th>元素</th><th class="r">原子量</th><th class="r">個数</th><th class="r">小計</th></tr>',s=0,ex=[];
+  r.order.forEach(function(e){var n=r.tot[e];var v=AW[e]*n;s+=v;h+='<tr><td>'+e+'</td><td class="r">'+aw(e)+'</td><td class="r">'+n+'</td><td class="r">'+(+v.toFixed(2))+'</td></tr>';ex.push(aw(e)+(n>1?'×'+n:''))});
+  M=+s.toFixed(2);$('oM').textContent=M;$('tM').innerHTML=h;$('xM').innerHTML=FN+'：'+ex.join('＋')+'＝'+M+'<br>→ 1 mol の質量（モル質量）は '+M+' g/mol';
+ }catch(e){$('oM').textContent='-';$('tM').innerHTML='';$('xM').innerHTML='<span class="warn">'+e+'</span>'}}
+function calc2(){var kd=$('kd').value,v=num($('v').value),ids=['r1','r2','r3','r4'];ids.forEach(function(i){$(i).textContent='-'});
+ if(!isFinite(M)){$('x2').innerHTML='<span class="warn">先に 1. の化学式を正しく入れてください。</span>';return}
+ if(!(v>0)){$('x2').textContent='0より大きい値を入れてください。';return}
+ var n,h='';
+ if(kd==='g'){n=v/M;h='物質量＝質量÷モル質量＝'+r4(v)+'÷'+M+'＝'+r4(n)+' mol'}
+ else if(kd==='mol'){n=v;h='物質量＝'+r4(n)+' mol'}
+ else if(kd==='n'){n=v/NA;h='物質量＝粒子の数÷6.0×10<sup>23</sup>＝'+sci(v)+'÷(6.0×10<sup>23</sup>)＝'+r4(n)+' mol'}
+ else {n=v/VM;h='物質量＝体積÷22.4＝'+r4(v)+'÷22.4＝'+r4(n)+' mol'}
+ var g=n*M,N=n*NA,L=n*VM;
+ h+='<br>質量＝'+r4(n)+'×'+M+'＝'+r4(g)+' g<br>粒子の数＝'+r4(n)+'×6.0×10<sup>23</sup>＝'+sci(N)+' 個<br>気体の体積＝'+r4(n)+'×22.4＝'+r4(L)+' L（気体のときだけ。液体・固体には使えません）';
+ $('r1').innerHTML=r4(n)+' mol';$('r2').innerHTML=r4(g)+' g';$('r3').innerHTML=sci(N)+' 個';$('r4').innerHTML=r4(L)+' L';$('x2').innerHTML=h;ev()}
+var T='a';
+function calc3(){var h='',o='-';
+ if(T==='a'){$('l3').textContent='モル濃度';var g=num($('sg').value),ml=num($('sv').value);
+  if(!isFinite(M)){$('x3').innerHTML='<span class="warn">先に 1. の化学式を正しく入れてください。</span>';$('o3').textContent='-';return}
+  if(!(g>0&&ml>0)){$('x3').textContent='0より大きい値を入れてください。';$('o3').textContent='-';return}
+  var n=g/M,L=ml/1000,c=n/L;o=r4(c)+' mol/L';
+  h='溶質の物質量＝'+r4(g)+'÷'+M+'＝'+r4(n)+' mol<br>体積＝'+r4(ml)+' mL＝'+r4(L)+' L<br>モル濃度＝'+r4(n)+'÷'+r4(L)+'＝'+r4(c)+' mol/L'}
+ else if(T==='b'){$('l3').textContent='モル濃度';var w=num($('pw').value),d=num($('pd').value);
+  if(!isFinite(M)){$('x3').innerHTML='<span class="warn">先に 1. の化学式を正しく入れてください。</span>';$('o3').textContent='-';return}
+  if(!(w>0&&w<=100&&d>0)){$('x3').textContent='濃度は0〜100％、密度は0より大きい値を入れてください。';$('o3').textContent='-';return}
+  var m=1000*d,s=m*w/100,n2=s/M;o=r4(n2)+' mol/L';
+  h='水溶液 1 L（1000 cm³）で考える<br>水溶液の質量＝1000×'+r4(d)+'＝'+r4(m)+' g<br>溶質の質量＝'+r4(m)+'×'+r4(w)+'/100＝'+r4(s)+' g<br>溶質の物質量＝'+r4(s)+'÷'+M+'＝'+r4(n2)+' mol → モル濃度 '+r4(n2)+' mol/L'}
+ else {$('l3').textContent='もとの液の量';var c1=num($('c1').value),c2=num($('c2').value),v=num($('cv').value);
+  if(!(c1>0&&c2>0&&v>0)){$('x3').textContent='0より大きい値を入れてください。';$('o3').textContent='-';return}
+  if(c2>c1){$('x3').innerHTML='<span class="warn">うすめて濃くすることはできません（作りたい濃度がもとの濃度より高い）。</span>';$('o3').textContent='-';return}
+  var x=c2*v/c1;o=r4(x)+' mL';
+  h='溶質の mol はうすめても同じ：'+r4(c1)+'×x＝'+r4(c2)+'×'+r4(v)+'<br>x＝'+r4(c2)+'×'+r4(v)+'÷'+r4(c1)+'＝'+r4(x)+' mL<br>→ もとの液 '+r4(x)+' mL に水を加えて全体を '+r4(v)+' mL にする（加える水はおよそ '+r4(v-x)+' mL。実際はメスフラスコで標線まで）'}
+ $('o3').textContent=o;$('x3').innerHTML=h;ev()}
+function all(){calcM();calc2();calc3()}
+var K=['f','kd','v','sg','sv','pw','pd','c1','c2','cv'];
+function setT(t){T=t;$('ta').className=t==='a'?'':'hide';$('tb2').className=t==='b'?'':'hide';$('tc').className=t==='c'?'':'hide';
+ Array.prototype.forEach.call(document.querySelectorAll('#tb button'),function(b){b.className=b.getAttribute('data-t')===t?'on':''});calc3()}
+Array.prototype.forEach.call(document.querySelectorAll('#tb button'),function(b){b.onclick=function(){setT(b.getAttribute('data-t'))}});
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v});var t=u.get('t');if(t&&/^[abc]$/.test(t))T=t}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});u.set('t',T);var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+setT(T);all();
+})();
+</script>
+</body>
+</html>
