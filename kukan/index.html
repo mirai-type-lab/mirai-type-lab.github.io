@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空間の平面・直線・球面の方程式の計算｜点と平面の距離・交点・なす角を途中式つきで</title>
+<meta name="description" content="3点を通る平面の方程式（法線ベクトルは外積で）、点と平面の距離と垂線の足、直線と平面の交点・なす角、2平面のなす角と交線、球面の中心・半径と平面で切った円を、分数と√のまま途中式つきで計算します。高校数学C（空間ベクトル）の確かめに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kukan/">
+<meta property="og:title" content="空間の平面・直線・球面の方程式の計算（途中式つき）">
+<meta property="og:description" content="3点を通る平面、点と平面の距離、直線と平面の交点、2平面の交線、球面と平面の交わりを分数と√のまま。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kukan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"空間の平面・直線・球面の方程式の計算","url":"https://mirai-type-lab.github.io/kukan/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"3点を通る平面の方程式の求め方は？","acceptedAnswer":{"@type":"Answer","text":"AB と AC の外積（または AB・n＝0、AC・n＝0 を満たす n）を法線ベクトル n＝(a, b, c) とし、a(x−x₁)＋b(y−y₁)＋c(z−z₁)＝0 に点 A を入れて ax＋by＋cz＋d＝0 にします。"}},{"@type":"Question","name":"点と平面の距離の公式は？","acceptedAnswer":{"@type":"Answer","text":"点 (x₀, y₀, z₀) と平面 ax＋by＋cz＋d＝0 の距離は |ax₀＋by₀＋cz₀＋d|／√(a²＋b²＋c²) です。平面上の点と直線の距離の公式を1つ増やした形です。"}},{"@type":"Question","name":"2平面のなす角は？","acceptedAnswer":{"@type":"Answer","text":"法線ベクトル n₁・n₂ のなす角を使い、cosθ＝|n₁・n₂|／(|n₁||n₂|)（0°≦θ≦90°）で求めます。交線の方向ベクトルは n₁×n₂ です。"}},{"@type":"Question","name":"球面の方程式から中心と半径を出すには？","acceptedAnswer":{"@type":"Answer","text":"x²＋y²＋z²＋Dx＋Ey＋Fz＋G＝0 を x・y・z ごとに平方完成し、(x＋D/2)²＋(y＋E/2)²＋(z＋F/2)²＝(D²＋E²＋F²)/4−G とします。右辺が正なら半径はその√です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 190px;gap:8px 10px;align-items:center;font-size:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+button.ex{background:#555;margin:4px 4px 0 0;font-size:13px;padding:5px 10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0;overflow-wrap:anywhere}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hide{display:none}
+@media(max-width:480px){.g{grid-template-columns:1fr 150px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>空間の平面・直線・球面の方程式の計算</h1>
+<p class="sub">3点を通る平面、点と平面の距離、直線と平面の交点、2平面の交線、球面と平面の交わりを分数と√のまま途中式つきで</p>
+
+<h2>1. 平面の方程式を求める</h2>
+<div class="card">
+<div class="g">
+<span>条件</span><select id="m1"><option value="3">3点 A・B・C を通る</option><option value="n">点 A を通り、法線ベクトル n</option></select>
+<span>A (x, y, z)</span><input id="a1" value="1, 0, 0">
+<span id="lb1">B (x, y, z)</span><input id="b1" value="0, 2, 0">
+<span id="lc1">C (x, y, z)</span><input id="c1" value="0, 0, 3">
+</div>
+<div style="margin-top:6px">例：<button class="c ex ex1" data-s="3|1, 0, 0|0, 2, 0|0, 0, 3">切片 1・2・3</button><button class="c ex ex1" data-s="3|1, 2, 3|2, 0, 1|-1, 1, 2">A(1,2,3)…</button><button class="c ex ex1" data-s="n|1, -1, 2|3, 2, -1">法線 (3,2,−1)</button><button class="c ex ex1" data-s="3|1, 1, 1|2, 2, 2|3, 3, 3">一直線上の3点</button></div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+<button class="c" id="use1">この平面を 2〜4 に入れる</button>
+</div>
+
+<h2>2. 点と平面の距離・垂線の足</h2>
+<div class="card">
+<div class="g">
+<span>平面 ax＋by＋cz＋d＝0 の a, b, c, d</span><input id="p2" value="2, -1, 2, -3">
+<span>点 Q (x, y, z)</span><input id="q2" value="3, 1, 4">
+</div>
+<div style="margin-top:6px">例：<button class="c ex ex2" data-s="2, -1, 2, -3|3, 1, 4">2x−y＋2z−3＝0</button><button class="c ex ex2" data-s="1, 1, 1, -1|0, 0, 0">x＋y＋z＝1 と原点</button><button class="c ex ex2" data-s="6, 3, 2, -6|1, 1, 1">6x＋3y＋2z＝6</button></div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 直線と平面の交点・なす角</h2>
+<div class="card">
+<div class="g">
+<span>平面 ax＋by＋cz＋d＝0 の a, b, c, d</span><input id="p3" value="1, 2, -1, -4">
+<span>直線が通る点 P</span><input id="q3" value="1, 0, 2">
+<span>方向ベクトル u</span><input id="u3" value="2, 1, 1">
+</div>
+<div style="margin-top:6px">例：<button class="c ex ex3" data-s="1, 2, -1, -4|1, 0, 2|2, 1, 1">交わる</button><button class="c ex ex3" data-s="1, 1, 1, -3|0, 0, 0|1, -1, 0">平行</button><button class="c ex ex3" data-s="1, 1, 1, -3|1, 1, 1|1, -1, 0">平面に含まれる</button><button class="c ex ex3" data-s="0, 0, 1, 0|0, 0, 2|1, 0, -1">なす角 45°</button></div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+<p class="note">直線は P＋t·u、つまり (x, y, z)＝(P の座標)＋t(u の成分) の形です。2点 P・R を通る直線なら u＝R−P を入れます。</p>
+</div>
+
+<h2>4. 2つの平面のなす角・交線</h2>
+<div class="card">
+<div class="g">
+<span>平面① a, b, c, d</span><input id="p4" value="1, 1, 0, -2">
+<span>平面② a, b, c, d</span><input id="q4" value="0, 1, 1, -3">
+</div>
+<div style="margin-top:6px">例：<button class="c ex ex4" data-s="1, 1, 0, -2|0, 1, 1, -3">なす角 60°</button><button class="c ex ex4" data-s="1, 2, -2, 1|2, -1, 0, 3">垂直</button><button class="c ex ex4" data-s="1, 2, 2, -3|2, 4, 4, 3">平行（距離）</button></div>
+<div class="res" id="r4"></div>
+<div class="steps" id="s4"></div>
+</div>
+
+<h2>5. 球面の中心・半径と平面で切った円</h2>
+<div class="card">
+<div class="g">
+<span>x²＋y²＋z²＋Dx＋Ey＋Fz＋G＝0 の D, E, F, G</span><input id="p5" value="-2, 4, -6, 5">
+<span>切る平面 a, b, c, d（空なら省略）</span><input id="q5" value="0, 0, 1, -1">
+</div>
+<div style="margin-top:6px">例：<button class="c ex ex5" data-s="-2, 4, -6, 5|0, 0, 1, -1">球と z＝1</button><button class="c ex ex5" data-s="0, 0, 0, -9|1, 2, 2, -3">半径3の球と平面</button><button class="c ex ex5" data-s="-2, -2, -2, -1|">中心だけ</button><button class="c ex ex5" data-s="0, 0, 0, 4|">球にならない</button></div>
+<div class="res" id="r5"></div>
+<div class="steps" id="s5"></div>
+<p class="note">中心と半径から始めるときは、中心 (p, q, r)・半径 R なら D＝−2p、E＝−2q、F＝−2r、G＝p²＋q²＋r²−R² です。</p>
+</div>
+<p class="note">数は 2、−3/2、0.5 の形で、3つ（平面は4つ）を「,」で区切って入れます。答えは分数と√のまま、角は 30°・45°・60°・90° などはそのまま、それ以外は約の値です。</p>
+<button class="c" id="cb">いまの入力のURLをコピー</button>
+
+<h2>公式のまとめ</h2>
+<div class="card scroll"><table class="h"><tr><th>内容</th><th>式</th><th>ポイント</th></tr>
+<tr><td>平面</td><td>a(x−x₁)＋b(y−y₁)＋c(z−z₁)＝0</td><td>n＝(a, b, c) が法線ベクトル</td></tr>
+<tr><td>法線ベクトル</td><td>n＝AB×AC</td><td>外積＝(y₁z₂−z₁y₂, z₁x₂−x₁z₂, x₁y₂−y₁x₂)</td></tr>
+<tr><td>切片の形</td><td>x/p＋y/q＋z/r＝1</td><td>(p,0,0)・(0,q,0)・(0,0,r) を通る</td></tr>
+<tr><td>点と平面の距離</td><td>|ax₀＋by₀＋cz₀＋d|／√(a²＋b²＋c²)</td><td>垂線の足 H＝Q−k·n（k＝(n·Q＋d)/|n|²）</td></tr>
+<tr><td>直線と平面の交点</td><td>(x,y,z)＝P＋t·u を代入</td><td>n·u＝0 なら平行（または含まれる）</td></tr>
+<tr><td>直線と平面のなす角</td><td>sinθ＝|n·u|／(|n||u|)</td><td>法線とのなす角の余角</td></tr>
+<tr><td>2平面のなす角</td><td>cosθ＝|n₁·n₂|／(|n₁||n₂|)</td><td>n₁·n₂＝0 なら垂直、交線の向きは n₁×n₂</td></tr>
+<tr><td>球面</td><td>(x−p)²＋(y−q)²＋(z−r)²＝R²</td><td>平面との距離 h＜R なら切り口は半径 √(R²−h²) の円</td></tr></table></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>3点を通る平面の方程式の求め方は？</dt><dd>AB と AC の外積を法線ベクトル n＝(a, b, c) にし、a(x−x₁)＋b(y−y₁)＋c(z−z₁)＝0 に点 A を入れます。外積の代わりに「AB・n＝0、AC・n＝0」の連立方程式で n を求めても同じです。3点が一直線上にあると平面は1つに決まりません。</dd>
+<dt>点と平面の距離の公式は？</dt><dd>|ax₀＋by₀＋cz₀＋d|／√(a²＋b²＋c²)。平面での「点と直線の距離」に z の項が1つ増えた形です。例：点 (3, 1, 4) と 2x−y＋2z−3＝0 は |6−1＋8−3|／√9＝10/3。</dd>
+<dt>2平面のなす角は？</dt><dd>法線ベクトルどうしのなす角を使い、cosθ＝|n₁・n₂|／(|n₁||n₂|) で 0°〜90° の角を出します。絶対値をつけるのは、平面のなす角を鋭角（または直角）で答えるためです。</dd>
+<dt>球面の方程式から中心と半径を出すには？</dt><dd>x・y・z ごとに平方完成して (x−p)²＋(y−q)²＋(z−r)²＝R² の形にします。右辺が 0 なら1点、負なら球面になりません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/bekutoru/?utm_source=kukan&amp;utm_medium=site&amp;utm_campaign=bekutoru">ベクトル（内積・外積）</a><a href="https://mirai-type-lab.github.io/zahyou/?utm_source=kukan&amp;utm_medium=site&amp;utm_campaign=zahyou">図形と方程式（円・直線）</a><a href="https://mirai-type-lab.github.io/gyoretsu/?utm_source=kukan&amp;utm_medium=site&amp;utm_campaign=gyoretsu">行列（行列式）</a><a href="https://mirai-type-lab.github.io/nijikyokusen/?utm_source=kukan&amp;utm_medium=site&amp;utm_campaign=nijikyokusen">2次曲線</a><a href="https://mirai-type-lab.github.io/kyokuzahyo/?utm_source=kukan&amp;utm_medium=site&amp;utm_campaign=kyokuzahyo">極座標・媒介変数表示</a><a href="https://mirai-type-lab.github.io/rittai/?utm_source=kukan&amp;utm_medium=site&amp;utm_campaign=rittai">立体の体積・表面積</a><a href="https://mirai-type-lab.github.io/?utm_source=kukan&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kukan_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function M(s){return String(s).replace(/-/g,'−')}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function Fr(n,d){if(d===undefined)d=1;if(d===0)throw 'z';if(d<0){n=-n;d=-d}var g=gcd(n,d);n/=g;d/=g;if(Math.abs(n)>1e13||d>1e13)throw '数が大きすぎます';return [n,d]}
+function fa(a,b){return Fr(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}
+function fs(a,b){return fa(a,[-b[0],b[1]])}
+function fm(a,b){return Fr(a[0]*b[0],a[1]*b[1])}
+function fd(a,b){if(b[0]===0)throw 'z';return Fr(a[0]*b[1],a[1]*b[0])}
+function fv(a){return a[0]/a[1]}
+function fz(a){return a[0]===0}
+function fab(a){return [Math.abs(a[0]),a[1]]}
+function fstr(a){return a[1]===1?String(a[0]):a[0]+'/'+a[1]}
+function fp(a){return a[0]<0?'('+fstr(a)+')':fstr(a)}
+function dec(s){if(!/^\d+(\.\d+)?$/.test(s))throw '数の形が読めません：'+s;var p=s.split('.');if(!p[1])return Fr(parseInt(p[0],10),1);var d=Math.pow(10,p[1].length);return Fr(parseInt(p[0]+p[1],10),d)}
+function norm(s){return String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[－−ー‐]/g,'-').replace(/／/g,'/').replace(/＋/g,'+').replace(/．/g,'.').replace(/\s/g,'')}
+function pF(str){var s=norm(str);var m=s.match(/^([+-]?)(\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?$/);if(!m)throw '数の形が読めません：'+(str===''?'（空）':str);var c=dec(m[2]);if(m[1]==='-')c=[-c[0],c[1]];if(m[3])c=fd(c,dec(m[3]));return c}
+function pV(str,n,nm){var p=String(str).replace(/[()（）]/g,'').split(/[,、，]/).map(function(x){return x.trim()});if(p.length===1&&p[0]==='')throw nm+'が空です';if(p.length!==n)throw nm+'は'+n+'つの数を「,」で区切って入れてください';return p.map(pF)}
+/* √ */
+function sq(c,s){if(s===0||fz(c))return {c:[0,1],s:1};var m=1;for(var i=2;i*i<=s;i++){while(s%(i*i)===0){s/=i*i;m*=i}}return {c:fm(c,[m,1]),s:s}}
+function rsq(f){if(f[0]<0)throw '負の数の√です';return sq([1,f[1]],f[0]*f[1])}
+function rs(r){if(fz(r.c))return '0';if(r.s===1)return fstr(r.c);var n=r.c[0],d=r.c[1];return (n<0?'-':'')+(Math.abs(n)===1?'':Math.abs(n))+'√'+r.s+(d>1?'/'+d:'')}
+function rv(r){return fv(r.c)*Math.sqrt(r.s)}
+/* f/√S を有理化 */
+function fOverRoot(f,S){return sq(fd(f,[S,1]),S)}
+/* ベクトル */
+function vsub(a,b){return [fs(a[0],b[0]),fs(a[1],b[1]),fs(a[2],b[2])]}
+function vadd(a,b){return [fa(a[0],b[0]),fa(a[1],b[1]),fa(a[2],b[2])]}
+function vk(k,a){return [fm(k,a[0]),fm(k,a[1]),fm(k,a[2])]}
+function vdot(a,b){return fa(fa(fm(a[0],b[0]),fm(a[1],b[1])),fm(a[2],b[2]))}
+function vcr(a,b){return [fs(fm(a[1],b[2]),fm(a[2],b[1])),fs(fm(a[2],b[0]),fm(a[0],b[2])),fs(fm(a[0],b[1]),fm(a[1],b[0]))]}
+function vz(a){return fz(a[0])&&fz(a[1])&&fz(a[2])}
+function vs(a){return '('+a.map(fstr).join(', ')+')'}
+/* 整数化（向きは最初の0でない成分を正に） */
+function toInt(v,n){var L=1;v.forEach(function(x){L=L/gcd(L,x[1])*x[1]});var w=v.map(function(x){return x[0]*(L/x[1])});var G=0;w.forEach(function(x){if(x!==0)G=G?gcd(G,x):Math.abs(x)});if(G===0)G=1;w=w.map(function(x){return x/G});var lim=n||w.length;for(var i=0;i<lim;i++){if(w[i]!==0){if(w[i]<0)w=w.map(function(x){return -x});break}}return w.map(function(x){return [x===0?0:x,1]})}
+function term(k,v,first){if(fz(k))return '';var s=fstr(fab(k));if(v&&s==='1')s='';var sg=k[0]<0?'-':(first?'':'+');return sg+s+v}
+function plS(p){var t='',f=true;['x','y','z',''].forEach(function(v,i){var x=term(p[i],v,f);if(x){t+=x;f=false}});return (t||'0')+'＝0'}
+function sh(v,c){return fz(c)?v:v+(c[0]<0?'+':'-')+fstr(fab(c))}
+function lin(c,k){var t=term(k,'t',fz(c));return (fz(c)?'':fstr(c))+(t||(fz(c)?'0':''))}
+function nn(p){return [p[0],p[1],p[2]]}
+function pP(str,nm){var p=pV(str,4,nm);if(vz(nn(p)))throw nm+'の a, b, c がすべて 0 なので平面になりません';return p}
+function lineS(P,w){var parts=[],fix=[];for(var i=0;i<3;i++){var v='xyz'[i];if(fz(w[i]))fix.push(v+'＝'+fstr(P[i]));else{var num=fz(P[i])?v:(v+(P[i][0]<0?'+':'-')+fstr(fab(P[i])));if(w[i][0]===1&&w[i][1]===1)parts.push(num);else parts.push('('+num+')/'+fp(w[i]))}}
+ return parts.join('＝')+(fix.length?(parts.length?'、':'')+fix.join('、'):'')}
+var ANG=[[1,'0°'],[Math.sqrt(3)/2,'30°'],[Math.SQRT1_2,'45°'],[0.5,'60°'],[0,'90°']];
+function angC(c){for(var i=0;i<ANG.length;i++)if(Math.abs(c-ANG[i][0])<1e-12)return ANG[i][1];return '≒'+n4(Math.acos(Math.min(1,c))*180/Math.PI)+'°'}
+function angS(s){for(var i=0;i<ANG.length;i++)if(Math.abs(s-ANG[i][0])<1e-12)return ['90°','60°','45°','30°','0°'][i];return '≒'+n4(Math.asin(Math.min(1,s))*180/Math.PI)+'°'}
+function n4(v){var r=Math.round(v*10000)/10000;if(Object.is(r,-0))r=0;return String(r)}
+function RS(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+M(x[1])+'</b></div>'}).join('')}
+function E(id,m){$(id).innerHTML='<span style="color:#c92a2a">'+M(m==='z'?'0 で割っています':m)+'</span>'}
+function S2(v){return vdot(v,v)}
+function wrap(fn,oid,sid){return function(){$(oid).innerHTML='';try{fn();ev()}catch(e){E(sid,typeof e==='string'?e:'計算できませんでした')}}}
+var last=null;
+
+/* 1 */
+function lab1(){var n=$('m1').value==='n';$('lb1').textContent=n?'法線ベクトル n':'B (x, y, z)';$('lc1').classList.toggle('hide',n);$('c1').classList.toggle('hide',n)}
+var c1=wrap(function(){var L=[],A=pV($('a1').value,3,'A'),n;
+ if($('m1').value==='3'){var B=pV($('b1').value,3,'B'),C=pV($('c1').value,3,'C');var AB=vsub(B,A),AC=vsub(C,A);
+  L.push(M('AB＝B−A＝'+vs(AB)+'、AC＝C−A＝'+vs(AC)));
+  var cr=vcr(AB,AC);
+  L.push(M('外積 AB×AC＝('+fp(AB[1])+'×'+fp(AC[2])+'−'+fp(AB[2])+'×'+fp(AC[1])+', '+fp(AB[2])+'×'+fp(AC[0])+'−'+fp(AB[0])+'×'+fp(AC[2])+', '+fp(AB[0])+'×'+fp(AC[1])+'−'+fp(AB[1])+'×'+fp(AC[0])+')＝'+vs(cr)));
+  if(vz(cr)){$('s1').innerHTML=M(L.join('<br>')+'<br>外積が 0 ベクトルなので、3点は一直線上にあり（または重なり）、平面は1つに決まりません');last=null;return}
+  n=toInt(cr);if(vs(n)!==vs(cr))L.push(M('向きが同じで簡単な整数にして n＝'+vs(n)))}
+ else{n=pV($('b1').value,3,'n');if(vz(n))throw '法線ベクトルが 0 ベクトルです';var n2=toInt(n);if(vs(n2)!==vs(n)){L.push(M('n＝'+vs(n)+' を簡単な整数にして '+vs(n2)));n=n2}}
+ var ts='',fst=true;[0,1,2].forEach(function(i){if(fz(n[i]))return;var k=fstr(fab(n[i]));ts+=(n[i][0]<0?'-':(fst?'':'+'))+(k==='1'?'':k)+(fz(A[i])?'xyz'[i]:'('+sh('xyz'[i],A[i])+')');fst=false});L.push(M(ts+'＝0'));
+ var d=[-vdot(n,A)[0],vdot(n,A)[1]];var p=toInt([n[0],n[1],n[2],d],3);
+ L.push(M('展開すると '+plS([n[0],n[1],n[2],d])+(vs(p)===vs([n[0],n[1],n[2],d])?'':'、整数にして '+plS(p))));
+ var res=[['平面の方程式',plS(p)],['法線ベクトル',vs(nn(p))]];
+ if(!fz(p[3])&&!fz(p[0])&&!fz(p[1])&&!fz(p[2])){var ip=[0,1,2].map(function(i){return fd([-p[3][0],1],p[i])});res.push(['切片 x, y, z',ip.map(fstr).join(', ')]);
+  L.push(M('d≠0 なので切片の形 x/'+fp(ip[0])+'＋y/'+fp(ip[1])+'＋z/'+fp(ip[2])+'＝1'))}
+ var O=fOverRoot(fab(p[3]),S2(nn(p))[0]);res.push(['原点からの距離',rs(O)]);
+ last=p;$('r1').innerHTML=RS(res);$('s1').innerHTML=M(L.join('<br>'))},'r1','s1');
+
+/* 2 */
+var c2=wrap(function(){var p=pP($('p2').value,'平面'),Q=pV($('q2').value,3,'点 Q'),n=nn(p),L=[];
+ var v=fa(vdot(n,Q),p[3]),S=S2(n);
+ L.push(M('a x₀＋b y₀＋c z₀＋d＝'+fp(p[0])+'×'+fp(Q[0])+'＋'+fp(p[1])+'×'+fp(Q[1])+'＋'+fp(p[2])+'×'+fp(Q[2])+'＋'+fp(p[3])+'＝'+fstr(v)));
+ L.push(M('|n|²＝a²＋b²＋c²＝'+fstr(S)));
+ var D=(function(){var q=fd(fm(v,v),S);return rsq(q)})();
+ L.push(M('距離＝|'+fstr(v)+'|／√'+(S[1]===1?S[0]:'('+fstr(S)+')')+'＝'+rs(D)));
+ var k=fd(v,S),H=vsub(Q,vk(k,n)),Q2=vsub(Q,vk(fm([2,1],k),n));
+ L.push(M('垂線の足 H＝Q−k·n、k＝(n·Q＋d)/|n|²＝'+fstr(v)+'/'+fp(S)+(fstr(k)===fstr(v)+'/'+fstr(S)?'':'＝'+fstr(k))));
+ L.push(M('H＝'+vs(Q)+'−'+fp(k)+'×'+vs(n)+'＝'+vs(H)));
+ var res=[['距離',rs(D)],['約',n4(rv(D))],['垂線の足 H',vs(H)],['平面について対称な点',vs(Q2)]];
+ if(fz(v))L.push('点 Q は平面の上にあります');
+ $('r2').innerHTML=RS(res);$('s2').innerHTML=M(L.join('<br>'))},'r2','s2');
+
+/* 3 */
+var c3=wrap(function(){var p=pP($('p3').value,'平面'),P=pV($('q3').value,3,'点 P'),u=pV($('u3').value,3,'方向ベクトル'),n=nn(p),L=[];
+ if(vz(u))throw '方向ベクトルが 0 ベクトルです';
+ var nu=vdot(n,u),nP=fa(vdot(n,P),p[3]);
+ L.push(M('(x, y, z)＝('+[0,1,2].map(function(i){return lin(P[i],u[i])}).join(', ')+') を平面の式に入れる'));
+ L.push(M('n·u＝'+fstr(nu)+'、n·P＋d＝'+fstr(nP)+' より '+(fz(nu)?'0t':term(nu,'t',true))+term(nP,'',false)+'＝0'));
+ var res=[];
+ if(fz(nu)){if(fz(nP)){L.push('t がどんな値でも成り立つので、直線は平面に含まれます');res.push(['位置関係','平面に含まれる'],['なす角','0°'])}
+  else{L.push('n·u＝0 で t の式が 0＝(0でない数) になり、交点はありません（平行）');var D=rsq(fd(fm(nP,nP),S2(n)));L.push(M('直線と平面の距離＝|n·P＋d|／|n|＝'+rs(D)));res.push(['位置関係','平行（交わらない）'],['直線と平面の距離',rs(D)])}}
+ else{var t=fd([-nP[0],nP[1]],nu),X=vadd(P,vk(t,u));L.push(M('t＝'+fstr(t)+'、交点＝'+vs(X)));res.push(['交点',vs(X)],['t',fstr(t)]);
+  var sn=rsq(fd(fm(nu,nu),fm(S2(n),S2(u))));L.push(M('sinθ＝|n·u|／(|n||u|)＝|'+fstr(nu)+'|／√('+fstr(S2(n))+'×'+fstr(S2(u))+')＝'+rs(sn)));
+  res.push(['なす角 θ',angS(rv(sn))],['sinθ',rs(sn)]);if(vz(vcr(n,u)))L.push('u と n が平行なので、直線は平面に垂直です')}
+ $('r3').innerHTML=RS(res);$('s3').innerHTML=M(L.join('<br>'))},'r3','s3');
+
+/* 4 */
+var c4=wrap(function(){var p=pP($('p4').value,'平面①'),q=pP($('q4').value,'平面②'),n1=nn(p),n2=nn(q),L=[],res=[];
+ var dt=vdot(n1,n2),w=vcr(n1,n2);
+ L.push(M('n₁＝'+vs(n1)+'、n₂＝'+vs(n2)+'、n₁·n₂＝'+fstr(dt)));
+ if(vz(w)){var k=0;while(fz(n1[k]))k++;var r=fd(n2[k],n1[k]);var d2=fd(q[3],r);
+  L.push(M('n₂＝'+fstr(r)+'·n₁ なので2平面は平行。平面②を '+fstr(r)+' で割ると d＝'+fstr(d2)));
+  if(fs(d2,p[3])[0]===0){res.push(['位置関係','同じ平面']);L.push('d も等しいので同じ平面です')}
+  else{var df=fs(p[3],d2),D=rsq(fd(fm(df,df),S2(n1)));L.push(M('距離＝|d₁−d₂|／|n₁|＝|'+fstr(df)+'|／√'+fstr(S2(n1))+'＝'+rs(D)));res.push(['位置関係','平行'],['2平面の距離',rs(D)],['約',n4(rv(D))])}}
+ else{var c=rsq(fd(fm(dt,dt),fm(S2(n1),S2(n2))));L.push(M('cosθ＝|n₁·n₂|／(|n₁||n₂|)＝|'+fstr(dt)+'|／√('+fstr(S2(n1))+'×'+fstr(S2(n2))+')＝'+rs(c)));
+  res.push(['なす角 θ',angC(rv(c))],['cosθ',rs(c)]);
+  var wi=toInt(w);L.push(M('交線の方向ベクトル n₁×n₂＝'+vs(w)+(vs(wi)!==vs(w)?' → '+vs(wi):'')));
+  var i=0;while(fz(w[i]))i++;var j=(i+1)%3,l=(i+2)%3;
+  var det=fs(fm(p[j],q[l]),fm(p[l],q[j]));var r1=[-p[3][0],p[3][1]],r2=[-q[3][0],q[3][1]];
+  var xj=fd(fs(fm(r1,q[l]),fm(p[l],r2)),det),xl=fd(fs(fm(p[j],r2),fm(r1,q[j])),det);var P0=[[0,1],[0,1],[0,1]];P0[j]=xj;P0[l]=xl;
+  L.push(M('xyz'[i]+'＝0 とおいて2式を連立すると、交線上の点 '+vs(P0)));
+  res.push(['交線の向き',vs(wi)],['交線上の点',vs(P0)],['交線',lineS(P0,wi)]);if(fz(dt))L.push('n₁·n₂＝0 なので2平面は垂直です')}
+ $('r4').innerHTML=RS(res);$('s4').innerHTML=M(L.join('<br>'))},'r4','s4');
+
+/* 5 */
+var c5=wrap(function(){var g=pV($('p5').value,4,'D, E, F, G'),L=[],res=[];
+ var C=[0,1,2].map(function(i){return fd([-g[i][0],g[i][1]],[2,1])});
+ var R2=fs(fa(fa(fm(C[0],C[0]),fm(C[1],C[1])),fm(C[2],C[2])),g[3]);
+ L.push(M('平方完成：('+sh('x',C[0])+')²＋('+sh('y',C[1])+')²＋('+sh('z',C[2])+')²＝'+fstr(fm(C[0],C[0]))+'＋'+fstr(fm(C[1],C[1]))+'＋'+fstr(fm(C[2],C[2]))+'−'+fp(g[3])+'＝'+fstr(R2)));
+ if(R2[0]<0){res.push(['結果','球面にならない']);L.push('右辺が負なので、この式を満たす点はありません');$('r5').innerHTML=RS(res);$('s5').innerHTML=M(L.join('<br>'));return}
+ if(R2[0]===0){res.push(['結果','1点 '+vs(C)]);L.push('右辺が 0 なので、中心の1点だけです');$('r5').innerHTML=RS(res);$('s5').innerHTML=M(L.join('<br>'));return}
+ var R=rsq(R2);res.push(['中心',vs(C)],['半径',rs(R)]);
+ var qs=$('q5').value.trim();
+ if(qs){var p=pP(qs,'切る平面'),n=nn(p),v=fa(vdot(n,C),p[3]),h2=fd(fm(v,v),S2(n)),h=rsq(h2);
+  L.push(M('中心と平面の距離 h＝|'+fstr(v)+'|／√'+fstr(S2(n))+'＝'+rs(h)));res.push(['中心と平面の距離',rs(h)]);
+  var r2=fs(R2,h2);
+  if(r2[0]<0){L.push(M('h＞半径なので、球面と平面は交わりません'));res.push(['交わり','なし'])}
+  else{var k=fd(v,S2(n)),H=vsub(C,vk(k,n));
+   if(r2[0]===0){L.push(M('h＝半径なので、平面は球面に接します。接点 '+vs(H)));res.push(['交わり','接する'],['接点',vs(H)])}
+   else{var r=rsq(r2);L.push(M('切り口の円の半径＝√(R²−h²)＝√('+fstr(R2)+'−'+fstr(h2)+')＝'+rs(r)+'、円の中心は中心から平面へ下ろした垂線の足 '+vs(H)));res.push(['切り口の円の半径',rs(r)],['円の中心',vs(H)])}}}
+ $('r5').innerHTML=RS(res);$('s5').innerHTML=M(L.join('<br>'))},'r5','s5');
+
+function setEx(cls,ids,fn){document.querySelectorAll('.'+cls).forEach(function(b){b.addEventListener('click',function(){var s=b.dataset.s.split('|');ids.forEach(function(id,i){if(id==='m1'){$(id).value=s[i];lab1()}else $(id).value=s[i]||''});fn()})})}
+setEx('ex1',['m1','a1','b1','c1'],c1);setEx('ex2',['p2','q2'],c2);setEx('ex3',['p3','q3','u3'],c3);setEx('ex4',['p4','q4'],c4);setEx('ex5',['p5','q5'],c5);
+$('m1').addEventListener('change',function(){lab1();c1()});
+['a1','b1','c1'].forEach(function(i){$(i).addEventListener('input',c1)});
+['p2','q2'].forEach(function(i){$(i).addEventListener('input',c2)});
+['p3','q3','u3'].forEach(function(i){$(i).addEventListener('input',c3)});
+['p4','q4'].forEach(function(i){$(i).addEventListener('input',c4)});
+['p5','q5'].forEach(function(i){$(i).addEventListener('input',c5)});
+$('use1').addEventListener('click',function(){if(!last)return;var s=last.map(fstr).join(', ');$('p2').value=s;$('p3').value=s;$('p4').value=s;c2();c3();c4();$('p2').scrollIntoView({behavior:'smooth',block:'center'})});
+var IDS=['m1','a1','b1','c1','p2','q2','p3','q3','u3','p4','q4','p5','q5'];
+try{var U=new URLSearchParams(location.search);IDS.forEach(function(i){if(U.has(i))$(i).value=U.get(i)})}catch(e){}
+$('cb').addEventListener('click',function(){var U=new URLSearchParams();IDS.forEach(function(i){U.set(i,$(i).value)});var url=location.origin+location.pathname+'?'+U.toString();try{navigator.clipboard.writeText(url);$('cb').textContent='コピーしました'}catch(e){prompt('URL',url)}});
+gt=true;lab1();c1();c2();c3();c4();c5();gt=false;
+})();
+</script>
+</body>
+</html>
