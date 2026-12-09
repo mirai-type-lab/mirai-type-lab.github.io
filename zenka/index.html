@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漸化式・Σ（シグマ）の計算｜Σk²・Σk³の公式、aₙ₊₁=paₙ+qの一般項、階差数列、Sₙからaₙを途中式つきで</title>
+<meta name="description" content="Σ(ak³+bk²+ck+d) を公式でnの式にして値も計算。漸化式 aₙ₊₁=paₙ+q を特性方程式で解いた一般項、階差数列型の一般項、和Sₙから一般項aₙを、分数のまま途中式つきで出します。高校数学Bの答え合わせに。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/zenka/">
+<meta property="og:title" content="漸化式・Σの計算（途中式つき）">
+<meta property="og:description" content="Σの公式・漸化式aₙ₊₁=paₙ+q・階差数列・Sₙからaₙを分数のまま途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/zenka/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"漸化式・Σの計算","url":"https://mirai-type-lab.github.io/zenka/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Σk・Σk²・Σk³ の公式は？","acceptedAnswer":{"@type":"Answer","text":"k=1 から n までで、Σk=n(n+1)/2、Σk²=n(n+1)(2n+1)/6、Σk³={n(n+1)/2}²、定数 c の Σ は c×n です。"}},{"@type":"Question","name":"aₙ₊₁=paₙ+q の解き方は？","acceptedAnswer":{"@type":"Answer","text":"α=pα+q をみたす α を求めると aₙ₊₁−α=p(aₙ−α) と変形でき、aₙ=(a₁−α)pⁿ⁻¹+α です。p=1 なら等差数列です。"}},{"@type":"Question","name":"和 Sₙ から aₙ を出すときの注意は？","acceptedAnswer":{"@type":"Answer","text":"a₁=S₁、n≧2 で aₙ=Sₙ−Sₙ₋₁ です。Sₙ に定数項があると a₁ だけ式に合わないので分けて書きます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>漸化式・Σ（シグマ）の計算</h1>
+<p class="sub">Σの公式・漸化式の一般項・階差数列・和Sₙからaₙを、分数のまま途中式つきで</p>
+<h2>1. Σ（シグマ）の計算：Σ(ak³＋bk²＋ck＋d)</h2>
+<div class="card">
+<div class="g"><span>k³ の係数 a</span><input id="sa" value="0" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>k² の係数 b</span><input id="sb" value="1" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>k の係数 c</span><input id="sc" value="2" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>定数 d<small>分数は 1/2 のように</small></span><input id="sd" value="0" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>k＝1 から n まで（n の値）<small>空欄なら式だけ</small></span><input id="sn" value="10" inputmode="numeric"></div>
+<div class="big"><small>Σ の結果（n の式）</small><b id="o1" style="font-size:20px">-</b></div>
+<div class="steps" id="x1"></div>
+</div>
+<h2>2. 漸化式 aₙ₊₁＝p·aₙ＋q</h2>
+<div class="card">
+<div class="g"><span>初項 a₁</span><input id="ta" value="1" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>p（aₙ にかける数）</span><input id="tp" value="2" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>q（足す数）</span><input id="tq" value="3" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>知りたい番目 N<small>1〜200</small></span><input id="tn" value="10" inputmode="numeric"></div>
+<div class="big"><small>一般項</small><b id="o2" style="font-size:20px">-</b></div>
+<div class="steps" id="x2"></div>
+</div>
+<h2>3. 階差数列型 aₙ₊₁＝aₙ＋(bn²＋cn＋d)</h2>
+<div class="card">
+<div class="g"><span>初項 a₁</span><input id="ka" value="2" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>n² の係数 b</span><input id="kb" value="0" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>n の係数 c</span><input id="kc" value="3" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>定数 d</span><input id="kd" value="1" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>知りたい番目 N<small>1〜10000</small></span><input id="kn" value="10" inputmode="numeric"></div>
+<div class="big"><small>一般項</small><b id="o3" style="font-size:20px">-</b></div>
+<div class="steps" id="x3"></div>
+</div>
+<h2>4. 和 Sₙ＝An²＋Bn＋C から aₙ</h2>
+<div class="card">
+<div class="g"><span>n² の係数 A</span><input id="ua" value="2" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>n の係数 B</span><input id="ub" value="3" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>定数 C</span><input id="uc" value="1" inputmode="decimal"></div>
+<div class="big"><small>一般項</small><b id="o4" style="font-size:20px">-</b></div>
+<div class="steps" id="x4"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>Σk・Σk²・Σk³ の公式は？</dt><dd>k＝1 から n までで、Σk＝n(n＋1)/2、Σk²＝n(n＋1)(2n＋1)/6、Σk³＝{n(n＋1)/2}²、定数 c の Σ は c×n です。</dd><dt>aₙ₊₁＝p·aₙ＋q の解き方は？</dt><dd>α＝pα＋q をみたす α（特性方程式の解）を求めると、aₙ₊₁−α＝p(aₙ−α) と変形できます。aₙ−α は公比 p の等比数列なので、aₙ＝(a₁−α)pⁿ⁻¹＋α です。p＝1 なら等差数列です。</dd><dt>階差数列から一般項を出すときの注意は？</dt><dd>n≧2 で aₙ＝a₁＋Σ(k＝1〜n−1)bₖ です。Σ の上の端が n−1 になること、最後に n＝1 でも成り立つか確かめることがポイントです。</dd><dt>和 Sₙ から aₙ を出すときの注意は？</dt><dd>a₁＝S₁、n≧2 で aₙ＝Sₙ−Sₙ₋₁ です。Sₙ に定数項があると a₁ だけ式に合わないので、答えを分けて書きます。</dd></dl>
+<p class="note">計算はこのページの中だけで行い、分数のまま正確に計算します。小数は分数に直して計算します。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/suuretsu/?utm_source=zenka&amp;utm_medium=site&amp;utm_campaign=suuretsu">数列（等差・等比・規則さがし）</a><a href="https://mirai-type-lab.github.io/nikou/?utm_source=zenka&amp;utm_medium=site&amp;utm_campaign=nikou">二項定理</a><a href="https://mirai-type-lab.github.io/bibun/?utm_source=zenka&amp;utm_medium=site&amp;utm_campaign=bibun">微分・積分</a><a href="https://mirai-type-lab.github.io/bunpu/?utm_source=zenka&amp;utm_medium=site&amp;utm_campaign=bunpu">二項分布・正規分布</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．，－ー−／]/g,function(c){if(c==='，')return ',';if(c==='／')return '/';if(c==='－'||c==='ー'||c==='−')return '-';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).trim()}
+function ab(x){return x<0n?-x:x}
+function gcd(a,b){a=ab(a);b=ab(b);while(b){var t=a%b;a=b;b=t}return a}
+function F(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d}var g=gcd(n,d)||1n;return {n:n/g,d:d/g}}
+function add(a,b){return F(a.n*b.d+b.n*a.d,a.d*b.d)}
+function sub(a,b){return F(a.n*b.d-b.n*a.d,a.d*b.d)}
+function mul(a,b){return F(a.n*b.n,a.d*b.d)}
+function dv(a,b){return F(a.n*b.d,a.d*b.n)}
+function pw(a,k){var r=F(1n);for(var i=0;i<k;i++)r=mul(r,a);return r}
+function z(a){return a.n===0n}
+function one(a){return a.n===1n&&a.d===1n}
+function I(k){return F(BigInt(k))}
+function rd(s){s=z2h(s);var m;
+ if((m=s.match(/^(-?)(\d+)\/(\d+)$/))){if(m[3]==='0')return null;return F(BigInt(m[1]+m[2]),BigInt(m[3]))}
+ if((m=s.match(/^(-?)(\d*)\.?(\d*)$/))&&(m[2]+m[3]).length&&(m[2]+m[3]).length<40){var t=m[3]||'';return F(BigInt(m[1]+(m[2]||'0')+t),10n**BigInt(t.length))}
+ return null}
+function ts(a){return (a.n<0n?'−':'')+ab(a.n).toString()+(a.d===1n?'':'/'+a.d.toString())}
+function tp(a){return a.n<0n?'('+ts(a)+')':ts(a)}
+function tf(a){return (a.n<0n||a.d!==1n)?'('+ts(a)+')':ts(a)}
+function cf(a){return one(a)?'':tf(a)+'×'}
+function dec(a){if(a.d===1n)return '';var x=Number(a.n)/Number(a.d);if(!isFinite(x))return '';return '（≒'+Number(x.toPrecision(8)).toLocaleString('ja-JP',{maximumFractionDigits:8})+'）'}
+var SUP=['','','²','³','⁴'];
+function poly(c,v){var s='';v=v||'n';for(var i=c.length-1;i>=0;i--){var a=c[i];if(z(a))continue;var neg=a.n<0n,m=F(ab(a.n),a.d),t=(i>0&&one(m))?'':ts(m);if(i>0&&!one(m)&&m.d!==1n)t='('+t+')';t+=i>0?v+SUP[i]:'';s+=s===''?(neg?'−':'')+t:(neg?' − ':' ＋ ')+t}return s===''?'0':s}
+function pe(c,x){var r=F(0n);for(var i=c.length-1;i>=0;i--)r=add(mul(r,x),c[i]);return r}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','zenka_calc')}catch(e){}}}
+function bad(o,x,t){$(o).textContent='-';$(x).textContent=t}
+function nI(s,lo,hi){s=z2h(s);if(!/^\d+$/.test(s))return null;var v=Number(s);return v>=lo&&v<=hi?v:null}
+// Σ formulas as polynomial coefficient arrays [c0,c1,c2,c3,c4]
+var S0=[F(0n),F(1n)],S1=[F(0n),F(1n,2n),F(1n,2n)],S2=[F(0n),F(1n,6n),F(1n,2n),F(1n,3n)],S3=[F(0n),F(0n),F(1n,4n),F(1n,2n),F(1n,4n)];
+function lin(arr){var r=[F(0n),F(0n),F(0n),F(0n),F(0n)];arr.forEach(function(p){var k=p[0],c=p[1];for(var i=0;i<c.length;i++)r[i]=add(r[i],mul(k,c[i]))});return r}
+function sig(){var a=rd($('sa').value),b=rd($('sb').value),c=rd($('sc').value),d=rd($('sd').value);
+ if(!a||!b||!c||!d)return bad('o1','x1','係数は数（整数・小数・1/2 のような分数）で入れてください。');
+ var r=lin([[a,S3],[b,S2],[c,S1],[d,S0]]);$('o1').textContent=poly(r);
+ var parts=[];if(!z(a))parts.push(cf(a)+'{n(n＋1)/2}²');if(!z(b))parts.push(cf(b)+'n(n＋1)(2n＋1)/6');if(!z(c))parts.push(cf(c)+'n(n＋1)/2');if(!z(d))parts.push(cf(d)+'n');
+ var t='Σ(k＝1〜n) '+poly([d,c,b,a],'k')+'<br>＝'+(parts.length?parts.join(' ＋ '):'0')+'<br>＝<b>'+poly(r)+'</b>';
+ var n=$('sn').value.trim()===''?null:nI($('sn').value,1,1000000);
+ if($('sn').value.trim()!==''&&n===null)t+='<br><span class="warn">n は 1〜1000000 の整数で入れてください。</span>';
+ else if(n!==null){var v=pe(r,I(n)),ls=[];var cs=[d,c,b,a];for(var k=1;k<=Math.min(n,4);k++)ls.push(ts(pe(cs,I(k))));t+='<br>n＝'+n+'：'+ls.join(' ＋ ')+(n>4?' ＋ …':'')+' ＝ <b>'+ts(v)+'</b>'+dec(v)}
+ $('x1').innerHTML=t;ev()}
+function rec(){var a=rd($('ta').value),p=rd($('tp').value),q=rd($('tq').value),N=nI($('tn').value,1,200);
+ if(!a||!p||!q)return bad('o2','x2','a₁・p・q は数（整数・小数・分数）で入れてください。');
+ if(N===null)return bad('o2','x2','N は 1〜200 の整数で入れてください。');
+ var t='aₙ₊₁＝'+(one(p)?'':tf(p))+'aₙ'+(z(q)?'':(q.n<0n?'−'+ts(F(-q.n,q.d)):'＋'+ts(q)))+'、a₁＝'+ts(a),g,fn;
+ if(z(p)){g='a₁＝'+ts(a)+'、n≧2 で aₙ＝'+ts(q);fn=function(n){return n===1?a:q};t+='<br>p＝0 なので 2番目からはずっと q です。'}
+ else if(one(p)){g='aₙ＝'+poly([sub(a,q),q]);fn=function(n){return add(a,mul(I(n-1),q))};t+='<br>p＝1 なので公差 '+ts(q)+' の等差数列：aₙ＝a₁＋(n−1)×q＝'+ts(a)+'＋(n−1)×'+tp(q)+'＝<b>'+poly([sub(a,q),q])+'</b>'}
+ else if(z(q)){g='aₙ＝'+cf(a)+tf(p)+'ⁿ⁻¹';fn=function(n){return mul(a,pw(p,n-1))};t+='<br>q＝0 なので公比 '+ts(p)+' の等比数列：aₙ＝a₁×pⁿ⁻¹＝<b>'+g.slice(3)+'</b>'}
+ else{var al=dv(q,sub(F(1n),p)),c0=sub(a,al);fn=function(n){return add(mul(c0,pw(p,n-1)),al)};
+  g='aₙ＝'+(z(c0)?ts(al):cf(c0)+tf(p)+'ⁿ⁻¹'+(z(al)?'':(al.n<0n?' − '+ts(F(-al.n,al.d)):' ＋ '+ts(al))));
+  t+='<br>特性方程式 α＝'+tf(p)+'α＋'+tp(q)+' → α＝q÷(1−p)＝'+tp(q)+'÷(1−'+tp(p)+')＝'+ts(al);
+  t+='<br>aₙ₊₁−'+tp(al)+'＝'+tf(p)+'(aₙ−'+tp(al)+')、a₁−α＝'+ts(a)+'−'+tp(al)+'＝'+ts(c0);
+  t+=z(c0)?'<br>a₁−α＝0 なので、ずっと '+ts(al)+' です。':'<br>aₙ−α は初項 '+ts(c0)+'、公比 '+ts(p)+' の等比数列 → <b>'+g+'</b>'}
+ $('o2').textContent=g;var ls=[];for(var k=1;k<=Math.min(N,6);k++)ls.push(ts(fn(k)));var v=fn(N);
+ t+='<br>並び：'+ls.join(', ')+(N>6?', …':'')+'<br><b>a'+N+'＝'+ts(v)+'</b>'+dec(v);
+ if(ab(v.n).toString().length>30)t+='<br><span class="warn">けたが多いので、表示が長くなります。</span>';
+ $('x2').innerHTML=t;ev()}
+function kai(){var a=rd($('ka').value),b=rd($('kb').value),c=rd($('kc').value),d=rd($('kd').value),N=nI($('kn').value,1,10000);
+ if(!a||!b||!c||!d)return bad('o3','x3','a₁・b・c・d は数（整数・小数・分数）で入れてください。');
+ if(N===null)return bad('o3','x3','N は 1〜10000 の整数で入れてください。');
+ // Σ_{k=1}^{m} (b k^2 + c k + d) with m=n-1, then substitute m=n-1
+ var Sm=lin([[b,S2],[c,S1],[d,S0]]);// poly in m
+ // substitute m = n-1 : compose
+ var r=[F(0n),F(0n),F(0n),F(0n),F(0n)],base=[F(1n)];
+ for(var i=0;i<Sm.length;i++){for(var j=0;j<base.length;j++)r[j]=add(r[j],mul(Sm[i],base[j]));var nb=[F(0n)].concat(base.map(function(x){return x}));for(j=0;j<base.length;j++)nb[j]=sub(nb[j],base[j]);base=nb}
+ r[0]=add(r[0],a);
+ var bk=poly([d,c,b],'k'),t='階差 bₖ＝'+bk+'<br>n≧2 のとき aₙ＝a₁＋Σ(k＝1〜n−1)('+bk+')';
+ var parts=[];if(!z(b))parts.push(cf(b)+'(n−1)n(2n−1)/6');if(!z(c))parts.push(cf(c)+'(n−1)n/2');if(!z(d))parts.push(cf(d)+'(n−1)');
+ t+='<br>＝'+ts(a)+(parts.length?' ＋ '+parts.join(' ＋ '):'')+'<br>＝<b>'+poly(r)+'</b><br>n＝1 を入れると '+ts(pe(r,I(1)))+'＝a₁ なので、n＝1 でも成り立ちます。';
+ $('o3').textContent='aₙ＝'+poly(r);
+ var ls=[],cur=a;for(var k=1;k<=Math.min(N,6);k++){ls.push(ts(cur));cur=add(cur,pe([d,c,b],I(k)))}var v=pe(r,I(N));
+ t+='<br>並び：'+ls.join(', ')+(N>6?', …':'')+'<br><b>a'+N+'＝'+ts(v)+'</b>'+dec(v);
+ $('x3').innerHTML=t;ev()}
+function wa(){var A=rd($('ua').value),B=rd($('ub').value),C=rd($('uc').value);
+ if(!A||!B||!C)return bad('o4','x4','A・B・C は数（整数・小数・分数）で入れてください。');
+ var s1=add(add(A,B),C),gen=[sub(B,A),mul(I(2),A)],g1=pe(gen,I(1));
+ var t='Sₙ＝'+poly([C,B,A])+'<br>a₁＝S₁＝'+tp(A)+'＋'+tp(B)+'＋'+tp(C)+'＝'+ts(s1)+'<br>n≧2 のとき aₙ＝Sₙ−Sₙ₋₁＝'+tp(A)+'{n²−(n−1)²}＋'+tp(B)+'{n−(n−1)}＝'+tp(A)+'(2n−1)＋'+tp(B)+'＝'+poly(gen);
+ var o;if(sub(g1,s1).n===0n){o='aₙ＝'+poly(gen);t+='<br>n＝1 を入れると '+ts(g1)+'＝a₁ なので、<b>'+o+'</b>（n≧1）'}
+ else{o='a₁＝'+ts(s1)+'、n≧2 で aₙ＝'+poly(gen);t+='<br>n＝1 を入れると '+ts(g1)+' で a₁＝'+ts(s1)+' と合わない（C≠0 のため）ので、<b>a₁＝'+ts(s1)+'、n≧2 のとき aₙ＝'+poly(gen)+'</b>'}
+ var ls=[ts(s1)];for(var k=2;k<=6;k++)ls.push(ts(pe(gen,I(k))));t+='<br>並び：'+ls.join(', ')+', …';
+ $('o4').textContent=o;$('x4').innerHTML=t;ev()}
+var K=['sa','sb','sc','sd','sn','ta','tp','tq','tn','ka','kb','kc','kd','kn','ua','ub','uc'];
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v})}catch(e){}
+function all(){sig();rec();kai();wa()}
+K.forEach(function(k){$(k).addEventListener('input',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s).then(function(){$('cp').textContent='コピーしました'},function(){prompt('URL',s)})}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
