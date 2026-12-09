@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>部分分数分解の計算｜分数のまま途中式つき・Σの和と積分も</title>
+<meta name="description" content="(px+q)/((ax+b)(cx+d)) や (px+q)/(ax+b)² を部分分数に分解し、係数を分数のまま途中式つきで求めます。1/(k(k+1)) 型・1/(k(k+1)(k+2)) の数列の和（Σ）、不定積分（log）にも。高校数学の確かめに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bubun/">
+<meta property="og:title" content="部分分数分解の計算（途中式つき）">
+<meta property="og:description" content="1/(x(x+1))＝1/x−1/(x+1)。係数を分数のまま求め、Σの和・積分まで途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bubun/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"部分分数分解の計算","url":"https://mirai-type-lab.github.io/bubun/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"部分分数分解のやり方は？","acceptedAnswer":{"@type":"Answer","text":"(px+q)/((x−α)(x−β))＝A/(x−α)＋B/(x−β) とおき、両辺に分母をかけた px+q＝A(x−β)＋B(x−α) に x＝α、x＝β を代入すると A、B が求まります。"}},{"@type":"Question","name":"1/(k(k+1)) の和は？","acceptedAnswer":{"@type":"Answer","text":"1/(k(k+1))＝1/k−1/(k+1) と分けると途中が消え、k＝1〜n の和は 1−1/(n+1)＝n/(n+1) です。"}},{"@type":"Question","name":"分母に同じ式が2回あるときは？","acceptedAnswer":{"@type":"Answer","text":"(px+q)/(ax+b)² は A/(ax+b)＋B/(ax+b)² とおきます。x の係数と定数を比べて A＝p/a、B＝q−pb/a です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0;overflow-wrap:anywhere}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fig{width:100%;max-width:320px;display:block;margin:8px auto 0;height:auto;background:#fff;border-radius:8px}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>部分分数分解の計算</h1>
+<p class="sub">係数を分数のまま途中式つきで。Σの和（途中が消える形）と積分も</p>
+<div class="card">
+<div class="g">
+<span>求めたいもの</span><select id="s"><option value="lin" selected>(px＋q)/((ax＋b)(cx＋d)) を分ける</option><option value="rep">(px＋q)/(ax＋b)² を分ける</option><option value="sum2">Σ 1/((ak＋b)(ak＋b＋a)) の和</option><option value="sum3">Σ 1/(k(k＋1)(k＋2)) の和</option></select>
+<span id="lp">p</span><input id="p" value="0" inputmode="numeric">
+<span id="lq">q</span><input id="q" value="1" inputmode="numeric">
+<span id="la">a</span><input id="a" value="1" inputmode="numeric">
+<span id="lb">b</span><input id="b" value="0" inputmode="numeric">
+<span id="lc">c</span><input id="c" value="1" inputmode="numeric">
+<span id="ld">d</span><input id="d" value="1" inputmode="numeric">
+</div>
+<div class="steps" id="fm" style="font-size:15px;text-align:center"></div>
+<div class="res" id="r"></div>
+<div class="steps" id="st"></div>
+<p class="note">整数（マイナスも可、−9999〜9999）を入れてください。答えは分数のまま約分して出します（≈ は小数）。</p>
+<button class="c" id="cb">この条件のURLをコピー</button>
+</div>
+<h2>公式のまとめ</h2>
+<div class="card scroll"><table class="h"><tr><th>形</th><th>分け方</th></tr>
+<tr><td>1/(x(x＋1))</td><td>1/x − 1/(x＋1)</td></tr>
+<tr><td>1/((x−α)(x−β))</td><td>{1/(α−β)}·{1/(x−α) − 1/(x−β)}</td></tr>
+<tr><td>(px＋q)/((x−α)(x−β))</td><td>A/(x−α)＋B/(x−β)、A＝(pα＋q)/(α−β)、B＝(pβ＋q)/(β−α)</td></tr>
+<tr><td>(px＋q)/(ax＋b)²</td><td>(p/a)/(ax＋b)＋(q−pb/a)/(ax＋b)²</td></tr>
+<tr><td>Σ 1/(k(k＋1))</td><td>n/(n＋1)（n→∞ で 1）</td></tr>
+<tr><td>Σ 1/((2k−1)(2k＋1))</td><td>n/(2n＋1)（n→∞ で 1/2）</td></tr>
+<tr><td>Σ 1/(k(k＋1)(k＋2))</td><td>n(n＋3)/(4(n＋1)(n＋2))（n→∞ で 1/4）</td></tr>
+<tr><td>∫ 1/(ax＋b) dx</td><td>(1/a) log|ax＋b| ＋ C</td></tr></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>部分分数分解はどうやる？</dt><dd>(px＋q)/((x−α)(x−β))＝A/(x−α)＋B/(x−β) とおいて両辺に分母をかけ、px＋q＝A(x−β)＋B(x−α)。x＝α を入れると B の項が消えて A が、x＝β を入れると B が出ます。例：x/((x−1)(x＋2))＝(1/3)/(x−1)＋(2/3)/(x＋2)。</dd>
+<dt>数列の和でなぜ使う？</dt><dd>1/(k(k＋1))＝1/k−1/(k＋1) と分けると、(1−1/2)＋(1/2−1/3)＋… と途中がすべて消え、最初と最後だけ残ります。k＝1〜n なら 1−1/(n＋1)＝n/(n＋1) です。</dd>
+<dt>分母が (ax＋b)² のときは？</dt><dd>A/(ax＋b)＋B/(ax＋b)² とおき、px＋q＝A(ax＋b)＋B の x の係数と定数を比べます。Aa＝p、Ab＋B＝q です。</dd>
+<dt>積分ではどうなる？</dt><dd>A/(ax＋b) の不定積分は (A/a) log|ax＋b|。分けたあと1つずつ積分すれば答えになります。1/(x(x＋1)) なら log|x|−log|x＋1|＋C＝log|x/(x＋1)|＋C です。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/suuretsu/?utm_source=bubun&amp;utm_medium=site&amp;utm_campaign=suuretsu">数列の計算</a><a href="https://mirai-type-lab.github.io/kyokugen/?utm_source=bubun&amp;utm_medium=site&amp;utm_campaign=kyokugen">極限の計算</a><a href="https://mirai-type-lab.github.io/bibun/?utm_source=bubun&amp;utm_medium=site&amp;utm_campaign=bibun">微分・積分</a><a href="https://mirai-type-lab.github.io/seishiki/?utm_source=bubun&amp;utm_medium=site&amp;utm_campaign=seishiki">整式の計算</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=bubun&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','bubun_calc')}catch(e){}}}
+function pi(s){s=String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[−ー－]/g,'-').replace(/[,，\s＋+]/g,'');if(!/^-?\d{1,4}$/.test(s))return null;return Number(s)}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a}
+function R(a,b){if(b<0){a=-a;b=-b}var g=gcd(a,b)||1;return [a/g,b/g]}
+function mul(x,y){return R(x[0]*y[0],x[1]*y[1])}
+function dv(x,y){return R(x[0]*y[1],x[1]*y[0])}
+function ad(x,y){return R(x[0]*y[1]+y[0]*x[1],x[1]*y[1])}
+function sb(x,y){return R(x[0]*y[1]-y[0]*x[1],x[1]*y[1])}
+function I(n){return [n,1]}
+function v(x){return x[0]/x[1]}
+function fp(x){return x[1]===1?String(x[0]):x[0]+'/'+x[1]}
+function fq(x){return (x[1]===1&&x[0]>=0)?String(x[0]):'('+fp(x)+')'}
+function ap(n){return String(Math.round(n*1e6)/1e6)}
+function fs(x){return x[1]===1?String(x[0]):fp(x)+' (≈'+ap(v(x))+')'}
+function M(s){return s.replace(/-/g,'−')}
+/* 1次式 ax+b */
+function L(a,b,vr){vr=vr||'x';var s=a===1?vr:(a===-1?'-'+vr:a+vr);if(b>0)s+='+'+b;else if(b<0)s+='-'+(-b);return s}
+function Lp(a,b,vr){var s=L(a,b,vr);return (b===0&&a===1)?s:'('+s+')'}
+/* 係数×1/(式) を項に */
+function term(A,den,first){if(A[0]===0)return '';var sg=A[0]<0?'-':(first?'':'+'),n=Math.abs(A[0]),m=A[1];
+ return sg+n+'/'+(m===1?den:'('+m+den+')')}
+function err(m){$('r').innerHTML='';$('fm').innerHTML='';$('st').innerHTML='<span style="color:#c92a2a">'+m+'</span>'}
+function RS(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+M(x[1])+'</b></div>'}).join('')}
+var CFG={lin:{l:['p（分子の x の係数）','q（分子の定数）','a','b','c','d'],d:['0','1','1','0','1','1']},
+ rep:{l:['p（分子の x の係数）','q（分子の定数）','a','b',null,null],d:['1','3','1','1','','']},
+ sum2:{l:[null,null,'a（k の係数、1以上）','b','n（何項目まで）',null],d:['','','2','-1','10','']},
+ sum3:{l:[null,null,null,null,'n（何項目まで）',null],d:['','','','','10','']}};
+var F=['p','q','a','b','c','d'];
+function lab(){var c=CFG[$('s').value];F.forEach(function(id,i){var on=c.l[i]!==null;$('l'+id).classList.toggle('hide',!on);$(id).classList.toggle('hide',!on);if(on)$('l'+id).textContent=c.l[i]})}
+function calc(){var s=$('s').value,c=CFG[s],V={};
+ for(var i=0;i<F.length;i++){if(c.l[i]===null)continue;var t=pi($(F[i]).value);if(t===null)return err(c.l[i]+' を整数（−9999〜9999）で入れてください');V[F[i]]=t}
+ var st=[],res=[],fm='';
+ if(s==='lin'){var p=V.p,q=V.q,a=V.a,b=V.b,cc=V.c,d=V.d;
+  if(a===0||cc===0)return err('a と c は 0 以外にしてください（1次式どうしのかけ算の形です）');
+  if(b*cc-a*d===0)return err('ax＋b と cx＋d が同じ式（の定数倍）になっています。2乗の形は「(px＋q)/(ax＋b)²」を選んでください');
+  if(p===0&&q===0)return err('分子が 0 です');
+  var D1=Lp(a,b),D2=Lp(cc,d),x0=R(-b,a),x1=R(-d,cc);
+  var A=dv(ad(mul(I(p),x0),I(q)),ad(mul(I(cc),x0),I(d))),B=dv(ad(mul(I(p),x1),I(q)),ad(mul(I(a),x1),I(b)));
+  var num=(p===0?String(q):L(p,q)),NP=(p===0||q===0&&p===1)?num:'('+num+')';
+  fm=M(NP+'/('+D1+D2+') ＝ '+(term(A,D1,true)+term(B,D2,A[0]===0)||'0'));
+  st.push(M(NP+'/('+D1+D2+')＝A/'+D1+'＋B/'+D2+' とおく'));
+  st.push(M('両辺に '+D1+D2+' をかけて '+num+'＝A'+D2+'＋B'+D1));
+  st.push(M('x＝'+fp(x0)+' を代入（'+L(a,b)+'＝0）：'+p+'×'+fq(x0)+'＋'+fq(I(q))+'＝A×('+cc+'×'+fq(x0)+'＋'+fq(I(d))+') → A＝'+fp(A)));
+  st.push(M('x＝'+fp(x1)+' を代入（'+L(cc,d)+'＝0）：'+p+'×'+fq(x1)+'＋'+fq(I(q))+'＝B×('+a+'×'+fq(x1)+'＋'+fq(I(b))+') → B＝'+fp(B)));
+  var ia=dv(A,I(a)),ib=dv(B,I(cc));
+  var intg=[];if(ia[0]!==0)intg.push((ia[0]<0?'-':'')+(Math.abs(ia[0])===1&&ia[1]===1?'':fp([Math.abs(ia[0]),ia[1]]))+' log|'+L(a,b)+'|');
+  if(ib[0]!==0)intg.push((ib[0]<0?'-':(intg.length?'+':''))+(Math.abs(ib[0])===1&&ib[1]===1?'':fp([Math.abs(ib[0]),ib[1]]))+' log|'+L(cc,d)+'|');
+  var ig=intg.join(' ')+' ＋ C';
+  st.push(M('積分：∫ A/(ax＋b) dx＝(A/a) log|ax＋b| なので、∫ 元の式 dx＝'+ig));
+  res=[['A（'+M(L(a,b))+' の上）',fs(A)],['B（'+M(L(cc,d))+' の上）',fs(B)],['不定積分',ig]];
+  var tx=7;if(L(a,b)!=='0'&&a*tx+b!==0&&cc*tx+d!==0){var lhs=R(p*tx+q,(a*tx+b)*(cc*tx+d)),rhs=ad(dv(A,I(a*tx+b)),dv(B,I(cc*tx+d)));st.push('確かめ：x＝7 で 元の式＝'+M(fp(lhs))+'、分けた式＝'+M(fp(rhs))+(lhs[0]===rhs[0]&&lhs[1]===rhs[1]?'（一致）':''))}
+ }else if(s==='rep'){var p=V.p,q=V.q,a=V.a,b=V.b;
+  if(a===0)return err('a は 0 以外にしてください');if(p===0&&q===0)return err('分子が 0 です');
+  var D1=Lp(a,b),A=R(p,a),B=sb(I(q),mul(A,I(b))),num=(p===0?String(q):L(p,q));
+  fm=M((p===0?q:'('+num+')')+'/'+D1+'² ＝ '+(term(A,D1,true)+term(B,D1+'²',A[0]===0)||'0'));
+  st.push(M((p===0?q:'('+num+')')+'/'+D1+'²＝A/'+D1+'＋B/'+D1+'² とおく'));
+  st.push(M('両辺に '+D1+'² をかけて '+num+'＝A'+D1+'＋B'));
+  st.push(M('x の係数：'+a+'A＝'+p+' → A＝'+fp(A)));
+  st.push(M('定数：'+b+'A＋B＝'+q+' → B＝'+q+'−'+fq(I(b))+'×'+fq(A)+'＝'+fp(B)));
+  var ia=dv(A,I(a)),ib=dv(B,I(a)),parts=[];
+  if(ia[0]!==0)parts.push((ia[0]===1&&ia[1]===1?'':fp(ia)+' ')+'log|'+L(a,b)+'|');if(ib[0]!==0)parts.push('−'+fq(ib)+'/'+D1);
+  var ig=(parts.join(' ')||'0')+' ＋ C';
+  st.push(M('積分：∫ B/(ax＋b)² dx＝−(B/a)/(ax＋b) なので、∫ 元の式 dx＝'+ig));
+  res=[['A（'+M(L(a,b))+' の上）',fs(A)],['B（2乗の上）',fs(B)],['不定積分',ig]];
+ }else if(s==='sum2'){var a=V.a,b=V.b,n=V.c;
+  if(a<1)return err('a は 1 以上にしてください');if(n<1)return err('n は 1 以上にしてください');
+  for(var k=1;k<=n+1;k++)if(a*k+b===0)return err('k＝'+k+' で分母が 0 になります。b を変えてください');
+  var T1=L(a,b,'k'),T2=L(a,a+b,'k'),P1=Lp(a,b,'k'),ka=a===1?'':'(1/'+a+')×';
+  fm=M('Σ[k＝1〜'+n+'] 1/('+P1+'('+T2+'))');
+  st.push(M('1/('+P1+'('+T2+'))＝'+ka+'{1/'+P1+' − 1/('+T2+')}'));
+  var t1=R(1,a+b),t2=R(1,a+b+a),t3=R(1,a+b+2*a);
+  st.push(M('並べると '+ka+'{('+fp(t1)+'−'+fp(t2)+')＋('+fp(t2)+'−'+fp(t3)+')＋…} と途中が消える'));
+  var last=a*n+a+b,S=mul(R(1,a),sb(R(1,a+b),R(1,last)));
+  st.push(M('残るのは最初と最後：'+ka+'(1/'+(a+b)+' − 1/'+last+')＝'+fp(S)));
+  var GN=(a+b===1?'n/('+L(a,a+b,'n')+')':'n/('+(a+b)+'('+L(a,a+b,'n')+'))');st.push(M('一般の n では '+GN+((a+b)>0?'、n→∞ で 1/('+a+'×'+(a+b)+')＝'+fp(R(1,a*(a+b))):'')));
+  res=[['和（n＝'+n+'）',fs(S)],['一般の n',M(GN)]];if(a+b>0)res.push(['n→∞ の値',fs(R(1,a*(a+b)))]);
+ }else{var n=V.c;if(n<1)return err('n は 1 以上にしてください');
+  fm='Σ[k＝1〜'+n+'] 1/(k(k＋1)(k＋2))';
+  st.push('1/(k(k＋1)(k＋2))＝(1/2)×{1/(k(k＋1)) − 1/((k＋1)(k＋2))}');
+  st.push('並べると (1/2)×{(1/2−1/6)＋(1/6−1/12)＋…} と途中が消える');
+  var S=mul(R(1,2),sb(R(1,2),R(1,(n+1)*(n+2))));
+  st.push('残るのは (1/2)×(1/2 − 1/('+(n+1)+'×'+(n+2)+'))＝'+fp(S));
+  st.push('一般の n では n(n＋3)/(4(n＋1)(n＋2))、n→∞ で 1/4');
+  res=[['和（n＝'+n+'）',fs(S)],['一般の n','n(n+3)/(4(n+1)(n+2))'],['n→∞ の値','1/4']];
+ }
+ $('fm').innerHTML=fm;$('r').innerHTML=RS(res);$('st').innerHTML=st.join('<br>');ev()}
+var qs=new URLSearchParams(location.search);
+if(qs.has('s')&&CFG[qs.get('s')])$('s').value=qs.get('s');lab();
+if(qs.has('s')&&CFG[qs.get('s')]){var d0=CFG[$('s').value].d;F.forEach(function(id,i){$(id).value=d0[i]})}
+F.forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+$('s').addEventListener('change',function(){var d=CFG[$('s').value].d;lab();F.forEach(function(id,i){$(id).value=d[i]});calc()});
+$('cb').onclick=function(){var u=new URL(location.href.split('?')[0]);u.searchParams.set('s',$('s').value);var c=CFG[$('s').value];F.forEach(function(id,i){if(c.l[i]!==null)u.searchParams.set(id,$(id).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'};
+gt=true;calc();gt=false;
+})();
+</script>
+</body>
+</html>
