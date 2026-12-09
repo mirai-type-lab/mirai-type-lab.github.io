@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>立体の体積・表面積の計算｜円錐・角錐・円柱・球・直方体・円錐台（πのまま・展開図の中心角・途中式つき）</title>
+<meta name="description" content="立体の体積と表面積を、πと√のまま途中式つきで求めます。円錐（高さか母線から・側面のおうぎ形の中心角）、正四角錐、円柱、球、直方体（対角線）、円錐台に対応。中学数学の空間図形の確かめに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/rittai/">
+<meta property="og:title" content="立体の体積・表面積の計算（πのまま・途中式つき）">
+<meta property="og:description" content="半径3・高さ4の円錐なら母線5、体積12π、表面積24π、展開図の中心角216°。角錐・円柱・球・円錐台も途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/rittai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"立体の体積・表面積の計算","url":"https://mirai-type-lab.github.io/rittai/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"円錐の表面積の求め方は？","acceptedAnswer":{"@type":"Answer","text":"表面積＝底面積 πr²＋側面積 πrl（r は底面の半径、l は母線）。半径3・母線5なら 9π＋15π＝24π です。"}},{"@type":"Question","name":"円錐の展開図のおうぎ形の中心角は？","acceptedAnswer":{"@type":"Answer","text":"中心角＝360°×r÷l（r は底面の半径、l は母線）。半径3・母線5なら 360×3÷5＝216° です。"}},{"@type":"Question","name":"錐の体積はなぜ3分の1？","acceptedAnswer":{"@type":"Answer","text":"角錐・円錐の体積は、同じ底面・同じ高さの柱の体積の3分の1になります。体積＝底面積×高さ÷3 です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+.vn{width:100%;max-width:360px;display:block;margin:8px auto 0;height:auto;background:#fff;border-radius:8px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>立体の体積・表面積の計算</h1>
+<p class="sub">円錐・正四角錐・円柱・球・直方体・円錐台の体積と表面積を、πと√のまま途中式つきで</p>
+<div class="card">
+<div class="g">
+<span>立体</span><select id="s"><option value="ensui" selected>円錐</option><option value="kakusui">正四角錐</option><option value="enchu">円柱</option><option value="kyu">球</option><option value="cho">直方体・立方体</option><option value="dai">円錐台</option></select>
+<span id="lx">底面の半径 r</span><input id="x" value="3" inputmode="decimal">
+<span id="ly">高さ h</span><input id="y" value="4" inputmode="decimal">
+<span id="lz">―</span><input id="z" value="" inputmode="decimal">
+<span id="lm">わかっている長さ</span><select id="m"><option value="h" selected>高さ h</option><option value="l">母線 l</option></select>
+<span>単位</span><select id="u"><option value="cm" selected>cm</option><option value="m">m</option><option value="mm">mm</option><option value="">なし</option></select>
+</div>
+<div class="res" id="r"></div>
+<div class="steps" id="st"></div>
+<p class="note">π のままの答えと、π＝3.14159… で計算した小数（四捨五入）を両方出します。教科書・問題集で「π＝3.14 とする」とあるときは、π のままの答えに 3.14 をかけてください。</p>
+<button class="c" id="cb">この条件のURLをコピー</button>
+</div>
+<h2>公式のまとめ</h2>
+<div class="card scroll"><table class="h"><tr><th>立体</th><th>体積</th><th>表面積</th></tr>
+<tr><td>円錐</td><td>⅓πr²h</td><td>πr²＋πrl</td></tr>
+<tr><td>正四角錐</td><td>⅓a²h</td><td>a²＋4×(½×a×側面の高さ)</td></tr>
+<tr><td>円柱</td><td>πr²h</td><td>2πr²＋2πrh</td></tr>
+<tr><td>球</td><td>⁴⁄₃πr³</td><td>4πr²</td></tr>
+<tr><td>直方体</td><td>abc</td><td>2(ab＋bc＋ca)</td></tr>
+<tr><td>円錐台</td><td>⅓πh(R²＋Rr＋r²)</td><td>πR²＋πr²＋π(R＋r)l</td></tr></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>円錐の表面積の求め方は？</dt><dd>表面積＝底面積 πr²＋側面積 πrl（r は底面の半径、l は母線の長さ）。側面のおうぎ形の面積は「半径 l の円の面積 πl² × 中心角/360」ですが、中心角/360＝r/l なので πl²×r/l＝πrl になります。例：r＝3、l＝5 なら 9π＋15π＝24π。</dd>
+<dt>母線の長さがわからないときは？</dt><dd>円錐の高さ h・底面の半径 r・母線 l は直角三角形をつくるので、三平方の定理で l＝√(r²＋h²)。例：r＝3、h＝4 なら l＝√25＝5。反対に母線がわかっているときは h＝√(l²−r²) です。</dd>
+<dt>展開図のおうぎ形の中心角は？</dt><dd>おうぎ形の弧の長さ（2πl×中心角/360）は底面の円周 2πr と等しいので、中心角＝360°×r/l。例：r＝3、l＝5 なら 216°。</dd>
+<dt>錐の体積はなぜ 3 分の 1？</dt><dd>角錐・円錐の体積は、底面と高さが同じ角柱・円柱の 3 分の 1 になります（体積＝底面積×高さ×⅓）。高さは頂点から底面へ垂直に下ろした長さで、母線や側面の三角形の高さではありません。</dd>
+<dt>球の体積・表面積の覚え方は？</dt><dd>体積 ⁴⁄₃πr³（「身の上に心配あるので参上」）、表面積 4πr²（「心配あーる事情」）という覚え方がよく知られています。半径 3 なら体積 36π、表面積 36π です。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/menseki/?utm_source=rittai&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積計算</a><a href="https://mirai-type-lab.github.io/sankaku/?utm_source=rittai&amp;utm_medium=site&amp;utm_campaign=sankaku">三角形（三平方の定理）</a><a href="https://mirai-type-lab.github.io/heihokon/?utm_source=rittai&amp;utm_medium=site&amp;utm_campaign=heihokon">平方根</a><a href="https://mirai-type-lab.github.io/takakkei/?utm_source=rittai&amp;utm_medium=site&amp;utm_campaign=takakkei">多角形の角度</a><a href="https://mirai-type-lab.github.io/bibun/?utm_source=rittai&amp;utm_medium=site&amp;utm_campaign=bibun">微分・積分</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','rittai_calc')}catch(e){}}}
+function pn(s){s=String(s).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');if(s==='')return '';if(!/^\d+(\.\d+)?$|^\.\d+$/.test(s))return null;var n=Number(s);return n>0&&n<=1e6?n:null}
+function rd(x,d){var p=Math.pow(10,d);return Math.round(x*p)/p}
+function n(x){var r=rd(x,10);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):rd(x,6)).toLocaleString('ja-JP',{maximumFractionDigits:6})}
+function gcd(a,b){while(b){var t=a%b;a=b;b=t}return a}
+/* 有理数 x を分数の文字列に（分母 2,3,4,6,8,12 まで） */
+function q(x){var r=rd(x,9);if(Math.abs(r-Math.round(r))<1e-9)return n(r);var ds=[2,3,4,6,8,12];for(var i=0;i<ds.length;i++){var t=r*ds[i];if(Math.abs(t-Math.round(t))<1e-7){var a=Math.round(t),d=ds[i],g=gcd(Math.abs(a),d);return (a/g).toLocaleString('ja-JP')+'/'+(d/g)}}return n(r)}
+/* 整数なら a√b に */
+function sq(v){var r=rd(v,9);if(Math.abs(r-Math.round(r))>1e-9)return null;r=Math.round(r);var k=1,m=r;for(var i=2;i*i<=m;i++){while(m%(i*i)===0){m/=i*i;k*=i}}return {k:k,m:m}}
+/* c×√v（π は p で） */
+function T(c,v,p){var s=v==null?null:sq(v),co=c,rt='';if(v!=null){if(s){co=c*s.k;if(s.m>1)rt='√'+s.m.toLocaleString('ja-JP')}else{co=c*Math.sqrt(v)}}
+ var cs=q(co);if(rt||p){if(cs==='1')cs='';else if(cs.indexOf('/')>0)cs='('+cs+')'}return (cs+rt+(p?'π':''))||'1'}
+function V(c,v,p){return c*(v==null?1:Math.sqrt(v))*(p?Math.PI:1)}
+function show(t,val,p,unit){var s=t;if(p||/√/.test(t))s+=' ≈ '+n(rd(val,4));return s+(unit||'')}
+var LB={ensui:['底面の半径 r','高さ h',null,1],kakusui:['底面の1辺 a','高さ h',null,0],enchu:['底面の半径 r','高さ h',null,0],kyu:['半径 r',null,null,0],cho:['たて a','よこ b','高さ c',0],dai:['下の底面の半径 R','上の底面の半径 r','高さ h',0]};
+function lab(){var s=$('s').value,L=LB[s];$('lx').textContent=L[0];
+ var ly=L[1];if(s==='ensui'&&$('m').value==='l')ly='母線 l';
+ $('ly').textContent=ly||'―';$('y').disabled=!L[1];$('ly').style.opacity=L[1]?1:.4;$('y').style.opacity=L[1]?1:.4;
+ $('lz').textContent=L[2]||'―';$('z').disabled=!L[2];$('lz').style.opacity=L[2]?1:.4;$('z').style.opacity=L[2]?1:.4;
+ $('lm').style.opacity=L[3]?1:.4;$('m').disabled=!L[3];$('m').style.opacity=L[3]?1:.4}
+function err(m){$('r').innerHTML='';$('st').innerHTML='<span style="color:#c92a2a">'+m+'</span>'}
+function R(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')}
+function calc(){lab();var s=$('s').value,L=LB[s],u=$('u').value,u3=u?' '+u+'³':'',u2=u?' '+u+'²':'',u1=u?' '+u:'';
+ var x=pn($('x').value),y=L[1]?pn($('y').value):1,z=L[2]?pn($('z').value):1;
+ if(x===null||y===null||z===null||x===''||y===''||z==='')return err('長さは 0 より大きい数（小数も可）で入れてください');
+ var st=[],res=[];
+ if(s==='ensui'){var r=x,h,l,h2,l2;
+  if($('m').value==='h'){h=y;l2=r*r+h*h;l=Math.sqrt(l2);h2=h*h;st.push('母線 l＝√(r²＋h²)＝√('+n(r)+'²＋'+n(h)+'²)＝√'+n(l2)+'＝'+T(1,l2));}
+  else{l=y;l2=l*l;if(l<=r)return err('母線 l は底面の半径 r より長くしてください');h2=l2-r*r;h=Math.sqrt(h2);st.push('高さ h＝√(l²−r²)＝√('+n(l)+'²−'+n(r)+'²)＝√'+n(h2)+'＝'+T(1,h2))}
+  var hv=$('m').value==='h'?null:h2,lv=$('m').value==='h'?l2:null;
+  var Vt=T(r*r*($('m').value==='h'?h:1)/3,hv,1),Vv=V(r*r*($('m').value==='h'?h:1)/3,hv,1);
+  st.push('体積＝⅓×πr²×h＝⅓×π×'+n(r)+'²×'+($('m').value==='h'?n(h):T(1,h2))+'＝'+Vt);
+  var B=r*r,St=T(r*($('m').value==='h'?1:l),lv,1),Sv=V(r*($('m').value==='h'?1:l),lv,1);
+  st.push('底面積＝πr²＝'+T(B,null,1)+'、側面積＝πrl＝π×'+n(r)+'×'+($('m').value==='h'?T(1,l2):n(l))+'＝'+St);
+  var tot=Sv+Math.PI*B,tt=(lv!=null&&sq(lv)&&sq(lv).m>1)?T(B,null,1)+'＋'+St:T(B+r*l,null,1);
+  st.push('表面積＝底面積＋側面積＝'+tt);
+  var ang=360*r/l,angS=($('m').value==='l'||sq(l2)&&sq(l2).m===1)?q(ang)+'°':'≈ '+n(rd(ang,2))+'°';
+  st.push('展開図のおうぎ形の中心角＝360°×r/l＝360×'+n(r)+'÷'+($('m').value==='h'?T(1,l2):n(l))+'＝'+angS);
+  res=[['体積',show(Vt,Vv,1,u3)],['表面積',show(tt,tot,1,u2)],['側面積',show(St,Sv,1,u2)],['底面積',show(T(B,null,1),Math.PI*B,1,u2)],[$('m').value==='h'?'母線 l':'高さ h',show($('m').value==='h'?T(1,l2):T(1,h2),$('m').value==='h'?l:h,0,u1)],['中心角',angS]]}
+ else if(s==='kakusui'){var a=x,h=y,Vv=a*a*h/3,s4=4*h*h+a*a,sl=Math.sqrt(s4)/2,ed2=h*h+a*a/2;
+  st.push('体積＝⅓×底面積×高さ＝⅓×'+n(a)+'²×'+n(h)+'＝'+q(Vv));
+  st.push('側面の三角形の高さ＝√(h²＋(a/2)²)＝√('+n(h)+'²＋'+n(a/2)+'²)＝'+T(.5,s4));
+  var lat=T(a,s4),latv=a*Math.sqrt(s4);
+  st.push('側面積＝4×½×a×側面の高さ＝2×'+n(a)+'×'+T(.5,s4)+'＝'+lat);
+  var tt=(sq(s4)&&sq(s4).m===1)?q(a*a+latv):q(a*a)+'＋'+lat;
+  st.push('表面積＝底面積＋側面積＝'+n(a*a)+'＋'+lat+(tt.indexOf('＋')<0?'＝'+tt:''));
+  st.push('側面の辺（頂点から底面の角まで）＝√(h²＋a²/2)＝'+T(.5,4*ed2));
+  res=[['体積',q(Vv)+u3],['表面積',show(tt,a*a+latv,0,u2)],['側面積',show(lat,latv,0,u2)],['側面の三角形の高さ',show(T(.5,s4),sl,0,u1)],['側面の辺',show(T(.5,4*ed2),Math.sqrt(ed2),0,u1)],['底面積',n(a*a)+u2]]}
+ else if(s==='enchu'){var r=x,h=y;
+  st.push('体積＝πr²h＝π×'+n(r)+'²×'+n(h)+'＝'+T(r*r*h,null,1));
+  st.push('底面積＝πr²＝'+T(r*r,null,1)+'（2つで '+T(2*r*r,null,1)+'）、側面積＝2πr×h＝'+T(2*r*h,null,1)+'（側面は たて h・よこ 2πr の長方形）');
+  st.push('表面積＝'+T(2*r*r,null,1)+'＋'+T(2*r*h,null,1)+'＝'+T(2*r*r+2*r*h,null,1));
+  res=[['体積',show(T(r*r*h,null,1),Math.PI*r*r*h,1,u3)],['表面積',show(T(2*r*r+2*r*h,null,1),Math.PI*(2*r*r+2*r*h),1,u2)],['側面積',show(T(2*r*h,null,1),2*Math.PI*r*h,1,u2)],['底面積（1つ）',show(T(r*r,null,1),Math.PI*r*r,1,u2)]]}
+ else if(s==='kyu'){var r=x;
+  st.push('体積＝⁴⁄₃πr³＝⁴⁄₃×π×'+n(r)+'³＝'+T(4*r*r*r/3,null,1));
+  st.push('表面積＝4πr²＝4×π×'+n(r)+'²＝'+T(4*r*r,null,1));
+  st.push('半球なら 体積 '+T(2*r*r*r/3,null,1)+'、表面積（切り口の円もふくむ）'+T(3*r*r,null,1));
+  res=[['体積',show(T(4*r*r*r/3,null,1),4*Math.PI*r*r*r/3,1,u3)],['表面積',show(T(4*r*r,null,1),4*Math.PI*r*r,1,u2)],['半球の体積',show(T(2*r*r*r/3,null,1),2*Math.PI*r*r*r/3,1,u3)],['半球の表面積',show(T(3*r*r,null,1),3*Math.PI*r*r,1,u2)]]}
+ else if(s==='cho'){var a=x,b=y,c=z,d2=a*a+b*b+c*c;
+  st.push('体積＝a×b×c＝'+n(a)+'×'+n(b)+'×'+n(c)+'＝'+n(a*b*c));
+  st.push('表面積＝2(ab＋bc＋ca)＝2×('+n(a*b)+'＋'+n(b*c)+'＋'+n(c*a)+')＝'+n(2*(a*b+b*c+c*a)));
+  st.push('対角線＝√(a²＋b²＋c²)＝√'+n(d2)+'＝'+T(1,d2));
+  res=[['体積',n(a*b*c)+u3],['表面積',n(2*(a*b+b*c+c*a))+u2],['対角線',show(T(1,d2),Math.sqrt(d2),0,u1)],['辺の長さの合計',n(4*(a+b+c))+u1]]}
+ else{var R0=x,r=y,h=z;if(r>R0){var t=R0;R0=r;r=t}var l2=h*h+(R0-r)*(R0-r),l=Math.sqrt(l2);
+  var vc=h*(R0*R0+R0*r+r*r)/3;
+  st.push('体積＝⅓πh(R²＋Rr＋r²)＝⅓×π×'+n(h)+'×('+n(R0*R0)+'＋'+n(R0*r)+'＋'+n(r*r)+')＝'+T(vc,null,1)+'（大きい円錐から上の小さい円錐をひいた形）');
+  st.push('母線 l＝√(h²＋(R−r)²)＝√('+n(h)+'²＋'+n(R0-r)+'²)＝'+T(1,l2));
+  var lat=T(R0+r,l2,1),latv=Math.PI*(R0+r)*l,bs=R0*R0+r*r,ss=sq(l2),tt=(ss&&ss.m===1)?T(bs+(R0+r)*ss.k,null,1):T(bs,null,1)+'＋'+lat;
+  st.push('側面積＝π(R＋r)l＝π×'+n(R0+r)+'×'+T(1,l2)+'＝'+lat+'、底面積の合計＝π(R²＋r²)＝'+T(bs,null,1));
+  st.push('表面積＝'+tt);
+  res=[['体積',show(T(vc,null,1),Math.PI*vc,1,u3)],['表面積',show(tt,Math.PI*bs+latv,1,u2)],['側面積',show(lat,latv,1,u2)],['母線 l',show(T(1,l2),l,0,u1)]]}
+ $('r').innerHTML=R(res);$('st').innerHTML=st.join('<br>').replace(/√([\d,]+)＝√\1(?![\d,])/g,'√$1').replace(/＝≈/g,' ≈ ');ev()}
+var ids=['s','x','y','z','m','u'],qs=new URLSearchParams(location.search);
+ids.forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+var DEF={ensui:['3','4',''],kakusui:['6','4',''],enchu:['3','5',''],kyu:['3','',''],cho:['3','4','5'],dai:['6','3','4']};
+$('s').addEventListener('change',function(){var d=DEF[$('s').value];$('x').value=d[0];$('y').value=d[1];$('z').value=d[2];$('m').value='h';calc()});
+$('cb').onclick=function(){var u=new URL(location.href.split('?')[0]);ids.forEach(function(i){u.searchParams.set(i,$(i).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'};
+gt=true;calc();gt=false;
+})();
+</script>
+</body>
+</html>
