@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2次曲線の計算｜楕円・双曲線・放物線の焦点・頂点・漸近線・準線・離心率を平方完成から途中式つきで</title>
+<meta name="description" content="Ax²＋Cy²＋Dx＋Ey＋F＝0 を平方完成して標準形に直し、楕円・双曲線・放物線のどれかを判定。中心・頂点・焦点・長軸短軸・漸近線・準線・離心率を分数と√のまま途中式つきで計算し、図にします。高校数学Cの確かめに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/nijikyokusen/">
+<meta property="og:title" content="2次曲線の計算（楕円・双曲線・放物線、途中式つき）">
+<meta property="og:description" content="式を入れると平方完成→標準形→焦点・頂点・漸近線・準線・離心率を分数と√のまま。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/nijikyokusen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"2次曲線の計算","url":"https://mirai-type-lab.github.io/nijikyokusen/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"楕円の焦点の求め方は？","acceptedAnswer":{"@type":"Answer","text":"x²/a²＋y²/b²＝1（a＞b＞0）なら c＝√(a²−b²) として焦点は (±c, 0) です。b＞a なら焦点は y 軸上の (0, ±√(b²−a²)) です。"}},{"@type":"Question","name":"双曲線の漸近線の求め方は？","acceptedAnswer":{"@type":"Answer","text":"x²/a²−y²/b²＝±1 の漸近線は、右辺を 0 にした x²/a²−y²/b²＝0 から y＝±(b/a)x です。焦点は (±√(a²＋b²), 0)（右辺が −1 なら y 軸上）です。"}},{"@type":"Question","name":"放物線の焦点と準線の求め方は？","acceptedAnswer":{"@type":"Answer","text":"y²＝4px なら焦点 (p, 0)、準線 x＝−p です。x²＝4py なら焦点 (0, p)、準線 y＝−p です。"}},{"@type":"Question","name":"一般形から楕円か双曲線かを見分けるには？","acceptedAnswer":{"@type":"Answer","text":"Ax²＋Cy²＋Dx＋Ey＋F＝0 で、A と C が同じ符号なら楕円（円）、違う符号なら双曲線、どちらかが 0 なら放物線になります（右辺が 0 になる時などは例外）。平方完成して標準形に直すと確かめられます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0;overflow-wrap:anywhere}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>2次曲線の計算</h1>
+<p class="sub">楕円・双曲線・放物線の式を平方完成して、焦点・頂点・漸近線・準線・離心率を分数と√のまま途中式つきで</p>
+<div class="card">
+<p style="font-size:14px;margin-bottom:6px"><b>A</b>x²＋<b>C</b>y²＋<b>D</b>x＋<b>E</b>y＋<b>F</b>＝0 の係数</p>
+<div class="g">
+<span>A（x² の係数）</span><input id="A" value="9" inputmode="decimal">
+<span>C（y² の係数）</span><input id="C" value="25" inputmode="decimal">
+<span>D（x の係数）</span><input id="D" value="0" inputmode="decimal">
+<span>E（y の係数）</span><input id="E" value="0" inputmode="decimal">
+<span>F（定数）</span><input id="F" value="-225" inputmode="decimal">
+</div>
+<div style="margin-top:8px;font-size:13px">例：<button class="c ex" data-v="9,25,0,0,-225" style="margin:4px 4px 0 0;background:#555">楕円 x²/25＋y²/9＝1</button><button class="c ex" data-v="16,-9,0,0,-144" style="margin:4px 4px 0 0;background:#555">双曲線 x²/9−y²/16＝1</button><button class="c ex" data-v="0,1,-8,0,0" style="margin:4px 4px 0 0;background:#555">放物線 y²＝8x</button><button class="c ex" data-v="4,9,-8,36,4" style="margin:4px 4px 0 0;background:#555">ずらした楕円</button><button class="c ex" data-v="1,-4,-2,-16,-31" style="margin:4px 4px 0 0;background:#555">ずらした双曲線</button></div>
+<div class="res" id="r"></div>
+<div class="steps" id="st"></div>
+<svg id="fig" viewBox="0 0 300 240" style="width:100%;max-width:420px;display:block;margin:10px auto 0;background:#fff;border:1px solid #e3e7ef;border-radius:8px"></svg>
+<p class="note">係数は整数・分数（-3/2）・小数（0.5）で入れます。xy の項がない形に使えます。図の ●焦点（赤）・●中心/頂点（青）、点線は漸近線（双曲線）・準線（放物線）です。</p>
+<button class="c" id="cb">この式のURLをコピー</button>
+</div>
+<h2>公式のまとめ</h2>
+<div class="card scroll"><table class="h"><tr><th>曲線</th><th>標準形</th><th>焦点</th><th>そのほか</th></tr>
+<tr><td>楕円</td><td>x²/a²＋y²/b²＝1（a＞b＞0）</td><td>(±√(a²−b²), 0)</td><td>頂点 (±a, 0)・(0, ±b)、長軸 2a・短軸 2b、焦点からの距離の和 2a、離心率 e＝c/a（0＜e＜1）</td></tr>
+<tr><td>双曲線</td><td>x²/a²−y²/b²＝1</td><td>(±√(a²＋b²), 0)</td><td>頂点 (±a, 0)、漸近線 y＝±(b/a)x、焦点からの距離の差 2a、e＝c/a（e＞1）。右辺が −1 なら y 軸側に開く</td></tr>
+<tr><td>放物線</td><td>y²＝4px</td><td>(p, 0)</td><td>頂点 (0, 0)、準線 x＝−p、軸 y＝0、e＝1。x²＝4py なら焦点 (0, p)・準線 y＝−p</td></tr>
+<tr><td>平行移動</td><td>x→x−h、y→y−k</td><td>焦点も (h, k) だけずれる</td><td>一般形は平方完成して (x−h)²・(y−k)² の形にする</td></tr></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>楕円の焦点の求め方は？</dt><dd>x²/a²＋y²/b²＝1 で a＞b なら c＝√(a²−b²)、焦点は (±c, 0)。例：x²/25＋y²/9＝1 は c＝√(25−9)＝4 で焦点 (±4, 0)、離心率 4/5。b＞a のときは大きい方から小さい方を引いて、焦点は y 軸上になります。</dd>
+<dt>双曲線の漸近線と焦点は？</dt><dd>x²/a²−y²/b²＝1 は漸近線 y＝±(b/a)x、焦点 (±√(a²＋b²), 0)。例：x²/9−y²/16＝1 は漸近線 y＝±(4/3)x、焦点 (±5, 0)。楕円と違って c² は「足す」ことに注意します。</dd>
+<dt>放物線の焦点と準線は？</dt><dd>y²＝4px の形にして p を読みます。y²＝8x なら 4p＝8 で p＝2、焦点 (2, 0)、準線 x＝−2。放物線上の点は焦点と準線から等しい距離にあります。</dd>
+<dt>一般形（Ax²＋Cy²＋Dx＋Ey＋F＝0）はどう直す？</dt><dd>x の項どうし・y の項どうしをまとめて平方完成します。例：4x²＋9y²−8x＋36y＋4＝0 → 4(x−1)²＋9(y＋2)²＝36 → (x−1)²/9＋(y＋2)²/4＝1。中心 (1, −2) の楕円で、焦点は (1±√5, −2) です。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/zahyou/?utm_source=nijikyokusen&amp;utm_medium=site&amp;utm_campaign=zahyou">図形と方程式（円・直線）</a><a href="https://mirai-type-lab.github.io/nijikansu/?utm_source=nijikyokusen&amp;utm_medium=site&amp;utm_campaign=nijikansu">2次関数（平方完成）</a><a href="https://mirai-type-lab.github.io/goshin/?utm_source=nijikyokusen&amp;utm_medium=site&amp;utm_campaign=goshin">三角形の五心の座標</a><a href="https://mirai-type-lab.github.io/kakomu/?utm_source=nijikyokusen&amp;utm_medium=site&amp;utm_campaign=kakomu">曲線で囲まれた面積</a><a href="https://mirai-type-lab.github.io/?utm_source=nijikyokusen&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','nijikyokusen_calc')}catch(e){}}}
+function ba(x){return x<0n?-x:x}
+function gcd(a,b){a=ba(a);b=ba(b);while(b){var t=a%b;a=b;b=t}return a}
+function R(a,b){if(b===0n)throw 'z';if(b<0n){a=-a;b=-b}var g=gcd(a,b);if(g===0n)g=1n;return [a/g,b/g]}
+function ad(x,y){return R(x[0]*y[1]+y[0]*x[1],x[1]*y[1])}
+function sb(x,y){return R(x[0]*y[1]-y[0]*x[1],x[1]*y[1])}
+function mu(x,y){return R(x[0]*y[0],x[1]*y[1])}
+function dv(x,y){return R(x[0]*y[1],x[1]*y[0])}
+function ng(x){return [-x[0],x[1]]}
+function Q(n){return [BigInt(n),1n]}
+var Z=Q(0);
+function fv(x){return Number(x[0])/Number(x[1])}
+function fp(x){return x[1]===1n?String(x[0]):x[0]+'/'+x[1]}
+function M(s){return String(s).replace(/-/g,'−')}
+function ap(n){return String(Math.round(n*1e4)/1e4).replace(/-/g,'−')}
+function pt(x,y){return '('+x+', '+y+')'}
+function norm(s){return String(s).replace(/[０-９．／＋]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[−ー－‐]/g,'-').replace(/\s/g,'')}
+function num(id){var t=norm($(id).value);if(t==='')t='0';var m=t.match(/^([+-]?)(\d{1,9})(?:\.(\d{1,6}))?(?:\/(\d{1,9}))?$/);if(!m)throw id+' の「'+$(id).value+'」が数として読めません';
+ var d=m[3]||'',v=R(BigInt(m[2]+d),10n**BigInt(d.length));if(m[4]){if(/^0+$/.test(m[4]))throw '0 で割っています';v=dv(v,Q(m[4]))}if(m[1]==='-')v=ng(v);return v}
+/* √(有理数≧0) を a√b/c の形に：{s,v,r(有理数なら)} */
+function sqs(x){if(x[0]<0n)throw 'z';if(x[0]===0n)return {s:'0',v:0,r:Z};var n=x[0]*x[1],k=1n,m=n,p=2n;
+ while(p*p<=m&&p<2000000n){while(m%(p*p)===0n){m/=p*p;k*=p}p++}
+ var q=x[1],g=gcd(k,q);k/=g;q/=g;var v=Math.sqrt(fv(x));
+ if(m===1n)return {s:fp([k,q]),v:v,r:[k,q]};
+ return {s:(k===1n?'':String(k))+'√'+m+(q===1n?'':'/'+q),v:v,r:null}}
+function rt(x,o){var t='√'+(x[1]===1n?fp(x):'('+fp(x)+')');return t===o.s?o.s:t+'＝'+o.s}
+/* h±s の表示（s は sqs の結果） */
+function pm(h,o){if(h[0]===0n)return '±'+o.s;if(o.r)return fp(ad(h,ng(o.r)))+', '+fp(ad(h,o.r));return fp(h)+'±'+o.s}
+function pml(h,o){if(o.r||h[0]===0n)return pm(h,o);return fp(h)+'±'+o.s}
+/* 多項式の項を並べる */
+function poly(ts){var s='';ts.forEach(function(t){var c=t[0],v=t[1];if(c[0]===0n)return;var neg=c[0]<0n,a=neg?ng(c):c,cs=fp(a);
+ if(v&&cs==='1')cs='';if(v&&a[1]!==1n)cs='('+cs+')';s+=(s===''?(neg?'-':''):(neg?'−':'＋'))+cs+v});return s===''?'0':s}
+function dn(x){return x[1]===1n?fp(x):'('+fp(x)+')'}
+function tw(x){var o=sqs(mu(Q(4),x));return o.s}
+function slp(o){return o.r?(o.r[0]===1n&&o.r[1]===1n?'':(o.r[1]===1n?fp(o.r):'('+fp(o.r)+')')):(o.s.indexOf('/')>0?'('+o.s+')':o.s)}
+function sqt(v,h){return h[0]===0n?v+'²':'('+v+(h[0]<0n?'＋'+fp(ng(h)):'−'+fp(h))+')²'}
+function sh(v,h){return h[0]===0n?v:'('+v+(h[0]<0n?'＋'+fp(ng(h)):'−'+fp(h))+')'}
+function err(m){$('r').innerHTML='';$('st').innerHTML='<span style="color:#c92a2a">'+M(m)+'</span>';$('fig').innerHTML=''}
+function RS(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+M(x[1])+'</b></div>'}).join('')}
+function calc(){try{
+ var A=num('A'),C=num('C'),D=num('D'),E=num('E'),F=num('F'),st=[],res=[],fig={};
+ st.push(M('式：'+poly([[A,'x²'],[C,'y²'],[D,'x'],[E,'y'],[F,'']])+'＝0'));
+ var a0=A[0]===0n,c0=C[0]===0n;
+ if(a0&&c0)return err('x² と y² の係数がどちらも 0 なので2次曲線ではありません（直線です）');
+ if(!a0&&!c0){
+  var h=dv(ng(D),mu(Q(2),A)),k=dv(ng(E),mu(Q(2),C));
+  var K=sb(ad(dv(mu(D,D),mu(Q(4),A)),dv(mu(E,E),mu(Q(4),C))),F);
+  st.push(M('平方完成：'+poly([[A,sqt('x',h)],[C,sqt('y',k)]])+'＝'+fp(K)+'（右辺は D²/(4A)＋E²/(4C)−F）'));
+  if(K[0]===0n){var sg=(A[0]>0n)===(C[0]>0n);return err(sg?'右辺が 0 なので、グラフは点 '+pt(fp(h),fp(k))+' だけです（楕円にならない）':'右辺が 0 なので、グラフは点 '+pt(fp(h),fp(k))+' で交わる2本の直線です（双曲線の漸近線だけ）')}
+  var P=dv(K,A),Qy=dv(K,C);/* (x-h)²/P + (y-k)²/Qy = 1 */
+  if(P[0]<0n&&Qy[0]<0n)return err('平方完成すると '+poly([[A,sqt('x',h)],[C,sqt('y',k)]])+'＝'+fp(K)+' で、左辺と右辺の符号が合わないので、グラフはありません（実数の点がない）');
+  st.push(M('両辺を '+dn(K)+' で割る：'+sqt('x',h)+'/'+(P[0]<0n||P[1]!==1n?'('+fp(P)+')':fp(P))+'＋'+sqt('y',k)+'/'+(Qy[0]<0n||Qy[1]!==1n?'('+fp(Qy)+')':fp(Qy))+'＝1'));
+  var cen=pt(fp(h),fp(k));fig.h=fv(h);fig.k=fv(k);
+  if(P[0]>0n&&Qy[0]>0n){
+   var a=sqs(P),b=sqs(Qy),std=sqt('x',h)+'/'+dn(P)+'＋'+sqt('y',k)+'/'+dn(Qy)+'＝1';
+   if(P[0]*Qy[1]===Qy[0]*P[1]){
+    var cstd=sqt('x',h)+'＋'+sqt('y',k)+'＝'+fp(P);st.push(M('a²＝b² なので円：'+cstd+'。中心 '+cen+'、半径 '+rt(P,a)));
+    res.push(['曲線','円'],['標準形',cstd],['中心',cen],['半径',a.s+(a.r?'':'≒'+ap(a.v))],['焦点','中心と同じ'],['離心率 e','0']);
+    fig.t='E';fig.a=a.v;fig.b=a.v;fig.F=[[fig.h,fig.k]];
+   }else{
+    var hor=fv(P)>fv(Qy),big=hor?P:Qy,sm=hor?Qy:P,c2=sb(big,sm),c=sqs(c2),bb=sqs(big),ss=sqs(sm);
+    st.push(M('標準形：'+std+'（a²＝'+fp(P)+'、b²＝'+fp(Qy)+'）→ 楕円。'+(hor?'a²＞b² なので長軸は x 軸に平行':'b²＞a² なので長軸は y 軸に平行')));
+    st.push(M('c²＝'+fp(big)+'−'+fp(sm)+'＝'+fp(c2)+'、c＝'+rt(c2,c)));
+    var foc=hor?(c.r?'('+fp(ad(h,ng(c.r)))+', '+fp(k)+')・('+fp(ad(h,c.r))+', '+fp(k)+')':pt(pml(h,c),fp(k))):(c.r?'('+fp(h)+', '+fp(ad(k,ng(c.r)))+')・('+fp(h)+', '+fp(ad(k,c.r))+')':pt(fp(h),pml(k,c)));
+    var vx=a.r?'('+fp(ad(h,ng(a.r)))+', '+fp(k)+')・('+fp(ad(h,a.r))+', '+fp(k)+')':pt(pml(h,a),fp(k));
+    var vy=b.r?'('+fp(h)+', '+fp(ad(k,ng(b.r)))+')・('+fp(h)+', '+fp(ad(k,b.r))+')':pt(fp(h),pml(k,b));
+    var e2=dv(c2,big),e=sqs(e2);
+    st.push(M('中心 '+cen+'、焦点 '+foc+'、頂点 '+vx+'・'+vy));
+    st.push(M('長軸の長さ 2×'+bb.s+'＝'+tw(big)+'、短軸の長さ 2×'+ss.s+'＝'+tw(sm)+'、離心率 e＝c÷（長い方の半径 '+bb.s+'）＝√('+fp(c2)+'÷'+fp(big)+')＝'+e.s+'、2つの焦点からの距離の和はいつも '+tw(big)));
+    res.push(['曲線','楕円（長軸が'+(hor?'横':'縦')+'）'],['標準形',std],['中心',cen],['焦点',foc],['長軸・短軸',tw(big)+'・'+tw(sm)],['離心率 e',e.s+(e.r?'':'≒'+ap(e.v))]);
+    fig.t='E';fig.a=a.v;fig.b=b.v;fig.F=hor?[[fig.h-c.v,fig.k],[fig.h+c.v,fig.k]]:[[fig.h,fig.k-c.v],[fig.h,fig.k+c.v]];
+   }
+  }else{
+   var hor=P[0]>0n,a2=hor?P:ng(P),b2=hor?ng(Qy):Qy,a=sqs(a2),b=sqs(b2),c2=ad(a2,b2),c=sqs(c2);
+   var std=hor?sqt('x',h)+'/'+dn(a2)+'−'+sqt('y',k)+'/'+dn(b2)+'＝1':sqt('x',h)+'/'+dn(a2)+'−'+sqt('y',k)+'/'+dn(b2)+'＝−1';
+   st.push(M('標準形：'+std+'（a²＝'+fp(a2)+'、b²＝'+fp(b2)+'）→ 双曲線。右辺が '+(hor?'1 なので左右（x 軸に平行な向き）':'−1 なので上下（y 軸に平行な向き）')+'に開く'));
+   st.push(M('c²＝a²＋b²＝'+fp(a2)+'＋'+fp(b2)+'＝'+fp(c2)+'、c＝'+rt(c2,c)));
+   var foc=hor?(c.r?'('+fp(ad(h,ng(c.r)))+', '+fp(k)+')・('+fp(ad(h,c.r))+', '+fp(k)+')':pt(pml(h,c),fp(k))):(c.r?'('+fp(h)+', '+fp(ad(k,ng(c.r)))+')・('+fp(h)+', '+fp(ad(k,c.r))+')':pt(fp(h),pml(k,c)));
+   var vt=hor?(a.r?'('+fp(ad(h,ng(a.r)))+', '+fp(k)+')・('+fp(ad(h,a.r))+', '+fp(k)+')':pt(pml(h,a),fp(k))):(b.r?'('+fp(h)+', '+fp(ad(k,ng(b.r)))+')・('+fp(h)+', '+fp(ad(k,b.r))+')':pt(fp(h),pml(k,b)));
+   var sl2=dv(b2,a2),sl=sqs(sl2);
+   var lhs=k[0]===0n?'y':'y'+(k[0]<0n?'＋'+fp(ng(k)):'−'+fp(k));var asy=lhs+'＝±'+slp(sl)+sh('x',h);
+   st.push(M('漸近線：右辺を 0 にして '+sqt('x',h)+'/'+dn(a2)+'−'+sqt('y',k)+'/'+dn(b2)+'＝0 → '+asy+'（傾き ±b/a＝±'+sl.s+'）'));
+   var big=hor?a2:b2,e2=dv(c2,big),e=sqs(e2),ln=sqs(big);
+   st.push(M('中心 '+cen+'、頂点 '+vt+'、焦点 '+foc+'、離心率 e＝c÷'+ln.s+'＝√('+fp(c2)+'÷'+fp(big)+')＝'+e.s+'、2つの焦点からの距離の差はいつも '+tw(big)));
+   res.push(['曲線','双曲線（'+(hor?'左右':'上下')+'に開く）'],['標準形',std],['中心',cen],['焦点',foc],['漸近線',asy],['離心率 e',e.s+(e.r?'':'≒'+ap(e.v))]);
+   fig.t='H';fig.hor=hor;fig.a=a.v;fig.b=b.v;fig.F=hor?[[fig.h-c.v,fig.k],[fig.h+c.v,fig.k]]:[[fig.h,fig.k-c.v],[fig.h,fig.k+c.v]];
+  }
+ }else{
+  /* 放物線 */
+  var xsq=!a0;/* x² がある → (x-h)²=4p(y-k) */
+  var L=xsq?A:C,Ld=xsq?D:E,Od=xsq?E:D,v1=xsq?'x':'y',v2=xsq?'y':'x';
+  var h=dv(ng(Ld),mu(Q(2),L));
+  if(Od[0]===0n){var rr=dv(sb(dv(mu(Ld,Ld),mu(Q(4),L)),F),L);
+   if(rr[0]<0n)return err(v2+' の1次の項がなく '+sqt(v1,h)+'＝'+fp(rr)+' となるので、グラフはありません');
+   var s=sqs(rr);return err(v2+' の1次の項がないので放物線にならず、'+sqt(v1,h)+'＝'+fp(rr)+' → '+v1+'＝'+pml(h,s)+' の'+(rr[0]===0n?'1本':'2本')+'の直線です')}
+  var k=dv(sb(dv(mu(Ld,Ld),mu(Q(4),L)),F),Od);
+  var fp4=dv(ng(Od),L),p=dv(fp4,Q(4));
+  st.push(M(v1+' の項を平方完成：'+poly([[L,sqt(v1,h)]])+'＝'+poly([[ng(Od),sh(v2,k)]])));
+  st.push(M(((L[0]===1n&&L[1]===1n)?'':'両辺を '+dn(L)+' で割る：')+sqt(v1,h)+'＝'+poly([[fp4,sh(v2,k)]])+' → 4p＝'+fp(fp4)+'、p＝'+fp(p)));
+  var ver=xsq?pt(fp(h),fp(k)):pt(fp(k),fp(h)),foc=xsq?pt(fp(h),fp(ad(k,p))):pt(fp(ad(k,p)),fp(h)),dir=v2+'＝'+fp(sb(k,p)),axis=v1+'＝'+fp(h);
+  var op=xsq?(p[0]>0n?'上':'下'):(p[0]>0n?'右':'左');
+  st.push(M('頂点 '+ver+'、焦点は頂点から '+v2+' の向きに p＝'+fp(p)+' ずらして '+foc+'、準線 '+dir+'、軸 '+axis+'、'+op+'に開く'));
+  st.push(M('確かめ：放物線上の点は焦点と準線から等しい距離（離心率 e＝1）。焦点を通り軸に垂直な弦（通径）の長さ |4p|＝'+fp(fp4[0]<0n?ng(fp4):fp4)));
+  res.push(['曲線','放物線（'+op+'に開く）'],['標準形',sqt(v1,h)+'＝'+poly([[fp4,sh(v2,k)]])],['頂点',ver],['焦点',foc],['準線',dir],['軸',axis]);
+  fig.t='P';fig.xsq=xsq;fig.h=fv(h);fig.k=fv(k);fig.p=fv(p);
+  fig.F=[xsq?[fv(h),fv(k)+fv(p)]:[fv(k)+fv(p),fv(h)]];
+ }
+ $('r').innerHTML=RS(res);$('st').innerHTML=st.join('<br>');draw(fig);ev()
+}catch(e){return err(typeof e==='string'?(e==='z'?'0 で割っています':e):'計算できませんでした')}}
+function draw(f){
+ var W=300,H=240,cx,cy,sp,pts=[],s='';
+ if(f.t==='E'){cx=f.h;cy=f.k;sp=Math.max(f.a,f.b)*1.25}
+ else if(f.t==='H'){cx=f.h;cy=f.k;sp=Math.max(f.a,f.b,Math.hypot(f.a,f.b))*2.2}
+ else{var ap2=Math.abs(f.p);var vx=f.xsq?f.h:f.k,vy=f.xsq?f.k:f.h;sp=ap2*5;cx=vx+(f.xsq?0:f.p*2.5);cy=vy+(f.xsq?f.p*2.5:0)}
+ var kk=Math.min(W,H)/(2*sp),X=function(x){return (W/2+(x-cx)*kk).toFixed(1)},Y=function(y){return (H/2-(y-cy)*kk).toFixed(1)};
+ var x0=cx-W/2/kk,x1=cx+W/2/kk,y0=cy-H/2/kk,y1=cy+H/2/kk;
+ if(x0<0&&x1>0)s+='<line x1="'+X(0)+'" y1="0" x2="'+X(0)+'" y2="'+H+'" stroke="#ccc" stroke-width=".8"/>';
+ if(y0<0&&y1>0)s+='<line x1="0" y1="'+Y(0)+'" x2="'+W+'" y2="'+Y(0)+'" stroke="#ccc" stroke-width=".8"/>';
+ var path=function(fn,t0,t1){var d='';for(var i=0;i<=200;i++){var t=t0+(t1-t0)*i/200,p=fn(t);d+=(i?'L':'M')+X(p[0])+' '+Y(p[1])}return '<path d="'+d+'" fill="none" stroke="#222" stroke-width="1.8"/>'};
+ var dl=function(a,b,c2,d){return '<line x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c2)+'" y2="'+Y(d)+'" stroke="#888" stroke-dasharray="4 3"/>'};
+ if(f.t==='E'){s+=path(function(t){return [f.h+f.a*Math.cos(t),f.k+f.b*Math.sin(t)]},0,2*Math.PI)}
+ else if(f.t==='H'){var T=Math.acosh(Math.max(2,3*sp/Math.min(f.a,f.b)));var m=f.b/f.a,L=sp*3;
+  s+=dl(f.h-L,f.k-m*L,f.h+L,f.k+m*L)+dl(f.h-L,f.k+m*L,f.h+L,f.k-m*L);
+  [1,-1].forEach(function(sg){s+=path(function(t){return f.hor?[f.h+sg*f.a*Math.cosh(t),f.k+f.b*Math.sinh(t)]:[f.h+f.a*Math.sinh(t),f.k+sg*f.b*Math.cosh(t)]},-T,T)})}
+ else{var U=sp*2.5;s+=path(function(t){var u=t,w=f.k+u*u/(4*f.p);return f.xsq?[f.h+u,w]:[w,f.h+u]},-U,U);
+  var dv2=f.k-f.p;s+=f.xsq?dl(cx-sp*3,dv2,cx+sp*3,dv2):dl(dv2,cy-sp*3,dv2,cy+sp*3)}
+ var cen=f.t==='P'?(f.xsq?[f.h,f.k]:[f.k,f.h]):[f.h,f.k];
+ s+='<circle cx="'+X(cen[0])+'" cy="'+Y(cen[1])+'" r="3.5" fill="#3b5bdb"/>';
+ f.F.forEach(function(q){s+='<circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="3.5" fill="#c92a2a"/><text x="'+X(q[0])+'" y="'+Y(q[1])+'" dx="5" dy="12" font-size="11" fill="#c92a2a">F</text>'});
+ $('fig').innerHTML=s}
+var Fd=['A','C','D','E','F'],qs=new URLSearchParams(location.search);
+Fd.forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',calc)});
+Array.prototype.forEach.call(document.querySelectorAll('.ex'),function(b){b.onclick=function(){var v=b.getAttribute('data-v').split(',');Fd.forEach(function(id,i){$(id).value=v[i]});calc()}});
+$('cb').onclick=function(){var u=new URL(location.href.split('?')[0]);Fd.forEach(function(id){u.searchParams.set(id,$(id).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());$('cb').textContent='コピーしました'};
+gt=true;calc();gt=false;
+})();
+</script>
+</body>
+</html>
