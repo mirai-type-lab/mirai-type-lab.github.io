@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指数・対数の方程式・不等式の計算｜2^x＞8・4^x−6·2^x＋8＝0・真数条件を途中式つきで</title>
+<meta name="description" content="a^(px+q) と b、置きかえ型 (a^x)²＋B·a^x＋C、log_a(px+q) と k、log_a(x+m)+log_a(x+n) と k の方程式・不等式を解きます。底が1より小さいときの向きの逆転、真数条件、t＞0 の確認まで途中式つき。高校数学IIの答え合わせに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shitaiho/">
+<meta property="og:title" content="指数・対数の方程式・不等式の計算（真数条件・途中式つき）">
+<meta property="og:description" content="2^x＞8、4^x−6·2^x＋8＝0、log_1/2(x−1)≧−2、log₂x＋log₂(x−2)＝3 を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shitaiho/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"指数・対数の方程式・不等式の計算","url":"https://mirai-type-lab.github.io/shitaiho/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"底が1より小さいと何が変わる？","acceptedAnswer":{"@type":"Answer","text":"0<a<1 のとき y=a^x と y=log_a x は減る関数なので、指数どうし・真数どうしをくらべる式に直すと不等号の向きが逆になります。"}},{"@type":"Question","name":"真数条件とは？","acceptedAnswer":{"@type":"Answer","text":"log_a M の真数 M は正でなければならない、という条件です。最初に真数>0 を出し、最後に答えと重ねます。"}},{"@type":"Question","name":"4^x−6·2^x+8=0 はどう解く？","acceptedAnswer":{"@type":"Answer","text":"2^x=t とおくと t>0 で t²−6t+8=0、t=2,4 なので x=1,2 です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>指数・対数の方程式・不等式</h1>
+<p class="sub">2<sup>x+1</sup>＞8・4<sup>x</sup>−6·2<sup>x</sup>＋8＝0・log<sub>1/2</sub>(x−1)≧−2・log₂x＋log₂(x−2)＝3 を途中式つきで。底が1より小さいときの向きの逆転・真数条件も</p>
+<h2>1. 指数：a<sup>px＋q</sup> と b をくらべる</h2>
+<div class="card">
+<div class="g">
+<span>底 a<small>正で1でない数（2・1/2・3・√2 など）</small></span><input id="a1" value="2">
+<span>p（x の係数）</span><input id="p1" value="1">
+<span>q（定数）</span><input id="q1" value="1">
+<span>くらべ方</span><select id="o1"><option value="=">＝</option><option value="&gt;" selected>＞</option><option value="&gt;=">≧</option><option value="&lt;">＜</option><option value="&lt;=">≦</option></select>
+<span>b<small>8・1/4・3・√2 など</small></span><input id="b1" value="8">
+</div>
+<div class="big"><small id="t1"></small><b id="r1" style="font-size:22px"></b></div>
+<div class="steps" id="s1"></div>
+<button class="c" id="c1">この条件のURLをコピー</button>
+</div>
+<h2>2. 指数の置きかえ型：A·(a<sup>x</sup>)²＋B·a<sup>x</sup>＋C と 0 をくらべる</h2>
+<div class="card">
+<div class="g">
+<span>底 a<small>4<sup>x</sup>＝(2<sup>x</sup>)² なので 4<sup>x</sup>−6·2<sup>x</sup>＋8 は a＝2</small></span><input id="a2" value="2">
+<span>A（(a<sup>x</sup>)² の係数）</span><input id="A2" value="1">
+<span>B（a<sup>x</sup> の係数）<small>2<sup>x+1</sup>＝2·2<sup>x</sup> なども直して入れる</small></span><input id="B2" value="-6">
+<span>C（定数）</span><input id="C2" value="8">
+<span>くらべ方</span><select id="o2"><option value="=" selected>＝ 0</option><option value="&gt;">＞ 0</option><option value="&gt;=">≧ 0</option><option value="&lt;">＜ 0</option><option value="&lt;=">≦ 0</option></select>
+</div>
+<div class="big"><small id="t2"></small><b id="r2" style="font-size:22px"></b></div>
+<div class="steps" id="s2"></div>
+<button class="c" id="c2">この条件のURLをコピー</button>
+</div>
+<h2>3. 対数：log<sub>a</sub>(px＋q) と k をくらべる</h2>
+<div class="card">
+<div class="g">
+<span>底 a</span><input id="a3" value="1/2">
+<span>p（x の係数）</span><input id="p3" value="1">
+<span>q（定数）</span><input id="q3" value="-1">
+<span>くらべ方</span><select id="o3"><option value="=">＝</option><option value="&gt;">＞</option><option value="&gt;=" selected>≧</option><option value="&lt;">＜</option><option value="&lt;=">≦</option></select>
+<span>k<small>2・−1・1/2 など</small></span><input id="k3" value="-2">
+</div>
+<div class="big"><small id="t3"></small><b id="r3" style="font-size:22px"></b></div>
+<div class="steps" id="s3"></div>
+<button class="c" id="c3">この条件のURLをコピー</button>
+</div>
+<h2>4. 対数の和：log<sub>a</sub>(x＋m)＋log<sub>a</sub>(x＋n) と k をくらべる</h2>
+<div class="card">
+<div class="g">
+<span>底 a</span><input id="a4" value="2">
+<span>m<small>log₂x なら m＝0</small></span><input id="m4" value="0">
+<span>n<small>log₂(x−2) なら n＝−2</small></span><input id="n4" value="-2">
+<span>くらべ方</span><select id="o4"><option value="=" selected>＝</option><option value="&gt;">＞</option><option value="&gt;=">≧</option><option value="&lt;">＜</option><option value="&lt;=">≦</option></select>
+<span>k</span><input id="k4" value="3">
+</div>
+<div class="big"><small id="t4"></small><b id="r4" style="font-size:22px"></b></div>
+<div class="steps" id="s4"></div>
+<button class="c" id="c4">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>底が1より小さいと何が変わる？</dt><dd>y＝a<sup>x</sup>・y＝log<sub>a</sub>x は、a＞1 なら増える関数、0＜a＜1 なら減る関数です。だから 0＜a＜1 のときは、指数や真数どうしをくらべる式に直すと不等号の向きが逆になります。例：(1/2)<sup>x</sup>＞(1/2)³ ⇔ x＜3。</dd>
+<dt>真数条件とは？</dt><dd>log<sub>a</sub>M の M（真数）は正でなければいけない、という条件です。対数の方程式・不等式では、最初に「真数＞0」を出して、最後に答えと重ねます。log₂x＋log₂(x−2)＝3 では x＞2 なので、x(x−2)＝8 の解 x＝4, −2 のうち x＝4 だけが答えです。</dd>
+<dt>4<sup>x</sup>−6·2<sup>x</sup>＋8＝0 はどう解く？</dt><dd>2<sup>x</sup>＝t とおくと 4<sup>x</sup>＝t²、t＞0。t²−6t＋8＝0 から t＝2, 4、つまり 2<sup>x</sup>＝2, 4 で x＝1, 2 です。t＞0 に入らない解は捨てます。</dd>
+<dt>2<sup>x</sup>＝3 のようにきれいに出ないときは？</dt><dd>両辺の底2の対数をとって x＝log₂3 と答えます。このページでは log₂3（≈1.585）のように、式の形と近い値の両方を出します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/taisu/?utm_source=shitaiho&amp;utm_medium=site&amp;utm_campaign=taisu">対数・指数の値・桁数</a><a href="https://mirai-type-lab.github.io/futoushiki/?utm_source=shitaiho&amp;utm_medium=site&amp;utm_campaign=futoushiki">不等式（1次・2次）</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=shitaiho&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式</a><a href="https://mirai-type-lab.github.io/sanhoutei/?utm_source=shitaiho&amp;utm_medium=site&amp;utm_campaign=sanhoutei">三角関数の方程式・不等式</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var E=1e-9,$=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shitaiho_calc')}catch(e){}}}
+function z2h(s){return String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[－−ー]/g,'-').replace(/／/g,'/').replace(/．/g,'.').replace(/＋/g,'+').replace(/ルート/g,'√').replace(/\s/g,'')}
+function num(s){s=z2h(s);if(s==='')return NaN;
+ var t=s.replace(/(\d*\.?\d+)√(\d*\.?\d+)/g,'($1*Math.sqrt($2))').replace(/√(\d*\.?\d+)/g,'Math.sqrt($1)').replace(/√\(/g,'Math.sqrt(');
+ if(!/^[0-9.+\-*/()]*$/.test(t.replace(/Math\.sqrt/g,'')))return NaN;
+ try{var v=Function('"use strict";return ('+t+')')();return (typeof v==='number'&&isFinite(v))?v:NaN}catch(e){return NaN}}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a}
+function toFrac(x){if(!isFinite(x))return null;for(var d=1;d<=72;d++){var n=Math.round(x*d);if(Math.abs(n/d-x)<1e-9*Math.max(1,Math.abs(x))){var g=gcd(n,d)||1;return [n/g,d/g]}}return null}
+function fs(f){return f[1]===1?(f[0]<0?'−':'')+Math.abs(f[0]):(f[0]<0?'−':'')+Math.abs(f[0])+'/'+f[1]}
+function ap(x){return String(Math.round(x*10000)/10000).replace('-','−')}
+// 数を「ちょうど」の形か ≈ で
+function nl(x){var f=toFrac(x);return f?fs(f):'≈'+ap(x)}
+function inp(id){return z2h($(id).value).replace(/-/g,'−')}
+function lg(a,x){return Math.log(x)/Math.log(a)}
+function par(s){return /[\/＋−√ ]/.test(s.replace(/^−/,''))||s.charAt(0)==='−'?'('+s+')':s}
+function logL(aS,xS){return 'log<sub>'+aS+'</sub>'+par(xS)}
+// log_a x のラベル：有理数ならその値
+function logLabel(a,aS,x,xS){var v=lg(a,x),f=toFrac(v);if(f&&Math.abs(f[1])<=12)return {v:v,s:fs(f)};return {v:v,s:logL(aS,xS)+'（≈'+ap(v)+'）',sym:logL(aS,xS)}}
+var opS={'=':'＝','>':'＞','>=':'≧','<':'＜','<=':'≦'};
+function flip(o){return {'=':'=','>':'<','>=':'<=','<':'>','<=':'>='}[o]}
+function mono(o){return o}
+// 区間 {lo,hi,li,hi_,ls,hs}
+var INF=Infinity;
+function iv(lo,hi,li,hin,ls,hs){return {lo:lo,hi:hi,li:li,hin:hin,ls:ls,hs:hs}}
+var ALL=[iv(-INF,INF,false,false,'−∞','∞')];
+// x op v
+function rel(op,v,vs){if(op==='=')return [iv(v,v,true,true,vs,vs)];
+ if(op[0]==='>')return [iv(v,INF,op==='>=',false,vs,'∞')];return [iv(-INF,v,false,op==='<=','−∞',vs)]}
+function inter(A,B){var o=[];A.forEach(function(a){B.forEach(function(b){var lo,li,ls,hi,hin,hs;
+ if(Math.abs(a.lo-b.lo)<1e-12||a.lo===b.lo){lo=a.lo;li=a.li&&b.li;ls=a.ls}else if(a.lo>b.lo){lo=a.lo;li=a.li;ls=a.ls}else{lo=b.lo;li=b.li;ls=b.ls}
+ if(Math.abs(a.hi-b.hi)<1e-12||a.hi===b.hi){hi=a.hi;hin=a.hin&&b.hin;hs=a.hs}else if(a.hi<b.hi){hi=a.hi;hin=a.hin;hs=a.hs}else{hi=b.hi;hin=b.hin;hs=b.hs}
+ if(lo<hi-1e-12||(Math.abs(lo-hi)<=1e-12&&li&&hin))o.push(iv(lo,hi,li,hin,ls,hs))})});return o}
+function txt(S,v){v=v||'x';if(!S.length)return '解なし';return S.map(function(s){
+ if(s.lo===-INF&&s.hi===INF)return 'すべての実数 '+v;
+ if(Math.abs(s.lo-s.hi)<=1e-12)return v+'＝'+s.ls;
+ if(s.lo===-INF)return v+(s.hin?' ≦ ':' ＜ ')+s.hs;
+ if(s.hi===INF)return v+(s.li?' ≧ ':' ＞ ')+s.ls;
+ return s.ls+(s.li?' ≦ ':' ＜ ')+v+(s.hin?' ≦ ':' ＜ ')+s.hs}).join('<br>または ')}
+// 2次式 A t²+B t+C op 0 の根（ラベルつき、小さい順）
+function sqf(n){var k=1;for(var u=Math.floor(Math.sqrt(n));u>=1;u--){if(n%(u*u)===0){k=u;break}}return [k,n/(k*k)]}
+function roots(A,B,C){var D=B*B-4*A*C,out=[];if(D<-E)return {D:D,r:[]};
+ var isInt=[A,B,C].every(function(x){return Math.abs(x-Math.round(x))<E});
+ if(Math.abs(D)<E){var x=-B/(2*A);return {D:0,r:[{v:x,s:nl(x)}]}}
+ var r1=(-B-Math.sqrt(D))/(2*A),r2=(-B+Math.sqrt(D))/(2*A);var rs=[r1,r2].sort(function(a,b){return a-b});
+ var lab=rs.map(nl);
+ if(isInt){A=Math.round(A);B=Math.round(B);var Di=Math.round(D),sq=Math.round(Math.sqrt(Di));
+  if(sq*sq!==Di){var km=sqf(Di),k=km[0],m=km[1],den=2*A,g=gcd(gcd(Math.abs(B),k),Math.abs(den));var b=-B/g,kk=k/g,dd=den/g;if(dd<0){b=-b;dd=-dd}
+   var sgnFirst=(A>0)?'−':'＋',sgnSecond=(A>0)?'＋':'−';
+   var mk=function(sg){var core=(b?String(b).replace('-','−')+' '+sg+' ':(sg==='−'?'−':''))+(kk===1?'':kk)+'√'+m;return dd===1?core:'('+core+')/'+dd};
+   lab=[mk(sgnFirst),mk(sgnSecond)]}}
+ return {D:D,r:[{v:rs[0],s:lab[0]},{v:rs[1],s:lab[1]}]}}
+// A t²+B t+C op 0 の解集合（A≠0）
+function quadSet(A,B,C,op,st,v){v=v||'t';if(A<0){A=-A;B=-B;C=-C;op=flip(op);st.push('両辺に −1 をかけて向きを逆に：'+poly(A,B,C,v)+' '+opS[op]+' 0')}
+ var R=roots(A,B,C);st.push('判別式 D＝'+ap(R.D)+(R.r.length?'、'+v+'＝'+R.r.map(function(r){return r.s}).join(', '):'（D＜0 なので実数の解なし）'));
+ var r=R.r;if(op==='=')return r.map(function(x){return iv(x.v,x.v,true,true,x.s,x.s)});
+ var gt=op[0]==='>',eq=op.length>1;
+ if(!r.length)return gt?ALL:[];
+ if(r.length===1){var x=r[0];if(gt)return eq?ALL:[iv(-INF,x.v,false,false,'−∞',x.s),iv(x.v,INF,false,false,x.s,'∞')];return eq?[iv(x.v,x.v,true,true,x.s,x.s)]:[]}
+ if(gt)return [iv(-INF,r[0].v,false,eq,'−∞',r[0].s),iv(r[1].v,INF,eq,false,r[1].s,'∞')];
+ return [iv(r[0].v,r[1].v,eq,eq,r[0].s,r[1].s)]}
+function sgn(x,first){var s=ap(Math.abs(x));if(x<0)return '−'+s;return (first?'':'＋')+s}
+function poly(A,B,C,v){var s='',f=true;[[A,v+'²'],[B,v],[C,'']].forEach(function(t){if(Math.abs(t[0])<E)return;var c=t[0];var co=(t[1]&&Math.abs(Math.abs(c)-1)<E)?(c<0?'−':(f?'':'＋')):sgn(c,f);s+=co+t[1];f=false});return s||'0'}
+function baseOK(a){return a>0&&Math.abs(a-1)>E}
+function bad(r,t,s){$(r).innerHTML=t;$(s).innerHTML=''}
+// 1
+function one(){var a=num($('a1').value),p=num($('p1').value),q=num($('q1').value),b=num($('b1').value),op=$('o1').value;var aS=inp('a1'),bS=inp('b1');
+ var ex=(p===1?'':p===-1?'−':ap(p))+'x'+(q?(q>0?'＋':'−')+ap(Math.abs(q)):'');
+ $('t1').innerHTML=par(aS)+'<sup>'+ex+'</sup> '+opS[op]+' '+bS;
+ if([a,p,q,b].some(isNaN))return bad('r1','数を入れてください','s1');if(!baseOK(a))return bad('r1','底 a は正で1でない数にしてください','s1');
+ if(Math.abs(p)<E)return bad('r1','p は 0 以外にしてください','s1');
+ var st=[];
+ if(b<=0){st.push('a<sup>□</sup> はいつも正なので、正でない b（'+bS+'）とくらべると：');var all=(op[0]==='>');$('r1').innerHTML=op==='='?'解なし':(all?'すべての実数 x':'解なし');$('s1').innerHTML=st.join('<br>');ev();return}
+ var L=logLabel(a,aS,b,bS);st.push('b を底 '+aS+' の累乗で表す：'+bS+'＝'+par(aS)+'<sup>'+(L.sym||L.s)+'</sup>'+(L.sym?'（≈'+ap(L.v)+'）':''));
+ var o2=a>1?op:flip(op);
+ st.push((a>1?'底 '+aS+'＞1 なので向きはそのまま':'0＜底 '+aS+'＜1 なので向きが逆になる')+'：'+ex+' '+opS[o2]+' '+(L.sym||L.s));
+ var v=(L.v-q)/p,vs;var fv=toFrac(v);
+ if(!L.sym){vs=nl(v)}else{var s,P=ap(Math.abs(p));if(p>0){s=L.sym;if(q)s=s+(q>0?' − ':' ＋ ')+ap(Math.abs(q));if(p!==1)s=(q?'('+s+')':s)+'/'+P}else{s=q?ap(q)+' − '+L.sym:'−'+L.sym;if(p!==-1)s=(q?'('+s+')':s)+'/'+P}vs=s+'（≈'+ap(v)+'）'}
+ var o3=p>0?o2:flip(o2);
+ if(q||p!==1)st.push((q?'両辺から '+ap(q)+' をひく':'')+(p!==1?(q?'、':'')+(p<0?'負の数 ':'')+ap(p)+' でわる'+(p<0?'（向きが逆に）':''):'')+'：x '+opS[o3]+' '+vs);
+ $('r1').innerHTML=txt(rel(o3,v,vs));$('s1').innerHTML=st.join('<br>');ev()}
+// 2
+function two(){var a=num($('a2').value),A=num($('A2').value),B=num($('B2').value),C=num($('C2').value),op=$('o2').value;var aS=inp('a2');
+ var ax=par(aS)+'<sup>x</sup>';$('t2').innerHTML=poly(A,B,C,'('+ax+')').replace('('+ax+')²','('+ax+')²')+' '+opS[op]+' 0';
+ if([a,A,B,C].some(isNaN))return bad('r2','数を入れてください','s2');if(!baseOK(a))return bad('r2','底 a は正で1でない数にしてください','s2');
+ var st=[ax+'＝t とおくと t＞0。 '+poly(A,B,C,'t')+' '+opS[op]+' 0'];var T;
+ if(Math.abs(A)<E){if(Math.abs(B)<E)return bad('r2','A と B が両方 0 です','s2');var v=-C/B,o=B>0?op:flip(op);T=rel(o,v,nl(v));st.push('1次式：t '+opS[o]+' '+nl(v))}
+ else T=quadSet(A,B,C,op,st,'t');
+ var P=[iv(0,INF,false,false,'0','∞')];T=inter(T,P);
+ st.push('t＞0 と重ねると：'+txt(T,'t'));
+ // t → x
+ var X=T.map(function(s){var f=function(t,ts,inc,isLo){if(t<=0)return {v:a>1?-INF:INF,s:a>1?'−∞':'∞',i:false};if(t===INF)return {v:a>1?INF:-INF,s:a>1?'∞':'−∞',i:false};var L=logLabel(a,aS,t,ts.replace(/^≈.*/,ap(t)));return {v:L.v,s:L.s,i:inc}};
+  var l=f(s.lo,s.ls,s.li),h=f(s.hi,s.hs,s.hin);if(a<1){var t=l;l=h;h=t}return iv(l.v,h.v,l.i,h.i,l.s,h.s)}).sort(function(p,q){return p.lo-q.lo});
+ st.push(ax+'＝t から x＝log<sub>'+aS+'</sub>t'+(a>1?'（底＞1：t の大小と x の大小は同じ向き）':'（0＜底＜1：t が大きいほど x は小さい。向きが逆）'));
+ $('r2').innerHTML=txt(X);$('s2').innerHTML=st.join('<br>');ev()}
+// 3
+function three(){var a=num($('a3').value),p=num($('p3').value),q=num($('q3').value),k=num($('k3').value),op=$('o3').value;var aS=inp('a3'),kS=inp('k3');
+ var ex=(p===1?'':p===-1?'−':ap(p))+'x'+(q?(q>0?'＋':'−')+ap(Math.abs(q)):'');
+ $('t3').innerHTML=logL(aS,ex)+' '+opS[op]+' '+kS;
+ if([a,p,q,k].some(isNaN))return bad('r3','数を入れてください','s3');if(!baseOK(a))return bad('r3','底 a は正で1でない数にしてください','s3');
+ if(Math.abs(p)<E)return bad('r3','p は 0 以外にしてください','s3');
+ var st=[],z=-q/p,zs=nl(z);var dom=rel(p>0?'>':'<',z,zs);
+ st.push('真数条件：'+ex+'＞0 より x '+(p>0?'＞ ':'＜ ')+zs);
+ var c=Math.pow(a,k),cf=toFrac(c),cs=cf?fs(cf):par(aS)+'<sup>'+kS+'</sup>（≈'+ap(c)+'）';
+ st.push(kS+'＝'+logL(aS,par(aS)+'<sup>'+kS+'</sup>')+' なので、'+logL(aS,ex)+' '+opS[op]+' '+logL(aS,cf?fs(cf):par(aS)+'<sup>'+kS+'</sup>'));
+ var o2=a>1?op:flip(op);st.push((a>1?'底＞1 なので向きはそのまま':'0＜底＜1 なので向きが逆')+'：'+ex+' '+opS[o2]+' '+cs);
+ var v=(c-q)/p,o3=p>0?o2:flip(o2),vs=cf?nl(v):(q||p!==1?'≈'+ap(v):cs);var S=rel(o3,v,vs);
+ st.push('x について解くと：x '+opS[o3]+' '+vs);st.push('真数条件と重ねる。');
+ $('r3').innerHTML=txt(inter(S,dom));$('s3').innerHTML=st.join('<br>');ev()}
+// 4
+function four(){var a=num($('a4').value),m=num($('m4').value),n=num($('n4').value),k=num($('k4').value),op=$('o4').value;var aS=inp('a4'),kS=inp('k4');
+ var xm=function(t){return 'x'+(t?(t>0?'＋':'−')+ap(Math.abs(t)):'')};
+ $('t4').innerHTML=logL(aS,xm(m))+'＋'+logL(aS,xm(n))+' '+opS[op]+' '+kS;
+ if([a,m,n,k].some(isNaN))return bad('r4','数を入れてください','s4');if(!baseOK(a))return bad('r4','底 a は正で1でない数にしてください','s4');
+ var st=[],z=Math.max(-m,-n),dom=[iv(z,INF,false,false,nl(z),'∞')];
+ st.push('真数条件：'+xm(m)+'＞0 かつ '+xm(n)+'＞0 より x＞'+nl(z));
+ var c=Math.pow(a,k),cf=toFrac(c),cs=cf?fs(cf):'≈'+ap(c);
+ st.push('左辺をまとめる：'+logL(aS,'('+xm(m)+')('+xm(n)+')')+' '+opS[op]+' '+logL(aS,cs));
+ var o2=a>1?op:flip(op);st.push((a>1?'底＞1 なので向きはそのまま':'0＜底＜1 なので向きが逆')+'：('+xm(m)+')('+xm(n)+') '+opS[o2]+' '+cs);
+ var A=1,B=m+n,C=m*n-c;st.push('展開して：'+poly(A,B,C,'x')+' '+opS[o2]+' 0');
+ var S=quadSet(A,B,C,o2,st,'x');st.push('真数条件 x＞'+nl(z)+' と重ねる。');
+ $('r4').innerHTML=txt(inter(S,dom));$('s4').innerHTML=st.join('<br>');ev()}
+var G={1:['a1','p1','q1','o1','b1'],2:['a2','A2','B2','C2','o2'],3:['a3','p3','q3','o3','k3'],4:['a4','m4','n4','o4','k4']},FN={1:one,2:two,3:three,4:four};
+var qs=new URLSearchParams(location.search);
+Object.keys(G).forEach(function(g){G[g].forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',FN[g]);$(i).addEventListener('change',FN[g])});
+ $('c'+g).onclick=function(){var u=new URL(location.href.split('?')[0]);G[g].forEach(function(i){u.searchParams.set(i,$(i).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'}});
+gt=true;one();two();three();four();gt=false;
+})();
+</script>
+</body>
+</html>
