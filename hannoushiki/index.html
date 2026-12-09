@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>化学反応式の係数と量的関係の計算｜係数合わせ・反応する質量・気体の体積・過不足を途中式つきで</title>
+<meta name="description" content="化学反応式（C3H8 + O2 → CO2 + H2O など）の係数を未定係数法で自動で合わせ、元素ごとの原子の数の表で確かめ。1つの物質の質量・mol・気体の体積から、ほかの物質が何 g・何 mol・何 L 反応／生成するか、2つの反応物の過不足（どちらが余るか・何 g 余るか）も途中式つきで。化学基礎の問題に。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hannoushiki/">
+<meta property="og:title" content="化学反応式の係数と量的関係の計算（途中式つき）">
+<meta property="og:description" content="係数合わせ・反応する質量と体積・過不足を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hannoushiki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"化学反応式の係数と量的関係の計算","url":"https://mirai-type-lab.github.io/hannoushiki/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"化学反応式の係数はどう決める？","acceptedAnswer":{"@type":"Answer","text":"左右で各元素の原子の数が等しくなるようにします。目算で合わないときは、係数を a, b, c… とおいて元素ごとに式を立てる未定係数法で解き、いちばん小さい整数の比にします。"}},{"@type":"Question","name":"係数の比は何を表す？","acceptedAnswer":{"@type":"Answer","text":"反応する・生成する物質量（mol）の比です。気体どうしなら同じ温度・圧力での体積の比にもなります。質量の比ではないので、質量は mol×分子量 で出します。"}},{"@type":"Question","name":"過不足のある反応はどう考える？","acceptedAnswer":{"@type":"Answer","text":"それぞれの反応物の mol を係数で割り、小さい方が先になくなる（すべて反応する）物質です。生成物の量はその物質から計算し、もう一方は使った分を引いた残りが余ります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>化学反応式の係数と量的関係</h1>
+<p class="sub">係数合わせ・反応する質量と体積・過不足を途中式つきで（化学基礎）</p>
+<h2>1. 化学反応式の係数を合わせる</h2>
+<div class="card">
+<div class="g" style="grid-template-columns:1fr"><span>反応式（係数なしで）<small>例 C3H8 + O2 → CO2 + H2O、Al + HCl = AlCl3 + H2。矢印は → か = か -&gt;</small></span><input id="eq" value="C3H8 + O2 → CO2 + H2O" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+<div class="big"><small>係数を合わせた反応式</small><b id="oE" style="font-size:20px">-</b></div>
+<div class="scroll"><table class="h" id="tE"></table></div>
+<div class="steps" id="xE"></div>
+</div>
+<h2>2. 1つの量から、ほかの物質の量</h2>
+<div class="card">
+<div class="g"><span>わかっている物質</span><select id="sp"></select></div>
+<div class="g" style="margin-top:8px"><span>わかっている量</span><select id="kd"><option value="g">質量（g）</option><option value="mol">物質量（mol）</option><option value="L">気体の体積（L、0℃・1.013×10⁵Pa）</option></select></div>
+<div class="g" style="margin-top:8px"><span>その値</span><input id="v" value="4.4" inputmode="decimal"></div>
+<div class="scroll"><table class="h" id="t2"></table></div>
+<div class="steps" id="x2"></div>
+</div>
+<h2>3. 過不足（どちらが余る？）</h2>
+<div class="card">
+<div class="g"><span>反応物 ア</span><select id="pa"></select></div>
+<div class="g" style="margin-top:8px"><span>アの質量（g）</span><input id="ga" value="22" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>反応物 イ</span><select id="pb"></select></div>
+<div class="g" style="margin-top:8px"><span>イの質量（g）</span><input id="gb" value="64" inputmode="decimal"></div>
+<div class="big"><small id="l3">先になくなる物質</small><b id="o3" style="font-size:22px">-</b></div>
+<div class="scroll"><table class="h" id="t3"></table></div>
+<div class="steps" id="x3"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>化学反応式の係数はどう決める？</dt><dd>左右で各元素の原子の数が等しくなるようにします。目算で合わないときは、係数を a, b, c… とおいて元素ごとに式を立てる未定係数法で解き、いちばん小さい整数の比にします。係数 1 は書きません。</dd><dt>係数の比は何を表す？</dt><dd>反応する・生成する物質量（mol）の比です。気体どうしなら同じ温度・圧力での体積の比にもなります。質量の比ではないので、質量は mol×分子量 で出します。</dd><dt>過不足のある反応はどう考える？</dt><dd>それぞれの反応物の mol を係数で割り、小さい方が先になくなる（すべて反応する）物質です。生成物の量はその物質から計算し、もう一方は使った分を引いた残りが余ります。</dd><dt>イオン反応式は使える？</dt><dd>このページは電荷のない化学反応式だけを扱います。イオン反応式は、電荷の合計も左右で等しくなるように合わせてください。</dd></dl>
+<p class="note">原子量は教科書・入試でよく使う概数（H＝1.0、C＝12、N＝14、O＝16、Na＝23、Cl＝35.5、Cu＝64 など）、気体1 mol の体積は 22.4 L（0℃・1.013×10⁵Pa）で計算します。問題で別の値が指定されたらそちらに合わせてください。係数が1通りに決まらない式（2つの反応が混ざっている式など）は自動では決めません。計算はこのページの中だけで行います。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/mol/?utm_source=hannoushiki&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/noudo/?utm_source=hannoushiki&amp;utm_medium=site&amp;utm_campaign=noudo">食塩水の濃度</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=hannoushiki&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=hannoushiki&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式を解く</a><a href="https://mirai-type-lab.github.io/?utm_source=hannoushiki&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','hannoushiki_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/，/g,',').trim()}
+function aw(e){return AW[e]===1?'1.0':String(AW[e])}
+var AW={H:1.0,He:4.0,Li:6.9,Be:9.0,B:10.8,C:12,N:14,O:16,F:19,Ne:20,Na:23,Mg:24,Al:27,Si:28,P:31,S:32,Cl:35.5,Ar:40,K:39,Ca:40,Cr:52,Mn:55,Fe:56,Co:59,Ni:59,Cu:64,Zn:65,Br:80,Ag:108,Sn:119,I:127,Ba:137,Au:197,Hg:201,Pb:207};
+var NA=6.0e23,VM=22.4;
+function r4(x){if(!isFinite(x))return '-';var a=Math.abs(x);if(a!==0&&(a>=1e6||a<1e-3))return sci(x);return String(+x.toPrecision(4))}
+function sci(x){if(x===0)return '0';var e=Math.floor(Math.log10(Math.abs(x)));var m=x/Math.pow(10,e);m=+m.toFixed(2);if(Math.abs(m)>=10){m=+(m/10).toFixed(2);e++}return m+'×10<sup>'+e+'</sup>'}
+function num(s){s=z2h(s).replace(/\s/g,'').replace(/[×x\*]10\^?(-?\d+)/,'e$1');if(s==='')return NaN;return Number(s)}
+// 化学式の読み取り：要素ごとの個数
+function parse(f){f=z2h(f).replace(/\s/g,'').replace(/[·•･・\.]/g,'*').replace(/[₀-₉]/g,function(c){return String(c.charCodeAt(0)-0x2080)});
+ if(!f)throw '化学式を入れてください';
+ var parts=f.split('*'),tot={},order=[];
+ parts.forEach(function(p){var m=p.match(/^(\d+)(.*)$/),k=1;if(m&&m[2]){k=+m[1];p=m[2]}
+  var c=grp(p);Object.keys(c).forEach(function(e){if(!(e in tot)){tot[e]=0;order.push(e)}tot[e]+=c[e]*k})});
+ return {tot:tot,order:order}}
+function grp(s){var st=[{}],i=0,ord=[];
+ while(i<s.length){var ch=s[i];
+  if(ch==='('||ch==='['){st.push({});i++;continue}
+  if(ch===')'||ch===']'){if(st.length<2)throw 'かっこの数が合いません';var g=st.pop();i++;var n='';while(i<s.length&&/\d/.test(s[i]))n+=s[i++];var k=n?+n:1;var t=st[st.length-1];Object.keys(g).forEach(function(e){t[e]=(t[e]||0)+g[e]*k});continue}
+  var m=s.slice(i).match(/^([A-Z][a-z]?)(\d*)/);
+  if(!m)throw '「'+s.slice(i,i+3)+'」が読めません（元素記号は大文字で始めます）';
+  if(!(m[1] in AW))throw '元素「'+m[1]+'」はこのページの原子量の表にありません';
+  var t2=st[st.length-1];t2[m[1]]=(t2[m[1]]||0)+(m[2]?+m[2]:1);i+=m[0].length}
+ if(st.length!==1)throw 'かっこの数が合いません';return st[0]}
+
+// 分数（BigInt）
+function ga(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){var t=a%b;a=b;b=t}return a}
+function F(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d}var g=ga(n,d)||1n;return [n/g,d/g]}
+function fs(a,b){return F(a[0]*b[1]-b[0]*a[1],a[1]*b[1])}
+function fm(a,b){return F(a[0]*b[0],a[1]*b[1])}
+function fd(a,b){return F(a[0]*b[1],a[1]*b[0])}
+var SP=[],CO=[],NL=0,MW=[],OK=false;
+function sub(f){return f.replace(/(\d+)/g,function(m,d,i,s){return (i>0&&/[A-Za-z\)\]]/.test(s[i-1]))?'<sub>'+d+'</sub>':d})}
+function lin(c,f){return (c===1?'':c)+sub(f)}
+function calcE(){OK=false;SP=[];CO=[];
+ var s=z2h($('eq').value).replace(/＝/g,'=').replace(/[→⟶]/g,'=').replace(/-+>/g,'=').replace(/＋/g,'+');
+ try{var sides=s.split('=');if(sides.length!==2)throw '矢印（→ か =）を1つだけ入れてください';
+  var L=sides[0].split('+').map(function(x){return x.trim()}).filter(Boolean),R=sides[1].split('+').map(function(x){return x.trim()}).filter(Boolean);
+  if(!L.length||!R.length)throw '左右の両方に物質を入れてください';
+  L=L.map(function(x){return x.replace(/^\d+(?=[A-Z(\[])/,'')});R=R.map(function(x){return x.replace(/^\d+(?=[A-Z(\[])/,'')});
+  SP=L.concat(R);NL=L.length;var P=SP.map(parse),els=[];
+  P.forEach(function(p){p.order.forEach(function(e){if(els.indexOf(e)<0)els.push(e)})});
+  var n=SP.length;if(n>8)throw '物質は8つまでにしてください';
+  var A=els.map(function(e){return SP.map(function(_,j){var c=BigInt(P[j].tot[e]||0);return F(j<NL?c:-c)})});
+  // RREF
+  var r=0,piv=[];for(var c=0;c<n&&r<A.length;c++){var k=-1;for(var i=r;i<A.length;i++)if(A[i][c][0]!==0n){k=i;break}
+   if(k<0)continue;var t=A[r];A[r]=A[k];A[k]=t;var pv=A[r][c];A[r]=A[r].map(function(x){return fd(x,pv)});
+   for(i=0;i<A.length;i++)if(i!==r&&A[i][c][0]!==0n){var f=A[i][c];A[i]=A[i].map(function(x,j){return fs(x,fm(f,A[r][j]))})}
+   piv.push(c);r++}
+  var free=[];for(c=0;c<n;c++)if(piv.indexOf(c)<0)free.push(c);
+  if(free.length===0)throw 'この組み合わせでは原子の数を左右でそろえられません（物質の書き間違いがないか確かめてください）';
+  if(free.length>1)throw '係数が1通りに決まりません（2つ以上の反応が混ざっている式です）。物質を減らすか、問題文の条件で係数を決めてください';
+  var fc=free[0],x=new Array(n);x[fc]=F(1n);piv.forEach(function(c,i){x[c]=F(-A[i][fc][0],A[i][fc][1])});
+  var l=1n;x.forEach(function(q){l=l*q[1]/ga(l,q[1])});var X=x.map(function(q){return q[0]*l/q[1]});
+  var g=0n;X.forEach(function(v){g=ga(g,v)});X=X.map(function(v){return v/g});if(X[0]<0n)X=X.map(function(v){return -v});
+  if(X.some(function(v){return v<=0n}))throw 'すべての係数を正にできません（左右の物質の置き場所か書き間違いを確かめてください）';
+  CO=X.map(Number);MW=P.map(function(p){var m=0;p.order.forEach(function(e){m+=AW[e]*p.tot[e]});return +m.toFixed(2)});
+  var le=L.map(function(f,i){return lin(CO[i],f)}).join(' ＋ ')+' → '+R.map(function(f,i){return lin(CO[NL+i],f)}).join(' ＋ ');
+  $('oE').innerHTML=le;
+  var h='<tr><th>元素</th><th class="r">左の原子の数</th><th class="r">右の原子の数</th></tr>';
+  var lt='abcdefgh';var eqs=[];
+  els.forEach(function(e){var a=0,b=0,ta=[],tb=[];SP.forEach(function(f,j){var c=P[j].tot[e]||0;if(!c)return;if(j<NL){a+=CO[j]*c;ta.push((c>1?c:'')+lt[j])}else{b+=CO[j]*c;tb.push((c>1?c:'')+lt[j])}});
+   h+='<tr><td>'+e+'</td><td class="r">'+a+'</td><td class="r">'+b+'</td></tr>';eqs.push(e+'：'+ta.join('＋')+'＝'+tb.join('＋'))});
+  $('tE').innerHTML=h;
+  $('xE').innerHTML='未定係数法：'+SP.map(function(f,j){return lt[j]+sub(f)}).join('、')+' とおく<br>'+eqs.join('<br>')+'<br>'+lt[fc]+'＝1 として解き、分母をはらって整数の比に → '+SP.map(function(f,j){return lt[j]+'＝'+CO[j]}).join('、')+'<br>係数の比（＝物質量の比）'+CO.join('：');
+  OK=true}
+ catch(e){$('oE').textContent='-';$('tE').innerHTML='';$('xE').innerHTML='<span class="warn">'+e+'</span>'}
+ fill()}
+function fill(){['sp','pa','pb'].forEach(function(id,k){var el=$(id),old=el.value;var h='';SP.forEach(function(f,j){if(id!=='sp'&&j>=NL)return;h+='<option value="'+j+'">'+f+'</option>'});el.innerHTML=h;
+  if(old!==''&&el.querySelector('option[value="'+old+'"]'))el.value=old;else if(id==='pb'&&NL>1)el.value='1'});if(NL>1&&$('pa').value===$('pb').value)$('pb').value=$('pa').value==='0'?'1':'0'}
+function calc2(){if(!OK){$('t2').innerHTML='';$('x2').innerHTML='<span class="warn">先に 1. の反応式を正しく入れてください。</span>';return}
+ var j=+$('sp').value,k=$('kd').value,v=num($('v').value);if(!(v>0)){$('t2').innerHTML='';$('x2').textContent='0より大きい値を入れてください。';return}
+ var n=k==='g'?v/MW[j]:k==='mol'?v:v/VM;
+ var h='<tr><th>物質</th><th class="r">係数</th><th class="r">mol</th><th class="r">質量 g</th><th class="r">気体なら L</th></tr>';
+ SP.forEach(function(f,i){var m=n*CO[i]/CO[j];h+='<tr><td>'+(i<NL?'反応：':'生成：')+sub(f)+'</td><td class="r">'+CO[i]+'</td><td class="r">'+r4(m)+'</td><td class="r">'+r4(m*MW[i])+'</td><td class="r">'+r4(m*VM)+'</td></tr>'});
+ $('t2').innerHTML=h;
+ var x=sub(SP[j])+' の物質量＝'+(k==='g'?r4(v)+'÷'+MW[j]+'（分子量）＝':k==='L'?r4(v)+'÷22.4＝':'')+r4(n)+' mol<br>';
+ SP.forEach(function(f,i){if(i===j)return;var m=n*CO[i]/CO[j];x+=sub(f)+'：'+r4(n)+'×'+CO[i]+'/'+CO[j]+'＝'+r4(m)+' mol → ×'+MW[i]+'＝'+r4(m*MW[i])+' g<br>'});
+ $('x2').innerHTML=x+'<span style="color:#888">「気体なら L」は、その物質が 0℃・1.013×10⁵Pa で気体のときだけ使えます（水 H<sub>2</sub>O は液体として扱うのがふつうです）。</span>';ev()}
+function calc3(){if(!OK){$('o3').textContent='-';$('t3').innerHTML='';$('x3').innerHTML='<span class="warn">先に 1. の反応式を正しく入れてください。</span>';return}
+ if(NL<2){$('o3').textContent='-';$('t3').innerHTML='';$('x3').textContent='反応物が2つ以上ある式で使えます。';return}
+ var a=+$('pa').value,b=+$('pb').value,g1=num($('ga').value),g2=num($('gb').value);
+ if(a===b){$('o3').textContent='-';$('t3').innerHTML='';$('x3').textContent='ちがう2つの反応物を選んでください。';return}
+ if(!(g1>0&&g2>0)){$('o3').textContent='-';$('t3').innerHTML='';$('x3').textContent='0より大きい値を入れてください。';return}
+ var na=g1/MW[a],nb=g2/MW[b],ra=na/CO[a],rb=nb/CO[b];
+ var x=sub(SP[a])+'：'+r4(g1)+'÷'+MW[a]+'＝'+r4(na)+' mol、係数で割ると '+r4(ra)+'<br>'+sub(SP[b])+'：'+r4(g2)+'÷'+MW[b]+'＝'+r4(nb)+' mol、係数で割ると '+r4(rb)+'<br>';
+ var lim,ex,u;if(Math.abs(ra-rb)<=1e-9*Math.max(ra,rb)){$('o3').textContent='ちょうど過不足なし';lim=a;u=ra;x+='同じ値なので、どちらも余らずに反応します<br>'}
+ else{lim=ra<rb?a:b;ex=ra<rb?b:a;u=Math.min(ra,rb);$('o3').innerHTML=sub(SP[lim])+'（'+sub(SP[ex])+' が余る）';
+  var used=u*CO[ex],left=(ex===a?na:nb)-used;x+='小さい方の '+sub(SP[lim])+' が先になくなる<br>'+sub(SP[ex])+' が使われる量＝'+r4(u)+'×'+CO[ex]+'＝'+r4(used)+' mol、余り＝'+r4(ex===a?na:nb)+'−'+r4(used)+'＝'+r4(left)+' mol＝'+r4(left*MW[ex])+' g<br>'}
+ var h='<tr><th>生成物</th><th class="r">mol</th><th class="r">質量 g</th></tr>';
+ for(var i=NL;i<SP.length;i++){var m=u*CO[i];h+='<tr><td>'+sub(SP[i])+'</td><td class="r">'+r4(m)+'</td><td class="r">'+r4(m*MW[i])+'</td></tr>';x+=sub(SP[i])+'：'+r4(u)+'×'+CO[i]+'＝'+r4(m)+' mol<br>'}
+ if(NL>2)x+='<span style="color:#888">ほかの反応物は十分にあるものとして計算しています。</span>';
+ $('t3').innerHTML=h;$('x3').innerHTML=x;ev()}
+function all(){calcE();calc2();calc3()}
+var K=['eq','sp','kd','v','pa','ga','pb','gb'];
+try{var u=new URLSearchParams(location.search);var q=u.get('eq');if(q!==null&&q.length<120)$('eq').value=q;calcE();
+ ['sp','kd','v','pa','ga','pb','gb'].forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v})}catch(e){}
+$('eq').addEventListener('input',all);
+K.slice(1).forEach(function(k){$(k).addEventListener('input',function(){calc2();calc3()});$(k).addEventListener('change',function(){calc2();calc3()})});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,k==='eq'?$(k).value:z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
