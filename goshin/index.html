@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三角形の五心の座標の計算｜重心・外心・内心・垂心・傍心と外接円・内接円の半径を分数と√のまま途中式つきで</title>
+<meta name="description" content="3つの頂点の座標から、三角形の重心・外心・垂心を分数のまま、内心・傍心は辺の長さの比から（√のまま＋小数）、外接円の半径 R と方程式、内接円の半径 r、面積を途中式つきで計算。オイラー線（外心・重心・垂心が一直線で OG:GH＝1:2）も確かめます。高校数学の確かめに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/goshin/">
+<meta property="og:title" content="三角形の五心の座標の計算（途中式つき）">
+<meta property="og:description" content="3頂点の座標から重心・外心・内心・垂心・傍心、外接円・内接円の半径を分数と√のまま。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/goshin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"三角形の五心の座標の計算","url":"https://mirai-type-lab.github.io/goshin/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"重心の座標の求め方は？","acceptedAnswer":{"@type":"Answer","text":"3つの頂点の x 座標の平均と y 座標の平均です。G((x₁＋x₂＋x₃)/3, (y₁＋y₂＋y₃)/3)。"}},{"@type":"Question","name":"外心の座標の求め方は？","acceptedAnswer":{"@type":"Answer","text":"外心 O は3つの頂点から等しい距離にある点です。OA²＝OB²、OA²＝OC² の2つの式（どちらも1次式になります）を連立して解きます。"}},{"@type":"Question","name":"内心の座標の求め方は？","acceptedAnswer":{"@type":"Answer","text":"向かい合う辺の長さを a＝BC、b＝CA、c＝AB として、I＝(aA＋bB＋cC)/(a＋b＋c) です。"}},{"@type":"Question","name":"垂心の座標の求め方は？","acceptedAnswer":{"@type":"Answer","text":"A から BC への垂線と B から CA への垂線の交点です。外心 O を使うと H＝A＋B＋C−2O（ベクトル OH＝OA＋OB＋OC）でも求められます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0;overflow-wrap:anywhere}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>三角形の五心の座標の計算</h1>
+<p class="sub">3つの頂点の座標から、重心・外心・内心・垂心・傍心と外接円・内接円の半径を、分数と√のまま途中式つきで</p>
+<div class="card">
+<div class="g">
+<span>A の座標（x, y）</span><input id="A" value="0, 0">
+<span>B の座標（x, y）</span><input id="B" value="4, 0">
+<span>C の座標（x, y）</span><input id="C" value="0, 3">
+</div>
+<div class="res" id="r"></div>
+<div class="steps" id="st"></div>
+<svg id="fig" viewBox="0 0 300 220" style="width:100%;max-width:420px;display:block;margin:10px auto 0;background:#fff;border:1px solid #e3e7ef;border-radius:8px"></svg>
+<p class="note">座標は「1, 2」「-3/2, 5」「0.5, 2」のように x と y をコンマかスペースで区切って入れます（整数・分数・小数）。図の ●重心G（緑）・●外心O（青）・●内心I（橙）・●垂心H（赤）。</p>
+<button class="c" id="cb">この条件のURLをコピー</button>
+</div>
+<h2>公式のまとめ</h2>
+<div class="card scroll"><table class="h"><tr><th>五心</th><th>どんな点</th><th>座標</th></tr>
+<tr><td>重心 G</td><td>3本の中線の交点（中線を 2:1 に分ける）</td><td>(A＋B＋C)/3</td></tr>
+<tr><td>外心 O</td><td>3辺の垂直二等分線の交点・外接円の中心</td><td>OA＝OB＝OC を連立</td></tr>
+<tr><td>内心 I</td><td>3つの角の二等分線の交点・内接円の中心</td><td>(aA＋bB＋cC)/(a＋b＋c)</td></tr>
+<tr><td>垂心 H</td><td>3本の垂線の交点</td><td>A＋B＋C−2O</td></tr>
+<tr><td>傍心 I<sub>A</sub></td><td>A の内角と B・C の外角の二等分線の交点</td><td>(−aA＋bB＋cC)/(−a＋b＋c)</td></tr>
+<tr><td>半径</td><td>外接円 R・内接円 r・傍接円 r<sub>A</sub></td><td>R＝abc/(4S)、r＝2S/(a＋b＋c)、r<sub>A</sub>＝2S/(−a＋b＋c)</td></tr></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>重心の座標の求め方は？</dt><dd>3つの頂点の x 座標どうし・y 座標どうしを足して 3 で割ります。例：A(0, 0)、B(4, 0)、C(0, 3) なら G(4/3, 1)。</dd>
+<dt>外心の座標の求め方は？</dt><dd>O(x, y) として OA²＝OB²、OA²＝OC² を立てると x²・y² が消えて1次式2本になるので、連立して解きます。直角三角形なら外心は斜辺の中点です（上の例なら (2, 3/2)、R＝5/2）。</dd>
+<dt>内心の座標の求め方は？</dt><dd>a＝BC、b＝CA、c＝AB（向かい合う辺）として I＝(aA＋bB＋cC)/(a＋b＋c)。上の例は a＝5、b＝3、c＝4 なので I＝(5·(0,0)＋3·(4,0)＋4·(0,3))/12＝(1, 1)、r＝1。辺の長さに √ が出るときは座標にも √ が残ります。</dd>
+<dt>垂心の座標の求め方は？</dt><dd>A を通り BC に垂直な直線と、B を通り CA に垂直な直線の交点を求めます。外心 O が分かっていれば H＝A＋B＋C−2O が早く、外心・重心・垂心は一直線（オイラー線）に並んで OG:GH＝1:2 です。直角三角形の垂心は直角の頂点です。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/zahyou/?utm_source=goshin&amp;utm_medium=site&amp;utm_campaign=zahyou">図形と方程式</a><a href="https://mirai-type-lab.github.io/bekutoru/?utm_source=goshin&amp;utm_medium=site&amp;utm_campaign=bekutoru">ベクトル</a><a href="https://mirai-type-lab.github.io/sankaku/?utm_source=goshin&amp;utm_medium=site&amp;utm_campaign=sankaku">三角形の計算</a><a href="https://mirai-type-lab.github.io/sankakuhi/?utm_source=goshin&amp;utm_medium=site&amp;utm_campaign=sankakuhi">三角比</a><a href="https://mirai-type-lab.github.io/soujihi/?utm_source=goshin&amp;utm_medium=site&amp;utm_campaign=soujihi">相似比・線分の比</a><a href="https://mirai-type-lab.github.io/enshukaku/?utm_source=goshin&amp;utm_medium=site&amp;utm_campaign=enshukaku">円周角・方べき</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','goshin_calc')}catch(e){}}}
+function ba(x){return x<0n?-x:x}
+function gcd(a,b){a=ba(a);b=ba(b);while(b){var t=a%b;a=b;b=t}return a}
+function R(a,b){if(b===0n)throw 'z';if(b<0n){a=-a;b=-b}var g=gcd(a,b);if(g===0n)g=1n;return [a/g,b/g]}
+function ad(x,y){return R(x[0]*y[1]+y[0]*x[1],x[1]*y[1])}
+function sb(x,y){return R(x[0]*y[1]-y[0]*x[1],x[1]*y[1])}
+function mu(x,y){return R(x[0]*y[0],x[1]*y[1])}
+function dv(x,y){return R(x[0]*y[1],x[1]*y[0])}
+function Q(n){return [BigInt(n),1n]}
+var Z=Q(0);
+function fv(x){return Number(x[0])/Number(x[1])}
+function fp(x){return x[1]===1n?String(x[0]):x[0]+'/'+x[1]}
+function M(s){return String(s).replace(/-/g,'−')}
+function ap(n){return String(Math.round(n*1e4)/1e4).replace(/-/g,'−')}
+function pt(P){return '('+fp(P[0])+', '+fp(P[1])+')'}
+function sub(P,Q2){return [sb(P[0],Q2[0]),sb(P[1],Q2[1])]}
+function d2(P,Q2){var v=sub(P,Q2);return ad(mu(v[0],v[0]),mu(v[1],v[1]))}
+function norm(s){return String(s).replace(/[０-９．／＋]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[−ー－‐]/g,'-').replace(/[（）()]/g,' ').replace(/[，、,]/g,' ').trim()}
+function num(t){var m=t.match(/^([+-]?)(\d{1,9})(?:\.(\d{1,6}))?(?:\/(\d{1,9}))?$/);if(!m)throw '「'+t+'」が数として読めません';
+ var d=m[3]||'',v=R(BigInt(m[2]+d),10n**BigInt(d.length));if(m[4]){if(m[4]==='0'||/^0+$/.test(m[4]))throw '0 で割っています';v=dv(v,Q(m[4]))}if(m[1]==='-')v=[-v[0],v[1]];return v}
+function point(id){var t=norm($(id).value).split(/\s+/).filter(Boolean);if(t.length!==2)throw id+' は「x, y」の2つの数で入れてください';return [num(t[0]),num(t[1])]}
+/* √(有理数) を a√b/c の形に */
+function sqs(x){if(x[0]<0n)throw 'z';if(x[0]===0n)return {s:'0',v:0,r:Z};var n=x[0]*x[1],k=1n,m=n,p=2n;
+ while(p*p<=m&&p<2000000n){while(m%(p*p)===0n){m/=p*p;k*=p}p++}
+ var q=x[1],g=gcd(k,q);k/=g;q/=g;var v=Math.sqrt(fv(x));
+ if(m===1n)return {s:fp([k,q]),v:v,r:[k,q]};
+ var s=(k===1n?'':String(k))+'√'+m+(q===1n?'':'/'+q);return {s:s,v:v,r:null}}
+function rt(x,o){var t='√'+(x[1]===1n?fp(x):'('+fp(x)+')');return t===o.s||('√'+fp(x))===o.s?o.s:t+'＝'+o.s}
+function fq(x){return x[0]<0n?'('+fp(x)+')':fp(x)}
+function err(m){$('r').innerHTML='';$('st').innerHTML='<span style="color:#c92a2a">'+m+'</span>';$('fig').innerHTML=''}
+function RS(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+M(x[1])+'</b></div>'}).join('')}
+function calc(){try{
+ var A=point('A'),B=point('B'),C=point('C'),st=[],res=[];
+ var AB=sub(B,A),AC=sub(C,A),cr=sb(mu(AB[0],AC[1]),mu(AC[0],AB[1]));
+ if(cr[0]===0n)return err('3点が一直線上にあるので三角形になりません');
+ var S=R(ba(cr[0]),cr[1]*2n);
+ st.push(M('面積 S＝|('+fp(AB[0])+')×('+fp(AC[1])+')−('+fp(AC[0])+')×('+fp(AB[1])+')|/2＝'+fp(S)));
+ /* 辺 */
+ var a2=d2(B,C),b2=d2(C,A),c2=d2(A,B),a=sqs(a2),b=sqs(b2),c=sqs(c2);
+ st.push(M('辺の長さ a＝BC＝'+rt(a2,a)+'、b＝CA＝'+rt(b2,b)+'、c＝AB＝'+rt(c2,c)));
+ var kind,sq=[[a2,'A'],[b2,'B'],[c2,'C']].sort(function(x,y){return fv(x[0])-fv(y[0])}),df=sb(ad(sq[0][0],sq[1][0]),sq[2][0]);
+ kind=df[0]===0n?'直角三角形（∠'+sq[2][1]+'＝90°）':(df[0]<0n?'鈍角三角形（∠'+sq[2][1]+' が鈍角）':'鋭角三角形');
+ if(a2[0]===b2[0]&&a2[1]===b2[1]&&b2[0]===c2[0]&&b2[1]===c2[1])kind='正三角形（五心はすべて同じ点）';
+ st.push(M('形：'+kind));
+ /* 重心 */
+ var G=[dv(ad(ad(A[0],B[0]),C[0]),Q(3)),dv(ad(ad(A[1],B[1]),C[1]),Q(3))];
+ st.push(M('重心 G＝((x₁＋x₂＋x₃)/3, (y₁＋y₂＋y₃)/3)＝'+pt(G)));
+ /* 外心 */
+ var n2=function(P){return ad(mu(P[0],P[0]),mu(P[1],P[1]))};
+ var p1=mu(Q(2),AB[0]),q1=mu(Q(2),AB[1]),r1=sb(n2(B),n2(A)),p2=mu(Q(2),AC[0]),q2=mu(Q(2),AC[1]),r2=sb(n2(C),n2(A));
+ var dt=sb(mu(p1,q2),mu(q1,p2));
+ var O=[dv(sb(mu(r1,q2),mu(q1,r2)),dt),dv(sb(mu(p1,r2),mu(r1,p2)),dt)];
+ st.push(M('外心 O(x, y)：OA²＝OB² → '+fp(p1)+'x＋('+fp(q1)+')y＝'+fp(r1)+'、OA²＝OC² → '+fp(p2)+'x＋('+fp(q2)+')y＝'+fp(r2)+' を解いて O'+pt(O)));
+ var R2=d2(O,A),Rr=sqs(R2);
+ st.push(M('外接円の半径 R＝OA＝'+rt(R2,Rr)+'（確かめ abc/(4S)＝'+ap(a.v*b.v*c.v/(4*fv(S)))+'）'));
+ var sqt=function(v,h){return h[0]===0n?v+'²':'('+v+(h[0]<0n?'＋'+fp([-h[0],h[1]]):'−'+fp(h))+')²'};
+ st.push(M('外接円の方程式 '+sqt('x',O[0])+'＋'+sqt('y',O[1])+'＝'+fp(R2)));
+ /* 垂心 */
+ var H=[sb(ad(ad(A[0],B[0]),C[0]),mu(Q(2),O[0])),sb(ad(ad(A[1],B[1]),C[1]),mu(Q(2),O[1]))];
+ var chk=ad(mu(sub(H,A)[0],sub(C,B)[0]),mu(sub(H,A)[1],sub(C,B)[1]));
+ st.push(M('垂心 H＝A＋B＋C−2O＝'+pt(H)+'（確かめ：AH・BC＝'+fp(chk)+' で垂直）'));
+ if(!(O[0][0]===G[0][0]&&O[0][1]===G[0][1]&&O[1][0]===G[1][0]&&O[1][1]===G[1][1])){
+  var og=d2(O,G),gh=d2(G,H);st.push(M('オイラー線：O・G・H は一直線、OG²＝'+fp(og)+'、GH²＝'+fp(gh)+' → OG:GH＝1:2'))}
+ /* 内心・傍心 */
+ var L=a.v+b.v+c.v,ex=a.r&&b.r&&c.r,I,Iv,r;
+ if(ex){var sum=ad(ad(a.r,b.r),c.r);I=[dv(ad(ad(mu(a.r,A[0]),mu(b.r,B[0])),mu(c.r,C[0])),sum),dv(ad(ad(mu(a.r,A[1]),mu(b.r,B[1])),mu(c.r,C[1])),sum)];
+  r=dv(mu(Q(2),S),sum);Iv=[fv(I[0]),fv(I[1])];
+  st.push(M('内心 I＝(aA＋bB＋cC)/(a＋b＋c)＝('+a.s+'A＋'+b.s+'B＋'+c.s+'C)/'+fp(sum)+'＝'+pt(I)));
+  st.push(M('内接円の半径 r＝2S/(a＋b＋c)＝'+fp(mu(Q(2),S))+'/'+fp(sum)+'＝'+fp(r)))}
+ else{Iv=[(a.v*fv(A[0])+b.v*fv(B[0])+c.v*fv(C[0]))/L,(a.v*fv(A[1])+b.v*fv(B[1])+c.v*fv(C[1]))/L];r=null;
+  st.push(M('内心 I＝(aA＋bB＋cC)/(a＋b＋c)：辺に √ があるので I≒('+ap(Iv[0])+', '+ap(Iv[1])+')（式：x＝('+a.s+'·'+fq(A[0])+'＋'+b.s+'·'+fq(B[0])+'＋'+c.s+'·'+fq(C[0])+')/('+a.s+'＋'+b.s+'＋'+c.s+')）'));
+  st.push(M('内接円の半径 r＝2S/(a＋b＋c)＝'+fp(mu(Q(2),S))+'÷('+a.s+'＋'+b.s+'＋'+c.s+')≒'+ap(2*fv(S)/L)))}
+ var exc=[['A',-a.v,b.v,c.v],['B',a.v,-b.v,c.v],['C',a.v,b.v,-c.v]].map(function(w){var d=w[1]+w[2]+w[3];
+  return {n:w[0],x:(w[1]*fv(A[0])+w[2]*fv(B[0])+w[3]*fv(C[0]))/d,y:(w[1]*fv(A[1])+w[2]*fv(B[1])+w[3]*fv(C[1]))/d,r:2*fv(S)/d}});
+ var exs=exc.map(function(e){return 'I'+e.n+'≒('+ap(e.x)+', '+ap(e.y)+')・r'+e.n+'≒'+ap(e.r)}).join('、');
+ if(ex){exs=['A','B','C'].map(function(n,i){var w=[a.r,b.r,c.r].slice();w[i]=[-w[i][0],w[i][1]];var d=ad(ad(w[0],w[1]),w[2]);
+  var P=[dv(ad(ad(mu(w[0],A[0]),mu(w[1],B[0])),mu(w[2],C[0])),d),dv(ad(ad(mu(w[0],A[1]),mu(w[1],B[1])),mu(w[2],C[1])),d)];
+  return 'I'+n+pt(P)+'・r'+n+'＝'+fp(dv(mu(Q(2),S),d))}).join('、')}
+ st.push(M('傍心（−a＋b＋c などで割る）：'+exs));
+ res.push(['重心 G',pt(G)],['外心 O',pt(O)],['垂心 H',pt(H)],['内心 I',ex?pt(I):'≒('+ap(Iv[0])+', '+ap(Iv[1])+')'],
+  ['外接円の半径 R',Rr.s+(Rr.r?'':'≒'+ap(Rr.v))],['内接円の半径 r',r?fp(r):'≒'+ap(2*fv(S)/L)],['面積 S',fp(S)],['形',kind.replace(/（.*/,'')]);
+ $('r').innerHTML=RS(res);$('st').innerHTML=st.join('<br>');
+ draw([A,B,C].map(function(P){return [fv(P[0]),fv(P[1])]}),[fv(O[0]),fv(O[1])],Rr.v,[fv(G[0]),fv(G[1])],[fv(H[0]),fv(H[1])],Iv,2*fv(S)/L);ev()
+}catch(e){return err(typeof e==='string'?(e==='z'?'0 で割っています':e):'計算できませんでした')}}
+function draw(P,O,Rv,G,H,I,r){
+ var xs=[O[0]-Rv,O[0]+Rv,H[0]],ys=[O[1]-Rv,O[1]+Rv,H[1]];
+ var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+ var k=Math.min(280/(x1-x0),200/(y1-y0)),ox=150-(x0+x1)/2*k,oy=110+(y0+y1)/2*k;
+ var X=function(x){return (ox+x*k).toFixed(1)},Y=function(y){return (oy-y*k).toFixed(1)};
+ var s='<circle cx="'+X(O[0])+'" cy="'+Y(O[1])+'" r="'+(Rv*k).toFixed(1)+'" fill="none" stroke="#3b5bdb" stroke-dasharray="4 3"/>';
+ s+='<circle cx="'+X(I[0])+'" cy="'+Y(I[1])+'" r="'+(r*k).toFixed(1)+'" fill="none" stroke="#e8590c" stroke-dasharray="3 3"/>';
+ s+='<polygon points="'+P.map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')+'" fill="#f3f6fb" fill-opacity=".6" stroke="#222" stroke-width="1.5"/>';
+ if(Math.hypot(O[0]-H[0],O[1]-H[1])>1e-9)s+='<line x1="'+X(O[0])+'" y1="'+Y(O[1])+'" x2="'+X(H[0])+'" y2="'+Y(H[1])+'" stroke="#999" stroke-width=".8"/>';
+ ['A','B','C'].forEach(function(n,i){s+='<text x="'+X(P[i][0])+'" y="'+Y(P[i][1])+'" dx="4" dy="-4" font-size="12" fill="#222">'+n+'</text>'});
+ [[G,'#2b8a3e','G'],[O,'#3b5bdb','O'],[I,'#e8590c','I'],[H,'#c92a2a','H']].forEach(function(q){s+='<circle cx="'+X(q[0][0])+'" cy="'+Y(q[0][1])+'" r="3.5" fill="'+q[1]+'"/><text x="'+X(q[0][0])+'" y="'+Y(q[0][1])+'" dx="5" dy="12" font-size="11" fill="'+q[1]+'">'+q[2]+'</text>'});
+ $('fig').innerHTML=s}
+var F=['A','B','C'],qs=new URLSearchParams(location.search);
+F.forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',calc)});
+$('cb').onclick=function(){var u=new URL(location.href.split('?')[0]);F.forEach(function(id){u.searchParams.set(id,$(id).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());$('cb').textContent='コピーしました'};
+gt=true;calc();gt=false;
+})();
+</script>
+</body>
+</html>

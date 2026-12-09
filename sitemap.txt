@@ -278,3 +278,4 @@ https://mirai-type-lab.github.io/bubun/
 https://mirai-type-lab.github.io/joken/
 https://mirai-type-lab.github.io/kaitentai/
 https://mirai-type-lab.github.io/kakomu/
+https://mirai-type-lab.github.io/goshin/
