@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>損益算の計算｜原価・定価・売価・利益を途中式つきで</title>
+<meta name="description" content="損益算（原価の何割の利益を見込んで定価、定価の何割引きで売価）を途中式つきで。利益の金額から原価を逆算、売れ残り・値下げがあるときの全体の利益、原価・定価・売価から何割引き・利益率も出せます。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/soneki/">
+<meta property="og:title" content="損益算の計算（原価・定価・売価・利益、途中式つき）">
+<meta property="og:description" content="定価・売価・利益、利益から原価の逆算、売れ残りの問題を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/soneki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"損益算の計算（原価・定価・売価・利益）","url":"https://mirai-type-lab.github.io/soneki/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"損益算の原価・定価・売価の関係は？","acceptedAnswer":{"@type":"Answer","text":"定価＝原価×(1＋見込んだ利益の割合)、売価＝定価×(1−割引の割合)、利益＝売価−原価 です。2割の利益なら×1.2、3割引きなら×0.7 をかけます。"}},{"@type":"Question","name":"利益の金額から原価を出すには？","acceptedAnswer":{"@type":"Answer","text":"原価を1とすると売価は (1＋a)×(1−b) になるので、利益は原価の {(1＋a)×(1−b)−1} 倍です。原価＝利益÷{(1＋a)×(1−b)−1} で求めます。"}},{"@type":"Question","name":"売れ残りがある損益算は？","acceptedAnswer":{"@type":"Answer","text":"全体の利益＝売上の合計−仕入れの合計 で考えます。定価で売れた分と、値引きして売った分（または捨てた分）の売上を足してから、仕入れ値の合計を引きます。"}},{"@type":"Question","name":"何割引きかを出すには？","acceptedAnswer":{"@type":"Answer","text":"割引率＝(定価−売価)÷定価 です。利益率（原価に対する利益の割合）は (売価−原価)÷原価 で求めます。"}},{"@type":"Question","name":"2割引きと20%引きは同じ？","acceptedAnswer":{"@type":"Answer","text":"同じです。1割＝10%、1分＝1%です。このページはパーセント（%）で入力しますが、割合の言い方の換算も表示します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>損益算の計算</h1>
+<p class="sub">原価・定価・売価・利益を途中式つきで（中学受験・中学数学の文章題）</p>
+<h2>1. 原価から定価・売価・利益を出す</h2>
+<div class="card">
+<div class="g" style="margin-top:8px"><span>原価（仕入れ値）<small>円</small></span><input id="c1" value="1000" inputmode="decimal"></div><div class="g" style="margin-top:8px"><span>見込んだ利益<small>%（3割なら30）</small></span><input id="a1" value="30" inputmode="decimal"></div><div class="g" style="margin-top:8px"><span>定価から割引<small>%（2割引きなら20、なければ0）</small></span><input id="b1" value="20" inputmode="decimal"></div>
+<div class="big"><small>利益</small><b id="o1">-</b></div>
+<div class="steps" id="x1"></div>
+</div>
+<h2>2. 利益の金額から原価を出す</h2>
+<div class="card">
+<div class="g" style="margin-top:8px"><span>原価の何%の利益を見込んで定価<small>%</small></span><input id="a2" value="25" inputmode="decimal"></div><div class="g" style="margin-top:8px"><span>定価の何%引きで売った<small>%</small></span><input id="b2" value="10" inputmode="decimal"></div><div class="g" style="margin-top:8px"><span>そのときの利益・損失</span><div style="display:flex;gap:6px"><input id="x" value="120" inputmode="decimal"><select id="xs"><option value="1">円の利益</option><option value="-1">円の損失</option></select></div></div>
+<div class="big"><small>原価</small><b id="o2">-</b></div>
+<div class="steps" id="x2"></div>
+</div>
+<h2>3. 売れ残り・値下げがあるときの全体の利益</h2>
+<div class="card">
+<div class="g" style="margin-top:8px"><span>仕入れた個数<small>個</small></span><input id="n3" value="200" inputmode="decimal"></div><div class="g" style="margin-top:8px"><span>1個の原価<small>円</small></span><input id="c3" value="150" inputmode="decimal"></div><div class="g" style="margin-top:8px"><span>見込んだ利益<small>%</small></span><input id="a3" value="40" inputmode="decimal"></div><div class="g" style="margin-top:8px"><span>定価で売れた個数<small>個</small></span><input id="k3" value="150" inputmode="decimal"></div><div class="g" style="margin-top:8px"><span>残りは定価の何%引き<small>%（売れ残りを捨てたなら 100）</small></span><input id="b3" value="30" inputmode="decimal"></div>
+<div class="big"><small>全体の利益</small><b id="o3">-</b></div>
+<div class="steps" id="x3"></div>
+</div>
+<h2>4. 原価・定価・売価から割合を出す</h2>
+<div class="card">
+<div class="g" style="margin-top:8px"><span>原価<small>円</small></span><input id="c4" value="800" inputmode="decimal"></div><div class="g" style="margin-top:8px"><span>定価<small>円</small></span><input id="t4" value="1200" inputmode="decimal"></div><div class="g" style="margin-top:8px"><span>売価（実際に売った値段）<small>円</small></span><input id="s4" value="960" inputmode="decimal"></div>
+<div class="res"><div>見込んだ利益<b id="r1">-</b></div><div>割引<b id="r2">-</b></div><div>利益（原価に対して）<b id="r3">-</b></div><div>利益の金額<b id="r4">-</b></div></div>
+<div class="steps" id="x4"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>損益算の原価・定価・売価の関係は？</dt><dd>定価＝原価×(1＋見込んだ利益の割合)、売価＝定価×(1−割引の割合)、利益＝売価−原価 です。2割の利益なら×1.2、3割引きなら×0.7 をかけます。</dd><dt>利益の金額から原価を出すには？</dt><dd>原価を1とすると売価は (1＋a)×(1−b) になるので、利益は原価の {(1＋a)×(1−b)−1} 倍です。原価＝利益÷{(1＋a)×(1−b)−1} で求めます。</dd><dt>売れ残りがある損益算は？</dt><dd>全体の利益＝売上の合計−仕入れの合計 で考えます。定価で売れた分と、値引きして売った分（または捨てた分）の売上を足してから、仕入れ値の合計を引きます。</dd><dt>何割引きかを出すには？</dt><dd>割引率＝(定価−売価)÷定価 です。利益率（原価に対する利益の割合）は (売価−原価)÷原価 で求めます。</dd><dt>2割引きと20%引きは同じ？</dt><dd>同じです。1割＝10%、1分＝1%です。このページはパーセント（%）で入力しますが、割合の言い方の換算も表示します。</dd></dl>
+<p class="note">計算はこのページの中だけで行います。「原価の3割の利益を見込んで定価をつけたが、売れないので定価の2割引きで売った」のような問題にそのまま使えます。お金の答えが円未満になる時は小数で表示します。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/tsurukame/?utm_source=soneki&amp;utm_medium=site&amp;utm_campaign=tsurukame">つるかめ算・和差算・年齢算・過不足算</a><a href="https://mirai-type-lab.github.io/baisu/?utm_source=soneki&amp;utm_medium=site&amp;utm_campaign=baisu">分配算・倍数算・平均算・方陣算</a><a href="https://mirai-type-lab.github.io/shigoto/?utm_source=soneki&amp;utm_medium=site&amp;utm_campaign=shigoto">仕事算・ニュートン算・植木算</a><a href="https://mirai-type-lab.github.io/noudo/?utm_source=soneki&amp;utm_medium=site&amp;utm_campaign=noudo">食塩水の濃度</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=soneki&amp;utm_medium=site&amp;utm_campaign=wariai">割合</a><a href="https://mirai-type-lab.github.io/waribiki/?utm_source=soneki&amp;utm_medium=site&amp;utm_campaign=waribiki">割引計算</a><a href="https://mirai-type-lab.github.io/genka/?utm_source=soneki&amp;utm_medium=site&amp;utm_campaign=genka">原価率・利益率</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．－]/g,function(c){return c==='－'?'-':String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/,/g,'').trim();if(s===''||!/^-?[0-9.]+$/.test(s))return NaN;return Number(s)}
+function f(x,d){if(Math.abs(x)<1e-9)x=0;return x.toLocaleString('ja-JP',{minimumFractionDigits:0,maximumFractionDigits:d==null?2:d})}
+function wari(p){var w=p/10;return '（'+f(w,3)+'割）'}
+function mul(p,sg){return f(1+sg*p/100,4)}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','soneki_calc')}catch(e){}}}
+function no(o,x,t){$(o).textContent='-';$(x).textContent=t||''}
+function pl(v){return Math.abs(v)<1e-9?'損も得もなし（0円）':(v>0?f(v)+'円の利益':f(-v)+'円の損失')}
+function one(){var c=num($('c1').value),a=num($('a1').value),b=num($('b1').value);
+ if(!(c>0&&a>=0&&b>=0&&b<=100)){no('o1','x1');return}
+ var t=c*(1+a/100),s=t*(1-b/100),p=s-c;
+ $('o1').textContent=pl(p);
+ $('x1').innerHTML='定価＝'+f(c)+'×（1＋'+f(a/100,4)+'）＝'+f(c)+'×'+mul(a,1)+'＝'+f(t)+'円'+wari(a)+'<br>売価＝'+f(t)+'×（1−'+f(b/100,4)+'）＝'+f(t)+'×'+mul(b,-1)+'＝'+f(s)+'円'+wari(b)+'<br>利益＝'+f(s)+'−'+f(c)+'＝'+f(p)+'円<br>原価に対して '+f(p/c*100,2)+'%（原価を1とすると '+mul(a,1)+'×'+mul(b,-1)+'＝'+f((1+a/100)*(1-b/100),4)+'）';ev()}
+function two(){var a=num($('a2').value),b=num($('b2').value),x=num($('x').value)*(+$('xs').value);
+ if(!(a>=0&&b>=0&&b<=100&&!isNaN(x))){no('o2','x2');return}
+ var r=(1+a/100)*(1-b/100),d=r-1;
+ var h='原価を1とすると 売価＝'+mul(a,1)+'×'+mul(b,-1)+'＝'+f(r,6)+'<br>利益は原価の '+f(r,6)+'−1＝'+f(d,6)+' 倍';
+ if(Math.abs(d)<1e-12){$('o2').textContent='決まらない';$('x2').innerHTML=h+'<br><span class="warn">売価がちょうど原価と同じになるので、原価は決まりません。</span>';ev();return}
+ var c=x/d;
+ if(c<=0){$('o2').textContent='ありえない';$('x2').innerHTML=h+'<br><span class="warn">この割合だと'+(d>0?'利益':'損失')+'になるはずです。利益・損失の向きを確かめてください。</span>';ev();return}
+ $('o2').textContent=f(c)+'円';
+ $('x2').innerHTML=h+'<br>原価＝'+f(Math.abs(x))+'÷'+f(Math.abs(d),6)+'＝'+f(c)+'円<br>確かめ：定価 '+f(c*(1+a/100))+'円 → 売価 '+f(c*r)+'円 → '+pl(c*r-c);ev()}
+function three(){var n=num($('n3').value),c=num($('c3').value),a=num($('a3').value),k=num($('k3').value),b=num($('b3').value);
+ if(!(n>0&&c>0&&a>=0&&k>=0&&b>=0&&b<=100)){no('o3','x3');return}
+ if(k>n){no('o3','x3','定価で売れた個数が、仕入れた個数より多くなっています。');return}
+ var t=c*(1+a/100),s=t*(1-b/100),m=n-k,U=t*k+s*m,C=c*n,P=U-C;
+ $('o3').textContent=pl(P);
+ $('x3').innerHTML='定価＝'+f(c)+'×'+mul(a,1)+'＝'+f(t)+'円<br>仕入れの合計＝'+f(c)+'×'+f(n)+'＝'+f(C)+'円<br>定価で売れた分＝'+f(t)+'×'+f(k)+'＝'+f(t*k)+'円<br>'+(b>=100?'残り '+f(m)+'個は売上0円（捨てた）':'残り '+f(m)+'個の売価＝'+f(t)+'×'+mul(b,-1)+'＝'+f(s)+'円 → '+f(s)+'×'+f(m)+'＝'+f(s*m)+'円')+'<br>利益＝'+f(t*k)+'＋'+f(s*m)+'−'+f(C)+'＝'+f(P)+'円（原価の合計に対して '+f(P/C*100,2)+'%）'+(P<0?'<br>損をしないには、定価で '+f(Math.ceil((C-s*n)/(t-s)-1e-9))+'個以上売れればよい':'');ev()}
+function four(){var c=num($('c4').value),t=num($('t4').value),s=num($('s4').value);
+ ['r1','r2','r3','r4'].forEach(function(i){$(i).textContent='-'});$('x4').textContent='';
+ if(!(c>0&&t>0&&s>=0))return;
+ var a=(t-c)/c*100,b=(t-s)/t*100,p=(s-c)/c*100;
+ $('r1').textContent=f(a,2)+'%';$('r2').textContent=f(b,2)+'%';$('r3').textContent=f(p,2)+'%';$('r4').textContent=f(s-c)+'円';
+ $('x4').innerHTML='見込んだ利益＝（'+f(t)+'−'+f(c)+'）÷'+f(c)+'＝'+f(a,2)+'%'+wari(a)+'<br>割引＝（'+f(t)+'−'+f(s)+'）÷'+f(t)+'＝'+f(b,2)+'%'+wari(b)+(b<0?'（定価より高く売っています）':'')+'<br>利益＝（'+f(s)+'−'+f(c)+'）÷'+f(c)+'＝'+f(p,2)+'%'+(p<0?'（損失）':'');ev()}
+var K=['c1','a1','b1','a2','b2','x','xs','n3','c3','a3','k3','b3','c4','t4','s4'];
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<20)$(k).value=v})}catch(e){}
+function all(){one();two();three();four()}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s).then(function(){$('cp').textContent='コピーしました'},function(){prompt('URL',s)})}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
