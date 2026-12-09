@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>集合の要素の個数の計算｜n(A∪B)・n(A∩B)・補集合・3つの集合・1〜Nの倍数の個数（ベン図・途中式つき）</title>
+<meta name="description" content="集合の要素の個数を、ベン図と途中式つきで求めます。n(A∪B)＝n(A)＋n(B)−n(A∩B)、補集合（ド・モルガン）、Aだけ・Bだけ・どちらでもない、3つの集合 n(A∪B∪C)、1からNまでの整数で p の倍数または q の倍数の個数（最小公倍数）に対応。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shugo/">
+<meta property="og:title" content="集合の要素の個数の計算（ベン図・途中式つき）">
+<meta property="og:description" content="n(A)＝30、n(B)＝25、n(A∩B)＝10 なら n(A∪B)＝45。1〜100で2または3の倍数は67個。3つの集合も途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shugo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"集合の要素の個数の計算","url":"https://mirai-type-lab.github.io/shugo/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"n(A∪B) の公式は？","acceptedAnswer":{"@type":"Answer","text":"n(A∪B)＝n(A)＋n(B)−n(A∩B) です。A と B の両方に入る要素を2回数えているので、1回分をひきます。"}},{"@type":"Question","name":"3つの集合の和集合の個数は？","acceptedAnswer":{"@type":"Answer","text":"n(A∪B∪C)＝n(A)＋n(B)＋n(C)−n(A∩B)−n(B∩C)−n(C∩A)＋n(A∩B∩C) です。"}},{"@type":"Question","name":"1から100までで2または3の倍数はいくつ？","acceptedAnswer":{"@type":"Answer","text":"2の倍数50個、3の倍数33個、両方（6の倍数）16個なので、50＋33−16＝67個です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+.vn{width:100%;max-width:360px;display:block;margin:8px auto 0;height:auto;background:#fff;border-radius:8px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>集合の要素の個数の計算</h1>
+<p class="sub">n(A∪B)・n(A∩B)・補集合、3つの集合、1〜N の倍数の個数を、ベン図と途中式つきで求めます</p>
+<h2>1. 2つの集合 A・B</h2>
+<div class="card">
+<div class="g">
+<span>求めたいもの</span><select id="m1"><option value="u" selected>n(A∪B) を求める（n(A∩B) がわかる）</option><option value="i">n(A∩B) を求める（n(A∪B) がわかる）</option></select>
+<span>全体 n(U)<small>空らんでも可（補集合を出すときに）</small></span><input id="u1" value="100" inputmode="numeric">
+<span>n(A)</span><input id="a1" value="30" inputmode="numeric">
+<span>n(B)</span><input id="b1" value="25" inputmode="numeric">
+<span id="kl1">n(A∩B)</span><input id="k1" value="10" inputmode="numeric">
+</div>
+<div class="big"><small id="t1"></small><b id="o1"></b></div>
+<div class="res" id="r1"></div>
+<div id="v1"></div>
+<div class="steps" id="s1"></div>
+<button class="c" id="cb1">この条件のURLをコピー</button>
+</div>
+<h2>2. 3つの集合 A・B・C</h2>
+<div class="card">
+<div class="g">
+<span>全体 n(U)<small>空らんでも可</small></span><input id="u2" value="" inputmode="numeric">
+<span>n(A)</span><input id="a2" value="40" inputmode="numeric">
+<span>n(B)</span><input id="b2" value="35" inputmode="numeric">
+<span>n(C)</span><input id="c2" value="30" inputmode="numeric">
+<span>n(A∩B)</span><input id="ab2" value="15" inputmode="numeric">
+<span>n(B∩C)</span><input id="bc2" value="12" inputmode="numeric">
+<span>n(C∩A)</span><input id="ca2" value="10" inputmode="numeric">
+<span>n(A∩B∩C)</span><input id="abc2" value="5" inputmode="numeric">
+</div>
+<div class="big"><small id="t2"></small><b id="o2"></b></div>
+<div class="res" id="r2"></div>
+<div id="v2"></div>
+<div class="steps" id="s2"></div>
+<button class="c" id="cb2">この条件のURLをコピー</button>
+</div>
+<h2>3. 1〜N の整数で、倍数の個数</h2>
+<div class="card">
+<div class="g">
+<span>はじめ<small>1 からなら 1</small></span><input id="l3" value="1" inputmode="numeric">
+<span>おわり N</span><input id="n3" value="100" inputmode="numeric">
+<span>p の倍数</span><input id="p3" value="2" inputmode="numeric">
+<span>q の倍数</span><input id="q3" value="3" inputmode="numeric">
+<span>r の倍数<small>空らんなら2つだけ</small></span><input id="r3" value="" inputmode="numeric">
+</div>
+<div class="big"><small id="t3"></small><b id="o3"></b></div>
+<div class="res" id="x3"></div>
+<div class="steps" id="s3"></div>
+<button class="c" id="cb3">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>n(A∪B) の公式は？</dt><dd>n(A∪B)＝n(A)＋n(B)−n(A∩B)。A と B の両方に入る要素は n(A) と n(B) で2回数えているので、1回分をひきます。A と B に共通部分がなければ（A∩B＝∅）、n(A∪B)＝n(A)＋n(B) です。</dd>
+<dt>補集合の個数は？</dt><dd>n(Ā)＝n(U)−n(A)。ド・モルガンの法則で Ā∩B̄＝(A∪B)の補集合 なので、「A でも B でもない」は n(U)−n(A∪B)、Ā∪B̄＝(A∩B)の補集合 なので「少なくとも一方に入らない」は n(U)−n(A∩B) です。</dd>
+<dt>A だけ・B だけの個数は？</dt><dd>n(A∩B̄)＝n(A)−n(A∩B)、n(Ā∩B)＝n(B)−n(A∩B) です。</dd>
+<dt>3つの集合の公式は？</dt><dd>n(A∪B∪C)＝n(A)＋n(B)＋n(C)−n(A∩B)−n(B∩C)−n(C∩A)＋n(A∩B∩C)。2つずつの共通部分をひくと、3つ全部の部分をひきすぎるので、最後に1回たします。</dd>
+<dt>1〜N で p の倍数はいくつ？</dt><dd>N÷p の商（小数を切り捨て）です。p の倍数かつ q の倍数は、p と q の最小公倍数の倍数なので、その個数も N÷最小公倍数 の商で出ます。範囲が 1 からでないときは「N までの個数 − (はじめ−1) までの個数」です。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/baai/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=baai">順列・組み合わせ</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率</a><a href="https://mirai-type-lab.github.io/seisu/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=seisu">整数（互除法・約数）</a><a href="https://mirai-type-lab.github.io/zettaichi/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=zettaichi">絶対値の方程式・不等式</a><a href="https://mirai-type-lab.github.io/futoushiki/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=futoushiki">不等式</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shugo_calc')}catch(e){}}}
+function pi(s){s=String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');if(s==='')return '';if(!/^\d+$/.test(s))return null;var n=Number(s);return n<=1e12?n:null}
+function f(n){return n.toLocaleString('ja-JP')}
+function R(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')}
+function T(x,y,v,c){return '<text x="'+x+'" y="'+y+'" font-size="14" text-anchor="middle" font-weight="700" fill="'+(c||'#222')+'">'+v+'</text>'}
+function L(x,y,v){return '<text x="'+x+'" y="'+y+'" font-size="13" text-anchor="middle" fill="#3b5bdb" font-weight="700">'+v+'</text>'}
+function venn2(a,ab,b,out){var s='<svg class="vn" viewBox="0 0 360 200" role="img" aria-label="ベン図"><rect x="4" y="4" width="352" height="192" rx="8" fill="#fff" stroke="#bbb"/><text x="14" y="22" font-size="12" fill="#888">U</text>';
+ s+='<circle cx="140" cy="105" r="72" fill="rgba(59,91,219,.12)" stroke="#3b5bdb"/><circle cx="220" cy="105" r="72" fill="rgba(240,140,0,.12)" stroke="#f08c00"/>';
+ s+=L(100,40,'A')+'<text x="260" y="40" font-size="13" text-anchor="middle" fill="#f08c00" font-weight="700">B</text>'+T(108,110,a)+T(180,110,ab)+T(252,110,b);
+ if(out!==null)s+=T(326,186,out,'#666');return s+'</svg>'}
+function venn3(r,out){var s='<svg class="vn" viewBox="0 0 360 290" role="img" aria-label="ベン図"><rect x="4" y="4" width="352" height="282" rx="8" fill="#fff" stroke="#bbb"/><text x="14" y="22" font-size="12" fill="#888">U</text>';
+ s+='<circle cx="140" cy="115" r="78" fill="rgba(59,91,219,.10)" stroke="#3b5bdb"/><circle cx="220" cy="115" r="78" fill="rgba(240,140,0,.10)" stroke="#f08c00"/><circle cx="180" cy="180" r="78" fill="rgba(47,158,68,.10)" stroke="#2f9e44"/>';
+ s+=L(80,40,'A')+'<text x="280" y="40" font-size="13" text-anchor="middle" fill="#f08c00" font-weight="700">B</text><text x="180" y="276" font-size="13" text-anchor="middle" fill="#2f9e44" font-weight="700">C</text>';
+ s+=T(105,95,r.a)+T(255,95,r.b)+T(180,225,r.c)+T(180,80,r.ab)+T(232,170,r.bc)+T(128,170,r.ca)+T(180,140,r.abc);
+ if(out!==null)s+=T(326,276,out,'#666');return s+'</svg>'}
+function clr(k,m){$('t'+k).innerHTML='';$('o'+k).innerHTML='';$(k===3?'x3':'r'+k).innerHTML='';if(k<3)$('v'+k).innerHTML='';$('s'+k).innerHTML='<span style="color:#c92a2a">'+m+'</span>'}
+function one(){var m=$('m1').value;$('kl1').textContent=m==='u'?'n(A∩B)':'n(A∪B)';
+ var U=pi($('u1').value),A=pi($('a1').value),B=pi($('b1').value),K=pi($('k1').value);
+ if(U===null||A===null||B===null||K===null||A===''||B===''||K==='')return clr(1,'個数は 0 以上の整数で入れてください');
+ var I,Un,st=[];
+ if(m==='u'){I=K;if(I>Math.min(A,B))return clr(1,'n(A∩B) は n(A) と n(B) の小さいほう以下です');Un=A+B-I;
+  st.push('n(A∪B)＝n(A)＋n(B)−n(A∩B)＝'+f(A)+'＋'+f(B)+'−'+f(I)+'＝'+f(Un))}
+ else{Un=K;I=A+B-Un;if(Un<Math.max(A,B))return clr(1,'n(A∪B) は n(A) と n(B) の大きいほう以上です');if(I<0)return clr(1,'n(A∪B) は n(A)＋n(B) 以下です');
+  st.push('n(A∪B)＝n(A)＋n(B)−n(A∩B) を変形して n(A∩B)＝n(A)＋n(B)−n(A∪B)＝'+f(A)+'＋'+f(B)+'−'+f(Un)+'＝'+f(I))}
+ if(U!==''&&U<Un)return clr(1,'全体 n(U) は n(A∪B)＝'+f(Un)+' 以上にしてください');
+ var ao=A-I,bo=B-I;
+ st.push('A だけ：n(A∩B̄)＝n(A)−n(A∩B)＝'+f(A)+'−'+f(I)+'＝'+f(ao));
+ st.push('B だけ：n(Ā∩B)＝n(B)−n(A∩B)＝'+f(B)+'−'+f(I)+'＝'+f(bo));
+ st.push('ちょうど一方だけ：'+f(ao)+'＋'+f(bo)+'＝'+f(ao+bo));
+ var res=[['n(A∪B)',f(Un)],['n(A∩B)',f(I)],['A だけ',f(ao)],['B だけ',f(bo)]],out=null;
+ if(U!==''){out=U-Un;
+  st.push('n(Ā)＝n(U)−n(A)＝'+f(U)+'−'+f(A)+'＝'+f(U-A)+'、n(B̄)＝'+f(U)+'−'+f(B)+'＝'+f(U-B));
+  st.push('A でも B でもない：n(Ā∩B̄)＝n(U)−n(A∪B)＝'+f(U)+'−'+f(Un)+'＝'+f(out)+'（ド・モルガン：Ā∩B̄ は A∪B の補集合）');
+  st.push('少なくとも一方に入らない：n(Ā∪B̄)＝n(U)−n(A∩B)＝'+f(U)+'−'+f(I)+'＝'+f(U-I));
+  res.push(['n(Ā)',f(U-A)],['n(B̄)',f(U-B)],['どちらでもない',f(out)],['n(Ā∪B̄)',f(U-I)])}
+ $('t1').textContent=m==='u'?'n(A∪B)（A または B）':'n(A∩B)（A かつ B）';$('o1').textContent=f(m==='u'?Un:I);
+ $('r1').innerHTML=R(res);$('v1').innerHTML=venn2(f(ao),f(I),f(bo),out===null?null:f(out));$('s1').innerHTML=st.join('<br>');ev()}
+function two(){var U=pi($('u2').value),v={};var ks=['a2','b2','c2','ab2','bc2','ca2','abc2'];
+ for(var i=0;i<ks.length;i++){var x=pi($(ks[i]).value);if(x===null||x==='')return clr(2,'個数は 0 以上の整数で入れてください');v[ks[i]]=x}
+ if(U===null)return clr(2,'全体は 0 以上の整数か空らんにしてください');
+ var A=v.a2,B=v.b2,C=v.c2,AB=v.ab2,BC=v.bc2,CA=v.ca2,X=v.abc2;
+ var r={abc:X,ab:AB-X,bc:BC-X,ca:CA-X};r.a=A-AB-CA+X;r.b=B-AB-BC+X;r.c=C-BC-CA+X;
+ var bad=['a','b','c','ab','bc','ca','abc'].filter(function(k){return r[k]<0});
+ if(bad.length)return clr(2,'この数の組み合わせでは、ベン図のどこかの部分がマイナスになります（2つずつの共通部分は n(A∩B∩C) 以上、各集合はその中の共通部分の合計以上が必要）');
+ var Un=A+B+C-AB-BC-CA+X;
+ if(U!==''&&U<Un)return clr(2,'全体 n(U) は n(A∪B∪C)＝'+f(Un)+' 以上にしてください');
+ var st=['n(A∪B∪C)＝n(A)＋n(B)＋n(C)−n(A∩B)−n(B∩C)−n(C∩A)＋n(A∩B∩C)','＝'+f(A)+'＋'+f(B)+'＋'+f(C)+'−'+f(AB)+'−'+f(BC)+'−'+f(CA)+'＋'+f(X)+'＝'+f(Un)];
+ st.push('A と B だけ（C には入らない）：'+f(AB)+'−'+f(X)+'＝'+f(r.ab)+'、B と C だけ：'+f(r.bc)+'、C と A だけ：'+f(r.ca));
+ st.push('A だけ：n(A)−n(A∩B)−n(C∩A)＋n(A∩B∩C)＝'+f(A)+'−'+f(AB)+'−'+f(CA)+'＋'+f(X)+'＝'+f(r.a)+'、B だけ：'+f(r.b)+'、C だけ：'+f(r.c));
+ var one_=r.a+r.b+r.c,tw=r.ab+r.bc+r.ca;
+ st.push('ちょうど1つ：'+f(r.a)+'＋'+f(r.b)+'＋'+f(r.c)+'＝'+f(one_)+'、ちょうど2つ：'+f(r.ab)+'＋'+f(r.bc)+'＋'+f(r.ca)+'＝'+f(tw)+'、3つ全部：'+f(X)+'（合計 '+f(one_+tw+X)+'＝n(A∪B∪C)）');
+ var res=[['n(A∪B∪C)',f(Un)],['ちょうど1つ',f(one_)],['ちょうど2つ',f(tw)],['3つ全部',f(X)]],out=null;
+ if(U!==''){out=U-Un;st.push('どれにも入らない：n(U)−n(A∪B∪C)＝'+f(U)+'−'+f(Un)+'＝'+f(out));res.push(['どれでもない',f(out)])}
+ $('t2').textContent='n(A∪B∪C)（少なくとも1つに入る）';$('o2').textContent=f(Un);$('r2').innerHTML=R(res);
+ var rf={};for(var k in r)rf[k]=f(r[k]);$('v2').innerHTML=venn3(rf,out===null?null:f(out));$('s2').innerHTML=st.join('<br>');ev()}
+function gcd(a,b){while(b){var t=a%b;a=b;b=t}return a}
+function lcm(a,b){return a/gcd(a,b)*b}
+function three(){var l=pi($('l3').value),N=pi($('n3').value),p=pi($('p3').value),q=pi($('q3').value),r=pi($('r3').value);
+ if(l===null||N===null||p===null||q===null||r===null||l===''||N===''||p===''||q==='')return clr(3,'はじめ・N・p・q を正の整数で入れてください');
+ if(l<1||p<1||q<1||r===0)return clr(3,'はじめ・p・q・r は 1 以上にしてください');if(N<l)return clr(3,'おわり N は はじめ 以上にしてください');
+ var tot=N-l+1,st=[],o=l>1;
+ function c(m,name){var a=Math.floor(N/m),b=Math.floor((l-1)/m),n=a-b;st.push(name+'（'+f(m)+' の倍数）：'+(o?f(N)+'÷'+f(m)+'＝'+f(a)+' あまり…、'+f(l-1)+'÷'+f(m)+'＝'+f(b)+' あまり… → '+f(a)+'−'+f(b)+'＝'+f(n):f(N)+'÷'+f(m)+'＝'+f(a)+' あまり '+f(N%m)+' → '+f(n))+' 個');return n}
+ st.push(f(l)+'〜'+f(N)+' の整数は '+f(tot)+' 個。');
+ var P=c(p,'P'),Q=c(q,'Q'),pq=lcm(p,q);st.push('p と q の最小公倍数は '+f(pq)+'（両方の倍数＝'+f(pq)+' の倍数）');var PQ=c(pq,'P∩Q');
+ var res;
+ if(r===''){var Un=P+Q-PQ;st.push('P∪Q（'+f(p)+' または '+f(q)+' の倍数）＝'+f(P)+'＋'+f(Q)+'−'+f(PQ)+'＝'+f(Un)+' 個');
+  st.push(f(p)+' の倍数だが '+f(q)+' の倍数でない：'+f(P)+'−'+f(PQ)+'＝'+f(P-PQ)+' 個、'+f(q)+' の倍数だが '+f(p)+' の倍数でない：'+f(Q-PQ)+' 個');
+  st.push('どちらの倍数でもない：'+f(tot)+'−'+f(Un)+'＝'+f(tot-Un)+' 個');
+  $('t3').textContent=f(p)+' または '+f(q)+' の倍数';$('o3').textContent=f(Un)+' 個';
+  res=[[f(p)+' の倍数',f(P)],[f(q)+' の倍数',f(Q)],['両方（'+f(pq)+' の倍数）',f(PQ)],['どちらでもない',f(tot-Un)],[f(p)+' だけ',f(P-PQ)],[f(q)+' だけ',f(Q-PQ)]]}
+ else{var Rr=c(r,'R'),qr=lcm(q,r),rp=lcm(r,p),pqr=lcm(pq,r);st.push('最小公倍数：q と r は '+f(qr)+'、r と p は '+f(rp)+'、3つは '+f(pqr));
+  var QR=c(qr,'Q∩R'),RP=c(rp,'R∩P'),PQR=c(pqr,'P∩Q∩R'),Un=P+Q+Rr-PQ-QR-RP+PQR;
+  st.push('P∪Q∪R＝'+f(P)+'＋'+f(Q)+'＋'+f(Rr)+'−'+f(PQ)+'−'+f(QR)+'−'+f(RP)+'＋'+f(PQR)+'＝'+f(Un)+' 個');
+  st.push('どれの倍数でもない：'+f(tot)+'−'+f(Un)+'＝'+f(tot-Un)+' 個');
+  $('t3').textContent=f(p)+'・'+f(q)+'・'+f(r)+' の少なくとも1つの倍数';$('o3').textContent=f(Un)+' 個';
+  res=[[f(p)+' の倍数',f(P)],[f(q)+' の倍数',f(Q)],[f(r)+' の倍数',f(Rr)],['3つ全部（'+f(pqr)+' の倍数）',f(PQR)],['どれでもない',f(tot-Un)],['全体',f(tot)]]}
+ $('x3').innerHTML=R(res);$('s3').innerHTML=st.join('<br>');ev()}
+var G={1:['m1','u1','a1','b1','k1'],2:['u2','a2','b2','c2','ab2','bc2','ca2','abc2'],3:['l3','n3','p3','q3','r3']},FN={1:one,2:two,3:three};
+var qs=new URLSearchParams(location.search);
+Object.keys(G).forEach(function(k){G[k].forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',FN[k]);$(i).addEventListener('change',FN[k])});
+ $('cb'+k).onclick=function(){var u=new URL(location.href.split('?')[0]);G[k].forEach(function(i){u.searchParams.set(i,$(i).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'}});
+gt=true;one();two();three();gt=false;
+})();
+</script>
+</body>
+</html>
