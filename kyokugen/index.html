@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>極限の計算｜数列の極限・√の差・無限等比級数・循環小数を分数に・0/0の関数の極限を途中式つきで</title>
+<meta name="description" content="(2n²−n＋3)/(n²＋5) の極限、√(n²＋2n)−n、無限等比級数の和 a/(1−r) と収束条件、0.1232323… を分数に、(x²−4)/(x−2)（x→2）のような 0/0 の極限を途中式つきで計算します。分数のまま答え、右側・左側の極限も確かめます。高校数学IIIの答え合わせに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kyokugen/">
+<meta property="og:title" content="極限の計算（数列・無限等比級数・循環小数・関数の極限、途中式つき）">
+<meta property="og:description" content="(2n²−n＋3)/(n²＋5)→2、√(n²＋2n)−n→1、3＋3/2＋…＝6、0.1232323…＝61/495、(x²−4)/(x−2)→4 を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kyokugen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"極限の計算","url":"https://mirai-type-lab.github.io/kyokugen/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"無限等比級数が収束する条件は？","acceptedAnswer":{"@type":"Answer","text":"a＝0 または −1＜r＜1 のとき収束し、和は a/(1−r) です。"}},{"@type":"Question","name":"√(n²＋2n)−n の極限は？","acceptedAnswer":{"@type":"Answer","text":"分子の有理化で 2n/(√(n²＋2n)＋n) とし、n でわると 2/(√(1＋2/n)＋1) → 1 です。"}},{"@type":"Question","name":"0.999… は 1？","acceptedAnswer":{"@type":"Answer","text":"はい。9/10＋9/100＋… は初項9/10・公比1/10の無限等比級数で、和は1です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>極限の計算</h1>
+<p class="sub">数列の極限（次数くらべ・√の差）・無限等比級数・循環小数を分数に・関数の極限（0/0 は約分）を途中式つきで。分数のまま答えます</p>
+<h2>1. 数列の極限：多項式 ÷ 多項式（n→∞）</h2>
+<div class="card">
+<div class="g">
+<span>分子の係数<small>高い次数から「,」区切り。2n²−n＋3 → 2,-1,3</small></span><input id="p1" value="2,-1,3">
+<span>分母の係数<small>n²＋5 → 1,0,5（ない次数は 0）</small></span><input id="q1" value="1,0,5">
+</div>
+<div class="big"><small id="t1"></small><b id="r1" style="font-size:22px"></b></div>
+<div class="steps" id="s1"></div>
+<button class="c" id="c1">この条件のURLをコピー</button>
+</div>
+<h2>2. 数列の極限：√(n²＋an＋b) − √(n²＋cn＋d)</h2>
+<div class="card">
+<div class="g">
+<span>a</span><input id="a2" value="2">
+<span>b</span><input id="b2" value="0">
+<span>c<small>√(n²＋2n)−n なら c＝0, d＝0</small></span><input id="cc2" value="0">
+<span>d</span><input id="d2" value="0">
+</div>
+<div class="big"><small id="t2"></small><b id="r2" style="font-size:22px"></b></div>
+<div class="steps" id="s2"></div>
+<button class="c" id="c2">この条件のURLをコピー</button>
+</div>
+<h2>3. 無限等比数列・無限等比級数</h2>
+<div class="card">
+<div class="g">
+<span>初項 a<small>3・1/2・−0.4 など</small></span><input id="a3" value="3">
+<span>公比 r</span><input id="r3in" value="1/2">
+</div>
+<div class="big"><small id="t3"></small><b id="r3" style="font-size:22px"></b></div>
+<div class="steps" id="s3"></div>
+<button class="c" id="c3">この条件のURLをコピー</button>
+</div>
+<h2>4. 循環小数を分数に</h2>
+<div class="card">
+<div class="g">
+<span>整数の部分</span><input id="i4" value="0" inputmode="numeric">
+<span>くり返さない部分<small>0.1232323… なら 1（無ければ空）</small></span><input id="n4" value="1" inputmode="numeric">
+<span>くり返す部分<small>0.1232323… なら 23</small></span><input id="k4" value="23" inputmode="numeric">
+</div>
+<div class="big"><small id="t4"></small><b id="r4" style="font-size:22px"></b></div>
+<div class="steps" id="s4"></div>
+<button class="c" id="c4">この条件のURLをコピー</button>
+</div>
+<h2>5. 関数の極限：P(x)/Q(x)（x→c）</h2>
+<div class="card">
+<div class="g">
+<span>分子 P(x) の係数<small>x²−4 → 1,0,-4</small></span><input id="p5" value="1,0,-4">
+<span>分母 Q(x) の係数<small>x−2 → 1,-2</small></span><input id="q5" value="1,-2">
+<span>c<small>2・−1・1/3 など</small></span><input id="c5" value="2">
+</div>
+<div class="big"><small id="t5"></small><b id="r5" style="font-size:22px"></b></div>
+<div class="steps" id="s5"></div>
+<button class="c" id="cb5">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>多項式 ÷ 多項式の数列の極限はどう考える？</dt><dd>分母の一番高い次数 nᵏ で分子・分母をわります。分子の次数が高いと ±∞、同じなら一番高い次数の係数の比、分母の次数が高いと 0 です。例：(2n²−n＋3)/(n²＋5) → 2。</dd>
+<dt>√(n²＋2n)−n はなぜ 1？</dt><dd>∞−∞ の形なので、分子の有理化をします。(√(n²＋2n)−n)(√(n²＋2n)＋n)／(√(n²＋2n)＋n)＝2n／(√(n²＋2n)＋n)。n でわると 2／(√(1＋2/n)＋1) → 2/2＝1 です。</dd>
+<dt>無限等比級数が収束する条件は？</dt><dd>a＋ar＋ar²＋… は、a＝0 または −1＜r＜1 のとき収束し、和は a／(1−r) です。|r|≧1（a≠0）なら発散します。数列 rⁿ は −1＜r≦1 で収束（r＝1 なら 1、|r|＜1 なら 0）します。</dd>
+<dt>0.999… は 1？</dt><dd>はい。0.999…＝9/10＋9/100＋…＝(9/10)／(1−1/10)＝1 です。このページの「4.」で整数 0・くり返し 9 と入れても 1 になります。</dd>
+<dt>0/0 の形の関数の極限は？</dt><dd>x＝c を入れて分子・分母がどちらも 0 なら、両方とも (x−c) でわり切れます。約分してからもう一度 c を入れます。分母だけが 0 になるときは、近づく向きで ±∞ が変わることがあり、右と左で違えば極限はありません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/suuretsu/?utm_source=kyokugen&amp;utm_medium=site&amp;utm_campaign=suuretsu">数列</a><a href="https://mirai-type-lab.github.io/zenka/?utm_source=kyokugen&amp;utm_medium=site&amp;utm_campaign=zenka">漸化式・Σ</a><a href="https://mirai-type-lab.github.io/bibun/?utm_source=kyokugen&amp;utm_medium=site&amp;utm_campaign=bibun">微分・積分</a><a href="https://mirai-type-lab.github.io/seishiki/?utm_source=kyokugen&amp;utm_medium=site&amp;utm_campaign=seishiki">整式の割り算・因数定理</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=kyokugen&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kyokugen_calc')}catch(e){}}}
+// 分数（BigInt）
+function ab(a){return a<0n?-a:a}
+function g(a,b){a=ab(a);b=ab(b);while(b){var t=a%b;a=b;b=t}return a}
+function F(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d}var k=g(n,d)||1n;return [n/k,d/k]}
+function add(x,y){return F(x[0]*y[1]+y[0]*x[1],x[1]*y[1])}
+function sub(x,y){return F(x[0]*y[1]-y[0]*x[1],x[1]*y[1])}
+function mul(x,y){return F(x[0]*y[0],x[1]*y[1])}
+function dv(x,y){return F(x[0]*y[1],x[1]*y[0])}
+function z(x){return x[0]===0n}
+function sg(x){return x[0]>0n?1:x[0]<0n?-1:0}
+function fs(x){return (x[0]<0n?'−':'')+(x[1]===1n?ab(x[0]).toString():ab(x[0])+'/'+x[1])}
+function pr(x){return x[1]===1n&&x[0]>=0n?fs(x):'('+fs(x)+')'}
+function val(x){return Number(x[0])/Number(x[1])}
+function pf(s){s=String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[−ー－]/g,'-').replace(/／/g,'/').replace(/．/g,'.').replace(/\s/g,'');
+ var m;if((m=s.match(/^([+-]?\d+)\/(\d+)$/))){if(m[2]==='0')return null;return F(BigInt(m[1]),BigInt(m[2]))}
+ if((m=s.match(/^([+-]?)(\d*)\.?(\d*)$/))&&(m[2]||m[3])){var d=10n**BigInt(m[3].length);var n=BigInt((m[2]||'0')+m[3]);return F(m[1]==='-'?-n:n,d)}return null}
+function pl(s){var a=String(s).replace(/、|，/g,',').split(',').map(pf);if(a.some(function(x){return x===null}))return null;while(a.length>1&&z(a[0]))a.shift();return a}
+function sup(k){return k>1?'<sup>'+k+'</sup>':''}
+function poly(a,v){var d=a.length-1,o='';a.forEach(function(c,i){var k=d-i;if(z(c))return;var s=sg(c),m=[ab(c[0]),c[1]],ms=fs(m);
+ var t=(k>0&&ms==='1')?'':(k>0&&m[1]!==1n?'('+ms+')':ms);o+=(o?(s<0?'−':'＋'):(s<0?'−':''))+t+(k>0?v+sup(k):'')});return o||'0'}
+function bad(r,m,s){$(r).textContent=m;$(s).innerHTML='';return}
+// 1
+function one(){var P=pl($('p1').value),Q=pl($('q1').value);if(!P||!Q)return bad('r1','係数を数で入れてください','s1');
+ if(Q.length===1&&z(Q[0]))return bad('r1','分母が 0 です','s1');
+ var dp=z(P[0])?-1:P.length-1,dq=Q.length-1;$('t1').innerHTML='lim (n→∞) ('+poly(P,'n')+')／('+poly(Q,'n')+')';
+ var st=[],r;st.push(dq===0?'分母は定数 '+fs(Q[0])+'。':'分母の一番高い次数 n'+sup(dq)+' で分子・分母をわる。');
+ if(dp<0){r='0';st.push('分子が 0 なのでずっと 0。')}
+ else if(dp>dq){var s=sg(P[0])*sg(Q[0]);r=s>0?'∞（正の無限大に発散）':'−∞（負の無限大に発散）';st.push('分子の次数 '+dp+' ＞ 分母の次数 '+dq+'。分子は n'+(dp-dq>1?sup(dp-dq):'')+'×'+pr(P[0])+' のようにふくらみ、分母は '+fs(Q[0])+' に近づく。');st.push('係数の符号から '+(s>0?'＋∞':'−∞')+'。')}
+ else if(dp===dq){var v=dv(P[0],Q[0]);r=fs(v);st.push('分子・分母の次数がどちらも '+dp+'。n で割った残りの項は 1/n, 1/n², … → 0。');st.push('一番高い次数の係数の比：'+fs(P[0])+'／'+fs(Q[0])+'＝'+fs(v))}
+ else {r='0';st.push('分子の次数 '+dp+' ＜ 分母の次数 '+dq+'。分子は 1/n'+(dq-dp>1?sup(dq-dp):'')+' をふくむ項ばかりになり 0 へ、分母は '+fs(Q[0])+' へ。');st.push('よって 0／'+fs(Q[0])+'＝0')}
+ $('r1').innerHTML=r;$('s1').innerHTML=st.join('<br>');ev()}
+// 2
+function two(){var a=pf($('a2').value),b=pf($('b2').value),c=pf($('cc2').value),d=pf($('d2').value);if([a,b,c,d].some(function(x){return x===null}))return bad('r2','数を入れてください','s2');
+ var rt=function(p,q){var s=poly([F(1n),p,q],'n');return (z(p)&&z(q))?'n':'√('+s+')'};var A=rt(a,b),B=rt(c,d);
+ $('t2').innerHTML='lim (n→∞) {'+A+' − '+B+'}';var st=[];
+ st.push('∞−∞ の形なので、'+A+'＋'+B+' をかけてわる（分子の有理化）。');
+ var na=sub(a,c),nb=sub(b,d);st.push('分子：('+poly([F(1n),a,b],'n')+') − ('+poly([F(1n),c,d],'n')+')＝'+poly([na,nb],'n'));
+ var ins=function(p,q){return (z(p)&&z(q))?'1':'√(1'+(z(p)?'':'＋'+pr(p)+'/n')+(z(q)?'':'＋'+pr(q)+'/n²')+')'};st.push('分子・分母を n でわる：('+(z(na)&&z(nb)?'0':(z(na)?'':fs(na))+(z(nb)?'':(z(na)?'':'＋')+pr(nb)+'/n'))+')／('+ins(a,b)+'＋'+ins(c,d)+')');
+ var v=dv(na,F(2n));st.push('n→∞ で分母 → 1＋1＝2、分子 → '+fs(na)+'。よって '+fs(na)+'／2＝'+fs(v));
+ $('r2').innerHTML=fs(v)+(v[1]!==1n?'（≈'+(+val(v).toPrecision(6))+'）':'');$('s2').innerHTML=st.join('<br>');ev()}
+// 3
+function three(){var a=pf($('a3').value),r=pf($('r3in').value);if(!a||!r)return bad('r3','数を入れてください','s3');
+ $('t3').innerHTML=fs(a)+'＋'+fs(a)+'·'+pr(r)+'＋'+fs(a)+'·'+pr(r)+'²＋…';var st=[],out;
+ var lt=sg(sub(r,F(1n)))<0&&sg(add(r,F(1n)))>0,eq1=z(sub(r,F(1n)));
+ st.push('数列 rⁿ＝'+pr(r)+'ⁿ は '+(lt?'−1＜r＜1 なので 0 に収束':eq1?'r＝1 なので 1 に収束':sg(add(r,F(1n)))<=0&&!(z(add(r,F(1n))))?'r＜−1 なので振動（発散）':z(add(r,F(1n)))?'r＝−1 なので ±1 をくり返す（振動）':'r＞1 なので ∞ に発散'));
+ if(z(a)){out='0';st.push('初項が 0 なので、和はずっと 0（収束）。')}
+ else if(lt){var S=dv(a,sub(F(1n),r));out=fs(S);st.push('−1＜r＜1 なので級数は収束。');st.push('和＝a／(1−r)＝'+fs(a)+'／(1−'+pr(r)+')＝'+fs(a)+'／'+pr(sub(F(1n),r))+'＝'+fs(S));
+  st.push('部分和 Sₙ＝a(1−rⁿ)/(1−r) で rⁿ→0 になるから。')}
+ else {out='発散（和はない）';st.push('a≠0 で |r|≧1 なので、級数は発散します。'+(eq1?'（a＋a＋a＋… が '+(sg(a)>0?'∞':'−∞')+' へ）':''))}
+ $('r3').innerHTML=out;$('s3').innerHTML=st.join('<br>');ev()}
+// 4
+function four(){var cl=function(s){return String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/\s/g,'')};
+ var I=cl($('i4').value)||'0',N=cl($('n4').value),K=cl($('k4').value);
+ if(!/^-?\d+$/.test(I)||!/^\d*$/.test(N)||!/^\d+$/.test(K))return bad('r4','整数の部分・くり返す部分を数字で入れてください（くり返す部分は1けた以上）','s4');
+ var neg=I[0]==='-';I=I.replace('-','');var p=N.length,q=K.length;
+ $('t4').innerHTML=(neg?'−':'')+I+'.'+N+'<span style="text-decoration:overline">'+K+'</span>（'+(neg?'−':'')+I+'.'+N+K+K+K.slice(0,2)+'…）';
+ var st=[];st.push('x＝0.'+N+K+K+'… （小数部分）とおく。');
+ var num=BigInt(N+K)-BigInt(N||'0'),den=(10n**BigInt(q)-1n)*(10n**BigInt(p));
+ st.push((p?'10'+sup(p+q)+'x＝'+N+K+'.'+K+'…、10'+sup(p)+'x＝'+N+'.'+K+'… ':'10'+sup(q)+'x＝'+K+'.'+K+'…、x＝0.'+K+'… ')+'を引くと、くり返しが消える。');
+ st.push('('+(10n**BigInt(p+q))+'−'+(10n**BigInt(p))+')x＝'+(N+K).replace(/^0+(?=\d)/,'')+'−'+(N||'0').replace(/^0+(?=\d)/,'')+' → x＝'+num+'／'+den);
+ var f=F(num,den);st.push('約分：x＝'+fs(f));var t=add(F(BigInt(I)),f);if(neg)t=[-t[0],t[1]];
+ if(I!=='0')st.push('整数の部分 '+I+' を足して '+(neg?'−':'')+'('+I+'＋'+fs(f)+')＝'+fs(t));
+ $('r4').innerHTML=fs(t);$('s4').innerHTML=st.join('<br>');ev()}
+// 5
+function ev5(P,c){var v=F(0n);P.forEach(function(k){v=add(mul(v,c),k)});return v}
+function sdiv(P,c){var o=[],v=F(0n);P.forEach(function(k,i){v=add(mul(v,c),k);if(i<P.length-1)o.push(v)});return o.length?o:[F(0n)]}
+function five(){var P=pl($('p5').value),Q=pl($('q5').value),c=pf($('c5').value);if(!P||!Q||!c)return bad('r5','係数と c を数で入れてください','s5');
+ if(Q.length===1&&z(Q[0]))return bad('r5','分母が 0 です','s5');
+ $('t5').innerHTML='lim (x→'+fs(c)+') ('+poly(P,'x')+')／('+poly(Q,'x')+')';
+ var st=[],xc='(x'+(sg(c)>0?'−'+fs(c):sg(c)<0?'＋'+fs([-c[0],c[1]]):'')+')',xs=xc.replace(/^\(x\)$/,'x');
+ var pv=ev5(P,c),qv=ev5(Q,c),n=0,out;
+ st.push('x＝'+fs(c)+' を入れる：分子 '+fs(pv)+'、分母 '+fs(qv));
+ while(z(pv)&&z(qv)&&!(P.length===1&&z(P[0]))&&n<20){P=sdiv(P,c);Q=sdiv(Q,c);n++;pv=ev5(P,c);qv=ev5(Q,c);
+  st.push('0/0 なので分子・分母を '+xs+' でわって約分 → ('+poly(P,'x')+')／('+poly(Q,'x')+')、x＝'+fs(c)+' で 分子 '+fs(pv)+'・分母 '+fs(qv))}
+ if(!z(qv)){var v=dv(pv,qv);out=fs(v)+(v[1]!==1n?'（≈'+(+val(v).toPrecision(6))+'）':'');st.push((n?'分母が 0 でなくなったので、':'分母が 0 でないので、')+'そのまま代入：'+fs(pv)+'／'+fs(qv)+'＝'+fs(v))}
+ else if(z(pv)){out='0';st.push('分子はずっと 0 なので 0。')}
+ else {var m=0,R=Q;while(z(ev5(R,c))&&m<20){R=sdiv(R,c);m++}var rv=ev5(R,c),s=sg(pv)*sg(rv);
+  st.push('分子 '+fs(pv)+' ≠ 0、分母 → 0。分母＝'+xs+sup(m)+'×('+poly(R,'x')+') と分けると、x＝'+fs(c)+' で ('+poly(R,'x')+')＝'+fs(rv)+'。');
+  if(m%2===0){out=s>0?'∞（正の無限大に発散）':'−∞（負の無限大に発散）';st.push(xs+sup(m)+' は偶数乗なので両側から正のまま 0 に近づく → '+(s>0?'＋∞':'−∞'))}
+  else {out='極限はない（右から '+(s>0?'＋∞':'−∞')+'、左から '+(s>0?'−∞':'＋∞')+'）';st.push(xs+' は右から近づくと正、左からだと負。右側極限 '+(s>0?'＋∞':'−∞')+'・左側極限 '+(s>0?'−∞':'＋∞')+' で一致しない。')}}
+ $('r5').innerHTML=out;$('s5').innerHTML=st.join('<br>');ev()}
+var G={1:['p1','q1'],2:['a2','b2','cc2','d2'],3:['a3','r3in'],4:['i4','n4','k4'],5:['p5','q5','c5']},FN={1:one,2:two,3:three,4:four,5:five},BT={1:'c1',2:'c2',3:'c3',4:'c4',5:'cb5'};
+var qs=new URLSearchParams(location.search);
+Object.keys(G).forEach(function(k){G[k].forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',FN[k])});
+ $(BT[k]).onclick=function(){var u=new URL(location.href.split('?')[0]);G[k].forEach(function(i){u.searchParams.set(i,$(i).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'}});
+gt=true;one();two();three();four();five();gt=false;
+})();
+</script>
+</body>
+</html>
