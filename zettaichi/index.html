@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>絶対値の方程式・不等式の計算｜|ax＋b|＝c・＜c・＞c、|ax＋b| と 1次式、|x−p|＋|x−q| を場合分けの途中式つきで</title>
+<meta name="description" content="絶対値を含む方程式・不等式を、場合分けの途中式つきで解きます。|ax＋b|＝c・＜c・≦c・＞c・≧c、|ax＋b|＝cx＋d・＜cx＋d などの1次式との比較、|ax＋b|＋|cx＋d| や |ax＋b|−|cx＋d| の場合分けに対応。分数のまま答え、数直線の図つきです。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/zettaichi/">
+<meta property="og:title" content="絶対値の方程式・不等式の計算（場合分けの途中式・数直線つき）">
+<meta property="og:description" content="|2x−3|＜5 なら −1＜x＜4。|x−1|＋|x−3|≦4 なら 0≦x≦4。場合分けを途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/zettaichi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"絶対値の方程式・不等式の計算","url":"https://mirai-type-lab.github.io/zettaichi/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"|X|＜c と |X|＞c の解き方は？","acceptedAnswer":{"@type":"Answer","text":"c＞0 のとき、|X|＜c は −c＜X＜c、|X|＞c は X＜−c または X＞c です。|X|＝c は X＝±c です。"}},{"@type":"Question","name":"絶対値の場合分けはどうする？","acceptedAnswer":{"@type":"Answer","text":"中身が 0 以上なら |X|＝X、負なら |X|＝−X です。中身が 0 になる x を境目に範囲を分け、それぞれの範囲で解いてから、範囲に合う解だけを残します。"}},{"@type":"Question","name":"|x−p|＋|x−q| の不等式は？","acceptedAnswer":{"@type":"Answer","text":"境目 p, q で3つの範囲に分けます。x＜p、p≦x＜q、q≦x のそれぞれで絶対値をはずして1次不等式を解き、範囲と合わせた答えをまとめます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+.nl{width:100%;height:auto;margin-top:8px;background:#fff;border-radius:8px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>絶対値の方程式・不等式の計算</h1>
+<p class="sub">|ax＋b| と数、|ax＋b| と1次式、絶対値2つの式を、場合分けの途中式つきで解きます。分数のまま・数直線の図つき</p>
+<h2>1. |ax＋b| と c をくらべる</h2>
+<div class="card">
+<div class="g">
+<span>a<small>2・−1・1/2 など（0 以外）</small></span><input id="a1" value="2">
+<span>b</span><input id="b1" value="-3">
+<span>くらべ方</span><select id="r1"><option value="eq">＝</option><option value="lt" selected>＜</option><option value="le">≦</option><option value="gt">＞</option><option value="ge">≧</option></select>
+<span>c<small>|2x−3|＜5 なら −1＜x＜4</small></span><input id="c1" value="5">
+</div>
+<div class="big"><small id="t1"></small><b id="o1" style="font-size:22px"></b></div>
+<div id="n1"></div>
+<div class="steps" id="s1"></div>
+<button class="c" id="cb1">この条件のURLをコピー</button>
+</div>
+<h2>2. |ax＋b| と 1次式 cx＋d をくらべる</h2>
+<div class="card">
+<div class="g">
+<span>a<small>0 以外</small></span><input id="a2" value="1">
+<span>b</span><input id="b2" value="-2">
+<span>くらべ方</span><select id="r2"><option value="eq">＝</option><option value="lt">＜</option><option value="le">≦</option><option value="gt" selected>＞</option><option value="ge">≧</option></select>
+<span>c<small>|x−2|＞2x＋1 なら x＜1/3</small></span><input id="c2" value="2">
+<span>d</span><input id="d2" value="1">
+</div>
+<div class="big"><small id="t2"></small><b id="o2" style="font-size:22px"></b></div>
+<div id="n2"></div>
+<div class="steps" id="s2"></div>
+<button class="c" id="cb2">この条件のURLをコピー</button>
+</div>
+<h2>3. 絶対値が2つ：|ax＋b| ± |cx＋d| と e をくらべる</h2>
+<div class="card">
+<div class="g">
+<span>a</span><input id="a3" value="1">
+<span>b</span><input id="b3" value="-1">
+<span>＋ か −</span><select id="p3"><option value="1" selected>＋（|ax＋b|＋|cx＋d|）</option><option value="-1">−（|ax＋b|−|cx＋d|）</option></select>
+<span>c</span><input id="c3" value="1">
+<span>d</span><input id="d3" value="-3">
+<span>くらべ方</span><select id="r3"><option value="eq">＝</option><option value="lt">＜</option><option value="le" selected>≦</option><option value="gt">＞</option><option value="ge">≧</option></select>
+<span>e<small>|x−1|＋|x−3|≦4 なら 0≦x≦4</small></span><input id="e3" value="4">
+</div>
+<div class="big"><small id="t3"></small><b id="o3" style="font-size:22px"></b></div>
+<div id="n3"></div>
+<div class="steps" id="s3"></div>
+<button class="c" id="cb3">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>絶対値とは？</dt><dd>数直線で 0 からのきょりです。|3|＝3、|−3|＝3。中身 X が 0 以上なら |X|＝X、負なら |X|＝−X です。</dd>
+<dt>|X|＜c と |X|＞c の解き方は？</dt><dd>c＞0 のとき、|X|＝c は X＝±c、|X|＜c は −c＜X＜c、|X|＞c は X＜−c または c＜X です。c＝0 や c＜0 のときは、絶対値が 0 以上であることから決まります（例：|X|＜−1 は解なし、|X|＞−1 はすべての実数）。</dd>
+<dt>右辺に x がある |ax＋b|＝cx＋d は？</dt><dd>中身 ax＋b が 0 になる x を境目に、ax＋b≧0 と ax＋b＜0 の2つに分けて絶対値をはずします。それぞれ出てきた解が、その範囲に入っているかを必ず確かめます。</dd>
+<dt>絶対値が2つあるときは？</dt><dd>それぞれの中身が 0 になる x を境目にして、数直線を最大3つの範囲に分けます。範囲ごとに絶対値をはずして解き、範囲と合わせた答えを最後にまとめます（または でつなぎます）。</dd>
+<dt>境目の x はどちらの範囲に入れる？</dt><dd>境目では中身が 0 なので、どちらに入れても同じ式になります。このページでは「境目≦x」の側に入れています。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/futoushiki/?utm_source=zettaichi&amp;utm_medium=site&amp;utm_campaign=futoushiki">不等式</a><a href="https://mirai-type-lab.github.io/hoteishiki/?utm_source=zettaichi&amp;utm_medium=site&amp;utm_campaign=hoteishiki">方程式（解の公式）</a><a href="https://mirai-type-lab.github.io/kansu/?utm_source=zettaichi&amp;utm_medium=site&amp;utm_campaign=kansu">1次関数</a><a href="https://mirai-type-lab.github.io/nijikansu/?utm_source=zettaichi&amp;utm_medium=site&amp;utm_campaign=nijikansu">2次関数</a><a href="https://mirai-type-lab.github.io/kaikeisu/?utm_source=zettaichi&amp;utm_medium=site&amp;utm_campaign=kaikeisu">解と係数の関係</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','zettaichi_calc')}catch(e){}}}
+function ab(a){return a<0n?-a:a}
+function g(a,b){a=ab(a);b=ab(b);while(b){var t=a%b;a=b;b=t}return a}
+function F(n,d){if(d===undefined)d=1n;if(d<0n){n=-n;d=-d}var k=g(n,d)||1n;return [n/k,d/k]}
+function K(n){return [BigInt(n),1n]}
+function add(x,y){return F(x[0]*y[1]+y[0]*x[1],x[1]*y[1])}
+function neg(x){return [-x[0],x[1]]}
+function sub(x,y){return add(x,neg(y))}
+function mul(x,y){return F(x[0]*y[0],x[1]*y[1])}
+function dv(x,y){return F(x[0]*y[1],x[1]*y[0])}
+function z(x){return x[0]===0n}
+function sg(x){return x[0]>0n?1:x[0]<0n?-1:0}
+function cmp(x,y){return sg(sub(x,y))}
+function pf(s){s=String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[－−ー‐]/g,'-').replace(/[＋]/g,'+').replace(/[／]/g,'/').replace(/[．]/g,'.').replace(/\s/g,'');
+ var m=s.match(/^([+-]?)(\d+)(?:\.(\d+))?(?:\/(\d+))?$/);if(!m)return null;
+ var fr=m[3]||'',n=BigInt(m[2]+fr),d=10n**BigInt(fr.length);if(m[4]!==undefined){if(BigInt(m[4])===0n)return null;d*=BigInt(m[4])}if(m[1]==='-')n=-n;return F(n,d)}
+function fs(x){return (x[0]<0n?'−':'')+ab(x[0])+(x[1]>1n?'/'+x[1]:'')}
+function pr(x){return x[0]<0n?'('+fs(x)+')':fs(x)}
+function lin(A,B){var s='';
+ if(!z(A)){var a=ab(A[0]),neg_=A[0]<0n;s=(neg_?'−':'')+(A[1]>1n?'('+a+'/'+A[1]+')':(a===1n?'':String(a)))+'x'}
+ if(z(B))return s||'0';if(!s)return fs(B);return s+(B[0]<0n?'−':'＋')+fs([ab(B[0]),B[1]])}
+var RS={eq:'＝',lt:'＜',le:'≦',gt:'＞',ge:'≧'},FL={eq:'eq',lt:'gt',le:'ge',gt:'lt',ge:'le'};
+function test(v,r){var s=sg(v);return r==='eq'?s===0:r==='lt'?s<0:r==='le'?s<=0:r==='gt'?s>0:s>=0}
+// interval {l,li,h,hi}  l/h null = infinite
+function inter(p,q){var l,li,h,hi;
+ if(p.l===null){l=q.l;li=q.li}else if(q.l===null){l=p.l;li=p.li}else{var c=cmp(p.l,q.l);if(c>0){l=p.l;li=p.li}else if(c<0){l=q.l;li=q.li}else{l=p.l;li=p.li&&q.li}}
+ if(p.h===null){h=q.h;hi=q.hi}else if(q.h===null){h=p.h;hi=p.hi}else{var d=cmp(p.h,q.h);if(d<0){h=p.h;hi=p.hi}else if(d>0){h=q.h;hi=q.hi}else{h=p.h;hi=p.hi&&q.hi}}
+ if(l!==null&&h!==null){var e=cmp(l,h);if(e>0||(e===0&&!(li&&hi)))return null}return {l:l,li:li,h:h,hi:hi}}
+function merge(L){L=L.slice().sort(function(p,q){if(p.l===null)return -1;if(q.l===null)return 1;return cmp(p.l,q.l)});var o=[];
+ L.forEach(function(I){var P=o[o.length-1];
+  if(P&&P.h===null){return}
+  if(P&&I.l!==null&&(cmp(P.h,I.l)>0||(cmp(P.h,I.l)===0&&(P.hi||I.li)))){if(I.h===null||cmp(I.h,P.h)>0){P.h=I.h;P.hi=I.hi}else if(cmp(I.h,P.h)===0)P.hi=P.hi||I.hi;return}
+  o.push({l:I.l,li:I.li,h:I.h,hi:I.hi})});return o}
+function ivs(I,many){if(I.l===null&&I.h===null)return 'すべての実数';
+ if(I.l!==null&&I.h!==null&&cmp(I.l,I.h)===0)return 'x＝'+fs(I.l);
+ if(I.l===null)return 'x'+(I.hi?'≦':'＜')+fs(I.h);
+ if(I.h===null)return many?fs(I.l)+(I.li?'≦':'＜')+'x':'x'+(I.li?'≧':'＞')+fs(I.l);
+ return fs(I.l)+(I.li?'≦':'＜')+'x'+(I.hi?'≦':'＜')+fs(I.h)}
+function show(U){if(!U.length)return '解なし';var t=U.map(function(I){return ivs(I,U.length>1)}).join('、');
+ if(U.length===2&&U[0].l===null&&U[1].h===null&&!U[0].hi&&!U[1].li&&cmp(U[0].h,U[1].l)===0)t+='（x≠'+fs(U[0].h)+'）';return t}
+// h(x)=Σ k|ax+b| + m x + n  rel 0
+function solve(T,m,n,rel){var bp=[];
+ T.forEach(function(t){if(!z(t.a)){var r=dv(neg(t.b),t.a);if(!bp.some(function(p){return cmp(p,r)===0}))bp.push(r)}});bp.sort(cmp);
+ var cs=[],all=[];
+ for(var i=0;i<=bp.length;i++){var lo=i?bp[i-1]:null,hi=i<bp.length?bp[i]:null,smp;
+  if(lo===null&&hi===null)smp=K(0);else if(lo===null)smp=sub(hi,K(1));else if(hi===null)smp=add(lo,K(1));else smp=dv(add(lo,hi),K(2));
+  var R={l:lo,li:true,h:hi,hi:false},A=m,B=n,sgn=[];
+  T.forEach(function(t){var v=add(mul(t.a,smp),t.b),s=sg(v)>=0?1:-1;sgn.push(s);var kk=s>0?t.k:neg(t.k);A=add(A,mul(kk,t.a));B=add(B,mul(kk,t.b))});
+  var S;if(z(A)){S=test(B,rel)?{l:null,li:false,h:null,hi:false}:null}
+  else{var r=dv(neg(B),A),rr=sg(A)<0?FL[rel]:rel;
+   S=rr==='eq'?{l:r,li:true,h:r,hi:true}:rr==='lt'?{l:null,li:false,h:r,hi:false}:rr==='le'?{l:null,li:false,h:r,hi:true}:rr==='gt'?{l:r,li:false,h:null,hi:false}:{l:r,li:true,h:null,hi:false}}
+  var X=S?inter(S,R):null;if(X)all.push(X);cs.push({R:R,A:A,B:B,sgn:sgn,S:S,X:X})}
+ return {bp:bp,cs:cs,U:merge(all)}}
+function rtxt(R){if(R.l===null&&R.h===null)return 'すべての x';if(R.l===null)return 'x＜'+fs(R.h);if(R.h===null)return fs(R.l)+'≦x';return fs(R.l)+'≦x＜'+fs(R.h)}
+var NUM=['(i)','(ii)','(iii)','(iv)'];
+function caseSteps(T,res,rel,lhs){var st=[];
+ if(res.bp.length)st.push('絶対値の中が 0 になる x：'+res.bp.map(fs).join('、')+' を境目に '+res.cs.length+' つに分けます。');
+ res.cs.forEach(function(c,i){var p=[];
+  T.forEach(function(t,j){if(z(t.a))return;var e=lin(t.a,t.b);p.push('|'+e+'|＝'+(c.sgn[j]>0?e:'−('+e+')'))});
+  var s=NUM[i]+' '+rtxt(c.R)+' のとき：'+p.join('、')+'。式は '+lin(c.A,c.B)+' '+RS[rel]+' 0';
+  if(z(c.A))s+=' → '+fs(c.B)+' '+RS[rel]+' 0 は'+(c.S?'いつも成り立つ':'成り立たない');
+  else{var r=dv(neg(c.B),c.A),rr=sg(c.A)<0?FL[rel]:rel;s+=' → x '+RS[rr]+' '+fs(r)+(sg(c.A)<0&&rel!=='eq'?'（負の数でわったので向きが逆）':'')}
+  s+='。範囲と合わせて '+(c.X?ivs(c.X,false):'なし');st.push(s)});
+ st.push('まとめると：'+show(res.U));return st}
+function line(U,pts){pts=pts.slice();U.forEach(function(I){if(I.l!==null)pts.push(I.l);if(I.h!==null)pts.push(I.h)});
+ var P=[];pts.forEach(function(p){if(!P.some(function(q){return cmp(p,q)===0}))P.push(p)});P.sort(cmp);
+ var W=360,n=P.length,X=function(p){for(var i=0;i<n;i++)if(cmp(P[i],p)===0)return n===1?180:50+260*i/(n-1);return 180};
+ var s='<svg class="nl" viewBox="0 0 '+W+' 70" role="img" aria-label="数直線"><line x1="10" y1="45" x2="350" y2="45" stroke="#888"/><polygon points="350,41 358,45 350,49" fill="#888"/>';
+ P.forEach(function(p){var x=X(p);s+='<line x1="'+x+'" y1="41" x2="'+x+'" y2="49" stroke="#888"/><text x="'+x+'" y="64" font-size="11" text-anchor="middle" fill="#444">'+fs(p)+'</text>'});
+ U.forEach(function(I){var x1=I.l===null?12:X(I.l),x2=I.h===null?348:X(I.h);
+  if(x1!==x2)s+='<line x1="'+x1+'" y1="28" x2="'+x2+'" y2="28" stroke="#3b5bdb" stroke-width="4"/>';
+  if(I.l!==null)s+='<line x1="'+x1+'" y1="28" x2="'+x1+'" y2="45" stroke="#3b5bdb" stroke-width="1"/><circle cx="'+x1+'" cy="28" r="5" fill="'+(I.li?'#3b5bdb':'#fff')+'" stroke="#3b5bdb" stroke-width="2"/>';
+  if(I.h!==null&&x1!==x2)s+='<line x1="'+x2+'" y1="28" x2="'+x2+'" y2="45" stroke="#3b5bdb" stroke-width="1"/><circle cx="'+x2+'" cy="28" r="5" fill="'+(I.hi?'#3b5bdb':'#fff')+'" stroke="#3b5bdb" stroke-width="2"/>'});
+ return s+'</svg>'}
+function out(k,t,res,st,pts){$('t'+k).innerHTML=t;$('o'+k).innerHTML=show(res.U);$('n'+k).innerHTML=line(res.U,pts);$('s'+k).innerHTML=st.join('<br>');ev()}
+function clr(k,msg){$('t'+k).innerHTML='';$('o'+k).innerHTML='';$('n'+k).innerHTML='';$('s'+k).innerHTML=msg}
+function one(){var a=pf($('a1').value),b=pf($('b1').value),c=pf($('c1').value),r=$('r1').value;
+ if(!a||!b||!c)return clr(1,'a・b・c を数で入れてください');if(z(a))return clr(1,'a は 0 以外にしてください');
+ var X=lin(a,b),t='|'+X+'| '+RS[r]+' '+fs(c),st=[],T=[{k:K(1),a:a,b:b}],res=solve(T,K(0),neg(c),r),sc=sg(c);
+ if(sc<0)st.push('絶対値は 0 以上なので、|'+X+'| は '+fs(c)+' より必ず大きくなります。'+(r==='gt'||r==='ge'?'→ すべての実数':'→ 解なし'));
+ else if(sc===0)st.push('|'+X+'|≧0 なので：'+(r==='eq'||r==='le'?X+'＝0':r==='lt'?'0 より小さくなることはない（解なし）':r==='gt'?X+'≠0':'いつも成り立つ（すべての実数）'));
+ else{var C=fs(c);
+  if(r==='eq')st.push('|X|＝c（c＞0）⇔ X＝±c なので '+X+'＝'+C+' または '+X+'＝−'+C);
+  else if(r==='lt'||r==='le'){var o=r==='lt'?'＜':'≦';st.push('|X|'+o+'c ⇔ −c'+o+'X'+o+'c なので −'+C+o+X+o+C);
+   st.push('各辺から '+pr(b)+' をひくと −'+C+'−'+pr(b)+o+lin(a,K(0))+o+C+'−'+pr(b)+(sg(a)<0?'、負の数 '+fs(a)+' でわるので向きが逆':'、'+fs(a)+' でわる'))}
+  else{var o2=r==='gt'?'＞':'≧',o3=r==='gt'?'＜':'≦';st.push('|X|'+o2+'c ⇔ X'+o3+'−c または X'+o2+'c なので '+X+o3+'−'+C+' または '+X+o2+C)}}
+ st.push('答え：'+show(res.U));
+ st.push('<span style="color:#888">場合分けで確かめ：</span>');caseSteps(T,res,r).forEach(function(x){st.push(x)});
+ out(1,t,res,st,res.bp)}
+function two(){var a=pf($('a2').value),b=pf($('b2').value),c=pf($('c2').value),d=pf($('d2').value),r=$('r2').value;
+ if(!a||!b||!c||!d)return clr(2,'a・b・c・d を数で入れてください');if(z(a))return clr(2,'a は 0 以外にしてください');
+ var t='|'+lin(a,b)+'| '+RS[r]+' '+lin(c,d),T=[{k:K(1),a:a,b:b}],res=solve(T,neg(c),neg(d),r);
+ var st=['右辺を左へ移して |'+lin(a,b)+'|'+(z(c)&&z(d)?'':(' −('+lin(c,d)+')'))+' '+RS[r]+' 0 として場合分けします。'].concat(caseSteps(T,res,r));
+ out(2,t,res,st,res.bp)}
+function three(){var a=pf($('a3').value),b=pf($('b3').value),c=pf($('c3').value),d=pf($('d3').value),e=pf($('e3').value),p=$('p3').value,r=$('r3').value;
+ if(!a||!b||!c||!d||!e)return clr(3,'a〜e を数で入れてください');if(z(a)||z(c))return clr(3,'a と c は 0 以外にしてください');
+ var t='|'+lin(a,b)+'| '+(p==='1'?'＋':'−')+' |'+lin(c,d)+'| '+RS[r]+' '+fs(e),T=[{k:K(1),a:a,b:b},{k:K(Number(p)),a:c,b:d}],res=solve(T,K(0),neg(e),r);
+ var st=['右辺の '+fs(e)+' を左へ移して、'+(p==='1'?'＋':'−')+' の形のまま場合分けします。'].concat(caseSteps(T,res,r));
+ out(3,t,res,st,res.bp)}
+var G={1:['a1','b1','r1','c1'],2:['a2','b2','r2','c2','d2'],3:['a3','b3','p3','c3','d3','r3','e3']},FN={1:one,2:two,3:three};
+var qs=new URLSearchParams(location.search);
+Object.keys(G).forEach(function(k){G[k].forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',FN[k]);$(i).addEventListener('change',FN[k])});
+ $('cb'+k).onclick=function(){var u=new URL(location.href.split('?')[0]);G[k].forEach(function(i){u.searchParams.set(i,$(i).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'}});
+gt=true;one();two();three();gt=false;
+})();
+</script>
+</body>
+</html>
