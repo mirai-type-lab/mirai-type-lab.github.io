@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日暦算・周期算・消去算の計算｜曜日・○番目・2つの値段を途中式つきで</title>
+<meta name="description" content="日暦算（○月○日は何曜日・N日後の日付と曜日・期間の日数）、周期算（くり返しの並びのk番目・k番目までの個数と和）、消去算（2つの値段を係数をそろえて消す）を途中式つきで。中学受験の文章題にそのまま使えます。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/nichireki/">
+<meta property="og:title" content="日暦算・周期算・消去算の計算（途中式つき）">
+<meta property="og:description" content="何曜日・N日後・○番目・2つの値段を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/nichireki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"日暦算・周期算・消去算の計算","url":"https://mirai-type-lab.github.io/nichireki/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"N日後の曜日の出し方は？","acceptedAnswer":{"@type":"Answer","text":"曜日は7日ごとにくり返すので、N÷7のあまりの分だけ曜日を進めます。あまり0なら同じ曜日です。"}},{"@type":"Question","name":"期間の日数で「両はしを入れる」とは？","acceptedAnswer":{"@type":"Answer","text":"5月3日から5月10日までは、引き算すると7日（何日後）ですが、3日と10日の両方を数えると8日間です。問題文の「〜から〜まで何日間」は両はしを入れることが多いです。"}},{"@type":"Question","name":"周期算のk番目は？","acceptedAnswer":{"@type":"Answer","text":"くり返しの長さをmとすると、k÷mのあまりrの位置と同じです（あまり0なら最後の位置）。"}},{"@type":"Question","name":"消去算のやり方は？","acceptedAnswer":{"@type":"Answer","text":"2つの式の片方の個数（係数）を最小公倍数にそろえ、引き算してその品物を消します。残った式から1つの値段を出し、元の式にもどしてもう1つを出します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>日暦算・周期算・消去算の計算</h1>
+<p class="sub">何曜日・N日後・○番目・2つの値段を途中式つきで（中学受験の文章題）</p>
+<h2>1. 日暦算（何曜日・N日後・期間の日数）</h2>
+<div class="card">
+<div class="g"><span>もとの日<small>年・月・日</small></span><div style="display:flex;gap:4px"><input id="y1" value="2027" inputmode="numeric"><input id="m1" value="4" inputmode="numeric"><input id="d1" value="1" inputmode="numeric"></div></div>
+<div class="g" style="margin-top:8px"><span>何日後（前なら −）</span><input id="n1" value="100" inputmode="numeric"></div>
+<div class="big"><small>N日後</small><b id="o1">-</b></div>
+<div class="steps" id="x1"></div>
+<div class="g" style="margin-top:12px"><span>終わりの日<small>年・月・日（期間の日数）</small></span><div style="display:flex;gap:4px"><input id="y2" value="2027" inputmode="numeric"><input id="m2" value="7" inputmode="numeric"><input id="d2" value="20" inputmode="numeric"></div></div>
+<div class="steps" id="x1b"></div>
+</div>
+<h2>2. 周期算（くり返しの並び）</h2>
+<div class="card">
+<div class="g"><span>くり返す1まとまり<small>「,」で区切る（例 ○,○,●,△ や 1,3,5）</small></span><input id="p" value="○,○,●,△"></div>
+<div class="g" style="margin-top:8px"><span>何番目</span><input id="k" value="50" inputmode="numeric"></div>
+<div class="big"><small>k番目</small><b id="o2">-</b></div>
+<div class="steps" id="x2"></div>
+</div>
+<h2>3. 消去算（2つの値段）</h2>
+<div class="card">
+<div class="g"><span>式1：A を a個 と B を b個 で c円</span><div style="display:flex;gap:4px"><input id="a1" value="3" inputmode="numeric"><input id="b1" value="2" inputmode="numeric"><input id="c1" value="740" inputmode="numeric"></div></div>
+<div class="g" style="margin-top:8px"><span>式2：A を a個 と B を b個 で c円</span><div style="display:flex;gap:4px"><input id="a2" value="5" inputmode="numeric"><input id="b2" value="4" inputmode="numeric"><input id="c2" value="1300" inputmode="numeric"></div></div>
+<div class="res"><div>A 1個<b id="rA">-</b></div><div>B 1個<b id="rB">-</b></div></div>
+<div class="steps" id="x3"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>N日後の曜日の出し方は？</dt><dd>曜日は7日ごとにくり返すので、N÷7のあまりの分だけ曜日を進めます。あまり0なら同じ曜日です。</dd><dt>期間の日数で「両はしを入れる」とは？</dt><dd>5月3日から5月10日までは、引き算すると7日（何日後）ですが、3日と10日の両方を数えると8日間です。問題文の「〜から〜まで何日間」は両はしを入れることが多いです。</dd><dt>周期算のk番目は？</dt><dd>くり返しの長さをmとすると、k÷mのあまりrの位置と同じです（あまり0なら最後の位置）。</dd><dt>消去算のやり方は？</dt><dd>2つの式の片方の個数（係数）を最小公倍数にそろえ、引き算してその品物を消します。残った式から1つの値段を出し、元の式にもどしてもう1つを出します。</dd></dl>
+<p class="note">計算はこのページの中だけで行います。うるう年（4で割り切れる年、ただし100で割り切れる年は400で割り切れる時だけ）も入れて数えます。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/tsurukame/?utm_source=nichireki&amp;utm_medium=site&amp;utm_campaign=tsurukame">つるかめ算・和差算・年齢算</a><a href="https://mirai-type-lab.github.io/baisu/?utm_source=nichireki&amp;utm_medium=site&amp;utm_campaign=baisu">分配算・倍数算・平均算</a><a href="https://mirai-type-lab.github.io/shigoto/?utm_source=nichireki&amp;utm_medium=site&amp;utm_campaign=shigoto">仕事算・ニュートン算・植木算</a><a href="https://mirai-type-lab.github.io/soneki/?utm_source=nichireki&amp;utm_medium=site&amp;utm_campaign=soneki">損益算</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=nichireki&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return c==='－'?'-':c==='，'?',':String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function int(s){s=z2h(s).replace(/,/g,'').trim();return /^-?[0-9]+$/.test(s)?parseInt(s,10):NaN}
+var W='日月火水木金土';
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','nichireki_calc')}catch(e){}}}
+function mk(y,m,d){if(!(y>=1&&y<=9999&&m>=1&&m<=12&&d>=1))return null;var t=new Date(Date.UTC(2000,m-1,d));t.setUTCFullYear(y);if(t.getUTCMonth()!==m-1)return null;return t}
+function ds(t){return t.getUTCFullYear()+'年'+(t.getUTCMonth()+1)+'月'+t.getUTCDate()+'日（'+W[t.getUTCDay()]+'）'}
+function one(){var t=mk(int($('y1').value),int($('m1').value),int($('d1').value)),n=int($('n1').value);
+ if(!t){$('o1').textContent='-';$('x1').textContent='日付を確かめてください。';$('x1b').textContent='';return}
+ var w=t.getUTCDay(),h='もとの日：'+ds(t);
+ if(!isNaN(n)){var u=new Date(t.getTime()+n*864e5),r=((n%7)+7)%7;
+  $('o1').textContent=ds(u);
+  h+='<br>'+n+'÷7＝'+Math.trunc(n/7)+'あまり'+(n%7)+(n<0?'（前へ戻るので、進める数にすると '+r+'）':'')+'<br>曜日は'+W[w]+'から'+r+'つ進んで '+W[(w+r)%7]+'曜日';}
+ else $('o1').textContent='-';
+ $('x1').innerHTML=h;
+ var e=mk(int($('y2').value),int($('m2').value),int($('d2').value));
+ if(!e){$('x1b').textContent='終わりの日を確かめてください。';ev();return}
+ var g=Math.round((e-t)/864e5),a=Math.abs(g),hh=ds(t)+' → '+ds(e)+'<br>';
+ if(t.getUTCFullYear()===e.getUTCFullYear()&&g>=0){var s=[],mm=t.getUTCMonth(),em=e.getUTCMonth(),y=t.getUTCFullYear();
+  if(mm===em)s.push(e.getUTCDate()+'−'+t.getUTCDate());else{var ld=new Date(Date.UTC(y,mm+1,0)).getUTCDate();s.push('('+ld+'−'+t.getUTCDate()+')');for(var i=mm+1;i<em;i++)s.push(new Date(Date.UTC(y,i+1,0)).getUTCDate());s.push(e.getUTCDate())}
+  hh+='何日後：'+s.join('＋')+'＝'+g+'日<br>'}else hh+='何日'+(g<0?'前':'後')+'：'+a+'日<br>';
+ hh+='両はしを入れると '+(a+1)+'日間、両はしを入れないと '+Math.max(a-1,0)+'日間<br>'+a+'÷7＝'+Math.floor(a/7)+'あまり'+(a%7)+' なので、'+W[w]+'曜日から'+(g<0?'戻って':'進んで')+' '+W[e.getUTCDay()]+'曜日';
+ $('x1b').innerHTML=hh;ev()}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function two(){var P=z2h($('p').value).split(/[,、]/).map(function(s){return s.trim()}).filter(function(s){return s!==''}),k=int($('k').value);
+ if(!P.length||!(k>=1&&k<=1e9)){$('o2').textContent='-';$('x2').textContent='';return}
+ var m=P.length,q=Math.floor(k/m),r=k%m,pos=r===0?m:r;
+ $('o2').textContent=P[pos-1];
+ var h='1まとまり＝'+m+'個（'+esc(P.join(', '))+'）<br>'+k+'÷'+m+'＝'+q+'あまり'+r+(r===0?' → ちょうど'+q+'まとまり目の最後':' → '+(q+1)+'まとまり目の'+r+'番目')+'<br>';
+ var C={},O=[];P.forEach(function(s,i){if(!(s in C)){C[s]=[0,0];O.push(s)}C[s][0]++;if(i<r)C[s][1]++});
+ h+=k+'番目までの個数：'+O.map(function(s){return esc(s)+' '+C[s][0]+'×'+q+(C[s][1]?'＋'+C[s][1]:'')+'＝'+(C[s][0]*q+C[s][1])+'個'}).join('、');
+ if(P.every(function(s){return /^-?[0-9.]+$/.test(s)})){var N=P.map(Number),S=N.reduce(function(a,b){return a+b},0),R=N.slice(0,r).reduce(function(a,b){return a+b},0),T=S*q+R;
+  h+='<br>'+k+'番目までの和：1まとまりの和 '+(+S.toFixed(6))+'×'+q+(r?'＋'+N.slice(0,r).join('＋'):'')+'＝'+(+T.toFixed(6))}
+ $('x2').innerHTML=h;ev()}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a}
+function fr(n,d){if(d<0){n=-n;d=-d}var g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n):(n<0?'−':'')+Math.abs(n)+'/'+d}
+function three(){var a1=int($('a1').value),b1=int($('b1').value),c1=int($('c1').value),a2=int($('a2').value),b2=int($('b2').value),c2=int($('c2').value);
+ $('rA').textContent='-';$('rB').textContent='-';
+ if([a1,b1,c1,a2,b2,c2].some(isNaN)){$('x3').textContent='';return}
+ var D=a1*b2-a2*b1;
+ if(D===0){$('x3').innerHTML='<span class="warn">2つの式の個数の比が同じなので、Aを消すとBも一緒に消えてしまい、1つに決まりません（または答えがありません）。</span>';return}
+ var L=b1&&b2?b1*b2/gcd(b1,b2):0,h;
+ if(L){var k1=L/b1,k2=L/b2,A1=a1*k1,C1=c1*k1,A2=a2*k2,C2=c2*k2;
+  h='Bの個数を '+L+'個にそろえる：<br>式1×'+k1+'：A '+A1+'個＋B '+L+'個＝'+C1+'円<br>式2×'+k2+'：A '+A2+'個＋B '+L+'個＝'+C2+'円<br>引くと A '+Math.abs(A1-A2)+'個＝'+Math.abs(C1-C2)+'円'+((A1-A2)*(C1-C2)<0?'（向きが逆）':'')+'<br>';
+ }else h='片方の式にBが無いので、その式からAを出す：<br>';
+ var An=c1*b2-c2*b1,Bn=a1*c2-a2*c1;
+ var Av=fr(An,D),Bv=fr(Bn,D);
+ h+='A 1個＝'+Av+'円<br>';
+ h+=(b1?'式1にもどす：'+b1+'×B＝'+c1+'−'+a1+'×'+Av+' → B 1個＝'+Bv+'円':'式2にもどす：'+b2+'×B＝'+c2+'−'+a2+'×'+Av+' → B 1個＝'+Bv+'円');
+ h+='<br>確かめ：'+a2+'×'+Av+'＋'+b2+'×'+Bv+'＝'+fr(a2*An+b2*Bn,D)+'円';
+ if(An/D<0||Bn/D<0)h+='<br><span class="warn">値段がマイナスになりました。数を確かめてください。</span>';
+ $('rA').textContent=Av+'円';$('rB').textContent=Bv+'円';$('x3').innerHTML=h;ev()}
+var K=['y1','m1','d1','n1','y2','m2','d2','p','k','a1','b1','c1','a2','b2','c2'];
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v})}catch(e){}
+function all(){one();two();three()}
+K.forEach(function(k){$(k).addEventListener('input',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s).then(function(){$('cp').textContent='コピーしました'},function(){prompt('URL',s)})}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
