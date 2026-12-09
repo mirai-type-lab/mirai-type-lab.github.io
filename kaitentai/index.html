@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回転体の体積の計算｜π∫y²dx・2曲線の間・球・バウムクーヘン積分を分数とπのまま途中式つきで</title>
+<meta name="description" content="回転体の体積 V＝π∫{f(x)}²dx を分数とπのまま途中式つきで計算。2つの曲線の間（くりぬいた形）、y²＝r²−x² の球・楕円体、y軸のまわり（バウムクーヘン積分 2π∫x·f(x)dx）、断面積 S(x) からの体積も。a・b を空にすると交点を自動で求めます。高校数学IIIの確かめに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kaitentai/">
+<meta property="og:title" content="回転体の体積の計算（途中式つき）">
+<meta property="og:description" content="π∫y²dx・2曲線の間・球・バウムクーヘン積分・断面積から、分数とπのまま。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kaitentai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"回転体の体積の計算","url":"https://mirai-type-lab.github.io/kaitentai/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"回転体の体積の公式は？","acceptedAnswer":{"@type":"Answer","text":"y＝f(x) と x軸、x＝a、x＝b で囲まれた部分を x軸のまわりに回転させた体積は V＝π∫[a→b]{f(x)}²dx です。"}},{"@type":"Question","name":"2つの曲線の間を回転させた体積は？","acceptedAnswer":{"@type":"Answer","text":"0≦g(x)≦f(x) のとき V＝π∫[a→b]({f(x)}²−{g(x)}²)dx です。π∫(f−g)²dx ではありません。"}},{"@type":"Question","name":"バウムクーヘン積分とは？","acceptedAnswer":{"@type":"Answer","text":"y軸のまわりに回転させるとき、V＝2π∫[a→b]x·f(x)dx（0≦a）で求める方法です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0;overflow-wrap:anywhere}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>回転体の体積の計算</h1>
+<p class="sub">x軸のまわり π∫y²dx・2曲線の間・球や楕円体・y軸のまわり（バウムクーヘン）・断面積から、分数とπのまま途中式つきで</p>
+<div class="card">
+<div class="g">
+<span>求めたいもの</span><select id="s"><option value="x1" selected>y＝f(x) と x軸の間を x軸のまわりに回転</option><option value="x2">2つの曲線の間を x軸のまわりに回転</option><option value="sq">y²＝(式) の形（球・楕円体）を x軸のまわりに回転</option><option value="y1">y軸のまわりに回転（バウムクーヘン 2π∫x·y dx）</option><option value="dn">断面積 S(x) がわかる立体 → ∫S(x)dx</option></select>
+<span id="l1">f(x)</span><input id="f" value="x^2-2x">
+<span id="l2">g(x)</span><input id="g" value="">
+<span id="l3">a（左のはし）</span><input id="a" value="" inputmode="text" placeholder="空なら交点">
+<span id="l4">b（右のはし）</span><input id="b" value="" inputmode="text" placeholder="空なら交点">
+</div>
+<div class="res" id="r"></div>
+<div class="steps" id="st"></div>
+<p class="note" id="nt"></p>
+<button class="c" id="cb">この条件のURLをコピー</button>
+</div>
+<p class="note">式は x の多項式で入れます（4次まで目安・3乗の展開も可）。例：x^2-2x、x²−2x、(x-1)(x-3)、1/2x^2+1、-(x-2)^2+4、3/4x。a・b を空にすると、f(x)＝0（2曲線なら f(x)＝g(x)）の分数で表せる解のうち、いちばん小さい解と大きい解を使います。</p>
+<h2>公式のまとめ</h2>
+<div class="card scroll"><table class="h"><tr><th>回し方</th><th>体積</th></tr>
+<tr><td>y＝f(x)、a≦x≦b を x軸のまわり</td><td>V＝π∫<sub>a</sub><sup>b</sup>{f(x)}²dx</td></tr>
+<tr><td>0≦g(x)≦f(x) の間を x軸のまわり</td><td>V＝π∫<sub>a</sub><sup>b</sup>[{f(x)}²−{g(x)}²]dx（くりぬいた形）</td></tr>
+<tr><td>球（半径 r）</td><td>y²＝r²−x² → V＝π∫<sub>−r</sub><sup>r</sup>(r²−x²)dx＝4/3πr³</td></tr>
+<tr><td>円錐（半径 r・高さ h）</td><td>y＝(r/h)x → V＝π∫<sub>0</sub><sup>h</sup>(r/h)²x²dx＝1/3πr²h</td></tr>
+<tr><td>y軸のまわり（0≦a）</td><td>V＝2π∫<sub>a</sub><sup>b</sup>x{f(x)−g(x)}dx（バウムクーヘン積分）</td></tr>
+<tr><td>断面積 S(x)</td><td>V＝∫<sub>a</sub><sup>b</sup>S(x)dx</td></tr></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>回転体の体積の公式は？</dt><dd>y＝f(x) と x軸、x＝a、x＝b で囲まれた部分を x軸のまわりに1回転させると、断面は半径 |f(x)| の円なので、V＝π∫<sub>a</sub><sup>b</sup>{f(x)}²dx です。例：y＝x²−2x と x軸で囲まれた部分（0≦x≦2）なら V＝π∫<sub>0</sub><sup>2</sup>(x⁴−4x³＋4x²)dx＝16/15π。</dd>
+<dt>2つの曲線の間を回すときは？</dt><dd>0≦g(x)≦f(x) なら、外側の円から内側の円をくりぬいた形なので V＝π∫(f²−g²)dx です。π∫(f−g)²dx ではないので注意。例：y＝x と y＝x² の間（0≦x≦1）は π∫(x²−x⁴)dx＝2/15π。</dd>
+<dt>x軸をまたぐ図形を回すと？</dt><dd>x軸より上の部分と下の部分を回すと重なるので、x軸で折り返して外側になる方だけを考えます。このページの「2つの曲線の間」では、x軸をまたぐ場合は知らせるので、分けて計算してください。</dd>
+<dt>バウムクーヘン積分とは？</dt><dd>y軸のまわりに回すとき、半径 x・高さ f(x)・厚さ dx の筒を足し合わせる考え方で V＝2π∫x·f(x)dx です。例：y＝2x−x² と x軸の間（0≦x≦2）を y軸のまわりに回すと 2π∫<sub>0</sub><sup>2</sup>(2x²−x³)dx＝8/3π。記述式の答案では、使ってよいか先生に確かめてください。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/bibun/?utm_source=kaitentai&amp;utm_medium=site&amp;utm_campaign=bibun">微分・積分の計算</a><a href="https://mirai-type-lab.github.io/rittai/?utm_source=kaitentai&amp;utm_medium=site&amp;utm_campaign=rittai">立体の体積・表面積</a><a href="https://mirai-type-lab.github.io/bubun/?utm_source=kaitentai&amp;utm_medium=site&amp;utm_campaign=bubun">部分分数分解</a><a href="https://mirai-type-lab.github.io/kyokugen/?utm_source=kaitentai&amp;utm_medium=site&amp;utm_campaign=kyokugen">極限の計算</a><a href="https://mirai-type-lab.github.io/nijikansu/?utm_source=kaitentai&amp;utm_medium=site&amp;utm_campaign=nijikansu">2次関数</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kaitentai_calc')}catch(e){}}}
+/* ---- 有理数（BigInt） ---- */
+function ba(x){return x<0n?-x:x}
+function gcd(a,b){a=ba(a);b=ba(b);while(b){var t=a%b;a=b;b=t}return a}
+function R(a,b){if(b===0n)throw 'z';if(b<0n){a=-a;b=-b}var g=gcd(a,b);if(g===0n)g=1n;return [a/g,b/g]}
+function ad(x,y){return R(x[0]*y[1]+y[0]*x[1],x[1]*y[1])}
+function sb(x,y){return R(x[0]*y[1]-y[0]*x[1],x[1]*y[1])}
+function mu(x,y){return R(x[0]*y[0],x[1]*y[1])}
+function dv(x,y){return R(x[0]*y[1],x[1]*y[0])}
+var Z=[0n,1n],ONE=[1n,1n];
+function Q(n){return [BigInt(n),1n]}
+function fv(x){return Number(x[0])/Number(x[1])}
+function fp(x){return x[1]===1n?String(x[0]):x[0]+'/'+x[1]}
+function M(s){return String(s).replace(/-/g,'−')}
+function ap(n){return String(Math.round(n*1e6)/1e6)}
+/* ---- 多項式（係数の配列、[0]が定数項） ---- */
+function pn(p){p=p.slice();while(p.length>1&&p[p.length-1][0]===0n)p.pop();return p}
+function padd(p,q){var r=[];for(var i=0;i<Math.max(p.length,q.length);i++)r.push(ad(p[i]||Z,q[i]||Z));return pn(r)}
+function pneg(p){return p.map(function(c){return [-c[0],c[1]]})}
+function pmul(p,q){var r=[];for(var i=0;i<p.length+q.length-1;i++)r.push(Z);for(i=0;i<p.length;i++)for(var j=0;j<q.length;j++)r[i+j]=ad(r[i+j],mu(p[i],q[j]));return pn(r)}
+function pint(p){var r=[Z];for(var i=0;i<p.length;i++)r.push(dv(p[i],Q(i+1)));return pn(r)}
+function pev(p,x){var s=Z;for(var i=p.length-1;i>=0;i--)s=ad(mu(s,x),p[i]);return s}
+function pfl(p,x){var s=0;for(var i=p.length-1;i>=0;i--)s=s*x+fv(p[i]);return s}
+function pstr(p){var t=[];for(var i=p.length-1;i>=0;i--){var c=p[i];if(c[0]===0n)continue;var neg=c[0]<0n,a=[ba(c[0]),c[1]],cs=fp(a);
+ var SU=['','','²','³','⁴','⁵','⁶','⁷','⁸','⁹'],xs=i===0?'':(i===1?'x':(i<10?'x'+SU[i]:'x^'+i));
+ if(i>0&&cs==='1')cs='';t.push((t.length?(neg?' − ':' ＋ '):(neg?'−':''))+cs+xs)}return t.length?t.join(''):'0'}
+/* ---- 式を読む ---- */
+function norm(s){return String(s).replace(/[０-９．／（）＾＊]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[ｘＸX]/g,'x').replace(/[−ー－‐]/g,'-').replace(/＋/g,'+').replace(/×/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/\s/g,'')}
+function parse(src){var s=norm(src),i=0;if(!s)throw '式が空です';
+ function num(){var m=s.slice(i).match(/^\d{1,9}(\.\d{1,6})?/);if(!m)return null;i+=m[0].length;var d=(m[1]||'').slice(1);return [R(BigInt(m[0].replace('.','')),10n**BigInt(d.length))]}
+ function base(){var c=s[i];if(c==='('){i++;var e=expr();if(s[i]!==')')throw '（ ）の数が合いません';i++;return e}
+  if(c==='x'){i++;return [Z,ONE]}var n=num();if(n)return n;throw '「'+(c||'終わり')+'」が読めません'}
+ function fac(){var b=base();if(s[i]==='^'){i++;var m=s.slice(i).match(/^\d/);if(!m)throw '^ のあとは 0〜8 の整数で';i++;var k=Number(m[0]);if(k>8)throw '累乗は 8 までにしてください';var r=[ONE];for(var j=0;j<k;j++)r=pmul(r,b);return r}return b}
+ function un(){if(s[i]==='-'){i++;return pneg(un())}if(s[i]==='+'){i++;return un()}return fac()}
+ function term(){var r=un();for(;;){var c=s[i];if(c==='*'){i++;r=pmul(r,un())}else if(c==='/'){i++;var d=fac();if(d.length!==1||d[0][0]===0n)throw '割るのは 0 以外の数だけにしてください';r=pmul(r,[dv(ONE,d[0])])}else if(c==='('||c==='x'||(c&&/\d/.test(c))){r=pmul(r,fac())}else break}return r}
+ function expr(){var r=term();while(s[i]==='+'||s[i]==='-'){var o=s[i++];var t=term();r=o==='+'?padd(r,t):padd(r,pneg(t))}return r}
+ var e=pn(expr());if(i<s.length)throw '「'+s[i]+'」が読めません';if(e.length>9)throw '8次までにしてください';return e}
+function pnum(src){var s=norm(src);if(!s)return null;var p=parse(s);if(p.length>1)throw 'a・b は数で入れてください';return p[0]}
+/* ---- 分数の解をさがす ---- */
+function divs(n){n=ba(n);var r=[];if(n>10n**12n)return null;var k=Number(n);for(var d=1;d*d<=k;d++)if(k%d===0){r.push(BigInt(d));if(d*d!==k)r.push(BigInt(k/d))}return r}
+function roots(p){p=pn(p);if(p.length<2)return null;var L=1n;p.forEach(function(c){L=L*c[1]/gcd(L,c[1])});var q=p.map(function(c){return c[0]*(L/c[1])});
+ var out=[];while(q.length>1&&q[0]===0n){q.shift();if(!out.some(function(r){return r[0]===0n}))out.push(Z)}
+ if(q.length>1){var A=divs(q[0]),B=divs(q[q.length-1]);if(A&&B&&A.length*B.length<20000){var pp=q.map(function(c){return [c,1n]});
+  A.forEach(function(a){B.forEach(function(b){[R(a,b),R(-a,b)].forEach(function(x){if(pev(pp,x)[0]===0n&&!out.some(function(r){return r[0]===x[0]&&r[1]===x[1]}))out.push(x)})})})}}
+ out.sort(function(x,y){return fv(x)-fv(y)});return out}
+function cmp(x,y){var d=sb(x,y)[0];return d<0n?-1:d>0n?1:0}
+function sample(fn,a,b){var A=fv(a),B=fv(b),mn=Infinity,mx=-Infinity;for(var k=0;k<=400;k++){var x=A+(B-A)*k/400,y=fn(x);if(y<mn)mn=y;if(y>mx)mx=y}return [mn,mx]}
+var EPS=1e-9;
+function err(m){$('r').innerHTML='';$('st').innerHTML='<span style="color:#c92a2a">'+m+'</span>'}
+function RS(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+M(x[1])+'</b></div>'}).join('')}
+function piStr(x){if(x[0]===0n)return '0';var n=x[0],d=x[1],h=(n===1n?'':(n===-1n?'−':fp([n,1n])))+'π';return d===1n?h:(n===1n?'π/'+d:fp(x)+'π')}
+var CFG={x1:{l:['f(x)',null,'a（左のはし）','b（右のはし）'],d:['x^2-2x','','',''],n:'f(x) が x軸より下にあっても、回すと同じ形になるので π∫f² でそのまま求められます。円錐は f(x)＝(r/h)x、0〜h。'},
+ x2:{l:['外側 f(x)','内側 g(x)','a（左のはし）','b（右のはし）'],d:['x','x^2','',''],n:'f と g はどちらが外側でも構いません（大きい方を外側として計算）。x軸をまたぐときは知らせます。g(x)＝0 なら1つ目と同じです。'},
+ sq:{l:['y² ＝','—','a（左のはし）','b（右のはし）'],d:['9-x^2','','',''],n:'球（半径 r）は y²＝r²−x²、楕円 x²/a²＋y²/b²＝1 は y²＝b²−(b²/a²)x²。式が 0 以上の範囲で計算します。'},
+ y1:{l:['上 f(x)','下 g(x)（空なら0）','a（左のはし・0以上）','b（右のはし）'],d:['2x-x^2','','',''],n:'y軸より右側（0≦a）の図形を y軸のまわりに回します。g を空にすると x軸（g(x)＝0）です。'},
+ dn:{l:['断面積 S(x)','—','a（下のはし）','b（上のはし）'],d:['x^2','','0','3'],n:'断面が正方形なら S＝(1辺)²、正三角形なら √3/4×(1辺)²（√3 は外に出して入れてください）。π を含むときは π を外に出した式を入れ、答えに π をかけてください。'}};
+var F=['f','g','a','b'];
+function lab(){var c=CFG[$('s').value];for(var i=0;i<4;i++){var on=c.l[i]!=='—'&&c.l[i]!==null;$('l'+(i+1)).classList.toggle('hide',!on);$(F[i]).classList.toggle('hide',!on);if(on)$('l'+(i+1)).textContent=c.l[i]}$('nt').textContent=c.n}
+function calc(){var s=$('s').value,st=[],res=[];
+ try{
+  var f=parse($('f').value),g=null;
+  if(s==='x2'||s==='y1'){var gs=$('g').value.trim();g=gs?parse(gs):[Z];if(s==='x2'&&!gs)return err('g(x) を入れてください（x軸なら 0）')}
+  var a=pnum($('a').value),b=pnum($('b').value);
+  if((a===null)!==(b===null))return err('a と b は両方入れるか、両方空にしてください');
+  var dif=g?padd(f,pneg(g)):f;
+  if(a===null){if(s==='dn')return err('a と b を入れてください');
+   var rt=roots(dif);
+   if(!rt||rt.length<2)return err((g?'f(x)＝g(x)':(s==='sq'?'y²＝0':'f(x)＝0'))+' の分数で表せる解が2つ見つかりません。a・b を入れてください');
+   a=rt[0];b=rt[rt.length-1];st.push(M((g?'f(x)＝g(x)':(s==='sq'?'(式)＝0':'f(x)＝0'))+' を解くと x＝'+rt.map(fp).join('、')+' → '+fp(a)+'≦x≦'+fp(b)))}
+  if(cmp(a,b)>=0)return err('a は b より小さくしてください');
+  var V,ig,F2,pre,useP=true,k=ONE;
+  if(s==='x1'){ig=pmul(f,f);pre='V＝π∫'+fp(a)+'→'+fp(b)+' {f(x)}² dx';st.push(M('{f(x)}²＝('+pstr(f)+')²＝'+pstr(ig)))}
+  else if(s==='x2'){var fg=sample(function(x){return pfl(f,x)*pfl(g,x)},a,b);
+   if(fg[0]<-EPS)return err('2つの曲線が x軸をはさんでいます（f と g の符号がちがう所があります）。x軸より上と下に分けて、外側になる方を回してください');
+   ig=padd(pmul(f,f),pneg(pmul(g,g)));var sg=sample(function(x){return pfl(ig,x)},a,b);
+   if(sg[0]<-EPS&&sg[1]>EPS)return err('範囲の中で外側と内側が入れかわります（f²−g² の符号が変わる）。交点で区切って a・b を入れてください');
+   if(sg[1]<=EPS){ig=pneg(ig);st.push('g の方が外側なので入れかえて計算します')}
+   pre='V＝π∫'+fp(a)+'→'+fp(b)+' [(外側)²−(内側)²] dx';st.push(M('(外側)²−(内側)²＝'+pstr(ig)))}
+  else if(s==='sq'){var sq=sample(function(x){return pfl(f,x)},a,b);if(sq[0]<-EPS)return err('y² の式が範囲の中で負になります。式が 0 以上の範囲で a・b を入れてください');
+   ig=f;pre='V＝π∫'+fp(a)+'→'+fp(b)+' y² dx';st.push(M('y²＝'+pstr(ig)))}
+  else if(s==='y1'){if(a[0]<0n)return err('y軸の右側（a≧0）にしてください。左側は x を −x にした式で入れてください');
+   var h=dif,sh=sample(function(x){return pfl(h,x)},a,b);
+   if(sh[0]<-EPS&&sh[1]>EPS)return err('範囲の中で上と下が入れかわります。交点で区切って a・b を入れてください');
+   if(sh[1]<=EPS){h=pneg(h);st.push('g の方が上なので入れかえて計算します')}
+   ig=pmul([Z,ONE],h);k=Q(2);pre='V＝2π∫'+fp(a)+'→'+fp(b)+' x{f(x)−g(x)} dx';st.push(M('x{f(x)−g(x)}＝x('+pstr(h)+')＝'+pstr(ig)))}
+  else{var sd=sample(function(x){return pfl(f,x)},a,b);if(sd[0]<-EPS)return err('断面積が負になる所があります。式と範囲を確かめてください');
+   ig=f;useP=false;pre='V＝∫'+fp(a)+'→'+fp(b)+' S(x) dx'}
+  st.unshift(M(pre));
+  F2=pint(ig);var Fb=pev(F2,b),Fa=pev(F2,a),I=sb(Fb,Fa);
+  st.push(M('不定積分 '+pstr(F2)));
+  st.push(M('[ ]'+fp(a)+'→'+fp(b)+'＝('+fp(Fb)+')−('+fp(Fa)+')＝'+fp(I)));
+  V=mu(k,I);
+  if(useP){st.push(M('V＝'+(s==='y1'?'2π×'+fp(I)+'＝':'')+piStr(V)));res.push(['体積 V',piStr(V)],['小数で',ap(fv(V)*Math.PI)])}
+  else{st.push(M('V＝'+fp(V)));res.push(['体積 V',fp(V)],['小数で',ap(fv(V))])}
+  $('r').innerHTML=RS(res);$('st').innerHTML=st.join('<br>');ev()
+ }catch(e){return err(typeof e==='string'?(e==='z'?'0 で割っています':e):'式が読めません')}}
+var qs=new URLSearchParams(location.search);
+if(qs.has('s')&&CFG[qs.get('s')]){$('s').value=qs.get('s');var d0=CFG[$('s').value].d;F.forEach(function(id,i){$(id).value=d0[i]})}
+lab();
+F.forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',calc)});
+$('s').addEventListener('change',function(){var d=CFG[$('s').value].d;lab();F.forEach(function(id,i){$(id).value=d[i]});calc()});
+$('cb').onclick=function(){var u=new URL(location.href.split('?')[0]);u.searchParams.set('s',$('s').value);F.forEach(function(id){if(!$(id).classList.contains('hide')&&$(id).value)u.searchParams.set(id,$(id).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'};
+gt=true;calc();gt=false;
+})();
+</script>
+</body>
+</html>
