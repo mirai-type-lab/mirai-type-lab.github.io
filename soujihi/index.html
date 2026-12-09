@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相似比・面積比・体積比と線分の比の計算｜平行線・角の二等分線・チェバ・メネラウス（分数のまま途中式つき）</title>
+<meta name="description" content="相似比から面積比・体積比を、平行線と線分の比、角の二等分線の定理、チェバの定理・メネラウスの定理で残りの比を、分数のまま途中式つきで求めます。中学・高校数学の図形の確かめに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/soujihi/">
+<meta property="og:title" content="相似比・面積比・体積比と線分の比の計算（途中式つき）">
+<meta property="og:description" content="相似比 2:3 なら面積比 4:9、体積比 8:27。平行線と線分の比・角の二等分線・チェバ・メネラウスも分数のまま途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/soujihi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"相似比・面積比・体積比と線分の比の計算","url":"https://mirai-type-lab.github.io/soujihi/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"相似比と面積比・体積比の関係は？","acceptedAnswer":{"@type":"Answer","text":"相似比が a:b なら、面積比は a²:b²、体積比は a³:b³ です。相似比 2:3 なら面積比 4:9、体積比 8:27 になります。"}},{"@type":"Question","name":"角の二等分線の定理とは？","acceptedAnswer":{"@type":"Answer","text":"三角形ABCで角Aの二等分線が辺BCと交わる点をDとすると、BD:DC＝AB:AC になります。"}},{"@type":"Question","name":"チェバの定理とメネラウスの定理の式は？","acceptedAnswer":{"@type":"Answer","text":"どちらも (AF/FB)×(BD/DC)×(CE/EA)＝1 の形です。チェバは3本の線が1点で交わるとき、メネラウスは1本の直線が3辺（またはその延長）と交わるときに使います。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0;overflow-wrap:anywhere}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fig{width:100%;max-width:320px;display:block;margin:8px auto 0;height:auto;background:#fff;border-radius:8px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>相似比・面積比・体積比と線分の比</h1>
+<p class="sub">相似比→面積比・体積比、平行線と線分の比、角の二等分線、チェバ・メネラウスを分数のまま途中式つきで</p>
+<div class="card">
+<div class="g">
+<span>求めたいもの</span><select id="s"><option value="sou" selected>相似比→面積比・体積比</option><option value="hei">平行線と線分の比（DE∥BC）</option><option value="ni">角の二等分線の定理</option><option value="ce">チェバの定理</option><option value="me">メネラウスの定理</option></select>
+<span id="lx">相似比 a（小さい方）</span><input id="x" value="2" inputmode="decimal">
+<span id="ly">相似比 b（大きい方）</span><input id="y" value="3" inputmode="decimal">
+<span id="lz">小さい方の量（なくても可）</span><input id="z" value="20" inputmode="decimal">
+<span id="lm">その量は</span><select id="m"><option value="2" selected>面積</option><option value="3">体積</option><option value="1">長さ・周の長さ</option></select>
+</div>
+<svg class="fig" id="fig" viewBox="0 0 320 200" aria-hidden="true"></svg>
+<div class="res" id="r"></div>
+<div class="steps" id="st"></div>
+<p class="note">比はいちばん簡単な整数の比に、長さは分数のまま（割り切れないときは小数も）出します。小数の比（1.5:2 など）も入れられます。</p>
+<button class="c" id="cb">この条件のURLをコピー</button>
+</div>
+<h2>公式のまとめ</h2>
+<div class="card scroll"><table class="h"><tr><th>内容</th><th>式</th></tr>
+<tr><td>相似比 a:b</td><td>面積比 a²:b²、体積比 a³:b³</td></tr>
+<tr><td>平行線と線分の比（DE∥BC）</td><td>AD:AB＝AE:AC＝DE:BC、AD:DB＝AE:EC</td></tr>
+<tr><td>角の二等分線（∠A）</td><td>BD:DC＝AB:AC</td></tr>
+<tr><td>チェバの定理</td><td>(AF/FB)×(BD/DC)×(CE/EA)＝1</td></tr>
+<tr><td>メネラウスの定理</td><td>(AF/FB)×(BD/DC)×(CE/EA)＝1（D は辺BCの延長上）</td></tr></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>相似比と面積比・体積比の関係は？</dt><dd>相似比が a:b なら面積比は a²:b²、体積比は a³:b³ です。例：相似比 2:3 なら面積比 4:9、体積比 8:27。小さい方の面積が 20 なら、大きい方は 20×9/4＝45 になります。</dd>
+<dt>平行線と線分の比で気をつけることは？</dt><dd>DE∥BC のとき、AD:AB＝DE:BC です。AD:DB（＝2:3 など）をそのまま DE:BC に使うのはまちがいで、AD:AB＝2:5 として DE＝BC×2/5 にします。</dd>
+<dt>角の二等分線の定理とは？</dt><dd>△ABC で ∠A の二等分線と辺BCの交点を D とすると、BD:DC＝AB:AC。例：AB＝6、AC＝4、BC＝5 なら BD＝5×6/10＝3、DC＝2。</dd>
+<dt>チェバとメネラウスはどう使い分ける？</dt><dd>頂点から引いた3本の線が三角形の中の1点で交わるときはチェバ、1本の直線が三角形の辺（とその延長）を横切るときはメネラウスです。式の形はどちらも、頂点→分点→頂点…と三角形を一周するように分数をかけて 1 になります。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/sankaku/?utm_source=soujihi&amp;utm_medium=site&amp;utm_campaign=sankaku">三角形の計算</a><a href="https://mirai-type-lab.github.io/rittai/?utm_source=soujihi&amp;utm_medium=site&amp;utm_campaign=rittai">立体の体積・表面積</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=soujihi&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=soujihi&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積計算</a><a href="https://mirai-type-lab.github.io/bekutoru/?utm_source=soujihi&amp;utm_medium=site&amp;utm_campaign=bekutoru">ベクトル</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','soujihi_calc')}catch(e){}}}
+/* 入力を「整数÷10^k」の分数 [分子,分母] に（小数は3けたまで） */
+function pf(s){s=String(s).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');if(s==='')return '';if(!/^\d{1,7}(\.\d{1,3})?$|^\.\d{1,3}$/.test(s))return null;var p=s.split('.'),d=p[1]?Math.pow(10,p[1].length):1,nu=Math.round(Number(s)*d);if(nu<=0)return null;return R(nu,d)}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a}
+function R(a,b){if(b<0){a=-a;b=-b}var g=gcd(a,b)||1;return [a/g,b/g]}
+function mul(x,y){return R(x[0]*y[0],x[1]*y[1])}
+function dv(x,y){return R(x[0]*y[1],x[1]*y[0])}
+function ad(x,y){return R(x[0]*y[1]+y[0]*x[1],x[1]*y[1])}
+function pw(x,k){var r=[1,1];for(var i=0;i<k;i++)r=mul(r,x);return r}
+function fs(x){var s=x[1]===1?x[0].toLocaleString('ja-JP'):x[0].toLocaleString('ja-JP')+'/'+x[1].toLocaleString('ja-JP');if(x[1]!==1){var v=x[0]/x[1];s+=' (≈'+(Math.round(v*1e4)/1e4).toLocaleString('ja-JP')+')'}return s}
+function fp(x){return x[1]===1?x[0].toLocaleString('ja-JP'):x[0].toLocaleString('ja-JP')+'/'+x[1].toLocaleString('ja-JP')}
+/* 比 x:y を整数の比に */
+function rt(x,y){var a=x[0]*y[1],b=y[0]*x[1],g=gcd(a,b);return [a/g,b/g]}
+function rs(r){return r[0].toLocaleString('ja-JP')+':'+r[1].toLocaleString('ja-JP')}
+var LB={sou:['相似比 a（小さい方）','相似比 b（大きい方）','小さい方の量（なくても可）',1],
+ hei:['AD','DB','BC（なくても可）',0],ni:['AB','AC','BC',0],ce:['AF:FB の AF','AF:FB の FB','BD:DC の BD',2],me:['AF:FB の AF','AF:FB の FB','BD:DC の BD',2]};
+var DEF={sou:['2','3','20','2'],hei:['2','3','10','2'],ni:['6','4','5','2'],ce:['1','2','3','2'],me:['1','2','3','2']};
+function lab(){var s=$('s').value,L=LB[s];$('lx').textContent=L[0];$('ly').textContent=L[1];$('lz').textContent=L[2];
+ if(L[3]===1){$('lm').textContent='その量は';$('m').innerHTML='<option value="2">面積</option><option value="3">体積</option><option value="1">長さ・周の長さ</option>'}
+ else if(L[3]===2){$('lm').textContent='BD:DC の DC'}
+ var on=L[3]!==0;$('lm').style.opacity=on?1:.4;$('m').disabled=!on;$('m').style.opacity=on?1:.4}
+function err(m){$('r').innerHTML='';$('st').innerHTML='<span style="color:#c92a2a">'+m+'</span>'}
+function RS(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')}
+var P='<polygon points="160,20 30,180 290,180" fill="#eef2ff" stroke="#3b5bdb" stroke-width="2"/>';
+function T(x,y,t,c){return '<text x="'+x+'" y="'+y+'" font-size="15" fill="'+(c||'#222')+'" text-anchor="middle">'+t+'</text>'}
+function lerp(p,q,t){return [p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]}
+var A=[160,20],B=[30,180],C=[290,180];
+function L2(p,q,c){return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+(c||'#e8590c')+'" stroke-width="2"/>'}
+function base(){return P+T(160,14,'A')+T(20,192,'B')+T(300,192,'C')}
+function calc(){var s=$('s').value,L=LB[s];
+ var x=pf($('x').value),y=pf($('y').value),zs=$('z').value,z=pf(zs),st=[],res=[],svg='';
+ if(x===null||y===null||x===''||y==='')return err('数は 0 より大きい数（小数は3けたまで）で入れてください');
+ if(z===null)return err('3つ目の数は 0 より大きい数で入れてください');
+ if(s==='sou'){var r=rt(x,y),k=Number($('m').value);
+  st.push('相似比 a:b＝'+fp(x)+':'+fp(y)+'＝'+rs(r));
+  st.push('面積比＝a²:b²＝'+r[0]+'²:'+r[1]+'²＝'+rs([r[0]*r[0],r[1]*r[1]]));
+  st.push('体積比＝a³:b³＝'+r[0]+'³:'+r[1]+'³＝'+rs([r[0]*r[0]*r[0],r[1]*r[1]*r[1]]));
+  res=[['相似比',rs(r)],['面積比',rs([r[0]*r[0],r[1]*r[1]])],['体積比',rs([Math.pow(r[0],3),Math.pow(r[1],3)])]];
+  if(z!==''){var f=pw([r[1],r[0]],k),o=mul(z,f),nm=k===2?'面積':k===3?'体積':'長さ';
+   st.push('大きい方の'+nm+'＝'+fp(z)+'×('+r[1]+'/'+r[0]+')'+(k>1?(k===2?'²':'³'):'')+'＝'+fp(z)+'×'+fp(f)+'＝'+fp(o));
+   res.push(['大きい方の'+nm,fs(o)])}
+  else res.push(['b/a',fs(R(r[1],r[0]))]);
+  var w=Math.min(170,60*r[1]/r[0]);svg='<polygon points="20,180 80,180 50,120" fill="#eef2ff" stroke="#3b5bdb" stroke-width="2"/><polygon points="120,180 '+(120+w)+',180 '+(120+w/2)+','+(180-w)+'" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>'+T(50,196,'相似比 '+r[0])+T(120+w/2,196,r[1])}
+ else if(s==='hei'){var AB=ad(x,y),t=dv(x,AB);
+  st.push('AB＝AD＋DB＝'+fp(x)+'＋'+fp(y)+'＝'+fp(AB));
+  st.push('DE∥BC なので △ADE ∽ △ABC、相似比 AD:AB＝'+rs(rt(x,AB))+'（AE:EC も AD:DB＝'+rs(rt(x,y))+'）');
+  var r=rt(x,AB),a2=r[0]*r[0],b2=r[1]*r[1];
+  st.push('面積比 △ADE:△ABC＝'+rs([a2,b2])+'、△ADE:台形DBCE＝'+a2+':'+(b2-a2)+'＝'+rs(R(a2,b2-a2)));
+  res=[['AD:AB',rs(r)],['AE:EC',rs(rt(x,y))],['△ADE:△ABC',rs([a2,b2])],['△ADE:台形DBCE',rs(R(a2,b2-a2))]];
+  if(z!==''){var DE=mul(z,t);st.push('DE＝BC×AD/AB＝'+fp(z)+'×'+fp(t)+'＝'+fp(DE));res.unshift(['DE',fs(DE)])}
+  var tt=x[0]/x[1]/(AB[0]/AB[1]),D=lerp(A,B,tt),E=lerp(A,C,tt);svg=base()+L2(D,E)+T(D[0]-12,D[1]+4,'D','#e8590c')+T(E[0]+12,E[1]+4,'E','#e8590c')}
+ else if(s==='ni'){if(z==='')return err('BC を入れてください');
+  var a=x[0]/x[1],b=y[0]/y[1],c=z[0]/z[1];if(!(a+b>c&&a+c>b&&b+c>a))return err('この3辺では三角形ができません（2辺の和は残りの辺より長く）');
+  var S=ad(x,y),BD=mul(z,dv(x,S)),DC=mul(z,dv(y,S));
+  st.push('BD:DC＝AB:AC＝'+fp(x)+':'+fp(y)+'＝'+rs(rt(x,y)));
+  st.push('BD＝BC×AB/(AB＋AC)＝'+fp(z)+'×'+fp(x)+'/'+fp(S)+'＝'+fp(BD));
+  st.push('DC＝BC×AC/(AB＋AC)＝'+fp(z)+'×'+fp(y)+'/'+fp(S)+'＝'+fp(DC));
+  st.push('面積比 △ABD:△ADC も BD:DC＝'+rs(rt(x,y))+'（高さが共通）');
+  res=[['BD',fs(BD)],['DC',fs(DC)],['BD:DC',rs(rt(x,y))],['△ABD:△ADC',rs(rt(x,y))]];
+  var D=lerp(B,C,a/(a+b));svg=base()+L2(A,D)+T(D[0],D[1]+16,'D','#e8590c')}
+ else{var w=pf($('m').value);if(z===''||w===null||w==='')return err('BD と DC も入れてください');
+  var rCE=dv(mul(y,w),mul(x,z));/* CE/EA＝(FB×DC)/(AF×BD) */
+  var ce=rt([rCE[0],1],[rCE[1],1]);
+  var nm=s==='ce'?'チェバの定理':'メネラウスの定理';
+  st.push(nm+'：(AF/FB)×(BD/DC)×(CE/EA)＝1');
+  st.push('('+fp(x)+'/'+fp(y)+')×('+fp(z)+'/'+fp(w)+')×(CE/EA)＝1 → CE/EA＝'+fp(mul(y,w))+'/'+fp(mul(x,z))+'＝'+fp(rCE));
+  st.push('CE:EA＝'+rs(ce)+'（AE:EC＝'+rs([ce[1],ce[0]])+'）');
+  res=[['CE:EA',rs(ce)],['AE:AC',rs(R(ce[1],ce[0]+ce[1]))],['AF:FB',rs(rt(x,y))],[s==='ce'?'BD:DC':'BD:DC（D は延長上）',rs(rt(z,w))]];
+  if(s==='ce'){var ao=ad(dv(x,y),R(ce[1],ce[0]));st.push('点 O を3本の線の交点とすると AO:OD＝AF/FB＋AE/EC＝'+fp(dv(x,y))+'＋'+fp(R(ce[1],ce[0]))+'＝'+fp(ao)+'（ファン・オーベルの定理）');res.push(['AO:OD',rs(rt(ao,[1,1]))]);
+   var af=x[0]/x[1],fb=y[0]/y[1],bd=z[0]/z[1],dc=w[0]/w[1],F=lerp(A,B,af/(af+fb)),D=lerp(B,C,bd/(bd+dc)),E=lerp(A,C,ce[1]/(ce[0]+ce[1]));
+   svg=base()+L2(A,D)+L2(B,E)+L2(C,F)+T(F[0]-12,F[1]+4,'F','#e8590c')+T(D[0],D[1]+16,'D','#e8590c')+T(E[0]+12,E[1]+4,'E','#e8590c')}
+  else{var bd=z[0]/z[1],dc=w[0]/w[1];if(Math.abs(bd-dc)<1e-12)return err('BD＝DC だと直線が BC と平行になり、交点 D ができません');
+   var af=x[0]/x[1],fb=y[0]/y[1],F=lerp(A,B,af/(af+fb)),E=lerp(A,C,ce[1]/(ce[0]+ce[1])),D=lerp(B,C,bd/(bd-dc));
+   var Dv=(D[0]<-1000||D[0]>1300)?null:D,mn=Math.min(10,Dv?Dv[0]-10:10),mx=Math.max(310,Dv?Dv[0]+10:310),sc=Math.min(1,300/(mx-mn));
+   svg='<g transform="translate('+(10-mn*sc)+','+((200-200*sc)/2)+') scale('+sc+')">'+base()+(Dv?L2(F,Dv)+'<line x1="'+(bd>dc?C:B)[0]+'" y1="180" x2="'+Dv[0]+'" y2="180" stroke="#3b5bdb" stroke-dasharray="4 3"/>'+T(Dv[0],196,'D','#e8590c'):L2(F,E))+T(F[0]-12,F[1]+4,'F','#e8590c')+T(E[0]+12,E[1]+4,'E','#e8590c')+'</g>';
+   st.push(bd>dc?'D は辺BCを C の側へ延ばした線の上（BD＞DC）':'D は辺CBを B の側へ延ばした線の上（BD＜DC）')}}
+ $('fig').innerHTML=svg;$('r').innerHTML=RS(res);$('st').innerHTML=st.join('<br>').replace(/＝([0-9,\/:]+)＝\1(?![0-9,\/:])/g,'＝$1');ev()}
+function setM(){var s=$('s').value;if(LB[s][3]===2){$('m').outerHTML='<input id="m" value="4" inputmode="decimal">';$('m').addEventListener('input',calc)}
+ else if($('m').tagName==='INPUT'){$('m').outerHTML='<select id="m"></select>';$('m').addEventListener('change',calc)}}
+var ids=['s','x','y','z','m'],qs=new URLSearchParams(location.search);
+if(qs.has('s'))$('s').value=qs.get('s');setM();lab();
+ids.forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);if(i!=='m'){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)}});
+if($('m').tagName==='SELECT')$('m').addEventListener('change',calc);
+$('s').addEventListener('change',function(){var d=DEF[$('s').value];setM();lab();$('x').value=d[0];$('y').value=d[1];$('z').value=d[2];if(LB[$('s').value][3]===2)$('m').value='4';else $('m').value=d[3];calc()});
+$('cb').onclick=function(){var u=new URL(location.href.split('?')[0]);ids.forEach(function(i){u.searchParams.set(i,$(i).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'};
+gt=true;calc();gt=false;
+})();
+</script>
+</body>
+</html>
