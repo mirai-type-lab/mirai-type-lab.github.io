@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二項分布・正規分布・推定・検定の計算｜期待値・分散・確率・信頼区間を途中式つきで</title>
+<meta name="description" content="二項分布 B(n,p) の期待値・分散・標準偏差と P(a≦X≦b)、正規分布 N(m,σ²) の標準化と正規分布表 u(z) を使った確率、上位○％の値、母平均・母比率の信頼区間（95％・99％）、母比率・母平均の仮説検定を途中式つきで計算します。数学B「統計的な推測」。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bunpu/">
+<meta property="og:title" content="二項分布・正規分布・推定・検定の計算（途中式つき）">
+<meta property="og:description" content="期待値・分散、正規分布表での確率、信頼区間、仮説検定を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bunpu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "二項分布・正規分布・推定・検定の計算", "url": "https://mirai-type-lab.github.io/bunpu/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "二項分布の期待値と分散は？", "acceptedAnswer": {"@type": "Answer", "text": "X が二項分布 B(n,p) に従うとき、期待値 E(X)=np、分散 V(X)=np(1−p)、標準偏差 σ(X)=√(np(1−p)) です。"}}, {"@type": "Question", "name": "95％信頼区間の式は？", "acceptedAnswer": {"@type": "Answer", "text": "母平均の95％信頼区間は x̄−1.96σ/√n ≦ m ≦ x̄＋1.96σ/√n、母比率は p̂±1.96√(p̂(1−p̂)/n) です。99％のときは 1.96 のかわりに 2.58 を使います。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.hide{display:none}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;background:#fff;border:1px solid #e3e7ef;border-radius:8px;margin-top:8px;display:block}
+.nl{width:100%;height:auto;display:block;margin-top:8px}
+.g.one{grid-template-columns:1fr}
+.g.one select{width:64px;flex:none}
+table.z{border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.z th,table.z td{border:1px solid #e3e7ef;padding:4px 8px;text-align:center}
+table.z td.ar{font-size:18px}
+.g.wide{grid-template-columns:1fr}
+.m{border-collapse:separate;border-spacing:0;border-left:2px solid #444;border-right:2px solid #444;border-radius:6px;font-variant-numeric:tabular-nums;font-size:14px}
+.m td{padding:2px 8px;text-align:right;white-space:nowrap}
+.m td.bl{border-left:1px dashed #888}
+.mx{display:inline-flex;align-items:center;gap:6px;margin:6px 12px 6px 0;max-width:100%;overflow-x:auto}
+.mx span{font-size:14px;white-space:nowrap}
+.mrow{display:flex;flex-wrap:wrap;align-items:center}
+textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,monospace;width:100%;min-width:0;resize:vertical}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+
+svg.bx{width:100%;height:auto;display:block;margin-top:8px;background:#fff;border:1px solid #e3e7ef;border-radius:8px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>二項分布・正規分布・推定・検定の計算</h1>
+<p class="sub">期待値・分散・標準偏差、正規分布表 u(z) を使った確率、信頼区間、仮説検定を途中式つきで（数学B 統計的な推測）</p>
+<p class="note">確率は 1/6・0.3・30% のどれでも入力できます。答えは小数第4位まで（教科書の正規分布表と同じけた）で出します。</p>
+<h2>1. 二項分布 B(n, p)</h2>
+<div class="card"><div class="g"><span>試行の回数 n</span><input id="bn" inputmode="numeric" value="100"><span>1回で起こる確率 p<small>例 1/6、0.5、30%</small></span><input id="bp" inputmode="text" value="1/2"><span>X の下限 a<small>空欄なら 0</small></span><input id="ba" inputmode="numeric" value="40"><span>X の上限 b<small>空欄なら n</small></span><input id="bb" inputmode="numeric" value="60"></div>
+<button class="c" id="go1">計算する</button> <button class="c" id="cp" style="background:#555">この条件のURLをコピー</button><div class="warn" id="w1"></div><div id="r1"></div></div>
+<h2>2. 正規分布 N(m, σ²) の確率</h2>
+<div class="card"><div class="g"><span>平均 m</span><input id="nm" inputmode="decimal" value="50"><span>標準偏差 σ<small>分散がわかっているときは √ をとった値</small></span><input id="ns" inputmode="decimal" value="10"><span>X の下限 a<small>空欄なら −∞</small></span><input id="na" inputmode="decimal" value="40"><span>X の上限 b<small>空欄なら ∞</small></span><input id="nb" inputmode="decimal" value="70"><span>上位何％の値を知りたい<small>空欄でもよい</small></span><input id="nt" inputmode="decimal" value="10"></div>
+<button class="c" id="go2">計算する</button><div class="warn" id="w2"></div><div id="r2"></div></div>
+<h2>3. 推定（信頼区間）</h2>
+<div class="card"><div class="g"><span>推定するもの</span><select id="ek"><option value="m">母平均</option><option value="p">母比率</option></select><span>標本の大きさ n</span><input id="en" inputmode="numeric" value="400"><span id="el1">標本平均 x̄</span><input id="ex" inputmode="decimal" value="60"><span id="el2">母標準偏差 σ<small>わからなければ標本の標準偏差</small></span><input id="es" inputmode="decimal" value="12"><span>信頼度</span><select id="ec"><option value="95">95％</option><option value="99">99％</option></select></div>
+<button class="c" id="go3">計算する</button><div class="warn" id="w3"></div><div id="r3"></div></div>
+<h2>4. 仮説検定</h2>
+<div class="card"><div class="g"><span>検定するもの</span><select id="tk"><option value="p">母比率</option><option value="m">母平均</option></select><span>標本の大きさ n</span><input id="tn" inputmode="numeric" value="400"><span id="tl1">起こった回数 X</span><input id="tx" inputmode="decimal" value="220"><span id="tl2">帰無仮説の母比率 p₀</span><input id="t0" inputmode="decimal" value="1/2"><span id="tl3">（母平均のとき）母標準偏差 σ</span><input id="ts" inputmode="decimal" value=""><span>対立仮説</span><select id="th"><option value="2">両側（≠）</option><option value="r">右側（＞）</option><option value="l">左側（＜）</option></select><span>有意水準</span><select id="ta"><option value="5">5％</option><option value="1">1％</option></select></div>
+<button class="c" id="go4">計算する</button><div class="warn" id="w4"></div><div id="r4"></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>二項分布の期待値と分散は？</dt><dd>X が二項分布 B(n, p) に従うとき、E(X)＝np、V(X)＝np(1−p)、σ(X)＝√(np(1−p)) です。例：B(100, 1/2) なら E＝50、V＝25、σ＝5。</dd><dt>正規分布の標準化とは？</dt><dd>X が N(m, σ²) に従うとき、Z＝(X−m)/σ とおくと Z は標準正規分布 N(0, 1) に従います。確率は正規分布表の u(z)＝P(0≦Z≦z) を使って求めます。</dd><dt>二項分布を正規分布で近似できるのは？</dt><dd>n が大きいとき、B(n, p) は N(np, np(1−p)) で近似できます。このページでは正確な二項分布の確率と、正規分布で近似した値の両方を出します。近似の目安は np と n(1−p) がどちらも 5〜10 以上です。</dd><dt>95％信頼区間の 1.96 とは？</dt><dd>標準正規分布で P(−1.96≦Z≦1.96)≒0.95 となる値です。99％のときは 2.58（正確には約 2.576）を使います。</dd><dt>棄却域とは？</dt><dd>有意水準 5％の両側検定では |Z|≧1.96、右側検定では Z≧1.645、左側検定では Z≦−1.645 です。Z がこの範囲に入れば帰無仮説を棄却します。</dd></dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/bunseki/?utm_source=bunpu&amp;utm_medium=site&amp;utm_campaign=bunseki">データの分析（分散・相関）</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=bunpu&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率</a><a href="https://mirai-type-lab.github.io/baai/?utm_source=bunpu&amp;utm_medium=site&amp;utm_campaign=baai">順列・組み合わせ</a><a href="https://mirai-type-lab.github.io/hensachi/?utm_source=bunpu&amp;utm_medium=site&amp;utm_campaign=hensachi">偏差値</a><a href="https://mirai-type-lab.github.io/nikou/?utm_source=bunpu&amp;utm_medium=site&amp;utm_campaign=nikou">二項定理</a><a href="https://mirai-type-lab.github.io/suuretsu/?utm_source=bunpu&amp;utm_medium=site&amp;utm_campaign=suuretsu">数列</a></p>
+<p class="note">正規分布の確率は、教科書と同じく z を小数第2位までにした表の値と、z をそのまま使ったより正確な値の両方を出します。二項分布の正確な確率は n が 100000 まで計算します。</p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="calc.js"></script>
+</body>
+</html>
