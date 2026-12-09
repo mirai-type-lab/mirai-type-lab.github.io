@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>円周角・中心角と方べきの定理の計算｜内接四角形・接線の長さも（√のまま途中式つき）</title>
+<meta name="description" content="円周角と中心角、弧の長さ、円に内接する四角形の角、方べきの定理（弦が交わる・割線2本・接線と割線）、円の外の点から引いた接線の長さを、分数・√のまま途中式と図つきで求めます。中学・高校数学の確かめに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/enshukaku/">
+<meta property="og:title" content="円周角・中心角と方べきの定理の計算（途中式つき）">
+<meta property="og:description" content="円周角 35° なら中心角 70°。方べきの定理 PA×PB＝PC×PD、接線 PT²＝PA×PB も√のまま途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/enshukaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"円周角・中心角と方べきの定理の計算","url":"https://mirai-type-lab.github.io/enshukaku/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"円周角と中心角の関係は？","acceptedAnswer":{"@type":"Answer","text":"同じ弧に対する円周角は中心角の半分です。円周角が35°なら中心角は70°です。同じ弧に対する円周角はどれも等しくなります。"}},{"@type":"Question","name":"方べきの定理の式は？","acceptedAnswer":{"@type":"Answer","text":"点Pを通る2本の直線が円とA,BとC,Dで交わるとき PA×PB＝PC×PD です。Pが円の外で一方が接線（接点T）なら PT²＝PA×PB になります。"}},{"@type":"Question","name":"円に内接する四角形の性質は？","acceptedAnswer":{"@type":"Answer","text":"向かい合う角の和は180°です。また、1つの外角はそのとなりの内角と向かい合う内角（内対角）に等しくなります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0;overflow-wrap:anywhere}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fig{width:100%;max-width:320px;display:block;margin:8px auto 0;height:auto;background:#fff;border-radius:8px}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>円周角・中心角と方べきの定理</h1>
+<p class="sub">円周角⇔中心角・弧の長さ、内接四角形、方べきの定理、接線の長さを分数・√のまま途中式つきで</p>
+<div class="card">
+<div class="g">
+<span>求めたいもの</span><select id="s"><option value="en" selected>円周角⇔中心角・弧の長さ</option><option value="nai">円に内接する四角形の角</option><option value="gen">方べき：2つの弦が円の中で交わる</option><option value="kat">方べき：円の外の点から割線2本</option><option value="set">方べき：接線と割線</option><option value="sec">円の外の点から引いた接線の長さ</option></select>
+<span id="lm">入れる角は</span><select id="m"><option value="1" selected>円周角</option><option value="2">中心角</option></select>
+<span id="lx">角度（°）</span><input id="x" value="35" inputmode="decimal">
+<span id="ly">半径 r（なくても可）</span><input id="y" value="6" inputmode="decimal">
+<span id="lz">―</span><input id="z" value="" inputmode="decimal">
+</div>
+<svg class="fig" id="fig" viewBox="0 0 320 220" aria-hidden="true"></svg>
+<div class="res" id="r"></div>
+<div class="steps" id="st"></div>
+<p class="note">長さは分数のまま、根号は √ のまま簡単にして出します（≈ は小数）。小数は3けたまで入れられます。図は形のめやすで、長さの比は正確ではありません。</p>
+<button class="c" id="cb">この条件のURLをコピー</button>
+</div>
+<h2>公式のまとめ</h2>
+<div class="card scroll"><table class="h"><tr><th>内容</th><th>式</th></tr>
+<tr><td>円周角と中心角</td><td>円周角＝中心角÷2（同じ弧なら円周角はどれも等しい）</td></tr>
+<tr><td>半円の弧（直径）</td><td>円周角＝90°</td></tr>
+<tr><td>弧の長さ・おうぎ形</td><td>弧＝2πr×中心角/360、面積＝πr²×中心角/360</td></tr>
+<tr><td>内接四角形 ABCD</td><td>∠A＋∠C＝180°、∠B＋∠D＝180°、外角＝内対角</td></tr>
+<tr><td>接弦定理</td><td>接線と弦のつくる角＝その角の内側の弧に対する円周角</td></tr>
+<tr><td>方べきの定理</td><td>PA×PB＝PC×PD、接線なら PT²＝PA×PB</td></tr>
+<tr><td>接線の長さ</td><td>PT＝√(d²−r²)（d は中心から P までの距離）、2本の接線の長さは等しい</td></tr></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>円周角と中心角の関係は？</dt><dd>同じ弧に対する円周角は中心角の半分です。円周角 35° なら中心角 70°。半径 6 なら弧の長さは 2π×6×70/360＝7π/3 です。直径に対する円周角は 90° になります。</dd>
+<dt>方べきの定理はどう使う？</dt><dd>点 P を通る2本の直線が円と A,B と C,D で交わるとき PA×PB＝PC×PD。P が円の中（弦が交わる）でも外（割線2本）でも同じ式です。円の外では PB＝PA＋AB のように「P から遠い方の点までの長さ」を使うのがポイントです。</dd>
+<dt>接線と割線のときは？</dt><dd>接点を T とすると PT²＝PA×PB。例：PA＝4、AB＝5 なら PB＝9、PT²＝36 で PT＝6。</dd>
+<dt>円に内接する四角形の角は？</dt><dd>向かい合う角の和は 180°。∠A＝80° なら ∠C＝100°。頂点 C の外角は内対角の ∠A と等しく 80° です。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/soujihi/?utm_source=enshukaku&amp;utm_medium=site&amp;utm_campaign=soujihi">相似比・面積比・線分の比</a><a href="https://mirai-type-lab.github.io/sankaku/?utm_source=enshukaku&amp;utm_medium=site&amp;utm_campaign=sankaku">三角形の計算</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=enshukaku&amp;utm_medium=site&amp;utm_campaign=menseki">面積・体積計算</a><a href="https://mirai-type-lab.github.io/takakkei/?utm_source=enshukaku&amp;utm_medium=site&amp;utm_campaign=takakkei">多角形の角度</a><a href="https://mirai-type-lab.github.io/zahyou/?utm_source=enshukaku&amp;utm_medium=site&amp;utm_campaign=zahyou">図形と方程式</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','enshukaku_calc')}catch(e){}}}
+function pf(s){s=String(s).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s°]/g,'');if(s==='')return '';if(!/^\d{1,6}(\.\d{1,3})?$|^\.\d{1,3}$/.test(s))return null;var p=s.split('.'),d=p[1]?Math.pow(10,p[1].length):1,nu=Math.round(Number(s)*d);if(nu<=0)return null;return R(nu,d)}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a}
+function R(a,b){if(b<0){a=-a;b=-b}var g=gcd(a,b)||1;return [a/g,b/g]}
+function mul(x,y){return R(x[0]*y[0],x[1]*y[1])}
+function dv(x,y){return R(x[0]*y[1],x[1]*y[0])}
+function ad(x,y){return R(x[0]*y[1]+y[0]*x[1],x[1]*y[1])}
+function sb(x,y){return R(x[0]*y[1]-y[0]*x[1],x[1]*y[1])}
+function v(x){return x[0]/x[1]}
+function fp(x){return x[1]===1?String(x[0]):x[0]+'/'+x[1]}
+function fq(x){return x[1]===1?String(x[0]):'('+fp(x)+')'}
+function ap(n){return String(Math.round(n*1e4)/1e4)}
+function fs(x){return x[1]===1?String(x[0]):fp(x)+' (≈'+ap(v(x))+')'}
+/* √(分数) を a√b/c に */
+function sq(f){var n=f[0]*f[1],q=f[1],a=1,b=n;for(var i=2;i*i<=b;i++){while(b%(i*i)===0){b/=i*i;a*=i}}var g=gcd(a,q);a/=g;q/=g;
+ var s=(b===1?String(a):(a===1?'':a)+'√'+b);if(q!==1)s=(b===1?s:'('+s+')')+'/'+q;return {s:s,v:Math.sqrt(v(f)),exact:b===1}}
+function sqs(f){var r=sq(f);return r.exact?r.s:r.s+' (≈'+ap(r.v)+')'}
+function piS(x){return x[0]===0?'0':(x[1]===1?(x[0]===1?'':x[0])+'π':(x[0]===1?'':x[0])+'π/'+x[1])}
+var CFG={en:{m:1,x:'角度（°）',y:'半径 r（なくても可）',z:null,d:['35','6','','1']},
+ nai:{m:0,x:'∠A（°）',y:'∠B（°）',z:null,d:['80','95','','1']},
+ gen:{m:0,x:'PA',y:'PB',z:'PC',d:['4','6','3','1']},
+ kat:{m:0,x:'PA（P から近い方）',y:'AB（弦の部分）',z:'PC（P から近い方）',d:['4','5','3','1']},
+ set:{m:0,x:'PA（P から近い方）',y:'AB（弦の部分）',z:null,d:['4','5','','1']},
+ sec:{m:0,x:'半径 r',y:'中心 O から P までの距離 d',z:null,d:['5','13','','1']}};
+function row(id,lbl){var on=lbl!==null&&lbl!==undefined;$('l'+id).classList.toggle('hide',!on);$(id).classList.toggle('hide',!on);if(on)$('l'+id).textContent=lbl}
+function lab(){var c=CFG[$('s').value];row('x',c.x);row('y',c.y);row('z',c.z);$('lm').classList.toggle('hide',!c.m);$('m').classList.toggle('hide',!c.m)}
+function err(m){$('r').innerHTML='';$('st').innerHTML='<span style="color:#c92a2a">'+m+'</span>'}
+function RS(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')}
+function T(p,t,c,dx,dy){return '<text x="'+(p[0]+(dx||0))+'" y="'+(p[1]+(dy||0))+'" font-size="14" fill="'+(c||'#222')+'" text-anchor="middle">'+t+'</text>'}
+function Ln(p,q,c,w){return '<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="'+(c||'#e8590c')+'" stroke-width="'+(w||2)+'"/>'}
+function Dt(p,c){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="'+(c||'#222')+'"/>'}
+var O=[160,110],RR=80,CIR='<circle cx="160" cy="110" r="80" fill="#eef2ff" stroke="#3b5bdb" stroke-width="2"/>';
+function on(deg){var t=deg*Math.PI/180;return [O[0]+RR*Math.cos(t),O[1]-RR*Math.sin(t)]}
+function calc(){var s=$('s').value,x=pf($('x').value),y=pf($('y').value),z=pf($('z').value),st=[],res=[],svg='';
+ if(x===null||x==='')return err('1つ目の数を 0 より大きい数（小数は3けたまで）で入れてください');
+ if(y===null)return err('2つ目の数は 0 より大きい数で入れてください');
+ if(s==='en'){var k=$('m').value,c,e;
+  if(k==='1'){if(v(x)>=180)return err('円周角は 0° より大きく 180° より小さい角で入れてください');e=x;c=mul(x,[2,1]);st.push('中心角＝円周角×2＝'+fp(x)+'°×2＝'+fp(c)+'°')}
+  else{if(v(x)>=360)return err('中心角は 0° より大きく 360° より小さい角で入れてください');c=x;e=dv(x,[2,1]);st.push('円周角＝中心角÷2＝'+fp(x)+'°÷2＝'+fp(e)+'°')}
+  res=[['円周角',fs(e)+'°'],['中心角',fs(c)+'°']];
+  var oth=sb([180,1],e);st.push('同じ弦で反対側の弧に立つ円周角＝180°−'+fp(e)+'°＝'+fp(oth)+'°');res.push(['反対側の円周角',fs(oth)+'°']);
+  if(v(e)===90)st.push('円周角 90° なので、弦は直径です');
+  if(y!==''){var arc=dv(mul(mul([2,1],y),c),[360,1]),ar=dv(mul(mul(y,y),c),[360,1]);
+   st.push('弧の長さ＝2π×'+fp(y)+'×'+fp(c)+'/360＝'+piS(arc));st.push('おうぎ形の面積＝π×'+fq(y)+'²×'+fp(c)+'/360＝'+piS(ar));
+   res.push(['弧の長さ',piS(arc)+' (≈'+ap(v(arc)*Math.PI)+')']);res.push(['おうぎ形の面積',piS(ar)+' (≈'+ap(v(ar)*Math.PI)+')'])}
+  var cd=v(c),A=on(-90-cd/2),B=on(-90+cd/2),P=on(90);
+  svg=CIR+'<path d="M160,110 L'+A[0].toFixed(1)+','+A[1].toFixed(1)+' A80,80 0 '+(cd>180?1:0)+',0 '+B[0].toFixed(1)+','+B[1].toFixed(1)+' Z" fill="#fff4e6" stroke="#e8590c" stroke-width="1.5"/>'+Ln(P,A,'#3b5bdb')+Ln(P,B,'#3b5bdb')+Dt(O)+Dt(A)+Dt(B)+Dt(P)+T(A,'A','#222',-10,14)+T(B,'B','#222',10,14)+T(P,'P','#222',0,-8)+T(O,'O','#222',0,-8)+T([160,212],'円周角 '+ap(v(e))+'°・中心角 '+ap(cd)+'°','#e8590c')}
+ else if(s==='nai'){if(y==='')return err('∠B を入れてください');if(v(x)>=180||v(y)>=180)return err('内接四角形の角は 180° より小さい角です');
+  var C=sb([180,1],x),D=sb([180,1],y);
+  st.push('向かい合う角の和は 180° なので ∠C＝180°−∠A＝180°−'+fp(x)+'°＝'+fp(C)+'°');
+  st.push('∠D＝180°−∠B＝180°−'+fp(y)+'°＝'+fp(D)+'°');
+  st.push('外角＝内対角：頂点 C の外角＝∠A＝'+fp(x)+'°、頂点 D の外角＝∠B＝'+fp(y)+'°');
+  res=[['∠C',fs(C)+'°'],['∠D',fs(D)+'°'],['C の外角',fs(x)+'°'],['D の外角',fs(y)+'°']];
+  var a=on(200),b=on(290),cc=on(10),d=on(120);
+  svg=CIR+'<polygon points="'+[a,b,cc,d].map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>'+T(a,'A','#222',-10,4)+T(b,'B','#222',0,16)+T(cc,'C','#222',12,4)+T(d,'D','#222',-4,-6)}
+ else if(s==='gen'||s==='kat'){if(y===''||z===''||z===null)return err('3つの長さをすべて入れてください');
+  if(s==='gen'){var PD=dv(mul(x,y),z);st.push('方べきの定理：PA×PB＝PC×PD');st.push(fp(x)+'×'+fp(y)+'＝'+fp(z)+'×PD → PD＝'+fp(mul(x,y))+'÷'+fp(z)+'＝'+fp(PD));
+   var AB=ad(x,y),CD=ad(z,PD);st.push('弦 AB＝PA＋PB＝'+fp(AB)+'、弦 CD＝PC＋PD＝'+fp(CD));res=[['PD',fs(PD)],['PA×PB',fs(mul(x,y))],['弦 AB',fs(AB)],['弦 CD',fs(CD)]];
+   var A=on(160),B=on(-20),C=on(70),D=on(250),P=[160,110];svg=CIR+Ln(A,B)+Ln(C,D,'#3b5bdb')+Dt([152,112])+T(A,'A','#222',-10,4)+T(B,'B','#222',12,10)+T(C,'C','#222',6,-6)+T(D,'D','#222',-4,16)+T([150,132],'P')}
+  else{var PB=ad(x,y),PD=dv(mul(x,PB),z),CD=sb(PD,z);
+   st.push('PB＝PA＋AB＝'+fp(x)+'＋'+fp(y)+'＝'+fp(PB));st.push('方べきの定理：PA×PB＝PC×PD');
+   st.push(fp(x)+'×'+fp(PB)+'＝'+fp(z)+'×PD → PD＝'+fp(mul(x,PB))+'÷'+fp(z)+'＝'+fp(PD));
+   if(CD[0]<=0)return err('PD＝'+fp(PD)+' が PC 以下になります。PC は P から近い方の交点までの長さで入れてください（PC＜√(PA×PB) のとき成り立ちます）');
+   st.push('CD＝PD−PC＝'+fp(PD)+'−'+fp(z)+'＝'+fp(CD));res=[['PD',fs(PD)],['CD',fs(CD)],['PB',fs(PB)],['PA×PB',fs(mul(x,PB))]];
+   var P=[20,110],A=on(165),B=on(-10),C=on(205),D=on(-70);svg=CIR+Ln(P,B)+Ln(P,D,'#3b5bdb')+Dt(P)+T(P,'P','#222',0,-8)+T(A,'A','#222',-4,-8)+T(B,'B','#222',12,0)+T(C,'C','#222',-4,16)+T(D,'D','#222',8,16)}}
+ else if(s==='set'){if(y==='')return err('AB を入れてください');var PB=ad(x,y),pr=mul(x,PB);
+  st.push('PB＝PA＋AB＝'+fp(x)+'＋'+fp(y)+'＝'+fp(PB));st.push('方べきの定理（接線）：PT²＝PA×PB＝'+fp(x)+'×'+fp(PB)+'＝'+fp(pr));st.push('PT＝√'+(pr[1]===1?pr[0]:'('+fp(pr)+')')+'＝'+sq(pr).s);
+  res=[['PT（接線）',sqs(pr)],['PT²',fs(pr)],['PB',fs(PB)]];
+  var P=[20,110],A=on(160),B=on(-15),T1=on(120);svg=CIR+Ln(P,B)+Ln(P,T1,'#3b5bdb')+Dt(P)+Dt(T1,'#3b5bdb')+T(P,'P','#222',0,-8)+T(A,'A','#222',-4,16)+T(B,'B','#222',12,10)+T(T1,'T','#3b5bdb',-4,-8)}
+ else{if(y==='')return err('距離 d を入れてください');if(v(y)<=v(x))return err('P は円の外の点なので、d は半径 r より大きくしてください');
+  var d2=sb(mul(y,y),mul(x,x));st.push('接線は接点 T を通る半径 OT と垂直なので、△OTP は ∠T＝90° の直角三角形');
+  st.push('三平方の定理：PT²＝OP²−OT²＝'+fq(y)+'²−'+fq(x)+'²＝'+fp(d2));st.push('PT＝√'+(d2[1]===1?d2[0]:'('+fp(d2)+')')+'＝'+sq(d2).s);
+  st.push('P から引いた2本の接線の長さは等しい（PT＝PT\'）');
+  var ang=Math.acos(v(x)/v(y))*180/Math.PI;st.push('∠TOP≈'+ap(ang)+'°、2本の接線のなす角≈'+ap(180-2*ang)+'°');
+  res=[['接線の長さ PT',sqs(d2)],['PT²',fs(d2)],['2本の接線のなす角',ap(180-2*ang)+'°']];
+  var dd=Math.min(135,RR*v(y)/v(x)),P=[160-dd,110],a=Math.acos(RR/dd),T1=[160-RR*Math.cos(a),110-RR*Math.sin(a)],T2=[160-RR*Math.cos(a),110+RR*Math.sin(a)];
+  svg=CIR+Ln(P,T1,'#3b5bdb')+Ln(P,T2,'#3b5bdb')+Ln(O,T1,'#e8590c')+Ln(O,P,'#999',1)+Dt(P)+Dt(O)+T(P,'P','#222',-8,4)+T(O,'O','#222',8,-6)+T(T1,'T','#3b5bdb',0,-8)+T(T2,'T\'','#3b5bdb',0,18)}
+ $('fig').innerHTML=svg;$('r').innerHTML=RS(res);$('st').innerHTML=st.join('<br>');ev()}
+var ids=['s','m','x','y','z'],qs=new URLSearchParams(location.search);
+if(qs.has('s')&&CFG[qs.get('s')])$('s').value=qs.get('s');lab();
+ids.forEach(function(i){if(i!=='s'&&qs.has(i))$(i).value=qs.get(i);if(i!=='s'){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)}});
+$('s').addEventListener('change',function(){var d=CFG[$('s').value].d;lab();$('x').value=d[0];$('y').value=d[1];$('z').value=d[2];$('m').value=d[3];calc()});
+$('cb').onclick=function(){var u=new URL(location.href.split('?')[0]);ids.forEach(function(i){u.searchParams.set(i,$(i).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'};
+gt=true;calc();gt=false;
+})();
+</script>
+</body>
+</html>
