@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>曲線で囲まれた面積の計算｜2曲線の間・1/6公式・放物線と接線（1/3公式）・絶対値の定積分を分数のまま途中式つきで</title>
+<meta name="description" content="y＝f(x) と y＝g(x) で囲まれた面積、曲線と x軸の間、放物線と接線の間（1/3公式）、絶対値のついた定積分 ∫|f(x)|dx を分数のまま途中式つきで計算。交点を自動で求め、上下が入れかわる所で区切って足します。2次式の差なら 1/6公式 |a|(β−α)³/6 でも確かめます。高校数学IIの確かめに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kakomu/">
+<meta property="og:title" content="曲線で囲まれた面積の計算（途中式つき）">
+<meta property="og:description" content="2曲線の間・x軸との間・放物線と接線・絶対値の定積分を、分数のまま。1/6公式・1/3公式でも確かめ。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kakomu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"曲線で囲まれた面積の計算","url":"https://mirai-type-lab.github.io/kakomu/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2つの曲線で囲まれた面積の求め方は？","acceptedAnswer":{"@type":"Answer","text":"交点の x 座標 α、β を求め、α≦x≦β で上にある方を f(x)、下にある方を g(x) として S＝∫[α→β]{f(x)−g(x)}dx です。"}},{"@type":"Question","name":"1/6公式とは？","acceptedAnswer":{"@type":"Answer","text":"∫[α→β](x−α)(x−β)dx＝−(β−α)³/6 です。放物線と直線（または2つの放物線）で囲まれた面積は、差の x² の係数を a として |a|(β−α)³/6 で求められます。"}},{"@type":"Question","name":"放物線と接線で囲まれた面積は？","acceptedAnswer":{"@type":"Answer","text":"y＝ax²＋bx＋c と x＝α での接線、x＝β で囲まれた面積は |a|(β−α)³/3 です（1/3公式）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0;overflow-wrap:anywhere}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>曲線で囲まれた面積の計算</h1>
+<p class="sub">2つの曲線の間・曲線と x軸の間・放物線と接線・絶対値の定積分を、分数のまま途中式つきで（1/6公式・1/3公式でも確かめ）</p>
+<div class="card">
+<div class="g">
+<span>求めたいもの</span><select id="s"><option value="fg" selected>y＝f(x) と y＝g(x) で囲まれた面積</option><option value="fx">y＝f(x) と x軸で囲まれた面積</option><option value="tn">放物線（曲線）と接線で囲まれた面積</option><option value="ab">絶対値の定積分 ∫|f(x)|dx</option></select>
+<span id="l1">f(x)</span><input id="f" value="x^2">
+<span id="l2">g(x)</span><input id="g" value="x+2">
+<span id="l3">a（左のはし）</span><input id="a" value="" inputmode="text" placeholder="空なら交点">
+<span id="l4">b（右のはし）</span><input id="b" value="" inputmode="text" placeholder="空なら交点">
+</div>
+<div class="res" id="r"></div>
+<div class="steps" id="st"></div>
+<p class="note" id="nt"></p>
+<button class="c" id="cb">この条件のURLをコピー</button>
+</div>
+<p class="note">式は x の多項式で入れます（4次まで目安）。例：x^2、x²−2x、(x-1)(x-3)、1/2x^2+1、-(x-2)^2+4、x^3-3x。上下が入れかわる交点が分数で表せないとき（√ がつく交点）は、知らせるので a・b を区切って入れてください。</p>
+<h2>公式のまとめ</h2>
+<div class="card scroll"><table class="h"><tr><th>囲まれ方</th><th>面積</th></tr>
+<tr><td>α≦x≦β で f(x)≧g(x)</td><td>S＝∫<sub>α</sub><sup>β</sup>{f(x)−g(x)}dx（上−下）</td></tr>
+<tr><td>上下が入れかわる</td><td>交点で区切り、それぞれ（上−下）を積分して足す</td></tr>
+<tr><td>放物線と直線・2つの放物線（1/6公式）</td><td>差の x² の係数を a として S＝|a|(β−α)³/6</td></tr>
+<tr><td>放物線と x＝α での接線、x＝β（1/3公式）</td><td>S＝|a|(β−α)³/3</td></tr>
+<tr><td>3次曲線と接線（接点 α、交点 β）</td><td>S＝|a|(β−α)⁴/12</td></tr>
+<tr><td>絶対値の定積分</td><td>∫<sub>a</sub><sup>b</sup>|f(x)|dx は f(x)＝0 で区切り、負の所は −f(x) にして足す</td></tr></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>2つの曲線で囲まれた面積の求め方は？</dt><dd>f(x)＝g(x) を解いて交点 α、β を出し、その間で上にある方から下にある方を引いて積分します。例：y＝x² と y＝x＋2 は x＝−1、2 で交わり、間では x＋2 が上なので S＝∫<sub>−1</sub><sup>2</sup>(−x²＋x＋2)dx＝9/2。</dd>
+<dt>1/6公式の使い方は？</dt><dd>∫<sub>α</sub><sup>β</sup>(x−α)(x−β)dx＝−(β−α)³/6 を使うと、上の例は差の x² の係数 a＝−1、β−α＝3 なので 1×3³/6＝9/2 とすぐ出ます。記述式では「∫(x−α)(x−β)dx＝−(β−α)³/6 より」と書いて使うのがふつうです。</dd>
+<dt>放物線と接線で囲まれた面積は？</dt><dd>接点の x 座標を α とすると、f(x)−(接線)＝a(x−α)² になるので、x＝β までの面積は |a|(β−α)³/3 です。例：y＝x² の x＝1 での接線 y＝2x−1 と x＝3 なら 8/3。</dd>
+<dt>上下が入れかわるときは？</dt><dd>3次曲線と直線のように交点が3つあると、途中で上と下が入れかわります。交点で区切って、それぞれ（上−下）を積分して足します。そのまま ∫(f−g)dx をすると打ち消し合って小さくなるので注意。例：y＝x³ と y＝x は −1〜0 と 0〜1 でそれぞれ 1/4、合計 1/2。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/bibun/?utm_source=kakomu&amp;utm_medium=site&amp;utm_campaign=bibun">微分・積分の計算</a><a href="https://mirai-type-lab.github.io/kaitentai/?utm_source=kakomu&amp;utm_medium=site&amp;utm_campaign=kaitentai">回転体の体積</a><a href="https://mirai-type-lab.github.io/nijikansu/?utm_source=kakomu&amp;utm_medium=site&amp;utm_campaign=nijikansu">2次関数</a><a href="https://mirai-type-lab.github.io/zahyou/?utm_source=kakomu&amp;utm_medium=site&amp;utm_campaign=zahyou">図形と方程式</a><a href="https://mirai-type-lab.github.io/bubun/?utm_source=kakomu&amp;utm_medium=site&amp;utm_campaign=bubun">部分分数分解</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kakomu_calc')}catch(e){}}}
+/* ---- 有理数（BigInt） ---- */
+function ba(x){return x<0n?-x:x}
+function gcd(a,b){a=ba(a);b=ba(b);while(b){var t=a%b;a=b;b=t}return a}
+function R(a,b){if(b===0n)throw 'z';if(b<0n){a=-a;b=-b}var g=gcd(a,b);if(g===0n)g=1n;return [a/g,b/g]}
+function ad(x,y){return R(x[0]*y[1]+y[0]*x[1],x[1]*y[1])}
+function sb(x,y){return R(x[0]*y[1]-y[0]*x[1],x[1]*y[1])}
+function mu(x,y){return R(x[0]*y[0],x[1]*y[1])}
+function dv(x,y){return R(x[0]*y[1],x[1]*y[0])}
+var Z=[0n,1n],ONE=[1n,1n];
+function Q(n){return [BigInt(n),1n]}
+function fv(x){return Number(x[0])/Number(x[1])}
+function fp(x){return x[1]===1n?String(x[0]):x[0]+'/'+x[1]}
+function M(s){return String(s).replace(/-/g,'−')}
+function ap(n){return String(Math.round(n*1e6)/1e6)}
+/* ---- 多項式（係数の配列、[0]が定数項） ---- */
+function pn(p){p=p.slice();while(p.length>1&&p[p.length-1][0]===0n)p.pop();return p}
+function padd(p,q){var r=[];for(var i=0;i<Math.max(p.length,q.length);i++)r.push(ad(p[i]||Z,q[i]||Z));return pn(r)}
+function pneg(p){return p.map(function(c){return [-c[0],c[1]]})}
+function pmul(p,q){var r=[];for(var i=0;i<p.length+q.length-1;i++)r.push(Z);for(i=0;i<p.length;i++)for(var j=0;j<q.length;j++)r[i+j]=ad(r[i+j],mu(p[i],q[j]));return pn(r)}
+function pint(p){var r=[Z];for(var i=0;i<p.length;i++)r.push(dv(p[i],Q(i+1)));return pn(r)}
+function pev(p,x){var s=Z;for(var i=p.length-1;i>=0;i--)s=ad(mu(s,x),p[i]);return s}
+function pfl(p,x){var s=0;for(var i=p.length-1;i>=0;i--)s=s*x+fv(p[i]);return s}
+function pstr(p){var t=[];for(var i=p.length-1;i>=0;i--){var c=p[i];if(c[0]===0n)continue;var neg=c[0]<0n,a=[ba(c[0]),c[1]],cs=fp(a);
+ var SU=['','','²','³','⁴','⁵','⁶','⁷','⁸','⁹'],xs=i===0?'':(i===1?'x':(i<10?'x'+SU[i]:'x^'+i));
+ if(i>0&&cs==='1')cs='';t.push((t.length?(neg?' − ':' ＋ '):(neg?'−':''))+cs+xs)}return t.length?t.join(''):'0'}
+/* ---- 式を読む ---- */
+function norm(s){return String(s).replace(/[０-９．／（）＾＊]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[ｘＸX]/g,'x').replace(/[−ー－‐]/g,'-').replace(/＋/g,'+').replace(/×/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/\s/g,'')}
+function parse(src){var s=norm(src),i=0;if(!s)throw '式が空です';
+ function num(){var m=s.slice(i).match(/^\d{1,9}(\.\d{1,6})?/);if(!m)return null;i+=m[0].length;var d=(m[1]||'').slice(1);return [R(BigInt(m[0].replace('.','')),10n**BigInt(d.length))]}
+ function base(){var c=s[i];if(c==='('){i++;var e=expr();if(s[i]!==')')throw '（ ）の数が合いません';i++;return e}
+  if(c==='x'){i++;return [Z,ONE]}var n=num();if(n)return n;throw '「'+(c||'終わり')+'」が読めません'}
+ function fac(){var b=base();if(s[i]==='^'){i++;var m=s.slice(i).match(/^\d/);if(!m)throw '^ のあとは 0〜8 の整数で';i++;var k=Number(m[0]);if(k>8)throw '累乗は 8 までにしてください';var r=[ONE];for(var j=0;j<k;j++)r=pmul(r,b);return r}return b}
+ function un(){if(s[i]==='-'){i++;return pneg(un())}if(s[i]==='+'){i++;return un()}return fac()}
+ function term(){var r=un();for(;;){var c=s[i];if(c==='*'){i++;r=pmul(r,un())}else if(c==='/'){i++;var d=fac();if(d.length!==1||d[0][0]===0n)throw '割るのは 0 以外の数だけにしてください';r=pmul(r,[dv(ONE,d[0])])}else if(c==='('||c==='x'||(c&&/\d/.test(c))){r=pmul(r,fac())}else break}return r}
+ function expr(){var r=term();while(s[i]==='+'||s[i]==='-'){var o=s[i++];var t=term();r=o==='+'?padd(r,t):padd(r,pneg(t))}return r}
+ var e=pn(expr());if(i<s.length)throw '「'+s[i]+'」が読めません';if(e.length>9)throw '8次までにしてください';return e}
+function pnum(src){var s=norm(src);if(!s)return null;var p=parse(s);if(p.length>1)throw 'a・b は数で入れてください';return p[0]}
+/* ---- 分数の解をさがす ---- */
+function divs(n){n=ba(n);var r=[];if(n>10n**12n)return null;var k=Number(n);for(var d=1;d*d<=k;d++)if(k%d===0){r.push(BigInt(d));if(d*d!==k)r.push(BigInt(k/d))}return r}
+function roots(p){p=pn(p);if(p.length<2)return null;var L=1n;p.forEach(function(c){L=L*c[1]/gcd(L,c[1])});var q=p.map(function(c){return c[0]*(L/c[1])});
+ var out=[];while(q.length>1&&q[0]===0n){q.shift();if(!out.some(function(r){return r[0]===0n}))out.push(Z)}
+ if(q.length>1){var A=divs(q[0]),B=divs(q[q.length-1]);if(A&&B&&A.length*B.length<20000){var pp=q.map(function(c){return [c,1n]});
+  A.forEach(function(a){B.forEach(function(b){[R(a,b),R(-a,b)].forEach(function(x){if(pev(pp,x)[0]===0n&&!out.some(function(r){return r[0]===x[0]&&r[1]===x[1]}))out.push(x)})})})}}
+ out.sort(function(x,y){return fv(x)-fv(y)});return out}
+function cmp(x,y){var d=sb(x,y)[0];return d<0n?-1:d>0n?1:0}
+function sample(fn,a,b){var A=fv(a),B=fv(b),mn=Infinity,mx=-Infinity;for(var k=0;k<=400;k++){var x=A+(B-A)*k/400,y=fn(x);if(y<mn)mn=y;if(y>mx)mx=y}return [mn,mx]}
+var EPS=1e-9;
+function err(m){$('r').innerHTML='';$('st').innerHTML='<span style="color:#c92a2a">'+m+'</span>'}
+function RS(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+M(x[1])+'</b></div>'}).join('')}
+function piStr(x){if(x[0]===0n)return '0';var n=x[0],d=x[1],h=(n===1n?'':(n===-1n?'−':fp([n,1n])))+'π';return d===1n?h:(n===1n?'π/'+d:fp(x)+'π')}
+function pdif(p){var r=[];for(var i=1;i<p.length;i++)r.push(mu(p[i],Q(i)));return r.length?pn(r):[Z]}
+function cube(x){return mu(x,mu(x,x))}
+var CFG={fg:{l:['f(x)','g(x)','a（左のはし）','b（右のはし）'],d:['x^2','x+2','',''],n:'a・b を空にすると f(x)＝g(x) のいちばん小さい解と大きい解の間を求めます。どちらが上かは自動で判定します。'},
+ fx:{l:['f(x)',null,'a（左のはし）','b（右のはし）'],d:['x^2-2x-3','','',''],n:'a・b を空にすると f(x)＝0 の解の間を求めます。x軸より下の部分も面積（正の値）として足します。'},
+ tn:{l:['f(x)',null,'接点の x 座標 α','もう一方のはし β'],d:['x^2','','1','3'],n:'x＝α での接線 y＝f′(α)(x−α)＋f(α) を求め、曲線と接線と x＝β で囲まれた面積です。β を空にすると、接線と曲線のもう1つの交点（3次曲線など）を使います。'},
+ ab:{l:['f(x)',null,'a（下のはし）','b（上のはし）'],d:['x^2-1','','0','2'],n:'∫|f(x)|dx を、f(x)＝0 の解で区切って求めます。'}};
+var F=['f','g','a','b'];
+function lab(){var c=CFG[$('s').value];for(var i=0;i<4;i++){var on=c.l[i]!=='—'&&c.l[i]!==null;$('l'+(i+1)).classList.toggle('hide',!on);$(F[i]).classList.toggle('hide',!on);if(on)$('l'+(i+1)).textContent=c.l[i]}
+ $('a').placeholder=$('s').value==='tn'?'':($('s').value==='ab'?'':'空なら交点');$('b').placeholder=$('s').value==='tn'?'空なら交点':($('s').value==='ab'?'':'空なら交点');$('nt').textContent=c.n}
+function calc(){var s=$('s').value,st=[],res=[];
+ try{
+  var f=parse($('f').value),g=[Z],gname='0',fname='f(x)';
+  if(s==='fg'){var gs=$('g').value.trim();if(!gs)return err('g(x) を入れてください（x軸なら 0）');g=parse(gs);gname='g(x)'}
+  var a=pnum($('a').value),b=pnum($('b').value);
+  if(s==='tn'){if(a===null)return err('接点の x 座標 α を入れてください');
+   var fa=pev(f,a),sl=pev(pdif(f),a),ln=padd([sb(fa,mu(sl,a))],[Z,sl]);g=ln;gname='接線';
+   st.push(M('f′(x)＝'+pstr(pdif(f))+'、f('+fp(a)+')＝'+fp(fa)+'、f′('+fp(a)+')＝'+fp(sl)));
+   st.push(M('接線 y＝'+pstr(ln)));
+   if(b===null){var rr=roots(padd(f,pneg(ln)))||[];var ot=rr.filter(function(x){return cmp(x,a)!==0});
+    if(!ot.length)return err('接線と曲線のほかの交点が分数で見つかりません（放物線なら交わりません）。β を入れてください');
+    b=ot[0];st.push(M('f(x)＝(接線) を解くと x＝'+rr.map(fp).join('、')+' → もう1つの交点 β＝'+fp(b)))}
+   if(cmp(a,b)===0)return err('α と β は違う値にしてください')}
+  else{
+   if((a===null)!==(b===null))return err('a と b は両方入れるか、両方空にしてください');
+   var d0=padd(f,pneg(g));
+   if(a===null){if(s==='ab')return err('a と b を入れてください');var rt=roots(d0);
+    if(!rt||rt.length<2)return err((s==='fg'?'f(x)＝g(x)':'f(x)＝0')+' の分数で表せる解が2つ見つかりません。a・b を入れてください');
+    a=rt[0];b=rt[rt.length-1];st.push(M((s==='fg'?'f(x)＝g(x)':'f(x)＝0')+' を解くと x＝'+rt.map(fp).join('、')+' → '+fp(a)+'≦x≦'+fp(b)))}
+   if(cmp(a,b)>=0)return err('a は b より小さくしてください')}
+  var lo=cmp(a,b)<0?a:b,hi=cmp(a,b)<0?b:a;
+  var d=padd(f,pneg(g));if(d.length===1&&d[0][0]===0n)return err('2つの式が同じです');
+  var cut=[lo];(roots(d)||[]).forEach(function(x){if(cmp(x,lo)>0&&cmp(x,hi)<0)cut.push(x)});cut.push(hi);
+  var tot=Z,parts=[],Fd=pint(d);
+  st.push(M('差 '+fname+'−'+gname+'＝'+pstr(d)+'、不定積分 '+pstr(Fd)));
+  for(var k=0;k<cut.length-1;k++){var p=cut[k],q=cut[k+1],sm=sample(function(x){return pfl(d,x)},p,q);
+   if(sm[0]<-EPS&&sm[1]>EPS)return err(fp(p)+'〜'+fp(q)+' の間で上下が入れかわる交点が分数で表せません。その交点で区切って a・b を入れてください');
+   var I=sb(pev(Fd,q),pev(Fd,p)),neg=I[0]<0n,A=neg?[-I[0],I[1]]:I;
+   st.push(M(fp(p)+'≦x≦'+fp(q)+'：'+(neg?(gname==='0'?'x軸':gname)+' が上 → −∫':fname+' が上 → ∫')+'(差)dx＝'+(neg?'−('+fp(I)+')＝'+fp(A):fp(A))));
+   parts.push(fp(A));tot=ad(tot,A)}
+  if(parts.length>1)st.push(M('合計 '+parts.join('＋')+'＝'+fp(tot)));
+  var chk='';
+  if(s!=='tn'&&d.length===3&&parts.length===1){var r2=roots(d)||[];if(r2.length===2&&cmp(r2[0],lo)===0&&cmp(r2[1],hi)===0){var aa=ba(d[2][0]),v=mu(dv([aa,d[2][1]],Q(6)),cube(sb(hi,lo)));chk='1/6公式 |'+fp([aa,d[2][1]])+'|×('+fp(hi)+'−('+fp(lo)+'))³/6＝'+fp(v)}}
+  if(s==='tn'){var df=pn(d),n=df.length-1;if(n===2){var v2=mu(dv([ba(df[2][0]),df[2][1]],Q(3)),cube(sb(hi,lo)));chk='1/3公式 |'+fp([ba(df[2][0]),df[2][1]])+'|×|β−α|³/3＝'+fp(v2)}
+   else if(n===3){var w=sb(hi,lo),v3=mu(dv([ba(df[3][0]),df[3][1]],Q(12)),mu(w,cube(w)));if(roots(d).length===2)chk='3次曲線と接線の公式 |a|(β−α)⁴/12＝'+fp(v3)}}
+  if(chk)st.push(M('確かめ：'+chk));
+  res.push(['面積 S',fp(tot)],['小数で',ap(fv(tot))]);
+  if(s!=='tn'){var raw=sb(pev(Fd,hi),pev(Fd,lo));if(parts.length>1||raw[0]<0n)res.push(['（参考）絶対値なしの ∫(差)dx',fp(raw)])}
+  $('r').innerHTML=RS(res);$('st').innerHTML=st.join('<br>');ev()
+ }catch(e){return err(typeof e==='string'?(e==='z'?'0 で割っています':e):'式が読めません')}}
+var qs=new URLSearchParams(location.search);
+if(qs.has('s')&&CFG[qs.get('s')]){$('s').value=qs.get('s');var d0=CFG[$('s').value].d;F.forEach(function(id,i){$(id).value=d0[i]})}
+lab();
+F.forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',calc)});
+$('s').addEventListener('change',function(){var d=CFG[$('s').value].d;lab();F.forEach(function(id,i){$(id).value=d[i]});calc()});
+$('cb').onclick=function(){var u=new URL(location.href.split('?')[0]);u.searchParams.set('s',$('s').value);F.forEach(function(id){if(!$(id).classList.contains('hide')&&$(id).value)u.searchParams.set(id,$(id).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'};
+gt=true;calc();gt=false;
+})();
+</script>
+</body>
+</html>

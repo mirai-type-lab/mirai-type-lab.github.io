@@ -277,3 +277,4 @@ https://mirai-type-lab.github.io/enshukaku/
 https://mirai-type-lab.github.io/bubun/
 https://mirai-type-lab.github.io/joken/
 https://mirai-type-lab.github.io/kaitentai/
+https://mirai-type-lab.github.io/kakomu/
