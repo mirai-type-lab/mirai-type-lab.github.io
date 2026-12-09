@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>極座標・極方程式・媒介変数表示の計算｜直交座標との変換とグラフを途中式つきで</title>
+<meta name="description" content="直交座標 (x, y) と極座標 (r, θ) の変換を√とπのまま、極方程式（r＝2cosθ、rcos(θ−α)＝p、r＝ℓ/(1＋e cosθ) など）を直交座標の方程式に、媒介変数表示を t を消して x・y の式に、途中式つきで直します。r＝f(θ) や x＝f(t), y＝g(t) のグラフも描けます。高校数学Cの確かめに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kyokuzahyo/">
+<meta property="og:title" content="極座標・極方程式・媒介変数表示の計算（途中式・グラフつき）">
+<meta property="og:description" content="(x, y)⇔(r, θ) の変換、極方程式→直交座標、媒介変数の消去を√とπのまま。カージオイドやサイクロイドのグラフも。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kyokuzahyo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"極座標・極方程式・媒介変数表示の計算","url":"https://mirai-type-lab.github.io/kyokuzahyo/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"直交座標を極座標に直すには？","acceptedAnswer":{"@type":"Answer","text":"r＝√(x²＋y²) とし、θ は cosθ＝x/r、sinθ＝y/r を両方満たす角にします。例：(1, √3) は r＝2、θ＝π/3 です。tanθ＝y/x だけで決めると、点がどの象限にあるかを取り違えることがあります。"}},{"@type":"Question","name":"極方程式を直交座標の方程式に直すには？","acceptedAnswer":{"@type":"Answer","text":"x＝r cosθ、y＝r sinθ、r²＝x²＋y² を使います。たとえば r＝2cosθ は両辺に r を掛けて r²＝2r cosθ、つまり x²＋y²＝2x となり、中心 (1, 0)、半径 1 の円です。"}},{"@type":"Question","name":"r＝ℓ/(1＋e cosθ) は何の曲線？","acceptedAnswer":{"@type":"Answer","text":"原点を焦点とする2次曲線です。離心率 e が 0 なら円、0＜e＜1 なら楕円、e＝1 なら放物線、e＞1 なら双曲線になります。準線は x＝ℓ/e です。"}},{"@type":"Question","name":"媒介変数表示から t を消すには？","acceptedAnswer":{"@type":"Answer","text":"x＝a cos t、y＝b sin t なら cos²t＋sin²t＝1 を使って x²/a²＋y²/b²＝1。x＝t＋1、y＝t² のように t について解ける形なら t＝x−1 を代入して y＝(x−1)² とします。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+button.ex{background:#555;margin:4px 4px 0 0;font-size:13px;padding:5px 10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0;overflow-wrap:anywhere}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hide{display:none}
+svg.fig{width:100%;max-width:420px;display:block;margin:10px auto 0;background:#fff;border:1px solid #e3e7ef;border-radius:8px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>極座標・極方程式・媒介変数表示の計算</h1>
+<p class="sub">(x, y)⇔(r, θ) の変換、極方程式→直交座標の方程式、媒介変数の消去を√とπのまま途中式つきで。グラフも描けます</p>
+
+<h2>1. 直交座標と極座標の変換</h2>
+<div class="card">
+<div class="g">
+<span>向き</span><select id="m1"><option value="xy">(x, y) → (r, θ)</option><option value="rt">(r, θ) → (x, y)</option></select>
+</div>
+<div id="p1a" class="g" style="margin-top:8px">
+<span>x</span><input id="x1" value="1">
+<span>y</span><input id="y1" value="√3">
+</div>
+<div id="p1b" class="g hide" style="margin-top:8px">
+<span>r</span><input id="r1" value="2">
+<span>θ</span><input id="t1" value="5π/6">
+<span>θ の単位</span><select id="u1"><option value="rad">ラジアン（π/3 など）</option><option value="deg">度（60 など）</option></select>
+</div>
+<div style="margin-top:6px">例：<button class="c ex" data-s="xy,1,√3">(1, √3)</button><button class="c ex" data-s="xy,-1,1">(−1, 1)</button><button class="c ex" data-s="xy,0,-2">(0, −2)</button><button class="c ex" data-s="xy,3,4">(3, 4)</button><button class="c ex" data-s="rt,2,5π/6">(2, 5π/6)</button><button class="c ex" data-s="rt,4,-π/4">(4, −π/4)</button></div>
+<div class="res" id="r1o"></div>
+<div class="steps" id="s1"></div>
+<p class="note">数は 2、−3/2、0.5、√3、2√3、−√2/2 の形で入れられます。θ は 0≦θ＜2π で答えます（−π＜θ≦π の値も表示）。π/6・π/4 の倍数の角は正確な値、それ以外は約の値です。</p>
+</div>
+
+<h2>2. 極方程式 → 直交座標の方程式</h2>
+<div class="card">
+<div class="g">
+<span>極方程式の形</span><select id="m2">
+<option value="c">r＝A cosθ＋B sinθ（原点を通る円）</option>
+<option value="a">r＝a（原点が中心の円）</option>
+<option value="t">θ＝α（原点を通る直線）</option>
+<option value="l">r cos(θ−α)＝p（直線）</option>
+<option value="q">r＝ℓ/(1±e cosθ)（2次曲線）</option>
+<option value="qs">r＝ℓ/(1±e sinθ)（2次曲線）</option>
+</select>
+</div>
+<div class="g" style="margin-top:8px">
+<span id="l2a">A</span><input id="a2" value="2">
+<span id="l2b">B</span><input id="b2" value="0">
+<span id="l2s" class="hide">符号</span><select id="s2" class="hide"><option value="1">＋（1＋e…）</option><option value="-1">−（1−e…）</option></select>
+<span id="l2u" class="hide">α の単位</span><select id="u2" class="hide"><option value="rad">ラジアン</option><option value="deg">度</option></select>
+</div>
+<div style="margin-top:6px">例：<button class="c ex2 ex" data-s="c,2,0">r＝2cosθ</button><button class="c ex2 ex" data-s="c,2,2">r＝2cosθ＋2sinθ</button><button class="c ex2 ex" data-s="l,π/3,2">r cos(θ−π/3)＝2</button><button class="c ex2 ex" data-s="q,1/2,3,1">r＝3/(1＋½cosθ)</button><button class="c ex2 ex" data-s="q,1,2,1">r＝2/(1＋cosθ)</button><button class="c ex2 ex" data-s="qs,2,3,-1">r＝3/(1−2sinθ)</button></div>
+<div class="res" id="r2o"></div>
+<div class="steps" id="st2"></div>
+<button class="c" id="g2">この式をグラフに描く</button>
+</div>
+
+<h2>3. 媒介変数表示 → t を消した式</h2>
+<div class="card">
+<div class="g">
+<span>形</span><select id="m3">
+<option value="e">x＝h＋a cos t, y＝k＋b sin t（円・楕円）</option>
+<option value="h">x＝h＋a/cos t, y＝k＋b tan t（双曲線）</option>
+<option value="p">x＝a t＋b, y＝c t²＋d t＋e（放物線）</option>
+<option value="l">x＝x₀＋a t, y＝y₀＋b t（直線）</option>
+</select>
+</div>
+<div class="g" id="p3" style="margin-top:8px"></div>
+<div style="margin-top:6px">例：<button class="c ex3 ex" data-s="e,0,3,0,2">x＝3cos t, y＝2sin t</button><button class="c ex3 ex" data-s="e,1,2,-1,2">円 中心(1,−1)</button><button class="c ex3 ex" data-s="h,0,2,0,3">x＝2/cos t, y＝3tan t</button><button class="c ex3 ex" data-s="p,1,1,1,0,0">x＝t＋1, y＝t²</button><button class="c ex3 ex" data-s="l,1,2,2,-3">直線</button></div>
+<div class="res" id="r3o"></div>
+<div class="steps" id="st3"></div>
+<button class="c" id="g3">この式をグラフに描く</button>
+</div>
+
+<h2>4. グラフを描く（極方程式・媒介変数）</h2>
+<div class="card" id="plot">
+<div class="g">
+<span>種類</span><select id="m4"><option value="r">極方程式 r＝f(θ)</option><option value="xy">媒介変数 x＝f(t), y＝g(t)</option></select>
+</div>
+<div class="g" id="p4r" style="margin-top:8px">
+<span>r＝</span><input id="fr" value="1+cos(θ)">
+</div>
+<div class="g hide" id="p4x" style="margin-top:8px">
+<span>x＝</span><input id="fx" value="t-sin(t)">
+<span>y＝</span><input id="fy" value="1-cos(t)">
+</div>
+<div class="g" style="margin-top:8px">
+<span id="l4a">θ のはじめ</span><input id="q0" value="0">
+<span id="l4b">θ のおわり</span><input id="q1" value="2π">
+</div>
+<div style="margin-top:6px">例：<button class="c ex4 ex" data-s="r,1+cos(θ),0,2π">カージオイド</button><button class="c ex4 ex" data-s="r,sin(3θ),0,π">三葉線（バラ曲線）</button><button class="c ex4 ex" data-s="r,√(cos(2θ)),0,2π">レムニスケート</button><button class="c ex4 ex" data-s="r,θ,0,4π">アルキメデスのらせん</button><button class="c ex4 ex" data-s="xy,t-sin(t),1-cos(t),0,4π">サイクロイド</button><button class="c ex4 ex" data-s="xy,cos(t)^3,sin(t)^3,0,2π">アステロイド</button><button class="c ex4 ex" data-s="xy,sin(2t),sin(3t),0,2π">リサージュ</button></div>
+<div class="res" id="r4o"></div>
+<svg id="fig4" class="fig" viewBox="0 0 300 300"></svg>
+<p class="note">式は sin cos tan √ sqrt abs exp log π と ^（累乗）が使えます。2cosθ・sin3θ のように掛け算の記号は省けます。θ は theta、t でも入れられます。r が負になる所は原点の反対側に描きます。グラフは点を細かく計算してつないだ目安です。</p>
+<button class="c" id="cb">このグラフのURLをコピー</button>
+</div>
+
+<h2>公式のまとめ</h2>
+<div class="card scroll"><table class="h"><tr><th>内容</th><th>式</th><th>ポイント</th></tr>
+<tr><td>極→直交</td><td>x＝r cosθ、y＝r sinθ</td><td>r＝2、θ＝5π/6 なら (−√3, 1)</td></tr>
+<tr><td>直交→極</td><td>r＝√(x²＋y²)、cosθ＝x/r、sinθ＝y/r</td><td>tanθ＝y/x だけでなく点の象限で θ を決める</td></tr>
+<tr><td>円</td><td>r＝a、r＝2a cosθ</td><td>x²＋y²＝a²、(x−a)²＋y²＝a²（両辺に r を掛ける）</td></tr>
+<tr><td>直線</td><td>θ＝α、r cos(θ−α)＝p</td><td>y＝(tanα)x、x cosα＋y sinα＝p（原点からの距離 |p|）</td></tr>
+<tr><td>2次曲線</td><td>r＝ℓ/(1＋e cosθ)</td><td>焦点が原点、準線 x＝ℓ/e。e＜1 楕円、e＝1 放物線、e＞1 双曲線</td></tr>
+<tr><td>楕円の媒介変数</td><td>x＝a cos t、y＝b sin t</td><td>cos²t＋sin²t＝1 で x²/a²＋y²/b²＝1</td></tr>
+<tr><td>双曲線の媒介変数</td><td>x＝a/cos t、y＝b tan t</td><td>1/cos²t−tan²t＝1 で x²/a²−y²/b²＝1</td></tr>
+<tr><td>サイクロイド</td><td>x＝a(t−sin t)、y＝a(1−cos t)</td><td>半径 a の円が転がるときの円周上の点</td></tr>
+<tr><td>カージオイド</td><td>r＝a(1＋cosθ)</td><td>心臓形。全体の長さは 8a</td></tr></table></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>直交座標を極座標に直すには？</dt><dd>r＝√(x²＋y²) とし、θ は cosθ＝x/r、sinθ＝y/r の両方を満たす角にします。例：(1, √3) は r＝2、θ＝π/3。(−1, 1) は r＝√2、θ＝3π/4。tanθ＝−1 だけで θ＝−π/4 とすると第4象限の点になってしまうので、点の位置を必ず確かめます。</dd>
+<dt>極方程式を直交座標の方程式に直すには？</dt><dd>x＝r cosθ、y＝r sinθ、r²＝x²＋y² を使います。r＝2cosθ は両辺に r を掛けて r²＝2r cosθ → x²＋y²＝2x → (x−1)²＋y²＝1 で、中心 (1, 0)・半径 1 の円です。r cos(θ−π/3)＝2 は加法定理で開いて (1/2)x＋(√3/2)y＝2、つまり x＋√3y＝4 の直線です。</dd>
+<dt>r＝ℓ/(1＋e cosθ) は何の曲線？</dt><dd>原点を焦点、x＝ℓ/e を準線とする2次曲線で、e は離心率です。r＋e r cosθ＝ℓ から r＝ℓ−ex、両辺を2乗して x²＋y²＝(ℓ−ex)²。e＝1/2、ℓ＝3 なら 3x²＋4y²＋12x−36＝0、(x＋2)²/16＋y²/12＝1 の楕円です。</dd>
+<dt>媒介変数表示から t を消すには？</dt><dd>三角関数なら cos²t＋sin²t＝1（双曲線は 1＋tan²t＝1/cos²t）を使い、1次式なら t について解いて代入します。x＝t＋1、y＝t² なら t＝x−1 を代入して y＝(x−1)²＝x²−2x＋1。t の範囲に制限があるときは x・y の範囲も残ることに注意します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/nijikyokusen/?utm_source=kyokuzahyo&amp;utm_medium=site&amp;utm_campaign=nijikyokusen">2次曲線（楕円・双曲線・放物線）</a><a href="https://mirai-type-lab.github.io/sankansu/?utm_source=kyokuzahyo&amp;utm_medium=site&amp;utm_campaign=sankansu">三角関数の加法定理・合成</a><a href="https://mirai-type-lab.github.io/fukusosu/?utm_source=kyokuzahyo&amp;utm_medium=site&amp;utm_campaign=fukusosu">複素数の計算</a><a href="https://mirai-type-lab.github.io/zahyou/?utm_source=kyokuzahyo&amp;utm_medium=site&amp;utm_campaign=zahyou">図形と方程式（円・直線）</a><a href="https://mirai-type-lab.github.io/?utm_source=kyokuzahyo&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kyokuzahyo_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function M(s){return String(s).replace(/-/g,'−')}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+/* 分数 [n,d] */
+function Fr(n,d){if(d===undefined)d=1;if(d===0)throw 'z';if(d<0){n=-n;d=-d}var g=gcd(n,d);return [n/g,d/g]}
+function fa(a,b){return Fr(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}
+function fs(a,b){return fa(a,[-b[0],b[1]])}
+function fm(a,b){return Fr(a[0]*b[0],a[1]*b[1])}
+function fd(a,b){if(b[0]===0)throw 'z';return Fr(a[0]*b[1],a[1]*b[0])}
+function fv(a){return a[0]/a[1]}
+function fz(a){return a[0]===0}
+function fstr(a){return a[1]===1?String(a[0]):a[0]+'/'+a[1]}
+function dec(s){if(!/^\d+(\.\d+)?$/.test(s))throw '数の形が読めません：'+s;var p=s.split('.');if(!p[1])return Fr(parseInt(p[0],10),1);var d=Math.pow(10,p[1].length);return Fr(parseInt(p[0]+p[1],10),d)}
+function norm(s){return String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[－−ー‐]/g,'-').replace(/／/g,'/').replace(/＋/g,'+').replace(/．/g,'.').replace(/ルート|sqrt/g,'√').replace(/pi|ｐｉ/gi,'π').replace(/\s/g,'')}
+/* √ を含む数 c√s */
+function sq(c,s){if(s===0||fz(c))return {c:[0,1],s:1};var m=1;for(var i=2;i*i<=s;i++){while(s%(i*i)===0){s/=i*i;m*=i}}return {c:fm(c,[m,1]),s:s}}
+function pR(str){var s=norm(str).replace(/√\((\d+)\)/g,'√$1');if(s==='')throw '空の欄があります';
+ var m=s.match(/^([+-]?)(\d*\.?\d*)(?:√(\d+))?(?:\/(\d+(?:\.\d+)?))?$/);if(!m||(m[2]===''&&!m[3]))throw '数の形が読めません：'+str;
+ var c=m[2]===''?[1,1]:dec(m[2]);if(m[1]==='-')c=[-c[0],c[1]];if(m[4])c=fd(c,dec(m[4]));
+ var r=sq(c,m[3]?parseInt(m[3],10):1);if(r.s>1e9)throw '数が大きすぎます';return r}
+function pF(str,nm){var r=pR(str);if(r.s!==1)throw (nm||'')+'は√を使わない数で入れてください';return r.c}
+function rs(r){if(fz(r.c))return '0';if(r.s===1)return fstr(r.c);var n=r.c[0],d=r.c[1];return (n<0?'-':'')+(Math.abs(n)===1?'':Math.abs(n))+'√'+r.s+(d>1?'/'+d:'')}
+function rv(r){return fv(r.c)*Math.sqrt(r.s)}
+function rm(a,b){return sq(fm(a.c,b.c),a.s*b.s)}
+function rq(a){return fm(fm(a.c,a.c),[a.s,1])}
+function rsq(f){if(f[0]<0)throw '負の数の√です';return sq([1,f[1]],f[0]*f[1])}
+function rdv(a,b){if(fz(b.c))throw 'z';return rm(a,{c:fd([1,1],fm(b.c,[b.s,1])),s:b.s})}
+function rF(f){return {c:f,s:1}}
+function rneg(a){return {c:[-a.c[0],a.c[1]],s:a.s}}
+function rsum(a,b){if(fz(a.c))return rs(b);if(fz(b.c))return rs(a);if(a.s===b.s)return rs({c:fa(a.c,b.c),s:a.s});var t=rs(b);return rs(a)+(t[0]==='-'?t:'+'+t)}
+/* 角 */
+function pA(str,unit){var s=norm(str);if(s==='')throw '角が空です';
+ if(s.indexOf('π')>=0){var t=s.replace('π','');if(t===''||t==='+')t='1';else if(t==='-')t='-1';else if(t[0]==='/')t='1'+t;else if(/^[+-]\//.test(t))t=t[0]+'1'+t.slice(1);var q=pF(t,'π の係数');return {q:q,v:fv(q)*Math.PI}}
+ if(unit==='deg'){var d=pF(s,'角');var q2=fd(d,[180,1]);return {q:q2,v:fv(q2)*Math.PI}}
+ var v=Number(s);if(!isFinite(v))throw '角の形が読めません：'+str;return {q:null,v:v}}
+function as(q){q=Fr(q[0],q[1]);if(q[0]===0)return '0';var n=q[0],d=q[1];return (n<0?'-':'')+(Math.abs(n)===1?'':Math.abs(n))+'π'+(d>1?'/'+d:'')}
+function adeg(q){var v=fm(q,[180,1]);return fstr(v)+'°'}
+var CT={0:[1,1,1],2:[1,2,3],3:[1,2,2],4:[1,2,1],6:[0,1,1],8:[-1,2,1],9:[-1,2,2],10:[-1,2,3],12:[-1,1,1]};
+function ck(k){k=((k%24)+24)%24;if(k>12)k=24-k;var t=CT[k];return t?sq([t[0],t[1]],t[2]):null}
+function trig(q){if(!q)return null;var k12=fm(q,[12,1]);if(k12[1]!==1)return null;var k=k12[0];var c=ck(k),s=ck(6-k);return c&&s?{c:c,s:s}:null}
+function n4(v){var r=Math.round(v*10000)/10000;if(Object.is(r,-0))r=0;return String(r)}
+function RS(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+M(x[1])+'</b></div>'}).join('')}
+function E(id,m){$(id).innerHTML='<span style="color:#c92a2a">'+M(m==='z'?'0 で割っています':m)+'</span>'}
+
+/* 1. 変換 */
+function c1(){var o=$('r1o'),st=$('s1');o.innerHTML='';try{var L=[];
+ if($('m1').value==='xy'){var x=pR($('x1').value),y=pR($('y1').value);
+  var R2=fa(rq(x),rq(y));L.push(M('r²＝x²＋y²＝('+rs(x)+')²＋('+rs(y)+')²＝'+fstr(rq(x))+'＋'+fstr(rq(y))+'＝'+fstr(R2)));
+  if(fz(R2)){o.innerHTML=RS([['r','0']]);st.innerHTML=M('原点なので r＝0、θ はどの角でもよい（決まらない）');ev();return}
+  var r=rsq(R2);L.push(M('r＝√'+(R2[1]===1?R2[0]:'('+fstr(R2)+')')+'＝'+rs(r)));
+  var cs=rdv(x,r),sn=rdv(y,r);L.push(M('cosθ＝x/r＝'+rs(cs)+'、sinθ＝y/r＝'+rs(sn)));
+  var th=Math.atan2(rv(y),rv(x));if(th<0)th+=2*Math.PI;var k=Math.round(th/(Math.PI/12)),ex=null;
+  if(Math.abs(th-k*Math.PI/12)<1e-9){var q=Fr(k,12);if(trig(q))ex=q}
+  var res=[['r',rs(r)]];
+  if(ex){var q2=ex[0]>ex[1]?fs(ex,[2,1]):ex;L.push(M('両方を満たす角は θ＝'+as(ex)+'（'+adeg(ex)+'）'+(fv(ex)>1?'。−π＜θ≦π なら '+as(q2):'')));
+   res.push(['θ（0≦θ＜2π）',as(ex)],['θ（度）',adeg(ex)],['極座標','('+rs(r)+', '+as(ex)+')'])}
+  else{var deg=th*180/Math.PI;if(!fz(x.c))L.push(M('tanθ＝y/x＝'+rs(rdv(y,x))+'（π/6・π/4 の倍数ではないので約の値）'));
+   L.push(M('点は'+(rv(x)>0?(rv(y)>0?'第1象限':rv(y)<0?'第4象限':'x 軸の正の部分'):rv(x)<0?(rv(y)>0?'第2象限':rv(y)<0?'第3象限':'x 軸の負の部分'):'y 軸上')+'にあるので θ≒'+n4(th)+'（≒'+n4(deg)+'°）'));
+   res.push(['θ（0≦θ＜2π）','≒'+n4(th)],['θ（度）','≒'+n4(deg)+'°'],['極座標','('+rs(r)+', ≒'+n4(th)+')'])}
+  o.innerHTML=RS(res);
+ }else{var r1=pR($('r1').value),a=pA($('t1').value,$('u1').value),T=trig(a.q);
+  if(T){var X=rm(r1,T.c),Y=rm(r1,T.s);var aq=a.q[0]<0?'('+as(a.q)+')':as(a.q);L.push(M('cos'+aq+'＝'+rs(T.c)+'、sin'+aq+'＝'+rs(T.s)));
+   L.push(M('x＝r cosθ＝'+rs(r1)+'×('+rs(T.c)+')＝'+rs(X)));L.push(M('y＝r sinθ＝'+rs(r1)+'×('+rs(T.s)+')＝'+rs(Y)));
+   o.innerHTML=RS([['x',rs(X)],['y',rs(Y)],['直交座標','('+rs(X)+', '+rs(Y)+')'],['θ（度）',adeg(a.q)]])}
+  else{var R=rv(r1),xv=R*Math.cos(a.v),yv=R*Math.sin(a.v);L.push(M('π/6・π/4 の倍数ではないので約の値：x＝r cosθ≒'+n4(xv)+'、y＝r sinθ≒'+n4(yv)));
+   o.innerHTML=RS([['x','≒'+n4(xv)],['y','≒'+n4(yv)]])}
+  if(rv(r1)<0)L.push(M('r が負なので、θ の向きと反対側の点になります'))}
+ st.innerHTML=L.join('<br>');ev()}catch(e){E('s1',typeof e==='string'?e:'計算できませんでした')}}
+$('m1').onchange=function(){var a=$('m1').value==='xy';$('p1a').classList.toggle('hide',!a);$('p1b').classList.toggle('hide',a);c1()};
+['x1','y1','r1','t1'].forEach(function(i){$(i).addEventListener('input',c1)});$('u1').onchange=c1;
+Array.prototype.forEach.call(document.querySelectorAll('.ex:not(.ex2):not(.ex3):not(.ex4)'),function(b){b.onclick=function(){var v=b.getAttribute('data-s').split(',');$('m1').value=v[0];if(v[0]==='xy'){$('x1').value=v[1];$('y1').value=v[2]}else{$('r1').value=v[1];$('t1').value=v[2];$('u1').value='rad'}$('m1').onchange()}});
+
+/* 2. 極方程式 */
+var G2=null;
+function lab2(){var m=$('m2').value,sh=function(i,b){$(i).classList.toggle('hide',!b)};
+ var L={c:['A','B'],a:['a',''],t:['α',''],l:['α','p'],q:['e（離心率）','ℓ'],qs:['e（離心率）','ℓ']}[m];
+ $('l2a').textContent=L[0];$('l2b').textContent=L[1];sh('l2b',!!L[1]);sh('b2',!!L[1]);
+ sh('l2s',m==='q'||m==='qs');sh('s2',m==='q'||m==='qs');sh('l2u',m==='t'||m==='l');sh('u2',m==='t'||m==='l')}
+function lin(cx,cy,c){/* cx x + cy y = c （√あり） */var t=[];var term=function(k,v){if(fz(k.c))return;var s=rs(k);if(s==='1')s='';else if(s==='-1')s='-';else if(s.indexOf('/')>=0)s=s[0]==='-'?'-('+s.slice(1)+')':'('+s+')';t.push((t.length&&s[0]!=='-'?'+':'')+s+v)};term(cx,'x');term(cy,'y');return (t.join('')||'0')+'＝'+rs(c)}
+function c2(){var o=$('r2o'),st=$('st2');o.innerHTML='';G2=null;try{var m=$('m2').value,L=[],res=[];
+ if(m==='a'){var a=pR($('a2').value);var a2=rq(a);L.push(M('r＝'+rs(a)+' の両辺を2乗：r²＝'+fstr(a2)+'、r²＝x²＋y² なので x²＋y²＝'+fstr(a2)));
+  if(rv(a)<0)L.push(M('r が負でも、反対側に同じ距離の点なので同じ円になります'));
+  res.push(['直交座標の方程式','x²＋y²＝'+fstr(a2)],['図形','中心 (0, 0)、半径 '+rs({c:[Math.abs(a.c[0]),a.c[1]],s:a.s})+' の円']);G2={m:'r',r:rs(a),a:'0',b:'2π'}}
+ else if(m==='c'){var A=pR($('a2').value),B=pR($('b2').value);if(fz(A.c)&&fz(B.c))throw 'A と B が両方 0 だと原点だけです';
+  L.push(M('両辺に r を掛ける：r²＝'+rs(A)+'·r cosθ＋'+rs(B)+'·r sinθ'));
+  L.push(M('r²＝x²＋y²、r cosθ＝x、r sinθ＝y より x²＋y²＝'+lin(A,B,rF([0,1])).split('＝')[0]));
+  var h={c:fm(A.c,[1,2]),s:A.s},k={c:fm(B.c,[1,2]),s:B.s},R2=fa(rq(h),rq(k)),R=rsq(R2);
+  var sx=function(v,c){return fz(c.c)?v+'²':'('+v+(rv(c)>0?'-':'+')+rs({c:[Math.abs(c.c[0]),c.c[1]],s:c.s})+')²'};
+  L.push(M('平方完成：'+sx('x',h)+'＋'+sx('y',k)+'＝'+fstr(R2)));
+  res.push(['直交座標の方程式',sx('x',h)+'＋'+sx('y',k)+'＝'+fstr(R2)],['中心','('+rs(h)+', '+rs(k)+')'],['半径',rs(R)],['図形','原点を通る円']);
+  L.push(M('中心 ('+rs(h)+', '+rs(k)+')、半径 '+rs(R)+' の円（原点を通る）。θ が 0 から π まで動くと1周します'));
+  G2={m:'r',r:'('+rs(A)+')*cos(θ)+('+rs(B)+')*sin(θ)',a:'0',b:'π'}}
+ else if(m==='t'){var al=pA($('a2').value,$('u2').value),T=trig(al.q);
+  if(T){if(fz(T.c.c)){L.push(M('cosα＝0 なので y 軸'));res.push(['直交座標の方程式','x＝0'])}else{var tn=rdv(T.s,T.c);L.push(M('原点を通り、x 軸と '+as(al.q)+' の角をなす直線。傾きは tan'+as(al.q)+'＝'+rs(tn)));var ts=rs(tn);res.push(['直交座標の方程式','y＝'+(ts==='1'?'':ts==='-1'?'-':ts==='0'?'0':ts.indexOf('/')>=0?'('+ts+')':ts)+(ts==='0'?'':'x')])}}
+  else{if(Math.abs(Math.cos(al.v))<1e-12)res.push(['直交座標の方程式','x＝0']);else{L.push(M('傾き tanα≒'+n4(Math.tan(al.v))+'（約の値）'));res.push(['直交座標の方程式','y≒'+n4(Math.tan(al.v))+'x'])}}
+  L.push(M('r は負の値もとるので、原点の反対側も含めた直線全体になります'));res.push(['図形','原点を通る直線']);
+  G2={m:'xy',x:'t*cos('+al.v+')',y:'t*sin('+al.v+')',a:'-5',b:'5'}}
+ else if(m==='l'){var al2=pA($('a2').value,$('u2').value),p=pR($('b2').value),T2=trig(al2.q);
+  L.push(M('加法定理で開く：r cosθ cosα＋r sinθ sinα＝'+rs(p)+' → x cosα＋y sinα＝'+rs(p)));
+  if(T2){L.push(M('cos'+as(al2.q)+'＝'+rs(T2.c)+'、sin'+as(al2.q)+'＝'+rs(T2.s)+' を入れる：'+lin(T2.c,T2.s,p)));
+   var den=1;[T2.c,T2.s].forEach(function(z){den=den*z.c[1]/gcd(den,z.c[1])});
+   var mul=rF([den,1]),e1=rm(T2.c,mul),e2=rm(T2.s,mul),e3=rm(p,mul);
+   var eq=den>1?lin(e1,e2,e3):lin(T2.c,T2.s,p);if(den>1)L.push(M('両辺を '+den+' 倍：'+eq));
+   var fx=rm(p,T2.c),fy=rm(p,T2.s);
+   res.push(['直交座標の方程式',eq],['原点からの距離',rs({c:[Math.abs(p.c[0]),p.c[1]],s:p.s})],['原点から下ろした垂線の足','('+rs(fx)+', '+rs(fy)+')']);
+   L.push(M('原点からこの直線に下ろした垂線の足は (p cosα, p sinα)＝('+rs(fx)+', '+rs(fy)+')、距離 |p|'))}
+  else{res.push(['直交座標の方程式','≒'+n4(Math.cos(al2.v))+'x＋'+n4(Math.sin(al2.v))+'y＝'+rs(p)])}
+  G2={m:'xy',x:'('+rv(p)+')*cos('+al2.v+')-t*sin('+al2.v+')',y:'('+rv(p)+')*sin('+al2.v+')+t*cos('+al2.v+')',a:'-6',b:'6'}}
+ else{var e=pF($('a2').value,'e '),l=pF($('b2').value,'ℓ '),sg=Number($('s2').value),u=m==='q'?'x':'y',v=m==='q'?'y':'x',tf=m==='q'?'cos':'sin';
+  if(e[0]<0)throw 'e は 0 以上で入れてください';if(l[0]<=0)throw 'ℓ は正の数で入れてください';
+  var sgs=sg>0?'＋':'−';var es=fstr(e)==='1'?'':fstr(e);
+  L.push(M('r(1'+sgs+es+tf+'θ)＝'+fstr(l)+' → r'+sgs+es+'r'+tf+'θ＝'+fstr(l)+' → r＝'+fstr(l)+(sg>0?'−':'＋')+es+u));
+  L.push(M('両辺を2乗して r²＝x²＋y²：x²＋y²＝('+fstr(l)+(sg>0?'−':'＋')+es+u+')²'));
+  var one=fs([1,1],fm(e,e)),D=fm(fm([2*sg,1],e),l),Fc=fm([-1,1],fm(l,l));
+  var pol=function(cu,cv,d,f){var t=[];var tm=function(k,s){if(fz(k))return;var q=fstr(k);if(s&&q==='1')q='';else if(s&&q==='-1')q='-';else if(s&&q.indexOf('/')>=0)q=q[0]==='-'?'-('+q.slice(1)+')':'('+q+')';t.push((t.length&&q[0]!=='-'?'+':'')+q+s)};
+   if(u==='x'){tm(cu,'x²');tm(cv,'y²');tm(d,'x')}else{tm(cv,'x²');tm(cu,'y²');tm(d,'y')}tm(f,'');return (t.join('')||'0')+'＝0'};
+  var gen=pol(one,[1,1],D,Fc);L.push(M('整理：'+gen));res.push(['直交座標の方程式',gen]);
+  var A0=u==='x'?one:[1,1],C0=u==='x'?[1,1]:one,D0=u==='x'?D:[0,1],E0=u==='x'?[0,1]:D;
+  if(fz(e)){res.push(['曲線','円（e＝0）']);L.push(M('e＝0 なので原点が中心、半径 '+fstr(l)+' の円'))}
+  else{var dir=fd(fm([sg,1],l),e);L.push(M('焦点は原点、準線は '+u+'＝'+fstr(dir)+'（r＝e×（準線までの距離））'));
+   var sqt=function(w,c){return fz(c)?w+'²':'('+w+(c[0]>0?'-':'+')+fstr([Math.abs(c[0]),c[1]])+')²'};
+   if(e[0]===e[1]){var c4=fm([-2*sg,1],l),vx=fm([sg,1],fd(l,[2,1]));L.push(M('e＝1 なので放物線：'+v+'²＝'+fstr(c4)+'('+u+(vx[0]>0?'−':'＋')+fstr([Math.abs(vx[0]),vx[1]])+')、頂点 '+(u==='x'?'('+fstr(vx)+', 0)':'(0, '+fstr(vx)+')')));
+    res.push(['曲線','放物線（e＝1）'],['標準形',v+'²＝'+fstr(c4)+'('+u+(vx[0]>0?'-':'+')+fstr([Math.abs(vx[0]),vx[1]])+')'],['焦点','(0, 0)'],['準線',u+'＝'+fstr(dir)])}
+   else{var u0=fd(fm([-sg,1],fm(e,l)),one),a2=fd(fm(l,l),fm(one,one)),b2=fd(fm(l,l),one);
+    var ell=one[0]>0,b2a=ell?b2:fm([-1,1],b2);
+    var stdf=sqt(u,u0)+'/'+fstr(a2)+(ell?'＋':'−')+v+'²/'+fstr(b2a)+'＝1';
+    L.push(M(u+' について平方完成して標準形：'+stdf));
+    var cen=u==='x'?'('+fstr(u0)+', 0)':'(0, '+fstr(u0)+')',f2=fa(u0,u0);
+    res.push(['曲線',ell?'楕円（0＜e＜1）':'双曲線（e＞1）'],['標準形',stdf],['中心',cen],['焦点','(0, 0) と '+(u==='x'?'('+fstr(f2)+', 0)':'(0, '+fstr(f2)+')')],['準線',u+'＝'+fstr(dir)]);
+    L.push(M('中心 '+cen+'、焦点は原点と、中心について原点と対称な点'))}}
+  var link='https://mirai-type-lab.github.io/nijikyokusen/?A='+encodeURIComponent(fstr(A0))+'&C='+encodeURIComponent(fstr(C0))+'&D='+encodeURIComponent(fstr(D0))+'&E='+encodeURIComponent(fstr(E0))+'&F='+encodeURIComponent(fstr(Fc))+'&utm_source=kyokuzahyo&utm_medium=site&utm_campaign=nijikyokusen';
+  L.push('<a href="'+link+'">この式を「2次曲線の計算」で開く（焦点・頂点・漸近線など）</a>');
+  var sgl=(m==='q'?(sg>0?1:0):(sg>0?1.5:0.5)),par=e[0]===e[1];G2={m:'r',r:fstr(l)+'/(1'+(sg>0?'+':'-')+'('+fstr(e)+')*'+tf+'(θ))',a:par?(sgl+0.25)+'π':'0',b:par?(sgl+1.75)+'π':'2π'}}
+ o.innerHTML=RS(res);st.innerHTML=L.join('<br>');ev()}catch(er){E('st2',typeof er==='string'?er:'計算できませんでした')}}
+$('m2').onchange=function(){var m=$('m2').value,d={c:['2','0'],a:['3',''],t:['π/3',''],l:['π/3','2'],q:['1/2','3'],qs:['2','3']}[m];$('a2').value=d[0];$('b2').value=d[1];$('u2').value='rad';lab2();c2()};
+['a2','b2'].forEach(function(i){$(i).addEventListener('input',c2)});$('s2').onchange=c2;$('u2').onchange=c2;
+Array.prototype.forEach.call(document.querySelectorAll('.ex2'),function(b){b.onclick=function(){var v=b.getAttribute('data-s').split(',');$('m2').value=v[0];lab2();$('a2').value=v[1];$('b2').value=v[2];if(v[3])$('s2').value=v[3];$('u2').value='rad';c2()}});
+
+/* 3. 媒介変数 */
+var P3={e:[['h','0'],['a','3'],['k','0'],['b','2']],h:[['h','0'],['a','2'],['k','0'],['b','3']],p:[['a','1'],['b','1'],['c','1'],['d','0'],['e','0']],l:[['x₀','1'],['a','2'],['y₀','2'],['b','-3']]},G3=null;
+function bld3(){var m=$('m3').value;$('p3').innerHTML=P3[m].map(function(z,i){return '<span>'+z[0]+'</span><input id="v3_'+i+'" value="'+z[1]+'">'}).join('');
+ P3[m].forEach(function(z,i){$('v3_'+i).addEventListener('input',c3)})}
+function c3(){var o=$('r3o'),st=$('st3');o.innerHTML='';G3=null;try{var m=$('m3').value,V=P3[m].map(function(z,i){return pF($('v3_'+i).value,z[0]+' ')}),L=[],res=[];
+ var sh=function(w,c){return fz(c)?w+'²':'('+w+(c[0]>0?'-':'+')+fstr([Math.abs(c[0]),c[1]])+')²'},sw=function(w,c){return fz(c)?w:'('+w+(c[0]>0?'-':'+')+fstr([Math.abs(c[0]),c[1]])+')'};
+ if(m==='e'||m==='h'){var h=V[0],a=V[1],k=V[2],b=V[3];if(fz(a)||fz(b))throw 'a と b は 0 以外で入れてください';
+  var a2=fm(a,a),b2=fm(b,b);
+  if(m==='e'){L.push(M('cos t＝'+sw('x',h)+'/'+fstr(a)+'、sin t＝'+sw('y',k)+'/'+fstr(b)));L.push(M('cos²t＋sin²t＝1 に入れる：'+sh('x',h)+'/'+fstr(a2)+'＋'+sh('y',k)+'/'+fstr(b2)+'＝1'));
+   if(a2[0]===b2[0]&&a2[1]===b2[1]){res.push(['t を消した式',sh('x',h)+'＋'+sh('y',k)+'＝'+fstr(a2)],['図形','中心 ('+fstr(h)+', '+fstr(k)+')、半径 '+fstr([Math.abs(a[0]),a[1]])+' の円'])}
+   else res.push(['t を消した式',sh('x',h)+'/'+fstr(a2)+'＋'+sh('y',k)+'/'+fstr(b2)+'＝1'],['図形','中心 ('+fstr(h)+', '+fstr(k)+') の楕円']);
+   G3={m:'xy',x:fstr(h)+'+('+fstr(a)+')*cos(t)',y:fstr(k)+'+('+fstr(b)+')*sin(t)',a:'0',b:'2π'}}
+  else{L.push(M('1/cos t＝'+sw('x',h)+'/'+fstr(a)+'、tan t＝'+sw('y',k)+'/'+fstr(b)));L.push(M('1/cos²t−tan²t＝1 に入れる：'+sh('x',h)+'/'+fstr(a2)+'−'+sh('y',k)+'/'+fstr(b2)+'＝1'));
+   res.push(['t を消した式',sh('x',h)+'/'+fstr(a2)+'−'+sh('y',k)+'/'+fstr(b2)+'＝1'],['図形','中心 ('+fstr(h)+', '+fstr(k)+') の双曲線']);
+   G3={m:'xy',x:fstr(h)+'+('+fstr(a)+')/cos(t)',y:fstr(k)+'+('+fstr(b)+')*tan(t)',a:'0',b:'2π'}}}
+ else if(m==='p'){var A=V[0],B=V[1],C=V[2],D=V[3],Ee=V[4];if(fz(A))throw 'a は 0 以外で入れてください';
+  var co=function(k){var q=fstr(k);return q==='1'?'':q==='-1'?'-':q.indexOf('/')>=0?'('+q+')':q},dv=fstr(A)==='1'?sw('x',B):sw('x',B)+'/'+fstr(A),pq=fstr(A)==='1'?dv:'('+dv+')';L.push(M('x＝'+co(A)+'t＋'+fstr(B)+' を t について解く：t＝'+dv));
+  var p2=fd(C,fm(A,A)),p1=fs(fd(D,A),fd(fm([2,1],fm(B,C)),fm(A,A))),p0=fa(fs(fd(fm(C,fm(B,B)),fm(A,A)),fd(fm(D,B),A)),Ee);
+  L.push(M('y の式に代入：y＝'+co(C)+pq+'²'+(fz(D)?'':'＋'+co(D)+pq)+(fz(Ee)?'':'＋'+fstr(Ee))));
+  var t=[];var tm=function(k,s){if(fz(k))return;var q=fstr(k);if(s&&q==='1')q='';else if(s&&q==='-1')q='-';else if(s&&q.indexOf('/')>=0)q=q[0]==='-'?'-('+q.slice(1)+')':'('+q+')';t.push((t.length&&q[0]!=='-'?'+':'')+q+s)};tm(p2,'x²');tm(p1,'x');tm(p0,'');
+  var eq='y＝'+(t.join('')||'0');L.push(M('展開して整理：'+eq));
+  res.push(['t を消した式',eq],['図形',fz(C)?'直線':'放物線']);
+  if(!fz(p2)){var vx=fd(fm([-1,1],p1),fm([2,1],p2)),vy=fs(p0,fd(fm(p1,p1),fm([4,1],p2)));res.push(['頂点','('+fstr(vx)+', '+fstr(vy)+')'])}
+  G3={m:'xy',x:'('+fstr(A)+')*t+('+fstr(B)+')',y:'('+fstr(C)+')*t^2+('+fstr(D)+')*t+('+fstr(Ee)+')',a:'-4',b:'4'}}
+ else{var x0=V[0],a3=V[1],y0=V[2],b3=V[3];if(fz(a3)&&fz(b3))throw 'a と b が両方 0 だと点です';var sg3=(b3[0]<0||(fz(b3)&&a3[0]>0))?-1:1;
+  L.push(M('x の式に '+fstr(b3)+' を、y の式に '+fstr(a3)+' を掛けて引き、t を消す：'+fstr(b3)+'(x−'+fstr(x0)+')−'+fstr(a3)+'(y−'+fstr(y0)+')＝0'));
+  var cc=fs(fm(b3,x0),fm(a3,y0)),eq3=lin(rF(fm([sg3,1],b3)),rF(fm([-sg3,1],a3)),rF(fm([sg3,1],cc)));L.push(M('整理'+(sg3<0?'（両辺に −1 を掛ける）':'')+'：'+eq3));
+  res.push(['t を消した式',eq3],['図形','点 ('+fstr(x0)+', '+fstr(y0)+') を通り、向き ('+fstr(a3)+', '+fstr(b3)+') の直線']);
+  if(!fz(a3))res.push(['傾き',fstr(fd(b3,a3))]);
+  G3={m:'xy',x:fstr(x0)+'+('+fstr(a3)+')*t',y:fstr(y0)+'+('+fstr(b3)+')*t',a:'-3',b:'3'}}
+ o.innerHTML=RS(res);st.innerHTML=L.join('<br>');ev()}catch(er){E('st3',typeof er==='string'?er:'計算できませんでした')}}
+$('m3').onchange=function(){bld3();c3()};
+Array.prototype.forEach.call(document.querySelectorAll('.ex3'),function(b){b.onclick=function(){var v=b.getAttribute('data-s').split(',');$('m3').value=v[0];bld3();v.slice(1).forEach(function(z,i){$('v3_'+i).value=z});c3()}});
+
+/* 4. 式の読みとりとグラフ */
+function cmp(src,vn){var s=norm(src).replace(/theta|θ/g,'θ').replace(/×/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/（/g,'(').replace(/）/g,')');
+ var tk=[],i=0,names=['sqrt','sin','cos','tan','abs','exp','log','ln','√','π','θ','t','e'];
+ while(i<s.length){var ch=s[i];if(/[0-9.]/.test(ch)){var j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;var nv=Number(s.slice(i,j));if(!isFinite(nv))throw '数が読めません';tk.push({k:'n',v:nv});i=j;continue}
+  if('+-*/^()'.indexOf(ch)>=0){tk.push({k:ch});i++;continue}
+  var hit=null;for(var q=0;q<names.length;q++){if(s.substr(i,names[q].length)===names[q]){hit=names[q];break}}
+  if(!hit)throw '読めない文字があります：'+ch;i+=hit.length;
+  if(hit==='π')tk.push({k:'n',v:Math.PI});else if(hit==='e')tk.push({k:'n',v:Math.E});else if(hit==='θ'||hit==='t')tk.push({k:'v'});else tk.push({k:'f',v:hit==='√'?'sqrt':hit})}
+ var p=0;function pk(){return tk[p]}
+ function ex(){var a=tm();while(pk()&&(pk().k==='+'||pk().k==='-')){var o=tk[p++].k,b=tm();a=o==='+'?(function(a,b){return function(x){return a(x)+b(x)}})(a,b):(function(a,b){return function(x){return a(x)-b(x)}})(a,b)}return a}
+ function st(t){return t&&(t.k==='n'||t.k==='v'||t.k==='f'||t.k==='(')}
+ function tm(){var a=un();while(pk()&&(pk().k==='*'||pk().k==='/'||st(pk()))){var o=pk().k==='/'?'/':'*';if(pk().k==='*'||pk().k==='/')p++;var b=un();a=o==='*'?(function(a,b){return function(x){return a(x)*b(x)}})(a,b):(function(a,b){return function(x){return a(x)/b(x)}})(a,b)}return a}
+ function un(){if(pk()&&pk().k==='-'){p++;var a=un();return function(x){return -a(x)}}if(pk()&&pk().k==='+'){p++;return un()}return pw()}
+ function pw(){var a=at();if(pk()&&pk().k==='^'){p++;var b=un();return function(x){return Math.pow(a(x),b(x))}}return a}
+ function at(){var t=tk[p++];if(!t)throw '式が途中で終わっています';
+  if(t.k==='n'){var c=t.v;return function(){return c}}if(t.k==='v')return function(x){return x};
+  if(t.k==='('){var a=ex();if(!pk()||pk().k!==')')throw '( と ) の数が合いません';p++;return a}
+  if(t.k==='f'){var F={sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,abs:Math.abs,exp:Math.exp,log:Math.log,ln:Math.log}[t.v];var g;
+   if(pk()&&pk().k==='('){g=at()}else{g=pw();while(pk()&&(pk().k==='n'||pk().k==='v')){var h2=pw(),g0=g;g=(function(a,b){return function(x){return a(x)*b(x)}})(g0,h2)}}
+   if(pk()&&pk().k==='^'&&t.v!=='sqrt'){/* sin^2 は sin(..)^2 として扱わない */}
+   return function(x){return F(g(x))}}
+  throw '式の形が読めません'}
+ if(!tk.length)throw '式が空です';var f=ex();if(p<tk.length)throw '式の形が読めません（'+(tk[p].k)+' のあたり）';if(!vn)f(0);return f}
+function rng(s){var v=cmp(s,false)(0);if(!isFinite(v))throw '範囲が読めません';return v}
+function c4(){var o=$('r4o'),sv=$('fig4');o.innerHTML='';try{var pol=$('m4').value==='r',a=rng($('q0').value),b=rng($('q1').value);if(!(b>a))throw 'おわりは、はじめより大きくしてください';if(b-a>200)throw '範囲が広すぎます';
+ var fx,fy;if(pol){var fr=cmp($('fr').value,true);fx=function(t){var r=fr(t);return r*Math.cos(t)};fy=function(t){var r=fr(t);return r*Math.sin(t)}}else{fx=cmp($('fx').value,true);fy=cmp($('fy').value,true)}
+ var N=1600,P=[];for(var i=0;i<=N;i++){var t=a+(b-a)*i/N,x=fx(t),y=fy(t);P.push(isFinite(x)&&isFinite(y)&&Math.abs(x)<1e8&&Math.abs(y)<1e8?[x,y]:null)}
+ var Q=P.filter(Boolean);if(Q.length<2)throw 'この範囲では点が描けません（√ の中が負など）';
+ var xs=Q.map(function(z){return z[0]}).sort(function(m,n){return m-n}),ys=Q.map(function(z){return z[1]}).sort(function(m,n){return m-n});
+ var pc=function(A,q){return A[Math.min(A.length-1,Math.max(0,Math.round(q*(A.length-1))))]};
+ var x0=xs[0],x1=xs[xs.length-1],y0=ys[0],y1=ys[ys.length-1];
+ var wx=pc(xs,.9)-pc(xs,.1),wy=pc(ys,.9)-pc(ys,.1),wm=Math.max(wx,wy);if(x1-x0>4*wm+1e-9){x0=Math.max(x0,pc(xs,.1)-.4*wm);x1=Math.min(x1,pc(xs,.9)+.4*wm)}if(y1-y0>4*wm+1e-9){y0=Math.max(y0,pc(ys,.1)-.4*wm);y1=Math.min(y1,pc(ys,.9)+.4*wm)}
+ x0=Math.min(x0,0);x1=Math.max(x1,0);y0=Math.min(y0,0);y1=Math.max(y1,0);
+ var sp=Math.max(x1-x0,y1-y0,1e-6)*1.12,cx=(x0+x1)/2,cy=(y0+y1)/2,W=300,k=W/sp;
+ var X=function(x){return (W/2+(x-cx)*k)},Y=function(y){return (W/2-(y-cy)*k)};
+ var s='',st2=Math.pow(10,Math.floor(Math.log10(sp/2)));if(sp/st2>12)st2*=2;if(sp/st2>12)st2*=2.5;
+ for(var g=Math.ceil((cx-sp/2)/st2)*st2;g<=cx+sp/2;g+=st2){s+='<line x1="'+X(g).toFixed(1)+'" y1="0" x2="'+X(g).toFixed(1)+'" y2="300" stroke="#f0f2f6"/>'}
+ for(var g2=Math.ceil((cy-sp/2)/st2)*st2;g2<=cy+sp/2;g2+=st2){s+='<line x1="0" y1="'+Y(g2).toFixed(1)+'" x2="300" y2="'+Y(g2).toFixed(1)+'" stroke="#f0f2f6"/>'}
+ s+='<line x1="'+X(0).toFixed(1)+'" y1="0" x2="'+X(0).toFixed(1)+'" y2="300" stroke="#bbb"/><line x1="0" y1="'+Y(0).toFixed(1)+'" x2="300" y2="'+Y(0).toFixed(1)+'" stroke="#bbb"/>';
+ var d='',prev=null;P.forEach(function(z){if(!z){prev=null;return}var px=X(z[0]),py=Y(z[1]);var far=Math.abs(px-150)>3000||Math.abs(py-150)>3000;if(far){prev=null;return}
+  if(prev&&Math.hypot(px-prev[0],py-prev[1])<90)d+='L'+px.toFixed(1)+' '+py.toFixed(1);else d+='M'+px.toFixed(1)+' '+py.toFixed(1);prev=[px,py]});
+ s+='<path d="'+d+'" fill="none" stroke="#3b5bdb" stroke-width="2" stroke-linejoin="round"/>';
+ var f0=P[0];if(f0)s+='<circle cx="'+X(f0[0]).toFixed(1)+'" cy="'+Y(f0[1]).toFixed(1)+'" r="3.5" fill="#c92a2a"/>';
+ s+='<text x="6" y="294" font-size="11" fill="#888">目盛り '+n4(st2)+'</text>';sv.innerHTML=s;
+ o.innerHTML=RS([['x の範囲（表示）',n4(cx-sp/2)+' 〜 '+n4(cx+sp/2)],['y の範囲（表示）',n4(cy-sp/2)+' 〜 '+n4(cy+sp/2)]]);ev()}
+ catch(er){sv.innerHTML='';o.innerHTML='<div style="grid-column:1/-1;color:#c92a2a">'+M(typeof er==='string'?er:'描けませんでした')+'</div>'}}
+function m4(){var r=$('m4').value==='r';$('p4r').classList.toggle('hide',!r);$('p4x').classList.toggle('hide',r);$('l4a').textContent=(r?'θ':'t')+' のはじめ';$('l4b').textContent=(r?'θ':'t')+' のおわり'}
+$('m4').onchange=function(){m4();c4()};['fr','fx','fy','q0','q1'].forEach(function(i){$(i).addEventListener('input',c4)});
+function setG(G){if(!G)return;$('m4').value=G.m;if(G.m==='r')$('fr').value=G.r;else{$('fx').value=G.x;$('fy').value=G.y}$('q0').value=G.a;$('q1').value=G.b;m4();c4();$('plot').scrollIntoView({behavior:'smooth'})}
+$('g2').onclick=function(){setG(G2)};$('g3').onclick=function(){setG(G3)};
+Array.prototype.forEach.call(document.querySelectorAll('.ex4'),function(b){b.onclick=function(){var v=b.getAttribute('data-s').split(',');$('m4').value=v[0];if(v[0]==='r'){$('fr').value=v[1];$('q0').value=v[2];$('q1').value=v[3]}else{$('fx').value=v[1];$('fy').value=v[2];$('q0').value=v[3];$('q1').value=v[4]}m4();c4()}});
+var qs=new URLSearchParams(location.search);
+if(qs.has('r')){$('m4').value='r';$('fr').value=qs.get('r')}else if(qs.has('x')&&qs.has('y')){$('m4').value='xy';$('fx').value=qs.get('x');$('fy').value=qs.get('y')}
+if(qs.has('a'))$('q0').value=qs.get('a');if(qs.has('b'))$('q1').value=qs.get('b');
+$('cb').onclick=function(){var u=new URL(location.href.split('?')[0]);if($('m4').value==='r')u.searchParams.set('r',$('fr').value);else{u.searchParams.set('x',$('fx').value);u.searchParams.set('y',$('fy').value)}u.searchParams.set('a',$('q0').value);u.searchParams.set('b',$('q1').value);try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());$('cb').textContent='コピーしました'};
+gt=true;lab2();bld3();m4();c1();c2();c3();c4();gt=false;
+})();
+</script>
+</body>
+</html>

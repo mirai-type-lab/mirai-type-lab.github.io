@@ -282,3 +282,4 @@ https://mirai-type-lab.github.io/goshin/
 https://mirai-type-lab.github.io/baisu/
 https://mirai-type-lab.github.io/soneki/
 https://mirai-type-lab.github.io/nijikyokusen/
+https://mirai-type-lab.github.io/kyokuzahyo/
