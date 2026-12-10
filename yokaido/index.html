@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>溶解度の計算｜飽和溶液・冷却や蒸発で出てくる結晶の量・水和物の析出を途中式つきで</title>
+<meta name="description" content="溶解度（水100gに溶ける溶質の g）から、飽和溶液の溶質と水の量・質量パーセント濃度、温度を下げたときに出てくる結晶の量（飽和溶液から・溶質と水の量から）、水を蒸発させたときの析出量、硫酸銅五水和物のような水和物の析出量を途中式つきで計算。化学基礎・化学・中学理科の問題に。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/yokaido/">
+<meta property="og:title" content="溶解度の計算（途中式つき）">
+<meta property="og:description" content="飽和溶液・冷却や蒸発の析出量・水和物を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/yokaido/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"溶解度の計算","url":"https://mirai-type-lab.github.io/yokaido/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"溶解度とは？","acceptedAnswer":{"@type":"Answer","text":"ふつうは水100gに溶ける溶質の最大の質量（g）のことです。溶解度S の飽和溶液では 溶質：水：溶液＝S：100：(100＋S) の比になります。"}},{"@type":"Question","name":"冷やしたときに出てくる結晶の量の求め方は？","acceptedAnswer":{"@type":"Answer","text":"高い温度の溶解度を S₁、低い温度の溶解度を S₂ とすると、(100＋S₁)g の飽和溶液から (S₁−S₂)g 出てきます。飽和溶液が W g なら 析出量＝W×(S₁−S₂)÷(100＋S₁) です。"}},{"@type":"Question","name":"水和物が出てくるときは？","acceptedAnswer":{"@type":"Answer","text":"出てくる結晶 x g の中に水も入るので、残った溶液について（溶質）÷（溶液）＝S₂÷(100＋S₂) の式を立てて x を求めます。結晶中の無水物の割合は 無水物の式量÷水和物の式量 です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>溶解度の計算</h1>
+<p class="sub">飽和溶液・冷却や蒸発で出てくる結晶の量・水和物の析出を途中式つきで</p>
+<p class="note">溶解度は「水100gに溶ける溶質の g」で入れてください。値は問題文や教科書の溶解度の表（溶解度曲線）から読みます。入っている数字は例です。</p>
+
+<h2>1. 飽和溶液の量と濃度</h2>
+<div class="card">
+<div class="g">
+<span>溶解度 S <small>g／水100g</small></span><input id="s1" inputmode="decimal" value="36">
+<span>わかっている量</span><select id="k1"><option value="w">水の質量</option><option value="a">飽和溶液の質量</option><option value="x">溶質の質量</option></select>
+<span>その質量 <small>g</small></span><input id="m1" inputmode="decimal" value="50">
+</div>
+<div class="res"><div>溶質<b id="r1a">-</b></div><div>水<b id="r1b">-</b></div><div>飽和溶液<b id="r1c">-</b></div><div>質量パーセント濃度<b id="r1d">-</b></div></div>
+<div class="steps" id="x1"></div>
+</div>
+
+<h2>2. 温度を下げたときに出てくる結晶</h2>
+<div class="card">
+<div class="tabs"><button id="mA" class="on" type="button">飽和溶液から</button><button id="mB" type="button">溶質と水の量から</button></div>
+<div class="g">
+<span>はじめの温度の溶解度 S₁ <small>g／水100g（飽和溶液からの時）</small></span><input id="sh" inputmode="decimal" value="109">
+<span>下げた温度の溶解度 S₂ <small>g／水100g</small></span><input id="sl" inputmode="decimal" value="32">
+</div>
+<div id="pA"><div class="g" style="margin-top:8px"><span>飽和溶液の質量 W <small>g</small></span><input id="W" inputmode="decimal" value="209"></div></div>
+<div id="pB" style="display:none"><div class="g" style="margin-top:8px"><span>溶かした溶質 <small>g</small></span><input id="ma" inputmode="decimal" value="60"><span>水 <small>g</small></span><input id="mw" inputmode="decimal" value="100"></div></div>
+<div class="big"><small>出てくる結晶</small><b id="o2">-</b></div>
+<div class="steps" id="x2"></div>
+</div>
+
+<h2>3. 水を蒸発させたときに出てくる結晶</h2>
+<div class="card">
+<div class="g">
+<span>その温度の溶解度 S <small>g／水100g</small></span><input id="s3" inputmode="decimal" value="36">
+<span>飽和溶液の質量 <small>g（空なら析出量だけ）</small></span><input id="W3" inputmode="decimal" value="136">
+<span>蒸発させた水 <small>g</small></span><input id="e3" inputmode="decimal" value="25">
+</div>
+<p class="note">温度は変えずに、飽和溶液から水だけを蒸発させる場合です。</p>
+<div class="big"><small>出てくる結晶</small><b id="o3">-</b></div>
+<div class="steps" id="x3"></div>
+</div>
+
+<h2>4. 水和物の結晶が出てくるとき（冷却）</h2>
+<div class="card">
+<div class="g">
+<span>無水物の式量 <small>例 CuSO₄＝160</small></span><input id="fa" inputmode="decimal" value="160">
+<span>水和物の式量 <small>例 CuSO₄·5H₂O＝250</small></span><input id="fh" inputmode="decimal" value="250">
+<span>はじめの温度の溶解度 S₁ <small>無水物の g／水100g</small></span><input id="hh" inputmode="decimal" value="40">
+<span>下げた温度の溶解度 S₂ <small>無水物の g／水100g</small></span><input id="hl" inputmode="decimal" value="20">
+<span>飽和溶液の質量 W <small>g</small></span><input id="hw" inputmode="decimal" value="140">
+</div>
+<div class="big"><small>出てくる水和物の結晶</small><b id="o4">-</b></div>
+<div class="steps" id="x4"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>溶解度と質量パーセント濃度のちがいは？</dt><dd>溶解度は水100gあたりの溶質の g、質量パーセント濃度は溶液全体に対する溶質の割合（％）です。飽和溶液の濃度は S÷(100＋S)×100 ％ です。</dd>
+<dt>冷やして出てくる量はなぜ (S₁−S₂) なの？</dt><dd>水100g に S₁ g 溶けていた溶液を冷やすと、S₂ g までしか溶けていられないので、差の (S₁−S₂) g が結晶になります。溶液の量が (100＋S₁) g の何倍かを考えて比例させます。</dd>
+<dt>溶けきれていない（飽和していない）溶液を冷やすときは？</dt><dd>「溶質と水の量から」を使ってください。冷やした温度で水に溶けていられる量（水×S₂÷100）より多い分だけが出てきます。少なければ結晶は出てきません。</dd>
+<dt>水和物で (S₁−S₂) の比例が使えないのはなぜ？</dt><dd>結晶の中に水も取りこまれて溶液の水が減るためです。残った溶液が飽和していることから式を立てます。</dd>
+</dl>
+<p class="note">答えは有効数字4けたで表示しているので、問題の指示に合わせて丸めてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/noudo/?utm_source=yokaido&amp;utm_medium=site&amp;utm_campaign=noudo">食塩水の濃度</a><a href="https://mirai-type-lab.github.io/mol/?utm_source=yokaido&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/kitai/?utm_source=yokaido&amp;utm_medium=site&amp;utm_campaign=kitai">気体の法則（PV＝nRT）</a><a href="https://mirai-type-lab.github.io/ph/?utm_source=yokaido&amp;utm_medium=site&amp;utm_campaign=ph">pHと中和滴定</a><a href="https://mirai-type-lab.github.io/?utm_source=yokaido&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','yokaido_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/，/g,',').trim()}
+function r4(x){if(!isFinite(x))return '-';return String(+x.toPrecision(4))}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+function g(x){return r4(x)+' g'}
+function calc1(){var S=num($('s1').value),k=$('k1').value,m=num($('m1').value);
+ if(!(S>0&&m>0)){['r1a','r1b','r1c','r1d'].forEach(function(i){$(i).textContent='-'});$('x1').textContent='溶解度と質量を入れてください（0より大きく）。';return}
+ var w,a,t,x='飽和溶液では 溶質：水：溶液＝'+r4(S)+'：100：'+r4(100+S)+'<br>';
+ if(k==='w'){w=m;a=m*S/100;t=w+a;x+='溶質＝'+r4(m)+'×'+r4(S)+'÷100＝'+r4(a)+' g<br>溶液＝'+r4(w)+'＋'+r4(a)+'＝'+r4(t)+' g'}
+ else if(k==='a'){t=m;a=m*S/(100+S);w=t-a;x+='溶質＝'+r4(m)+'×'+r4(S)+'÷'+r4(100+S)+'＝'+r4(a)+' g<br>水＝'+r4(t)+'−'+r4(a)+'＝'+r4(w)+' g'}
+ else{a=m;w=m*100/S;t=w+a;x+='水＝'+r4(m)+'×100÷'+r4(S)+'＝'+r4(w)+' g<br>溶液＝'+r4(w)+'＋'+r4(a)+'＝'+r4(t)+' g'}
+ var p=a/t*100;x+='<br>濃度＝'+r4(a)+'÷'+r4(t)+'×100＝'+r4(p)+' ％（＝S÷(100＋S)×100）';
+ $('r1a').textContent=g(a);$('r1b').textContent=g(w);$('r1c').textContent=g(t);$('r1d').textContent=r4(p)+' ％';$('x1').innerHTML=x;ev()}
+var mode='A';
+function calc2(){var Sh=num($('sh').value),Sl=num($('sl').value),x,r;
+ if(mode==='A'){var W=num($('W').value);
+  if(!(Sh>0&&Sl>=0&&W>0)){$('o2').textContent='-';$('x2').textContent='S₁・S₂・飽和溶液の質量を入れてください。';return}
+  if(Sl>=Sh){$('o2').textContent='0 g';$('x2').textContent='下げた温度の溶解度 S₂ が S₁ 以上なので、結晶は出てきません。';return}
+  r=W*(Sh-Sl)/(100+Sh);
+  x='(100＋S₁)＝'+r4(100+Sh)+' g の飽和溶液を冷やすと (S₁−S₂)＝'+r4(Sh-Sl)+' g 出てくる<br>析出量＝'+r4(W)+'×'+r4(Sh-Sl)+'÷'+r4(100+Sh)+'＝'+r4(r)+' g'+
+   '<br>（溶液 '+r4(W)+' g の中：溶質 '+r4(W*Sh/(100+Sh))+' g・水 '+r4(W*100/(100+Sh))+' g）'}
+ else{var a=num($('ma').value),w=num($('mw').value);
+  if(!(Sl>=0&&a>=0&&w>0)){$('o2').textContent='-';$('x2').textContent='S₂・溶質・水の量を入れてください。';return}
+  var c=w*Sl/100;r=a-c;
+  x='下げた温度で水 '+r4(w)+' g に溶けていられる量＝'+r4(w)+'×'+r4(Sl)+'÷100＝'+r4(c)+' g<br>';
+  if(Sh>0&&a>w*Sh/100+1e-9)x+='（注意：はじめの温度でも '+r4(w*Sh/100)+' g までしか溶けないので、全部は溶けていません）<br>';
+  if(r<=0){$('o2').textContent='0 g';$('x2').innerHTML=x+r4(a)+' g ≦ '+r4(c)+' g なので、結晶は出てきません。';ev();return}
+  x+='析出量＝'+r4(a)+'−'+r4(c)+'＝'+r4(r)+' g'}
+ $('o2').textContent=r4(r)+' g';$('x2').innerHTML=x;ev()}
+function calc3(){var S=num($('s3').value),W=num($('W3').value),e=num($('e3').value);
+ if(!(S>0&&e>0)){$('o3').textContent='-';$('x3').textContent='溶解度と蒸発させた水を入れてください。';return}
+ var r=e*S/100,x='蒸発した水 '+r4(e)+' g に溶けていた分が出てくる<br>析出量＝'+r4(e)+'×'+r4(S)+'÷100＝'+r4(r)+' g';
+ if(W>0){var w=W*100/(100+S);if(e>w){$('o3').textContent='-';$('x3').textContent='蒸発させる水が、飽和溶液の中の水（'+r4(w)+' g）より多くなっています。';return}
+  x+='<br>残る飽和溶液＝'+r4(W)+'−'+r4(e)+'−'+r4(r)+'＝'+r4(W-e-r)+' g（溶質 '+r4(W*S/(100+S)-r)+' g・水 '+r4(w-e)+' g）'}
+ $('o3').textContent=r4(r)+' g';$('x3').innerHTML=x;ev()}
+function calc4(){var fa=num($('fa').value),fh=num($('fh').value),Sh=num($('hh').value),Sl=num($('hl').value),W=num($('hw').value);
+ if(!(fa>0&&fh>fa&&Sh>0&&Sl>=0&&W>0)){$('o4').textContent='-';$('x4').textContent='式量（水和物＞無水物）・S₁・S₂・飽和溶液の質量を入れてください。';return}
+ if(Sl>=Sh){$('o4').textContent='0 g';$('x4').textContent='S₂ が S₁ 以上なので、結晶は出てきません。';return}
+ var a=W*Sh/(100+Sh),f=fa/fh,s=Sl/(100+Sl),X=(a-s*W)/(f-s);
+ var x='はじめの溶質（無水物）＝'+r4(W)+'×'+r4(Sh)+'÷'+r4(100+Sh)+'＝'+r4(a)+' g<br>結晶 x g の中の無水物＝x×'+r4(fa)+'/'+r4(fh)+'<br>残った溶液は飽和：('+r4(a)+'−'+r4(f)+'x)÷('+r4(W)+'−x)＝'+r4(Sl)+'÷'+r4(100+Sl)+
+  '<br>x＝('+r4(a)+'−'+r4(s)+'×'+r4(W)+')÷('+r4(f)+'−'+r4(s)+')＝'+r4(X)+' g'+
+  '<br>（比例で求めた無水物だけの値 '+r4(W*(Sh-Sl)/(100+Sh))+' g より多くなります）';
+ $('o4').textContent=r4(X)+' g';$('x4').innerHTML=x;ev()}
+function setm(m){mode=m;$('mA').className=m==='A'?'on':'';$('mB').className=m==='B'?'on':'';$('pA').style.display=m==='A'?'':'none';$('pB').style.display=m==='B'?'':'none';calc2()}
+$('mA').onclick=function(){setm('A')};$('mB').onclick=function(){setm('B')};
+function all(){calc1();calc2();calc3();calc4()}
+var K=['s1','k1','m1','sh','sl','W','ma','mw','s3','W3','e3','fa','fh','hh','hl','hw'];
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){var v=q.get(k);if(v!==null&&v.length<40)$(k).value=v});if(q.get('m')==='B')mode='B'}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});u.set('m',mode);var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+setm(mode);all();
+})();
+</script>
+</body>
+</html>
