@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沸点上昇・凝固点降下・浸透圧の計算｜質量モル濃度・分子量を途中式つきで</title>
+<meta name="description" content="溶質と溶媒の質量から質量モル濃度、沸点上昇度・凝固点降下度（Δt＝K·m·i、水・ベンゼンなど）、凝固点降下・沸点上昇から分子量、浸透圧 Π＝cRT とその値から分子量の計算。電解質の電離（NaCl は粒子2倍）にも対応。化学の希薄溶液の問題を途中式つきで。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kihaku/">
+<meta property="og:title" content="沸点上昇・凝固点降下・浸透圧の計算（途中式つき）">
+<meta property="og:description" content="質量モル濃度、沸点上昇・凝固点降下、浸透圧、分子量を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kihaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"沸点上昇・凝固点降下・浸透圧の計算","url":"https://mirai-type-lab.github.io/kihaku/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"凝固点降下度の求め方は？","acceptedAnswer":{"@type":"Answer","text":"Δt＝Kf×m です。Kf はモル凝固点降下（水は 1.85 K·kg/mol）、m は質量モル濃度（溶媒 1 kg あたりの溶質の mol）です。電解質は電離した後の粒子の数で考えます。"}},{"@type":"Question","name":"質量モル濃度とモル濃度の違いは？","acceptedAnswer":{"@type":"Answer","text":"質量モル濃度は溶媒 1 kg あたりの mol（mol/kg）、モル濃度は溶液 1 L あたりの mol（mol/L）です。沸点上昇・凝固点降下は質量モル濃度、浸透圧はモル濃度を使います。"}},{"@type":"Question","name":"浸透圧の式は？","acceptedAnswer":{"@type":"Answer","text":"ファントホッフの式 Π＝cRT（ΠV＝nRT）です。c はモル濃度、R＝8.31×10³ Pa·L/(K·mol)、T は絶対温度です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>沸点上昇・凝固点降下・浸透圧の計算</h1>
+<p class="sub">質量モル濃度・沸点上昇度・凝固点降下度・浸透圧・分子量を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。小さい数は 2.0e-3 や 2.0×10^-3 の形でも入れられます。</p>
+
+<h2>0. 溶媒と定数（1・2で使う）</h2>
+<div class="card">
+<div class="g">
+<span>溶媒</span><select id="sv"><option value="w">水（Kb 0.52・Kf 1.85、沸点100℃・凝固点0℃）</option><option value="b">ベンゼン（Kb 2.53・Kf 5.12、80.1℃・5.5℃）</option><option value="c">シクロヘキサン（Kb 2.79・Kf 20.2、80.7℃・6.5℃）</option><option value="u">自分で入れる</option></select>
+<span>モル沸点上昇 Kb <small>K·kg/mol</small></span><input id="kb" inputmode="decimal" value="0.52">
+<span>モル凝固点降下 Kf <small>K·kg/mol</small></span><input id="kf" inputmode="decimal" value="1.85">
+<span>純粋な溶媒の沸点 <small>℃</small></span><input id="bp" inputmode="decimal" value="100">
+<span>純粋な溶媒の凝固点 <small>℃</small></span><input id="fp" inputmode="decimal" value="0">
+</div>
+<p class="note">定数は教科書や問題によって少し違います（水の Kf 1.86 など）。問題文の値に合わせてください。</p>
+</div>
+
+<h2>1. 溶かした量から質量モル濃度・沸点・凝固点</h2>
+<div class="card">
+<div class="g">
+<span>溶質の質量 <small>g</small></span><input id="w1" inputmode="decimal" value="18">
+<span>溶質のモル質量 <small>g/mol（分子量・式量）</small></span><input id="m1" inputmode="decimal" value="180">
+<span>溶媒の質量 <small>g</small></span><input id="s1" inputmode="decimal" value="500">
+<span>電離して何個の粒子になるか i <small>非電解質1・NaCl 2・CaCl₂ 3</small></span><input id="i1" inputmode="decimal" value="1">
+</div>
+<div class="res"><div>質量モル濃度 m<b id="r1a">-</b></div><div>粒子の質量モル濃度<b id="r1b">-</b></div><div>沸点<b id="r1c">-</b></div><div>凝固点<b id="r1d">-</b></div></div>
+<div class="steps" id="x1"></div>
+<p class="note">例はグルコース C₆H₁₂O₆（180）18 g を水 500 g に溶かしたとき。電離度 α が分かるときは i＝1＋(粒子の数−1)×α です。</p>
+</div>
+
+<h2>2. 沸点上昇度・凝固点降下度から分子量</h2>
+<div class="card">
+<div class="g">
+<span>はかったもの</span><select id="q2"><option value="f">凝固点降下度 Δtf</option><option value="b">沸点上昇度 Δtb</option></select>
+<span>その値 Δt <small>K（℃の差と同じ）</small></span><input id="d2" inputmode="decimal" value="1.024">
+<span>溶質の質量 <small>g</small></span><input id="w2" inputmode="decimal" value="1.28">
+<span>溶媒の質量 <small>g</small></span><input id="s2" inputmode="decimal" value="50">
+<span>粒子の数 i <small>非電解質は1</small></span><input id="i2" inputmode="decimal" value="1">
+</div>
+<div class="res"><div>質量モル濃度 m<b id="r2a">-</b></div><div>分子量（モル質量）<b id="r2b">-</b></div></div>
+<div class="steps" id="x2"></div>
+<p class="note">例：ベンゼン 50 g にナフタレン 1.28 g を溶かすと凝固点が 1.024 K 下がった（0 の溶媒の欄をベンゼンにして計算）。</p>
+</div>
+
+<h2>3. 浸透圧 Π＝cRT と分子量</h2>
+<div class="card">
+<div class="g">
+<span>求めるもの</span><select id="q3"><option value="p">浸透圧 Π</option><option value="m">浸透圧から分子量</option></select>
+<span>溶質の質量 <small>g</small></span><input id="w3" inputmode="decimal" value="0.90">
+<span>溶質のモル質量 <small>g/mol（Π を求めるとき）</small></span><input id="m3" inputmode="decimal" value="180">
+<span>溶液の体積 <small>mL</small></span><input id="v3" inputmode="decimal" value="100">
+<span>温度 <small>℃</small></span><input id="t3" inputmode="decimal" value="27">
+<span>粒子の数 i <small>非電解質は1</small></span><input id="i3" inputmode="decimal" value="1">
+<span>はかった浸透圧 <small>Pa（分子量を求めるとき）</small></span><input id="p3" inputmode="decimal" value="1.0e3">
+</div>
+<div class="res"><div>モル濃度 c（粒子）<b id="r3a">-</b></div><div id="r3l">答え<b id="r3b">-</b></div></div>
+<div class="steps" id="x3"></div>
+<p class="note">R＝8.31×10³ Pa·L/(K·mol)。高分子（タンパク質など）の分子量は、凝固点降下より浸透圧の方が大きな値ではかれるので、浸透圧で求めることが多いです。</p>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>NaCl を溶かすと凝固点降下が2倍になるのは？</dt><dd>沸点上昇・凝固点降下・浸透圧は、溶質の種類によらず溶けている粒子の数で決まります（束一的性質）。NaCl は Na⁺ と Cl⁻ に電離するので、粒子の数が2倍になります。</dd>
+<dt>Δt の単位が K なのはなぜ？</dt><dd>温度の「差」は K でも ℃ でも同じ大きさです。凝固点が 0.37 K 下がれば、水の凝固点は −0.37 ℃ になります。</dd>
+<dt>冬に道路へ塩をまくのは？</dt><dd>雪や氷に塩（塩化カルシウムなど）が溶けると凝固点が下がり、0 ℃ より低くても凍りにくくなるためです。</dd>
+<dt>濃い溶液でも使える？</dt><dd>これらの式はうすい溶液（希薄溶液）で成り立つ近似です。濃い溶液では実際の値とずれます。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。問題の指示に合わせて丸めてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/mol/?utm_source=kihaku&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/yokaido/?utm_source=kihaku&amp;utm_medium=site&amp;utm_campaign=yokaido">溶解度の計算</a><a href="https://mirai-type-lab.github.io/kitai/?utm_source=kihaku&amp;utm_medium=site&amp;utm_campaign=kitai">気体の法則（PV＝nRT）</a><a href="https://mirai-type-lab.github.io/noudo/?utm_source=kihaku&amp;utm_medium=site&amp;utm_campaign=noudo">食塩水の濃度</a><a href="https://mirai-type-lab.github.io/heikou/?utm_source=kihaku&amp;utm_medium=site&amp;utm_campaign=heikou">化学平衡（平衡定数）</a><a href="https://mirai-type-lab.github.io/?utm_source=kihaku&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kihaku_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）／ｅＥ＾]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/，/g,',').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'').replace(/[×x*]10\^?/i,'e').replace(/\^/g,'');if(s==='')return NaN;var m=s.match(/^([+-]?[0-9.]+)\/([0-9.]+)$/);if(m)return +m[1]/+m[2];return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(x===0)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+var R=8.31e3,SV={w:[0.52,1.85,100,0],b:[2.53,5.12,80.1,5.5],c:[2.79,20.2,80.7,6.5]};
+function C(){return {kb:num($('kb').value),kf:num($('kf').value),bp:num($('bp').value),fp:num($('fp').value)}}
+function clr(a){a.forEach(function(i){$(i).textContent='-'})}
+/* 1 */
+function calc1(){var w=num($('w1').value),M=num($('m1').value),S=num($('s1').value),i=num($('i1').value),c=C(),s='';
+ if(!(w>0&&M>0&&S>0&&i>0)){clr(['r1a','r1b','r1c','r1d']);$('x1').innerHTML='溶質の質量・モル質量・溶媒の質量・i を正の数で入れてください。';return}
+ var n=w/M,m=n/(S/1000),mi=m*i;
+ s+='溶質の物質量＝'+f(w)+'÷'+f(M)+'＝'+f(n)+' mol<br>';
+ s+='m＝'+f(n)+' mol÷'+f(S/1000)+' kg＝<b>'+f(m)+'</b> mol/kg<br>';
+ if(i!==1)s+='粒子では '+f(m)+'×'+f(i)+'＝'+f(mi)+' mol/kg<br>';
+ $('r1a').textContent=f(m)+' mol/kg';$('r1b').textContent=f(mi)+' mol/kg';
+ if(c.kb>0&&isFinite(c.bp)){var db=c.kb*mi;s+='Δtb＝Kb×'+(i!==1?'(m×i)':'m')+'＝'+f(c.kb)+'×'+f(mi)+'＝'+f(db)+' K → 沸点 '+f(c.bp)+'＋'+f(db)+'＝<b>'+f(c.bp+db)+' ℃</b><br>';$('r1c').textContent=f(c.bp+db)+' ℃'}else $('r1c').textContent='-';
+ if(c.kf>0&&isFinite(c.fp)){var df=c.kf*mi;s+='Δtf＝Kf×'+(i!==1?'(m×i)':'m')+'＝'+f(c.kf)+'×'+f(mi)+'＝'+f(df)+' K → 凝固点 '+f(c.fp)+'−'+f(df)+'＝<b>'+f(c.fp-df)+' ℃</b>';$('r1d').textContent=f(c.fp-df)+' ℃'}else $('r1d').textContent='-';
+ $('x1').innerHTML=s}
+/* 2 */
+function calc2(){var q=$('q2').value,d=num($('d2').value),w=num($('w2').value),S=num($('s2').value),i=num($('i2').value),c=C(),K=q==='f'?c.kf:c.kb,nm=q==='f'?'Kf':'Kb',s='';
+ if(!(d>0&&w>0&&S>0&&i>0&&K>0)){clr(['r2a','r2b']);$('x2').innerHTML='Δt・溶質と溶媒の質量・i を正の数で、0 の欄に '+nm+' を入れてください。';return}
+ var mi=d/K,m=mi/i,n=m*S/1000,M=w/n;
+ s+=(i!==1?'粒子の':'')+'m＝Δt÷'+nm+'＝'+f(d)+'÷'+f(K)+'＝'+f(mi)+' mol/kg<br>';
+ if(i!==1)s+='溶質の m＝'+f(mi)+'÷'+f(i)+'＝'+f(m)+' mol/kg<br>';
+ s+='溶質の物質量＝'+f(m)+'×'+f(S/1000)+' kg＝'+f(n)+' mol<br>';
+ s+='モル質量＝'+f(w)+' g÷'+f(n)+' mol＝<b>'+f(M)+'</b> g/mol（分子量 '+f(M)+'）<br>';
+ s+='（まとめた式：M＝'+nm+'×w×1000÷(Δt×W'+(i!==1?'÷i':'')+')）';
+ $('r2a').textContent=f(m)+' mol/kg';$('r2b').textContent=f(M);$('x2').innerHTML=s}
+/* 3 */
+function calc3(){var q=$('q3').value,w=num($('w3').value),M=num($('m3').value),V=num($('v3').value),t=num($('t3').value),i=num($('i3').value),P=num($('p3').value),s='';
+ $('r3l').firstChild.textContent=q==='p'?'浸透圧 Π':'分子量（モル質量）';
+ if(!(w>0&&V>0&&i>0)||!(t>-273)){clr(['r3a','r3b']);$('x3').innerHTML='溶質の質量・体積・温度・i を入れてください。';return}
+ var T=t+273,L=V/1000;s+='T＝'+f(t)+'＋273＝'+f(T)+' K、V＝'+f(V)+' mL＝'+f(L)+' L<br>';
+ if(q==='p'){if(!(M>0)){clr(['r3a','r3b']);$('x3').innerHTML=s+'モル質量を入れてください。';return}
+  var n=w/M,c=n*i/L,Pi=c*R*T;
+  s+='溶質の物質量＝'+f(w)+'÷'+f(M)+'＝'+f(n)+' mol<br>c＝'+f(n)+(i!==1?'×'+f(i):'')+'÷'+f(L)+'＝'+f(c)+' mol/L<br>';
+  s+='Π＝cRT＝'+f(c)+'×8.31×10³×'+f(T)+'＝<b>'+f(Pi)+' Pa</b>（'+f(Pi/1e3)+' kPa）';
+  $('r3a').textContent=f(c)+' mol/L';$('r3b').textContent=f(Pi)+' Pa'}
+ else{if(!(P>0)){clr(['r3a','r3b']);$('x3').innerHTML=s+'はかった浸透圧（Pa）を入れてください。';return}
+  var c2=P/(R*T),n2=c2*L/i,M2=w/n2;
+  s+='c＝Π÷(RT)＝'+f(P)+'÷(8.31×10³×'+f(T)+')＝'+f(c2)+' mol/L<br>';
+  s+='溶質の物質量＝'+f(c2)+'×'+f(L)+(i!==1?'÷'+f(i):'')+'＝'+f(n2)+' mol<br>';
+  s+='モル質量＝'+f(w)+'÷'+f(n2)+'＝<b>'+f(M2)+'</b> g/mol（M＝wRT÷(ΠV)'+(i!==1?'×i':'')+'）';
+  $('r3a').textContent=f(c2)+' mol/L';$('r3b').textContent=f(M2)}
+ $('x3').innerHTML=s}
+function all(){calc1();calc2();calc3()}
+$('sv').addEventListener('change',function(){var v=SV[this.value];if(v){$('kb').value=v[0];$('kf').value=v[1];$('bp').value=v[2];$('fp').value=v[3]}});
+var KS=['sv','kb','kf','bp','fp','w1','m1','s1','i1','q2','d2','w2','s2','i2','q3','w3','m3','v3','t3','i3','p3'];
+try{var u=new URLSearchParams(location.search);KS.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v})}catch(e){}
+document.addEventListener('input',function(){all();ev()});document.addEventListener('change',function(){all();ev()});
+$('cp').onclick=function(){var u=new URLSearchParams();KS.forEach(function(k){u.set(k,$(k).value)});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
