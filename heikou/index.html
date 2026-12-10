@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>化学平衡の計算｜平衡定数 K・平衡時の物質量・電離度とpH・緩衝液・溶解度積を途中式つきで</title>
+<meta name="description" content="平衡時の濃度から平衡定数 Kc と Kp、はじめの物質量と K から平衡時の物質量（ICE表）、弱酸・弱塩基の電離度と pH、緩衝液の pH、溶解度積 Ksp から溶解度と沈殿ができるかの判定。化学の電離平衡・化学平衡の問題を途中式つきで。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/heikou/">
+<meta property="og:title" content="化学平衡の計算（平衡定数・電離度・緩衝液・溶解度積、途中式つき）">
+<meta property="og:description" content="平衡定数 K、平衡時の物質量、弱酸の電離度と pH、緩衝液、溶解度積を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/heikou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"化学平衡の計算","url":"https://mirai-type-lab.github.io/heikou/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"平衡定数 Kc の式は？","acceptedAnswer":{"@type":"Answer","text":"aA＋bB⇄cC＋dD が平衡のとき、Kc＝[C]^c[D]^d÷([A]^a[B]^b) です。[ ] は平衡時のモル濃度（mol/L）で、物質量ではありません。"}},{"@type":"Question","name":"弱酸の電離度と pH の求め方は？","acceptedAnswer":{"@type":"Answer","text":"濃度 C、電離定数 Ka のとき、電離度が小さければ α≒√(Ka/C)、[H⁺]＝Cα＝√(C·Ka)、pH＝−log₁₀[H⁺] です。"}},{"@type":"Question","name":"緩衝液の pH は？","acceptedAnswer":{"@type":"Answer","text":"酢酸と酢酸ナトリウムの混合液なら [H⁺]≒Ka×[酸]÷[塩] です。酸と塩の物質量の比が同じなら pH も同じになります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.k{width:58px}
+table.h td.v{width:100px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>化学平衡の計算</h1>
+<p class="sub">平衡定数・平衡時の物質量・電離度と pH・緩衝液・溶解度積を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。小さい数は 2.7e-5 や 2.7×10^-5 の形でも入れられます。使わない物質は係数を 0 にします。</p>
+
+<h2>1. 平衡時の濃度から平衡定数 Kc・Kp</h2>
+<div class="card">
+<p class="note" style="margin-top:0">aA＋bB ⇄ cC＋dD。Kc＝[C]^c[D]^d ÷ ([A]^a[B]^b)。</p>
+<table class="h"><thead><tr><th></th><th>物質</th><th>係数</th><th>平衡時の濃度 mol/L</th></tr></thead><tbody id="t1"></tbody></table>
+<div class="g" style="margin-top:8px">
+<span>温度 <small>K（Kp を出すときだけ。℃＋273）</small></span><input id="T1" inputmode="decimal" value="300">
+</div>
+<div class="res"><div>平衡定数 Kc<b id="r1a">-</b></div><div>圧平衡定数 Kp<b id="r1b">-</b></div></div>
+<div class="steps" id="x1"></div>
+</div>
+
+<h2>2. はじめの物質量と K から平衡時の物質量</h2>
+<div class="card">
+<p class="note" style="margin-top:0">反応が右へ x（係数1あたり）進んだとして、A は a·x 減り C は c·x 増える（ICE表）。Kc の式に入れて x を求めます。</p>
+<table class="h"><thead><tr><th></th><th>物質</th><th>係数</th><th>はじめ mol</th></tr></thead><tbody id="t2"></tbody></table>
+<div class="g" style="margin-top:8px">
+<span>容器の体積 <small>L</small></span><input id="V2" inputmode="decimal" value="1">
+<span>平衡定数 Kc</span><input id="K2" inputmode="decimal" value="64">
+</div>
+<div class="steps" id="x2"></div>
+</div>
+
+<h2>3. 弱酸・弱塩基の電離度と pH</h2>
+<div class="card">
+<div class="g">
+<span>種類</span><select id="w3"><option value="a">弱酸（酢酸など）Ka</option><option value="b">弱塩基（アンモニアなど）Kb</option></select>
+<span>濃度 C <small>mol/L</small></span><input id="C3" inputmode="decimal" value="0.10">
+<span>電離定数 <small>mol/L（25℃の酢酸 2.7×10^-5）</small></span><input id="K3" inputmode="decimal" value="2.7e-5">
+</div>
+<div class="res"><div>電離度 α<b id="r3a">-</b></div><div>pH<b id="r3b">-</b></div></div>
+<div class="steps" id="x3"></div>
+</div>
+
+<h2>4. 緩衝液の pH</h2>
+<div class="card">
+<div class="g">
+<span>組み合わせ</span><select id="w4"><option value="a">弱酸＋その塩（CH₃COOH＋CH₃COONa）</option><option value="b">弱塩基＋その塩（NH₃＋NH₄Cl）</option></select>
+<span>弱酸（弱塩基）の量 <small>mol/L か mol（塩とそろえる）</small></span><input id="a4" inputmode="decimal" value="0.10">
+<span>塩の量 <small>同じ単位で</small></span><input id="s4" inputmode="decimal" value="0.10">
+<span>電離定数 Ka（Kb）</span><input id="K4" inputmode="decimal" value="2.7e-5">
+</div>
+<div class="res"><div>[H⁺]<b id="r4a">-</b></div><div>pH<b id="r4b">-</b></div></div>
+<div class="steps" id="x4"></div>
+</div>
+
+<h2>5. 溶解度積 Ksp から溶解度・沈殿ができるか</h2>
+<div class="card">
+<div class="g">
+<span>塩の形</span><select id="w5"><option value="1">AB（AgCl・BaSO₄ など）</option><option value="2">AB₂・A₂B（PbCl₂・Ag₂CrO₄ など）</option></select>
+<span>溶解度積 Ksp</span><input id="K5" inputmode="decimal" value="1.8e-10">
+<span>式量 <small>g/mol（g/L も出すとき）</small></span><input id="M5" inputmode="decimal" value="143.5">
+<span>混ぜた後の陽イオン濃度 <small>mol/L（判定するとき。A₂B では陰イオン）</small></span><input id="p5" inputmode="decimal" value="1.0e-4">
+<span>混ぜた後の陰イオン濃度 <small>mol/L（A₂B では陽イオン＝2個のほう）</small></span><input id="q5" inputmode="decimal" value="1.0e-4">
+</div>
+<div class="res"><div>溶解度<b id="r5a">-</b></div><div>沈殿<b id="r5b">-</b></div></div>
+<div class="steps" id="x5"></div>
+<p class="note">AB₂ は「陰イオンが2個」（PbCl₂ なら Pb²⁺ と Cl⁻×2）、A₂B は「陽イオンが2個」（Ag₂CrO₄ なら Ag⁺×2）として計算します。2つの液を同じ体積ずつ混ぜたときは、それぞれの濃度が半分になります。</p>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>平衡定数に物質量（mol）をそのまま入れてはいけない？</dt><dd>Kc はモル濃度（mol/L）で表すので、物質量を体積で割ってから入れます。係数の和が両辺で同じ反応（H₂＋I₂⇄2HI など）だけは体積が約分されて、物質量のままでも同じ値になります。</dd>
+<dt>Kp と Kc の関係は？</dt><dd>Kp＝Kc(RT)^Δn です。Δn は（生成物の係数の和）－（反応物の係数の和）で、R＝8.31×10³ Pa·L/(K·mol) を使うと Kp は Pa の単位で出ます。</dd>
+<dt>電離度の近似 α≒√(Ka/C) が使えないのは？</dt><dd>濃度がとても薄い、または Ka が大きくて α が 0.05 をこえるようなときは近似がずれます。このページでは 2 次方程式の正確な解もいっしょに出しています。</dd>
+<dt>ルシャトリエの原理とは？</dt><dd>平衡の状態に変化（濃度・圧力・温度）を加えると、その変化をやわらげる向きに平衡が移るという原理です。温度を変えると K の値そのものが変わりますが、濃度や圧力を変えても K は変わりません。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。問題の指示に合わせて丸めてください。pH は 25℃（水のイオン積 1.0×10⁻¹⁴）として計算しています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/ph/?utm_source=heikou&amp;utm_medium=site&amp;utm_campaign=ph">pHと中和滴定</a><a href="https://mirai-type-lab.github.io/hannoushiki/?utm_source=heikou&amp;utm_medium=site&amp;utm_campaign=hannoushiki">化学反応式の係数と量的関係</a><a href="https://mirai-type-lab.github.io/mol/?utm_source=heikou&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/kitai/?utm_source=heikou&amp;utm_medium=site&amp;utm_campaign=kitai">気体の法則（PV＝nRT）</a><a href="https://mirai-type-lab.github.io/netsu/?utm_source=heikou&amp;utm_medium=site&amp;utm_campaign=netsu">反応エンタルピー（熱化学）</a><a href="https://mirai-type-lab.github.io/?utm_source=heikou&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','heikou_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）／ｅＥ＾]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/，/g,',').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'').replace(/[×x*]10\^?/i,'e').replace(/\^/g,'');if(s==='')return NaN;var m=s.match(/^([+-]?[0-9.]+)\/([0-9.]+)$/);if(m)return +m[1]/+m[2];return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(x===0)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pw(k){return k===1?'':'^'+f(k)}
+var R=8.31e3;
+/* 表 */
+var R1=[['反','N₂O₄','1','0.040'],['反','','0',''],['生','NO₂','2','0.020'],['生','','0','']];
+var R2=[['反','H₂','1','1.0'],['反','I₂','1','1.0'],['生','HI','2','0'],['生','','0','']];
+function tb(id,rows,p){var h='';rows.forEach(function(r,i){h+='<tr><td>'+(r[0]==='反'?'反応物':'生成物')+'</td><td><input id="'+p+'n'+i+'" value="'+r[1]+'"></td><td class="k"><input id="'+p+'k'+i+'" inputmode="decimal" value="'+r[2]+'"></td><td class="v"><input id="'+p+'c'+i+'" inputmode="decimal" value="'+r[3]+'"></td></tr>'});$(id).innerHTML=h}
+tb('t1',R1,'a');tb('t2',R2,'b');
+function nm(p,i){return esc($(p+'n'+i).value||'ABCD'[i])}
+function calc1(){var top=[],bot=[],K=1,dn=0,ok=true,any=false;
+ for(var i=0;i<4;i++){var k=num($('ak'+i).value),c=num($('ac'+i).value);if(!(k>0))continue;any=true;if(!(c>0)){ok=false;break}
+  var t='['+nm('a',i)+']'+pw(k),v=(k===1?f(c):'('+f(c)+')^'+f(k));if(i>=2){K*=Math.pow(c,k);dn+=k;top.push(v)}else{K/=Math.pow(c,k);dn-=k;bot.push(v)}}
+ if(!any||!ok){$('r1a').textContent='-';$('r1b').textContent='-';$('x1').textContent='係数が 1 以上の物質には平衡時の濃度（0 より大きい値）を入れてください。';return}
+ var u=dn===0?'（単位なし）':' (mol/L)'+(dn===1?'':'^'+f(dn));
+ var x='Kc＝'+(top.join('×')||'1')+' ÷ '+(bot.length?'('+bot.join('×')+')':'1')+'＝'+f(K)+u;
+ $('r1a').textContent=f(K);
+ var T=num($('T1').value);
+ if(T>0){var Kp=K*Math.pow(R*T,dn);x+='<br>Δn＝（生成物の係数の和）－（反応物の係数の和）＝'+f(dn)+'<br>Kp＝Kc×(RT)^Δn＝'+f(K)+'×(8.31×10³×'+f(T)+')'+(dn===1?'':'^'+f(dn))+'＝'+f(Kp)+(dn===0?'（単位なし）':' Pa'+(dn===1?'':'^'+f(dn)));$('r1b').textContent=f(Kp)}else{$('r1b').textContent='-'}
+ $('x1').innerHTML=x;ev()}
+function calc2(){var k=[],n=[],any=false,bad=false;
+ for(var i=0;i<4;i++){var a=num($('bk'+i).value),b=num($('bc'+i).value);if(!(a>0)){k.push(0);n.push(0);continue}if(!(b>=0)){bad=true}k.push(a);n.push(b>=0?b:0);any=true}
+ var V=num($('V2').value),K=num($('K2').value);
+ if(!any||bad||!(V>0)||!(K>0)){$('x2').textContent='係数・はじめの物質量（0 以上）・体積・Kc を入れてください。';return}
+ var lo=-Infinity,hi=Infinity;for(i=0;i<4;i++){if(!k[i])continue;var lim=n[i]/k[i];if(i<2)hi=Math.min(hi,lim);else lo=Math.max(lo,-lim)}
+ if(!isFinite(hi)||!isFinite(lo)){$('x2').textContent='反応物と生成物の両方に、係数 1 以上の物質を入れてください。';return}
+ if(hi<=lo){$('x2').textContent='反応物も生成物も 0 mol で、反応が進めません。';return}
+ function lq(x){var s=0;for(var j=0;j<4;j++){if(!k[j])continue;var c=(n[j]+(j<2?-1:1)*k[j]*x)/V;s+=(j<2?-1:1)*k[j]*Math.log(c)}return s}
+ var lk=Math.log(K),a=lo,b=hi;for(var it=0;it<200;it++){var m=(a+b)/2;if(lq(m)<lk)a=m;else b=m}var x=(a+b)/2;
+ var s='反応が右へ x 進んだとすると、平衡時は';var res=[];
+ for(i=0;i<4;i++){if(!k[i])continue;var e=n[i]+(i<2?-1:1)*k[i]*x;res.push(nm('b',i)+'：'+f(n[i])+(i<2?'−':'＋')+(k[i]===1?'':f(k[i]))+'x');}
+ s+='<br>'+res.join('、 ');
+ var tp=[],bt=[];for(i=0;i<4;i++){if(!k[i])continue;var t='{('+(n[i]?f(n[i])+(i<2?'−':'＋'):(i<2?'−':''))+(k[i]===1?'':f(k[i]))+'x)/'+f(V)+'}'+(k[i]===1?'':'^'+f(k[i]));(i<2?bt:tp).push(t)}
+ s+='<br>Kc＝'+tp.join('×')+' ÷ ('+bt.join('×')+')＝'+f(K)+'<br>これを解くと x＝'+f(x)+' mol';
+ var out=[];for(i=0;i<4;i++){if(!k[i])continue;var e2=n[i]+(i<2?-1:1)*k[i]*x;out.push(nm('b',i)+' '+f(e2)+' mol（'+f(e2/V)+' mol/L）')}
+ s+='<br><b>平衡時：'+out.join('、 ')+'</b>';
+ if(x<0)s+='<br>x がマイナスなので、反応は左向き（生成物→反応物）に進んで平衡になります。';
+ $('x2').innerHTML=s;ev()}
+function calc3(){var w=$('w3').value,C=num($('C3').value),K=num($('K3').value),S=w==='a'?'H⁺':'OH⁻',KN=w==='a'?'Ka':'Kb';
+ if(!(C>0&&K>0)){$('r3a').textContent='-';$('r3b').textContent='-';$('x3').textContent='濃度と電離定数を入れてください。';return}
+ var ap=Math.sqrt(K/C),ae=(-K+Math.sqrt(K*K+4*C*K))/(2*C),use=ae,h=C*use,p=-Math.log10(h),pH=w==='a'?p:14-p;
+ var x=KN+'＝Cα²/(1−α)。α が小さいとき 1−α≒1 として α≒√('+KN+'÷C)＝√('+f(K)+'÷'+f(C)+')＝'+f(ap);
+ x+='<br>2次方程式 Cα²＋'+KN+'α−'+KN+'＝0 の正確な解は α＝'+f(ae)+(ap>0.05?'（α が大きいので近似はずれます）':'（近似とほぼ同じ）');
+ x+='<br>['+S+']＝Cα＝'+f(C)+'×'+f(use)+'＝'+f(h)+' mol/L';
+ if(w==='a')x+='<br>pH＝−log₁₀['+S+']＝'+(+pH.toFixed(2));else x+='<br>pOH＝−log₁₀['+S+']＝'+(+p.toFixed(2))+'、pH＝14−pOH＝'+(+pH.toFixed(2));
+ x+='<br>（近似の α を使うと ['+S+']＝√(C·'+KN+')＝'+f(C*ap)+'、pH '+(+(w==='a'?-Math.log10(C*ap):14+Math.log10(C*ap)).toFixed(2))+'）';
+ $('r3a').textContent=f(use);$('r3b').textContent=String(+pH.toFixed(2));$('x3').innerHTML=x;ev()}
+function calc4(){var w=$('w4').value,A=num($('a4').value),Sl=num($('s4').value),K=num($('K4').value);
+ if(!(A>0&&Sl>0&&K>0)){$('r4a').textContent='-';$('r4b').textContent='-';$('x4').textContent='弱酸（弱塩基）・塩の量と電離定数を入れてください。';return}
+ var x,h,pH;
+ if(w==='a'){h=K*A/Sl;pH=-Math.log10(h);x='[H⁺]＝Ka×[酸]÷[塩]＝'+f(K)+'×'+f(A)+'÷'+f(Sl)+'＝'+f(h)+' mol/L<br>pH＝−log₁₀[H⁺]＝'+(+pH.toFixed(2))}
+ else{var oh=K*A/Sl,po=-Math.log10(oh);pH=14-po;h=1e-14/oh;x='[OH⁻]＝Kb×[塩基]÷[塩]＝'+f(K)+'×'+f(A)+'÷'+f(Sl)+'＝'+f(oh)+' mol/L<br>pOH＝'+(+po.toFixed(2))+'、pH＝14−pOH＝'+(+pH.toFixed(2))+'<br>[H⁺]＝1.0×10⁻¹⁴÷[OH⁻]＝'+f(h)+' mol/L'}
+ x+='<br>同じ容器の中なら、濃度のかわりに物質量（mol）の比でも同じ結果です。';
+ $('r4a').textContent=f(h);$('r4b').textContent=String(+pH.toFixed(2));$('x4').innerHTML=x;ev()}
+function calc5(){var w=$('w5').value,K=num($('K5').value),M=num($('M5').value),p=num($('p5').value),q=num($('q5').value);
+ if(!(K>0)){$('r5a').textContent='-';$('r5b').textContent='-';$('x5').textContent='溶解度積を入れてください。';return}
+ var s,x;
+ if(w==='1'){s=Math.sqrt(K);x='溶解度を s mol/L とすると [陽イオン]＝[陰イオン]＝s。Ksp＝s²＝'+f(K)+' より s＝√'+f(K)+'＝'+f(s)+' mol/L'}
+ else{s=Math.cbrt(K/4);x='溶解度を s mol/L とすると、1個のほうのイオンが s、2個のほうが 2s。Ksp＝s×(2s)²＝4s³＝'+f(K)+' より s＝∛('+f(K)+'÷4)＝'+f(s)+' mol/L'}
+ if(M>0)x+='<br>g/L にすると '+f(s)+'×'+f(M)+'＝'+f(s*M)+' g/L';
+ $('r5a').textContent=f(s)+' mol/L';
+ if(p>0&&q>0){var ip,t;if(w==='1'){ip=p*q;t='['+'陽'+']×['+'陰'+']＝'+f(p)+'×'+f(q)}else{ip=p*q*q;t='(1個のほう)×(2個のほう)²＝'+f(p)+'×('+f(q)+')²'}
+  var r=ip>K?'できる':'できない';x+='<br>沈殿の判定：'+t+'＝'+f(ip)+(ip>K?' ＞ ':' ≦ ')+'Ksp '+f(K)+' なので沈殿は'+r+'。';$('r5b').textContent=r}
+ else $('r5b').textContent='-';
+ $('x5').innerHTML=x;ev()}
+function all(){calc1();calc2();calc3();calc4();calc5()}
+var KS=['T1','V2','K2','w3','C3','K3','w4','a4','s4','K4','w5','K5','M5','p5','q5'];
+for(var i=0;i<4;i++)KS.push('an'+i,'ak'+i,'ac'+i,'bn'+i,'bk'+i,'bc'+i);
+try{var u=new URLSearchParams(location.search);KS.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v})}catch(e){}
+KS.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();KS.forEach(function(k){u.set(k,$(k).value)});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
