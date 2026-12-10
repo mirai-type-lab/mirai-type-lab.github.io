@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pHと中和滴定の計算｜水素イオン濃度・pH・中和の量・混ぜた後のpHを途中式つきで</title>
+<meta name="description" content="酸・塩基のモル濃度と価数（弱酸・弱塩基は電離度）から水素イオン濃度 [H⁺]・[OH⁻]・pH・pOH を途中式つきで。pH から [H⁺] の逆算、うすめた後の pH、中和の公式 a×c×V＝b×c'×V' で濃度・体積を求める計算、強酸と強塩基を混ぜた後の pH も。化学基礎の問題に。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/ph/">
+<meta property="og:title" content="pHと中和滴定の計算（途中式つき）">
+<meta property="og:description" content="[H⁺]・pH・中和の量・混ぜた後のpHを途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/ph/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"pHと中和滴定の計算","url":"https://mirai-type-lab.github.io/ph/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"pHの求め方は？","acceptedAnswer":{"@type":"Answer","text":"水素イオン濃度 [H⁺]＝酸のモル濃度×価数×電離度 を出し、pH＝−log₁₀[H⁺] です。[H⁺]＝1.0×10⁻ⁿ mol/L なら pH＝n です。"}},{"@type":"Question","name":"塩基のpHは？","acceptedAnswer":{"@type":"Answer","text":"[OH⁻]＝塩基のモル濃度×価数×電離度 から pOH＝−log₁₀[OH⁻] を出し、25℃では pH＝14−pOH です（[H⁺][OH⁻]＝1.0×10⁻¹⁴）。"}},{"@type":"Question","name":"中和の公式は？","acceptedAnswer":{"@type":"Answer","text":"酸の価数×酸のモル濃度×酸の体積＝塩基の価数×塩基のモル濃度×塩基の体積（a×c×V＝b×c'×V'）。H⁺ と OH⁻ の物質量が等しくなるところが中和点です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:18px;border-radius:9px;margin:14px 0 4px;background:linear-gradient(90deg,#e03131,#f08c00,#f2d600,#40c057,#228be6,#4c6ef5,#7048e8)}
+.bar i{position:absolute;top:-5px;width:4px;height:28px;background:#222;border-radius:2px;margin-left:-2px}
+.bl{display:flex;justify-content:space-between;font-size:11px;color:#888}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>pHと中和滴定の計算</h1>
+<p class="sub">[H⁺]・pH・中和の量・混ぜた後のpHを途中式つきで（化学基礎・25℃）</p>
+<h2>1. 濃度から pH</h2>
+<div class="card">
+<div class="g"><span>酸か塩基か</span><select id="ab"><option value="a">酸（例 HCl・H2SO4・CH3COOH）</option><option value="b">塩基（例 NaOH・Ca(OH)2・NH3）</option></select></div>
+<div class="g" style="margin-top:8px"><span>モル濃度（mol/L）<small>1.0×10^-3 や 1e-3 も可</small></span><input id="c" value="0.010" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>価数<small>HCl・NaOH は 1、H2SO4・Ca(OH)2 は 2</small></span><input id="n" value="1" inputmode="numeric"></div>
+<div class="g" style="margin-top:8px"><span>電離度 α<small>強酸・強塩基は 1、酢酸などは問題の値</small></span><input id="al" value="1" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>うすめる倍率<small>うすめないなら 1</small></span><input id="dl" value="1" inputmode="decimal"></div>
+<div class="big"><small>pH</small><b id="o1">-</b></div>
+<div class="bar"><i id="mk" style="left:50%"></i></div><div class="bl"><span>0 酸性</span><span>7 中性</span><span>塩基性 14</span></div>
+<div class="res"><div>[H⁺]<b id="h1">-</b></div><div>[OH⁻]<b id="oh1">-</b></div><div>pOH<b id="po1">-</b></div><div>性質<b id="k1">-</b></div></div>
+<div class="steps" id="x1"></div>
+</div>
+<h2>2. pH から [H⁺]・[OH⁻]</h2>
+<div class="card">
+<div class="g"><span>pH</span><input id="p2" value="3.0" inputmode="decimal"></div>
+<div class="res"><div>[H⁺] mol/L<b id="h2">-</b></div><div>[OH⁻] mol/L<b id="oh2">-</b></div></div>
+<div class="steps" id="x2"></div>
+</div>
+<h2>3. 中和の量（a×c×V＝b×c'×V'）</h2>
+<div class="card">
+<div class="g"><span>求めるもの</span><select id="u3"><option value="V2">塩基の体積 V'</option><option value="c2">塩基の濃度 c'</option><option value="V1">酸の体積 V</option><option value="c1">酸の濃度 c</option></select></div>
+<div class="g" style="margin-top:8px"><span>酸の価数 a</span><input id="a3" value="2" inputmode="numeric"></div>
+<div class="g" style="margin-top:8px"><span>酸の濃度 c（mol/L）</span><input id="c13" value="0.050" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>酸の体積 V（mL）</span><input id="V13" value="10" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>塩基の価数 b</span><input id="b3" value="1" inputmode="numeric"></div>
+<div class="g" style="margin-top:8px"><span>塩基の濃度 c'（mol/L）</span><input id="c23" value="0.10" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>塩基の体積 V'（mL）</span><input id="V23" value="" inputmode="decimal"></div>
+<div class="big"><small id="l3">答え</small><b id="o3">-</b></div>
+<div class="steps" id="x3"></div>
+</div>
+<h2>4. 強酸と強塩基を混ぜた後の pH</h2>
+<div class="card">
+<div class="g"><span>強酸の濃度（mol/L）</span><input id="c14" value="0.10" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>強酸の価数</span><input id="a4" value="1" inputmode="numeric"></div>
+<div class="g" style="margin-top:8px"><span>強酸の体積（mL）</span><input id="V14" value="100" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>強塩基の濃度（mol/L）</span><input id="c24" value="0.10" inputmode="decimal"></div>
+<div class="g" style="margin-top:8px"><span>強塩基の価数</span><input id="b4" value="1" inputmode="numeric"></div>
+<div class="g" style="margin-top:8px"><span>強塩基の体積（mL）</span><input id="V24" value="90" inputmode="decimal"></div>
+<div class="big"><small>混ぜた後の pH</small><b id="o4">-</b></div>
+<div class="steps" id="x4"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>pHの求め方は？</dt><dd>水素イオン濃度 [H⁺]＝酸のモル濃度×価数×電離度 を出し、pH＝−log₁₀[H⁺] です。[H⁺]＝1.0×10⁻ⁿ mol/L なら pH＝n です。</dd><dt>塩基のpHは？</dt><dd>[OH⁻]＝塩基のモル濃度×価数×電離度 から pOH＝−log₁₀[OH⁻] を出し、25℃では pH＝14−pOH です（水のイオン積 [H⁺][OH⁻]＝1.0×10⁻¹⁴ (mol/L)²）。</dd><dt>10倍にうすめるとpHは？</dt><dd>強酸なら [H⁺] が 1/10 になり pH は 1 上がります。ただし酸をいくらうすめても pH は 7 をこえません。[H⁺] が 10⁻⁶ mol/L より小さくなると水の電離が無視できず、このページの簡単な式は合わなくなります（その時は注意を出します）。</dd><dt>中和の公式は？</dt><dd>酸の価数×酸のモル濃度×酸の体積＝塩基の価数×塩基のモル濃度×塩基の体積（a×c×V＝b×c'×V'）。H⁺ と OH⁻ の物質量が等しくなるところが中和点です。弱酸・弱塩基でも、中和する量は価数と濃度だけで決まります。</dd><dt>中和点の pH はいつも 7？</dt><dd>強酸と強塩基なら 7 です。弱酸と強塩基（酢酸と NaOH など）は中和点で塩基性、強酸と弱塩基は酸性になります。4. は強酸と強塩基だけを扱います。</dd></dl>
+<p class="note">log₁₀2＝0.30、log₁₀3＝0.48 を使う問題では、このページの値（小数第2位まで）と最後のけたが少しちがうことがあります。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/mol/?utm_source=ph&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/hannoushiki/?utm_source=ph&amp;utm_medium=site&amp;utm_campaign=hannoushiki">化学反応式の係数と量的関係</a><a href="https://mirai-type-lab.github.io/taisu/?utm_source=ph&amp;utm_medium=site&amp;utm_campaign=taisu">対数の計算</a><a href="https://mirai-type-lab.github.io/noudo/?utm_source=ph&amp;utm_medium=site&amp;utm_campaign=noudo">食塩水の濃度</a><a href="https://mirai-type-lab.github.io/?utm_source=ph&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','ph_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/，/g,',').trim()}
+function r4(x){if(!isFinite(x))return '-';var a=Math.abs(x);if(a!==0&&(a>=1e6||a<1e-3))return sci(x);return String(+x.toPrecision(4))}
+function sci(x){if(x===0)return '0';var e=Math.floor(Math.log10(Math.abs(x))+1e-12);var m=x/Math.pow(10,e);m=+m.toFixed(2);if(Math.abs(m)>=10){m=+(m/10).toFixed(2);e++}return m+'×10<sup>'+e+'</sup>'}
+function num(s){s=z2h(s).replace(/\s/g,'').replace(/[×x\*]10\^?(-?\d+)/,'e$1');if(s==='')return NaN;return Number(s)}
+function p2(x){return (Math.round(x*100)/100).toFixed(2)}
+function kind(p){return Math.abs(p-7)<0.005?'中性':(p<7?'酸性':'塩基性')}
+var KW=1e-14;
+function calc1(){var ab=$('ab').value,c=num($('c').value),n=num($('n').value),al=num($('al').value),d=num($('dl').value);
+ if(!(c>0&&n>0&&al>0&&al<=1&&d>=1)){$('o1').textContent='-';$('x1').innerHTML='濃度・価数は0より大きく、電離度は0より大きく1以下、倍率は1以上で入れてください。';return}
+ var c2=c/d,I=c2*n*al,h,oh,x='';
+ if(d!==1)x+='うすめた後の濃度＝'+r4(c)+'÷'+r4(d)+'＝'+r4(c2)+' mol/L<br>';
+ if(ab==='a'){h=I;oh=KW/h;x+='[H⁺]＝'+r4(c2)+'×'+n+(al!==1?'×'+r4(al):'')+'＝'+r4(h)+' mol/L<br>pH＝−log₁₀('+r4(h)+')＝'+p2(-Math.log10(h))+'<br>[OH⁻]＝1.0×10<sup>−14</sup>÷[H⁺]＝'+r4(oh)+' mol/L'}
+ else{oh=I;h=KW/oh;var po=-Math.log10(oh);x+='[OH⁻]＝'+r4(c2)+'×'+n+(al!==1?'×'+r4(al):'')+'＝'+r4(oh)+' mol/L<br>pOH＝−log₁₀('+r4(oh)+')＝'+p2(po)+'<br>pH＝14−'+p2(po)+'＝'+p2(14-po)+'<br>[H⁺]＝1.0×10<sup>−14</sup>÷[OH⁻]＝'+r4(h)+' mol/L'}
+ var p=-Math.log10(h);if(I<1e-6)x+='<div class="warn">'+(ab==='a'?'[H⁺]':'[OH⁻]')+' が 10<sup>−6</sup> mol/L より小さいので、水の電離が無視できません。実際の pH は 7 に近い値です（'+(ab==='a'?'酸は 7 をこえない':'塩基は 7 を下回らない')+'）。</div>';
+ if(I>1)x+='<div class="note">[H⁺] や [OH⁻] が 1 mol/L をこえると pH は 0 未満・14 より大きくなります（計算上の値）。</div>';
+ $('o1').textContent=p2(p);$('h1').innerHTML=r4(h);$('oh1').innerHTML=r4(oh);$('po1').textContent=p2(14-p);$('k1').textContent=kind(p);
+ $('mk').style.left=Math.max(0,Math.min(100,p/14*100))+'%';$('x1').innerHTML=x;ev()}
+function calc2(){var p=num($('p2').value);if(!isFinite(p)){$('h2').textContent='-';$('oh2').textContent='-';$('x2').textContent='pH を入れてください。';return}
+ var h=Math.pow(10,-p),oh=Math.pow(10,p-14);
+ $('h2').innerHTML=r4(h);$('oh2').innerHTML=r4(oh);
+ $('x2').innerHTML='[H⁺]＝10<sup>−'+r4(p)+'</sup>＝'+r4(h)+' mol/L<br>pOH＝14−'+r4(p)+'＝'+r4(14-p)+'、[OH⁻]＝10<sup>−'+r4(14-p)+'</sup>＝'+r4(oh)+' mol/L<br>'+kind(p);ev()}
+function calc3(){var u=$('u3').value,a=num($('a3').value),b=num($('b3').value),c1=num($('c13').value),V1=num($('V13').value),c2=num($('c23').value),V2=num($('V23').value);
+ var need={c1:c1,V1:V1,c2:c2,V2:V2};delete need[u];var ok=a>0&&b>0;for(var k in need)if(!(need[k]>0))ok=false;
+ ['c13','V13','c23','V23'].forEach(function(k){$(k).disabled=(k===({c1:'c13',V1:'V13',c2:'c23',V2:'V23'})[u])});
+ if(!ok){$('o3').textContent='-';$('x3').textContent='求めるもの以外の値を0より大きく入れてください。';return}
+ var x='中和点では 酸の出す H⁺ の mol＝塩基の出す OH⁻ の mol<br>'+a+'×c×V＝'+b+'×c\'×V\'（体積は mL のままで両辺そろう）<br>',r,L;
+ if(u==='V2'){r=a*c1*V1/(b*c2);L='塩基の体積 V\'';x+=a+'×'+r4(c1)+'×'+r4(V1)+'＝'+b+'×'+r4(c2)+'×V\'<br>V\'＝'+r4(a*c1*V1)+'÷'+r4(b*c2)+'＝'+r4(r)+' mL';r=r4(r)+' mL'}
+ else if(u==='c2'){r=a*c1*V1/(b*V2);L='塩基の濃度 c\'';x+=a+'×'+r4(c1)+'×'+r4(V1)+'＝'+b+'×c\'×'+r4(V2)+'<br>c\'＝'+r4(a*c1*V1)+'÷'+r4(b*V2)+'＝'+r4(r)+' mol/L';r=r4(r)+' mol/L'}
+ else if(u==='V1'){r=b*c2*V2/(a*c1);L='酸の体積 V';x+=a+'×'+r4(c1)+'×V＝'+b+'×'+r4(c2)+'×'+r4(V2)+'<br>V＝'+r4(b*c2*V2)+'÷'+r4(a*c1)+'＝'+r4(r)+' mL';r=r4(r)+' mL'}
+ else{r=b*c2*V2/(a*V1);L='酸の濃度 c';x+=a+'×c×'+r4(V1)+'＝'+b+'×'+r4(c2)+'×'+r4(V2)+'<br>c＝'+r4(b*c2*V2)+'÷'+r4(a*V1)+'＝'+r4(r)+' mol/L';r=r4(r)+' mol/L'}
+ $('l3').textContent=L;$('o3').innerHTML=r;$('x3').innerHTML=x;ev()}
+function calc4(){var c1=num($('c14').value),a=num($('a4').value),V1=num($('V14').value),c2=num($('c24').value),b=num($('b4').value),V2=num($('V24').value);
+ if(!(c1>=0&&a>0&&V1>=0&&c2>=0&&b>0&&V2>=0&&V1+V2>0)){$('o4').textContent='-';$('x4').textContent='値を入れてください（体積の合計は0より大きく）。';return}
+ var nh=a*c1*V1/1000,no=b*c2*V2/1000,Vt=(V1+V2)/1000,x='H⁺＝'+a+'×'+r4(c1)+'×'+r4(V1)+'/1000＝'+r4(nh)+' mol<br>OH⁻＝'+b+'×'+r4(c2)+'×'+r4(V2)+'/1000＝'+r4(no)+' mol<br>混ぜた後の体積＝'+r4(V1+V2)+' mL＝'+r4(Vt)+' L（体積はそのまま足せるものとする）<br>',p;
+ if(Math.abs(nh-no)<=1e-12*Math.max(nh,no,1e-30)){p=7;x+='H⁺ と OH⁻ が同じ mol なので、ちょうど中和して中性'}
+ else if(nh>no){var h=(nh-no)/Vt;p=-Math.log10(h);x+='H⁺ が余る：'+r4(nh)+'−'+r4(no)+'＝'+r4(nh-no)+' mol<br>[H⁺]＝'+r4(nh-no)+'÷'+r4(Vt)+'＝'+r4(h)+' mol/L<br>pH＝−log₁₀('+r4(h)+')＝'+p2(p);if(h<1e-6)x+='<div class="warn">[H⁺] がとても小さいので、実際の pH は 7 に近い値です。</div>'}
+ else{var oh=(no-nh)/Vt,po=-Math.log10(oh);p=14-po;x+='OH⁻ が余る：'+r4(no)+'−'+r4(nh)+'＝'+r4(no-nh)+' mol<br>[OH⁻]＝'+r4(no-nh)+'÷'+r4(Vt)+'＝'+r4(oh)+' mol/L<br>pOH＝'+p2(po)+'、pH＝14−'+p2(po)+'＝'+p2(p);if(oh<1e-6)x+='<div class="warn">[OH⁻] がとても小さいので、実際の pH は 7 に近い値です。</div>'}
+ $('o4').textContent=p2(p)+'（'+kind(p)+'）';$('x4').innerHTML=x;ev()}
+function all(){calc1();calc2();calc3();calc4()}
+var K=['ab','c','n','al','dl','p2','u3','a3','c13','V13','b3','c23','V23','c14','a4','V14','c24','b4','V24'];
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){var v=q.get(k);if(v!==null&&v.length<40)$(k).value=v})}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
