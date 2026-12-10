@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反応エンタルピー（熱化学）の計算｜ヘスの法則・生成エンタルピー・結合エネルギー・発熱量を途中式つきで</title>
+<meta name="description" content="水の温度上昇から発熱量 q＝mcΔt と 1 mol あたりの反応エンタルピー ΔH、生成エンタルピーから反応エンタルピー、結合エネルギーから ΔH、ヘスの法則で反応式を足し引きして ΔH。中和・溶解・燃焼の問題を化学基礎・化学の途中式つきで。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/netsu/">
+<meta property="og:title" content="反応エンタルピー（熱化学）の計算（ヘスの法則・途中式つき）">
+<meta property="og:description" content="発熱量・生成エンタルピー・結合エネルギー・ヘスの法則から ΔH を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/netsu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"反応エンタルピー（熱化学）の計算","url":"https://mirai-type-lab.github.io/netsu/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ヘスの法則とは？","acceptedAnswer":{"@type":"Answer","text":"反応のはじめの状態と終わりの状態が決まれば、途中の経路に関係なく反応エンタルピーの合計は同じになるという法則です。反応式を何倍かして足し引きしたとき、ΔH も同じように足し引きできます。"}},{"@type":"Question","name":"生成エンタルピーから反応エンタルピーを求めるには？","acceptedAnswer":{"@type":"Answer","text":"ΔH＝（生成物の生成エンタルピー×係数の和）－（反応物の生成エンタルピー×係数の和）です。単体（O₂・H₂・黒鉛など）の生成エンタルピーは 0 です。"}},{"@type":"Question","name":"結合エネルギーから反応エンタルピーを求めるには？","acceptedAnswer":{"@type":"Answer","text":"気体どうしの反応では、ΔH＝（反応物で切れる結合エネルギーの和）－（生成物でできる結合エネルギーの和）です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.k{width:62px}
+table.h td.v{width:96px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>反応エンタルピー（熱化学）の計算</h1>
+<p class="sub">発熱量・生成エンタルピー・結合エネルギー・ヘスの法則から ΔH を途中式つきで</p>
+<p class="note">発熱反応は ΔH＜0（マイナス）、吸熱反応は ΔH＞0 で表します。入っている数字は例なので、問題文の値に入れかえてください。係数・倍率は 1/2 のような分数でも入れられます。</p>
+
+<h2>1. 温度の変化から発熱量と 1 mol あたりの ΔH</h2>
+<div class="card">
+<div class="g">
+<span>溶液（水）の質量 <small>g（密度 1 g/mL なら体積 mL と同じ）</small></span><input id="m" inputmode="decimal" value="100">
+<span>比熱 <small>J/(g·K)</small></span><input id="c" inputmode="decimal" value="4.2">
+<span>温度の変化 Δt <small>K（℃の差と同じ。上がったら＋）</small></span><input id="dt" inputmode="decimal" value="6.8">
+<span>反応した物質の量</span><input id="nq" inputmode="decimal" value="0.050">
+<span>その単位</span><select id="nu"><option value="mol">mol</option><option value="g">g（下のモル質量で mol に）</option></select>
+<span>モル質量 <small>g/mol（g のときだけ）</small></span><input id="M1" inputmode="decimal" value="40">
+</div>
+<div class="res"><div>出入りした熱量 q<b id="r1a">-</b></div><div>反応エンタルピー ΔH<b id="r1b">-</b></div></div>
+<div class="steps" id="x1"></div>
+<p class="note">例：1.0 mol/L の塩酸 50 mL と水酸化ナトリウム水溶液 50 mL を混ぜて 6.8 K 上がった→水 0.050 mol ができたときの中和エンタルピー。</p>
+</div>
+
+<h2>2. 生成エンタルピーから反応エンタルピー</h2>
+<div class="card">
+<p class="note" style="margin-top:0">ΔH＝（生成物の係数×生成エンタルピー の和）－（反応物の係数×生成エンタルピー の和）。O₂・H₂・N₂・黒鉛などの単体は 0 です。使わない行は空のままで。</p>
+<table class="h"><thead><tr><th></th><th>物質</th><th>係数</th><th>生成エンタルピー kJ/mol</th></tr></thead><tbody id="t2"></tbody></table>
+<div class="big"><small>反応エンタルピー ΔH</small><b id="o2">-</b></div>
+<div class="steps" id="x2"></div>
+</div>
+
+<h2>3. 結合エネルギーから反応エンタルピー（気体の反応）</h2>
+<div class="card">
+<p class="note" style="margin-top:0">ΔH＝（反応物で切れる結合のエネルギーの和）－（生成物でできる結合のエネルギーの和）。結合ごとに、反応式全体で切れる数・できる数を入れます。</p>
+<table class="h"><thead><tr><th>結合</th><th>切れる数</th><th>できる数</th><th>kJ/mol</th></tr></thead><tbody id="t3"></tbody></table>
+<div class="big"><small>反応エンタルピー ΔH</small><b id="o3">-</b></div>
+<div class="steps" id="x3"></div>
+</div>
+
+<h2>4. ヘスの法則（反応式を足し引きして ΔH）</h2>
+<div class="card">
+<p class="note" style="margin-top:0">求めたい反応式が「式①×a＋式②×b＋式③×c」で作れるとき、ΔH も同じ倍率で足します。引くときは倍率をマイナスに（例 −1、−1/2）。</p>
+<table class="h"><thead><tr><th>式</th><th>反応式（メモ）</th><th>ΔH kJ/mol</th><th>倍率</th></tr></thead><tbody id="t4"></tbody></table>
+<div class="big"><small>求めたい反応の ΔH</small><b id="o4">-</b></div>
+<div class="steps" id="x4"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>q＝mcΔt の単位に気をつけることは？</dt><dd>比熱 4.2 J/(g·K) を使うと q は J（ジュール）で出るので、ΔH（kJ/mol）にするには 1000 で割ります。温度が上がった（発熱）なら ΔH はマイナスです。</dd>
+<dt>生成エンタルピーとは？</dt><dd>化合物 1 mol を、その成分元素の単体からつくるときの反応エンタルピーです。たとえば CO₂ は C（黒鉛）＋O₂→CO₂ の ΔH＝−394 kJ/mol です。</dd>
+<dt>結合エネルギーの式で、反応物と生成物の順番が逆になるのはなぜ？</dt><dd>結合を切るにはエネルギーが要り（吸熱）、結合ができるとエネルギーが出る（発熱）からです。切れる分を足して、できる分を引きます。生成エンタルピーの式（生成物－反応物）とは順番が逆なので注意しましょう。</dd>
+<dt>燃焼エンタルピーから求めるときは？</dt><dd>燃焼エンタルピーを使うときは ΔH＝（反応物の燃焼エンタルピーの和）－（生成物の燃焼エンタルピーの和）になります。2 の表で、反応物と生成物の行を入れかえて使えます。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。問題の指示に合わせて丸めてください。以前の教科書の「反応熱 Q（発熱が＋）」で答える問題では、ΔH と符号が逆になります。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/hannoushiki/?utm_source=netsu&amp;utm_medium=site&amp;utm_campaign=hannoushiki">化学反応式の係数と量的関係</a><a href="https://mirai-type-lab.github.io/mol/?utm_source=netsu&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/ph/?utm_source=netsu&amp;utm_medium=site&amp;utm_campaign=ph">pHと中和滴定</a><a href="https://mirai-type-lab.github.io/kitai/?utm_source=netsu&amp;utm_medium=site&amp;utm_campaign=kitai">気体の法則（PV＝nRT）</a><a href="https://mirai-type-lab.github.io/denkai/?utm_source=netsu&amp;utm_medium=site&amp;utm_campaign=denkai">電気分解（ファラデーの法則）</a><a href="https://mirai-type-lab.github.io/?utm_source=netsu&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','netsu_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）／ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/，/g,',').trim()}
+function r4(x){if(!isFinite(x))return '-';var v=+x.toPrecision(4);if(Math.abs(v)<1e-9)v=0;return String(v)}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;var m=s.match(/^([+-]?[0-9.]+)\/([0-9.]+)$/);if(m)return +m[1]/+m[2];return Number(s)}
+function sg(x){return x<0?'('+r4(x)+')':r4(x)}
+function pm(x){return (x>0?'＋':'')+r4(x)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* 2 の表 */
+var R2=[['反','CH₄','1','-75'],['反','O₂','2','0'],['反','','',''],['生','CO₂','1','-394'],['生','H₂O（液）','2','-286'],['生','','','']];
+var h='';R2.forEach(function(r,i){h+='<tr><td>'+(r[0]==='反'?'反応物':'生成物')+'</td><td><input id="a'+i+'" value="'+r[1]+'"></td><td class="k"><input id="b'+i+'" inputmode="decimal" value="'+r[2]+'"></td><td class="v"><input id="d'+i+'" inputmode="decimal" value="'+r[3]+'"></td></tr>'});$('t2').innerHTML=h;
+var R3=[['H−H','1','0','436'],['Cl−Cl','1','0','243'],['H−Cl','0','2','432'],['','','',''],['','','','']];
+h='';R3.forEach(function(r,i){h+='<tr><td><input id="e'+i+'" value="'+r[0]+'"></td><td class="k"><input id="f'+i+'" inputmode="decimal" value="'+r[1]+'"></td><td class="k"><input id="g'+i+'" inputmode="decimal" value="'+r[2]+'"></td><td class="v"><input id="h'+i+'" inputmode="decimal" value="'+r[3]+'"></td></tr>'});$('t3').innerHTML=h;
+var R4=[['C（黒鉛）＋O₂→CO₂','-394','1'],['CO＋1/2 O₂→CO₂','-283','-1'],['','','']];
+h='';R4.forEach(function(r,i){h+='<tr><td>'+'①②③'[i]+'</td><td><input id="p'+i+'" value="'+r[0]+'"></td><td class="v"><input id="q'+i+'" inputmode="decimal" value="'+r[1]+'"></td><td class="k"><input id="s'+i+'" inputmode="decimal" value="'+r[2]+'"></td></tr>'});$('t4').innerHTML=h;
+function calc1(){var m=num($('m').value),c=num($('c').value),dt=num($('dt').value),nq=num($('nq').value),u=$('nu').value,M=num($('M1').value);
+ if(!(m>0&&c>0&&isFinite(dt))){$('r1a').textContent='-';$('r1b').textContent='-';$('x1').textContent='質量・比熱・温度の変化を入れてください。';return}
+ var q=m*c*Math.abs(dt),x='q＝m×c×Δt＝'+r4(m)+'×'+r4(c)+'×'+r4(Math.abs(dt))+'＝'+r4(q)+' J＝'+r4(q/1000)+' kJ';
+ $('r1a').textContent=r4(q/1000)+' kJ';
+ var n=NaN;if(u==='mol')n=nq;else if(M>0){n=nq/M;x+='<br>物質量＝'+r4(nq)+'÷'+r4(M)+'＝'+r4(n)+' mol'}
+ if(!(n>0)){$('r1b').textContent='-';$('x1').innerHTML=x+'<br>反応した量を入れると 1 mol あたりの ΔH を出します。';ev();return}
+ var per=q/1000/n,dH=dt>0?-per:per;
+ x+='<br>1 mol あたり＝'+r4(q/1000)+'÷'+r4(n)+'＝'+r4(per)+' kJ<br>'+(dt>0?'温度が上がった＝発熱なので ΔH＝−'+r4(per)+' kJ/mol':dt<0?'温度が下がった＝吸熱なので ΔH＝＋'+r4(per)+' kJ/mol':'温度の変化が 0 なので ΔH＝0');
+ $('r1b').textContent=(dH>0?'＋':'')+r4(dH)+' kJ/mol';$('x1').innerHTML=x;ev()}
+function calc2(){var P=[],Rr=[],sp=0,sr=0,ok=false,bad=false;
+ R2.forEach(function(r,i){var k=num($('b'+i).value),d=num($('d'+i).value),nm=esc($('a'+i).value||'物質');if(isNaN(k)&&isNaN(d))return;if(!isFinite(k)||!isFinite(d)){bad=true;return}ok=true;var t=k*d,s=r4(k)+'×'+sg(d);if(r[0]==='生'){sp+=t;P.push(s);}else{sr+=t;Rr.push(s)}});
+ if(!ok||bad){$('o2').textContent='-';$('x2').textContent=bad?'係数と生成エンタルピーを両方入れてください。':'物質の係数と生成エンタルピーを入れてください。';return}
+ var dH=sp-sr;$('o2').textContent=(dH>0?'＋':'')+r4(dH)+' kJ';
+ $('x2').innerHTML='生成物の和＝'+(P.join('＋')||'0')+'＝'+r4(sp)+' kJ<br>反応物の和＝'+(Rr.join('＋')||'0')+'＝'+r4(sr)+' kJ<br>ΔH＝'+sg(sp)+'－'+sg(sr)+'＝'+r4(dH)+' kJ（'+(dH<0?'発熱反応':dH>0?'吸熱反応':'出入りなし')+'）';ev()}
+function calc3(){var A=[],B=[],sa=0,sb=0,ok=false,bad=false;
+ R3.forEach(function(r,i){var f=num($('f'+i).value),g=num($('g'+i).value),e=num($('h'+i).value),nm=esc($('e'+i).value||'結合');if(isNaN(f)&&isNaN(g)&&isNaN(e))return;if(!isFinite(e)){bad=true;return}ok=true;
+  if(f>0){sa+=f*e;A.push(nm+' '+r4(e)+'×'+r4(f))}if(g>0){sb+=g*e;B.push(nm+' '+r4(e)+'×'+r4(g))}});
+ if(!ok||bad){$('o3').textContent='-';$('x3').textContent='結合エネルギーと、切れる数・できる数を入れてください。';return}
+ var dH=sa-sb;$('o3').textContent=(dH>0?'＋':'')+r4(dH)+' kJ';
+ $('x3').innerHTML='切れる結合（吸収）＝'+(A.join('＋')||'0')+'＝'+r4(sa)+' kJ<br>できる結合（放出）＝'+(B.join('＋')||'0')+'＝'+r4(sb)+' kJ<br>ΔH＝'+r4(sa)+'－'+r4(sb)+'＝'+r4(dH)+' kJ（'+(dH<0?'発熱反応':dH>0?'吸熱反応':'出入りなし')+'）';ev()}
+function calc4(){var T=[],s=0,ok=false,bad=false;
+ R4.forEach(function(r,i){var d=num($('q'+i).value),k=num($('s'+i).value);if(isNaN(d)&&isNaN(k))return;if(!isFinite(d)||!isFinite(k)){bad=true;return}if(k===0)return;ok=true;s+=d*k;T.push(sg(d)+'×'+sg(k)+'（式'+'①②③'[i]+'）')});
+ if(!ok||bad){$('o4').textContent='-';$('x4').textContent='式ごとの ΔH と倍率を入れてください。';return}
+ $('o4').textContent=(s>0?'＋':'')+r4(s)+' kJ';
+ $('x4').innerHTML='ΔH＝'+T.join('＋')+'<br>＝'+r4(s)+' kJ（'+(s<0?'発熱反応':s>0?'吸熱反応':'出入りなし')+'）<br>反応式も同じ倍率で足し引きして、両辺に同じ物質が残ったら消すと、求めたい式になるか確かめましょう。';ev()}
+function all(){calc1();calc2();calc3();calc4()}
+var K=['m','c','dt','nq','nu','M1'];
+for(var i=0;i<6;i++)K.push('a'+i,'b'+i,'d'+i);for(i=0;i<5;i++)K.push('e'+i,'f'+i,'g'+i,'h'+i);for(i=0;i<3;i++)K.push('p'+i,'q'+i,'s'+i);
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v})}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,$(k).value)});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
