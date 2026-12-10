@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反応速度の計算｜平均の反応速度・速度式の次数と速度定数・半減期・アレニウスの式を途中式つきで</title>
+<meta name="description" content="濃度の変化から平均の反応速度と速度定数、実験の表から速度式 v＝k[A]^m[B]^n の次数と k、一次反応の半減期と残る濃度・かかる時間、アレニウスの式で温度を変えたときの速度定数・活性化エネルギー、10℃で何倍の計算。化学の反応速度の問題を途中式つきで。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/sokudo/">
+<meta property="og:title" content="反応速度の計算（速度式の次数・半減期・アレニウスの式、途中式つき）">
+<meta property="og:description" content="平均の反応速度、速度式の次数と速度定数、半減期、活性化エネルギーを途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/sokudo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"反応速度の計算","url":"https://mirai-type-lab.github.io/sokudo/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"平均の反応速度の求め方は？","acceptedAnswer":{"@type":"Answer","text":"反応物 A の濃度が時間 t₁ から t₂ で C₁ から C₂ に減ったとき、v＝−(C₂−C₁)÷(t₂−t₁) です。生成物なら増えた量をそのまま時間で割ります。"}},{"@type":"Question","name":"速度式の次数はどう決める？","acceptedAnswer":{"@type":"Answer","text":"B の濃度が同じ2つの実験を比べ、A の濃度が2倍で速さが2倍なら A について1次、4倍なら2次です。次数は反応式の係数とは限らず、実験で決まります。"}},{"@type":"Question","name":"一次反応の半減期は？","acceptedAnswer":{"@type":"Answer","text":"速度定数 k の一次反応では半減期 T＝ln2÷k≒0.693÷k で、はじめの濃度によりません。時間 t の後の濃度は C₀×(1/2)^(t/T) です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>反応速度の計算</h1>
+<p class="sub">平均の反応速度・速度式の次数と速度定数・半減期・アレニウスの式を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。小さい数は 2.0e-3 や 2.0×10^-3 の形でも入れられます。</p>
+
+<h2>1. 濃度の変化から平均の反応速度</h2>
+<div class="card">
+<div class="g">
+<span>物質 <small>反応物は減る・生成物は増える</small></span><select id="w1"><option value="r">反応物（例：H₂O₂）</option><option value="p">生成物（例：O₂）</option></select>
+<span>時間 t₁ <small>秒・分など（t₂ とそろえる）</small></span><input id="t1" inputmode="decimal" value="0">
+<span>そのときの濃度 C₁ <small>mol/L</small></span><input id="c1" inputmode="decimal" value="0.95">
+<span>時間 t₂</span><input id="t2" inputmode="decimal" value="60">
+<span>そのときの濃度 C₂ <small>mol/L</small></span><input id="c2" inputmode="decimal" value="0.80">
+</div>
+<div class="res"><div>平均の反応速度 v<b id="r1a">-</b></div><div>速度定数 k＝v÷平均濃度<b id="r1b">-</b></div></div>
+<div class="steps" id="x1"></div>
+<p class="note">k＝v÷平均濃度 は、反応物について一次反応（v＝k[A]）のときの求め方です（過酸化水素の分解など）。</p>
+</div>
+
+<h2>2. 実験の表から速度式 v＝k[A]^m[B]^n の次数と k</h2>
+<div class="card">
+<table class="h"><thead><tr><th class="n">実験</th><th>[A] mol/L</th><th>[B] mol/L</th><th>速さ v mol/(L·s)</th></tr></thead><tbody id="tb2"></tbody></table>
+<div class="res"><div>次数 m・n<b id="r2a">-</b></div><div>速度定数 k<b id="r2b">-</b></div></div>
+<div class="steps" id="x2"></div>
+<p class="note">B が1つだけの反応（v＝k[A]^m）なら、[B] の欄を3つとも同じ数（1 など）にすると n は 0 になります。</p>
+</div>
+
+<h2>3. 一次反応の半減期・残る濃度・かかる時間</h2>
+<div class="card">
+<div class="g">
+<span>わかっている値</span><select id="w3"><option value="T">半減期 T</option><option value="k">速度定数 k</option></select>
+<span>その値 <small>時間の単位は下とそろえる（k は 1/時間）</small></span><input id="v3" inputmode="decimal" value="5730">
+<span>求めるもの</span><select id="q3"><option value="c">時間 t の後に残る量</option><option value="t">残る量になるまでの時間</option></select>
+<span>はじめの量 C₀ <small>濃度・質量・個数など</small></span><input id="c3" inputmode="decimal" value="100">
+<span>時間 t <small>残る量を求めるとき</small></span><input id="t3" inputmode="decimal" value="11460">
+<span>残る量 C <small>時間を求めるとき</small></span><input id="e3" inputmode="decimal" value="25">
+</div>
+<div class="res"><div>半減期 T・速度定数 k<b id="r3a">-</b></div><div id="r3l">答え<b id="r3b">-</b></div></div>
+<div class="steps" id="x3"></div>
+<p class="note">例は炭素14（半減期 5730 年）。放射性同位体の崩壊も一次反応と同じ式です。</p>
+</div>
+
+<h2>4. アレニウスの式（温度と速度定数・活性化エネルギー）</h2>
+<div class="card">
+<div class="g">
+<span>求めるもの</span><select id="q4"><option value="k">温度を変えたときの速度定数の倍率</option><option value="E">活性化エネルギー Ea</option></select>
+<span>温度 T₁ <small>℃</small></span><input id="T1" inputmode="decimal" value="27">
+<span>温度 T₂ <small>℃</small></span><input id="T2" inputmode="decimal" value="37">
+<span>活性化エネルギー Ea <small>kJ/mol（倍率を求めるとき）</small></span><input id="E4" inputmode="decimal" value="50">
+<span>速度定数の倍率 k₂/k₁ <small>Ea を求めるとき</small></span><input id="k4" inputmode="decimal" value="2">
+</div>
+<div class="res"><div>k₂ / k₁<b id="r4a">-</b></div><div>活性化エネルギー Ea<b id="r4b">-</b></div></div>
+<div class="steps" id="x4"></div>
+<p class="note">k＝A·e^(−Ea/RT)、R＝8.31 J/(K·mol)。2つの温度の比 ln(k₂/k₁)＝(Ea/R)(1/T₁−1/T₂) で計算します（T は K、℃＋273）。</p>
+</div>
+
+<h2>5. 「10℃上がるごとに r 倍」の問題</h2>
+<div class="card">
+<div class="g">
+<span>10℃ごとの倍率 r</span><input id="r5" inputmode="decimal" value="2">
+<span>はじめの温度 <small>℃</small></span><input id="a5" inputmode="decimal" value="20">
+<span>あとの温度 <small>℃</small></span><input id="b5" inputmode="decimal" value="50">
+<span>はじめの温度でかかる時間 <small>分など（なくてもよい）</small></span><input id="m5" inputmode="decimal" value="80">
+</div>
+<div class="res"><div>速さは何倍<b id="r5a">-</b></div><div>かかる時間<b id="r5b">-</b></div></div>
+<div class="steps" id="x5"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>反応速度は物質によって値が変わる？</dt><dd>2H₂O₂→2H₂O＋O₂ では、H₂O₂ が 2 mol 減る間に O₂ は 1 mol できるので、O₂ の生成速度は H₂O₂ の分解速度の 1/2 です。どの物質で表した速度かを問題文で確かめてください。</dd>
+<dt>速度式の次数は反応式の係数と同じ？</dt><dd>同じとは限りません。次数は実験の結果から決まります。1段階で進む反応（素反応）なら係数と一致します。</dd>
+<dt>触媒を入れると何が変わる？</dt><dd>活性化エネルギーが小さい別の道すじで反応が進むので速くなります。反応エンタルピー（ΔH）や平衡の位置は変わりません。</dd>
+<dt>半減期がはじめの濃度によらないのは？</dt><dd>一次反応だけの性質です。二次反応では半減期ははじめの濃度に反比例します（このページの3は一次反応用です）。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。問題の指示に合わせて丸めてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/heikou/?utm_source=sokudo&amp;utm_medium=site&amp;utm_campaign=heikou">化学平衡（平衡定数）</a><a href="https://mirai-type-lab.github.io/netsu/?utm_source=sokudo&amp;utm_medium=site&amp;utm_campaign=netsu">反応エンタルピー（熱化学）</a><a href="https://mirai-type-lab.github.io/hannoushiki/?utm_source=sokudo&amp;utm_medium=site&amp;utm_campaign=hannoushiki">化学反応式の係数と量的関係</a><a href="https://mirai-type-lab.github.io/mol/?utm_source=sokudo&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/taisu/?utm_source=sokudo&amp;utm_medium=site&amp;utm_campaign=taisu">対数（log）の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=sokudo&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','sokudo_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）／ｅＥ＾]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/，/g,',').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'').replace(/[×x*]10\^?/i,'e').replace(/\^/g,'');if(s==='')return NaN;var m=s.match(/^([+-]?[0-9.]+)\/([0-9.]+)$/);if(m)return +m[1]/+m[2];return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(x===0)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+var R=8.31;
+/* 1 */
+function calc1(){var t1=num($('t1').value),t2=num($('t2').value),c1=num($('c1').value),c2=num($('c2').value),r=$('w1').value==='r';
+ if(![t1,t2,c1,c2].every(isFinite)||t2===t1||c1<0||c2<0){$('r1a').textContent='-';$('r1b').textContent='-';$('x1').innerHTML='4つの値を入れてください（t₁ と t₂ は別の時間）。';return}
+ var dc=c2-c1,dt=t2-t1,v=(r?-dc:dc)/dt,av=(c1+c2)/2,s='';
+ s+='Δt＝'+f(t2)+'−'+f(t1)+'＝'+f(dt)+'<br>';
+ s+='ΔC＝'+f(c2)+'−'+f(c1)+'＝'+f(dc)+' mol/L<br>';
+ s+='v＝'+(r?'−':'')+'ΔC÷Δt＝'+(r?'−(':'')+f(dc)+(r?')':'')+'÷'+f(dt)+'＝<b>'+f(v)+'</b> mol/(L·時間)';
+ if(v<0)s+='<br>※ 速度が負です。'+(r?'反応物なのに濃度が増えています。':'生成物なのに濃度が減っています。')+'物質の種類を確かめてください。';
+ $('r1a').textContent=f(v);
+ if(r&&av>0){var k=v/av;s+='<br>平均濃度＝('+f(c1)+'＋'+f(c2)+')÷2＝'+f(av)+' mol/L<br>k＝v÷平均濃度＝'+f(v)+'÷'+f(av)+'＝<b>'+f(k)+'</b> /時間';$('r1b').textContent=f(k)}else{$('r1b').textContent='-';if(!r)s+='<br>（k は反応物の濃度で求めます）'}
+ $('x1').innerHTML=s}
+/* 2 */
+var D2=[['0.10','0.10','2.0e-3'],['0.20','0.10','4.0e-3'],['0.10','0.20','8.0e-3']];
+(function(){var h='';D2.forEach(function(r,i){h+='<tr><td class="n">'+(i+1)+'</td><td><input id="A'+i+'" inputmode="decimal" value="'+r[0]+'"></td><td><input id="B'+i+'" inputmode="decimal" value="'+r[1]+'"></td><td><input id="v'+i+'" inputmode="decimal" value="'+r[2]+'"></td></tr>'});$('tb2').innerHTML=h})();
+function det3(m){return m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0])}
+function rd(x){var h=Math.round(x*2)/2;return Math.abs(x-h)<0.05?h:null}
+function unit(o){var p=1-o;if(Math.abs(p)<1e-9)return '/s';var a='';if(p<0){var q=-p;a='L'+(q===1?'':'^'+q)+'/(mol'+(q===1?'':'^'+q)+'·s)'}else{a='mol'+(p===1?'':'^'+p)+'/(L'+(p===1?'':'^'+p)+'·s)'}return a}
+function calc2(){var A=[],B=[],V=[],ok=true;for(var i=0;i<3;i++){A[i]=num($('A'+i).value);B[i]=num($('B'+i).value);V[i]=num($('v'+i).value);if(!(A[i]>0&&B[i]>0&&V[i]>0))ok=false}
+ if(!ok){$('r2a').textContent='-';$('r2b').textContent='-';$('x2').innerHTML='3つの実験の [A]・[B]・v をすべて正の数で入れてください。';return}
+ var s='',m,n,M=[[1,Math.log(A[0]),Math.log(B[0])],[1,Math.log(A[1]),Math.log(B[1])],[1,Math.log(A[2]),Math.log(B[2])]],L=V.map(Math.log),d=det3(M);
+ var sameB=Math.abs(B[0]-B[1])<1e-12*B[0]&&Math.abs(B[0]-B[2])<1e-12*B[0];
+ if(sameB){var i0=0,i1=A[1]!==A[0]?1:2;if(A[i1]===A[i0]){$('r2a').textContent='-';$('r2b').textContent='-';$('x2').innerHTML='[A] が違う実験が必要です。';return}
+  m=Math.log(V[i1]/V[i0])/Math.log(A[i1]/A[i0]);n=0;
+  s+='[B] は3つとも同じなので n＝0 とします。<br>実験'+(i0+1)+'→'+(i1+1)+'：[A] が '+f(A[i1]/A[i0])+' 倍で v が '+f(V[i1]/V[i0])+' 倍<br>m＝log('+f(V[i1]/V[i0])+')÷log('+f(A[i1]/A[i0])+')＝'+f(m)+'<br>';
+ }else if(Math.abs(d)<1e-9){$('r2a').textContent='-';$('r2b').textContent='-';$('x2').innerHTML='この3つの実験では m と n を分けて決められません。[A] だけを変えた実験と [B] だけを変えた実験を入れてください。';return}
+ else{
+  var Mm=[[1,L[0],M[0][2]],[1,L[1],M[1][2]],[1,L[2],M[2][2]]],Mn=[[1,M[0][1],L[0]],[1,M[1][1],L[1]],[1,M[2][1],L[2]]];
+  m=det3(Mm)/d;n=det3(Mn)/d;
+  // 説明：片方が同じ組を探す
+  var pr=[[0,1],[0,2],[1,2]];
+  pr.forEach(function(p){var a=p[0],b=p[1];
+   if(Math.abs(B[a]-B[b])<1e-12*B[a]&&A[a]!==A[b])s+='実験'+(a+1)+'→'+(b+1)+'（[B] 同じ）：[A] が '+f(A[b]/A[a])+' 倍で v が '+f(V[b]/V[a])+' 倍 → m＝log'+f(V[b]/V[a])+'÷log'+f(A[b]/A[a])+'＝'+f(Math.log(V[b]/V[a])/Math.log(A[b]/A[a]))+'<br>';
+   if(Math.abs(A[a]-A[b])<1e-12*A[a]&&B[a]!==B[b])s+='実験'+(a+1)+'→'+(b+1)+'（[A] 同じ）：[B] が '+f(B[b]/B[a])+' 倍で v が '+f(V[b]/V[a])+' 倍 → n＝log'+f(V[b]/V[a])+'÷log'+f(B[b]/B[a])+'＝'+f(Math.log(V[b]/V[a])/Math.log(B[b]/B[a]))+'<br>'});
+  if(!s)s+='片方の濃度が同じ組がないので、log v＝log k＋m·log[A]＋n·log[B] の3つの式を連立して解きました。<br>';
+ }
+ var mr=rd(m),nr=rd(n),mu=mr===null?m:mr,nu=nr===null?n:nr;
+ if(mr===null||nr===null)s+='※ 次数が整数や 0.5 きざみに近くありません（m≒'+f(m)+'、n≒'+f(n)+'）。値を確かめてください。<br>';
+ var k=V[0]/(Math.pow(A[0],mu)*Math.pow(B[0],nu)),o=mu+nu;
+ s+='速度式 v＝k[A]'+(mu===1?'':'^'+f(mu))+(nu===0?'':'[B]'+(nu===1?'':'^'+f(nu)))+'（全体で '+f(o)+' 次）<br>';
+ s+='実験1から k＝'+f(V[0])+'÷('+f(A[0])+(mu===1?'':'^'+f(mu))+(nu===0?'':'×'+f(B[0])+(nu===1?'':'^'+f(nu)))+')＝<b>'+f(k)+'</b>'+(o===Math.round(o)?' '+unit(o):'');
+ $('r2a').textContent='m＝'+f(mu)+'、n＝'+f(nu);$('r2b').textContent=f(k);$('x2').innerHTML=s}
+/* 3 */
+function calc3(){var w=$('w3').value,v=num($('v3').value),q=$('q3').value,c0=num($('c3').value),t=num($('t3').value),c=num($('e3').value),s='';
+ $('r3l').firstChild.textContent=q==='c'?'残る量 C':'かかる時間 t';
+ if(!(v>0)){$('r3a').textContent='-';$('r3b').textContent='-';$('x3').innerHTML='半減期か速度定数を正の数で入れてください。';return}
+ var T,k;if(w==='T'){T=v;k=Math.LN2/T;s+='k＝ln2÷T＝0.6931÷'+f(T)+'＝'+f(k)+'<br>'}else{k=v;T=Math.LN2/k;s+='T＝ln2÷k＝0.6931÷'+f(k)+'＝'+f(T)+'<br>'}
+ $('r3a').textContent='T＝'+f(T)+'、k＝'+f(k);
+ if(!(c0>0)){$('r3b').textContent='-';$('x3').innerHTML=s+'はじめの量を入れてください。';return}
+ if(q==='c'){if(!(t>=0)){$('r3b').textContent='-';$('x3').innerHTML=s+'時間 t を入れてください。';return}
+  var n=t/T,r=c0*Math.pow(.5,n);s+='t÷T＝'+f(t)+'÷'+f(T)+'＝'+f(n)+'（半減期 '+f(n)+' 回分）<br>C＝C₀×(1/2)^(t/T)＝'+f(c0)+'×(1/2)^'+f(n)+'＝<b>'+f(r)+'</b>（はじめの '+f(r/c0*100)+'％）<br>（同じ式：C＝C₀·e^(−kt)）';$('r3b').textContent=f(r)}
+ else{if(!(c>0)||c>c0){$('r3b').textContent='-';$('x3').innerHTML=s+'残る量は 0 より大きく、はじめの量以下で入れてください。';return}
+  var n2=Math.log(c0/c)/Math.LN2,tt=n2*T;s+='C÷C₀＝'+f(c)+'÷'+f(c0)+'＝'+f(c/c0)+'＝(1/2)^(t/T)<br>t÷T＝log₂('+f(c0/c)+')＝'+f(n2)+'<br>t＝'+f(n2)+'×'+f(T)+'＝<b>'+f(tt)+'</b>';$('r3b').textContent=f(tt)}
+ $('x3').innerHTML=s}
+/* 4 */
+function calc4(){var q=$('q4').value,t1=num($('T1').value),t2=num($('T2').value),E=num($('E4').value),r=num($('k4').value),s='';
+ if(!isFinite(t1)||!isFinite(t2)||t1<=-273||t2<=-273||t1===t2){$('r4a').textContent='-';$('r4b').textContent='-';$('x4').innerHTML='2つの違う温度を入れてください。';return}
+ var K1=t1+273,K2=t2+273,dd=1/K1-1/K2;s+='T₁＝'+f(t1)+'＋273＝'+f(K1)+' K、T₂＝'+f(t2)+'＋273＝'+f(K2)+' K<br>1/T₁−1/T₂＝'+f(dd)+' /K<br>';
+ if(q==='k'){if(!(E>=0)){$('r4a').textContent='-';$('r4b').textContent='-';$('x4').innerHTML=s+'活性化エネルギーを入れてください。';return}
+  var l=E*1000/R*dd,x=Math.exp(l);s+='ln(k₂/k₁)＝Ea÷R×(1/T₁−1/T₂)＝'+f(E*1000)+'÷8.31×'+f(dd)+'＝'+f(l)+'<br>k₂/k₁＝e^'+f(l)+'＝<b>'+f(x)+'</b> 倍';$('r4a').textContent=f(x);$('r4b').textContent=f(E)+' kJ/mol'}
+ else{if(!(r>0)){$('r4a').textContent='-';$('r4b').textContent='-';$('x4').innerHTML=s+'速度定数の倍率を正の数で入れてください。';return}
+  var Ea=Math.log(r)*R/dd;s+='ln(k₂/k₁)＝ln'+f(r)+'＝'+f(Math.log(r))+'<br>Ea＝ln(k₂/k₁)×R÷(1/T₁−1/T₂)＝'+f(Math.log(r))+'×8.31÷'+f(dd)+'＝'+f(Ea)+' J/mol＝<b>'+f(Ea/1000)+' kJ/mol</b>';
+  if(Ea<0)s+='<br>※ 負になりました。温度が上がると速くなる（k₂/k₁＞1）組み合わせか確かめてください。';$('r4a').textContent=f(r);$('r4b').textContent=f(Ea/1000)+' kJ/mol'}
+ $('x4').innerHTML=s}
+/* 5 */
+function calc5(){var r=num($('r5').value),a=num($('a5').value),b=num($('b5').value),m=num($('m5').value),s='';
+ if(!(r>0)||!isFinite(a)||!isFinite(b)){$('r5a').textContent='-';$('r5b').textContent='-';$('x5').innerHTML='倍率と2つの温度を入れてください。';return}
+ var n=(b-a)/10,x=Math.pow(r,n);s+='温度差÷10＝('+f(b)+'−'+f(a)+')÷10＝'+f(n)+'<br>速さ＝'+f(r)+'^'+f(n)+'＝<b>'+f(x)+'</b> 倍';$('r5a').textContent=f(x)+' 倍';
+ if(m>0){s+='<br>かかる時間＝'+f(m)+'÷'+f(x)+'＝<b>'+f(m/x)+'</b>';$('r5b').textContent=f(m/x)}else $('r5b').textContent='-';
+ $('x5').innerHTML=s}
+function all(){calc1();calc2();calc3();calc4();calc5()}
+var KS=['w1','t1','c1','t2','c2','A0','B0','v0','A1','B1','v1','A2','B2','v2','w3','v3','q3','c3','t3','e3','q4','T1','T2','E4','k4','r5','a5','b5','m5'];
+try{var u=new URLSearchParams(location.search);KS.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v})}catch(e){}
+document.addEventListener('input',function(){all();ev()});document.addEventListener('change',function(){all();ev()});
+$('cp').onclick=function(){var u=new URLSearchParams();KS.forEach(function(k){u.set(k,$(k).value)});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
