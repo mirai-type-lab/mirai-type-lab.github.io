@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>結晶格子の計算｜単位格子の原子の数・配位数・原子半径・密度・充填率（途中式つき）</title>
+<meta name="description" content="体心立方・面心立方・六方最密・単純立方・ダイヤモンド型と、NaCl型・CsCl型・ZnS型のイオン結晶について、単位格子に含まれる原子（イオン）の数・配位数・充填率、一辺の長さ a と原子半径 r（イオン半径の和）の関係、密度 d＝nM/(N_A a³) と、密度から一辺・モル質量・アボガドロ定数を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kessho/">
+<meta property="og:title" content="結晶格子の計算（原子半径・密度・充填率、途中式つき）">
+<meta property="og:description" content="単位格子の原子の数・配位数・原子半径・密度・充填率を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kessho/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"結晶格子の計算","url":"https://mirai-type-lab.github.io/kessho/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"面心立方格子の原子半径と一辺の関係は？","acceptedAnswer":{"@type":"Answer","text":"面の対角線上で原子が接しているので √2a＝4r、r＝√2a/4 です。単位格子には 1/8×8＋1/2×6＝4 個の原子が含まれ、配位数は12、充填率は約74％です。"}},{"@type":"Question","name":"体心立方格子の原子半径と一辺の関係は？","acceptedAnswer":{"@type":"Answer","text":"立方体の対角線上で原子が接しているので √3a＝4r、r＝√3a/4 です。単位格子の原子は 1/8×8＋1＝2 個、配位数は8、充填率は約68％です。"}},{"@type":"Question","name":"結晶の密度の求め方は？","acceptedAnswer":{"@type":"Answer","text":"密度＝単位格子の質量÷単位格子の体積＝（n×M÷N_A）÷a³ です。n は単位格子の原子（組成式）の数、M はモル質量、N_A はアボガドロ定数で、a は cm に直して計算します（1 nm＝1×10⁻⁷ cm）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>結晶格子の計算</h1>
+<p class="sub">単位格子の原子の数・配位数・原子半径・密度・充填率を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。小さい数は 3.6e-8 や 3.6×10^-8 の形でも入れられます。</p>
+
+<h2>0. 結晶の形</h2>
+<div class="card">
+<div class="g">
+<span>単位格子</span><select id="ty">
+<option value="fcc">面心立方格子（Cu・Al・Ag・Au など）</option>
+<option value="bcc">体心立方格子（Na・K・Fe など）</option>
+<option value="hcp">六方最密構造（Mg・Zn など）</option>
+<option value="sc">単純立方格子（Po）</option>
+<option value="dia">ダイヤモンド型（C・Si）</option>
+<option value="nacl">NaCl型（塩化ナトリウム型）</option>
+<option value="cscl">CsCl型（塩化セシウム型）</option>
+<option value="zns">ZnS型（閃亜鉛鉱型）</option>
+</select>
+</div>
+<div class="res"><div>単位格子の中の数<b id="r0a">-</b></div><div>配位数<b id="r0b">-</b></div><div>a と半径の関係<b id="r0c">-</b></div><div>充填率<b id="r0d">-</b></div></div>
+<div class="steps" id="x0"></div>
+</div>
+
+<h2>1. 一辺の長さ a ⇔ 原子半径 r（イオン半径）</h2>
+<div class="card">
+<div class="g">
+<span>求めるもの</span><select id="q1"><option value="r">a から半径</option><option value="a">半径から a</option></select>
+<span>一辺の長さ a <small>nm（a から求めるとき）</small></span><input id="a1" inputmode="decimal" value="0.36">
+<span>原子半径 r（イオン結晶は r₊＋r₋） <small>nm（半径から求めるとき）</small></span><input id="r1" inputmode="decimal" value="0.128">
+<span>わかっている陽イオンの半径 r₊ <small>nm（イオン結晶で r₋ を出すとき・なければ空に）</small></span><input id="p1" inputmode="decimal" value="">
+</div>
+<div class="res"><div id="r1l">答え<b id="r1a">-</b></div><div>最も近い原子の中心間の距離<b id="r1b">-</b></div></div>
+<div class="steps" id="x1"></div>
+<p class="note">nm のかわりに cm や pm で入れても、同じ単位で答えが出ます（1 nm＝10⁻⁷ cm＝1000 pm）。六方最密構造の a は底面の正六角形の一辺です。</p>
+</div>
+
+<h2>2. 密度 d＝nM／(N_A a³)</h2>
+<div class="card">
+<div class="g">
+<span>求めるもの</span><select id="q2"><option value="d">密度 d</option><option value="a">密度から一辺 a</option><option value="M">密度からモル質量 M</option><option value="N">密度からアボガドロ定数 N_A</option></select>
+<span>一辺の長さ a <small>nm</small></span><input id="a2" inputmode="decimal" value="0.36">
+<span id="cl">高さ c <small>nm（六方最密のみ・空なら理想の c＝1.633a）</small></span><input id="c2" inputmode="decimal" value="">
+<span>モル質量 M <small>g/mol（原子量・式量）</small></span><input id="m2" inputmode="decimal" value="63.5">
+<span>密度 d <small>g/cm³</small></span><input id="d2" inputmode="decimal" value="9.0">
+<span>アボガドロ定数 N_A <small>/mol</small></span><input id="n2" inputmode="decimal" value="6.0e23">
+</div>
+<div class="res"><div>単位格子の体積<b id="r2a">-</b></div><div id="r2l">答え<b id="r2b">-</b></div></div>
+<div class="steps" id="x2"></div>
+<p class="note">例は銅（面心立方、a＝0.36 nm、原子量63.5）。イオン結晶の M は組成式の式量（NaCl なら 58.5）、n は組成式の数（NaCl型は4）です。</p>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>頂点・面・辺の原子はなぜ 1/8・1/2・1/4 と数える？</dt><dd>頂点の原子は8つの単位格子、面の中心は2つ、辺の中点は4つの単位格子に共有されているからです。体の中心の原子は1つの単位格子だけに入ります。</dd>
+<dt>充填率はどう計算する？</dt><dd>単位格子の中の原子の体積の合計÷単位格子の体積です。面心立方は 4×(4/3)πr³÷a³ に r＝√2a/4 を入れて π√2/6≒74％ になります。六方最密構造も同じ74％です。</dd>
+<dt>NaCl型の a と半径の関係は？</dt><dd>辺の上で Na⁺ と Cl⁻ が交互に接しているので a＝2(r₊＋r₋) です。CsCl型は立方体の対角線上で接し √3a＝2(r₊＋r₋)、ZnS型は √3a/4＝r₊＋r₋ です。</dd>
+<dt>a の単位は？</dt><dd>密度を g/cm³ で出すため、a は cm に直して3乗します。0.36 nm＝3.6×10⁻⁸ cm、a³＝4.67×10⁻²³ cm³ です（このページは nm で入れれば自動で直します）。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。問題の指示に合わせて丸めてください（√2＝1.41、√3＝1.73 として計算する問題では少しずれます）。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/mol/?utm_source=kessho&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/kitai/?utm_source=kessho&amp;utm_medium=site&amp;utm_campaign=kitai">気体の法則（PV＝nRT）</a><a href="https://mirai-type-lab.github.io/kihaku/?utm_source=kessho&amp;utm_medium=site&amp;utm_campaign=kihaku">沸点上昇・凝固点降下・浸透圧</a><a href="https://mirai-type-lab.github.io/rittai/?utm_source=kessho&amp;utm_medium=site&amp;utm_campaign=rittai">立体の体積・表面積</a><a href="https://mirai-type-lab.github.io/?utm_source=kessho&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kessho_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）／ｅＥ＾]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/，/g,',').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'').replace(/[×x*]10\^?/i,'e').replace(/\^/g,'');if(s==='')return NaN;var m=s.match(/^([+-]?[0-9.]+)\/([0-9.]+)$/);if(m)return +m[1]/+m[2];return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(x===0)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+
+/* n:中の数, cn:配位数, k: 最近接距離＝k×a, rel: 文, ion, pf */
+var S2=Math.SQRT2,S3=Math.sqrt(3);
+var T={
+ fcc:{n:4,nt:'1/8×8（頂点）＋1/2×6（面）＝4 個',cn:'12',k:S2/2,rel:'√2a＝4r',ion:false,pf:Math.PI*S2/6,pt:'π√2/6'},
+ bcc:{n:2,nt:'1/8×8（頂点）＋1（中心）＝2 個',cn:'8',k:S3/2,rel:'√3a＝4r',ion:false,pf:Math.PI*S3/8,pt:'π√3/8'},
+ hcp:{n:6,nt:'六角柱で 1/6×12＋1/2×2＋3＝6 個（よく使う 1/3 の四角柱では 2 個）',cn:'12',k:1,rel:'a＝2r',ion:false,pf:Math.PI*S2/6,pt:'π√2/6'},
+ sc:{n:1,nt:'1/8×8（頂点）＝1 個',cn:'6',k:1,rel:'a＝2r',ion:false,pf:Math.PI/6,pt:'π/6'},
+ dia:{n:8,nt:'1/8×8＋1/2×6＋4（内部）＝8 個',cn:'4',k:S3/4,rel:'√3a/4＝2r',ion:false,pf:Math.PI*S3/16,pt:'π√3/16'},
+ nacl:{n:4,nt:'Na⁺ 1/4×12＋1＝4 個、Cl⁻ 1/8×8＋1/2×6＝4 個（組成式 4 つ分）',cn:'6',k:1/2,rel:'a＝2(r₊＋r₋)',ion:true},
+ cscl:{n:1,nt:'Cs⁺ 1 個（中心）、Cl⁻ 1/8×8＝1 個（組成式 1 つ分）',cn:'8',k:S3/2,rel:'√3a＝2(r₊＋r₋)',ion:true},
+ zns:{n:4,nt:'Zn²⁺ 4 個（内部）、S²⁻ 1/8×8＋1/2×6＝4 個（組成式 4 つ分）',cn:'4',k:S3/4,rel:'√3a/4＝r₊＋r₋',ion:true}
+};
+/* 最近接距離 d0 = k*a。金属: r = d0/2、イオン: r₊＋r₋ = d0 */
+function rOf(t,a){return t.ion?t.k*a:t.k*a/2}
+var KT={fcc:'r＝√2a/4',bcc:'r＝√3a/4',hcp:'r＝a/2',sc:'r＝a/2',dia:'r＝√3a/8',nacl:'r₊＋r₋＝a/2',cscl:'r₊＋r₋＝√3a/2',zns:'r₊＋r₋＝√3a/4'};
+function calc0(){var k=$('ty').value,t=T[k];
+ $('r0a').textContent=t.n+(t.ion?' 組':' 個')+(k==='hcp'?'（六角柱）':'');$('r0b').textContent=t.cn;$('r0c').textContent=t.rel;
+ $('r0d').textContent=t.ion?'イオンの大きさで変わる':f(t.pf*100)+' ％';
+ var s='単位格子の中：'+t.nt+'<br>配位数（いちばん近い'+(t.ion?'反対の電荷のイオン':'原子')+'の数）：'+t.cn+'<br>接しているところ：'+t.rel+' → '+KT[k];
+ if(!t.ion)s+='<br>充填率＝'+(k==='hcp'?'面心立方と同じ ':'')+t.pt+'≒'+f(t.pf*100)+' ％';
+ $('x0').innerHTML=s;
+ $('cl').style.display=$('c2').style.display=k==='hcp'?'':'none'}
+function calc1(){var k=$('ty').value,t=T[k],q=$('q1').value,a=num($('a1').value),r=num($('r1').value),p=num($('p1').value),s='',nm=t.ion?'r₊＋r₋':'r';
+ $('r1l').firstChild.textContent=q==='r'?(t.ion?'イオン半径の和 r₊＋r₋':'原子半径 r'):'一辺の長さ a';
+ if(q==='r'){if(!(a>0)){$('r1a').textContent=$('r1b').textContent='-';$('x1').innerHTML='一辺の長さ a を正の数で入れてください。';return}
+  var rr=rOf(t,a);s+=t.rel+' より '+KT[k]+'<br>'+nm+'＝'+f(t.ion?t.k:t.k/2)+'×'+f(a)+'＝<b>'+f(rr)+'</b>';
+  if(t.ion&&p>0){s+='<br>r₋＝'+f(rr)+'−'+f(p)+'＝<b>'+f(rr-p)+'</b>'+(rr-p<=0?'（0以下：入力を見直してください）':'')}
+  $('r1a').textContent=f(rr)+(t.ion&&p>0?'（r₋ '+f(rr-p)+'）':'');$('r1b').textContent=f(t.ion?rr:2*rr)}
+ else{if(!(r>0)){$('r1a').textContent=$('r1b').textContent='-';$('x1').innerHTML=nm+' を正の数で入れてください。';return}
+  var A=t.ion?r/t.k:2*r/t.k;s+=t.rel+' より a＝'+f(r)+(t.ion?'÷':'×2÷')+f(t.k)+'＝<b>'+f(A)+'</b>';
+  $('r1a').textContent=f(A);$('r1b').textContent=f(t.ion?r:2*r)}
+ s+='<br>最も近い'+(t.ion?'陽イオンと陰イオン':'原子どうし')+'の中心間の距離＝'+f(t.ion?(q==='r'?rOf(t,a):r):(q==='r'?2*rOf(t,a):2*r));
+ $('x1').innerHTML=s}
+function vol(k,a,c){if(k==='hcp'){return 3*S3/2*a*a*c}return a*a*a}
+function calc2(){var k=$('ty').value,t=T[k],q=$('q2').value,a=num($('a2').value),cc=num($('c2').value),M=num($('m2').value),d=num($('d2').value),N=num($('n2').value),s='';
+ var lab={d:'密度 d',a:'一辺の長さ a',M:'モル質量 M',N:'アボガドロ定数 N_A'};$('r2l').firstChild.textContent=lab[q];
+ function bad(m){$('r2a').textContent=$('r2b').textContent='-';$('x2').innerHTML=m}
+ var n=t.n,hc=k==='hcp',rc=hc?(cc>0?cc/a:Math.sqrt(8/3)):1;
+ s+='単位格子の中の'+(t.ion?'組成式':'原子')+'の数 n＝'+n+(hc?'（六角柱で考える）':'')+'<br>';
+ if(q!=='a'){if(!(a>0))return bad('一辺の長さ a を入れてください。');
+  var acm=a*1e-7,ccm=acm*rc,V=vol(k,acm,ccm);
+  s+='a＝'+f(a)+' nm＝'+f(acm)+' cm<br>';
+  if(hc)s+='c＝'+(cc>0?f(cc)+' nm':'√(8/3)a＝1.633a')+'＝'+f(ccm)+' cm<br>V＝(3√3/2)a²c＝'+f(V)+' cm³<br>';else s+='V＝a³＝'+f(V)+' cm³<br>';
+  $('r2a').textContent=f(V)+' cm³';
+  if(q==='d'){if(!(M>0&&N>0))return bad('M と N_A を入れてください。');var D=n*M/(N*V);
+   s+='単位格子の質量＝'+n+'×'+f(M)+'÷'+f(N)+'＝'+f(n*M/N)+' g<br>d＝'+f(n*M/N)+'÷'+f(V)+'＝<b>'+f(D)+' g/cm³</b>';$('r2b').textContent=f(D)+' g/cm³'}
+  else if(q==='M'){if(!(d>0&&N>0))return bad('d と N_A を入れてください。');var MM=d*V*N/n;
+   s+='M＝d×V×N_A÷n＝'+f(d)+'×'+f(V)+'×'+f(N)+'÷'+n+'＝<b>'+f(MM)+' g/mol</b>';$('r2b').textContent=f(MM)+' g/mol'}
+  else{if(!(d>0&&M>0))return bad('d と M を入れてください。');var NN=n*M/(d*V);
+   s+='N_A＝n×M÷(d×V)＝'+n+'×'+f(M)+'÷('+f(d)+'×'+f(V)+')＝<b>'+f(NN)+' /mol</b>';$('r2b').textContent=f(NN)+' /mol'}}
+ else{if(!(d>0&&M>0&&N>0))return bad('d・M・N_A を入れてください。');
+  var V2=n*M/(d*N),fac=hc?3*S3/2*rc:1,ac=Math.cbrt(V2/fac);
+  s+='V＝n×M÷(d×N_A)＝'+n+'×'+f(M)+'÷('+f(d)+'×'+f(N)+')＝'+f(V2)+' cm³<br>';
+  s+=hc?'(3√3/2)×'+f(rc)+'×a³＝V より a＝'+f(ac)+' cm':'a＝∛V＝'+f(ac)+' cm';
+  s+='＝<b>'+f(ac*1e7)+' nm</b>';$('r2a').textContent=f(V2)+' cm³';$('r2b').textContent=f(ac*1e7)+' nm'}
+ $('x2').innerHTML=s}
+function all(){calc0();calc1();calc2()}
+var KS=['ty','q1','a1','r1','p1','q2','a2','c2','m2','d2','n2'];
+try{var u=new URLSearchParams(location.search);KS.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v})}catch(e){}
+document.addEventListener('input',function(){all();ev()});document.addEventListener('change',function(){all();ev()});
+$('cp').onclick=function(){var u=new URLSearchParams();KS.forEach(function(k){u.set(k,$(k).value)});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
