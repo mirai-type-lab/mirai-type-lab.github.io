@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>酸化還元滴定と酸化数の計算｜KMnO₄・ヨウ素滴定を途中式つきで</title>
+<meta name="description" content="酸化剤と還元剤のやりとりする電子の数から、酸化還元滴定の濃度・体積（n×c×V の式）を途中式つきで計算。KMnO₄・K₂Cr₂O₇・H₂O₂・シュウ酸・Fe²⁺・ヨウ素・チオ硫酸ナトリウムなどの半反応式つき。化学式とイオンの電荷から元素の酸化数も計算します。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/sanka/">
+<meta property="og:title" content="酸化還元滴定と酸化数の計算（途中式つき）">
+<meta property="og:description" content="KMnO₄・シュウ酸・ヨウ素滴定などの濃度・体積と、化学式の酸化数を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/sanka/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"酸化還元滴定と酸化数の計算","url":"https://mirai-type-lab.github.io/sanka/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"酸化還元滴定の公式は？","acceptedAnswer":{"@type":"Answer","text":"酸化剤が受け取る電子の物質量と、還元剤が出す電子の物質量が等しくなります。a×c×V＝b×c'×V'（a・b は1 mol あたりにやりとりする電子の数、c はモル濃度、V は体積）です。"}},{"@type":"Question","name":"KMnO₄ は電子を何個受け取る？","acceptedAnswer":{"@type":"Answer","text":"硫酸で酸性にした水溶液では MnO₄⁻＋8H⁺＋5e⁻→Mn²⁺＋4H₂O で、1 mol あたり 5 mol の電子を受け取ります。Mn の酸化数は＋7から＋2になります。"}},{"@type":"Question","name":"酸化数の求め方は？","acceptedAnswer":{"@type":"Answer","text":"化合物の酸化数の合計は0、イオンでは電荷に等しくなります。H は＋1、O は−2（過酸化物は−1）、アルカリ金属は＋1 などを使い、わからない元素の酸化数を求めます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+h3{font-size:14px;margin:6px 0 4px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hr{font-size:13px;background:#fffbea;border-radius:8px;padding:6px 10px;margin-top:8px;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>酸化還元滴定と酸化数の計算</h1>
+<p class="sub">KMnO₄・二クロム酸・過酸化水素・シュウ酸・ヨウ素滴定などを途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。小さい数は 2.0e-2 や 2.0×10^-2 の形でも入れられます。</p>
+
+<h2>1. 酸化還元滴定（a×c×V＝b×c'×V'）</h2>
+<div class="card">
+<h3>酸化剤</h3>
+<div class="g">
+<span>物質</span><select id="ox"></select>
+<span>受け取る電子の数 a <small>1 mol あたり</small></span><input id="a" inputmode="decimal" value="5">
+<span>モル濃度 c <small>mol/L</small></span><input id="c1" inputmode="decimal" value="0.020">
+<span>体積 V <small>mL</small></span><input id="v1" inputmode="decimal" value="">
+</div>
+<div class="hr" id="h1"></div>
+<h3 style="margin-top:12px">還元剤</h3>
+<div class="g">
+<span>物質</span><select id="rd"></select>
+<span>出す電子の数 b <small>1 mol あたり</small></span><input id="b" inputmode="decimal" value="2">
+<span>モル濃度 c' <small>mol/L</small></span><input id="c2" inputmode="decimal" value="0.050">
+<span>体積 V' <small>mL</small></span><input id="v2" inputmode="decimal" value="10">
+</div>
+<div class="hr" id="h2"></div>
+<p class="note">わからない値の欄を1つだけ空にしてください（例は KMnO₄ の体積を求める問題）。</p>
+<div class="res"><div>電子の物質量<b id="r1a">-</b></div><div id="r1l">答え<b id="r1b">-</b></div></div>
+<div class="steps" id="x1"></div>
+<div class="steps" id="eq"></div>
+</div>
+
+<h2>2. 化学式から元素の酸化数</h2>
+<div class="card">
+<div class="g">
+<span>化学式 <small>例 K2Cr2O7・MnO4・Fe3O4・Ca(ClO)2</small></span><input id="fm" value="K2Cr2O7" autocapitalize="off" autocomplete="off">
+<span>全体の電荷 <small>化合物は0、MnO₄⁻ は −1</small></span><input id="ch" inputmode="decimal" value="0">
+<span>求める元素 <small>空なら自動で選ぶ</small></span><input id="el" value="" autocapitalize="off" autocomplete="off">
+<span>O の酸化数</span><select id="oo"><option value="-2">−2（ふつう）</option><option value="-1">−1（過酸化物 H₂O₂・Na₂O₂ など）</option></select>
+<span>H の酸化数</span><select id="hh"><option value="1">＋1（ふつう）</option><option value="-1">−1（金属の水素化物 NaH など）</option></select>
+</div>
+<div class="res"><div>元素<b id="r2a">-</b></div><div>酸化数<b id="r2b">-</b></div></div>
+<div class="steps" id="x2"></div>
+<p class="note">決まった酸化数として、H＋1・O−2・F−1・Li/Na/K/Rb/Cs＋1・Be/Mg/Ca/Sr/Ba/Zn＋2・Al＋3 を使います。それ以外の元素が2種類以上あると1つに決まらないので、求める元素以外は上の表の元素にしてください。Fe₃O₄ のように平均が分数になるときは分数で出します。</p>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よく出る酸化剤・還元剤の半反応式</h2>
+<div class="card"><table class="h" id="tb"><tr><th>物質</th><th>半反応式</th><th>電子</th></tr></table></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>KMnO₄ の滴定の終点はどう見分ける？</dt><dd>MnO₄⁻ は赤紫色、Mn²⁺ はほぼ無色です。還元剤に KMnO₄ を落としていくと、反応している間は色が消え、終点をこえると薄い赤紫色が消えなくなります。指示薬はいりません。</dd>
+<dt>ヨウ素滴定とは？</dt><dd>酸化剤に KI を加えて I₂ を出させ、その I₂ をチオ硫酸ナトリウム Na₂S₂O₃ で滴定する方法です。デンプンを加えると I₂ がある間は青紫色で、消えたところが終点です。酸化剤の電子＝I₂ の電子＝チオ硫酸の電子でつながります。</dd>
+<dt>なぜ硫酸で酸性にする？</dt><dd>塩酸だと Cl⁻ が KMnO₄ に酸化され、硝酸はそれ自体が酸化剤なので、結果がずれます。中性・塩基性では MnO₄⁻ は MnO₂ になり、受け取る電子は3個になります。</dd>
+<dt>H₂O₂ が酸化剤にも還元剤にもなるのは？</dt><dd>O の酸化数が −1 で、−2（H₂O）にも 0（O₂）にもなれるからです。KMnO₄ のような強い酸化剤とでは還元剤、KI や Fe²⁺ とでは酸化剤としてはたらきます。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。問題の指示に合わせて丸めてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/ph/?utm_source=sanka&amp;utm_medium=site&amp;utm_campaign=ph">pHと中和滴定</a><a href="https://mirai-type-lab.github.io/hannoushiki/?utm_source=sanka&amp;utm_medium=site&amp;utm_campaign=hannoushiki">化学反応式の係数</a><a href="https://mirai-type-lab.github.io/denkai/?utm_source=sanka&amp;utm_medium=site&amp;utm_campaign=denkai">電気分解の計算</a><a href="https://mirai-type-lab.github.io/mol/?utm_source=sanka&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/?utm_source=sanka&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','sanka_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）／ｅＥ＾Ａ-Ｚａ-ｚ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'').replace(/[×x*]10\^?/i,'e').replace(/\^/g,'');if(s==='')return NaN;var m=s.match(/^([+-]?[0-9.]+)\/([0-9.]+)$/);if(m)return +m[1]/+m[2];return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(x===0)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+var OX=[
+ ['KMnO₄（硫酸酸性）',5,'MnO₄⁻＋8H⁺＋5e⁻ → Mn²⁺＋4H₂O（赤紫→ほぼ無色）'],
+ ['KMnO₄（中性・塩基性）',3,'MnO₄⁻＋2H₂O＋3e⁻ → MnO₂＋4OH⁻'],
+ ['K₂Cr₂O₇（硫酸酸性）',6,'Cr₂O₇²⁻＋14H⁺＋6e⁻ → 2Cr³⁺＋7H₂O（赤橙→緑）'],
+ ['H₂O₂（酸化剤）',2,'H₂O₂＋2H⁺＋2e⁻ → 2H₂O'],
+ ['I₂',2,'I₂＋2e⁻ → 2I⁻'],
+ ['Cl₂',2,'Cl₂＋2e⁻ → 2Cl⁻'],
+ ['濃硝酸 HNO₃',1,'HNO₃＋H⁺＋e⁻ → NO₂＋H₂O'],
+ ['希硝酸 HNO₃',3,'HNO₃＋3H⁺＋3e⁻ → NO＋2H₂O'],
+ ['熱濃硫酸 H₂SO₄',2,'H₂SO₄＋2H⁺＋2e⁻ → SO₂＋2H₂O'],
+ ['SO₂（酸化剤）',4,'SO₂＋4H⁺＋4e⁻ → S＋2H₂O'],
+ ['自分で入れる',null,'']];
+var RD=[
+ ['シュウ酸 (COOH)₂',2,'(COOH)₂ → 2CO₂＋2H⁺＋2e⁻'],
+ ['H₂O₂（還元剤）',2,'H₂O₂ → O₂＋2H⁺＋2e⁻'],
+ ['FeSO₄（Fe²⁺）',1,'Fe²⁺ → Fe³⁺＋e⁻'],
+ ['KI（I⁻）',1,'2I⁻ → I₂＋2e⁻（KI 1 mol で e⁻ 1 mol）'],
+ ['Na₂S₂O₃（チオ硫酸ナトリウム）',1,'2S₂O₃²⁻ → S₄O₆²⁻＋2e⁻（1 mol で e⁻ 1 mol）'],
+ ['SO₂（還元剤）',2,'SO₂＋2H₂O → SO₄²⁻＋4H⁺＋2e⁻'],
+ ['H₂S',2,'H₂S → S＋2H⁺＋2e⁻'],
+ ['SnCl₂（Sn²⁺）',2,'Sn²⁺ → Sn⁴⁺＋2e⁻'],
+ ['自分で入れる',null,'']];
+function fill(id,L){var s=$(id);L.forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent=r[0];s.appendChild(o)})}
+fill('ox',OX);fill('rd',RD);
+var tb=$('tb');OX.concat(RD).forEach(function(r){if(r[1]===null)return;var tr=document.createElement('tr');[r[0],r[2],r[1]+' 個'].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});tb.appendChild(tr)});
+function hint(){var o=OX[+$('ox').value],r=RD[+$('rd').value];$('h1').textContent=o[2]||'受け取る電子の数を入れてください。';$('h2').textContent=r[2]||'出す電子の数を入れてください。'}
+$('ox').addEventListener('change',function(){var v=OX[+this.value][1];if(v!==null)$('a').value=v});
+$('rd').addEventListener('change',function(){var v=RD[+this.value][1];if(v!==null)$('b').value=v});
+function calc1(){hint();var a=num($('a').value),b=num($('b').value),c1=num($('c1').value),v1=num($('v1').value),c2=num($('c2').value),v2=num($('v2').value),s='';
+ var N={c1:c1,v1:v1,c2:c2,v2:v2},emp=Object.keys(N).filter(function(k){return !isFinite(N[k])});
+ $('eq').innerHTML='';
+ if(!(a>0&&b>0)){$('r1a').textContent='-';$('r1b').textContent='-';$('x1').innerHTML='電子の数 a・b を正の数で入れてください。';return}
+ if(emp.length!==1){$('r1a').textContent='-';$('r1b').textContent='-';$('x1').innerHTML='濃度・体積の4つのうち、わからない1つだけを空にしてください（いま空：'+emp.length+'個）。';return}
+ var k=emp[0],bad=Object.keys(N).some(function(q){return q!==k&&!(N[q]>0)});
+ if(bad){$('r1a').textContent='-';$('r1b').textContent='-';$('x1').innerHTML='空でない欄は正の数で入れてください。';return}
+ var ans,lab,u,e;
+ s+='式：a×c×V＝b×c\'×V\'（酸化剤が受け取る e⁻ ＝ 還元剤が出す e⁻）<br>';
+ if(k==='v1'){e=b*c2*v2/1000;ans=b*c2*v2/(a*c1);lab='酸化剤の体積 V';u=' mL';s+=f(a)+'×'+f(c1)+'×V＝'+f(b)+'×'+f(c2)+'×'+f(v2)+'<br>V＝'+f(b)+'×'+f(c2)+'×'+f(v2)+'÷('+f(a)+'×'+f(c1)+')＝<b>'+f(ans)+' mL</b>'}
+ else if(k==='c1'){e=b*c2*v2/1000;ans=b*c2*v2/(a*v1);lab='酸化剤の濃度 c';u=' mol/L';s+=f(a)+'×c×'+f(v1)+'＝'+f(b)+'×'+f(c2)+'×'+f(v2)+'<br>c＝'+f(b)+'×'+f(c2)+'×'+f(v2)+'÷('+f(a)+'×'+f(v1)+')＝<b>'+f(ans)+' mol/L</b>'}
+ else if(k==='v2'){e=a*c1*v1/1000;ans=a*c1*v1/(b*c2);lab='還元剤の体積 V\'';u=' mL';s+=f(a)+'×'+f(c1)+'×'+f(v1)+'＝'+f(b)+'×'+f(c2)+'×V\'<br>V\'＝'+f(a)+'×'+f(c1)+'×'+f(v1)+'÷('+f(b)+'×'+f(c2)+')＝<b>'+f(ans)+' mL</b>'}
+ else{e=a*c1*v1/1000;ans=a*c1*v1/(b*v2);lab='還元剤の濃度 c\'';u=' mol/L';s+=f(a)+'×'+f(c1)+'×'+f(v1)+'＝'+f(b)+'×c\'×'+f(v2)+'<br>c\'＝'+f(a)+'×'+f(c1)+'×'+f(v1)+'÷('+f(b)+'×'+f(v2)+')＝<b>'+f(ans)+' mol/L</b>'}
+ s+='<br>（体積は mL のまま両辺にあるので L に直さなくてよい。e⁻ の物質量は mL÷1000 で '+f(e)+' mol）';
+ $('r1l').firstChild.textContent=lab;$('r1a').textContent=f(e)+' mol';$('r1b').textContent=f(ans)+u;$('x1').innerHTML=s;
+ var g=function(x,y){while(y){var t=y;y=x%y;x=t}return x};
+ if(a%1===0&&b%1===0){var L=a*b/g(a,b),p=L/a,q=L/b;$('eq').innerHTML='物質量の比：酸化剤：還元剤＝'+p+'：'+q+'（e⁻ を '+L+' 個でそろえる）'}}
+/* 2 */
+var FIX={H:1,O:-2,F:-1,Li:1,Na:1,K:1,Rb:1,Cs:1,Be:2,Mg:2,Ca:2,Sr:2,Ba:2,Zn:2,Al:3};
+var ELS='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce W Pt Au Hg Pb Bi U'.split(' ');
+function parse(s){var i=0;function grp(){var c={};while(i<s.length){var ch=s[i];if(ch==='('||ch==='['){i++;var sub=grp();if(s[i]!==')'&&s[i]!==']')throw 'かっこが閉じていません';i++;var n=numb();for(var k in sub)c[k]=(c[k]||0)+sub[k]*n}else if(ch===')'||ch===']'){return c}else if(/[A-Z]/.test(ch)){var e=ch;i++;if(i<s.length&&/[a-z]/.test(s[i])){e+=s[i];i++}if(ELS.indexOf(e)<0)throw e+' という元素は知りません';var n2=numb();c[e]=(c[e]||0)+n2}else throw '読めない文字：'+ch}return c}
+ function numb(){var t='';while(i<s.length&&/[0-9]/.test(s[i])){t+=s[i];i++}return t?+t:1}
+ var r=grp();if(i<s.length)throw 'かっこの数が合いません';return r}
+function frac(n,d){if(d<0){n=-n;d=-d}var g=function(x,y){x=Math.abs(x);while(y){var t=y;y=x%y;x=t}return x}(n,d);n/=g;d/=g;var sg=n>0?'＋':n<0?'−':'';return sg+(d===1?Math.abs(n):Math.abs(n)+'/'+d)}
+function calc2(){var s=z2h($('fm').value).replace(/\s/g,'').replace(/[₀-₉]/g,function(c){return String(c.charCodeAt(0)-0x2080)}),ch=num($('ch').value),el=z2h($('el').value).replace(/\s/g,''),oo=+$('oo').value,hh=+$('hh').value,o='';
+ if(!isFinite(ch))ch=0;
+ if(ch%1!==0){$('r2a').textContent='-';$('r2b').textContent='-';$('x2').innerHTML='電荷は整数で入れてください。';return}
+ var c={};try{if(!s)throw '化学式を入れてください。';s.split(/[・·.*･]/).forEach(function(seg){if(!seg)return;var mm=seg.match(/^([0-9]+)(.*)$/),k=1;if(mm){k=+mm[1];seg=mm[2]}var cc=parse(seg);for(var e in cc)c[e]=(c[e]||0)+cc[e]*k})}catch(e){$('r2a').textContent='-';$('r2b').textContent='-';$('x2').innerHTML=String(e);return}
+ var fx=function(e){return e==='O'?oo:e==='H'?hh:FIX[e]};
+ var ks=Object.keys(c);
+ if(el){el=el.charAt(0).toUpperCase()+el.slice(1).toLowerCase();if(!c[el]){$('r2a').textContent='-';$('r2b').textContent='-';$('x2').innerHTML=el+' はこの化学式に入っていません。';return}}
+ else{var un=ks.filter(function(e){return fx(e)===undefined});if(un.length===1)el=un[0];else if(un.length===0){var pr=['Cl','N','S','Mn','Cr','C'];el=ks.filter(function(e){return e!=='O'&&e!=='H'})[0]||ks[ks.length-1]}else{$('r2a').textContent='-';$('r2b').textContent='-';$('x2').innerHTML=un.join('・')+' の酸化数が決まっていないので1つに決まりません。求める元素を入れ、ほかは決まった酸化数の元素にしてください。';return}}
+ if(ks.length===1){$('r2a').textContent=el;var v0=frac(ch,c[el]);$('r2b').textContent=ch===0?'0':v0;$('x2').innerHTML=(ch===0?'単体の酸化数は 0':el+' だけのイオンなので、電荷 '+ch+'÷'+c[el]+'＝'+v0);return}
+ var others=ks.filter(function(e){return e!==el}),miss=others.filter(function(e){return fx(e)===undefined});
+ if(miss.length){$('r2a').textContent='-';$('r2b').textContent='-';$('x2').innerHTML=miss.join('・')+' の酸化数が決まっていないので1つに決まりません。';return}
+ var sum=0,parts=[];others.forEach(function(e){sum+=fx(e)*c[e];parts.push(e+'('+(fx(e)>0?'＋':'−')+Math.abs(fx(e))+')×'+c[e])});
+ o+='合計＝電荷：'+el+'×'+c[el]+' ＋ '+parts.join(' ＋ ')+' ＝ '+ch+'<br>';
+ o+=el+'×'+c[el]+'＝'+ch+'−('+sum+')＝'+(ch-sum)+'<br>';
+ var ans=frac(ch-sum,c[el]);if(ch-sum===0)ans='0';
+ o+=el+' の酸化数＝'+(ch-sum)+'÷'+c[el]+'＝<b>'+ans+'</b>';
+ if((ch-sum)%c[el]!==0)o+='<br>（分数になるのは平均の値。たとえば Fe₃O₄ は Fe²⁺ 1個と Fe³⁺ 2個がまざっている）';
+ $('r2a').textContent=el;$('r2b').textContent=ans;$('x2').innerHTML=o}
+function all(){calc1();calc2()}
+var KS=['ox','a','c1','v1','rd','b','c2','v2','fm','ch','el','oo','hh'];
+try{var u=new URLSearchParams(location.search);KS.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v})}catch(e){}
+document.addEventListener('input',function(){all();ev()});document.addEventListener('change',function(){all();ev()});
+$('cp').onclick=function(){var u=new URLSearchParams();KS.forEach(function(k){u.set(k,$(k).value)});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
