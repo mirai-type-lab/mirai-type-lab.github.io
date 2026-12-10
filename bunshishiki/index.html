@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>元素分析の計算｜組成式・分子式・不飽和度（CO₂・H₂Oの質量、質量パーセントから、途中式つき）</title>
+<meta name="description" content="有機化合物の元素分析を途中式つきで計算。燃焼で出た CO₂・H₂O の質量から C・H・O の質量と質量パーセント、質量パーセントから物質量の比と組成式（実験式）、分子量から分子式、分子式から不飽和度（二重結合・環の数）まで。原子量は教科書の概数。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bunshishiki/">
+<meta property="og:title" content="元素分析の計算（組成式・分子式・不飽和度、途中式つき）">
+<meta property="og:description" content="CO₂・H₂O の質量や質量パーセントから組成式・分子式を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bunshishiki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"元素分析の計算（組成式・分子式）","url":"https://mirai-type-lab.github.io/bunshishiki/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"CO₂ と H₂O の質量から C と H の質量を出すには？","acceptedAnswer":{"@type":"Answer","text":"C の質量＝CO₂ の質量×12/44、H の質量＝H₂O の質量×2.0/18 です。O の質量は試料の質量から C と H（と N など）の質量を引いて求めます。"}},{"@type":"Question","name":"組成式（実験式）の求め方は？","acceptedAnswer":{"@type":"Answer","text":"各元素の質量（または質量パーセント）を原子量で割って物質量の比を出し、いちばん小さい値で割って簡単な整数の比にします。1.5 や 1.33 のように整数に近くないときは 2 倍・3 倍して整数にします。"}},{"@type":"Question","name":"分子式は組成式からどう求める？","acceptedAnswer":{"@type":"Answer","text":"分子量÷組成式の式量＝n を求め、分子式＝（組成式）n とします。分子量は気体の状態方程式や凝固点降下などで別に求めた値を使います。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>元素分析の計算</h1>
+<p class="sub">CO₂・H₂O の質量や質量パーセントから、組成式・分子式・不飽和度を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。原子量は H＝1.0、C＝12、N＝14、O＝16、S＝32、Cl＝35.5 です（下で変えられます）。</p>
+
+<h2>1. 燃焼で出た CO₂・H₂O の質量から</h2>
+<div class="card">
+<div class="g">
+<span>試料の質量 <small>mg（g でも同じ単位で答えが出ます）</small></span><input id="w1" inputmode="decimal" value="23.0">
+<span>CO₂ の質量 <small>ソーダ石灰に吸収された分</small></span><input id="c1" inputmode="decimal" value="44.0">
+<span>H₂O の質量 <small>塩化カルシウムに吸収された分</small></span><input id="h1" inputmode="decimal" value="27.0">
+<span>N の質量 <small>窒素を含むときだけ（なければ空に）</small></span><input id="n1" inputmode="decimal" value="">
+<span>O をふくむか <small>ふくまないなら残りは0のはず</small></span><select id="o1"><option value="1">残りを O とする</option><option value="0">O はふくまない</option></select>
+</div>
+<div class="res"><div>組成式<b id="r1a">-</b></div><div>組成式の式量<b id="r1b">-</b></div></div>
+<div class="steps" id="x1"></div>
+</div>
+
+<h2>2. 質量パーセント（質量）から</h2>
+<div class="card">
+<table class="h"><tr><th>元素</th><th>質量パーセント（％）または質量</th></tr>
+<tr><td class="n">C</td><td><input id="pC" inputmode="decimal" value="40.0"></td></tr>
+<tr><td class="n">H</td><td><input id="pH" inputmode="decimal" value="6.7"></td></tr>
+<tr><td class="n">N</td><td><input id="pN" inputmode="decimal" value=""></td></tr>
+<tr><td class="n">S</td><td><input id="pS" inputmode="decimal" value=""></td></tr>
+<tr><td class="n">Cl</td><td><input id="pCl" inputmode="decimal" value=""></td></tr>
+<tr><td class="n">O</td><td><input id="pO" inputmode="decimal" value="" placeholder="空なら 100−ほかの合計"></td></tr>
+</table>
+<div class="res"><div>組成式<b id="r2a">-</b></div><div>組成式の式量<b id="r2b">-</b></div></div>
+<div class="steps" id="x2"></div>
+</div>
+
+<h2>3. 分子量から分子式</h2>
+<div class="card">
+<div class="g">
+<span>どの組成式を使う？</span><select id="s3"><option value="2">2. の答え</option><option value="1">1. の答え</option></select>
+<span>分子量 <small>問題文・PV＝nRT・凝固点降下などから</small></span><input id="m3" inputmode="decimal" value="60">
+</div>
+<div class="res"><div>分子式<b id="r3a">-</b></div><div>n（倍数）<b id="r3b">-</b></div></div>
+<div class="steps" id="x3"></div>
+</div>
+
+<h2>4. 分子式から不飽和度（二重結合・環の数）</h2>
+<div class="card">
+<div class="g">
+<span>分子式 <small>例 C6H6、C2H5Cl、C3H7NO2（空なら 3. の答え）</small></span><input id="f4" value="">
+</div>
+<div class="res"><div>不飽和度<b id="r4a">-</b></div><div>分子量<b id="r4b">-</b></div></div>
+<div class="steps" id="x4"></div>
+</div>
+
+<h2>原子量</h2>
+<div class="card">
+<div class="g">
+<span>使う原子量</span><select id="aw"><option value="k">教科書の概数（H 1.0・C 12・N 14・O 16・S 32・Cl 35.5）</option><option value="p">くわしい値（H 1.008・C 12.01・N 14.01・O 16.00・S 32.07・Cl 35.45）</option></select>
+</div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>CO₂ と H₂O の質量から C と H の質量を出すには？</dt><dd>C の質量＝CO₂×12/44、H の質量＝H₂O×2.0/18 です。CO₂ の中の C の割合、H₂O の中の H の割合をかけています。</dd>
+<dt>O の質量はどう求める？</dt><dd>O は燃焼に使う酸素とまざって直接は量れないので、試料の質量から C・H（・N など）の質量を引いた残りを O とします。</dd>
+<dt>物質量の比が 1：1.5 や 1：1.33 になったら？</dt><dd>1.5 なら2倍、1.33 や 1.67 なら3倍、1.25 なら4倍して整数にします。このページは 1〜12 倍まで試して、いちばん小さい整数の比を出します。</dd>
+<dt>不飽和度とは？</dt><dd>CₓHᵧNₙOₒXₖ なら (2x＋2＋n−y−k)÷2 で、二重結合と環の数の合計です（三重結合は2つと数える）。O や S は数に入りません。ベンゼン C₆H₆ は4です。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。整数の比に近くないときは、実験の誤差か入力のまちがいの可能性があるので知らせます。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/mol/?utm_source=bunshishiki&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/hannoushiki/?utm_source=bunshishiki&amp;utm_medium=site&amp;utm_campaign=hannoushiki">化学反応式の係数と量的関係</a><a href="https://mirai-type-lab.github.io/kihaku/?utm_source=bunshishiki&amp;utm_medium=site&amp;utm_campaign=kihaku">凝固点降下・浸透圧から分子量</a><a href="https://mirai-type-lab.github.io/kitai/?utm_source=bunshishiki&amp;utm_medium=site&amp;utm_campaign=kitai">気体の法則（PV＝nRT）</a><a href="https://mirai-type-lab.github.io/?utm_source=bunshishiki&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','bunshishiki_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）／ｅＥ＾Ａ-Ｚａ-ｚ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'').replace(/[×x*]10\^?/i,'e').replace(/\^/g,'');if(s==='')return NaN;return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+var SUB='₀₁₂₃₄₅₆₇₈₉';
+function f(x){if(!isFinite(x))return '-';if(x===0)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+var AWK={H:1.0,C:12,N:14,O:16,S:32,Cl:35.5},AWP={H:1.008,C:12.01,N:14.01,O:16.00,S:32.07,Cl:35.45};
+function AW(){return $('aw').value==='p'?AWP:AWK}
+var ORD=['C','H','Cl','N','O','S'];
+function sub(n){return n===1?'':String(n).replace(/./g,function(c){return SUB[c]})}
+function fml(o){var s='';ORD.forEach(function(e){if(o[e])s+=e+sub(o[e])});return s}
+function fw(o){var A=AW(),t=0;for(var e in o)t+=A[e]*o[e];return t}
+/* 質量の表 m{el:mass} → 組成式 */
+function ratio(m,lines){var A=AW(),mol={},els=ORD.filter(function(e){return m[e]>0});
+ if(!els.length)return null;
+ var mn=Infinity;els.forEach(function(e){mol[e]=m[e]/A[e];if(mol[e]<mn)mn=mol[e]});
+ lines.push('物質量の比＝'+els.map(function(e){return e+' '+f(m[e])+'/'+A[e]}).join('：')+'<br>　＝'+els.map(function(e){return f(mol[e])}).join('：'));
+ var r={};els.forEach(function(e){r[e]=mol[e]/mn});
+ lines.push('いちばん小さい値で割る → '+els.map(function(e){return e+' '+f(r[e])}).join('：'));
+ var best=null;for(var k=1;k<=12;k++){var ok=els.every(function(e){var v=r[e]*k;return Math.abs(v-Math.round(v))<=0.1+0.012*v});if(ok){best=k;break}}
+ var warn='';if(best===null){best=1;var mx=0;els.forEach(function(e){mx=Math.max(mx,Math.abs(r[e]-Math.round(r[e])))});warn='（12倍までで整数に近くならないので、いちばん近い整数にしました。入力を見直してください）'}
+ var o={};els.forEach(function(e){o[e]=Math.max(1,Math.round(r[e]*best))});
+ if(best>1)lines.push(best+' 倍して整数に → '+els.map(function(e){return e+' '+f(r[e]*best)}).join('：'));
+ lines.push('組成式 <b>'+fml(o)+'</b>'+warn+'、式量＝'+els.map(function(e){return A[e]+(o[e]>1?'×'+o[e]:'')}).join('＋')+'＝<b>'+f(fw(o))+'</b>');
+ return o}
+var F1=null,F2=null,F3=null;
+function calc1(){var A=AW(),w=num($('w1').value),c=num($('c1').value),h=num($('h1').value),n=num($('n1').value),L=[];F1=null;
+ function bad(s){$('r1a').textContent=$('r1b').textContent='-';$('x1').innerHTML=s}
+ if(!(w>0&&c>=0&&h>=0))return bad('試料・CO₂・H₂O の質量を入れてください。');
+ var CO2=A.C+2*A.O,H2O=2*A.H+A.O,mC=c*A.C/CO2,mH=h*2*A.H/H2O,mN=n>0?n:0,mO=w-mC-mH-mN;
+ L.push('C＝'+f(c)+'×'+A.C+'/'+f(CO2)+'＝'+f(mC)+'、H＝'+f(h)+'×'+f(2*A.H)+'/'+f(H2O)+'＝'+f(mH)+(mN?'、N＝'+f(mN):''));
+ var m={C:mC,H:mH,N:mN};
+ if($('o1').value==='1'){L.push('O＝'+f(w)+'−'+f(mC)+'−'+f(mH)+(mN?'−'+f(mN):'')+'＝'+f(mO));
+  if(mO<-0.01*w)return bad(L.join('<br>')+'<br>O がマイナスになりました。質量の入力を見直してください。');
+  if(mO>0.005*w)m.O=mO}
+ else if(Math.abs(mO)>0.02*w)L.push('残りが '+f(mO)+' あります（O をふくまないなら 0 のはず）');
+ L.push('質量パーセント：'+ORD.filter(function(e){return m[e]>0}).map(function(e){return e+' '+f(m[e]/w*100)+'％'}).join('、'));
+ var o=ratio(m,L);if(!o)return bad('計算できません。');F1=o;
+ $('r1a').textContent=fml(o);$('r1b').textContent=f(fw(o));$('x1').innerHTML=L.join('<br>')}
+function calc2(){var m={},s=0,L=[];F2=null;
+ ['C','H','N','S','Cl'].forEach(function(e){var v=num($('p'+e).value);if(v>0){m[e]=v;s+=v}});
+ var o=num($('pO').value);
+ if(o>0){m.O=o;s+=o}else if(s<100&&s>0){m.O=100-s;L.push('O＝100−'+f(s)+'＝'+f(m.O)+'（％）');s=100}
+ if(!(s>0)){$('r2a').textContent=$('r2b').textContent='-';$('x2').innerHTML='C・H などの値を入れてください。';return}
+ if(m.O!==undefined&&m.O<0.05)delete m.O;
+ var r=ratio(m,L);F2=r;$('r2a').textContent=fml(r);$('r2b').textContent=f(fw(r));$('x2').innerHTML=L.join('<br>')}
+function calc3(){var o=$('s3').value==='1'?F1:F2,M=num($('m3').value);F3=null;
+ function bad(s){$('r3a').textContent=$('r3b').textContent='-';$('x3').innerHTML=s}
+ if(!o)return bad('先に組成式を出してください。');if(!(M>0))return bad('分子量を入れてください。');
+ var w=fw(o),n=M/w,k=Math.round(n),s='n＝分子量÷式量＝'+f(M)+'÷'+f(w)+'＝'+f(n);
+ if(k<1)return bad(s+'<br>1 より小さくなりました。分子量か組成式を見直してください。');
+ if(Math.abs(n-k)>0.08*k)s+='（整数から離れています。分子量か組成式を見直してください）';
+ var p={};for(var e in o)p[e]=o[e]*k;F3=p;
+ s+=' → n＝'+k+'<br>分子式＝('+fml(o)+')'+(k>1?sub(k):'₁')+'＝<b>'+fml(p)+'</b>、分子量＝'+f(fw(p));
+ $('r3a').textContent=fml(p);$('r3b').textContent=k;$('x3').innerHTML=s}
+function parse(t){t=z2h(t).replace(/\s/g,'').replace(/[₀-₉]/g,function(c){return String(SUB.indexOf(c))});if(!t)return null;
+ var re=/(Cl|Br|I|F|C|H|N|O|S)(\d*)/g,o={},m,used=0;while((m=re.exec(t))){var e=m[1];o[e]=(o[e]||0)+(m[2]?+m[2]:1);used+=m[0].length}
+ return used===t.length&&used>0?o:false}
+function calc4(){var t=$('f4').value,o=t.trim()?parse(t):F3,A=AW();
+ function bad(s){$('r4a').textContent=$('r4b').textContent='-';$('x4').innerHTML=s}
+ if(o===false)return bad('分子式は C・H・N・O・S・F・Cl・Br・I だけで、かっこなしで入れてください（例 C2H4O2）。');
+ if(!o)return bad('分子式を入れるか、3. で分子式を出してください。');
+ var c=o.C||0,h=o.H||0,n=o.N||0,x=(o.F||0)+(o.Cl||0)+(o.Br||0)+(o.I||0),u=(2*c+2+n-h-x)/2;
+ var s='不飽和度＝(2×C＋2＋N−H−ハロゲン)÷2＝(2×'+c+'＋2＋'+n+'−'+h+'−'+x+')÷2＝<b>'+f(u)+'</b>';
+ if(u<0||u!==Math.floor(u))s+='<br>0以上の整数になりません。分子式を見直してください（イオンやラジカルでない有機化合物なら整数になります）。';
+ else if(u===0)s+='<br>二重結合も環もない（飽和）';
+ else s+='<br>二重結合（C＝C・C＝O）と環の数の合計が '+u+'（三重結合は 2、ベンゼン環は 4 と数える）';
+ var AX={H:A.H,C:A.C,N:A.N,O:A.O,S:A.S,Cl:A.Cl,F:19,Br:80,I:127},M=0,ok=true;for(var e in o)M+=AX[e]*o[e];
+ $('r4a').textContent=f(u);$('r4b').textContent=f(M);$('x4').innerHTML=s}
+function all(){calc1();calc2();calc3();calc4()}
+var KS=['w1','c1','h1','n1','o1','pC','pH','pN','pS','pCl','pO','s3','m3','f4','aw'];
+try{var u=new URLSearchParams(location.search);KS.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<60)$(k).value=v})}catch(e){}
+document.addEventListener('input',function(){all();ev()});document.addEventListener('change',function(){all();ev()});
+$('cp').onclick=function(){var u=new URLSearchParams();KS.forEach(function(k){u.set(k,$(k).value)});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
