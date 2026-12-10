@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電気分解の計算｜ファラデーの法則で電気量・析出量・発生する気体の体積・かかる時間を途中式つきで</title>
+<meta name="description" content="電流（A）と時間から電気量 Q＝It と流れた電子の物質量 Q÷F、硫酸銅・塩化ナトリウム水溶液・硝酸銀などの電気分解で両極に出てくる金属の質量と気体の体積、析出量や気体の体積から電気量・かかった時間・電流を逆算。直列つなぎにも。化学基礎・化学の問題を途中式つきで。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/denkai/">
+<meta property="og:title" content="電気分解の計算（ファラデーの法則・途中式つき）">
+<meta property="og:description" content="電気量・電子の物質量・析出量・気体の体積・かかる時間を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/denkai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"電気分解の計算","url":"https://mirai-type-lab.github.io/denkai/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ファラデーの法則とは？","acceptedAnswer":{"@type":"Answer","text":"電極で変化する物質の量は、流れた電気量に比例するという法則です。電気量 Q＝I×t（C）、電子の物質量＝Q÷F（F＝9.65×10⁴ C/mol）で求め、反応式の電子の係数から物質の量を出します。"}},{"@type":"Question","name":"硫酸銅水溶液を白金電極で電気分解すると？","acceptedAnswer":{"@type":"Answer","text":"陰極では Cu²⁺＋2e⁻→Cu で銅が析出し、陽極では 2H₂O→O₂＋4H⁺＋4e⁻ で酸素が出ます。電子 1 mol あたり Cu は 1/2 mol、O₂ は 1/4 mol です。"}},{"@type":"Question","name":"直列につないだ電解槽では？","acceptedAnswer":{"@type":"Answer","text":"直列ではどの電解槽にも同じ電気量（同じ物質量の電子）が流れます。並列では電気量が分かれ、合計が全体の電気量になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>電気分解の計算</h1>
+<p class="sub">ファラデーの法則で電気量・析出量・気体の体積・かかる時間を途中式つきで</p>
+<p class="note">ファラデー定数 F と気体 1 mol の体積は問題文に合わせて選んでください。原子量は H＝1.0、O＝16、Na＝23、Cl＝35.5、Cu＝63.5、Ag＝108 を使っています（3 で変えられます）。入っている数字は例です。</p>
+
+<h2>1. 電気量と流れた電子の物質量</h2>
+<div class="card">
+<div class="g">
+<span>電流 I <small>A（アンペア）</small></span><input id="I" inputmode="decimal" value="2.0">
+<span>時間</span><input id="t" inputmode="decimal" value="965">
+<span>時間の単位</span><select id="tu"><option value="1">秒</option><option value="60">分</option><option value="3600">時間</option></select>
+<span>ファラデー定数 F <small>C/mol</small></span><select id="F"><option value="96500">9.65×10⁴</option><option value="96485">9.6485×10⁴</option></select>
+<span>気体 1 mol の体積 <small>L（0℃・1.013×10⁵ Pa）</small></span><select id="Vm"><option value="22.4">22.4</option><option value="22.7">22.7（0℃・1.00×10⁵ Pa）</option></select>
+</div>
+<div class="res"><div>電気量 Q<b id="r1a">-</b></div><div>電子の物質量<b id="r1b">-</b></div></div>
+<div class="steps" id="x1"></div>
+</div>
+
+<h2>2. 電解槽で両極に出てくる物質</h2>
+<div class="card">
+<div class="g">
+<span>電解液と電極</span><select id="cell">
+<option value="0">CuSO₄ 水溶液（白金・炭素電極）</option>
+<option value="1">CuSO₄ 水溶液（銅電極）</option>
+<option value="2">NaCl 水溶液（陽極 炭素・陰極 鉄）</option>
+<option value="3">AgNO₃ 水溶液（白金電極）</option>
+<option value="4">CuCl₂ 水溶液（炭素電極）</option>
+<option value="5">希硫酸・NaOH 水溶液（白金電極）＝水の電気分解</option>
+<option value="6">NaCl の融解塩電解（炭素電極）</option>
+</select>
+<span>流れた電子 <small>mol（空なら 1 の値）</small></span><input id="ne" inputmode="decimal" value="">
+</div>
+<div class="scroll"><table class="h"><thead><tr><th>極</th><th>反応</th><th class="r">物質量</th><th class="r">質量・体積</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="steps" id="x2"></div>
+<p class="note">電解槽を直列につないだときは、どの電解槽にも同じ物質量の電子が流れます。並列なら流れた電子の合計が全体の量です。</p>
+</div>
+
+<h2>3. 出てきた量から電気量・時間・電流を求める</h2>
+<div class="card">
+<div class="g">
+<span>出てきた物質</span><select id="sp">
+<option value="Cu">銅 Cu（Cu²⁺＋2e⁻→Cu）</option>
+<option value="Ag">銀 Ag（Ag⁺＋e⁻→Ag）</option>
+<option value="H2">水素 H₂（2e⁻ で 1 mol）</option>
+<option value="O2">酸素 O₂（4e⁻ で 1 mol）</option>
+<option value="Cl2">塩素 Cl₂（2e⁻ で 1 mol）</option>
+<option value="Na">ナトリウム Na（Na⁺＋e⁻→Na）</option>
+</select>
+<span>わかっている量</span><select id="qk"><option value="g">質量（g）</option><option value="L">気体の体積（L）</option><option value="mol">物質量（mol）</option></select>
+<span>その量</span><input id="qv" inputmode="decimal" value="0.635">
+<span>モル質量 <small>g/mol（変えられます）</small></span><input id="M3" inputmode="decimal" value="63.5">
+<span>求めたいもの</span><select id="want"><option value="t">時間（電流がわかる）</option><option value="I">電流（時間がわかる）</option></select>
+<span id="kl">電流 <small>A</small></span><input id="kv" inputmode="decimal" value="2.0">
+<span id="tul">時間の単位</span><select id="tu3"><option value="1">秒</option><option value="60">分</option><option value="3600">時間</option></select>
+</div>
+<div class="big"><small id="ol">かかった時間</small><b id="o3">-</b></div>
+<div class="steps" id="x3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>電子の物質量の求め方は？</dt><dd>電気量 Q＝電流 I（A）×時間 t（秒）で C（クーロン）を出し、ファラデー定数 F＝9.65×10⁴ C/mol で割ります。時間は必ず秒に直します。</dd>
+<dt>陰極と陽極で何が出てくるかはどう決まる？</dt><dd>陰極（電池の負極につないだ側）では還元が起こり、Cu²⁺・Ag⁺ のようにイオン化傾向の小さい金属イオンがあれば金属が析出し、Na⁺・K⁺ などのときは水が還元されて H₂ が出ます。陽極（正極側）では、Cu・Ag などの電極なら電極そのものが溶け、白金・炭素なら Cl⁻ があれば Cl₂、SO₄²⁻・NO₃⁻ なら水が酸化されて O₂ が出ます。</dd>
+<dt>銅電極で硫酸銅水溶液を電気分解すると？</dt><dd>陽極の銅が Cu→Cu²⁺＋2e⁻ で溶け、陰極に同じ量の銅が析出します。陽極は軽くなり、陰極は同じ質量だけ重くなります（銅の精錬の原理）。</dd>
+<dt>NaCl 水溶液の電気分解で陰極付近にできるのは？</dt><dd>陰極で 2H₂O＋2e⁻→H₂＋2OH⁻ が起こり、Na⁺ と合わせて NaOH ができます。電子 1 mol あたり NaOH 1 mol です。</dd>
+</dl>
+<p class="note">答えは有効数字4けたで表示しているので、問題の指示に合わせて丸めてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/mol/?utm_source=denkai&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/hannoushiki/?utm_source=denkai&amp;utm_medium=site&amp;utm_campaign=hannoushiki">化学反応式の係数と量的関係</a><a href="https://mirai-type-lab.github.io/kitai/?utm_source=denkai&amp;utm_medium=site&amp;utm_campaign=kitai">気体の法則（PV＝nRT）</a><a href="https://mirai-type-lab.github.io/ohm/?utm_source=denkai&amp;utm_medium=site&amp;utm_campaign=ohm">オームの法則</a><a href="https://mirai-type-lab.github.io/?utm_source=denkai&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','denkai_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/，/g,',').trim()}
+function r4(x){if(!isFinite(x))return '-';return String(+x.toPrecision(4))}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+function hms(s){if(!(s>=0))return '';var h=Math.floor(s/3600),m=Math.floor((s-h*3600)/60),x=s-h*3600-m*60;x=+x.toFixed(1);if(x>=60){m++;x=0}if(m>=60){h++;m=0}return '（'+(h?h+'時間':'')+(h||m?m+'分':'')+x+'秒）'}
+var SP={Cu:{n:'Cu',e:2,M:63.5,g:0},Ag:{n:'Ag',e:1,M:108,g:0},H2:{n:'H₂',e:2,M:2.0,g:1},O2:{n:'O₂',e:4,M:32,g:1},Cl2:{n:'Cl₂',e:2,M:71,g:1},Na:{n:'Na',e:1,M:23,g:0},NaOH:{n:'NaOH',e:1,M:40,g:0}};
+/* 各極：[極, 反応, 物質, 電子あたりの係数の符号(+出る/−溶ける)] */
+var CELL=[
+ [['陰極','Cu²⁺＋2e⁻→Cu','Cu',1],['陽極','2H₂O→O₂＋4H⁺＋4e⁻','O2',1]],
+ [['陰極','Cu²⁺＋2e⁻→Cu（析出・重くなる）','Cu',1],['陽極','Cu→Cu²⁺＋2e⁻（溶ける・軽くなる）','Cu',-1]],
+ [['陰極','2H₂O＋2e⁻→H₂＋2OH⁻','H2',1],['陽極','2Cl⁻→Cl₂＋2e⁻','Cl2',1],['陰極付近','Na⁺＋OH⁻→NaOH（できる量）','NaOH',1]],
+ [['陰極','Ag⁺＋e⁻→Ag','Ag',1],['陽極','2H₂O→O₂＋4H⁺＋4e⁻','O2',1]],
+ [['陰極','Cu²⁺＋2e⁻→Cu','Cu',1],['陽極','2Cl⁻→Cl₂＋2e⁻','Cl2',1]],
+ [['陰極','2H⁺＋2e⁻→H₂（NaOH なら 2H₂O＋2e⁻→H₂＋2OH⁻）','H2',1],['陽極','2H₂O→O₂＋4H⁺＋4e⁻（NaOH なら 4OH⁻→O₂＋2H₂O＋4e⁻）','O2',1]],
+ [['陰極','Na⁺＋e⁻→Na','Na',1],['陽極','2Cl⁻→Cl₂＋2e⁻','Cl2',1]]];
+var NE=NaN;
+function calc1(){var I=num($('I').value),t=num($('t').value),u=+$('tu').value,F=+$('F').value;
+ if(!(I>0&&t>0)){NE=NaN;$('r1a').textContent='-';$('r1b').textContent='-';$('x1').textContent='電流と時間を入れてください。';return}
+ var s=t*u,Q=I*s;NE=Q/F;
+ $('r1a').textContent=r4(Q)+' C';$('r1b').textContent=r4(NE)+' mol';
+ $('x1').innerHTML=(u>1?'時間を秒に：'+r4(t)+'×'+u+'＝'+r4(s)+' 秒<br>':'')+'Q＝I×t＝'+r4(I)+'×'+r4(s)+'＝'+r4(Q)+' C<br>電子＝Q÷F＝'+r4(Q)+'÷'+F+'＝'+r4(NE)+' mol';ev()}
+function calc2(){var c=CELL[+$('cell').value],v=num($('ne').value),Vm=+$('Vm').value,src='';
+ if(!(v>0)){v=NE;src='（1 の値）'}
+ if(!(v>0)){$('tb').innerHTML='';$('x2').textContent='1 の電流と時間か、流れた電子の物質量を入れてください。';return}
+ var h='',x='流れた電子＝'+r4(v)+' mol'+src+'<br>';
+ c.forEach(function(r){var s=SP[r[2]],n=v/s.e,m=n*s.M,amt=s.g?r4(n*Vm)+' L':r4(m)+' g';
+  if(s.g)x+=r[0]+'：'+s.n+'＝'+r4(v)+'÷'+s.e+'＝'+r4(n)+' mol、体積＝'+r4(n)+'×'+Vm+'＝'+r4(n*Vm)+' L<br>';
+  else x+=r[0]+'：'+s.n+'＝'+r4(v)+'÷'+s.e+'＝'+r4(n)+' mol、質量＝'+r4(n)+'×'+s.M+'＝'+r4(m)+' g'+(r[3]<0?'（溶けて減る）':'')+'<br>';
+  h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="r">'+r4(n)+' mol</td><td class="r">'+(r[3]<0?'−':'')+amt+'</td></tr>'});
+ $('tb').innerHTML=h;$('x2').innerHTML=x;ev()}
+var lastSp='Cu';
+function calc3(){var k=$('sp').value,s=SP[k];if(k!==lastSp){$('M3').value=s.M;lastSp=k;if(s.g&&$('qk').value==='g'){}};
+ var w=$('want').value;$('kl').innerHTML=w==='t'?'電流 <small>A</small>':'時間';$('ol').textContent=w==='t'?'かかった時間':'流した電流';
+ $('tul').style.visibility=w==='t'?'hidden':'';$('tu3').style.visibility=w==='t'?'hidden':'';
+ var q=$('qk').value,v=num($('qv').value),M=num($('M3').value),K=num($('kv').value),F=+$('F').value,Vm=+$('Vm').value;
+ if(!(v>0&&K>0)||(q==='g'&&!(M>0))){$('o3').textContent='-';$('x3').textContent='量・モル質量・'+(w==='t'?'電流':'時間')+'を入れてください。';return}
+ if(q==='L'&&!s.g){$('o3').textContent='-';$('x3').textContent=s.n+' は気体ではないので、質量か物質量で入れてください。';return}
+ var n,x;
+ if(q==='g'){n=v/M;x=s.n+'＝'+r4(v)+'÷'+r4(M)+'＝'+r4(n)+' mol<br>'}
+ else if(q==='L'){n=v/Vm;x=s.n+'＝'+r4(v)+'÷'+Vm+'＝'+r4(n)+' mol<br>'}
+ else{n=v;x=s.n+'＝'+r4(n)+' mol<br>'}
+ var e=n*s.e,Q=e*F;x+='電子＝'+r4(n)+'×'+s.e+'＝'+r4(e)+' mol<br>Q＝'+r4(e)+'×'+F+'＝'+r4(Q)+' C<br>';
+ if(w==='t'){var T=Q/K;x+='t＝Q÷I＝'+r4(Q)+'÷'+r4(K)+'＝'+r4(T)+' 秒'+hms(T);$('o3').textContent=r4(T)+' 秒'}
+ else{var u=+$('tu3').value,sec=K*u,I=Q/sec;x+=(u>1?'時間を秒に：'+r4(K)+'×'+u+'＝'+r4(sec)+' 秒<br>':'')+'I＝Q÷t＝'+r4(Q)+'÷'+r4(sec)+'＝'+r4(I)+' A';$('o3').textContent=r4(I)+' A'}
+ $('x3').innerHTML=x;ev()}
+function all(){calc1();calc2();calc3()}
+var K=['I','t','tu','F','Vm','cell','ne','sp','qk','qv','M3','want','kv','tu3'];
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){var v=q.get(k);if(v!==null&&v.length<40)$(k).value=v});lastSp=$('sp').value}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
