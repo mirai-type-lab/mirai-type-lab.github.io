@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>気体の法則の計算｜ボイル・シャルルの法則・状態方程式 PV＝nRT・分圧を途中式つきで</title>
+<meta name="description" content="ボイル・シャルルの法則 P₁V₁/T₁＝P₂V₂/T₂ で圧力・体積・温度のどれか1つを、気体の状態方程式 PV＝nRT で P・V・n・T のどれか1つと分子量 M＝wRT/PV を、混合気体の分圧（コックを開いて混ぜる・物質量の比）を途中式つきで計算。℃→K の変換つき。化学基礎・化学の問題に。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kitai/">
+<meta property="og:title" content="気体の法則の計算（途中式つき）">
+<meta property="og:description" content="ボイル・シャルル・PV＝nRT・分圧を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kitai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"気体の法則の計算","url":"https://mirai-type-lab.github.io/kitai/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ボイル・シャルルの法則とは？","acceptedAnswer":{"@type":"Answer","text":"一定量の気体では P₁V₁/T₁＝P₂V₂/T₂ が成り立ちます。T は絶対温度（K）で、℃に273を足して使います。温度が同じならボイルの法則 P₁V₁＝P₂V₂、圧力が同じならシャルルの法則 V₁/T₁＝V₂/T₂ です。"}},{"@type":"Question","name":"気体定数 R の値は？","acceptedAnswer":{"@type":"Answer","text":"圧力を Pa、体積を L で表すとき R＝8.31×10³ Pa·L/(K·mol) です（8.3×10³ を使う問題もあります）。"}},{"@type":"Question","name":"分圧の求め方は？","acceptedAnswer":{"@type":"Answer","text":"混合気体の各成分の分圧＝全圧×（その成分の物質量÷全体の物質量）です。コックを開いて混ぜるときは、温度が同じなら各気体について P×V＝P'×（全体の体積）で分圧 P' を出し、足すと全圧です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#3b5bdb;color:#fff}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.scroll{overflow-x:auto}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>気体の法則の計算</h1>
+<p class="sub">ボイル・シャルルの法則・状態方程式 PV＝nRT・分圧を途中式つきで（理想気体）</p>
+<p class="note">圧力は Pa（1.0×10^5 や 1.0e5 の形でも入ります）、体積は L、温度は ℃ か K を選べます。絶対温度 T＝t＋273 で計算します。</p>
+
+<h2>1. ボイル・シャルルの法則 P₁V₁/T₁＝P₂V₂/T₂</h2>
+<div class="card">
+<div class="g">
+<span>求めるもの</span><select id="u1"><option value="P2">変化後の圧力 P₂</option><option value="V2" selected>変化後の体積 V₂</option><option value="T2">変化後の温度 T₂</option></select>
+<span>温度の単位</span><select id="tu1"><option value="c">℃</option><option value="k">K</option></select>
+<span>はじめの圧力 P₁ <small>Pa</small></span><input id="P1" inputmode="decimal" value="1.0×10^5">
+<span>はじめの体積 V₁ <small>L</small></span><input id="V1" inputmode="decimal" value="10">
+<span>はじめの温度 t₁</span><input id="T1" inputmode="decimal" value="27">
+<span>変化後の圧力 P₂ <small>Pa</small></span><input id="P2" inputmode="decimal" value="2.0×10^5">
+<span>変化後の体積 V₂ <small>L</small></span><input id="V2" inputmode="decimal" value="">
+<span>変化後の温度 t₂</span><input id="T2" inputmode="decimal" value="127">
+</div>
+<p class="note">求めるものの欄は空のままで大丈夫です（入っていても使いません）。</p>
+<div class="big"><small id="l1">答え</small><b id="o1">-</b></div>
+<div class="steps" id="x1"></div>
+</div>
+
+<h2>2. 気体の状態方程式 PV＝nRT</h2>
+<div class="card">
+<div class="g">
+<span>求めるもの</span><select id="u2"><option value="P">圧力 P</option><option value="V">体積 V</option><option value="n" selected>物質量 n</option><option value="T">温度 T</option><option value="M">分子量 M（質量 w から）</option></select>
+<span>気体定数 R <small>Pa·L/(K·mol)</small></span><select id="R"><option value="8310">8.31×10³</option><option value="8300">8.3×10³</option><option value="8314">8.314×10³</option></select>
+<span>温度の単位</span><select id="tu2"><option value="c">℃</option><option value="k">K</option></select>
+<span>圧力 P <small>Pa</small></span><input id="P" inputmode="decimal" value="1.0×10^5">
+<span>体積 V <small>L</small></span><input id="V" inputmode="decimal" value="8.31">
+<span>物質量 n <small>mol</small></span><input id="n" inputmode="decimal" value="">
+<span>温度 t</span><input id="T" inputmode="decimal" value="27">
+<span>質量 w <small>g（分子量を求める時）</small></span><input id="w" inputmode="decimal" value="">
+</div>
+<div class="big"><small id="l2">答え</small><b id="o2">-</b></div>
+<div class="steps" id="x2"></div>
+</div>
+
+<h2>3. 混合気体の分圧</h2>
+<div class="card">
+<div class="tabs"><button id="mA" class="on" type="button">コックを開いて混ぜる</button><button id="mB" type="button">物質量の比から</button></div>
+<div id="pA">
+<div class="g">
+<span>気体A の圧力 <small>Pa</small></span><input id="pa" inputmode="decimal" value="3.0×10^5">
+<span>気体A の容器 <small>L</small></span><input id="va" inputmode="decimal" value="2.0">
+<span>気体B の圧力 <small>Pa</small></span><input id="pb" inputmode="decimal" value="1.0×10^5">
+<span>気体B の容器 <small>L</small></span><input id="vb" inputmode="decimal" value="3.0">
+</div>
+<p class="note">温度は変わらないものとし、コックや管の体積は考えません。</p>
+</div>
+<div id="pB" style="display:none">
+<div class="g">
+<span>全圧 <small>Pa</small></span><input id="pt" inputmode="decimal" value="1.0×10^5">
+<span>気体A の物質量 <small>mol</small></span><input id="na" inputmode="decimal" value="0.8">
+<span>気体B の物質量 <small>mol</small></span><input id="nb" inputmode="decimal" value="0.2">
+<span>気体C の物質量 <small>mol（なければ空）</small></span><input id="nc" inputmode="decimal" value="">
+</div>
+</div>
+<div class="big"><small>全圧</small><b id="o3">-</b></div>
+<div class="steps" id="x3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>温度に273を足すのはなぜ？</dt><dd>気体の体積や圧力は絶対温度（K）に比例するためです。0℃＝273 K。ボイル・シャルルの法則と状態方程式の T はいつも K で使います。</dd>
+<dt>標準状態の 22.4 L との関係は？</dt><dd>0℃・1.013×10⁵ Pa で n＝1 mol を状態方程式に入れると V＝1×8.31×10³×273÷(1.013×10⁵)≒22.4 L になります。</dd>
+<dt>水上置換で集めた気体は？</dt><dd>集めた気体の分圧＝大気圧−その温度の水蒸気圧 です。分圧を出してから状態方程式に入れます。</dd>
+</dl>
+<p class="note">理想気体として計算しています。答えの数字は有効数字4けたで表示しているので、問題の指示に合わせて丸めてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/mol/?utm_source=kitai&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）・モル濃度</a><a href="https://mirai-type-lab.github.io/hannoushiki/?utm_source=kitai&amp;utm_medium=site&amp;utm_campaign=hannoushiki">化学反応式の係数と量的関係</a><a href="https://mirai-type-lab.github.io/ph/?utm_source=kitai&amp;utm_medium=site&amp;utm_campaign=ph">pHと中和滴定</a><a href="https://mirai-type-lab.github.io/?utm_source=kitai&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kitai_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋（）ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/，/g,',').trim()}
+function r4(x){if(!isFinite(x))return '-';var a=Math.abs(x);if(a!==0&&(a>=1e6||a<1e-3))return sci(x);return String(+x.toPrecision(4))}
+function sci(x){if(x===0)return '0';var e=Math.floor(Math.log10(Math.abs(x))+1e-12);var m=x/Math.pow(10,e);m=+m.toFixed(2);if(Math.abs(m)>=10){m=+(m/10).toFixed(2);e++}return m+'×10<sup>'+e+'</sup>'}
+function num(s){s=z2h(s).replace(/\s/g,'').replace(/[×x\*]10\^?(-?\d+)/,'e$1');if(s==='')return NaN;return Number(s)}
+
+function tk(v,u){return u==='c'?v+273:v}
+function ts(v,u){return u==='c'?r4(v)+'℃→'+r4(v+273)+' K':r4(v)+' K'}
+function kc(T,u){return u==='c'?r4(T)+' K（'+r4(T-273)+'℃）':r4(T)+' K'}
+function pos(){for(var i=0;i<arguments.length;i++)if(!(arguments[i]>0))return false;return true}
+function calc1(){var u=$('u1').value,tu=$('tu1').value,P1=num($('P1').value),V1=num($('V1').value),t1=num($('T1').value),P2=num($('P2').value),V2=num($('V2').value),t2=num($('T2').value);
+ var T1=tk(t1,tu),T2=tk(t2,tu),x,r,L;
+ var need={P2:[P1,V1,T1,V2,T2],V2:[P1,V1,T1,P2,T2],T2:[P1,V1,T1,P2,V2]}[u];
+ if(!pos.apply(null,need)){$('o1').textContent='-';$('x1').textContent='求めるもの以外の5つを入れてください（圧力・体積・絶対温度は0より大きく）。';$('l1').textContent='答え';return}
+ x='T₁＝'+ts(t1,tu);if(u!=='T2')x+='、T₂＝'+ts(t2,tu);x+='<br>P₁V₁/T₁＝'+r4(P1)+'×'+r4(V1)+'÷'+r4(T1)+'＝'+r4(P1*V1/T1)+'<br>';
+ var k=P1*V1/T1;
+ if(u==='V2'){r=k*T2/P2;L='変化後の体積 V₂';x+='V₂＝(P₁V₁/T₁)×T₂÷P₂＝'+r4(k)+'×'+r4(T2)+'÷'+r4(P2)+'＝'+r4(r)+' L';$('o1').textContent=r4(r)+' L'}
+ else if(u==='P2'){r=k*T2/V2;L='変化後の圧力 P₂';x+='P₂＝(P₁V₁/T₁)×T₂÷V₂＝'+r4(k)+'×'+r4(T2)+'÷'+r4(V2)+'＝'+r4(r)+' Pa';$('o1').innerHTML=r4(r)+' Pa'}
+ else{r=P2*V2/k;L='変化後の温度 T₂';x+='T₂＝P₂V₂÷(P₁V₁/T₁)＝'+r4(P2)+'×'+r4(V2)+'÷'+r4(k)+'＝'+r4(r)+' K';if(tu==='c')x+='<br>t₂＝'+r4(r)+'−273＝'+r4(r-273)+'℃';$('o1').innerHTML=kc(r,tu)}
+ if(u!=='T2'&&Math.abs(T1-T2)<1e-9)x+='<br>（温度が同じなので、ボイルの法則 P₁V₁＝P₂V₂ と同じです）';
+ if(u!=='P2'&&Math.abs(P1-P2)<1e-9*P1)x+='<br>（圧力が同じなので、シャルルの法則 V₁/T₁＝V₂/T₂ と同じです）';
+ $('l1').textContent=L;$('x1').innerHTML=x;ev()}
+function calc2(){var u=$('u2').value,tu=$('tu2').value,R=+$('R').value,P=num($('P').value),V=num($('V').value),n=num($('n').value),t=num($('T').value),w=num($('w').value),T=tk(t,tu),x,r;
+ var need={P:[V,n,T],V:[P,n,T],n:[P,V,T],T:[P,V,n],M:[P,V,T,w]}[u];
+ if(!pos.apply(null,need)){$('o2').textContent='-';$('x2').textContent='求めるもの以外の値を入れてください（分子量は P・V・t・質量 w が要ります）。';return}
+ x=(u!=='T'?'T＝'+ts(t,tu)+'<br>':'')+'R＝'+r4(R)+' Pa·L/(K·mol)<br>';
+ if(u==='n'){r=P*V/(R*T);x+='n＝PV/(RT)＝'+r4(P)+'×'+r4(V)+'÷('+r4(R)+'×'+r4(T)+')＝'+r4(r)+' mol';$('o2').textContent=r4(r)+' mol'}
+ else if(u==='P'){r=n*R*T/V;x+='P＝nRT/V＝'+r4(n)+'×'+r4(R)+'×'+r4(T)+'÷'+r4(V)+'＝'+r4(r)+' Pa';$('o2').innerHTML=r4(r)+' Pa'}
+ else if(u==='V'){r=n*R*T/P;x+='V＝nRT/P＝'+r4(n)+'×'+r4(R)+'×'+r4(T)+'÷'+r4(P)+'＝'+r4(r)+' L';$('o2').textContent=r4(r)+' L'}
+ else if(u==='T'){r=P*V/(n*R);x+='T＝PV/(nR)＝'+r4(P)+'×'+r4(V)+'÷('+r4(n)+'×'+r4(R)+')＝'+r4(r)+' K'+(tu==='c'?'<br>t＝'+r4(r)+'−273＝'+r4(r-273)+'℃':'');$('o2').innerHTML=kc(r,tu)}
+ else{var nn=P*V/(R*T);r=w/nn;x+='n＝PV/(RT)＝'+r4(nn)+' mol<br>M＝w÷n＝wRT/(PV)＝'+r4(w)+'÷'+r4(nn)+'＝'+r4(r)+'（g/mol）';$('o2').textContent=r4(r)}
+ $('x2').innerHTML=x;ev()}
+var mode='A';
+function calc3(){var x,tot;
+ if(mode==='A'){var pa=num($('pa').value),va=num($('va').value),pb=num($('pb').value),vb=num($('vb').value);
+  if(!(pa>=0&&pb>=0&&va>0&&vb>0)){$('o3').textContent='-';$('x3').textContent='圧力と容器の体積を入れてください。';return}
+  var Vt=va+vb,a=pa*va/Vt,b=pb*vb/Vt;tot=a+b;
+  x='全体の体積＝'+r4(va)+'＋'+r4(vb)+'＝'+r4(Vt)+' L<br>A の分圧：'+r4(pa)+'×'+r4(va)+'＝P<sub>A</sub>×'+r4(Vt)+' → P<sub>A</sub>＝'+r4(a)+' Pa<br>B の分圧：'+r4(pb)+'×'+r4(vb)+'＝P<sub>B</sub>×'+r4(Vt)+' → P<sub>B</sub>＝'+r4(b)+' Pa<br>全圧＝'+r4(a)+'＋'+r4(b)+'＝'+r4(tot)+' Pa'+(tot>0?'<br>モル分率 A：B＝'+r4(a/tot)+'：'+r4(b/tot):'');}
+ else{var pt=num($('pt').value),ns=[['A',num($('na').value)],['B',num($('nb').value)],['C',num($('nc').value)]].filter(function(e){return isFinite(e[1])});
+  var s=0;ns.forEach(function(e){s+=e[1]});
+  if(!(pt>0)||ns.length<1||!(s>0)||ns.some(function(e){return e[1]<0})){$('o3').textContent='-';$('x3').textContent='全圧と物質量を入れてください。';return}
+  tot=pt;x='全体の物質量＝'+ns.map(function(e){return r4(e[1])}).join('＋')+'＝'+r4(s)+' mol';
+  ns.forEach(function(e){x+='<br>'+e[0]+' の分圧＝'+r4(pt)+'×'+r4(e[1])+'/'+r4(s)+'＝'+r4(pt*e[1]/s)+' Pa（モル分率 '+r4(e[1]/s)+'）'})}
+ $('o3').innerHTML=r4(tot)+' Pa';$('x3').innerHTML=x;ev()}
+function setm(m){mode=m;$('mA').className=m==='A'?'on':'';$('mB').className=m==='B'?'on':'';$('pA').style.display=m==='A'?'':'none';$('pB').style.display=m==='B'?'':'none';calc3()}
+$('mA').onclick=function(){setm('A')};$('mB').onclick=function(){setm('B')};
+function all(){calc1();calc2();calc3()}
+var K=['u1','tu1','P1','V1','T1','P2','V2','T2','u2','R','tu2','P','V','n','T','w','pa','va','pb','vb','pt','na','nb','nc'];
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){var v=q.get(k);if(v!==null&&v.length<40)$(k).value=v});if(q.get('m')==='B')mode='B'}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});u.set('m',mode);var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s);$('cp').textContent='コピーしました'}catch(e){prompt('URL',s)}};
+setm(mode);all();
+})();
+</script>
+</body>
+</html>
