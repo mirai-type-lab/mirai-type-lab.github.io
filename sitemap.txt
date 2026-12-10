@@ -293,3 +293,4 @@ https://mirai-type-lab.github.io/nichireki/
 https://mirai-type-lab.github.io/mol/
 https://mirai-type-lab.github.io/hannoushiki/
 https://mirai-type-lab.github.io/ph/
+https://mirai-type-lab.github.io/kitai/
