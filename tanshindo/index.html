@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>単振動の計算｜変位・速度・加速度、ばね振り子の周期、ばねのつなぎ方（途中式つき）</title>
+<meta name="description" content="単振動の振幅・角振動数・周期・振動数から、時刻 t の変位・速度・加速度、最大の速さと加速度、位置 x での速さを計算。ばね振り子（水平・鉛直）の周期と力学的エネルギー、ばねの直列・並列つなぎの合成ばね定数も途中式つき。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tanshindo/">
+<meta property="og:title" content="単振動の計算（変位・速度・加速度・ばね振り子の周期、途中式つき）">
+<meta property="og:description" content="x＝A sin ωt から ばね振り子の周期 2π√(m/k) まで途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tanshindo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"単振動の計算","url":"https://mirai-type-lab.github.io/tanshindo/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ばね振り子の周期の求め方は？","acceptedAnswer":{"@type":"Answer","text":"質量 m のおもりをばね定数 k のばねにつけると T＝2π√(m/k) です。振幅や重力加速度には関係しません。"}},{"@type":"Question","name":"単振動の最大の速さと最大の加速度は？","acceptedAnswer":{"@type":"Answer","text":"振幅 A・角振動数 ω のとき、速さの最大は Aω（振動の中心）、加速度の大きさの最大は Aω²（両端）です。"}},{"@type":"Question","name":"ばねを直列・並列につなぐと？","acceptedAnswer":{"@type":"Answer","text":"並列は k＝k₁＋k₂、直列は 1/k＝1/k₁＋1/k₂ です。直列にすると全体はやわらかくなり、周期は長くなります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>単振動の計算</h1>
+<p class="sub">変位・速度・加速度、ばね振り子の周期、ばねのつなぎ方を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。摩擦や空気の抵抗はない教科書の前提です。</p>
+
+<h2>1. 単振動の式（時刻 t の変位・速度・加速度）</h2>
+<div class="card">
+<div class="g">
+<span>振幅 A <small>m（cm は ÷100）</small></span><input id="A" inputmode="decimal" value="0.10">
+<span>わかっている量</span><select id="kind"><option value="T">周期 T（s）</option><option value="f">振動数 f（Hz）</option><option value="w">角振動数 ω（rad/s）</option></select>
+<span>その値</span><input id="val" inputmode="decimal" value="2.0">
+<span>始まり（t＝0）</span><select id="st"><option value="sin">中心から＋向きに動き出す（x＝A sin ωt）</option><option value="cos">＋側の端から（x＝A cos ωt）</option><option value="msin">中心から−向きに（x＝−A sin ωt）</option><option value="mcos">−側の端から（x＝−A cos ωt）</option></select>
+<span>時刻 t <small>s</small></span><input id="t" inputmode="decimal" value="0.25">
+<span>位置 x での速さも <small>m（空でもよい）</small></span><input id="x" inputmode="decimal" value="0.06">
+</div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. ばね振り子（周期とエネルギー）</h2>
+<div class="card">
+<div class="g">
+<span>おもりの質量 m <small>kg（g は ÷1000）</small></span><input id="m" inputmode="decimal" value="0.50">
+<span>ばね定数 k <small>N/m</small></span><input id="k" inputmode="decimal" value="20">
+<span>振幅 A <small>m（空でもよい）</small></span><input id="A2" inputmode="decimal" value="0.05">
+<span>向き</span><select id="dir"><option value="h">水平（なめらかな台の上）</option><option value="v">鉛直（天井からつるす）</option></select>
+<span>重力加速度 g</span><select id="g"><option value="9.8">9.8 m/s²</option><option value="9.81">9.81 m/s²</option><option value="10">10 m/s²</option></select>
+</div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. ばねのつなぎ方（直列・並列）</h2>
+<div class="card">
+<div class="g">
+<span>ばね定数 k₁ <small>N/m</small></span><input id="k1" inputmode="decimal" value="30">
+<span>ばね定数 k₂ <small>N/m</small></span><input id="k2" inputmode="decimal" value="60">
+<span>つなぐおもり m <small>kg（周期を出すなら）</small></span><input id="m3" inputmode="decimal" value="0.20">
+</div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>単振動の速度・加速度の式は？</dt><dd>x＝A sin ωt なら、v＝Aω cos ωt、a＝−Aω² sin ωt＝−ω²x です。加速度はいつも中心向きで、中心からの変位に比例します。</dd>
+<dt>位置 x のときの速さは？</dt><dd>エネルギー保存 ½mv²＋½kx²＝½kA² と k＝mω² から、v＝ω√(A²−x²) です。中心（x＝0）で最大 Aω、両端（x＝±A）で 0 になります。</dd>
+<dt>鉛直につるしたばね振り子の周期は水平と同じ？</dt><dd>同じ T＝2π√(m/k) です。つり合いの位置が自然の長さから mg/k だけ下にずれますが、そのつり合いの位置を中心に同じ周期で振動します。</dd>
+<dt>単振り子の周期は？</dt><dd>振れ幅が小さいとき T＝2π√(L/g) です。長さから周期を出すときは「振り子の周期と落下」のページが使えます。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。角度はラジアン（ωt）で計算しています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/enundou/?utm_source=tanshindo&amp;utm_medium=site&amp;utm_campaign=enundou">円運動と万有引力</a><a href="https://mirai-type-lab.github.io/energy/?utm_source=tanshindo&amp;utm_medium=site&amp;utm_campaign=energy">仕事とエネルギー</a><a href="https://mirai-type-lab.github.io/furiko/?utm_source=tanshindo&amp;utm_medium=site&amp;utm_campaign=furiko">振り子の周期と落下</a><a href="https://mirai-type-lab.github.io/undouryo/?utm_source=tanshindo&amp;utm_medium=site&amp;utm_campaign=undouryo">運動量と衝突</a><a href="https://mirai-type-lab.github.io/sankansu/?utm_source=tanshindo&amp;utm_medium=site&amp;utm_campaign=sankansu">三角関数</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','tanshindo_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+function p(x){return x<0?'('+f(x)+')':f(x)}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function G(){return Number($('g').value)}
+var GC=6.674e-11,PI=Math.PI;
+var PI=Math.PI;
+/* 1 */
+function c1(){var A=num($('A').value),k=$('kind').value,x=num($('val').value),st=$('st').value,t=num($('t').value),xx=num($('x').value),L=[];
+ if(!(A>0)||!(x>0)){box('r1',[]);$('s1').innerHTML='振幅と、周期・振動数・角振動数のどれかを0より大きく入れてください。';return}
+ var w;
+ if(k==='T'){w=2*PI/x;L.push('ω＝2π÷T＝2×3.1416÷'+f(x)+'＝'+f(w)+' rad/s')}
+ else if(k==='f'){w=2*PI*x;L.push('ω＝2πf＝2×3.1416×'+f(x)+'＝'+f(w)+' rad/s')}
+ else w=x;
+ var T=2*PI/w,R=[['角振動数 ω',f(w)+' rad/s'],['周期 T',f(T)+' s'],['振動数 f',f(1/T)+' Hz'],['最大の速さ Aω',f(A*w)+' m/s'],['最大の加速度 Aω²',f(A*w*w)+' m/s²']];
+ if(k!=='T')L.push('T＝2π÷ω＝'+f(T)+' s、f＝1÷T＝'+f(1/T)+' Hz');
+ L.push('最大の速さ（中心）＝Aω＝'+f(A)+'×'+f(w)+'＝'+f(A*w)+' m/s、最大の加速度（両端）＝Aω²＝'+f(A*w*w)+' m/s²');
+ if(isFinite(t)){var ph=w*t,sg=(st==='msin'||st==='mcos')?-1:1,s=Math.sin(ph),c=Math.cos(ph),X,V,nm;
+  if(st==='sin'||st==='msin'){X=sg*A*s;V=sg*A*w*c;nm=(sg<0?'−':'')+'A sin ωt'}else{X=sg*A*c;V=-sg*A*w*s;nm=(sg<0?'−':'')+'A cos ωt'}
+  var a=-w*w*X;R.push(['t での変位 x',f(X)+' m'],['t での速度 v',f(V)+' m/s'],['t での加速度 a',f(a)+' m/s²']);
+  L.push('ωt＝'+f(w)+'×'+f(t)+'＝'+f(ph)+' rad（'+f(ph*180/PI)+'°）');
+  L.push('x＝'+nm+'＝'+f(X)+' m');
+  L.push((st==='sin'||st==='msin')?'v＝'+(sg<0?'−':'')+'Aω cos ωt＝'+f(V)+' m/s':'v＝'+(sg<0?'':'−')+'Aω sin ωt＝'+f(V)+' m/s');
+  L.push('a＝−ω²x＝−'+f(w*w)+'×'+p(X)+'＝'+f(a)+' m/s²')}
+ if(isFinite(xx)&&$('x').value.trim()!==''){if(Math.abs(xx)<=A){var vx=w*Math.sqrt(A*A-xx*xx);R.push(['x＝'+f(xx)+' m での速さ',f(vx)+' m/s']);L.push('位置 x での速さ v＝ω√(A²−x²)＝'+f(w)+'×√('+f(A*A)+'−'+f(xx*xx)+')＝'+f(vx)+' m/s、加速度の大きさ ω²|x|＝'+f(w*w*Math.abs(xx))+' m/s²')}else L.push('位置 x は振幅より外なので、そこまでは届きません。')}
+ box('r1',R);$('s1').innerHTML=L.join('<br>')}
+/* 2 */
+function c2(){var m=num($('m').value),k=num($('k').value),A=num($('A2').value),d=$('dir').value,g=Number($('g').value),L=[];
+ if(!(m>0)||!(k>0)){box('r2',[]);$('s2').innerHTML='質量とばね定数を0より大きく入れてください。';return}
+ var w=Math.sqrt(k/m),T=2*PI/w,R=[['周期 T',f(T)+' s'],['振動数 f',f(1/T)+' Hz'],['角振動数 ω',f(w)+' rad/s']];
+ L.push('T＝2π√(m÷k)＝2×3.1416×√('+f(m)+'÷'+f(k)+')＝'+f(T)+' s');
+ L.push('ω＝√(k÷m)＝'+f(w)+' rad/s、f＝1÷T＝'+f(1/T)+' Hz');
+ if(d==='v'){var d0=m*g/k;R.push(['つり合いでの伸び',f(d0)+' m']);L.push('鉛直：つり合いで kd＝mg → d＝'+f(m)+'×'+g+'÷'+f(k)+'＝'+f(d0)+' m。この位置を中心に同じ周期で振動します。')}
+ if(A>0){R.push(['最大の速さ',f(A*w)+' m/s'],['最大の加速度',f(A*w*w)+' m/s²'],['ばねの力の最大（復元力）',f(k*A)+' N'],['振動のエネルギー ½kA²',f(k*A*A/2)+' J']);
+  L.push('最大の速さ＝Aω＝'+f(A)+'×'+f(w)+'＝'+f(A*w)+' m/s、復元力の最大＝kA＝'+f(k*A)+' N');
+  L.push('エネルギー ½kA²＝½×'+f(k)+'×'+f(A)+'²＝'+f(k*A*A/2)+' J（＝½m(Aω)²）');
+  if(d==='v'&&A>m*g/k)L.push('振幅がつり合いの伸びより大きいので、一番上ではばねが自然の長さより縮みます。')}
+ box('r2',R);$('s2').innerHTML=L.join('<br>')}
+/* 3 */
+function c3(){var a=num($('k1').value),b=num($('k2').value),m=num($('m3').value),L=[];
+ if(!(a>0)||!(b>0)){box('r3',[]);$('s3').innerHTML='2つのばね定数を0より大きく入れてください。';return}
+ var kp=a+b,ks=a*b/(a+b),R=[['並列 k',f(kp)+' N/m'],['直列 k',f(ks)+' N/m']];
+ L.push('並列（同じだけ伸びる）：k＝k₁＋k₂＝'+f(a)+'＋'+f(b)+'＝'+f(kp)+' N/m');
+ L.push('直列（同じ力がかかる）：1/k＝1/k₁＋1/k₂ → k＝k₁k₂÷(k₁＋k₂)＝'+f(a*b)+'÷'+f(a+b)+'＝'+f(ks)+' N/m');
+ if(m>0){var Tp=2*PI*Math.sqrt(m/kp),Ts=2*PI*Math.sqrt(m/ks);R.push(['並列の周期',f(Tp)+' s'],['直列の周期',f(Ts)+' s']);L.push('周期 T＝2π√(m÷k)：並列 '+f(Tp)+' s、直列 '+f(Ts)+' s');
+  L.push('おもりを両側からはさむ（左右に1本ずつ）つなぎ方は、並列と同じ k₁＋k₂ になります。')}
+ box('r3',R);$('s3').innerHTML=L.join('<br>')}
+var IDS=['A','kind','val','st','t','x','m','k','A2','dir','g','k1','k2','m3'];
+function all(){c1();c2();c3()}
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
