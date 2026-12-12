@@ -188,6 +188,7 @@ https://mirai-type-lab.github.io/denkai/
 https://mirai-type-lab.github.io/dokusho/
 https://mirai-type-lab.github.io/energy/
 https://mirai-type-lab.github.io/enshukaku/
+https://mirai-type-lab.github.io/enundou/
 https://mirai-type-lab.github.io/font/
 https://mirai-type-lab.github.io/fukusosu/
 https://mirai-type-lab.github.io/furiko/

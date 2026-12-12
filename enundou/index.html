@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>円運動と万有引力の計算｜角速度・周期・向心力・円錐振り子・鉛直面内の円運動・人工衛星（途中式つき）</title>
+<meta name="description" content="等速円運動の速さ・角速度・周期・回転数・向心加速度・向心力、円錐振り子の周期と張力、糸につけた鉛直面内の円運動（一番上を回りきる条件）、万有引力・重力加速度・人工衛星の速さと周期・第一宇宙速度・第二宇宙速度を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/enundou/">
+<meta property="og:title" content="円運動と万有引力の計算（向心力・円錐振り子・人工衛星、途中式つき）">
+<meta property="og:description" content="角速度・周期・向心力から人工衛星の速さまで途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/enundou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"円運動と万有引力の計算","url":"https://mirai-type-lab.github.io/enundou/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"向心力の求め方は？","acceptedAnswer":{"@type":"Answer","text":"質量 m の物体が半径 r の円を速さ v（角速度 ω）で回るとき、F＝mv²/r＝mrω² です。向きはいつも円の中心向きです。"}},{"@type":"Question","name":"角速度と周期の関係は？","acceptedAnswer":{"@type":"Answer","text":"1周は 2π rad なので T＝2π/ω、v＝rω です。1秒あたりの回転数 n は n＝1/T です。"}},{"@type":"Question","name":"第一宇宙速度はいくら？","acceptedAnswer":{"@type":"Answer","text":"地表すれすれを回る人工衛星の速さで v＝√(GM/R)＝√(gR) です。g＝9.8 m/s²、R＝6.4×10⁶ m なら約 7.9 km/s になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>円運動と万有引力の計算</h1>
+<p class="sub">角速度・周期・向心力・円錐振り子・鉛直面内の円運動・人工衛星を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。空気の抵抗や摩擦はない教科書の前提です。</p>
+
+<h2>1. 等速円運動（速さ・角速度・周期・向心力）</h2>
+<div class="card">
+<div class="g">
+<span>半径 r <small>m（cm は ÷100）</small></span><input id="r" inputmode="decimal" value="0.50">
+<span>わかっている量</span><select id="kind"><option value="v">速さ v（m/s）</option><option value="w">角速度 ω（rad/s）</option><option value="T">周期 T（s）</option><option value="n">回転数 n（回/s）</option><option value="rpm">回転数（回/分）</option></select>
+<span>その値</span><input id="val" inputmode="decimal" value="2.0">
+<span>質量 m <small>kg（向心力を出すなら）</small></span><input id="m" inputmode="decimal" value="0.20">
+</div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 円錐振り子</h2>
+<div class="card">
+<div class="g">
+<span>糸の長さ L <small>m</small></span><input id="L" inputmode="decimal" value="1.0">
+<span>糸と鉛直のなす角 θ <small>度（0〜90）</small></span><input id="th" inputmode="decimal" value="60">
+<span>おもりの質量 m <small>kg（張力を出すなら）</small></span><input id="m2" inputmode="decimal" value="0.10">
+</div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 鉛直面内の円運動（糸につけて回す）</h2>
+<div class="card">
+<div class="g">
+<span>半径（糸の長さ） r <small>m</small></span><input id="vr" inputmode="decimal" value="0.40">
+<span>一番下での速さ v₀ <small>m/s</small></span><input id="v0" inputmode="decimal" value="5.0">
+<span>質量 m <small>kg</small></span><input id="vm" inputmode="decimal" value="0.10">
+<span>重力加速度 g</span><select id="g"><option value="9.8">9.8 m/s²</option><option value="9.81">9.81 m/s²</option><option value="10">10 m/s²</option></select>
+</div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 万有引力と人工衛星</h2>
+<div class="card">
+<div class="g">
+<span>中心の天体</span><select id="body"><option value="earth">地球（M＝5.97×10²⁴ kg・R＝6.37×10⁶ m）</option><option value="earth64">地球（教科書 R＝6.4×10⁶ m）</option><option value="moon">月（7.35×10²² kg・1.74×10⁶ m）</option><option value="mars">火星（6.42×10²³ kg・3.39×10⁶ m）</option><option value="free">自分で入れる</option></select>
+<span>天体の質量 M <small>kg（1e24 のようにも書ける）</small></span><input id="M" inputmode="decimal" value="5.97e24">
+<span>天体の半径 R <small>m</small></span><input id="R" inputmode="decimal" value="6.37e6">
+<span>地表からの高さ h <small>m（人工衛星の高さ）</small></span><input id="hh" inputmode="decimal" value="400000">
+<span>物体の質量 m <small>kg（引力を出すなら）</small></span><input id="m4" inputmode="decimal" value="1000">
+</div>
+<div class="res" id="r4"></div>
+<div class="steps" id="s4"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>遠心力とは？</dt><dd>回っている物体といっしょに回る人から見たときに考える、見かけの力です。大きさは向心力と同じ mv²/r で、向きは中心から外向き。止まって見ている人から見るときは使いません。</dd>
+<dt>糸で縦に回すとき、一番上を回りきる条件は？</dt><dd>一番上で糸がたるまない（張力 ≧ 0）ことです。一番上の速さを v₁ とすると mv₁²/r ≧ mg、エネルギー保存 v₁²＝v₀²−4gr と合わせて、一番下の速さが v₀ ≧ √(5gr) なら回りきります。</dd>
+<dt>人工衛星の周期とケプラーの第三法則の関係は？</dt><dd>円軌道では GMm/r²＝mv²/r から v＝√(GM/r)、T＝2πr/v。これを変形すると T²/r³＝4π²/(GM) となり、同じ天体のまわりでは T² が r³ に比例します（第三法則）。</dd>
+<dt>静止衛星の高さは？</dt><dd>周期を地球の自転（約 23時間56分＝86164 s）に合わせた円軌道で、地表から約 3.6×10⁴ km です。下の4番で高さに 35786000 を入れると周期がほぼ1日になります。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。万有引力定数は G＝6.674×10⁻¹¹ N·m²/kg²、天体の値は理科年表などの代表値で、問題文の値があればそちらを使ってください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/energy/?utm_source=enundou&amp;utm_medium=site&amp;utm_campaign=energy">仕事とエネルギー</a><a href="https://mirai-type-lab.github.io/undouryo/?utm_source=enundou&amp;utm_medium=site&amp;utm_campaign=undouryo">運動量と衝突</a><a href="https://mirai-type-lab.github.io/touka/?utm_source=enundou&amp;utm_medium=site&amp;utm_campaign=touka">等加速度運動・放物運動</a><a href="https://mirai-type-lab.github.io/furiko/?utm_source=enundou&amp;utm_medium=site&amp;utm_campaign=furiko">振り子の周期と落下</a><a href="https://mirai-type-lab.github.io/sankansu/?utm_source=enundou&amp;utm_medium=site&amp;utm_campaign=sankansu">三角関数</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','enundou_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+function p(x){return x<0?'('+f(x)+')':f(x)}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function G(){return Number($('g').value)}
+var GC=6.674e-11,PI=Math.PI;
+function num2(s){s=z2h(s).replace(/\s/g,'').replace(/×10\^?/,'e').replace(/[x*]10\^?/i,'e');if(s==='')return NaN;return Number(s)}
+/* 1 */
+function c1(){var r=num($('r').value),k=$('kind').value,x=num($('val').value),m=num($('m').value),L=[];
+ if(!(r>0)||!(x>0)){box('r1',[]);$('s1').innerHTML='半径と、速さ・角速度・周期・回転数のどれかを0より大きく入れてください。';return}
+ var w;
+ if(k==='v'){w=x/r;L.push('ω＝v÷r＝'+f(x)+'÷'+f(r)+'＝'+f(w)+' rad/s')}
+ else if(k==='w'){w=x}
+ else if(k==='T'){w=2*PI/x;L.push('ω＝2π÷T＝2×3.1416÷'+f(x)+'＝'+f(w)+' rad/s')}
+ else if(k==='n'){w=2*PI*x;L.push('ω＝2πn＝2×3.1416×'+f(x)+'＝'+f(w)+' rad/s')}
+ else{w=2*PI*x/60;L.push('n＝'+f(x)+'÷60＝'+f(x/60)+' 回/s、ω＝2πn＝'+f(w)+' rad/s')}
+ var v=r*w,T=2*PI/w,a=r*w*w,R=[['速さ v',f(v)+' m/s'],['角速度 ω',f(w)+' rad/s'],['周期 T',f(T)+' s'],['回転数 n',f(1/T)+' 回/s（'+f(60/T)+' 回/分）'],['向心加速度 a',f(a)+' m/s²']];
+ if(k!=='v')L.push('v＝rω＝'+f(r)+'×'+f(w)+'＝'+f(v)+' m/s');
+ if(k!=='T')L.push('T＝2π÷ω＝'+f(T)+' s');
+ L.push('a＝v²÷r＝rω²＝'+f(r)+'×'+f(w)+'²＝'+f(a)+' m/s²（中心向き）');
+ if(m>0){var F=m*a;R.push(['向心力 F',f(F)+' N']);L.push('F＝ma＝mv²÷r＝'+f(m)+'×'+f(a)+'＝'+f(F)+' N（中心向き）')}
+ box('r1',R);$('s1').innerHTML=L.join('<br>')}
+/* 2 */
+function c2(){var Ll=num($('L').value),th=num($('th').value),m=num($('m2').value),g=G(),L=[];
+ if(!(Ll>0)||!(th>0&&th<90)){box('r2',[]);$('s2').innerHTML='糸の長さ（0より大）と角度（0より大きく90より小さく）を入れてください。';return}
+ var c=Math.cos(th*PI/180),s=Math.sin(th*PI/180),r=Ll*s,w=Math.sqrt(g/(Ll*c)),T=2*PI/w,v=r*w,R=[['回る半径 r',f(r)+' m'],['角速度 ω',f(w)+' rad/s'],['周期 T',f(T)+' s'],['速さ v',f(v)+' m/s']];
+ L.push('半径 r＝L sinθ＝'+f(Ll)+'×'+f(s)+'＝'+f(r)+' m');
+ L.push('鉛直：S cosθ＝mg、水平：S sinθ＝mrω²＝m(L sinθ)ω² → ω²＝g÷(L cosθ)');
+ L.push('ω＝√('+g+'÷('+f(Ll)+'×'+f(c)+'))＝'+f(w)+' rad/s、T＝2π√(L cosθ÷g)＝'+f(T)+' s、v＝rω＝'+f(v)+' m/s');
+ if(m>0){var S=m*g/c;R.push(['糸の張力 S',f(S)+' N']);L.push('S＝mg÷cosθ＝'+f(m)+'×'+g+'÷'+f(c)+'＝'+f(S)+' N')}
+ box('r2',R);$('s2').innerHTML=L.join('<br>')}
+/* 3 */
+function c3(){var r=num($('vr').value),v0=num($('v0').value),m=num($('vm').value),g=G(),L=[];
+ if(!(r>0)||!(v0>=0)||!(m>0)){box('r3',[]);$('s3').innerHTML='半径・速さ・質量を入れてください。';return}
+ var vmin=Math.sqrt(5*g*r),Sb=m*v0*v0/r+m*g,q=v0*v0-4*g*r,R=[['回りきるのに必要な v₀',f(vmin)+' m/s以上'],['一番下の張力',f(Sb)+' N']];
+ L.push('一番下：S−mg＝mv₀²÷r → S＝'+f(m)+'×'+f(v0)+'²÷'+f(r)+'＋'+f(m)+'×'+g+'＝'+f(Sb)+' N');
+ L.push('一番上の速さ（エネルギー保存、高さの差 2r）：v₁²＝v₀²−4gr＝'+f(v0*v0)+'−'+f(4*g*r)+'＝'+f(q));
+ if(q>=0){var v1=Math.sqrt(q),St=m*q/r-m*g;R.push(['一番上の速さ v₁',f(v1)+' m/s'],['一番上の張力',St>=0?f(St)+' N':'0未満（たるむ）']);L.push('一番上：S＋mg＝mv₁²÷r → S＝'+f(m)+'×'+f(q)+'÷'+f(r)+'−'+f(m*g)+'＝'+f(St)+' N')}
+ else R.push(['一番上','届かない']);
+ L.push('回りきる条件：一番上で S≧0 → v₁²≧gr → v₀≧√(5gr)＝√(5×'+g+'×'+f(r)+')＝'+f(vmin)+' m/s');
+ L.push(v0>=vmin-1e-12?'この速さなら一番上まで回りきります。':'この速さでは一番上の手前で糸がたるみ、円からはずれます。');
+ box('r3',R);$('s3').innerHTML=L.join('<br>')}
+/* 4 */
+var BODY={earth:['5.97e24','6.37e6'],earth64:['5.97e24','6.4e6'],moon:['7.35e22','1.74e6'],mars:['6.42e23','3.39e6']};
+function c4(){var M=num2($('M').value),Rr=num2($('R').value),h=num2($('hh').value),m=num2($('m4').value),L=[];
+ if(!(M>0)||!(Rr>0)){box('r4',[]);$('s4').innerHTML='天体の質量と半径を入れてください。';return}
+ if(!(h>=0))h=0;var GM=GC*M,gs=GM/(Rr*Rr),r=Rr+h,v=Math.sqrt(GM/r),T=2*PI*r/v,v1=Math.sqrt(GM/Rr),v2=Math.sqrt(2*GM/Rr);
+ var R=[['表面の重力加速度 g',f(gs)+' m/s²'],['第一宇宙速度',f(v1/1000)+' km/s'],['第二宇宙速度（脱出）',f(v2/1000)+' km/s'],['高さ h の円軌道の速さ',f(v/1000)+' km/s'],['その周期',f(T)+' s（'+f(T/60)+' 分＝'+f(T/3600)+' 時間）']];
+ L.push('GM＝'+f(GC)+'×'+f(M)+'＝'+f(GM)+' N·m²/kg');
+ L.push('表面：mg＝GMm÷R² → g＝GM÷R²＝'+f(GM)+'÷'+f(Rr)+'²＝'+f(gs)+' m/s²');
+ L.push('円軌道：GMm÷r²＝mv²÷r → v＝√(GM÷r)、r＝R＋h＝'+f(r)+' m → v＝'+f(v)+' m/s');
+ L.push('T＝2πr÷v＝2×3.1416×'+f(r)+'÷'+f(v)+'＝'+f(T)+' s');
+ L.push('第一宇宙速度 √(GM÷R)＝√(gR)＝'+f(v1)+' m/s、第二宇宙速度 √(2GM÷R)＝'+f(v2)+' m/s（½mv²−GMm÷R＝0 から）');
+ if(m>0){var F=GM*m/(r*r);R.push(['高さ h での万有引力',f(F)+' N']);L.push('F＝GMm÷r²＝'+f(GM)+'×'+f(m)+'÷'+f(r)+'²＝'+f(F)+' N')}
+ box('r4',R);$('s4').innerHTML=L.join('<br>')}
+var IDS=['r','kind','val','m','L','th','m2','vr','v0','vm','g','body','M','R','hh','m4'];
+function all(){c1();c2();c3();c4()}
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+$('body').addEventListener('change',function(){var b=BODY[this.value];if(b){$('M').value=b[0];$('R').value=b[1]}});
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
