@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕事とエネルギーの計算｜仕事・仕事率・運動エネルギー・位置エネルギー・ばね・力学的エネルギー保存（途中式つき）</title>
+<meta name="description" content="仕事 W＝Fs cosθ と仕事率 P＝W/t、運動エネルギー ½mv²・重力による位置エネルギー mgh・弾性エネルギー ½kx²、力学的エネルギー保存で高さから速さ・速さから最高点、ばねで打ち出す速さ、摩擦で止まるまでの距離を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/energy/">
+<meta property="og:title" content="仕事とエネルギーの計算（仕事率・位置エネルギー・ばね・エネルギー保存、途中式つき）">
+<meta property="og:description" content="力学的エネルギー保存で速さや高さを途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/energy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"仕事とエネルギーの計算","url":"https://mirai-type-lab.github.io/energy/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"仕事の求め方は？","acceptedAnswer":{"@type":"Answer","text":"力 F で物体を s だけ動かしたとき、力と動いた向きのなす角を θ として W＝Fs cosθ です。単位は J（ジュール）。力が動く向きと垂直なら仕事は0です。"}},{"@type":"Question","name":"力学的エネルギー保存とは？","acceptedAnswer":{"@type":"Answer","text":"摩擦や空気の抵抗がなく、重力やばねの力だけが仕事をするとき、運動エネルギーと位置エネルギーの和 ½mv²＋mgh（＋½kx²）が一定に保たれることです。"}},{"@type":"Question","name":"高さ h から落ちたときの速さは？","acceptedAnswer":{"@type":"Answer","text":"mgh＝½mv² より v＝√(2gh) です。質量に関係なく、高さだけで決まります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>仕事とエネルギーの計算</h1>
+<p class="sub">仕事・仕事率・運動エネルギー・位置エネルギー・ばね・エネルギー保存を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。摩擦は4番だけで考え、ほかは摩擦や空気の抵抗がない教科書の前提です。</p>
+
+<h2>1. 仕事と仕事率</h2>
+<div class="card">
+<div class="g">
+<span>力の大きさ F <small>N</small></span><input id="F" inputmode="decimal" value="20">
+<span>動いた距離 s <small>m</small></span><input id="s" inputmode="decimal" value="5">
+<span>力と動く向きの角度 θ <small>度（同じ向きは0）</small></span><input id="th" inputmode="decimal" value="60">
+<span>かかった時間 t <small>s（なければ空）</small></span><input id="t" inputmode="decimal" value="4">
+</div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 3つのエネルギー</h2>
+<div class="card">
+<div class="g">
+<span>質量 m <small>kg（g は ÷1000）</small></span><input id="m" inputmode="decimal" value="2.0">
+<span>速さ v <small>m/s</small></span><input id="v" inputmode="decimal" value="3.0">
+<span>基準からの高さ h <small>m（下はマイナス）</small></span><input id="h" inputmode="decimal" value="1.5">
+<span>ばね定数 k <small>N/m（なければ空）</small></span><input id="k" inputmode="decimal" value="100">
+<span>ばねの伸び・縮み x <small>m（cm は ÷100）</small></span><input id="x" inputmode="decimal" value="0.20">
+</div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 力学的エネルギー保存（高さと速さ）</h2>
+<div class="card">
+<div class="g">
+<span>はじめの高さ h₁ <small>m</small></span><input id="h1" inputmode="decimal" value="5.0">
+<span>はじめの速さ v₁ <small>m/s（静かに放すなら0）</small></span><input id="v1" inputmode="decimal" value="0">
+<span>あとの高さ h₂ <small>m（地面なら0）</small></span><input id="h2" inputmode="decimal" value="1.0">
+<span>質量 m <small>kg（エネルギーも出すなら）</small></span><input id="m3" inputmode="decimal" value="0.50">
+</div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. ばねで打ち出す・摩擦で止まる</h2>
+<div class="card">
+<div class="g">
+<span>ばね定数 k <small>N/m</small></span><input id="sk" inputmode="decimal" value="200">
+<span>ばねの縮み x <small>m</small></span><input id="sx" inputmode="decimal" value="0.10">
+<span>物体の質量 m <small>kg</small></span><input id="sm" inputmode="decimal" value="0.50">
+<span>動摩擦係数 μ' <small>あらい面の時だけ（なければ空）</small></span><input id="mu" inputmode="decimal" value="0.25">
+<span>重力加速度 g</span><select id="g"><option value="9.8">9.8 m/s²</option><option value="9.81">9.81 m/s²</option><option value="10">10 m/s²</option></select>
+</div>
+<div class="res" id="r4"></div>
+<div class="steps" id="s4"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>仕事がマイナスになるのは？</dt><dd>力と動く向きのなす角が90°より大きいときです。摩擦力は動く向きと逆（180°）なので、摩擦がする仕事は −μ'Ns になり、その分だけ運動エネルギーが減ります。</dd>
+<dt>仕事率の単位 W（ワット）とは？</dt><dd>1秒あたりの仕事で、1 W＝1 J/s です。一定の速さ v で力 F をかけ続けるときは P＝Fv とも書けます。</dd>
+<dt>位置エネルギーの基準はどこ？</dt><dd>どこを0にしてもかまいません。差 mg(h₁−h₂) だけが速さに効くので、問題文で決まっていなければ一番低い所を0にすると楽です。</dd>
+<dt>ばねの弾性エネルギーが ½kx² になるのはなぜ？</dt><dd>ばねの力は kx で、伸ばすほど大きくなります。0 から x まで伸ばす仕事は、力と伸びのグラフの三角形の面積 ½×x×kx＝½kx² です。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/undouryo/?utm_source=energy&amp;utm_medium=site&amp;utm_campaign=undouryo">運動量と衝突</a><a href="https://mirai-type-lab.github.io/touka/?utm_source=energy&amp;utm_medium=site&amp;utm_campaign=touka">等加速度運動・放物運動</a><a href="https://mirai-type-lab.github.io/furiko/?utm_source=energy&amp;utm_medium=site&amp;utm_campaign=furiko">振り子の周期と落下</a><a href="https://mirai-type-lab.github.io/ohm/?utm_source=energy&amp;utm_medium=site&amp;utm_campaign=ohm">オームの法則</a><a href="https://mirai-type-lab.github.io/netsu/?utm_source=energy&amp;utm_medium=site&amp;utm_campaign=netsu">熱化学</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','energy_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+function p(x){return x<0?'('+f(x)+')':f(x)}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function G(){return Number($('g').value)}
+/* 1 */
+function c1(){var F=num($('F').value),s=num($('s').value),th=num($('th').value),t=num($('t').value),L=[];
+ if(!(F>=0)||!isFinite(s)||!isFinite(th)){box('r1',[]);$('s1').innerHTML='力・距離・角度を入れてください。';return}
+ var c=Math.cos(th*Math.PI/180);if(Math.abs(c)<1e-12)c=0;var W=F*s*c,R=[['仕事 W',f(W)+' J'],['動く向きの力 F cosθ',f(F*c)+' N']];
+ L.push('W＝Fs cosθ＝'+f(F)+'×'+f(s)+'×cos'+f(th)+'°＝'+f(F)+'×'+f(s)+'×'+f(c)+'＝'+f(W)+' J');
+ if(c===0)L.push('力が動く向きと垂直なので、この力は仕事をしません。');
+ if(W<0)L.push('角度が90°より大きいので、仕事はマイナス（動きをじゃまする向き）です。');
+ if(t>0){var P=W/t;R.push(['仕事率 P',f(P)+' W'],['平均の速さ',f(s/t)+' m/s']);L.push('P＝W÷t＝'+p(W)+'÷'+f(t)+'＝'+f(P)+' W（＝F cosθ×平均の速さ '+f(F*c)+'×'+f(s/t)+'）')}
+ box('r1',R);$('s1').innerHTML=L.join('<br>')}
+/* 2 */
+function c2(){var m=num($('m').value),v=num($('v').value),h=num($('h').value),k=num($('k').value),x=num($('x').value),g=G(),L=[],R=[],sum=0;
+ if(m>0&&isFinite(v)){var K=m*v*v/2;sum+=K;R.push(['運動エネルギー ½mv²',f(K)+' J']);L.push('½mv²＝½×'+f(m)+'×'+p(v)+'²＝'+f(K)+' J')}
+ if(m>0&&isFinite(h)){var U=m*g*h;sum+=U;R.push(['位置エネルギー mgh',f(U)+' J']);L.push('mgh＝'+f(m)+'×'+g+'×'+p(h)+'＝'+f(U)+' J'+(h<0?'（基準より下なのでマイナス）':''))}
+ if(k>0&&isFinite(x)){var E=k*x*x/2;sum+=E;R.push(['弾性エネルギー ½kx²',f(E)+' J'],['ばねの力 kx',f(k*Math.abs(x))+' N']);L.push('½kx²＝½×'+f(k)+'×'+p(x)+'²＝'+f(E)+' J、ばねの力の大きさ kx＝'+f(k*Math.abs(x))+' N')}
+ if(!R.length){box('r2',[]);$('s2').innerHTML='質量と速さ・高さ、またはばね定数と伸びを入れてください。';return}
+ if(R.length>1){R.push(['合計（力学的エネルギー）',f(sum)+' J']);L.push('合計＝'+f(sum)+' J')}
+ box('r2',R);$('s2').innerHTML=L.join('<br>')}
+/* 3 */
+function c3(){var h1=num($('h1').value),v1=num($('v1').value),h2=num($('h2').value),m=num($('m3').value),g=G(),L=[];
+ if(!isFinite(h1)||!isFinite(h2)){box('r3',[]);$('s3').innerHTML='2つの高さを入れてください。';return}
+ if(!isFinite(v1))v1=0;v1=Math.abs(v1);
+ var hmax=h1+v1*v1/(2*g),q=v1*v1+2*g*(h1-h2),R=[];
+ L.push('½mv₁²＋mgh₁＝½mv₂²＋mgh₂ の両辺を m で割ると、m に関係なく v₂²＝v₁²＋2g(h₁−h₂)');
+ L.push('v₂²＝'+p(v1)+'²＋2×'+g+'×('+f(h1)+'−'+p(h2)+')＝'+f(q));
+ if(q<0){R.push(['あとの高さ h₂','届かない']);L.push('v₂² がマイナスなので h₂ まで届きません。');}
+ else{var v2=Math.sqrt(q);R.push(['h₂ での速さ v₂',f(v2)+' m/s']);L.push('v₂＝√'+f(q)+'＝'+f(v2)+' m/s')}
+ R.push(['のぼれる最高の高さ',f(hmax)+' m']);L.push('最高の高さ（速さ0になる所）＝h₁＋v₁²÷(2g)＝'+f(h1)+'＋'+f(v1*v1)+'÷'+f(2*g)+'＝'+f(hmax)+' m'+(v1>0?'（真上か斜面に沿って動く場合。斜めに投げると最高点でも横向きの速さが残るので低くなります）':''));
+ if(m>0){var E=m*v1*v1/2+m*g*h1;R.push(['力学的エネルギー（h＝0 基準）',f(E)+' J']);L.push('全体 ½mv₁²＋mgh₁＝'+f(m*v1*v1/2)+'＋'+f(m*g*h1)+'＝'+f(E)+' J（どの高さでも同じ）')}
+ box('r3',R);$('s3').innerHTML=L.join('<br>')}
+/* 4 */
+function c4(){var k=num($('sk').value),x=num($('sx').value),m=num($('sm').value),mu=num($('mu').value),g=G(),L=[];
+ if(!(k>0)||!isFinite(x)||!(m>0)){box('r4',[]);$('s4').innerHTML='ばね定数・縮み・質量を入れてください（0より大きく）。';return}
+ x=Math.abs(x);var E=k*x*x/2,v=x*Math.sqrt(k/m),H=E/(m*g),R=[['弾性エネルギー',f(E)+' J'],['打ち出す速さ v',f(v)+' m/s'],['真上・なめらかな斜面でのぼる高さ',f(H)+' m']];
+ L.push('½kx²＝½mv² より v＝x√(k/m)＝'+f(x)+'×√('+f(k)+'÷'+f(m)+')＝'+f(v)+' m/s（なめらかな面）');
+ L.push('のぼる高さ：½kx²＝mgH より H＝'+f(E)+'÷('+f(m)+'×'+g+')＝'+f(H)+' m');
+ if(mu>0){var d=E/(mu*m*g);R.push(['あらい面で止まるまでの距離',f(d)+' m']);L.push('摩擦がする仕事 −μ\'mg·d で弾性エネルギーが全部なくなるまで：½kx²＝μ\'mg·d → d＝'+f(E)+'÷('+f(mu)+'×'+f(m)+'×'+g+')＝'+f(d)+' m（ばねを離れてから止まるまでなら d＝v²÷(2μ\'g)＝'+f(v*v/(2*mu*g))+' m）')}
+ box('r4',R);$('s4').innerHTML=L.join('<br>')}
+var IDS=['F','s','th','t','m','v','h','k','x','h1','v1','h2','m3','sk','sx','sm','mu','g'];
+function all(){c1();c2();c3();c4()}
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
