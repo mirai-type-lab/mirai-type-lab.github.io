@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>波とドップラー効果の計算｜波の式・弦と気柱の振動数・ドップラー効果・うなり（途中式つき）</title>
+<meta name="description" content="波の速さ v＝fλ と周期、正弦波の式で位置 x・時刻 t の変位、弦の固有振動（張力と線密度から）、閉管・開管の気柱の共鳴（開口端補正つき）、音源・観測者が動くときのドップラー効果とうなりを途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/nami/">
+<meta property="og:title" content="波とドップラー効果の計算（弦・気柱・うなり、途中式つき）">
+<meta property="og:description" content="v＝fλ から ドップラー効果 f'＝f(V−u_o)/(V−u_s) まで途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/nami/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"波とドップラー効果の計算","url":"https://mirai-type-lab.github.io/nami/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ドップラー効果の公式は？","acceptedAnswer":{"@type":"Answer","text":"音速 V、音源から観測者へ向かう向きを正として、音源の速度 u_s・観測者の速度 u_o のとき f'＝f×(V−u_o)/(V−u_s) です。近づくと高く、遠ざかると低く聞こえます。"}},{"@type":"Question","name":"閉管と開管の固有振動数は？","acceptedAnswer":{"@type":"Answer","text":"管の長さ L、音速 V のとき、閉管は f＝(2n−1)V/(4L)（奇数倍だけ）、開管は f＝nV/(2L) です。開口端補正 Δ があるときは L の代わりに閉管は L＋Δ、開管は L＋2Δ を使います。"}},{"@type":"Question","name":"音速は気温でどう変わる？","acceptedAnswer":{"@type":"Answer","text":"空気中の音速はおよそ V＝331.5＋0.6t（m/s、t は℃）で、15℃でおよそ340 m/s です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>波とドップラー効果の計算</h1>
+<p class="sub">波の式・弦と気柱の振動数・ドップラー効果・うなりを途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。音速は気温から V＝331.5＋0.6t で出すか、直接入れられます。</p>
+
+<h2>1. 波の速さ・波長・振動数と正弦波の式</h2>
+<div class="card">
+<div class="g">
+<span>わかっている2つ</span><select id="wk"><option value="fl">振動数 f と波長 λ</option><option value="vf">速さ v と振動数 f</option><option value="vl">速さ v と波長 λ</option><option value="Tl">周期 T と波長 λ</option></select>
+<span>1つめの値 <small>f は Hz、v は m/s、T は s</small></span><input id="w1" inputmode="decimal" value="5">
+<span>2つめの値 <small>λ は m、f は Hz</small></span><input id="w2" inputmode="decimal" value="0.8">
+<span>振幅 A <small>m（式を使うなら）</small></span><input id="wA" inputmode="decimal" value="0.02">
+<span>進む向き</span><select id="wd"><option value="p">x 軸の＋向き</option><option value="m">x 軸の−向き</option></select>
+<span>位置 x <small>m</small></span><input id="wx" inputmode="decimal" value="0.2">
+<span>時刻 t <small>s</small></span><input id="wt" inputmode="decimal" value="0.1">
+</div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 弦・気柱の固有振動（共鳴）</h2>
+<div class="card">
+<div class="g">
+<span>種類</span><select id="ty"><option value="gen">弦（両端を固定）</option><option value="hei">閉管（片方が閉じた管）</option><option value="kai">開管（両方が開いた管）</option></select>
+<span>長さ L <small>m（cm は ÷100）</small></span><input id="L" inputmode="decimal" value="0.6">
+<span>弦：張力 S <small>N（速さを直接入れるなら空）</small></span><input id="S" inputmode="decimal" value="49">
+<span>弦：線密度 ρ <small>kg/m（g/m は ÷1000）</small></span><input id="rho" inputmode="decimal" value="0.005">
+<span>速さ v を直接 <small>m/s（弦で S・ρ が空の時、管で使う時）</small></span><input id="vv" inputmode="decimal" value="">
+<span>管：気温 t <small>℃（v を直接入れたら使わない）</small></span><input id="tc" inputmode="decimal" value="15">
+<span>管：開口端補正 Δ <small>m（空なら0）</small></span><input id="dl" inputmode="decimal" value="">
+<span>何倍振動まで</span><select id="nn"><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+</div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. ドップラー効果とうなり</h2>
+<div class="card">
+<div class="g">
+<span>音源の振動数 f <small>Hz</small></span><input id="f0" inputmode="decimal" value="680">
+<span>音速 V <small>m/s（空なら気温から）</small></span><input id="V" inputmode="decimal" value="340">
+<span>気温 <small>℃（V が空の時）</small></span><input id="tc3" inputmode="decimal" value="15">
+<span>音源の速さ <small>m/s（km/時は ÷3.6）</small></span><input id="us" inputmode="decimal" value="20">
+<span>音源の動き</span><select id="ds"><option value="a">観測者に近づく</option><option value="r">観測者から遠ざかる</option></select>
+<span>観測者の速さ <small>m/s</small></span><input id="uo" inputmode="decimal" value="0">
+<span>観測者の動き</span><select id="do"><option value="a">音源に近づく</option><option value="r">音源から遠ざかる</option></select>
+<span>うなり：もう1つの音 <small>Hz（空でもよい）</small></span><input id="fb" inputmode="decimal" value="">
+</div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>正弦波の式は？</dt><dd>原点が t＝0 で y＝0 から＋向きに振動を始め、波が x 軸の＋向きに進むとき y＝A sin 2π(t/T − x/λ) です。−向きに進むときは y＝A sin 2π(t/T ＋ x/λ) になります。</dd>
+<dt>弦の固有振動数は？</dt><dd>弦を伝わる波の速さは v＝√(S/ρ)（S は張力、ρ は線密度）。両端が節なので λ＝2L/n、f＝nv/(2L)＝(n/2L)√(S/ρ) です。</dd>
+<dt>ドップラー効果で音源が音速を超えると？</dt><dd>音源が観測者に向かって音速以上で進むと、公式の分母が0以下になり使えません（衝撃波ができます）。このページでもその時は知らせます。</dd>
+<dt>うなりの回数は？</dt><dd>振動数が少しちがう2つの音を同時に聞くと、1秒あたり |f₁−f₂| 回の強弱（うなり）が聞こえます。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。風はない前提です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/tanshindo/?utm_source=nami&amp;utm_medium=site&amp;utm_campaign=tanshindo">単振動</a><a href="https://mirai-type-lab.github.io/enundou/?utm_source=nami&amp;utm_medium=site&amp;utm_campaign=enundou">円運動と万有引力</a><a href="https://mirai-type-lab.github.io/energy/?utm_source=nami&amp;utm_medium=site&amp;utm_campaign=energy">仕事とエネルギー</a><a href="https://mirai-type-lab.github.io/undouryo/?utm_source=nami&amp;utm_medium=site&amp;utm_campaign=undouryo">運動量と衝突</a><a href="https://mirai-type-lab.github.io/furiko/?utm_source=nami&amp;utm_medium=site&amp;utm_campaign=furiko">振り子の周期と落下</a><a href="https://mirai-type-lab.github.io/sankansu/?utm_source=nami&amp;utm_medium=site&amp;utm_campaign=sankansu">三角関数</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','nami_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+var PI=Math.PI;
+/* 1 */
+function c1(){var k=$('wk').value,a=num($('w1').value),b=num($('w2').value),A=num($('wA').value),d=$('wd').value,x=num($('wx').value),t=num($('wt').value),L=[],v,fr,lam;
+ if(!(a>0)||!(b>0)){box('r1',[]);$('s1').innerHTML='2つの値を0より大きく入れてください。';return}
+ if(k==='fl'){fr=a;lam=b;v=fr*lam;L.push('v＝fλ＝'+f(fr)+'×'+f(lam)+'＝'+f(v)+' m/s')}
+ else if(k==='vf'){v=a;fr=b;lam=v/fr;L.push('λ＝v÷f＝'+f(v)+'÷'+f(fr)+'＝'+f(lam)+' m')}
+ else if(k==='vl'){v=a;lam=b;fr=v/lam;L.push('f＝v÷λ＝'+f(v)+'÷'+f(lam)+'＝'+f(fr)+' Hz')}
+ else{lam=b;fr=1/a;v=lam/a;L.push('f＝1÷T＝1÷'+f(a)+'＝'+f(fr)+' Hz、v＝λ÷T＝'+f(lam)+'÷'+f(a)+'＝'+f(v)+' m/s')}
+ var T=1/fr,R=[['速さ v',f(v)+' m/s'],['振動数 f',f(fr)+' Hz'],['波長 λ',f(lam)+' m'],['周期 T',f(T)+' s']];
+ if(k!=='Tl')L.push('T＝1÷f＝'+f(T)+' s');
+ R.push(['波数（1 m あたり）',f(1/lam)+' 個']);
+ if(A>0&&isFinite(x)&&isFinite(t)){var sg=d==='p'?'−':'＋',ph=2*PI*(t/T+(d==='p'?-1:1)*x/lam),y=A*Math.sin(ph);
+  R.push(['x, t での変位 y',f(y)+' m'],['媒質の速さの最大',f(A*2*PI*fr)+' m/s']);
+  L.push('原点が t＝0 で y＝0 から＋向きに動き出すとき y＝A sin 2π(t/T '+sg+' x/λ)');
+  L.push('＝'+f(A)+'×sin 2π('+f(t)+'÷'+f(T)+' '+sg+' '+f(x)+'÷'+f(lam)+')＝'+f(A)+'×sin('+f(ph)+' rad)＝'+f(y)+' m');
+  L.push('位置 x の振動は原点より x÷v＝'+f(x/v)+' s '+(d==='p'?'おくれます':'進んでいます')+'。媒質の速さの最大＝A×2πf＝'+f(A*2*PI*fr)+' m/s')}
+ box('r1',R);$('s1').innerHTML=L.join('<br>')}
+/* 2 */
+function c2(){var ty=$('ty').value,Lg=num($('L').value),S=num($('S').value),rho=num($('rho').value),vv=num($('vv').value),tc=num($('tc').value),dl=num($('dl').value),nn=Number($('nn').value),L=[],v;
+ if(!(Lg>0)){box('r2',[]);$('s2').innerHTML='長さを0より大きく入れてください。';return}
+ if(!(dl>0))dl=0;
+ if(ty==='gen'){if(S>0&&rho>0){v=Math.sqrt(S/rho);L.push('弦を伝わる波の速さ v＝√(S÷ρ)＝√('+f(S)+'÷'+f(rho)+')＝'+f(v)+' m/s')}else if(vv>0){v=vv;L.push('速さ v＝'+f(v)+' m/s（入力）')}else{box('r2',[]);$('s2').innerHTML='弦は張力と線密度、または速さ v を入れてください。';return}}
+ else{if(vv>0){v=vv;L.push('音速 V＝'+f(v)+' m/s（入力）')}else if(isFinite(tc)){v=331.5+0.6*tc;L.push('音速 V＝331.5＋0.6×'+f(tc)+'＝'+f(v)+' m/s')}else{box('r2',[]);$('s2').innerHTML='気温か音速を入れてください。';return}}
+ var R=[['波の速さ',f(v)+' m/s']],rows=[];
+ if(ty==='gen'){L.push('両端が節 → λ＝2L÷n、f＝nv÷(2L)＝n×'+f(v)+'÷(2×'+f(Lg)+')');for(var n=1;n<=nn;n++)rows.push([n,2*Lg/n,n*v/(2*Lg)])}
+ else if(ty==='hei'){var Le=Lg+dl;L.push('閉じた端が節・開いた端が腹 → λ＝4L′÷(2n−1)、f＝(2n−1)V÷(4L′)'+(dl>0?'、L′＝L＋Δ＝'+f(Le)+' m':'')+'（奇数倍だけ）');for(var n=1;n<=nn;n++){var m=2*n-1;rows.push([m,4*Le/m,m*v/(4*Le)])}}
+ else{var Le=Lg+2*dl;L.push('両端が腹 → λ＝2L′÷n、f＝nV÷(2L′)'+(dl>0?'、L′＝L＋2Δ＝'+f(Le)+' m':''));for(var n=1;n<=nn;n++)rows.push([n,2*Le/n,n*v/(2*Le)])}
+ R.push(['基本振動数',f(rows[0][2])+' Hz'],['基本振動の波長',f(rows[0][1])+' m']);
+ rows.forEach(function(r){L.push(r[0]+'倍振動：λ＝'+f(r[1])+' m、f＝'+f(r[2])+' Hz')});
+ box('r2',R);$('s2').innerHTML=L.join('<br>')}
+/* 3 */
+function c3(){var f0=num($('f0').value),V=num($('V').value),tc=num($('tc3').value),us=num($('us').value),uo=num($('uo').value),fb=num($('fb').value),L=[];
+ if(!(f0>0)){box('r3',[]);$('s3').innerHTML='音源の振動数を0より大きく入れてください。';return}
+ if(!(V>0)){if(isFinite(tc)){V=331.5+0.6*tc;L.push('音速 V＝331.5＋0.6×'+f(tc)+'＝'+f(V)+' m/s')}else{box('r3',[]);$('s3').innerHTML='音速か気温を入れてください。';return}}
+ if(!isFinite(us)||us<0)us=0;if(!isFinite(uo)||uo<0)uo=0;
+ var s=$('ds').value==='a'?us:-us,o=$('do').value==='a'?-uo:uo;
+ L.push('音源→観測者の向きを正とする：音源の速度 u_s＝'+f(s)+' m/s、観測者の速度 u_o＝'+f(o)+' m/s');
+ if(V-s<=0){box('r3',[]);L.push('音源が音速以上で近づくので、公式は使えません（衝撃波）。');$('s3').innerHTML=L.join('<br>');return}
+ if(V-o<=0){box('r3',[]);L.push('観測者が音速以上で遠ざかるので、音は届きません。');$('s3').innerHTML=L.join('<br>');return}
+ var lam0=V/f0,lam=(V-s)/f0,f1=f0*(V-o)/(V-s),R=[['聞こえる振動数 f′',f(f1)+' Hz'],['もとの振動数との差',(f1>=f0?'＋':'')+f(f1-f0)+' Hz'],['観測者側の波長',f(lam)+' m'],['止まっている時の波長',f(lam0)+' m']];
+ L.push('f′＝f×(V−u_o)÷(V−u_s)＝'+f(f0)+'×('+f(V)+'−('+f(o)+'))÷('+f(V)+'−('+f(s)+'))＝'+f(f0)+'×'+f(V-o)+'÷'+f(V-s)+'＝'+f(f1)+' Hz');
+ L.push('音源の前方（観測者側）の波長 λ′＝(V−u_s)÷f＝'+f(lam)+' m（止まっていれば V÷f＝'+f(lam0)+' m）');
+ L.push(f1>f0?'近づき合うので高く聞こえます。':(f1<f0?'遠ざかり合うので低く聞こえます。':'振動数は変わりません。'));
+ if(fb>0){var b=Math.abs(f1-fb);R.push(['うなり（1秒あたり）',f(b)+' 回']);L.push('うなり＝|f′−f₂|＝|'+f(f1)+'−'+f(fb)+'|＝'+f(b)+' 回/秒')}
+ box('r3',R);$('s3').innerHTML=L.join('<br>')}
+var IDS=['wk','w1','w2','wA','wd','wx','wt','ty','L','S','rho','vv','tc','dl','nn','f0','V','tc3','us','ds','uo','do','fb'];
+function all(){c1();c2();c3()}
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
