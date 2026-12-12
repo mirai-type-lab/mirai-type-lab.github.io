@@ -86,6 +86,9 @@ https://mirai-type-lab.github.io/news/c/seiji/
 https://mirai-type-lab.github.io/news/c/odekake/
 https://mirai-type-lab.github.io/news/c/kagaku/
 https://mirai-type-lab.github.io/news/c/kenkyu/
+https://mirai-type-lab.github.io/news/tenki-1213/
+https://mirai-type-lab.github.io/news/anpo-sanbunsho-1211/
+https://mirai-type-lab.github.io/news/chinage-sakura-1211/
 https://mirai-type-lab.github.io/news/tenki-1210/
 https://mirai-type-lab.github.io/news/kaigo-shogu-1210/
 https://mirai-type-lab.github.io/news/kigyo-bukka-1210/
@@ -176,12 +179,14 @@ https://mirai-type-lab.github.io/bpm/
 https://mirai-type-lab.github.io/bubun/
 https://mirai-type-lab.github.io/bunpu/
 https://mirai-type-lab.github.io/bunseki/
+https://mirai-type-lab.github.io/bunshishiki/
 https://mirai-type-lab.github.io/coffee/
 https://mirai-type-lab.github.io/counter/
 https://mirai-type-lab.github.io/curtain/
 https://mirai-type-lab.github.io/db/
 https://mirai-type-lab.github.io/denkai/
 https://mirai-type-lab.github.io/dokusho/
+https://mirai-type-lab.github.io/energy/
 https://mirai-type-lab.github.io/enshukaku/
 https://mirai-type-lab.github.io/font/
 https://mirai-type-lab.github.io/fukusosu/
@@ -218,6 +223,7 @@ https://mirai-type-lab.github.io/kami/
 https://mirai-type-lab.github.io/kansu/
 https://mirai-type-lab.github.io/keisan/
 https://mirai-type-lab.github.io/kekkon/
+https://mirai-type-lab.github.io/kessho/
 https://mirai-type-lab.github.io/ketsueki/
 https://mirai-type-lab.github.io/kihaku/
 https://mirai-type-lab.github.io/kitai/
@@ -251,6 +257,7 @@ https://mirai-type-lab.github.io/renji/
 https://mirai-type-lab.github.io/rittai/
 https://mirai-type-lab.github.io/roman/
 https://mirai-type-lab.github.io/sanhoutei/
+https://mirai-type-lab.github.io/sanka/
 https://mirai-type-lab.github.io/sankakuhi/
 https://mirai-type-lab.github.io/sankansu/
 https://mirai-type-lab.github.io/seishiki/
@@ -283,11 +290,13 @@ https://mirai-type-lab.github.io/tedori/
 https://mirai-type-lab.github.io/toho/
 https://mirai-type-lab.github.io/tokeizan/
 https://mirai-type-lab.github.io/tokuten/
+https://mirai-type-lab.github.io/touka/
 https://mirai-type-lab.github.io/tsuchi/
 https://mirai-type-lab.github.io/tsuki/
 https://mirai-type-lab.github.io/tsurukame/
 https://mirai-type-lab.github.io/tsushin/
 https://mirai-type-lab.github.io/typing/
+https://mirai-type-lab.github.io/undouryo/
 https://mirai-type-lab.github.io/uryou/
 https://mirai-type-lab.github.io/yachin/
 https://mirai-type-lab.github.io/yakudoshi/
