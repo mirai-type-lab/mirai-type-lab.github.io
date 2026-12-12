@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>等加速度運動の計算｜v＝v₀＋at・x＝v₀t＋½at²・投げ上げ・水平投射・斜方投射（途中式つき）</title>
+<meta name="description" content="等加速度直線運動の3つの公式（v＝v₀＋at、x＝v₀t＋½at²、v²−v₀²＝2ax）で、わかっている3つから残りを途中式つきで計算。自由落下・鉛直投げ上げ（最高点・地面に着く時間と速さ）、水平投射、斜方投射（飛ぶ距離・最高点の高さ・着地の速さと角度）も。g は 9.8/9.81/10 から。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/touka/">
+<meta property="og:title" content="等加速度運動の計算（公式3つ・投げ上げ・水平投射・斜方投射、途中式つき）">
+<meta property="og:description" content="v₀・v・a・t・x のうち3つから残りを途中式つきで。放物運動も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/touka/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"等加速度運動の計算","url":"https://mirai-type-lab.github.io/touka/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"等加速度直線運動の公式は？","acceptedAnswer":{"@type":"Answer","text":"v＝v₀＋at、x＝v₀t＋½at²、v²−v₀²＝2ax の3つです。v₀（はじめの速度）・v（t 秒後の速度）・a（加速度）・t（時間）・x（変位）のうち3つがわかれば残りの2つが求まります。"}},{"@type":"Question","name":"鉛直投げ上げの最高点の高さは？","acceptedAnswer":{"@type":"Answer","text":"最高点では速度が0なので、0²−v₀²＝2(−g)H より H＝v₀²/(2g)、そこまでの時間は t＝v₀/g です。"}},{"@type":"Question","name":"斜方投射で飛ぶ距離は？","acceptedAnswer":{"@type":"Answer","text":"同じ高さに落ちるとき、水平到達距離は v₀² sin2θ / g で、θ＝45° のとき最大です。投げた高さと落ちる高さがちがうときは、y＝0 になる時間を2次方程式で求めて v₀cosθ をかけます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>等加速度運動の計算</h1>
+<p class="sub">v₀・v・a・t・x のうち3つから残りを。投げ上げ・水平投射・斜方投射も途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。向きは「進む向き（上向き）を＋」として、逆向きはマイナスで入れます。空気の抵抗は考えません。</p>
+
+<h2>1. 等加速度直線運動（わかっている3つを入れて、2つを空に）</h2>
+<div class="card">
+<div class="g">
+<span>v₀ はじめの速度 <small>m/s</small></span><input id="v0" inputmode="decimal" value="2.0">
+<span>v t 秒後の速度 <small>m/s</small></span><input id="v" inputmode="decimal" value="">
+<span>a 加速度 <small>m/s²（減速はマイナス）</small></span><input id="a" inputmode="decimal" value="3.0">
+<span>t 時間 <small>s</small></span><input id="t" inputmode="decimal" value="4.0">
+<span>x 変位 <small>m（はじめの位置からのずれ）</small></span><input id="x" inputmode="decimal" value="">
+</div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 自由落下・鉛直投げ上げ・投げ下ろし</h2>
+<div class="card">
+<div class="g">
+<span>はじめの速さ v₀ <small>m/s（上向き＋、投げ下ろしは−、自由落下は0）</small></span><input id="b0" inputmode="decimal" value="19.6">
+<span>投げた高さ h₀ <small>地面から m（地面からなら0）</small></span><input id="bh" inputmode="decimal" value="0">
+</div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 水平投射</h2>
+<div class="card">
+<div class="g">
+<span>はじめの速さ v₀ <small>m/s（水平に）</small></span><input id="hv" inputmode="decimal" value="10">
+<span>高さ h <small>m</small></span><input id="hh" inputmode="decimal" value="19.6">
+</div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 斜方投射</h2>
+<div class="card">
+<div class="g">
+<span>はじめの速さ v₀ <small>m/s</small></span><input id="ov" inputmode="decimal" value="19.6">
+<span>角度 θ <small>水平からの度（°）</small></span><input id="oa" inputmode="decimal" value="30">
+<span>投げた高さ h₀ <small>落ちる地面から m</small></span><input id="oh" inputmode="decimal" value="0">
+</div>
+<div class="res" id="r4"></div>
+<div class="steps" id="s4"></div>
+</div>
+
+<h2>重力加速度</h2>
+<div class="card">
+<div class="g">
+<span>g の値 <small>2〜4で使います</small></span><select id="g"><option value="9.8">9.8 m/s²（教科書）</option><option value="9.81">9.81 m/s²</option><option value="10">10 m/s²</option></select>
+</div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>公式はどれを使えばいい？</dt><dd>問題に出てこない量をふくまない式を選びます。時間 t がないなら v²−v₀²＝2ax、変位 x がないなら v＝v₀＋at、v がないなら x＝v₀t＋½at² です。このページは入れた3つから自動で選びます。</dd>
+<dt>x＝v₀t＋½at² で t の答えが2つ出たら？</dt><dd>2次方程式なので、正の答えが2つ出ることがあります（いったん通りすぎて戻ってくる場合など）。このページは早いほうを答えにして、もう1つも書きます。</dd>
+<dt>投げ上げで最高点の高さは？</dt><dd>最高点では速度が0になるので H＝v₀²/(2g)、時間は v₀/g です。v₀＝19.6 m/s、g＝9.8 なら 2 秒で 19.6 m 上がります。</dd>
+<dt>斜方投射は何度でいちばん遠くへ飛ぶ？</dt><dd>投げた高さと落ちる高さが同じなら 45° です（距離＝v₀² sin2θ / g）。30° と 60° のように足して 90° になる角度は同じ距離になります。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。空気の抵抗は考えない、教科書の問題と同じ前提です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/furiko/?utm_source=touka&amp;utm_medium=site&amp;utm_campaign=furiko">振り子の周期と落下</a><a href="https://mirai-type-lab.github.io/hayasa/?utm_source=touka&amp;utm_medium=site&amp;utm_campaign=hayasa">速さ・時間・距離</a><a href="https://mirai-type-lab.github.io/ohm/?utm_source=touka&amp;utm_medium=site&amp;utm_campaign=ohm">オームの法則</a><a href="https://mirai-type-lab.github.io/bekutoru/?utm_source=touka&amp;utm_medium=site&amp;utm_campaign=bekutoru">ベクトル</a><a href="https://mirai-type-lab.github.io/sankansu/?utm_source=touka&amp;utm_medium=site&amp;utm_campaign=sankansu">三角関数</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','touka_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+function p(x){return x<0?'('+f(x)+')':f(x)}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function G(){return Number($('g').value)}
+/* 1 */
+function c1(){var K={v0:num($('v0').value),v:num($('v').value),a:num($('a').value),t:num($('t').value),x:num($('x').value)};
+ var ks=['v0','v','a','t','x'].filter(function(k){return isFinite(K[k])});var L=[];
+ if(ks.length!==3){box('r1',[]);$('s1').innerHTML='5つのうち、わかっている3つだけを入れて、残り2つを空にしてください（いま '+ks.length+' つ入っています）。';return}
+ var h={};ks.forEach(function(k){h[k]=1});var v0=K.v0,v=K.v,a=K.a,t=K.t,x=K.x,alt='';
+ function bad(m){box('r1',[]);$('s1').innerHTML=m}
+ if(h.v0&&h.a&&h.t){v=v0+a*t;x=v0*t+a*t*t/2;L.push('v＝v₀＋at＝'+f(v0)+'＋'+p(a)+'×'+f(t)+'＝'+f(v));L.push('x＝v₀t＋½at²＝'+f(v0)+'×'+f(t)+'＋½×'+p(a)+'×'+f(t)+'²＝'+f(x))}
+ else if(h.v0&&h.v&&h.t){if(t===0)return bad('t が0では計算できません。');a=(v-v0)/t;x=(v0+v)*t/2;L.push('a＝(v−v₀)÷t＝('+f(v)+'−'+p(v0)+')÷'+f(t)+'＝'+f(a));L.push('x＝(v₀＋v)t÷2＝('+f(v0)+'＋'+p(v)+')×'+f(t)+'÷2＝'+f(x))}
+ else if(h.v0&&h.v&&h.a){if(a===0)return bad('a が0（等速）だと t と x は決まりません。');t=(v-v0)/a;x=(v*v-v0*v0)/(2*a);L.push('t＝(v−v₀)÷a＝('+f(v)+'−'+p(v0)+')÷'+p(a)+'＝'+f(t));L.push('v²−v₀²＝2ax より x＝('+p(v)+'²−'+p(v0)+'²)÷(2×'+p(a)+')＝'+f(x));if(t<0)L.push('t がマイナスなので、この組み合わせにはなりません（向きの＋−を確かめてください）。')}
+ else if(h.v0&&h.v&&h.x){if(v0+v===0)return bad('v₀＋v が0なので t が決まりません。');t=2*x/(v0+v);a=x===0?NaN:(v*v-v0*v0)/(2*x);L.push('x＝(v₀＋v)t÷2 より t＝2x÷(v₀＋v)＝2×'+p(x)+'÷('+f(v0)+'＋'+p(v)+')＝'+f(t));L.push('v²−v₀²＝2ax より a＝('+p(v)+'²−'+p(v0)+'²)÷(2×'+p(x)+')＝'+f(a))}
+ else if(h.v0&&h.a&&h.x){var D=v0*v0+2*a*x;if(D<0)return bad('v²＝v₀²＋2ax＝'+f(D)+' がマイナスなので、その位置まで届きません。');
+  if(a===0){if(v0===0)return bad('v₀ も a も0なので動きません。');t=x/v0;v=v0;L.push('a＝0 なので等速：t＝x÷v₀＝'+f(t))}
+  else{var r=Math.sqrt(D),t1=(-v0+r)/a,t2=(-v0-r)/a,ts=[t1,t2].filter(function(q){return q>=-1e-12}).sort(function(m,n){return m-n});
+  L.push('½at²＋v₀t−x＝0 → '+f(a/2)+'t²＋'+p(v0)+'t−'+p(x)+'＝0');L.push('t＝(−v₀±√(v₀²＋2ax))÷a＝(−'+p(v0)+'±√'+f(D)+')÷'+p(a));
+  if(!ts.length)return bad('t が正になる答えがありません（その位置には行きません）。');t=ts[0];if(ts.length>1&&Math.abs(ts[1]-ts[0])>1e-9)alt='もう1つの答え t＝'+f(ts[1])+' s（そのとき v＝'+f(v0+a*ts[1])+' m/s）';v=v0+a*t;L.push('早いほう t＝'+f(t)+' s、v＝v₀＋at＝'+f(v)+'（v²＝'+f(D)+'）')}}
+ else if(h.v0&&h.t&&h.x){if(t===0)return bad('t が0では計算できません。');a=2*(x-v0*t)/(t*t);v=v0+a*t;L.push('x＝v₀t＋½at² より a＝2(x−v₀t)÷t²＝2×('+f(x)+'−'+p(v0)+'×'+f(t)+')÷'+f(t)+'²＝'+f(a));L.push('v＝v₀＋at＝'+f(v))}
+ else if(h.v&&h.a&&h.t){v0=v-a*t;x=v0*t+a*t*t/2;L.push('v₀＝v−at＝'+f(v)+'−'+p(a)+'×'+f(t)+'＝'+f(v0));L.push('x＝v₀t＋½at²＝'+f(x))}
+ else if(h.v&&h.a&&h.x){var E=v*v-2*a*x;if(E<0)return bad('v₀²＝v²−2ax がマイナスになるので、この組み合わせにはなりません。');v0=Math.sqrt(E);L.push('v₀²＝v²−2ax＝'+p(v)+'²−2×'+p(a)+'×'+p(x)+'＝'+f(E)+' → v₀＝'+f(v0)+'（＋の向きとしました。逆向きなら−'+f(v0)+'）');if(a===0)return bad('a が0だと t は決まりません。');t=(v-v0)/a;L.push('t＝(v−v₀)÷a＝'+f(t));if(t<0){v0=-v0;t=(v-v0)/a;L.push('t がマイナスになるので v₀＝'+f(v0)+' として t＝'+f(t))}}
+ else if(h.v&&h.t&&h.x){if(t===0)return bad('t が0では計算できません。');v0=2*x/t-v;a=(v-v0)/t;L.push('x＝(v₀＋v)t÷2 より v₀＝2x÷t−v＝'+f(v0));L.push('a＝(v−v₀)÷t＝'+f(a))}
+ else if(h.a&&h.t&&h.x){if(t===0)return bad('t が0では計算できません。');v0=(x-a*t*t/2)/t;v=v0+a*t;L.push('x＝v₀t＋½at² より v₀＝(x−½at²)÷t＝'+f(v0));L.push('v＝v₀＋at＝'+f(v))}
+ if(alt)L.push(alt);
+ box('r1',[['v₀ はじめの速度',f(v0)+' m/s'],['v 速度',f(v)+' m/s'],['a 加速度',f(a)+' m/s²'],['t 時間',f(t)+' s'],['x 変位',f(x)+' m']]);$('s1').innerHTML=L.join('<br>')}
+/* 2 */
+function c2(){var v0=num($('b0').value),h0=num($('bh').value)||0,g=G(),L=[];
+ if(!isFinite(v0)){box('r2',[]);$('s2').innerHTML='はじめの速さを入れてください。';return}
+ if(h0<0){box('r2',[]);$('s2').innerHTML='高さは0以上で入れてください。';return}
+ var R=[];
+ if(v0>0){var tt=v0/g,H=v0*v0/(2*g);R.push(['最高点までの時間',f(tt)+' s'],['投げた所からの高さ',f(H)+' m'],['地面からの最高点',f(H+h0)+' m']);L.push('最高点で v＝0：t＝v₀÷g＝'+f(v0)+'÷'+g+'＝'+f(tt)+' s、H＝v₀²÷(2g)＝'+f(v0)+'²÷(2×'+g+')＝'+f(H)+' m')}
+ if(h0===0&&v0<=0){box('r2',[]);$('s2').innerHTML='地面から投げ上げるときは v₀ を＋で入れてください。';return}
+ var D=v0*v0+2*g*h0,T=(v0+Math.sqrt(D))/g,vg=Math.sqrt(D);
+ L.push('地面（y＝−h₀）に着く時：'+(h0?'−'+f(h0):'0')+'＝'+f(v0)+'t−½×'+g+'t² → t＝(v₀＋√(v₀²＋2gh₀))÷g＝('+p(v0)+'＋√'+f(D)+')÷'+g+'＝'+f(T)+' s');
+ L.push('着く速さ＝√(v₀²＋2gh₀)＝'+f(vg)+' m/s（下向き）');
+ if(h0===0&&v0>0)L.push('地面から投げたので、上がる時間と落ちる時間は同じ（2v₀/g）です。');
+ R.push(['地面に着くまで',f(T)+' s'],['着く速さ',f(vg)+' m/s']);box('r2',R);$('s2').innerHTML=L.join('<br>')}
+/* 3 */
+function c3(){var v0=num($('hv').value),h=num($('hh').value),g=G();
+ if(!(v0>=0)||!(h>0)){box('r3',[]);$('s3').innerHTML='速さは0以上、高さは0より大きく入れてください。';return}
+ var t=Math.sqrt(2*h/g),X=v0*t,vy=g*t,V=Math.hypot(v0,vy),ang=Math.atan2(vy,v0)*180/Math.PI;
+ box('r3',[['落ちるまでの時間',f(t)+' s'],['水平に進む距離',f(X)+' m'],['着く速さ',f(V)+' m/s'],['水平からの角度',f(ang)+'°（下向き）']]);
+ $('s3').innerHTML=['たて：h＝½gt² → t＝√(2h÷g)＝√(2×'+f(h)+'÷'+g+')＝'+f(t)+' s','横：x＝v₀t＝'+f(v0)+'×'+f(t)+'＝'+f(X)+' m','着く時の速度：横 '+f(v0)+'、たて gt＝'+f(vy)+' → √('+f(v0)+'²＋'+f(vy)+'²)＝'+f(V)+' m/s','角度：tanφ＝'+f(vy)+'÷'+f(v0)+' → φ＝'+f(ang)+'°'].join('<br>')}
+/* 4 */
+function c4(){var v0=num($('ov').value),th=num($('oa').value),h0=num($('oh').value)||0,g=G();
+ if(!(v0>0)||!isFinite(th)||th<=-90||th>=90||h0<0){box('r4',[]);$('s4').innerHTML='速さは0より大きく、角度は −90〜90°、高さは0以上で入れてください。';return}
+ if(h0===0&&th<=0){box('r4',[]);$('s4').innerHTML='地面から投げるときは角度を0より大きくしてください。';return}
+ var r=th*Math.PI/180,vx=v0*Math.cos(r),vy=v0*Math.sin(r),L=[],R=[];
+ L.push('横 v₀cosθ＝'+f(v0)+'×cos'+f(th)+'°＝'+f(vx)+' m/s、たて v₀sinθ＝'+f(vy)+' m/s');
+ if(vy>0){var tt=vy/g,H=vy*vy/(2*g);R.push(['最高点までの時間',f(tt)+' s'],['最高点の高さ（地面から）',f(H+h0)+' m']);L.push('最高点：t＝v₀sinθ÷g＝'+f(tt)+' s、高さ＝(v₀sinθ)²÷(2g)＝'+f(H)+' m'+(h0?'（＋h₀で '+f(H+h0)+' m）':''))}
+ var D=vy*vy+2*g*h0,T=(vy+Math.sqrt(D))/g,X=vx*T,vye=Math.sqrt(D),V=Math.hypot(vx,vye),ang=Math.atan2(vye,vx)*180/Math.PI;
+ L.push('着く時：0＝h₀＋v₀sinθ·t−½gt² → t＝(v₀sinθ＋√((v₀sinθ)²＋2gh₀))÷g＝'+f(T)+' s');
+ L.push('距離＝v₀cosθ×t＝'+f(vx)+'×'+f(T)+'＝'+f(X)+' m'+(h0===0?'（＝v₀² sin2θ÷g）':''));
+ L.push('着く速さ＝√('+f(vx)+'²＋'+f(vye)+'²)＝'+f(V)+' m/s、水平から下向き '+f(ang)+'°');
+ R.push(['着くまでの時間',f(T)+' s'],['水平に飛ぶ距離',f(X)+' m'],['着く速さ',f(V)+' m/s'],['着く角度',f(ang)+'°（下向き）']);
+ box('r4',R);$('s4').innerHTML=L.join('<br>')}
+var IDS=['v0','v','a','t','x','b0','bh','hv','hh','ov','oa','oh','g'];
+function all(){c1();c2();c3();c4()}
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
