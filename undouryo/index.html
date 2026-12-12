@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>運動量と衝突の計算｜p＝mv・力積・反発係数・はね返り・合体・分裂（途中式つき）</title>
+<meta name="description" content="運動量 p＝mv と力積 FΔt＝mv−mv₀、一直線上の2物体の衝突（運動量保存と反発係数 e から衝突後の速度、失われた運動エネルギー、完全弾性・合体も）、分裂、床へのはね返り（e から高さ・n回目・e を逆算）を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/undouryo/">
+<meta property="og:title" content="運動量と衝突の計算（力積・反発係数・合体・分裂・はね返り、途中式つき）">
+<meta property="og:description" content="運動量保存と反発係数から衝突後の速度を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/undouryo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"運動量と衝突の計算","url":"https://mirai-type-lab.github.io/undouryo/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"衝突後の速度の求め方は？","acceptedAnswer":{"@type":"Answer","text":"運動量保存 m₁v₁＋m₂v₂＝m₁v₁'＋m₂v₂' と、反発係数の式 e＝−(v₁'−v₂')/(v₁−v₂) の2つを連立して v₁' と v₂' を求めます。"}},{"@type":"Question","name":"反発係数 e の意味は？","acceptedAnswer":{"@type":"Answer","text":"離れる速さ÷近づく速さです。e＝1 は完全弾性衝突（運動エネルギーが減らない）、0＜e＜1 は非弾性衝突、e＝0 は完全非弾性衝突（くっついて一体になる）です。"}},{"@type":"Question","name":"床ではね返る高さは？","acceptedAnswer":{"@type":"Answer","text":"高さ h から落とすと、はね返った後の高さは e²h、n 回目のあとは e²ⁿh になります。はね返り高さ h' がわかれば e＝√(h'/h) です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>運動量と衝突の計算</h1>
+<p class="sub">p＝mv・力積・反発係数・合体・分裂・はね返りを途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。一直線上の運動で、右向き（はじめに動く向き）を＋、逆向きはマイナスで入れます。</p>
+
+<h2>1. 運動量と力積</h2>
+<div class="card">
+<div class="g">
+<span>質量 m <small>kg（g は ÷1000）</small></span><input id="m" inputmode="decimal" value="0.15">
+<span>はじめの速度 v₀ <small>m/s</small></span><input id="pv0" inputmode="decimal" value="40">
+<span>あとの速度 v <small>m/s（はね返りはマイナス）</small></span><input id="pv" inputmode="decimal" value="-30">
+<span>力がはたらいた時間 Δt <small>s（なければ空）</small></span><input id="dt" inputmode="decimal" value="0.010">
+</div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 2つの物体の衝突（運動量保存＋反発係数）</h2>
+<div class="card">
+<div class="g">
+<span>物体A の質量 m₁ <small>kg</small></span><input id="m1" inputmode="decimal" value="2.0">
+<span>A の衝突前の速度 v₁ <small>m/s</small></span><input id="v1" inputmode="decimal" value="3.0">
+<span>物体B の質量 m₂ <small>kg</small></span><input id="m2" inputmode="decimal" value="1.0">
+<span>B の衝突前の速度 v₂ <small>m/s（止まっていれば0）</small></span><input id="v2" inputmode="decimal" value="0">
+<span>反発係数 e <small>0〜1（1 弾性・0 合体）</small></span><input id="e" inputmode="decimal" value="0.5">
+</div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 分裂（いっしょに動いていた物体が2つに分かれる）</h2>
+<div class="card">
+<div class="g">
+<span>分裂前の全体の速度 V <small>m/s（静止なら0）</small></span><input id="sv" inputmode="decimal" value="0">
+<span>かけら1 の質量 m₁ <small>kg</small></span><input id="sm1" inputmode="decimal" value="50">
+<span>かけら1 の分裂後の速度 v₁ <small>m/s</small></span><input id="sv1" inputmode="decimal" value="-0.6">
+<span>かけら2 の質量 m₂ <small>kg</small></span><input id="sm2" inputmode="decimal" value="10">
+</div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 床へのはね返り</h2>
+<div class="card">
+<div class="g">
+<span>落とす高さ h <small>m</small></span><input id="fh" inputmode="decimal" value="2.5">
+<span>反発係数 e <small>はね返り高さで求めるなら空</small></span><input id="fe" inputmode="decimal" value="0.8">
+<span>はね返った高さ h' <small>m（e を求める時だけ）</small></span><input id="fh2" inputmode="decimal" value="">
+<span>何回目まで <small>回</small></span><input id="fn" inputmode="numeric" value="3">
+<span>重力加速度 g</span><select id="g"><option value="9.8">9.8 m/s²</option><option value="9.81">9.81 m/s²</option><option value="10">10 m/s²</option></select>
+</div>
+<div class="res" id="r4"></div>
+<div class="steps" id="s4"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>運動量と運動エネルギーのちがいは？</dt><dd>運動量 p＝mv は向きのある量（ベクトル）で、外から力を受けなければ衝突の前後で合計が変わりません。運動エネルギー ½mv² は向きのない量で、e＜1 の衝突では熱や音になって減ります。</dd>
+<dt>力積とは？</dt><dd>力×時間（FΔt）で、運動量の変化 mv−mv₀ と等しくなります。ボールをバットで打つ問題では、運動量の変化を時間で割ると平均の力が出ます。</dd>
+<dt>反発係数の式の符号がわからない</dt><dd>e＝−(v₁'−v₂')÷(v₁−v₂)。「近づく速さ」に対する「離れる速さ」の比なので、マイナスをつけて正の値にします。このページは速度を＋−つきで入れれば自動で計算します。</dd>
+<dt>同じ質量で e＝1 だとどうなる？</dt><dd>止まっている相手に当たると、ぶつかった方が止まり、相手が同じ速さで動き出します（速度の交換）。ビリヤードやニュートンのゆりかごの動きです。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。摩擦や空気の抵抗は考えない、教科書の問題と同じ前提です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/touka/?utm_source=undouryo&amp;utm_medium=site&amp;utm_campaign=touka">等加速度運動・放物運動</a><a href="https://mirai-type-lab.github.io/furiko/?utm_source=undouryo&amp;utm_medium=site&amp;utm_campaign=furiko">振り子の周期と落下</a><a href="https://mirai-type-lab.github.io/hayasa/?utm_source=undouryo&amp;utm_medium=site&amp;utm_campaign=hayasa">速さ・時間・距離</a><a href="https://mirai-type-lab.github.io/bekutoru/?utm_source=undouryo&amp;utm_medium=site&amp;utm_campaign=bekutoru">ベクトル</a><a href="https://mirai-type-lab.github.io/ohm/?utm_source=undouryo&amp;utm_medium=site&amp;utm_campaign=ohm">オームの法則</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','undouryo_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+function p(x){return x<0?'('+f(x)+')':f(x)}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function G(){return Number($('g').value)}
+/* 1 */
+function c1(){var m=num($('m').value),v0=num($('pv0').value),v=num($('pv').value),dt=num($('dt').value),L=[];
+ if(!(m>0)||!isFinite(v0)||!isFinite(v)){box('r1',[]);$('s1').innerHTML='質量（0より大きく）と2つの速度を入れてください。';return}
+ var p0=m*v0,p1=m*v,dp=p1-p0,K0=m*v0*v0/2,K1=m*v*v/2,R=[['はじめの運動量 mv₀',f(p0)+' kg·m/s'],['あとの運動量 mv',f(p1)+' kg·m/s'],['力積 ＝ 運動量の変化',f(dp)+' N·s'],['運動エネルギーの変化',f(K1-K0)+' J']];
+ L.push('mv₀＝'+f(m)+'×'+p(v0)+'＝'+f(p0)+'、mv＝'+f(m)+'×'+p(v)+'＝'+f(p1));
+ L.push('力積 FΔt＝mv−mv₀＝'+p(p1)+'−'+p(p0)+'＝'+f(dp)+' N·s'+(dp<0?'（−の向き）':''));
+ if(dt>0){var F=dp/dt;R.push(['平均の力 F',f(F)+' N']);L.push('平均の力 F＝力積÷Δt＝'+p(dp)+'÷'+f(dt)+'＝'+f(F)+' N')}
+ L.push('運動エネルギー ½mv₀²＝'+f(K0)+' J → ½mv²＝'+f(K1)+' J');
+ box('r1',R);$('s1').innerHTML=L.join('<br>')}
+/* 2 */
+function c2(){var m1=num($('m1').value),v1=num($('v1').value),m2=num($('m2').value),v2=num($('v2').value),e=num($('e').value),L=[];
+ if(!(m1>0)||!(m2>0)||!isFinite(v1)||!isFinite(v2)||!(e>=0&&e<=1)){box('r2',[]);$('s2').innerHTML='質量は0より大きく、速度を入れ、e は0〜1で入れてください。';return}
+ if(v1-v2<=0){box('r2',[]);$('s2').innerHTML='v₁＞v₂ でないと A は B に追いつかず、ぶつかりません（A を左側、右向きを＋にしてください）。';return}
+ var P=m1*v1+m2*v2,M=m1+m2,a=(P-m2*e*(v1-v2))/M,b=(P+m1*e*(v1-v2))/M,K0=(m1*v1*v1+m2*v2*v2)/2,K1=(m1*a*a+m2*b*b)/2;
+ L.push('運動量保存：'+f(m1)+'×'+p(v1)+'＋'+f(m2)+'×'+p(v2)+'＝'+f(m1)+'v₁\'＋'+f(m2)+'v₂\' → 合計 '+f(P));
+ L.push('反発係数：v₂\'−v₁\'＝e(v₁−v₂)＝'+f(e)+'×('+f(v1)+'−'+p(v2)+')＝'+f(e*(v1-v2)));
+ L.push('連立して v₁\'＝(合計−m₂e(v₁−v₂))÷(m₁＋m₂)＝('+f(P)+'−'+f(m2*e*(v1-v2))+')÷'+f(M)+'＝'+f(a)+' m/s');
+ L.push('v₂\'＝v₁\'＋e(v₁−v₂)＝'+f(b)+' m/s');
+ L.push('運動エネルギー：前 '+f(K0)+' J → 後 '+f(K1)+' J（失われた '+f(K0-K1)+' J）');
+ if(e===1)L.push('e＝1 の完全弾性衝突なので運動エネルギーは減りません。');
+ if(e===0)L.push('e＝0 なので2つはくっついて同じ速度 '+f(a)+' m/s で動きます（合体）。');
+ if(a<0)L.push('v₁\' がマイナスなので、A ははね返って逆向きに動きます。');
+ box('r2',[['A の衝突後 v₁\'',f(a)+' m/s'],['B の衝突後 v₂\'',f(b)+' m/s'],['失われた運動エネルギー',f(K0-K1)+' J'],['運動量の合計（前後同じ）',f(P)+' kg·m/s']]);$('s2').innerHTML=L.join('<br>')}
+/* 3 */
+function c3(){var V=num($('sv').value),m1=num($('sm1').value),v1=num($('sv1').value),m2=num($('sm2').value),L=[];
+ if(!isFinite(V)||!(m1>0)||!(m2>0)||!isFinite(v1)){box('r3',[]);$('s3').innerHTML='4つとも入れてください（質量は0より大きく）。';return}
+ var M=m1+m2,v2=(M*V-m1*v1)/m2,K0=M*V*V/2,K1=(m1*v1*v1+m2*v2*v2)/2;
+ L.push('運動量保存：(m₁＋m₂)V＝m₁v₁＋m₂v₂ → '+f(M)+'×'+p(V)+'＝'+f(m1)+'×'+p(v1)+'＋'+f(m2)+'v₂');
+ L.push('v₂＝((m₁＋m₂)V−m₁v₁)÷m₂＝('+f(M*V)+'−'+p(m1*v1)+')÷'+f(m2)+'＝'+f(v2)+' m/s');
+ L.push('運動エネルギー：前 '+f(K0)+' J → 後 '+f(K1)+' J（増えた分 '+f(K1-K0)+' J は、ばね・火薬・人の力などがした仕事）');
+ box('r3',[['かけら2 の速度 v₂',f(v2)+' m/s'],['増えた運動エネルギー',f(K1-K0)+' J']]);$('s3').innerHTML=L.join('<br>')}
+/* 4 */
+function c4(){var h=num($('fh').value),e=num($('fe').value),h2=num($('fh2').value),n=Math.floor(num($('fn').value)),g=Number($('g').value),L=[];
+ if(!(h>0)){box('r4',[]);$('s4').innerHTML='高さを0より大きく入れてください。';return}
+ if(!isFinite(e)){if(!(h2>=0)||h2>h){box('r4',[]);$('s4').innerHTML='e か、はね返った高さ h\'（h 以下）を入れてください。';return}e=Math.sqrt(h2/h);L.push('e＝√(h\'÷h)＝√('+f(h2)+'÷'+f(h)+')＝'+f(e))}
+ if(!(e>=0&&e<=1)){box('r4',[]);$('s4').innerHTML='e は0〜1で入れてください。';return}
+ if(!(n>=1))n=1;if(n>50)n=50;
+ var u=Math.sqrt(2*g*h),R=[['反発係数 e',f(e)],['床に当たる速さ',f(u)+' m/s'],['はね返る速さ',f(e*u)+' m/s'],[n+'回目のあとの高さ',f(h*Math.pow(e,2*n))+' m']];
+ L.push('当たる速さ √(2gh)＝√(2×'+g+'×'+f(h)+')＝'+f(u)+' m/s、はね返る速さ e×'+f(u)+'＝'+f(e*u)+' m/s');
+ L.push('高さは速さの2乗に比例するので、1回ごとに e²＝'+f(e*e)+' 倍');
+ var row=[];for(var i=1;i<=Math.min(n,10);i++)row.push(i+'回目 '+f(h*Math.pow(e,2*i))+' m');L.push(row.join('、'));
+ if(e<1&&e>0){var tot=h*(1+e*e)/(1-e*e),T=Math.sqrt(2*h/g)*(1+e)/(1-e);R.push(['止まるまでの全移動距離',f(tot)+' m'],['止まるまでの時間',f(T)+' s']);L.push('止まるまで：距離 h(1＋e²)÷(1−e²)＝'+f(tot)+' m、時間 √(2h/g)×(1＋e)÷(1−e)＝'+f(T)+' s（無限に続く等比級数の和）')}
+ box('r4',R);$('s4').innerHTML=L.join('<br>')}
+var IDS=['m','pv0','pv','dt','m1','v1','m2','v2','e','sv','sm1','sv1','sm2','fh','fe','fh2','fn','g'];
+function all(){c1();c2();c3();c4()}
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
