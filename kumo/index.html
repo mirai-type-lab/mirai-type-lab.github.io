@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雲のできる高さとフェーン現象の計算｜露点・湿度から雲の高さ、山をこえた後の気温と湿度（途中式つき）</title>
+<meta name="description" content="地上の気温と露点（または湿度）から雲ができ始める高さ、山を上り下りする空気の気温（雲なし100mで1℃・雲の中100mで0.5℃）からフェーン現象で風下のふもとの気温と湿度を途中式つきで計算。中学理科・高校地学の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kumo/">
+<meta property="og:title" content="雲のできる高さとフェーン現象の計算（途中式つき）">
+<meta property="og:description" content="露点・湿度から雲ができ始める高さ、山をこえた風下の気温と湿度を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kumo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"雲のできる高さとフェーン現象の計算","url":"https://mirai-type-lab.github.io/kumo/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"雲ができ始める高さはどう求める？","acceptedAnswer":{"@type":"Answer","text":"雲ができていない空気は100m上がるごとに約1℃下がります。気温が露点まで下がった高さで雲ができ始めるので、高さ＝(地上の気温−露点)×100m です。20℃・露点15℃なら500mです。"}},{"@type":"Question","name":"フェーン現象で風下の気温はどう求める？","acceptedAnswer":{"@type":"Answer","text":"風上では雲ができるまで100mで1℃、雲の中では100mで約0.5℃下がり、山頂から風下へ下りるときは雲がないので100mで1℃上がります。上りで下がり方が小さい分、風下のふもとは風上より高い気温になります。"}},{"@type":"Question","name":"山をこえた後の湿度は？","acceptedAnswer":{"@type":"Answer","text":"山頂では空気が飽和しているので、ふくむ水蒸気量は山頂の気温の飽和水蒸気量です。下りても水蒸気量は変わらないので、湿度＝山頂の気温の飽和水蒸気量÷風下の気温の飽和水蒸気量×100 です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>雲のできる高さとフェーン現象の計算</h1>
+<p class="sub">露点・湿度から雲の高さ、山をこえた風下の気温と湿度を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。</p>
+
+<h2>1. 雲ができ始める高さ</h2>
+<div class="card">
+<div class="g">
+<span>地上の気温（℃）</span><input id="a0" inputmode="decimal" value="20">
+<span>わかっているのは</span><select id="am"><option value="d">露点</option><option value="h">湿度</option></select>
+<span id="alb">露点（℃）</span><input id="a1" inputmode="decimal" value="15">
+<span>雲がないとき100mで下がる温度（℃） <small>中学はふつう1</small></span><input id="ar" inputmode="decimal" value="1">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. フェーン現象：山をこえた風下の気温と湿度</h2>
+<div class="card">
+<div class="g">
+<span>風上のふもとの気温（℃）</span><input id="b0" inputmode="decimal" value="20">
+<span>風上のふもとの露点（℃）</span><input id="bd" inputmode="decimal" value="15">
+<span>風上のふもとの標高（m）</span><input id="bh0" inputmode="decimal" value="0">
+<span>山頂の標高（m）</span><input id="bt" inputmode="decimal" value="2000">
+<span>風下のふもとの標高（m）</span><input id="bh2" inputmode="decimal" value="0">
+<span>雲がないとき100mで変わる温度（℃）</span><input id="br" inputmode="decimal" value="1">
+<span>雲の中で100mで下がる温度（℃） <small>中学はふつう0.5</small></span><input id="bw" inputmode="decimal" value="0.5">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 飽和水蒸気量と湿度</h2>
+<div class="card">
+<div class="g">
+<span>気温（℃）</span><input id="c0" inputmode="decimal" value="25">
+<span>空気1m³にふくまれる水蒸気量（g） <small>空なら飽和水蒸気量だけ出す</small></span><input id="c1" inputmode="decimal" value="11.5">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>なぜ上がると気温が下がるの？</dt><dd>上空ほど気圧が低いので、上がった空気はふくらみ（膨張し）、そのぶん温度が下がります。雲ができていない空気では100m上がるごとに約1℃下がります。</dd>
+<dt>雲ができ始める高さの求め方は？</dt><dd>気温が露点まで下がると、水蒸気が水てきになって雲ができ始めます。20℃・露点15℃なら、5℃下がるのに 5×100＝500m 上がればよいので500mです。湿度しかわからないときは、気温の飽和水蒸気量×湿度÷100 で水蒸気量を出し、その量が飽和水蒸気量になる温度（露点）を求めます。</dd>
+<dt>雲の中では下がり方が小さいのはなぜ？</dt><dd>水蒸気が水てきに変わるときに熱（潜熱）を出すので、そのぶん温度が下がりにくくなります。中学では100mで約0.5℃として計算することが多いです。</dd>
+<dt>フェーン現象の例は？</dt><dd>20℃・露点15℃の空気が標高2000mの山をこえると、500mで15℃、そこから山頂まで1500m上がって 15−7.5＝7.5℃。下りは雲がないので2000mで20℃上がり、風下のふもとは27.5℃になります。山頂の飽和水蒸気量は約8.0g、27.5℃では約26.5gなので湿度は約30％の乾いた風になります。</dd>
+<dt>飽和水蒸気量の数は教科書の表とちがう？</dt><dd>このページは式（テテンスの式）で計算しているので、教科書の表と小数第1位がずれることがあります。表が問題文にあるときは、その数を3に入れて計算してください。</dd>
+<dt>露点も上がると下がるって本当？</dt><dd>高校の地学などでは、上がる空気の露点も100mで約0.2℃下がるとして、雲ができる高さを約125×(気温−露点)m とすることがあります。1の結果にあわせて出しています。中学の問題では100mあたり1℃だけで計算します。</dd>
+</dl>
+<p class="note">理科の問題の答え合わせ用の計算です。実際の天気や山の気温の予想には、気象庁の発表を使ってください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/shitsudo/?utm_source=kumo&amp;utm_medium=site&amp;utm_campaign=shitsudo">湿度・露点の計算</a><a href="https://mirai-type-lab.github.io/hyoko/?utm_source=kumo&amp;utm_medium=site&amp;utm_campaign=hyoko">標高と気圧の計算</a><a href="https://mirai-type-lab.github.io/shinkei/?utm_source=kumo&amp;utm_medium=site&amp;utm_campaign=shinkei">神経の伝導速度の計算</a><a href="https://mirai-type-lab.github.io/jishin/?utm_source=kumo&amp;utm_medium=site&amp;utm_campaign=jishin">地震の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=kumo&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kumo_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、]/g,function(c){if(c==='，'||c==='、')return ',';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';return String(+x.toPrecision(4))}
+function r1(x){return (Math.round(x*10)/10).toFixed(1)}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function sat(t){var e=6.1078*Math.pow(10,7.5*t/(t+237.3));return 217*e/(t+273.15)}
+function dew(a){var lo=-60,hi=60;for(var i=0;i<80;i++){var m=(lo+hi)/2;if(sat(m)<a)lo=m;else hi=m}return (lo+hi)/2}
+function c1(){var t=num($('a0').value),m=$('am').value,x=num($('a1').value),r=num($('ar').value),L=[],O=[],td;
+ $('alb').textContent=m==='d'?'露点（℃）':'湿度（％）';
+ if(!isFinite(t)||!isFinite(x)||!(r>0)){err('o1','s1','気温と露点（または湿度）を入れてください。');return}
+ if(m==='h'){if(!(x>0&&x<=100)){err('o1','s1','湿度は0より大きく100以下で入れてください。');return}
+  var s=sat(t),a=s*x/100;td=dew(a);
+  L.push(f(t)+'℃の飽和水蒸気量＝約'+r1(s)+'g/m³');
+  L.push('水蒸気量＝'+r1(s)+'×'+f(x)+'÷100＝約'+r1(a)+'g/m³');
+  L.push('この量が飽和水蒸気量になる温度（露点）＝約'+r1(td)+'℃');
+ }else td=x;
+ if(td>t){err('o1','s1','露点は気温以下のはずです（湿度100％で露点＝気温）。');return}
+ var h=(t-td)/r*100;
+ L.push('雲ができ始める高さ＝('+f(t)+'−'+r1(td)+')÷'+f(r)+'×100＝'+f(h)+'m');
+ var h2=(t-td)/(r-0.2)*100;
+ O.push(['雲ができ始める高さ',f(h)+' m',1]);O.push(['露点',r1(td)+' ℃']);
+ if(r>0.2){O.push(['露点も下がる計算（高校）','約'+f(h2)+' m']);L.push('（露点も100mで0.2℃下がるとすると '+r1(t-td)+'÷'+f(r-0.2)+'×100＝約'+f(h2)+'m）')}
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var t0=num($('b0').value),td=num($('bd').value),h0=num($('bh0').value),H=num($('bt').value),h2=num($('bh2').value),r=num($('br').value),w=num($('bw').value),L=[],O=[];
+ if(!isFinite(t0)||!isFinite(td)||!isFinite(h0)||!isFinite(H)||!isFinite(h2)||!(r>0)||!(w>=0)){err('o2','s2','気温・露点・標高3つ・下がる温度を入れてください。');return}
+ if(td>t0){err('o2','s2','露点は気温以下のはずです。');return}
+ if(!(H>h0&&H>h2)){err('o2','s2','山頂の標高はふもとより高くしてください。');return}
+ var base=h0+(t0-td)/r*100,tt,vap;
+ L.push('雲ができ始める標高＝'+f(h0)+'＋('+f(t0)+'−'+f(td)+')÷'+f(r)+'×100＝'+f(base)+'m');
+ if(base<H){
+  L.push('そこまでの気温は露点と同じ '+f(td)+'℃');
+  tt=td-w*(H-base)/100;
+  L.push('雲の中：山頂の気温＝'+f(td)+'−'+f(w)+'×('+f(H)+'−'+f(base)+')÷100＝'+f(tt)+'℃');
+  vap=sat(tt);L.push('山頂では飽和しているので水蒸気量＝'+f(tt)+'℃の飽和水蒸気量＝約'+r1(vap)+'g/m³（ここまでに水てき・雨になった分は失われる）');
+ }else{
+  tt=t0-r*(H-h0)/100;
+  L.push('山頂まで雲はできない：山頂の気温＝'+f(t0)+'−'+f(r)+'×('+f(H)+'−'+f(h0)+')÷100＝'+f(tt)+'℃');
+  vap=sat(td);L.push('水蒸気量は変わらず、露点'+f(td)+'℃の飽和水蒸気量＝約'+r1(vap)+'g/m³');
+ }
+ var t2=tt+r*(H-h2)/100;
+ L.push('下りは雲がない：風下のふもとの気温＝'+f(tt)+'＋'+f(r)+'×('+f(H)+'−'+f(h2)+')÷100＝'+f(t2)+'℃');
+ var s2=sat(t2),hu=vap/s2*100;
+ L.push('風下の湿度＝'+r1(vap)+'÷'+r1(s2)+'×100＝約'+Math.round(hu)+'％');
+ O.push(['風下のふもとの気温',f(t2)+' ℃',1]);O.push(['山頂の気温',f(tt)+' ℃']);O.push(['雲ができ始める標高',base<H?f(base)+' m':'できない']);O.push(['風下の湿度','約'+Math.round(hu)+' ％']);
+ if(h0===h2)O.push(['風上より',(t2-t0>=0?'＋':'')+f(t2-t0)+' ℃']);
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+function c3(){var t=num($('c0').value),a=num($('c1').value),L=[],O=[];
+ if(!isFinite(t)){err('o3','s3','気温を入れてください。');return}
+ var s=sat(t);L.push(f(t)+'℃の飽和水蒸気量＝約'+r1(s)+'g/m³');O.push(['飽和水蒸気量','約'+r1(s)+' g/m³',1]);
+ if(a>0){var hu=a/s*100,td=dew(a);L.push('湿度＝'+f(a)+'÷'+r1(s)+'×100＝約'+r1(hu)+'％');L.push('露点（'+f(a)+'gが飽和する温度）＝約'+r1(td)+'℃');
+  O.push(['湿度','約'+r1(hu)+' ％']);O.push(['露点','約'+r1(td)+' ℃']);
+  if(a>s)L.push('（飽和水蒸気量より多いので、その差 約'+r1(a-s)+'g が水てきになります）')}
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+var IDS=['a0','am','a1','ar','b0','bd','bh0','bt','bh2','br','bw','c0','c1'];
+function all(){c1();c2();c3()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
