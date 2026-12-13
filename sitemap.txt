@@ -332,3 +332,4 @@ https://mirai-type-lab.github.io/dna/
 https://mirai-type-lab.github.io/kougousei/
 https://mirai-type-lab.github.io/jinzo/
 https://mirai-type-lab.github.io/kotaisu/
+https://mirai-type-lab.github.io/shinkei/

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神経の伝導速度と反応時間の計算｜2か所の刺激・ものさし落とし・手をつなぐ実験（途中式つき）</title>
+<meta name="description" content="神経の2か所を刺激したときの距離と時間の差から伝導速度、神経の末端から筋肉が縮むまでの時間、ものさしを落としてつかむ実験の落ちた距離から反応時間、手をつないで伝える実験の1人あたりの時間を途中式つきで計算。中学理科・高校生物の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shinkei/">
+<meta property="og:title" content="神経の伝導速度と反応時間の計算（途中式つき）">
+<meta property="og:description" content="2か所の刺激から伝導速度、ものさし落としから反応時間、手をつなぐ実験から1人あたりの時間を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shinkei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"神経の伝導速度と反応時間の計算","url":"https://mirai-type-lab.github.io/shinkei/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"神経の伝導速度はどう求める？","acceptedAnswer":{"@type":"Answer","text":"筋肉から遠い点と近い点を刺激し、筋肉が縮むまでの時間の差で、2点の距離の差をわります。伝導速度＝(遠い点の距離−近い点の距離)÷(遠い点の時間−近い点の時間)。mm÷ミリ秒はそのまま m/秒 です。"}},{"@type":"Question","name":"神経の末端から筋肉が縮むまでの時間は？","acceptedAnswer":{"@type":"Answer","text":"近い点を刺激してから縮むまでの時間から、近い点から末端まで興奮が伝わる時間（距離÷伝導速度）を引きます。シナプスでの伝達と筋肉の反応にかかる時間です。"}},{"@type":"Question","name":"ものさし落としの反応時間は？","acceptedAnswer":{"@type":"Answer","text":"落ちた距離を h メートルとすると、反応時間 t＝√(2h÷9.8) 秒です。15cm 落ちたら約0.17秒です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>神経の伝導速度と反応時間の計算</h1>
+<p class="sub">2か所の刺激・ものさし落とし・手をつなぐ実験を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。</p>
+
+<h2>1. 伝導速度：神経の2か所を刺激する</h2>
+<div class="card">
+<div class="g">
+<span>遠い点から筋肉の端までの距離 <small>単位は下で選ぶ</small></span><input id="d1" inputmode="decimal" value="80">
+<span>遠い点を刺激して縮むまでの時間（ミリ秒）</span><input id="t1" inputmode="decimal" value="7">
+<span>近い点から筋肉の端までの距離</span><input id="d2" inputmode="decimal" value="20">
+<span>近い点を刺激して縮むまでの時間（ミリ秒）</span><input id="t2" inputmode="decimal" value="4">
+<span>距離の単位</span><select id="du"><option value="1">mm</option><option value="10">cm</option><option value="1000">m</option></select>
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 反応時間：ものさしを落としてつかむ</h2>
+<div class="card">
+<div class="g">
+<span>落ちた距離（cm） <small>何回かならカンマか空白で区切る</small></span><input id="hv" value="15, 18, 16">
+<span>重力加速度 g（m/s²）</span><input id="gg" inputmode="decimal" value="9.8">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 手をつないで伝える実験：1人あたりの時間</h2>
+<div class="card">
+<div class="g">
+<span>伝わるのにかかった時間（秒） <small>何回かならカンマか空白で区切る</small></span><input id="nv" value="2.8, 2.6, 2.7">
+<span>人数 <small>最初にストップウォッチを押す人も、にぎられて伝える人なら数える</small></span><input id="nn" inputmode="decimal" value="10">
+<span>1人の中で信号が伝わる道のり（m） <small>例：手から脳を通って手まで。空でも可</small></span><input id="nl" inputmode="decimal" value="1.5">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>なぜ2か所を刺激するの？</dt><dd>刺激してから筋肉が縮むまでの時間には、神経を伝わる時間のほかに、神経の末端から筋肉へ伝わる時間（シナプスでの伝達）と筋肉が縮み始めるまでの時間が入っています。2か所で測って差をとると、その分が消えて「神経を伝わった分」だけが残ります。80mm で7ミリ秒、20mm で4ミリ秒なら、60mm を3ミリ秒で伝わったので 20m/秒 です。</dd>
+<dt>末端から筋肉が縮むまでの時間は？</dt><dd>近い点から筋肉の端まで 20mm を 20m/秒（＝20mm/ミリ秒）で伝わるのに1ミリ秒かかるので、4−1＝3ミリ秒 が神経の末端から筋肉が縮むまでの時間です。</dd>
+<dt>mm÷ミリ秒 の単位は？</dt><dd>1mm÷1ミリ秒＝0.001m÷0.001秒＝1m/秒 なので、mm/ミリ秒 の数はそのまま m/秒 になります。cm で測ったときは10倍してください（このページは単位を選ぶと自動で直します）。</dd>
+<dt>ものさし落としの式は？</dt><dd>ものさしは手をはなした瞬間から自由落下するので、落ちた距離 h＝½gt² です。これを t について解いて t＝√(2h÷g)。h はメートルにして入れます（15cm＝0.15m）。√(2×0.15÷9.8)≒0.175秒 です。</dd>
+<dt>手をつなぐ実験で1人あたりの時間は？</dt><dd>かかった時間（何回か測ったら平均）を、にぎられて次の人に伝えた人数でわります。10人で平均2.7秒なら1人0.27秒。この中には皮ふで感じる・脳で判断する・筋肉を動かす時間がふくまれるので、神経そのものを伝わる速さよりずっと遅く見えます。</dd>
+<dt>反射だと速いのはなぜ？</dt><dd>熱いものにさわって思わず手を引っこめるような反射は、信号が脳まで行かずにせきずいから筋肉へ命令が出るので、道のりが短く判断の時間もかからないためです。</dd>
+</dl>
+<p class="note">実験の数は測り方でばらつくので、問題で「四捨五入して」「小数第○位まで」とあればそれに合わせてください。ものさし落としは空気の抵抗を考えない計算です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kotaisu/?utm_source=shinkei&amp;utm_medium=site&amp;utm_campaign=kotaisu">個体数と細胞周期の計算</a><a href="https://mirai-type-lab.github.io/jinzo/?utm_source=shinkei&amp;utm_medium=site&amp;utm_campaign=jinzo">心臓・腎臓・酸素運搬の計算</a><a href="https://mirai-type-lab.github.io/sokudo/?utm_source=shinkei&amp;utm_medium=site&amp;utm_campaign=sokudo">速さの計算</a><a href="https://mirai-type-lab.github.io/kougousei/?utm_source=shinkei&amp;utm_medium=site&amp;utm_campaign=kougousei">光合成・呼吸・蒸散の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=shinkei&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shinkei_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、]/g,function(c){if(c==='，'||c==='、')return ',';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function list(s){return z2h(s).split(/[\s,]+/).filter(function(x){return x!==''}).map(Number)}
+function f(x){if(!isFinite(x))return '-';return String(+x.toPrecision(4))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function c1(){var d1=num($('d1').value),t1=num($('t1').value),d2=num($('d2').value),t2=num($('t2').value),u=Number($('du').value),un=$('du').options[$('du').selectedIndex].text,L=[],O=[];
+ if(!(d1>=0&&d2>=0&&t1>0&&t2>0)){err('o1','s1','距離2つと時間2つを入れてください。');return}
+ if(d1===d2||t1===t2){err('o1','s1','2点の距離と時間はちがう値にしてください。');return}
+ if((d1-d2)*(t1-t2)<0){err('o1','s1','遠い点（距離が長い方）ほど時間も長くなるはずです。入れた数を確かめてください。');return}
+ var dd=Math.abs(d1-d2),dt=Math.abs(t1-t2),v1=dd/dt,v=v1*u;
+ L.push('距離の差＝'+f(Math.max(d1,d2))+'−'+f(Math.min(d1,d2))+'＝'+f(dd)+un+'、時間の差＝'+f(Math.max(t1,t2))+'−'+f(Math.min(t1,t2))+'＝'+f(dt)+'ミリ秒');
+ L.push('伝導速度＝'+f(dd)+'÷'+f(dt)+'＝'+f(v1)+un+'/ミリ秒'+(u===1?'＝'+f(v)+'m/秒（mm/ミリ秒はそのまま m/秒）':'＝'+f(v)+'m/秒'));
+ var dn=Math.min(d1,d2),tn=Math.min(t1,t2),tc=dn/v1,tr=tn-tc;
+ L.push('近い点から末端まで伝わる時間＝'+f(dn)+'÷'+f(v1)+'＝'+f(tc)+'ミリ秒');
+ L.push('末端から筋肉が縮むまで＝'+f(tn)+'−'+f(tc)+'＝'+f(tr)+'ミリ秒');
+ O.push(['伝導速度',f(v)+' m/秒',1]);O.push(['時速にすると',f(v*3.6)+' km/時']);O.push(['末端→収縮の時間',f(tr)+' ミリ秒']);
+ if(tr<0)L.push('（マイナスになるので、入れた数を確かめてください）');
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var h=list($('hv').value),g=num($('gg').value),L=[],O=[];
+ if(!h.length||h.some(function(x){return !(x>=0)})||!(g>0)){err('o2','s2','落ちた距離（cm）と g を入れてください。');return}
+ var s=h.reduce(function(a,b){return a+b},0),av=s/h.length;
+ if(h.length>1)L.push('平均＝('+h.map(f).join('＋')+')÷'+h.length+'＝'+f(av)+'cm');
+ var m=av/100,t=Math.sqrt(2*m/g);
+ L.push('h＝½gt² より t＝√(2h÷g)＝√(2×'+f(m)+'÷'+f(g)+')＝'+f(t)+'秒');
+ O.push(['反応時間',f(t)+' 秒',1]);O.push(['ミリ秒で',f(t*1000)+' ミリ秒']);O.push(['平均の落ちた距離',f(av)+' cm']);
+ if(h.length>1){var ts=h.map(function(x){return Math.sqrt(2*x/100/g)});L.push('1回ごと：'+ts.map(function(x){return f(x)}).join('・')+'秒')}
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+function c3(){var v=list($('nv').value),n=num($('nn').value),l=num($('nl').value),L=[],O=[];
+ if(!v.length||v.some(function(x){return !(x>0)})||!(n>0)){err('o3','s3','かかった時間と人数を入れてください。');return}
+ var s=v.reduce(function(a,b){return a+b},0),av=s/v.length,p=av/n;
+ if(v.length>1)L.push('平均＝('+v.map(f).join('＋')+')÷'+v.length+'＝'+f(av)+'秒');
+ L.push('1人あたり＝'+f(av)+'÷'+f(n)+'＝'+f(p)+'秒');
+ O.push(['1人あたりの時間',f(p)+' 秒',1]);O.push(['平均の時間',f(av)+' 秒']);
+ if(l>0){var sp=l/p;L.push('1人の中の信号の速さ（見かけ）＝'+f(l)+'÷'+f(p)+'＝'+f(sp)+'m/秒（感じる・判断する・動かす時間をふくむ）');O.push(['見かけの速さ',f(sp)+' m/秒'])}
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+var IDS=['d1','t1','d2','t2','du','hv','gg','nv','nn','nl'];
+function all(){c1();c2();c3()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
