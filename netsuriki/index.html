@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>熱と熱力学の計算｜比熱と熱量の保存・気体分子の運動・熱力学第一法則・熱効率（途中式つき）</title>
+<meta name="description" content="比熱と熱量 Q＝mcΔt・混ぜたあとの温度、気体分子の平均運動エネルギーと二乗平均速度、定積・定圧・等温・断熱変化の Q・ΔU・W、熱機関の熱効率とカルノー効率を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/netsuriki/">
+<meta property="og:title" content="熱と熱力学の計算（比熱・熱量の保存・分子運動・第一法則・熱効率、途中式つき）">
+<meta property="og:description" content="Q＝mcΔt、(3/2)kT、√(3RT/M)、Q＝ΔU＋W、e＝W/Q_in、1−T_L/T_H を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/netsuriki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"熱と熱力学の計算","url":"https://mirai-type-lab.github.io/netsuriki/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"熱力学第一法則とは？","acceptedAnswer":{"@type":"Answer","text":"気体が受け取った熱 Q は、内部エネルギーの増加 ΔU と気体が外にした仕事 W に分かれます。Q＝ΔU＋W です。"}},{"@type":"Question","name":"単原子分子の理想気体の内部エネルギーは？","acceptedAnswer":{"@type":"Answer","text":"U＝(3/2)nRT です。定積モル比熱は (3/2)R、定圧モル比熱は (5/2)R になります。"}},{"@type":"Question","name":"熱効率の式は？","acceptedAnswer":{"@type":"Answer","text":"e＝W／Q_in＝1−Q_out／Q_in です。高温 T_H と低温 T_L の間で動くカルノー機関の効率 1−T_L／T_H が上限です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>熱と熱力学の計算</h1>
+<p class="sub">比熱と熱量の保存・気体分子の運動・熱力学第一法則・熱効率を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。気体定数 R は 8.31 J/(mol·K)、ボルツマン定数 k は 1.38×10⁻²³ J/K、絶対温度は ℃＋273 で計算します。</p>
+
+<h2>1. 熱量と比熱・混ぜたあとの温度（熱量の保存）</h2>
+<div class="card">
+<table class="h"><tr><th class="n"></th><th>質量 g</th><th>比熱 J/(g·K)</th><th>温度 ℃</th></tr>
+<tr><td class="n">A</td><td><input id="ma" inputmode="decimal" value="200"></td><td><input id="ca" inputmode="decimal" value="4.2"></td><td><input id="ta" inputmode="decimal" value="20"></td></tr>
+<tr><td class="n">B</td><td><input id="mb" inputmode="decimal" value="100"></td><td><input id="cb" inputmode="decimal" value="0.45"></td><td><input id="tb" inputmode="decimal" value="90"></td></tr>
+<tr><td class="n">C</td><td><input id="mc" inputmode="decimal" value=""></td><td><input id="cc" inputmode="decimal" value=""></td><td><input id="tc" inputmode="decimal" value=""></td></tr>
+</table>
+<p class="note">水の比熱は 4.2、鉄は約 0.45、銅は約 0.38、アルミニウムは約 0.90 J/(g·K)。使わない行は質量を空に。熱は外へにげず、状態変化（とける・ふっとう）は起きないとして計算します。</p>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 気体分子の運動（平均運動エネルギー・二乗平均速度）</h2>
+<div class="card">
+<div class="g">
+<span>温度 t（℃）</span><input id="t2" inputmode="decimal" value="27">
+<span>モル質量 M（g/mol） <small>H₂ 2・He 4・N₂ 28・O₂ 32・CO₂ 44</small></span><input id="M2" inputmode="decimal" value="32">
+<span>物質量 n（mol） <small>内部エネルギー用・単原子</small></span><input id="n2" inputmode="decimal" value="1">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 熱力学第一法則（定積・定圧・等温・断熱変化）</h2>
+<div class="card">
+<div class="g">
+<span>変化のしかた</span><select id="p3"><option value="v">定積変化（体積一定）</option><option value="p" selected>定圧変化（圧力一定）</option><option value="t">等温変化（温度一定）</option><option value="a">断熱変化（熱の出入りなし）</option></select>
+<span>気体の種類</span><select id="k3"><option value="1">単原子分子（He・Ar など）</option><option value="2">二原子分子（N₂・O₂ など）</option></select>
+<span>物質量 n（mol）</span><input id="n3" inputmode="decimal" value="2">
+<span>はじめの温度 T₁（K）</span><input id="T13" inputmode="decimal" value="300">
+<span>あとの温度 T₂（K） <small>等温では使わない</small></span><input id="T23" inputmode="decimal" value="400">
+<span>体積の倍率 V₂／V₁ <small>等温変化で使う</small></span><input id="r3" inputmode="decimal" value="2">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 熱機関の熱効率とカルノー効率</h2>
+<div class="card">
+<div class="g">
+<span>高温から受け取る熱 Q_in（J）</span><input id="qi4" inputmode="decimal" value="1000">
+<span>低温へ捨てる熱 Q_out（J） <small>または下の仕事</small></span><input id="qo4" inputmode="decimal" value="700">
+<span>外にした仕事 W（J） <small>Q_out が空のとき使う</small></span><input id="w4" inputmode="decimal" value="">
+<span>高温の温度 T_H（K） <small>カルノー効率用</small></span><input id="th4" inputmode="decimal" value="600">
+<span>低温の温度 T_L（K）</span><input id="tl4" inputmode="decimal" value="300">
+</div>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>熱量の公式は？</dt><dd>物体の温度を Δt 上げるのに要る熱量は Q＝mcΔt（m：質量、c：比熱）です。m×c を熱容量 C といい、Q＝CΔt とも書けます。</dd>
+<dt>混ぜたあとの温度の求め方は？</dt><dd>熱が外へにげなければ「高温の物体が失った熱＝低温の物体が得た熱」（熱量の保存）。2つなら m₁c₁(T−t₁)＋m₂c₂(T−t₂)＝0 より、T＝(m₁c₁t₁＋m₂c₂t₂)／(m₁c₁＋m₂c₂) です。</dd>
+<dt>気体分子の平均運動エネルギーは？</dt><dd>分子1個あたり (1/2)m⟨v²⟩＝(3/2)kT で、温度だけで決まります。二乗平均速度は √⟨v²⟩＝√(3RT／M)（M は kg/mol）です。単原子分子の理想気体の内部エネルギーは U＝(3/2)nRT です。</dd>
+<dt>熱力学第一法則とは？</dt><dd>Q＝ΔU＋W（Q：気体が受け取った熱、ΔU：内部エネルギーの増加、W：気体が外にした仕事）。定積では W＝0、等温では ΔU＝0、断熱では Q＝0 になります。教科書によっては ΔU＝Q＋W（W：気体がされた仕事）と書き、W の向きが逆です。</dd>
+<dt>定積モル比熱と定圧モル比熱は？</dt><dd>単原子分子は C_V＝(3/2)R、C_P＝(5/2)R、二原子分子は（常温で）C_V＝(5/2)R、C_P＝(7/2)R。どちらも C_P＝C_V＋R（マイヤーの関係）で、比熱比 γ＝C_P／C_V です。</dd>
+<dt>熱効率の式は？</dt><dd>e＝W／Q_in＝(Q_in−Q_out)／Q_in。高温 T_H・低温 T_L の間で動く熱機関の効率は、カルノー効率 1−T_L／T_H をこえられません。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。気体はすべて理想気体として計算しています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kitai/?utm_source=netsuriki&amp;utm_medium=site&amp;utm_campaign=kitai">気体の法則</a><a href="https://mirai-type-lab.github.io/energy/?utm_source=netsuriki&amp;utm_medium=site&amp;utm_campaign=energy">仕事とエネルギー</a><a href="https://mirai-type-lab.github.io/netsu/?utm_source=netsuriki&amp;utm_medium=site&amp;utm_campaign=netsu">反応エンタルピー</a><a href="https://mirai-type-lab.github.io/moment/?utm_source=netsuriki&amp;utm_medium=site&amp;utm_campaign=moment">力のつりあい</a><a href="https://mirai-type-lab.github.io/genshi/?utm_source=netsuriki&amp;utm_medium=site&amp;utm_campaign=genshi">原子物理</a><a href="https://mirai-type-lab.github.io/?utm_source=netsuriki&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','netsuriki_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-40)return '0';var a=Math.abs(x);if(a>=1e6||a<1e-3){var e=x.toExponential(3).split('e');return (+e[0])+'×10<sup>'+(+e[1])+'</sup>'}return String(+x.toPrecision(4))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function msg(o,s,t){box(o,[]);$(s).innerHTML=t}
+var R=8.31,K=1.38e-23;
+function c1(){var sC=0,sT=0,n=0,a=[],b=[],L=[],O=[],rows=[];
+ ['a','b','c'].forEach(function(k){var m=num($('m'+k).value);if(isNaN(m))return;var c=num($('c'+k).value),t=num($('t'+k).value);rows.push([k.toUpperCase(),m,c,t])});
+ for(var i=0;i<rows.length;i++){var r=rows[i];if(!(r[1]>0)||!(r[2]>0)||isNaN(r[3])){msg('o1','s1',r[0]+' の質量・比熱を0より大きく、温度を入れてください。');return}
+  var C=r[1]*r[2];sC+=C;sT+=C*r[3];n++;a.push(f(C)+'×'+f(r[3]));L.push(r[0]+' の熱容量 mc＝'+f(r[1])+'×'+f(r[2])+'＝'+f(C)+' J/K')}
+ if(n<2){msg('o1','s1','2つ以上の物体を入れてください。');return}
+ var T=sT/sC;L.push('混ぜたあとの温度 T＝Σmct÷Σmc＝('+a.join('＋')+')÷'+f(sC)+'＝'+f(T)+' ℃');
+ O.push(['混ぜたあとの温度',f(T)+' ℃']);
+ rows.forEach(function(r){var q=r[1]*r[2]*(T-r[3]);O.push([r[0]+(q>=0?' が得た熱':' が失った熱'),f(Math.abs(q))+' J']);L.push(r[0]+'：Q＝mcΔt＝'+f(r[1])+'×'+f(r[2])+'×('+f(T)+'−'+f(r[3])+')＝'+f(q)+' J')});
+ L.push('得た熱と失った熱の合計は0になります（熱量の保存）。');
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var t=num($('t2').value),M=num($('M2').value),n=num($('n2').value),O=[],L=[];
+ if(isNaN(t)||t<=-273){msg('o2','s2','温度は −273 ℃より高く入れてください。');return}
+ if(!(M>0)){msg('o2','s2','モル質量を0より大きく入れてください。');return}
+ var T=t+273,E=1.5*K*T,v=Math.sqrt(3*R*T/(M/1000));
+ L.push('絶対温度 T＝'+f(t)+'＋273＝'+f(T)+' K');
+ L.push('分子1個の平均運動エネルギー (3/2)kT＝1.5×1.38×10<sup>−23</sup>×'+f(T)+'＝'+f(E)+' J');
+ L.push('二乗平均速度 √(3RT／M)＝√(3×8.31×'+f(T)+'÷'+f(M/1000)+')＝'+f(v)+' m/s（M は kg/mol に直す）');
+ O.push(['絶対温度',f(T)+' K'],['平均運動エネルギー',f(E)+' J'],['二乗平均速度',f(v)+' m/s']);
+ if(n>0){var U=1.5*n*R*T;O.push(['内部エネルギー（単原子）',f(U)+' J']);L.push('単原子分子の内部エネルギー U＝(3/2)nRT＝1.5×'+f(n)+'×8.31×'+f(T)+'＝'+f(U)+' J')}
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+function c3(){var p=$('p3').value,k=$('k3').value,n=num($('n3').value),T1=num($('T13').value),T2=num($('T23').value),r=num($('r3').value),O=[],L=[];
+ if(!(n>0)||!(T1>0)){msg('o3','s3','物質量とはじめの温度を0より大きく入れてください。');return}
+ var cv=k==='1'?1.5:2.5,cp=cv+1,g=cp/cv,cvs=k==='1'?'(3/2)R':'(5/2)R',cps=k==='1'?'(5/2)R':'(7/2)R',Q,dU,W;
+ L.push('C_V＝'+cvs+'＝'+f(cv*R)+'、C_P＝'+cps+'＝'+f(cp*R)+' J/(mol·K)、γ＝'+f(g));
+ if(p==='t'){if(!(r>0)){msg('o3','s3','体積の倍率を0より大きく入れてください。');return}
+  dU=0;W=n*R*T1*Math.log(r);Q=W;
+  L.push('等温なので ΔU＝0');L.push('W＝nRT ln(V₂/V₁)＝'+f(n)+'×8.31×'+f(T1)+'×ln'+f(r)+'＝'+f(W)+' J');L.push('Q＝ΔU＋W＝'+f(Q)+' J');
+  O.push(['圧力の倍率 p₂／p₁',f(1/r)])}
+ else{if(!(T2>0)){msg('o3','s3','あとの温度を0より大きく入れてください。');return}
+  var dT=T2-T1;dU=n*cv*R*dT;L.push('ΔT＝'+f(T2)+'−'+f(T1)+'＝'+f(dT)+' K、ΔU＝nC_VΔT＝'+f(n)+'×'+f(cv*R)+'×'+f(dT)+'＝'+f(dU)+' J');
+  if(p==='v'){W=0;Q=dU;L.push('定積なので W＝0、Q＝ΔU＝'+f(Q)+' J');O.push(['圧力の倍率 p₂／p₁',f(T2/T1)])}
+  else if(p==='p'){W=n*R*dT;Q=n*cp*R*dT;L.push('W＝pΔV＝nRΔT＝'+f(n)+'×8.31×'+f(dT)+'＝'+f(W)+' J');L.push('Q＝ΔU＋W＝nC_PΔT＝'+f(Q)+' J');O.push(['体積の倍率 V₂／V₁',f(T2/T1)])}
+  else{Q=0;W=-dU;var vr=Math.pow(T1/T2,1/(g-1));L.push('断熱なので Q＝0、W＝−ΔU＝'+f(W)+' J');L.push('TV<sup>γ−1</sup>＝一定 より V₂／V₁＝(T₁/T₂)<sup>1/(γ−1)</sup>＝'+f(vr)+'、p₂／p₁＝(T₂/T₁)<sup>γ/(γ−1)</sup>＝'+f(Math.pow(T2/T1,g/(g-1))));O.push(['体積の倍率 V₂／V₁',f(vr)])}}
+ O.unshift(['受け取った熱 Q',f(Q)+' J'],['内部エネルギーの増加 ΔU',f(dU)+' J'],['気体がした仕事 W',f(W)+' J']);
+ L.push('確かめ：Q＝ΔU＋W → '+f(Q)+'＝'+f(dU)+'＋'+f(W)+(Q<0?'（Q が負なので熱を放出）':'')+(W<0?'（W が負なので外から仕事をされた）':''));
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+function c4(){var qi=num($('qi4').value),qo=num($('qo4').value),w=num($('w4').value),th=num($('th4').value),tl=num($('tl4').value),O=[],L=[];
+ var have=false;
+ if(qi>0&&(!isNaN(qo)||!isNaN(w))){have=true;if(isNaN(qo)){qo=qi-w;L.push('Q_out＝Q_in−W＝'+f(qi)+'−'+f(w)+'＝'+f(qo)+' J')}else{w=qi-qo;L.push('W＝Q_in−Q_out＝'+f(qi)+'−'+f(qo)+'＝'+f(w)+' J')}
+  if(w<0||qo<0){msg('o4','s4','Q_out と W は0以上、Q_in 以下になるように入れてください。');return}
+  var e=w/qi;L.push('熱効率 e＝W÷Q_in＝'+f(w)+'÷'+f(qi)+'＝'+f(e)+'（'+f(e*100)+'％）');O.push(['外にした仕事 W',f(w)+' J'],['捨てる熱 Q_out',f(qo)+' J'],['熱効率',f(e*100)+' ％'])}
+ if(th>0&&tl>0){have=true;if(tl>=th){L.push('カルノー効率は T_L ＜ T_H のときだけ計算します。')}else{var ec=1-tl/th;O.push(['カルノー効率（上限）',f(ec*100)+' ％']);L.push('カルノー効率 1−T_L/T_H＝1−'+f(tl)+'÷'+f(th)+'＝'+f(ec)+'（'+f(ec*100)+'％）');
+  if(O.length>3){var e2=w/qi;L.push(e2>ec+1e-12?'熱効率がカルノー効率をこえています。入れた値を見直してください（実際にはできません）。':'熱効率はカルノー効率以下で、ありうる値です。')}}}
+ if(!have){msg('o4','s4','Q_in と Q_out（または W）、または T_H と T_L を入れてください。');return}
+ box('o4',O);$('s4').innerHTML=L.join('<br>')}
+var IDS=['ma','ca','ta','mb','cb','tb','mc','cc','tc','t2','M2','n2','p3','k3','n3','T13','T23','r3','qi4','qo4','w4','th4','tl4'];
+function all(){c1();c2();c3();c4()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>

@@ -321,3 +321,4 @@ https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/koryu/
 https://mirai-type-lab.github.io/genshi/
 https://mirai-type-lab.github.io/moment/
+https://mirai-type-lab.github.io/netsuriki/
