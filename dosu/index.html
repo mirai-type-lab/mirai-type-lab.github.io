@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>度数分布表・相対度数の計算｜ヒストグラム・累積度数・累積相対度数・度数分布表の平均値と最頻値（途中式つき）</title>
+<meta name="description" content="データを貼るだけで度数分布表・ヒストグラム・相対度数・累積度数・累積相対度数を作成。度数分布表から平均値（階級値×度数）・最頻値・中央値の入る階級も途中式つきで計算。中学数学1年「データの活用」の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/dosu/">
+<meta property="og:title" content="度数分布表・相対度数の計算（途中式つき）">
+<meta property="og:description" content="度数分布表・ヒストグラム・相対度数・累積相対度数、度数分布表の平均値と最頻値を途中式つきで。中学数学1年の答え合わせに。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/dosu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"度数分布表・相対度数の計算","url":"https://mirai-type-lab.github.io/dosu/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"相対度数の求め方は？","acceptedAnswer":{"@type":"Answer","text":"相対度数＝その階級の度数÷度数の合計です。合計20人のうち5人の階級なら、5÷20＝0.25です。"}},{"@type":"Question","name":"累積相対度数の求め方は？","acceptedAnswer":{"@type":"Answer","text":"累積相対度数＝累積度数÷度数の合計です。最初の階級からその階級までの度数を足した累積度数を、合計でわります。最後の階級は必ず1になります。"}},{"@type":"Question","name":"度数分布表から平均値を求めるには？","acceptedAnswer":{"@type":"Answer","text":"各階級の階級値（まん中の値）×度数を全部足して、度数の合計でわります。階級値は（階級の下の端＋上の端）÷2です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.t th,table.t td{border-bottom:1px solid #e3e7ef;padding:4px 6px;text-align:left}
+table.t td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+.hist{display:flex;align-items:flex-end;gap:2px;height:160px;margin-top:10px;border-bottom:1px solid #999;padding:0 2px}
+.hist div{flex:1;background:#3b5bdb;min-width:0;position:relative}
+.hist div span{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:10px;color:#333}
+.hl{display:flex;gap:2px;font-size:10px;color:#666;padding:0 2px}
+.hl span{flex:1;text-align:center;min-width:0;overflow:hidden}
+.tw{overflow-x:auto}
+table.t td{text-align:right;font-variant-numeric:tabular-nums}
+table.t td:first-child{text-align:left;white-space:nowrap}
+table.t th{white-space:nowrap}
+textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;width:100%;min-height:80px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>度数分布表・相対度数の計算</h1>
+<p class="sub">度数分布表・ヒストグラム・相対度数・累積相対度数・平均値を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。階級は「○以上△未満」で区切ります。</p>
+
+<h2>1. データから度数分布表とヒストグラムを作る</h2>
+<div class="card">
+<div class="g">
+<span>データ <small>カンマ・空白・改行で区切る</small></span><span></span>
+</div>
+<textarea id="ad">23,35,41,28,37,45,32,29,38,26,33,47,31,36,22,39,34,43,30,27</textarea>
+<div class="g" style="margin-top:8px">
+<span>最初の階級の下の端 <small>空なら自動（最小値から）</small></span><input id="as" inputmode="decimal" value="20">
+<span>階級の幅</span><input id="aw" inputmode="decimal" value="5">
+</div>
+<div class="res" id="o1"></div>
+<div class="tw"><table class="t" id="t1"></table></div>
+<div class="hist" id="h1"></div><div class="hl" id="l1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 度数分布表から相対度数・平均値・最頻値</h2>
+<div class="card">
+<div class="g">
+<span>最初の階級の下の端</span><input id="bs" inputmode="decimal" value="140">
+<span>階級の幅</span><input id="bw" inputmode="decimal" value="5">
+<span>度数 <small>階級の順にカンマ区切り</small></span><input id="bf" value="2,5,8,4,1">
+</div>
+<div class="res" id="o2"></div>
+<div class="tw"><table class="t" id="t2"></table></div>
+<div class="hist" id="h2"></div><div class="hl" id="l2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 相対度数だけ求める</h2>
+<div class="card">
+<div class="g">
+<span>その階級の度数</span><input id="cf" inputmode="decimal" value="7">
+<span>度数の合計</span><input id="cn" inputmode="decimal" value="25">
+<span>累積度数 <small>わかれば累積相対度数も</small></span><input id="cc" inputmode="decimal" value="18">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>ことばのまとめ</h2>
+<dl class="faq">
+<dt>階級・階級の幅・度数</dt><dd>データを区切った区間が階級（例：20以上25未満）、区間の広さが階級の幅（5）、その階級に入るデータの個数が度数です。</dd>
+<dt>階級値</dt><dd>階級のまん中の値です。20以上25未満なら（20＋25）÷2＝22.5。</dd>
+<dt>相対度数</dt><dd>その階級の度数÷度数の合計。全体の中でどれくらいの割合かを表し、合計がちがうデータどうしを比べるときに使います。</dd>
+<dt>累積度数・累積相対度数</dt><dd>最初の階級からその階級までの度数の合計が累積度数、それを度数の合計でわったものが累積相対度数です。最後の階級は必ず1になります。</dd>
+<dt>度数分布表の平均値・最頻値</dt><dd>平均値は（階級値×度数）の合計÷度数の合計。最頻値は度数がいちばん多い階級の階級値です。もとのデータから出した平均値とは少しずれることがあります。</dd>
+</dl>
+<p class="note">相対度数は小数第2位まで（四捨五入）で書くことが多いですが、そのまま足すと1にならないことがあります。累積相対度数は、このページでは累積度数÷合計で計算しています（丸めた相対度数を足したものと少しちがうことがあります）。問題の指示に合わせてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/heikin/?utm_source=dosu&amp;utm_medium=site&amp;utm_campaign=heikin">平均・中央値・最頻値</a><a href="https://mirai-type-lab.github.io/bunseki/?utm_source=dosu&amp;utm_medium=site&amp;utm_campaign=bunseki">四分位数・箱ひげ図</a><a href="https://mirai-type-lab.github.io/hensachi/?utm_source=dosu&amp;utm_medium=site&amp;utm_campaign=hensachi">偏差値</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=dosu&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率</a><a href="https://mirai-type-lab.github.io/?utm_source=dosu&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','dosu_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、]/g,function(c){if(c==='，'||c==='、')return ',';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function list(s){return z2h(s).split(/[\s,]+/).filter(function(x){return x!==''}).map(Number)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)x=0;return String(+x.toPrecision(10))}
+function r2(x){return (Math.round(x*100+1e-9)/100).toFixed(2)}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function clr(p){['o','t','h','l','s'].forEach(function(k){var e=$(k+p);if(e)e.innerHTML=''})}
+function table(p,s,w,F,S){
+ var n=F.reduce(function(a,b){return a+b},0),cum=0,sx=0,mx=Math.max.apply(null,F),rows=[],H=[],L=[],mode=[],xs=[];
+ var tr='<tr><th>階級</th><th>階級値</th><th>度数</th><th>相対度数</th><th>累積度数</th><th>累積相対度数</th></tr>';
+ for(var i=0;i<F.length;i++){var lo=s+w*i,hi=lo+w,c=(lo+hi)/2;cum+=F[i];sx+=c*F[i];xs.push(f(c)+'×'+F[i]);
+  if(F[i]===mx)mode.push(f(c));
+  rows.push('<tr><td>'+f(lo)+'以上'+f(hi)+'未満</td><td>'+f(c)+'</td><td>'+F[i]+'</td><td>'+r2(F[i]/n)+'</td><td>'+cum+'</td><td>'+r2(cum/n)+'</td></tr>');
+  H.push('<div style="height:'+(mx?F[i]/mx*100:0)+'%"><span>'+F[i]+'</span></div>');L.push('<span>'+f(lo)+'</span>')}
+ rows.push('<tr><td>合計</td><td></td><td>'+n+'</td><td>1.00</td><td></td><td></td></tr>');
+ $('t'+p).innerHTML=tr+rows.join('');$('h'+p).innerHTML=H.join('');$('l'+p).innerHTML=L.join('');
+ var mean=sx/n;
+ var k1=Math.ceil(n/2),k2=(n%2===0)?n/2+1:k1;function cls(k){var c=0;for(var i=0;i<F.length;i++){c+=F[i];if(c>=k)return f(s+w*i)+'以上'+f(s+w*(i+1))+'未満'}return '-'}
+ var md=cls(k1)===cls(k2)?cls(k1):cls(k1)+' と '+cls(k2)+' の間';
+ S.push('平均値＝（'+xs.join('＋')+'）÷'+n+'＝'+f(sx)+'÷'+n+'＝'+f(+mean.toPrecision(6)));
+ S.push('中央値は小さい方から '+(n%2?k1+'番目':k1+'番目と'+k2+'番目')+' の値');
+ S.push('相対度数＝度数÷'+n+'、累積相対度数＝累積度数÷'+n+'（小数第2位までに四捨五入）');
+ return {n:n,mean:mean,mode:mode,md:md}}
+function c1(){var D=list($('ad').value).filter(function(x){return isFinite(x)}),w=num($('aw').value),s=num($('as').value),S=[];
+ if(D.length<1||!(w>0)){clr(1);$('o1').innerHTML='<div class="w">データと、0より大きい階級の幅を入れてください。</div>';return}
+ var mn=Math.min.apply(null,D),mx=Math.max.apply(null,D);
+ if(isNaN(s))s=Math.floor(mn/w)*w;
+ if(mn<s){clr(1);$('o1').innerHTML='<div class="w">最小値 '+f(mn)+' が最初の階級の下の端 '+f(s)+' より小さいです。</div>';return}
+ var k=Math.floor((mx-s)/w+1e-9)+1;if(k>60){clr(1);$('o1').innerHTML='<div class="w">階級が多すぎます（'+k+'個）。階級の幅を大きくしてください。</div>';return}
+ var F=[];for(var i=0;i<k;i++)F.push(0);D.forEach(function(x){F[Math.min(k-1,Math.floor((x-s)/w+1e-9))]++});
+ var sum=D.reduce(function(a,b){return a+b},0),srt=D.slice().sort(function(a,b){return a-b}),n=D.length,med=n%2?srt[(n-1)/2]:(srt[n/2-1]+srt[n/2])/2;
+ var r=table(1,s,w,F,S);
+ box('o1',[['データの個数',n],['最小値・最大値',f(mn)+'・'+f(mx)],['範囲（最大−最小）',f(mx-mn)],['もとのデータの平均値',f(+(sum/n).toPrecision(6))],['もとのデータの中央値',f(med)],['度数分布表からの平均値',f(+r.mean.toPrecision(6))],['最頻値（階級値）',r.mode.join('・')],['中央値の入る階級',r.md,1]]);
+ $('s1').innerHTML=S.join('<br>')}
+function c2(){var s=num($('bs').value),w=num($('bw').value),F=list($('bf').value),S=[];
+ if(isNaN(s)||!(w>0)||F.length<1||F.some(function(x){return !(x>=0)||Math.floor(x)!==x})||F.reduce(function(a,b){return a+b},0)===0){clr(2);$('o2').innerHTML='<div class="w">下の端・0より大きい幅・度数（0以上の整数）を入れてください。</div>';return}
+ if(F.length>60){clr(2);$('o2').innerHTML='<div class="w">階級は60個までにしてください。</div>';return}
+ var r=table(2,s,w,F,S);
+ box('o2',[['度数の合計',r.n],['平均値',f(+r.mean.toPrecision(6))],['最頻値（階級値）',r.mode.join('・')],['中央値の入る階級',r.md,1]]);
+ $('s2').innerHTML=S.join('<br>')}
+function c3(){var a=num($('cf').value),n=num($('cn').value),c=num($('cc').value),O=[],S=[];
+ if(!(n>0)||isNaN(a)||a<0||a>n){$('o3').innerHTML='<div class="w">度数は0以上・合計以下、合計は0より大きい数で入れてください。</div>';$('s3').innerHTML='';return}
+ S.push('相対度数＝'+f(a)+'÷'+f(n)+'＝'+f(+(a/n).toPrecision(8)));O.push(['相対度数',f(+(a/n).toPrecision(8))]);O.push(['小数第2位まで',r2(a/n)]);O.push(['百分率',f(+(a/n*100).toPrecision(8))+'%']);
+ if(c>=0&&c<=n){S.push('累積相対度数＝'+f(c)+'÷'+f(n)+'＝'+f(+(c/n).toPrecision(8)));O.push(['累積相対度数',f(+(c/n).toPrecision(8))]);O.push(['小数第2位まで',r2(c/n)])}
+ box('o3',O);$('s3').innerHTML=S.join('<br>')}
+var IDS=['ad','as','aw','bs','bw','bf','cf','cn','cc'];
+function all(){c1();c2();c3()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>

@@ -343,3 +343,4 @@ https://mirai-type-lab.github.io/zettaichi/
 https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/hatsunetsu/
 https://mirai-type-lab.github.io/mitsudo/
+https://mirai-type-lab.github.io/dosu/
