@@ -330,3 +330,4 @@ https://mirai-type-lab.github.io/tentai/
 https://mirai-type-lab.github.io/iden/
 https://mirai-type-lab.github.io/dna/
 https://mirai-type-lab.github.io/kougousei/
+https://mirai-type-lab.github.io/jinzo/

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>心臓・腎臓・酸素運搬の計算｜拍出量・原尿量と再吸収率・イヌリン・酸素解離曲線（途中式つき）</title>
+<meta name="description" content="1回拍出量と心拍数から1分・1日に送り出す血液の量と全身を一巡する時間、イヌリンの濃縮率から原尿量と物質の再吸収量・再吸収率、酸素解離曲線から組織で放出する酸素の割合と量を途中式つきで計算。高校生物・中学理科の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jinzo/">
+<meta property="og:title" content="心臓・腎臓・酸素運搬の計算（拍出量・原尿量・再吸収率・酸素解離曲線、途中式つき）">
+<meta property="og:description" content="拍出量と血液の一巡、イヌリンの濃縮率から原尿量と再吸収率、酸素解離曲線の放出量まで途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jinzo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"心臓・腎臓・酸素運搬の計算","url":"https://mirai-type-lab.github.io/jinzo/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"原尿量はどうやって求める？","acceptedAnswer":{"@type":"Answer","text":"イヌリンはろ過されたあと再吸収も分泌もされないので、原尿量＝尿量×イヌリンの濃縮率（尿中の濃度÷血しょう中の濃度）で求めます。"}},{"@type":"Question","name":"再吸収率の求め方は？","acceptedAnswer":{"@type":"Answer","text":"ろ過された量＝原尿量×血しょう中の濃度、尿に出た量＝尿量×尿中の濃度。再吸収量はその差で、再吸収率＝再吸収量÷ろ過された量×100 です。"}},{"@type":"Question","name":"組織で放出される酸素の割合は？","acceptedAnswer":{"@type":"Answer","text":"肺胞（動脈血）での酸素ヘモグロビンの割合をa%、組織での割合をb%とすると、酸素ヘモグロビンのうち組織で酸素をはなした割合は (a−b)÷a×100 % です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>心臓・腎臓・酸素運搬の計算</h1>
+<p class="sub">拍出量・原尿量と再吸収率・酸素解離曲線を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。学習用の計算で、健康状態の判断には使えません。</p>
+
+<h2>1. 心臓が送り出す血液の量と、全身を一巡する時間</h2>
+<div class="card">
+<div class="g">
+<span>1回の拍出量（mL）</span><input id="hv" inputmode="decimal" value="70">
+<span>心拍数（回/分）</span><input id="hr" inputmode="decimal" value="70">
+<span>血液の総量（L） <small>空なら 体重×1/13 で計算</small></span><input id="hb" inputmode="decimal" value="">
+<span>体重（kg） <small>血液の総量が空のときに使う</small></span><input id="hw" inputmode="decimal" value="60">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 腎臓：原尿量と再吸収（イヌリン）</h2>
+<div class="card">
+<div class="g">
+<span>尿量</span><input id="ku" inputmode="decimal" value="1.5">
+<span>尿量の単位</span><select id="kt"><option value="d">L/日</option><option value="m">mL/分</option></select>
+<span>イヌリン 血しょう中の濃度 <small>mg/mL（単位がそろっていればよい）</small></span><input id="ip" inputmode="decimal" value="0.1">
+<span>イヌリン 尿中の濃度</span><input id="iu" inputmode="decimal" value="12">
+<span>調べる物質</span><input id="xn" value="尿素">
+<span>その物質 血しょう中の濃度 <small>mg/mL</small></span><input id="xp" inputmode="decimal" value="0.3">
+<span>その物質 尿中の濃度 <small>mg/mL。出ないなら 0</small></span><input id="xu" inputmode="decimal" value="20">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 酸素解離曲線：組織ではなす酸素</h2>
+<div class="card">
+<div class="g">
+<span>肺胞（動脈血）の酸素ヘモグロビン（%）</span><input id="oa" inputmode="decimal" value="96">
+<span>組織の酸素ヘモグロビン（%）</span><input id="ot" inputmode="decimal" value="40">
+<span>血液100mL中のヘモグロビン（g） <small>空なら量の計算はしない</small></span><input id="oh" inputmode="decimal" value="15">
+<span>ヘモグロビン1gと結合する O2（mL）</span><input id="oc" inputmode="decimal" value="1.34">
+<span>1分に流れる血液（L） <small>空なら 1. の結果を使う</small></span><input id="ob" inputmode="decimal" value="">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>1分間に心臓が送り出す血液の量は？</dt><dd>1回の拍出量×心拍数 です。70mL×70回＝4900mL＝4.9L。血液の総量（体重の約1/13）をこれで割ると、血液が全身を一巡するおよその時間になります。</dd>
+<dt>なぜイヌリンで原尿量がわかるの？</dt><dd>イヌリンは糸球体でろ過されたあと、細尿管（腎細管）で再吸収も分泌もされません。原尿の中のイヌリンは全部そのまま尿に出て、水だけが再吸収されるので、濃くなった倍数（濃縮率）だけ原尿は尿より多いことになります。原尿量＝尿量×濃縮率 です。</dd>
+<dt>再吸収量と再吸収率の求め方は？</dt><dd>ろ過された量＝原尿量×血しょう中の濃度、尿に出た量＝尿量×尿中の濃度、再吸収量＝ろ過された量−尿に出た量、再吸収率＝再吸収量÷ろ過された量×100 です。グルコース（ブドウ糖）はふつう尿に出ないので再吸収率は100%になります。</dd>
+<dt>酸素解離曲線の読み方は？</dt><dd>横軸の酸素の濃さ（分圧）と、二酸化炭素の濃さのちがう曲線から、肺胞と組織それぞれの酸素ヘモグロビンの割合を読みます。肺胞は CO2 が少ない曲線、組織は CO2 が多い曲線を使うのがふつうです。読んだ2つの%を入れると、組織ではなした割合と量を出します。</dd>
+<dt>組織で放出される酸素の割合を2通りで聞かれたら？</dt><dd>「酸素ヘモグロビンのうち何%が酸素をはなしたか」なら (a−b)÷a×100、「全ヘモグロビンのうち何%か」なら a−b です。問題文がどちらを聞いているか確かめてください。</dd>
+</dl>
+<p class="note">血液の総量は「体重の約1/13（約8%）」で、1kg≒1L として計算します。ヘモグロビン1gは酸素約1.34mLと結合するというめやすを使っています（問題に別の数があればそちらを入れてください）。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kougousei/?utm_source=jinzo&amp;utm_medium=site&amp;utm_campaign=kougousei">光合成・呼吸・蒸散の計算</a><a href="https://mirai-type-lab.github.io/dna/?utm_source=jinzo&amp;utm_medium=site&amp;utm_campaign=dna">DNAと遺伝情報の計算</a><a href="https://mirai-type-lab.github.io/iden/?utm_source=jinzo&amp;utm_medium=site&amp;utm_campaign=iden">遺伝の計算</a><a href="https://mirai-type-lab.github.io/ketsueki/?utm_source=jinzo&amp;utm_medium=site&amp;utm_campaign=ketsueki">血液型の遺伝</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=jinzo&amp;utm_medium=site&amp;utm_campaign=wariai">割合の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=jinzo&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','jinzo_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,，]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';var a=Math.abs(x);if(a!==0&&(a>=1e9||a<1e-4)){var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);return m+'×10<sup>'+e+'</sup>'}return String(+x.toPrecision(6))}
+function p(x){return x<0?'('+f(x)+')':f(x)}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+var Q1=NaN;
+function c1(){var v=num($('hv').value),r=num($('hr').value),b=num($('hb').value),w=num($('hw').value),L=[],O=[];Q1=NaN;
+ if(!(v>0&&r>0)){err('o1','s1','1回の拍出量と心拍数を入れてください。');return}
+ var m=v*r/1000;Q1=m;
+ L.push('1分に送り出す量＝'+f(v)+'mL×'+f(r)+'回＝'+f(v*r)+'mL＝'+f(m)+'L');
+ L.push('1時間＝'+f(m)+'×60＝'+f(m*60)+'L、1日＝'+f(m)+'×60×24＝'+f(m*1440)+'L');
+ O.push(['1分に送り出す血液',f(m)+' L']);O.push(['1日に送り出す血液',f(m*1440)+' L']);
+ if(!(b>0)&&w>0){b=w/13;L.push('血液の総量＝体重の約1/13＝'+f(w)+'÷13＝'+f(b)+'L（1kg≒1L）')}
+ if(b>0){var t=b/m;O.push(['血液の総量',f(b)+' L']);O.push(['全身を一巡する時間',f(t)+' 分（'+f(t*60)+' 秒）',1]);
+  L.push('一巡する時間＝'+f(b)+'÷'+f(m)+'＝'+f(t)+'分＝'+f(t*60)+'秒');O.push(['1日に全身をめぐる回数',f(1440/t)+' 回',1])}
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var u=num($('ku').value),d=$('kt').value==='d',ip=num($('ip').value),iu=num($('iu').value),xn=$('xn').value.trim()||'物質',xp=num($('xp').value),xu=num($('xu').value),L=[],O=[];
+ if(!(u>0&&ip>0&&iu>0)){err('o2','s2','尿量とイヌリンの2つの濃度を入れてください。');return}
+ var un=d?'L/日':'mL/分',k=iu/ip,g=u*k;
+ L.push('イヌリンの濃縮率＝尿中÷血しょう中＝'+f(iu)+'÷'+f(ip)+'＝'+f(k)+'倍');
+ L.push('原尿量＝尿量×濃縮率＝'+f(u)+'×'+f(k)+'＝'+f(g)+un);
+ L.push('水の再吸収率＝(原尿量−尿量)÷原尿量×100＝('+f(g)+'−'+f(u)+')÷'+f(g)+'×100＝'+f((g-u)/g*100)+'%');
+ O.push(['イヌリンの濃縮率',f(k)+' 倍']);O.push(['原尿量',f(g)+' '+un]);O.push(['水の再吸収率',f((g-u)/g*100)+' %']);O.push(['再吸収された水',f(g-u)+' '+un]);
+ if(k<=1)L.push('濃縮率が1以下です。尿中と血しょう中の入れる場所を確かめてください。');
+ if(xp>=0&&xu>=0&&!isNaN(xp)&&!isNaN(xu)){
+  var mul=d?1000:1,tu=d?'/日':'/分',fil=g*mul*xp,uri=u*mul*xu,re=fil-uri;
+  var sh=function(mg){return d?f(mg/1000)+'g':f(mg)+'mg'};
+  L.push(xn+'の濃縮率＝'+f(xu)+'÷'+(xp>0?f(xp)+'＝'+f(xu/xp)+'倍':'0'));
+  L.push('ろ過された'+xn+'＝原尿 '+f(g*mul)+'mL×'+f(xp)+'mg/mL＝'+sh(fil)+tu);
+  L.push('尿に出た'+xn+'＝尿 '+f(u*mul)+'mL×'+f(xu)+'mg/mL＝'+sh(uri)+tu);
+  L.push('再吸収された'+xn+'＝'+sh(fil)+'−'+sh(uri)+'＝'+sh(re)+tu+(fil>0?'、再吸収率＝'+f(re/fil*100)+'%':''));
+  O.push(['ろ過された'+xn,sh(fil)+tu]);O.push(['尿に出た'+xn,sh(uri)+tu]);O.push(['再吸収された'+xn,sh(re)+tu]);
+  if(fil>0)O.push([xn+'の再吸収率',f(re/fil*100)+' %']);
+  if(re<0)L.push('再吸収量がマイナス＝ろ過された量より多く尿に出ています（細尿管で分泌される物質など）。')}
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+function c3(){var a=num($('oa').value),t=num($('ot').value),h=num($('oh').value),c=num($('oc').value),b=num($('ob').value),L=[],O=[];
+ if(!(a>0&&t>=0&&a<=100)){err('o3','s3','肺胞と組織の酸素ヘモグロビンの%を入れてください。');return}
+ var dr=a-t,pr=dr/a*100;
+ L.push('酸素ヘモグロビンのうち組織で酸素をはなした割合＝('+f(a)+'−'+f(t)+')÷'+f(a)+'×100＝'+f(pr)+'%');
+ L.push('全ヘモグロビンのうちの割合なら '+f(a)+'−'+f(t)+'＝'+f(dr)+'%');
+ O.push(['酸素ヘモグロビンのうちはなした割合',f(pr)+' %',1]);O.push(['全ヘモグロビンのうち',f(dr)+' %']);
+ if(t>a)L.push('組織のほうが大きくなっています。数を確かめてください。');
+ if(h>0&&c>0){var mx=h*c,rel=mx*dr/100;
+  L.push('血液100mLが結合できる O2＝'+f(h)+'×'+f(c)+'＝'+f(mx)+'mL');
+  L.push('組織ではなす O2＝'+f(mx)+'×'+f(dr)+'÷100＝'+f(rel)+'mL（血液100mLあたり）');
+  O.push(['はなす O2（血液100mLあたり）',f(rel)+' mL']);
+  if(!(b>0)&&Q1>0)b=Q1;
+  if(b>0){var pm=rel*b*10;L.push('1分に '+f(b)+'L＝'+f(b*10)+'×100mL 流れるので '+f(rel)+'×'+f(b*10)+'＝'+f(pm)+'mL/分');O.push(['1分に組織へわたす O2',f(pm)+' mL',1])}}
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+var IDS=['hv','hr','hb','hw','ku','kt','ip','iu','xn','xp','xu','oa','ot','oh','oc','ob'];
+function all(){c1();c2();c3()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
