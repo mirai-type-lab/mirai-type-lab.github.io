@@ -16,6 +16,7 @@ https://mirai-type-lab.github.io/wariai/
 https://mirai-type-lab.github.io/denkidai/
 https://mirai-type-lab.github.io/tani/
 https://mirai-type-lab.github.io/tanshindo/
+https://mirai-type-lab.github.io/condenser/
 https://mirai-type-lab.github.io/hikari/
 https://mirai-type-lab.github.io/nami/
 https://mirai-type-lab.github.io/kuji/

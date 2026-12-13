@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コンデンサーと電場の計算｜クーロンの法則・電場・電位・電気容量・静電エネルギー・合成容量（途中式つき）</title>
+<meta name="description" content="クーロンの法則 F＝kq₁q₂/r² で静電気力、点電荷のつくる電場と電位、平行板コンデンサーの電気容量 C＝εS/d・電荷 Q＝CV・静電エネルギー ½CV²・極板間の電場、コンデンサーの直列・並列の合成容量と各コンデンサーの電圧・電荷を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/condenser/">
+<meta property="og:title" content="コンデンサーと電場の計算（クーロンの法則・電気容量・合成容量、途中式つき）">
+<meta property="og:description" content="F＝kq₁q₂/r² から C＝εS/d、直列・並列の合成まで途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/condenser/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"コンデンサーと電場の計算","url":"https://mirai-type-lab.github.io/condenser/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"クーロンの法則は？","acceptedAnswer":{"@type":"Answer","text":"2つの点電荷 q₁、q₂ が距離 r はなれているとき、はたらく静電気力の大きさは F＝k q₁q₂/r²（真空中 k＝8.99×10⁹ N·m²/C²）。同じ符号なら反発し、ちがう符号なら引き合います。"}},{"@type":"Question","name":"平行板コンデンサーの電気容量は？","acceptedAnswer":{"@type":"Answer","text":"極板の面積 S、間隔 d、誘電率 ε＝εr ε₀ のとき C＝εS/d。電圧 V をかけると Q＝CV の電荷がたまり、静電エネルギーは U＝½CV²＝½QV＝Q²/(2C) です。"}},{"@type":"Question","name":"コンデンサーの合成容量は？","acceptedAnswer":{"@type":"Answer","text":"並列は C＝C₁＋C₂＋…（電圧が共通）、直列は 1/C＝1/C₁＋1/C₂＋…（電荷が共通）です。抵抗の合成とは直列・並列の式が逆になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>コンデンサーと電場の計算</h1>
+<p class="sub">クーロンの法則・電場と電位・電気容量・静電エネルギー・合成容量を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。2.0×10⁻⁶ は「2e-6」と入れられます（μC なら e-6、pF なら e-12）。</p>
+
+<h2>1. クーロンの法則・点電荷の電場と電位</h2>
+<div class="card">
+<div class="g">
+<span>電荷 q₁ <small>C（符号つき、例 2e-6）</small></span><input id="q1" inputmode="decimal" value="2e-6">
+<span>電荷 q₂ <small>C（空なら電場・電位だけ）</small></span><input id="q2" inputmode="decimal" value="-3e-6">
+<span>距離 r <small>m</small></span><input id="r" inputmode="decimal" value="0.3">
+<span>比誘電率 εr <small>真空・空気は 1</small></span><input id="er1" inputmode="decimal" value="1">
+</div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 平行板コンデンサー</h2>
+<div class="card">
+<div class="g">
+<span>極板の面積 S <small>m²（1cm²＝1e-4）</small></span><input id="S" inputmode="decimal" value="0.02">
+<span>極板の間隔 d <small>m（1mm＝1e-3）</small></span><input id="d" inputmode="decimal" value="1e-3">
+<span>比誘電率 εr <small>空気 1、紙 約3、雲母 約7</small></span><input id="er2" inputmode="decimal" value="1">
+<span>かける電圧 V <small>V（空でもよい）</small></span><input id="V" inputmode="decimal" value="100">
+</div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. コンデンサーの合成（直列・並列）</h2>
+<div class="card">
+<div class="g">
+<span>つなぎ方</span><select id="cn"><option value="s">直列</option><option value="p">並列</option></select>
+<span>C₁ <small>μF</small></span><input id="c1" inputmode="decimal" value="2">
+<span>C₂ <small>μF</small></span><input id="c2" inputmode="decimal" value="3">
+<span>C₃ <small>μF（空でもよい）</small></span><input id="c3" inputmode="decimal" value="">
+<span>C₄ <small>μF（空でもよい）</small></span><input id="c4" inputmode="decimal" value="">
+<span>全体の電圧 V <small>V</small></span><input id="Vt" inputmode="decimal" value="10">
+</div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>電場と電位のちがいは？</dt><dd>電場 E は +1C の電荷が受ける力（向きのある量、N/C＝V/m）、電位 V は +1C の電荷がもつ位置エネルギー（向きのない量、V）です。点電荷 Q から r の所では E＝kQ/r²、V＝kQ/r（無限遠を0）です。</dd>
+<dt>極板の間に誘電体を入れるとどうなる？</dt><dd>電気容量は比誘電率 εr 倍になります。電池につないだままなら V は同じで Q が εr 倍、電池を外してからなら Q は同じで V が 1/εr 倍になります。</dd>
+<dt>直列のとき各コンデンサーの電圧は？</dt><dd>直列では電荷 Q がどれも同じなので、電圧は V₁＝Q/C₁ のように容量の小さいものほど大きくなります。並列では電圧が共通で、電荷 Q₁＝C₁V が容量に比例します。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。ε₀＝8.854×10⁻¹² F/m、k＝1/(4πε₀)≒8.988×10⁹ N·m²/C² を使います（問題で k＝9.0×10⁹ とある時は少しずれます）。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/ohm/?utm_source=condenser&amp;utm_medium=site&amp;utm_campaign=ohm">オームの法則</a><a href="https://mirai-type-lab.github.io/hikari/?utm_source=condenser&amp;utm_medium=site&amp;utm_campaign=hikari">光の屈折とレンズ</a><a href="https://mirai-type-lab.github.io/nami/?utm_source=condenser&amp;utm_medium=site&amp;utm_campaign=nami">波とドップラー効果</a><a href="https://mirai-type-lab.github.io/energy/?utm_source=condenser&amp;utm_medium=site&amp;utm_campaign=energy">仕事とエネルギー</a><a href="https://mirai-type-lab.github.io/enundou/?utm_source=condenser&amp;utm_medium=site&amp;utm_campaign=enundou">円運動と万有引力</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','condenser_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/×10\^?/g,'e').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(x===0)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+var E0=8.854e-12,K=1/(4*Math.PI*E0);
+/* 1 */
+function c1(){var q1=num($('q1').value),q2=num($('q2').value),r=num($('r').value),er=num($('er1').value),L=[],R=[];
+ if(!isFinite(q1)||!(r>0)){box('r1',[]);$('s1').innerHTML='q₁ と、0より大きい距離 r を入れてください。';return}
+ if(!(er>=1))er=1;var k=K/er;
+ L.push('k＝1/(4πε₀εr)＝'+f(K)+(er!==1?'÷'+f(er):'')+'＝'+f(k)+' N·m²/C²');
+ if(isFinite(q2)){var F=k*q1*q2/(r*r);R.push(['静電気力の大きさ F',f(Math.abs(F))+' N'],['向き',F>0?'反発（しりぞけ合う）':(F<0?'引き合う':'力なし')]);
+  L.push('F＝k|q₁q₂|/r²＝'+f(k)+'×|'+f(q1)+'×'+f(q2)+'|÷'+f(r)+'²＝'+f(Math.abs(F))+' N（'+(F>0?'同じ符号なので反発':(F<0?'ちがう符号なので引き合う':'0'))+'）');
+  var U=k*q1*q2/r;R.push(['静電気力の位置エネルギー',f(U)+' J']);L.push('位置エネルギー U＝kq₁q₂/r＝'+f(U)+' J（無限遠を0）')}
+ var E=k*q1/(r*r),Vp=k*q1/r;
+ R.push(['q₁ が r の所につくる電場',f(Math.abs(E))+' N/C'],['電場の向き',q1>0?'q₁ から遠ざかる向き':(q1<0?'q₁ に向かう向き':'なし')],['q₁ による電位',f(Vp)+' V']);
+ L.push('電場 E＝k|q₁|/r²＝'+f(k)+'×'+f(Math.abs(q1))+'÷'+f(r)+'²＝'+f(Math.abs(E))+' N/C');
+ L.push('電位 V＝kq₁/r＝'+f(k)+'×'+f(q1)+'÷'+f(r)+'＝'+f(Vp)+' V（無限遠を0）');
+ if(isFinite(q2))L.push('確かめ：F＝q₂E → '+f(Math.abs(q2))+'×'+f(Math.abs(E))+'＝'+f(Math.abs(q2*E))+' N');
+ box('r1',R);$('s1').innerHTML=L.join('<br>')}
+/* 2 */
+function c2(){var S=num($('S').value),d=num($('d').value),er=num($('er2').value),V=num($('V').value),L=[],R=[];
+ if(!(S>0)||!(d>0)){box('r2',[]);$('s2').innerHTML='面積と間隔を0より大きく入れてください。';return}
+ if(!(er>=1))er=1;var C=er*E0*S/d;
+ L.push('C＝εr ε₀ S/d＝'+f(er)+'×'+f(E0)+'×'+f(S)+'÷'+f(d)+'＝'+f(C)+' F（＝'+f(C*1e12)+' pF＝'+f(C*1e6)+' μF）');
+ R.push(['電気容量 C',f(C)+' F'],['pF で',f(C*1e12)+' pF']);
+ if(isFinite(V)){var Q=C*V,U=C*V*V/2,E=V/d;
+  R.push(['たまる電荷 Q',f(Q)+' C'],['静電エネルギー U',f(U)+' J'],['極板間の電場 E',f(E)+' V/m'],['極板どうしの引力',f(Q*E/2)+' N']);
+  L.push('Q＝CV＝'+f(C)+'×'+f(V)+'＝'+f(Q)+' C');
+  L.push('U＝½CV²＝½×'+f(C)+'×'+f(V)+'²＝'+f(U)+' J（＝½QV＝Q²/2C）');
+  L.push('E＝V/d＝'+f(V)+'÷'+f(d)+'＝'+f(E)+' V/m');
+  L.push('極板どうしが引き合う力 F＝½QE＝'+f(Q*E/2)+' N')}
+ box('r2',R);$('s2').innerHTML=L.join('<br>')}
+/* 3 */
+function c3(){var cn=$('cn').value,Vt=num($('Vt').value),cs=[],L=[],R=[];
+ ['c1','c2','c3','c4'].forEach(function(k,i){var v=num($(k).value);if(v>0)cs.push([i+1,v])});
+ if(cs.length<1){box('r3',[]);$('s3').innerHTML='容量を1つ以上、0より大きく入れてください。';return}
+ var C,parts=cs.map(function(c){return 'C'+'₁₂₃₄'[c[0]-1]});
+ if(cn==='p'){C=cs.reduce(function(s,c){return s+c[1]},0);L.push('並列：C＝'+cs.map(function(c){return f(c[1])}).join('＋')+'＝'+f(C)+' μF（電圧が共通）')}
+ else{var inv=cs.reduce(function(s,c){return s+1/c[1]},0);C=1/inv;L.push('直列：1/C＝'+cs.map(function(c){return '1/'+f(c[1])}).join('＋')+'＝'+f(inv)+' → C＝'+f(C)+' μF（電荷が共通）')}
+ R.push(['合成容量 C',f(C)+' μF']);
+ if(isFinite(Vt)){var Q=C*Vt;R.push(['全体の電荷 Q',f(Q)+' μC'],['全体のエネルギー',f(C*Vt*Vt/2*1e-6)+' J']);
+  L.push('Q＝CV＝'+f(C)+'×'+f(Vt)+'＝'+f(Q)+' μC（＝'+f(Q*1e-6)+' C）');
+  cs.forEach(function(c,i){var n=parts[i];
+   if(cn==='p'){var q=c[1]*Vt;R.push([n+' の電荷',f(q)+' μC']);L.push(n+'：電圧 '+f(Vt)+' V、電荷 Q＝'+f(c[1])+'×'+f(Vt)+'＝'+f(q)+' μC')}
+   else{var v=Q/c[1];R.push([n+' の電圧',f(v)+' V']);L.push(n+'：電荷 '+f(Q)+' μC、電圧 V＝Q/C＝'+f(Q)+'÷'+f(c[1])+'＝'+f(v)+' V')}});
+  L.push('全体のエネルギー U＝½CV²＝'+f(C*Vt*Vt/2*1e-6)+' J')}
+ box('r3',R);$('s3').innerHTML=L.join('<br>')}
+var IDS=['q1','q2','r','er1','S','d','er2','V','cn','c1','c2','c3','c4','Vt'];
+function all(){c1();c2();c3()}
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
