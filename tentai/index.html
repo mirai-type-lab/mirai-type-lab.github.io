@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天体の計算｜太陽の南中高度と影の長さ・星の日周運動と年周運動・等級と明るさ・年周視差と距離（途中式つき）</title>
+<meta name="description" content="緯度と季節から太陽の南中高度（夏至・冬至・春分・秋分）と棒の影の長さ、星の日周運動（1時間に15°）・年周運動（1か月に30°）と同じ位置に見える時刻、等級の差と明るさの比、年周視差から距離（パーセク・光年）を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tentai/">
+<meta property="og:title" content="天体の計算（南中高度・影の長さ・日周運動・等級・年周視差、途中式つき）">
+<meta property="og:description" content="南中高度＝90°−緯度＋赤緯、星は1時間に15°・1か月に30°、等級が5ちがうと明るさ100倍を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tentai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"天体の計算","url":"https://mirai-type-lab.github.io/tentai/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"太陽の南中高度の求め方は？","acceptedAnswer":{"@type":"Answer","text":"北半球では、春分・秋分は 90°−緯度、夏至は 90°−緯度＋23.4°、冬至は 90°−緯度−23.4° です。"}},{"@type":"Question","name":"星は1時間に何度動く？","acceptedAnswer":{"@type":"Answer","text":"日周運動では1時間に約15°（360°÷24時間）、年周運動では同じ時刻に見ると1か月に約30°（1日に約1°）動きます。"}},{"@type":"Question","name":"等級が1ちがうと明るさは何倍？","acceptedAnswer":{"@type":"Answer","text":"等級が5ちがうと明るさは100倍なので、1ちがうと100の5乗根で約2.5倍です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+h3{font-size:13px;margin:10px 0 4px;color:#555}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>天体の計算</h1>
+<p class="sub">太陽の南中高度・影の長さ・星の動き・等級と明るさ・年周視差を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。中学・高校の理科のモデル（地軸の傾き 23.4°、星は1日に1回転・1年で1回転）で計算します。</p>
+
+<h2>1. 太陽の南中高度と影の長さ</h2>
+<div class="card">
+<div class="g">
+<span>観測する場所の緯度（°） <small>北緯は＋、南緯は−。東京は約35.7</small></span><input id="la" inputmode="decimal" value="35">
+<span>日</span><select id="se"><option value="0">春分・秋分</option><option value="1">夏至</option><option value="-1">冬至</option><option value="x">太陽の赤緯を入れる</option></select>
+<span>太陽の赤緯（°） <small>「赤緯を入れる」の時だけ使う</small></span><input id="dc" inputmode="decimal" value="10">
+<span>地軸の傾き（°）</span><input id="ax" inputmode="decimal" value="23.4">
+<span>棒の長さ <small>影の長さを出す。単位は自由</small></span><input id="bo" inputmode="decimal" value="1">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 星の日周運動・年周運動（動いた角度）</h2>
+<div class="card">
+<div class="g">
+<span>時間の差（時間） <small>同じ日の中で何時間後か。前なら−</small></span><input id="hr" inputmode="decimal" value="3">
+<span>日数の差（日） <small>同じ時刻に何日後に見たか。1か月＝30日</small></span><input id="dy" inputmode="decimal" value="60">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 同じ位置に星が見える時刻</h2>
+<div class="card">
+<div class="g">
+<span>観察した時刻 <small>「21:00」の形</small></span><input id="tm" value="21:00">
+<span>何日後 <small>前なら−</small></span><input id="nd" inputmode="decimal" value="30">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 等級と明るさ</h2>
+<div class="card">
+<div class="g">
+<span>星①の等級</span><input id="m1" inputmode="decimal" value="1">
+<span>星②の等級 <small>数が小さいほど明るい</small></span><input id="m2" inputmode="decimal" value="6">
+</div>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+
+<h2>5. 年周視差 ⇔ 距離</h2>
+<div class="card">
+<div class="g">
+<span>年周視差（秒角 ″）</span><input id="px" inputmode="decimal" value="0.1">
+<span>距離（光年） <small>年周視差を空にすると距離から計算</small></span><input id="ly" inputmode="decimal" value="">
+</div>
+<div class="res" id="o5"></div>
+<div class="steps" id="s5"></div>
+</div>
+
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>南中高度の式は？</dt><dd>北半球で太陽が南にあるとき、南中高度＝90°−緯度＋太陽の赤緯 です。太陽の赤緯は春分・秋分で0°、夏至で＋23.4°、冬至で−23.4°なので、夏至は 90°−緯度＋23.4°、冬至は 90°−緯度−23.4° になります。答えが90°をこえたら、太陽は天頂より北側を通り、高度は 180° からひいた値です。</dd>
+<dt>影の長さはどう求める？</dt><dd>長さ L の棒をまっすぐ立てたとき、太陽の高度が h なら影の長さは L÷tan h です。高度が45°なら棒と同じ長さ、低いほど影は長くなります。</dd>
+<dt>星が1時間に15°動くのはなぜ？</dt><dd>地球が24時間で1回（360°）自転しているので、星は1時間に 360÷24＝15° 東から西へ動いて見えます（日周運動）。北の空では北極星を中心に反時計回りです。</dd>
+<dt>同じ時刻に見る星が1か月で30°動くのはなぜ？</dt><dd>地球が1年（約365日）で太陽のまわりを1回公転するので、同じ時刻に見る星は1日に約1°、1か月に約30°西へずれます（年周運動）。そのため同じ位置に見える時刻は1日に約4分、1か月に約2時間早くなります。</dd>
+<dt>等級と明るさの関係は？</dt><dd>1等星は6等星の100倍明るいと決められていて、等級が1ちがうと明るさは約2.5倍（100の5乗根）です。等級が小さいほど明るく、マイナスの等級もあります。</dd>
+<dt>年周視差から距離を出す式は？</dt><dd>距離（パーセク）＝1÷年周視差（秒角）。1パーセクは約3.26光年、約3.09×10¹³ km です。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。太陽の赤緯は年によって少しちがいます。正確な日の出・南中の時刻や高度は国立天文台の暦計算室を確かめてください。</p>
+<p class="links"><a href="https://eco.mtk.nao.ac.jp/koyomi/">国立天文台 暦計算室</a></p>
+<p class="links"><a href="https://mirai-type-lab.github.io/hinode/?utm_source=tentai&amp;utm_medium=site&amp;utm_campaign=hinode">日の出・日の入り</a><a href="https://mirai-type-lab.github.io/tsuki/?utm_source=tentai&amp;utm_medium=site&amp;utm_campaign=tsuki">月の満ち欠け</a><a href="https://mirai-type-lab.github.io/jishin/?utm_source=tentai&amp;utm_medium=site&amp;utm_campaign=jishin">地震の計算</a><a href="https://mirai-type-lab.github.io/hyoko/?utm_source=tentai&amp;utm_medium=site&amp;utm_campaign=hyoko">標高と気温・気圧</a><a href="https://mirai-type-lab.github.io/enundou/?utm_source=tentai&amp;utm_medium=site&amp;utm_campaign=enundou">円運動と万有引力</a><a href="https://mirai-type-lab.github.io/sankakuhi/?utm_source=tentai&amp;utm_medium=site&amp;utm_campaign=sankakuhi">三角比</a><a href="https://mirai-type-lab.github.io/?utm_source=tentai&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','tentai_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ：]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-40)return '0';var a=Math.abs(x);if(a>=1e6||a<1e-3){var e=x.toExponential(3).split('e');return (+e[0])+'×10<sup>'+(+e[1])+'</sup>'}return String(+x.toPrecision(4))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function msg(o,s,t){box(o,[]);$(s).innerHTML=t}
+var R=Math.PI/180;
+function hm(s){s=z2h(s).replace(/\s/g,'');var p=s.split(':');if(p.length!==2||p[0]===''||p[1]==='')return NaN;var h=Number(p[0]),m=Number(p[1]);if(isNaN(h)||isNaN(m))return NaN;return h*60+m}
+function hs(t){var d=1440,x=((Math.round(t)%d)+d)%d;var h=Math.floor(x/60),m=x-h*60;return h+':'+(m<10?'0':'')+m}
+function c1(){var la=num($('la').value),se=$('se').value,ax=num($('ax').value),bo=num($('bo').value),O=[],L=[];
+ if(isNaN(la)||la<-90||la>90){msg('o1','s1','緯度を−90〜90で入れてください。');return}
+ var d;if(se==='x'){d=num($('dc').value);if(isNaN(d)||d<-90||d>90){msg('o1','s1','太陽の赤緯を−90〜90で入れてください。');return}L.push('太陽の赤緯 '+f(d)+'°')}
+ else{if(isNaN(ax)){msg('o1','s1','地軸の傾きを入れてください。');return}d=Number(se)*ax;L.push(se==='0'?'春分・秋分の太陽の赤緯は 0°':(se==='1'?'夏至の太陽の赤緯は＋':'冬至の太陽の赤緯は−')+(se==='0'?'':f(ax)+'°'))}
+ var h=90-Math.abs(la-d),dir=la>=d?'南':'北';
+ L.push('南中高度＝90°−|緯度−赤緯|＝90°−|'+f(la)+'−('+f(d)+')|＝'+f(h)+'°'+(la>=0&&la<d?'（太陽は天頂より北を通る）':''));
+ if(la>=0&&la>=d)L.push('北半球のふつうの形：90°−緯度＋赤緯＝90−'+f(la)+'＋('+f(d)+')＝'+f(h)+'°');
+ O.push(['南中高度',h>0?f(h)+'°':'のぼらない'],['太陽の向き',h>0?dir+'の空':'-']);
+ if(h<=0)L.push('高度が0°以下なので、この日は太陽が地平線の上に出ません（極夜）。');
+ if(h>0&&Math.abs(la+d)>=90)L.push('真夜中も太陽が沈みません（白夜）。');
+ if(h>0&&bo>0){if(h>=90){O.push(['影の長さ','0（真上）']);L.push('高度90°なので影はできません')}else{var s=bo/Math.tan(h*R);O.push(['影の長さ',f(s)]);L.push('影の長さ＝棒の長さ÷tan(高度)＝'+f(bo)+'÷tan'+f(h)+'°＝'+f(bo)+'÷'+f(Math.tan(h*R))+'＝'+f(s))}}
+ var hs_=90-Math.abs(la-ax),hw=90-Math.abs(la+ax);O.push(['夏至と冬至の差',f(hs_-hw)+'°']);L.push('同じ場所で 夏至 '+f(hs_)+'°・冬至 '+f(hw)+'°（差は '+f(hs_-hw)+'°）');
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var h=num($('hr').value),d=num($('dy').value),O=[],L=[];
+ if(isNaN(h))h=0;if(isNaN(d))d=0;
+ var a=15*h,b=d*360/365,c=a+b;
+ L.push('日周運動：360°÷24時間＝15°/時間 → 15×'+f(h)+'＝'+f(a)+'°');
+ L.push('年周運動：360°÷365日≒0.986°/日（1か月で約30°） → '+f(d)+'×360÷365＝'+f(b)+'°（1か月30°で数えると '+f(d)+'÷30×30＝'+f(d)+'°）');
+ L.push('合わせて '+f(a)+'＋'+f(b)+'＝'+f(c)+'°。南の空では東→西、北の空では北極星を中心に反時計回り');
+ O.push(['日周運動',f(a)+'°'],['年周運動',f(b)+'°'],['合計（1日1°なら）',f(a+d)+'°'],['合計（正確）',f(c)+'°']);
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+function c3(){var t=hm($('tm').value),n=num($('nd').value),O=[],L=[];
+ if(isNaN(t)){msg('o3','s3','時刻を「21:00」の形で入れてください。');return}if(isNaN(n)){msg('o3','s3','日数を入れてください。');return}
+ var e1=4*n,e2=n*1440/365.2422;
+ L.push('星は1日に約1°先へ進むので、同じ位置に来る時刻は1日に約4分早くなる（1°は15°/時間で4分）');
+ L.push('めやす：4分×'+f(n)+'＝'+f(e1)+' 分早い → '+hs(t-e1));
+ L.push('正確には 1日あたり 1440分÷365.24＝3分56秒 → '+f(e2)+' 分早い → '+hs(t-e2));
+ O.push(['同じ位置に見える時刻',hs(t-e1)],['早くなる時間',f(e1)+' 分'],['正確な計算',hs(t-e2)]);
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+function c4(){var a=num($('m1').value),b=num($('m2').value),O=[],L=[];
+ if(isNaN(a)||isNaN(b)){msg('o4','s4','2つの等級を入れてください。');return}
+ var dm=b-a,r=Math.pow(100,dm/5);
+ L.push('等級が5ちがうと100倍なので 明るさの比＝100^(差÷5)＝100^('+f(dm)+'÷5)＝10^'+f(0.4*dm)+'＝'+f(r)+' 倍');
+ L.push('1等級あたり 100^(1/5)＝'+f(Math.pow(100,0.2))+' 倍');
+ O.push([dm>=0?'①は②の何倍明るい':'②は①の何倍明るい',f(dm>=0?r:1/r)+' 倍'],['等級の差',f(Math.abs(dm))]);
+ box('o4',O);$('s4').innerHTML=L.join('<br>')}
+function c5(){var p=num($('px').value),y=num($('ly').value),O=[],L=[],pc=3.2616,lykm=9.4607e12;
+ if(!isNaN(p)){if(!(p>0)){msg('o5','s5','年周視差は0より大きく入れてください。');return}var d=1/p;y=d*pc;L.push('距離（パーセク）＝1÷年周視差＝1÷'+f(p)+'＝'+f(d)+' pc')}
+ else{if(!(y>0)){msg('o5','s5','年周視差か距離を入れてください。');return}var d=y/pc;p=1/d;L.push('パーセク＝光年÷3.26＝'+f(y)+'÷'+f(pc)+'＝'+f(d)+' pc、年周視差＝1÷'+f(d)+'＝'+f(p)+'″')}
+ L.push('光年＝パーセク×3.26＝'+f(d)+'×'+f(pc)+'＝'+f(y)+' 光年、km＝光年×9.46×10<sup>12</sup>＝'+f(y*lykm)+' km');
+ O.push(['年周視差',f(p)+'″'],['距離（pc）',f(d)+' pc'],['距離（光年）',f(y)+' 光年'],['距離（km）',f(y*lykm)+' km']);
+ box('o5',O);$('s5').innerHTML=L.join('<br>')}
+var IDS=['la','se','dc','ax','bo','hr','dy','tm','nd','m1','m2','px','ly'];
+function all(){c1();c2();c3();c4();c5()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
