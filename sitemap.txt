@@ -198,6 +198,7 @@ https://mirai-type-lab.github.io/fukusosu/
 https://mirai-type-lab.github.io/furiko/
 https://mirai-type-lab.github.io/furusato/
 https://mirai-type-lab.github.io/furyoku/
+https://mirai-type-lab.github.io/jishin/
 https://mirai-type-lab.github.io/futoushiki/
 https://mirai-type-lab.github.io/fuusoku/
 https://mirai-type-lab.github.io/gamen/

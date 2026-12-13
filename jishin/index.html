@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地震の計算｜初期微動継続時間と震源距離・P波S波の速さ・発生時刻・マグニチュードとエネルギー（途中式つき）</title>
+<meta name="description" content="初期微動継続時間から震源までの距離（大森公式）、2地点の記録からP波・S波の速さと地震の発生時刻、到着時刻、緊急地震速報からS波が来るまでの時間、震央距離と深さ、マグニチュードとエネルギーの差を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jishin/">
+<meta property="og:title" content="地震の計算（初期微動継続時間・P波S波・発生時刻・マグニチュード、途中式つき）">
+<meta property="og:description" content="震源距離 D＝kT、P波・S波の速さと発生時刻、M が1ふえるとエネルギー約32倍を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jishin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"地震の計算","url":"https://mirai-type-lab.github.io/jishin/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"初期微動継続時間から震源距離を求めるには？","acceptedAnswer":{"@type":"Answer","text":"P波の速さ Vp、S波の速さ Vs のとき、震源距離 D と初期微動継続時間 T には D／Vs − D／Vp ＝ T の関係があり、D＝Vp×Vs÷(Vp−Vs)×T です。震源距離は初期微動継続時間に比例します（大森公式 D＝kT）。"}},{"@type":"Question","name":"地震の発生時刻はどう求める？","acceptedAnswer":{"@type":"Answer","text":"2地点の震源距離の差をP波の到着時刻の差でわるとP波の速さが出ます。ある地点のP波の到着時刻から、震源距離÷P波の速さ の時間だけさかのぼった時刻が発生時刻です。"}},{"@type":"Question","name":"マグニチュードが1大きいとエネルギーは何倍？","acceptedAnswer":{"@type":"Answer","text":"マグニチュードが1大きいと地震のエネルギーは約32倍（10の1.5乗）、2大きいと1000倍になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+h3{font-size:13px;margin:10px 0 4px;color:#555}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>地震の計算</h1>
+<p class="sub">初期微動継続時間・震源距離・P波とS波・発生時刻・マグニチュードを途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。時刻は「10:15:20」（時:分:秒）や「15:20」（分:秒）の形で入れられます。P波・S波は地面の中をいつも同じ速さで進むものとして計算します（中学・高校の理科のモデル）。</p>
+<div class="g">
+<span>P波の速さ Vp（km/s） <small>実際は約5〜7。問題文の値に</small></span><input id="vp" inputmode="decimal" value="6">
+<span>S波の速さ Vs（km/s） <small>実際は約3〜4。P波より遅い</small></span><input id="vs" inputmode="decimal" value="3.5">
+</div>
+
+<h2>1. 初期微動継続時間 ⇔ 震源距離（大森公式）</h2>
+<div class="card">
+<div class="g">
+<span>初期微動継続時間 T（秒） <small>P波が着いてからS波が着くまで</small></span><input id="t1" inputmode="decimal" value="10">
+<span>震源距離 D（km） <small>T を空にすると D から T を計算</small></span><input id="d1" inputmode="decimal" value="">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 2地点の記録 → P波・S波の速さと発生時刻</h2>
+<div class="card">
+<h3>地点A</h3>
+<div class="g">
+<span>震源距離（km）</span><input id="da" inputmode="decimal" value="60">
+<span>P波が着いた時刻</span><input id="pa" value="10:00:10">
+<span>S波が着いた時刻 <small>わからなければ空</small></span><input id="sa" value="10:00:20">
+</div>
+<h3>地点B</h3>
+<div class="g">
+<span>震源距離（km）</span><input id="db" inputmode="decimal" value="120">
+<span>P波が着いた時刻</span><input id="pb" value="10:00:20">
+<span>S波が着いた時刻 <small>わからなければ空</small></span><input id="sb" value="10:00:40">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 発生時刻と震源距離 → P波・S波が着く時刻</h2>
+<div class="card">
+<div class="g">
+<span>地震の発生時刻</span><input id="t3" value="10:00:00">
+<span>震源距離 D（km）</span><input id="d3" inputmode="decimal" value="84">
+</div>
+<p class="note">P波・S波の速さは、いちばん上で入れた値を使います。</p>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 緊急地震速報からS波が来るまでの時間</h2>
+<div class="card">
+<div class="g">
+<span>震源に近い観測点までの震源距離（km）</span><input id="d4" inputmode="decimal" value="20">
+<span>P波をとらえてから速報が出るまで（秒）</span><input id="w4" inputmode="decimal" value="4">
+<span>自分のいる場所の震源距離（km）</span><input id="x4" inputmode="decimal" value="100">
+</div>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+
+<h2>5. 震央距離と震源の深さ → 震源距離</h2>
+<div class="card">
+<div class="g">
+<span>震央距離（km） <small>地表で震央までの距離</small></span><input id="e5" inputmode="decimal" value="30">
+<span>震源の深さ（km）</span><input id="h5" inputmode="decimal" value="40">
+</div>
+<div class="res" id="o5"></div>
+<div class="steps" id="s5"></div>
+</div>
+
+<h2>6. マグニチュードとエネルギー</h2>
+<div class="card">
+<div class="g">
+<span>地震①のマグニチュード</span><input id="m6" inputmode="decimal" value="7">
+<span>地震②のマグニチュード</span><input id="n6" inputmode="decimal" value="9">
+</div>
+<div class="res" id="o6"></div>
+<div class="steps" id="s6"></div>
+</div>
+
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>初期微動と主要動のちがいは？</dt><dd>地震が起きると速いP波と遅いS波が同時に出ます。先に着くP波による小さなゆれが初期微動、あとから着くS波による大きなゆれが主要動です。P波が着いてからS波が着くまでの時間を初期微動継続時間（P-S時間）といいます。</dd>
+<dt>初期微動継続時間から震源距離を求める式は？</dt><dd>D／Vs − D／Vp ＝ T から D＝Vp×Vs÷(Vp−Vs)×T。震源距離は初期微動継続時間に比例し、D＝kT と書けます（大森公式）。たとえば Vp＝6 km/s、Vs＝3 km/s なら k＝6 で、T が10秒なら60 km です。</dd>
+<dt>P波・S波の速さと発生時刻の求め方は？</dt><dd>2地点の震源距離の差を、P波の到着時刻の差でわると P波の速さになります（S波も同じ）。発生時刻は、ある地点のP波の到着時刻から「震源距離÷P波の速さ」秒さかのぼった時刻です。グラフでは、P波の線を震源距離0までのばしたところが発生時刻です。</dd>
+<dt>震度とマグニチュードのちがいは？</dt><dd>マグニチュードは地震そのものの規模で、1つの地震に1つの値です。震度はそれぞれの場所のゆれの強さで、ふつう震源から遠いほど小さくなります。日本の震度は0〜7の10階級（5と6は弱・強）です。</dd>
+<dt>マグニチュードが1ちがうとエネルギーは何倍？</dt><dd>エネルギーは約32倍（10の1.5乗）、2ちがうと1000倍です。エネルギーの目安は log₁₀E＝4.8＋1.5M（E の単位は J）で計算します。</dd>
+<dt>緊急地震速報が間に合わないのはどんなとき？</dt><dd>震源に近い場所では、速報が出るより先にS波（強いゆれ）が着くことがあります。このページの4は、地震波がいつも同じ速さで進むとした計算のめやすです。実際の速報や地震の情報は気象庁の発表を確かめてください。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。地震の大きさや被害の予測をするものではありません。</p>
+<p class="links"><a href="https://www.jma.go.jp/jma/kishou/know/jishin/index.html">気象庁 地震について</a><a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/index.html">気象庁 緊急地震速報について</a></p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nami/?utm_source=jishin&amp;utm_medium=site&amp;utm_campaign=nami">波とドップラー効果</a><a href="https://mirai-type-lab.github.io/touka/?utm_source=jishin&amp;utm_medium=site&amp;utm_campaign=touka">等加速度運動</a><a href="https://mirai-type-lab.github.io/hyoko/?utm_source=jishin&amp;utm_medium=site&amp;utm_campaign=hyoko">標高と気温・気圧</a><a href="https://mirai-type-lab.github.io/sonae/?utm_source=jishin&amp;utm_medium=site&amp;utm_campaign=sonae">家のそなえチェック</a><a href="https://mirai-type-lab.github.io/news/c/bousai/?utm_source=jishin&amp;utm_medium=site&amp;utm_campaign=bousai">ネタぴよ 防災のニュース</a><a href="https://mirai-type-lab.github.io/?utm_source=jishin&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','jishin_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ：]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-40)return '0';var a=Math.abs(x);if(a>=1e6||a<1e-3){var e=x.toExponential(3).split('e');return (+e[0])+'×10<sup>'+(+e[1])+'</sup>'}return String(+x.toPrecision(4))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function msg(o,s,t){box(o,[]);$(s).innerHTML=t}
+function tm(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;var p=s.split(':');if(p.length>3)return NaN;var t=0;for(var i=0;i<p.length;i++){if(p[i]===''||isNaN(Number(p[i])))return NaN;t=t*60+Number(p[i])}return t}
+function ts(t){if(!isFinite(t))return '-';var d=86400,x=((t%d)+d)%d;x=Math.round(x*100)/100;var h=Math.floor(x/3600),m=Math.floor((x-h*3600)/60),s=x-h*3600-m*60;s=Math.round(s*100)/100;return h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+String(s)}
+function V(){var p=num($('vp').value),s=num($('vs').value);return {p:p,s:s,ok:p>0&&s>0&&p>s}}
+function c1(){var v=V(),T=num($('t1').value),D=num($('d1').value),O=[],L=[];
+ if(!v.ok){msg('o1','s1','P波・S波の速さを0より大きく、P波のほうを速く入れてください。');return}
+ var k=v.p*v.s/(v.p-v.s);
+ L.push('S波が着くまでの時間 D÷Vs と P波が着くまでの時間 D÷Vp の差が T なので D÷'+f(v.s)+'−D÷'+f(v.p)+'＝T');
+ L.push('比例定数 k＝Vp×Vs÷(Vp−Vs)＝'+f(v.p)+'×'+f(v.s)+'÷('+f(v.p)+'−'+f(v.s)+')＝'+f(k)+' km/s');
+ if(!isNaN(T)){if(!(T>=0)){msg('o1','s1','初期微動継続時間は0以上で入れてください。');return}D=k*T;L.push('震源距離 D＝kT＝'+f(k)+'×'+f(T)+'＝'+f(D)+' km')}
+ else{if(!(D>=0)){msg('o1','s1','初期微動継続時間か震源距離を入れてください。');return}T=D/k;L.push('初期微動継続時間 T＝D÷k＝'+f(D)+'÷'+f(k)+'＝'+f(T)+' 秒')}
+ L.push('確かめ：P波は '+f(D)+'÷'+f(v.p)+'＝'+f(D/v.p)+' 秒後、S波は '+f(D)+'÷'+f(v.s)+'＝'+f(D/v.s)+' 秒後に着く');
+ O.push(['大森公式の k',f(k)+' km/s'],['震源距離 D',f(D)+' km'],['初期微動継続時間 T',f(T)+' 秒'],['P波・S波が着くまで',f(D/v.p)+'・'+f(D/v.s)+' 秒']);
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var da=num($('da').value),db=num($('db').value),pa=tm($('pa').value),pb=tm($('pb').value),sa=tm($('sa').value),sb=tm($('sb').value),O=[],L=[];
+ if(!(da>=0)||!(db>=0)||da===db){msg('o2','s2','2地点の震源距離を、ちがう値で入れてください。');return}
+ if(isNaN(pa)||isNaN(pb)){msg('o2','s2','P波が着いた時刻を「10:00:10」の形で入れてください。');return}
+ if(pb===pa){msg('o2','s2','P波の到着時刻が同じなので、速さが決まりません。');return}
+ var vp=(db-da)/(pb-pa);
+ L.push('P波の速さ＝震源距離の差÷到着時刻の差＝('+f(db)+'−'+f(da)+')÷('+f(pb-pa)+' 秒)＝'+f(vp)+' km/s');
+ if(!(vp>0)){msg('o2','s2','遠い地点のほうが先に着いています。距離と時刻を確かめてください。');return}
+ var t0=pa-da/vp;L.push('発生時刻＝地点AのP波の時刻 '+ts(pa)+' −'+f(da)+'÷'+f(vp)+'（'+f(da/vp)+' 秒）＝'+ts(t0));
+ O.push(['P波の速さ',f(vp)+' km/s'],['地震の発生時刻',ts(t0)]);
+ if(!isNaN(sa)&&!isNaN(sb)&&sb!==sa){var vs=(db-da)/(sb-sa);L.push('S波の速さ＝('+f(db)+'−'+f(da)+')÷('+f(sb-sa)+' 秒)＝'+f(vs)+' km/s');O.push(['S波の速さ',f(vs)+' km/s']);
+  var t0s=sa-da/vs;L.push('S波から求めた発生時刻 '+ts(t0s)+(Math.abs(t0s-t0)<0.5?'（P波と一致）':'（P波からの値とずれています。記録を確かめてください）'));
+  var Ta=sa-pa,Tb=sb-pb;L.push('初期微動継続時間：A '+f(Ta)+' 秒、B '+f(Tb)+' 秒');
+  if(Ta>0){var k=da/Ta;L.push('大森公式の k＝震源距離÷初期微動継続時間＝'+f(da)+'÷'+f(Ta)+'＝'+f(k)+' km/s');O.push(['大森公式の k',f(k)+' km/s'])}
+  O.push(['初期微動継続時間 A・B',f(Ta)+'・'+f(Tb)+' 秒'])}
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+function c3(){var v=V(),t0=tm($('t3').value),D=num($('d3').value),O=[],L=[];
+ if(!v.ok){msg('o3','s3','いちばん上のP波・S波の速さを確かめてください。');return}
+ if(isNaN(t0)||!(D>=0)){msg('o3','s3','発生時刻と震源距離を入れてください。');return}
+ var a=D/v.p,b=D/v.s;
+ L.push('P波：'+f(D)+'÷'+f(v.p)+'＝'+f(a)+' 秒後 → '+ts(t0+a));
+ L.push('S波：'+f(D)+'÷'+f(v.s)+'＝'+f(b)+' 秒後 → '+ts(t0+b));
+ L.push('初期微動継続時間＝'+f(b)+'−'+f(a)+'＝'+f(b-a)+' 秒');
+ O.push(['P波が着く時刻',ts(t0+a)],['S波が着く時刻',ts(t0+b)],['初期微動継続時間',f(b-a)+' 秒'],['P波・S波が着くまで',f(a)+'・'+f(b)+' 秒']);
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+function c4(){var v=V(),d=num($('d4').value),w=num($('w4').value),x=num($('x4').value),O=[],L=[];
+ if(!v.ok){msg('o4','s4','いちばん上のP波・S波の速さを確かめてください。');return}
+ if(!(d>=0)||!(w>=0)||!(x>=0)){msg('o4','s4','距離と時間を0以上で入れてください。');return}
+ var a=d/v.p,t=a+w,b=x/v.s,r=b-t;
+ L.push('観測点にP波が着くまで '+f(d)+'÷'+f(v.p)+'＝'+f(a)+' 秒、速報が出るのは発生から '+f(a)+'＋'+f(w)+'＝'+f(t)+' 秒後');
+ L.push('自分の場所にS波が着くのは '+f(x)+'÷'+f(v.s)+'＝'+f(b)+' 秒後');
+ L.push(r>0?'速報からS波まで '+f(b)+'−'+f(t)+'＝'+f(r)+' 秒':'S波のほうが '+f(-r)+' 秒早く着くので、速報は間に合わない');
+ var xm=t*v.s;L.push('速報が間に合わない範囲：震源距離 '+f(t)+'×'+f(v.s)+'＝'+f(xm)+' km 以内');
+ O.push(['速報が出るのは発生から',f(t)+' 秒後'],['S波が着くのは発生から',f(b)+' 秒後'],['S波まで残る時間',r>0?f(r)+' 秒':'間に合わない'],['間に合わない範囲',f(xm)+' km 以内']);
+ box('o4',O);$('s4').innerHTML=L.join('<br>')}
+function c5(){var e=num($('e5').value),h=num($('h5').value),O=[],L=[];
+ if(!(e>=0)||!(h>=0)){msg('o5','s5','震央距離と深さを0以上で入れてください。');return}
+ var D=Math.sqrt(e*e+h*h);L.push('三平方の定理：震源距離＝√(震央距離²＋深さ²)＝√('+f(e)+'²＋'+f(h)+'²)＝√'+f(e*e+h*h)+'＝'+f(D)+' km');
+ O.push(['震源距離',f(D)+' km']);var v=V();if(v.ok){var k=v.p*v.s/(v.p-v.s);O.push(['初期微動継続時間',f(D/k)+' 秒']);L.push('いちばん上の速さでは 初期微動継続時間＝'+f(D)+'÷'+f(k)+'＝'+f(D/k)+' 秒')}
+ box('o5',O);$('s5').innerHTML=L.join('<br>')}
+function c6(){var a=num($('m6').value),b=num($('n6').value),O=[],L=[];
+ if(isNaN(a)||isNaN(b)){msg('o6','s6','2つのマグニチュードを入れてください。');return}
+ var d=b-a,r=Math.pow(10,1.5*d),Ea=Math.pow(10,4.8+1.5*a),Eb=Math.pow(10,4.8+1.5*b);
+ L.push('エネルギーの比＝10^(1.5×(M②−M①))＝10^(1.5×'+f(d)+')＝10^'+f(1.5*d)+'＝'+f(r)+' 倍');
+ L.push('log₁₀E＝4.8＋1.5M より E①＝10^'+f(4.8+1.5*a)+'＝'+f(Ea)+' J、E②＝10^'+f(4.8+1.5*b)+'＝'+f(Eb)+' J');
+ L.push('めやす：M が1ふえると約32倍、0.2ふえると約2倍、2ふえると1000倍');
+ O.push(['②は①の何倍',f(r)+' 倍'],['マグニチュードの差',f(d)],['①のエネルギー',f(Ea)+' J'],['②のエネルギー',f(Eb)+' J']);
+ box('o6',O);$('s6').innerHTML=L.join('<br>')}
+var IDS=['vp','vs','t1','d1','da','pa','sa','db','pb','sb','t3','d3','d4','w4','x4','e5','h5','m6','n6'];
+function all(){c1();c2();c3();c4();c5();c6()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
