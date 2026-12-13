@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>個体数と細胞周期の計算｜標識再捕法・区画法・細胞周期の各期の時間（途中式つき）</title>
+<meta name="description" content="標識再捕法（N＝最初に標識した数×2回目に捕まえた数÷その中の標識つき）と区画法で個体数を推定、細胞数が増える速さから細胞周期の長さ、各期の細胞数の割合から間期・分裂期それぞれの時間を途中式つきで計算。中学理科・高校生物の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kotaisu/">
+<meta property="og:title" content="個体数と細胞周期の計算（標識再捕法・区画法・細胞周期、途中式つき）">
+<meta property="og:description" content="標識再捕法と区画法で個体数、細胞数の増え方から細胞周期、各期の細胞数から各期の時間を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kotaisu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"個体数と細胞周期の計算","url":"https://mirai-type-lab.github.io/kotaisu/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"標識再捕法の式は？","acceptedAnswer":{"@type":"Answer","text":"全体の個体数N＝最初に標識して放した数M×2回目に捕まえた数C÷その中の標識つきの数R です。全体に占める標識つきの割合が、2回目に捕まえた中の割合と同じと考えます。"}},{"@type":"Question","name":"細胞周期の各期の時間はどう求める？","acceptedAnswer":{"@type":"Answer","text":"細胞がばらばらの時期にある集団では、ある期の細胞数の割合はその期の長さの割合と同じなので、その期の時間＝細胞周期×その期の細胞数÷全体の細胞数 です。"}},{"@type":"Question","name":"細胞周期の長さは細胞数からどう求める？","acceptedAnswer":{"@type":"Answer","text":"細胞は1周期で2倍になるので、t時間でn0個がn個になったなら、周期T＝t×log2÷log(n÷n0) です。8倍になったなら3周期分です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>個体数と細胞周期の計算</h1>
+<p class="sub">標識再捕法・区画法・細胞周期を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。</p>
+
+<h2>1. 標識再捕法：動き回る生物の数</h2>
+<div class="card">
+<div class="g">
+<span>1回目に捕まえて標識をつけ、放した数 M</span><input id="mm" inputmode="decimal" value="50">
+<span>2回目に捕まえた数 C</span><input id="mc" inputmode="decimal" value="40">
+<span>そのうち標識がついていた数 R</span><input id="mr" inputmode="decimal" value="8">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 区画法：動かない（動きの少ない）生物の数</h2>
+<div class="card">
+<div class="g">
+<span>各区画で数えた数 <small>カンマか空白で区切る</small></span><input id="qv" value="12, 8, 10, 14, 6">
+<span>1区画の面積（m²）</span><input id="qa" inputmode="decimal" value="1">
+<span>調べたい場所全体の面積（m²）</span><input id="qt" inputmode="decimal" value="200">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 細胞周期：周期の長さと各期の時間</h2>
+<div class="card">
+<div class="g">
+<span>はじめの細胞数</span><input id="c0" inputmode="decimal" value="1000">
+<span>あとの細胞数</span><input id="c1" inputmode="decimal" value="8000">
+<span>かかった時間（時間） <small>空なら下の周期を使う</small></span><input id="ct" inputmode="decimal" value="60">
+<span>細胞周期（時間） <small>上の3つが入っていれば自動で計算</small></span><input id="cT" inputmode="decimal" value="">
+<span>間期の細胞数</span><input id="ni" inputmode="decimal" value="900">
+<span>前期の細胞数</span><input id="np" inputmode="decimal" value="50">
+<span>中期の細胞数</span><input id="nm" inputmode="decimal" value="20">
+<span>後期の細胞数</span><input id="na" inputmode="decimal" value="10">
+<span>終期の細胞数</span><input id="nt" inputmode="decimal" value="20">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>標識再捕法の考え方は？</dt><dd>全体 N 匹のうち M 匹に標識をつけて放し、よく混ざったあとで C 匹捕まえたら R 匹に標識があった、とします。「全体の中の標識つきの割合 M÷N」と「捕まえた中の割合 R÷C」が同じと考えて、N＝M×C÷R です。50匹に標識、2回目40匹のうち8匹が標識つきなら 50×40÷8＝250匹。</dd>
+<dt>標識再捕法が使えるのはどんなとき？</dt><dd>標識が落ちない・標識で生きやすさや捕まりやすさが変わらない・2回の調査の間に生まれる・死ぬ・出入りする数が少ない・放した個体が全体によく混ざる、という条件が必要です。よく動く魚・昆虫・小さなほ乳類などに使い、植物や動きの少ない生物には区画法を使います。</dd>
+<dt>区画法の計算は？</dt><dd>いくつかの区画（たとえば1m四方のわく）で数えた数の平均を出し、全体の面積÷1区画の面積 をかけます。平均10個体・1m²の区画・全体200m²なら 10×200÷1＝2000個体。</dd>
+<dt>細胞周期の長さは？</dt><dd>1回分裂すると細胞は2倍になります。60時間で1000個が8000個（8倍＝2×2×2）になったら3周期分なので、周期は60÷3＝20時間です。8倍のようにきりのよくない数でも、周期＝時間×log2÷log(あとの数÷はじめの数) で求められます。</dd>
+<dt>各期の時間は？</dt><dd>根の先端などのように細胞がばらばらの時期にある集団では、ある期にいる細胞数の割合＝その期の長さの割合 と考えます。間期の細胞が1000個中900個、周期20時間なら 間期は 20×900÷1000＝18時間 です。</dd>
+</dl>
+<p class="note">標識再捕法・区画法の数は推定値なので、問題で「整数で」「四捨五入して」とあればそれに合わせてください。細胞周期の計算は、すべての細胞が同じ速さで分裂し続ける（死なない）と考えたものです。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/jinzo/?utm_source=kotaisu&amp;utm_medium=site&amp;utm_campaign=jinzo">心臓・腎臓・酸素運搬の計算</a><a href="https://mirai-type-lab.github.io/kougousei/?utm_source=kotaisu&amp;utm_medium=site&amp;utm_campaign=kougousei">光合成・呼吸・蒸散の計算</a><a href="https://mirai-type-lab.github.io/dna/?utm_source=kotaisu&amp;utm_medium=site&amp;utm_campaign=dna">DNAと遺伝情報の計算</a><a href="https://mirai-type-lab.github.io/iden/?utm_source=kotaisu&amp;utm_medium=site&amp;utm_campaign=iden">遺伝の計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=kotaisu&amp;utm_medium=site&amp;utm_campaign=wariai">割合の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=kotaisu&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kotaisu_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、]/g,function(c){if(c==='，'||c==='、')return ',';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';var a=Math.abs(x);if(a!==0&&(a>=1e9||a<1e-4)){var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);return m+'×10<sup>'+e+'</sup>'}return String(+x.toPrecision(6))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function c1(){var m=num($('mm').value),c=num($('mc').value),r=num($('mr').value),L=[],O=[];
+ if(!(m>0&&c>0&&r>=0)){err('o1','s1','M・C・R を入れてください。');return}
+ if(r===0){err('o1','s1','標識つきが0匹だと計算できません（全体がとても多いか、よく混ざっていない可能性）。');return}
+ if(r>c){err('o1','s1','標識つきの数 R が2回目に捕まえた数 C より多くなっています。');return}
+ var n=m*c/r;
+ L.push('M÷N＝R÷C より N＝M×C÷R＝'+f(m)+'×'+f(c)+'÷'+f(r)+'＝'+f(m*c)+'÷'+f(r)+'＝'+f(n));
+ L.push('標識つきの割合＝'+f(r)+'÷'+f(c)+'＝'+f(r/c*100)+'%');
+ O.push(['推定した個体数 N',f(n)+' 匹',1]);O.push(['整数（四捨五入）',Math.round(n)+' 匹']);O.push(['2回目の中の標識つき',f(r/c*100)+' %']);
+ if(Math.abs(n-Math.round(n))>1e-9)L.push('割り切れないので、問題の指示（四捨五入など）に合わせてください。');
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var v=z2h($('qv').value).split(/[\s,]+/).filter(function(x){return x!==''}).map(Number),a=num($('qa').value),t=num($('qt').value),L=[],O=[];
+ if(!v.length||v.some(function(x){return !(x>=0)})){err('o2','s2','各区画の数を 0 以上の数で入れてください。');return}
+ var s=v.reduce(function(x,y){return x+y},0),av=s/v.length;
+ L.push('平均＝('+v.map(f).join('＋')+')÷'+v.length+'＝'+f(s)+'÷'+v.length+'＝'+f(av)+'（1区画あたり）');
+ O.push(['1区画あたりの平均',f(av)]);
+ if(a>0){L.push('1m²あたり＝'+f(av)+'÷'+f(a)+'＝'+f(av/a));O.push(['1m²あたり（個体密度）',f(av/a)]);
+  if(t>0){var n=av*t/a;L.push('全体＝'+f(av)+'×'+f(t)+'÷'+f(a)+'＝'+f(n));O.push(['全体の推定個体数',f(n),1]);O.push(['整数（四捨五入）',String(Math.round(n))])}}
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+function c3(){var a=num($('c0').value),b=num($('c1').value),t=num($('ct').value),T=num($('cT').value),L=[],O=[];
+ if(a>0&&b>a&&t>0){var g=Math.log(b/a)/Math.LN2;T=t/g;
+  L.push('増えた倍数＝'+f(b)+'÷'+f(a)+'＝'+f(b/a)+'倍＝2<sup>'+f(g)+'</sup> なので '+f(g)+' 回分裂');
+  L.push('細胞周期＝'+f(t)+'÷'+f(g)+'＝'+f(T)+'時間');
+  O.push(['分裂した回数',f(g)+' 回']);O.push(['細胞周期',f(T)+' 時間']);
+ }else if(a>0&&b>0&&b<=a&&t>0){L.push('あとの細胞数がはじめより多くないので、周期は計算しません。')}
+ if(!(T>0)){if(!L.length)L.push('周期を出すには細胞数2つと時間、または細胞周期を入れてください。');}
+ var nm=['間期','前期','中期','後期','終期'],id=['ni','np','nm','na','nt'],n=id.map(function(k){return num($(k).value)});
+ var ok=n.filter(function(x){return x>=0}),tot=ok.reduce(function(x,y){return x+y},0);
+ if(tot>0){L.push('合計の細胞数＝'+f(tot));var mt=0;
+  n.forEach(function(x,i){if(!(x>=0))return;var r=x/tot;
+   if(T>0){var h=T*r;if(i>0)mt+=h;L.push(nm[i]+'＝'+f(T)+'×'+f(x)+'÷'+f(tot)+'＝'+f(h)+'時間（'+f(h*60)+'分）');O.push([nm[i],f(h)+' 時間'])}
+   else{L.push(nm[i]+'の割合＝'+f(x)+'÷'+f(tot)+'＝'+f(r*100)+'%');O.push([nm[i]+'の割合',f(r*100)+' %'])}});
+  if(T>0)O.push(['分裂期（前〜終期）の合計',f(mt)+' 時間',1])}
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+var IDS=['mm','mc','mr','qv','qa','qt','c0','c1','ct','cT','ni','np','nm','na','nt'];
+function all(){c1();c2();c3()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
