@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音の速さと振動数の計算｜雷・花火までの距離、やまびこ、音の速さ、オシロスコープの振動数（途中式つき）</title>
+<meta name="description" content="光が見えてから音が聞こえるまでの秒数で雷・花火までの距離、やまびこ（反射）で壁や山までの距離、距離と時間から音の速さ、気温から空気中の音の速さ、1秒間の振動の回数やオシロスコープの目盛りから振動数(Hz)を途中式つきで計算。中学理科1年の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/oto/">
+<meta property="og:title" content="音の速さと振動数の計算（途中式つき）">
+<meta property="og:description" content="雷・花火までの距離、やまびこ、音の速さ、オシロスコープの振動数を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/oto/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"音の速さと振動数の計算","url":"https://mirai-type-lab.github.io/oto/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"雷までの距離の求め方は？","acceptedAnswer":{"@type":"Answer","text":"光はほとんど一瞬でとどくので、光が見えてから音が聞こえるまでの秒数×音の速さ（約340m/秒）で求めます。5秒なら340×5＝1700mで、約1.7km先です。"}},{"@type":"Question","name":"やまびこで山までの距離を求めるには？","acceptedAnswer":{"@type":"Answer","text":"音は山まで行って帰ってくるので、音の速さ×かかった時間÷2 です。声を出してから2秒後にやまびこが聞こえたら、340×2÷2＝340mです。"}},{"@type":"Question","name":"オシロスコープから振動数を求めるには？","acceptedAnswer":{"@type":"Answer","text":"1回の振動にかかる時間（周期）を目盛りから読み、振動数＝1÷周期 で求めます。横1目盛りが0.5ミリ秒で1回の振動が4目盛りなら、周期は2ミリ秒＝0.002秒で、振動数は500Hzです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>音の速さと振動数の計算</h1>
+<p class="sub">雷・花火までの距離・やまびこ・音の速さ・振動数を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。音の速さは問題文の値（ふつう340m/秒）を使います。気温が書いてあるときは「気温から」を使えます。</p>
+
+<h2>1. 雷・花火までの距離（光が見えてから音が聞こえるまで）</h2>
+<div class="card">
+<div class="g">
+<span>光が見えてから音が聞こえるまで (秒)</span><input id="at" inputmode="decimal" value="5">
+<span>音の速さ (m/秒)</span><input id="av" inputmode="decimal" value="340">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. やまびこ・反射（行って帰ってくる）</h2>
+<div class="card">
+<div class="g">
+<span>音を出してから、はね返った音が聞こえるまで (秒)</span><input id="bt" inputmode="decimal" value="2">
+<span>音の速さ (m/秒)</span><input id="bv" inputmode="decimal" value="340">
+<span>壁・山までの距離 (m) <small>こちらを入れると秒数を求めます（上の秒数は空に）</small></span><input id="bd" inputmode="decimal" value="">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 音の速さを求める（距離÷時間）</h2>
+<div class="card">
+<p class="note" style="margin:0 0 8px">2か所で聞いた時間の差から求めるときは、距離に「2か所の距離の差」、時間に「聞こえた時間の差」を入れます。</p>
+<div class="g">
+<span>音が進んだ距離 (m)</span><input id="cd" inputmode="decimal" value="680">
+<span>かかった時間 (秒)</span><input id="ct" inputmode="decimal" value="2">
+<span>気温 (℃) <small>空気中の音の速さの目安 331.5＋0.6×気温</small></span><input id="cT" inputmode="decimal" value="15">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 振動数（Hz）・オシロスコープ</h2>
+<div class="card">
+<div class="g">
+<span>振動した回数 (回)</span><input id="dn" inputmode="decimal" value="1200">
+<span>かかった時間 (秒)</span><input id="dt" inputmode="decimal" value="3">
+<span>オシロスコープ：横1目盛りの時間 (ミリ秒) <small>使わなければ空</small></span><input id="du" inputmode="decimal" value="0.5">
+<span>1回の振動の横の目盛り数</span><input id="dk" inputmode="decimal" value="4">
+</div>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>音の速さはどれくらい？</dt><dd>空気中では約340m/秒です（気温15℃くらい）。気温が高いほど少し速くなり、目安は 331.5＋0.6×気温 m/秒です。水中では約1500m/秒、鉄の中では約5000〜6000m/秒と、空気より速く伝わります。</dd>
+<dt>光の速さを考えなくていいのはなぜ？</dt><dd>光の速さは約30万km/秒で、数km先の雷の光は10万分の1秒ほどでとどきます。音にかかる何秒にくらべて小さすぎるので、中学の問題では「光は一瞬でとどく」として計算します。</dd>
+<dt>真空中で音が伝わらないのはなぜ？</dt><dd>音は物（空気・水・固体）が振動して伝わる波なので、振動する物がない真空中では伝わりません。容器の空気を抜くとブザーの音が小さくなる実験で確かめます。</dd>
+<dt>音の高さと大きさは何で決まる？</dt><dd>音の高さは振動数で決まり、振動数が多いほど高い音です。音の大きさは振幅で決まり、振幅が大きいほど大きい音です。オシロスコープでは、波の山と山の間がせまいほど高い音、波の高さが高いほど大きい音です。</dd>
+<dt>モノコードで高い音を出すには？</dt><dd>弦を短くする、弦を強く張る、弦を細くする、のどれかで振動数が多くなり高い音になります。はじく強さは音の大きさ（振幅）を変えます。</dd>
+<dt>振動数の単位Hzとは？</dt><dd>1秒間に振動する回数で、ヘルツと読みます。500Hzは1秒間に500回振動する音です。周期（1回にかかる時間）とは 振動数＝1÷周期 の関係です。</dd>
+</dl>
+<p class="note">理科の問題の答え合わせ用の計算です。実際の音の速さは気温・湿度・風で少し変わります。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nami/?utm_source=oto&amp;utm_medium=site&amp;utm_campaign=nami">波とドップラー効果</a><a href="https://mirai-type-lab.github.io/onkai/?utm_source=oto&amp;utm_medium=site&amp;utm_campaign=onkai">音の周波数・音程</a><a href="https://mirai-type-lab.github.io/hayasa/?utm_source=oto&amp;utm_medium=site&amp;utm_campaign=hayasa">速さ・時間・距離</a><a href="https://mirai-type-lab.github.io/hikari/?utm_source=oto&amp;utm_medium=site&amp;utm_campaign=hikari">光の屈折とレンズ</a><a href="https://mirai-type-lab.github.io/?utm_source=oto&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','oto_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、：]/g,function(c){if(c==='，'||c==='、')return ',';if(c==='：')return ':';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)x=0;return String(+x.toPrecision(4))}
+function g(x){return f(x)+' g'}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function ratio(s){var m=z2h(s).split(/[:\/]/);if(m.length!==2)return null;var p=Number(m[0]),q=Number(m[1]);return p>0&&q>0?[p,q]:null}
+function km(x){return x>=1000?f(x)+' m（'+f(x/1000)+' km）':f(x)+' m'}
+function c1(){var t=num($('at').value),v=num($('av').value);
+ if(!(t>0)||!(v>0)){err('o1','s1','秒数と音の速さを0より大きい数で入れてください。');return}
+ var d=v*t;box('o1',[['雷・花火までの距離',km(d),1]]);
+ $('s1').innerHTML='光はほとんど一瞬でとどくので、音にかかった時間だけで考える<br>距離＝音の速さ×時間＝'+f(v)+'×'+f(t)+'＝'+f(d)+'m'}
+function c2(){var t=num($('bt').value),v=num($('bv').value),d=num($('bd').value);
+ if(!(v>0)){err('o2','s2','音の速さを入れてください。');return}
+ if(d>0&&isNaN(t)){var tt=2*d/v;box('o2',[['はね返った音が聞こえるまで',f(tt)+' 秒',1],['音が進む道のり（往復）',km(2*d)]]);
+  $('s2').innerHTML='音は行って帰るので進む道のり＝'+f(d)+'×2＝'+f(2*d)+'m<br>時間＝'+f(2*d)+'÷'+f(v)+'＝'+f(tt)+'秒';return}
+ if(!(t>0)){err('o2','s2','秒数（または距離）を入れてください。');return}
+ var all=v*t,d2=all/2;box('o2',[['壁・山までの距離',km(d2),1],['音が進んだ道のり（往復）',km(all)]]);
+ $('s2').innerHTML='音が進んだ道のり＝'+f(v)+'×'+f(t)+'＝'+f(all)+'m<br>行って帰ってきたので、距離＝'+f(all)+'÷2＝'+f(d2)+'m'}
+function c3(){var d=num($('cd').value),t=num($('ct').value),T=num($('cT').value),O=[],L=[];
+ if(d>0&&t>0){var v=d/t;O.push(['音の速さ',f(v)+' m/秒',1]);L.push('音の速さ＝距離÷時間＝'+f(d)+'÷'+f(t)+'＝'+f(v)+'m/秒')}
+ if(!isNaN(T)){var vT=331.5+0.6*T;O.push(['気温 '+f(T)+'℃ の空気中の目安',f(vT)+' m/秒']);L.push('気温から：331.5＋0.6×'+f(T)+'＝'+f(vT)+'m/秒')}
+ if(!O.length){err('o3','s3','距離と時間（または気温）を入れてください。');return}
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+function c4(){var n=num($('dn').value),t=num($('dt').value),u=num($('du').value),k=num($('dk').value),O=[],L=[];
+ if(n>0&&t>0){var hz=n/t;O.push(['振動数',f(hz)+' Hz',1]);O.push(['周期（1回の時間）',f(1/hz)+' 秒']);L.push('振動数＝回数÷秒＝'+f(n)+'÷'+f(t)+'＝'+f(hz)+'Hz（1秒間に'+f(hz)+'回）');L.push('周期＝1÷'+f(hz)+'＝'+f(1/hz)+'秒')}
+ if(u>0&&k>0){var T=u*k/1000,h2=1/T;O.push(['オシロスコープの振動数',f(h2)+' Hz',1]);O.push(['オシロスコープの周期',f(u*k)+' ミリ秒']);L.push('周期＝'+f(u)+'ミリ秒×'+f(k)+'目盛り＝'+f(u*k)+'ミリ秒＝'+f(T)+'秒');L.push('振動数＝1÷'+f(T)+'＝'+f(h2)+'Hz')}
+ if(!O.length){err('o4','s4','回数と秒数（またはオシロスコープの目盛り）を入れてください。');return}
+ box('o4',O);$('s4').innerHTML=L.join('<br>')}
+var IDS=['at','av','bt','bv','bd','cd','ct','cT','dn','dt','du','dk'];
+function all(){c1();c2();c3();c4()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
