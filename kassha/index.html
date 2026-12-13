@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>てこ・滑車・輪軸の計算｜つりあう重さと距離、動滑車の力と引く長さ、輪軸の半径（途中式つき）</title>
+<meta name="description" content="てこのつりあい（左右2つまでのおもり・わからない1つを求める・支点にかかる力）、定滑車・動滑車（動滑車の重さもOK）の引く力と引く長さ、輪軸の半径と力・引く長さを途中式つきで計算。小学理科・中学受験・中学理科の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kassha/">
+<meta property="og:title" content="てこ・滑車・輪軸の計算（途中式つき）">
+<meta property="og:description" content="てこのつりあい、動滑車の力と引く長さ、輪軸の半径と力を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kassha/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"てこ・滑車・輪軸の計算","url":"https://mirai-type-lab.github.io/kassha/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"てこがつりあう条件は？","acceptedAnswer":{"@type":"Answer","text":"おもりの重さ×支点からの距離（てこをかたむけるはたらき）が、左と右で等しいときにつりあいます。左に30gを20cm、右に何gを15cmなら、30×20÷15＝40gです。"}},{"@type":"Question","name":"動滑車を使うと力はどうなる？","acceptedAnswer":{"@type":"Answer","text":"動滑車1個では2本のひもで支えるので、引く力は（物の重さ＋動滑車の重さ）÷2、引く長さは物を上げる高さの2倍になります。仕事の大きさは変わりません（仕事の原理）。"}},{"@type":"Question","name":"輪軸のつりあいは？","acceptedAnswer":{"@type":"Answer","text":"大きい輪にかける力×大きい輪の半径＝小さい輪（軸）にかける重さ×軸の半径 でつりあいます。半径10cmの輪と2cmの軸なら、100gの物は20gの力で持ち上げられ、引く長さは5倍になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>てこ・滑車・輪軸の計算</h1>
+<p class="sub">つりあう重さと距離、動滑車の力と引く長さ、輪軸の半径を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。重さはgでもNでも、同じ単位にそろえれば計算できます。棒・ひもの重さは考えません（動滑車の重さは入れられます）。</p>
+
+<h2>1. てこのつりあい</h2>
+<div class="card">
+<p class="note" style="margin:0 0 8px">わからない所を1つだけ空らんにすると求めます。使わないおもりは重さ・距離とも空らんに。</p>
+<div class="g">
+<span>左のおもり① 重さ</span><input id="l1w" inputmode="decimal" value="30">
+<span>左のおもり① 支点からの距離</span><input id="l1d" inputmode="decimal" value="20">
+<span>左のおもり② 重さ</span><input id="l2w" inputmode="decimal" value="">
+<span>左のおもり② 支点からの距離</span><input id="l2d" inputmode="decimal" value="">
+<span>右のおもり① 重さ</span><input id="r1w" inputmode="decimal" value="">
+<span>右のおもり① 支点からの距離</span><input id="r1d" inputmode="decimal" value="15">
+<span>右のおもり② 重さ</span><input id="r2w" inputmode="decimal" value="">
+<span>右のおもり② 支点からの距離</span><input id="r2d" inputmode="decimal" value="">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 定滑車・動滑車</h2>
+<div class="card">
+<div class="g">
+<span>つなぎ方</span><select id="pm"><option value="a">動滑車をそれぞれ別のひもで重ねる</option><option value="b">1本のひもで何本かで支える（組み合わせ滑車）</option></select>
+<span>持ち上げる物の重さ</span><input id="pw" inputmode="decimal" value="120">
+<span id="pnl">動滑車の数（個）</span><input id="pn" inputmode="decimal" value="1">
+<span>動滑車1個の重さ <small>考えないなら0</small></span><input id="pp" inputmode="decimal" value="0">
+<span>物を上げる高さ</span><input id="ph" inputmode="decimal" value="30">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 輪軸</h2>
+<div class="card">
+<p class="note" style="margin:0 0 8px">わからない所を1つだけ空らんにすると求めます。</p>
+<div class="g">
+<span>大きい輪の半径</span><input id="wR" inputmode="decimal" value="10">
+<span>小さい輪（軸）の半径</span><input id="wr" inputmode="decimal" value="2">
+<span>大きい輪にかける力</span><input id="wF" inputmode="decimal" value="">
+<span>小さい輪にさげる重さ</span><input id="wW" inputmode="decimal" value="100">
+<span>小さい輪の物を上げる高さ <small>空なら出さない</small></span><input id="wh" inputmode="decimal" value="10">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>てこのつりあいの求め方は？</dt><dd>「重さ×支点からの距離」を左と右でそれぞれ足し、等しくなればつりあいます。左に30gを20cm（30×20＝600）なら、右の15cmには 600÷15＝40g をつるせばつりあいます。</dd>
+<dt>支点にかかる力は？</dt><dd>棒の重さを考えないとき、支点はすべてのおもりの重さの合計を支えます。30gと40gなら70gです。棒の重さがある問題は、棒の重さが棒の中心（重心）にかかるおもりとして足してください。</dd>
+<dt>定滑車と動滑車のちがいは？</dt><dd>定滑車は天井などに固定され、力の向きを変えるだけで、力の大きさも引く長さも変わりません。動滑車は物といっしょに動き、2本のひもで支えるので力は半分、引く長さは2倍になります。</dd>
+<dt>動滑車を2個重ねると？</dt><dd>それぞれ別のひもで重ねると、力は1個ごとに半分になり 1/4、引く長さは4倍です。動滑車に重さがあるときは、1個ごとに（下からの力＋動滑車の重さ）÷2 と計算します。1本のひもで4本が支える組み合わせ滑車なら、力は（重さ＋動滑車の重さの合計）÷4 です。</dd>
+<dt>道具を使うと仕事は得をする？</dt><dd>力は小さくできても、そのぶん引く長さが長くなるので、仕事（力×動かした距離）は変わりません。これを仕事の原理といいます。動滑車の重さがあると、そのぶん仕事は多くなります。</dd>
+<dt>輪軸はてこと同じ？</dt><dd>輪軸は軸が支点のてこと同じで、半径が支点からの距離にあたります。大きい輪の力×大きい半径＝軸の重さ×軸の半径 でつりあいます。</dd>
+</dl>
+<p class="note">理科の問題の答え合わせ用の計算です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/moment/?utm_source=kassha&amp;utm_medium=site&amp;utm_campaign=moment">力のつりあいとモーメント</a><a href="https://mirai-type-lab.github.io/energy/?utm_source=kassha&amp;utm_medium=site&amp;utm_campaign=energy">仕事とエネルギー</a><a href="https://mirai-type-lab.github.io/furyoku/?utm_source=kassha&amp;utm_medium=site&amp;utm_campaign=furyoku">圧力と浮力</a><a href="https://mirai-type-lab.github.io/?utm_source=kassha&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kassha_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、]/g,function(c){if(c==='，'||c==='、')return ',';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';return String(+x.toPrecision(5))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function c1(){var P=[['l1','左①',1],['l2','左②',1],['r1','右①',-1],['r2','右②',-1]],use=[],blank=[],L=[],O=[];
+ for(var i=0;i<4;i++){var w=num($(P[i][0]+'w').value),d=num($(P[i][0]+'d').value);
+  if(isNaN(w)&&isNaN(d))continue;
+  if(isNaN(w))blank.push([i,'w']);if(isNaN(d))blank.push([i,'d']);
+  if((!isNaN(w)&&w<0)||(!isNaN(d)&&d<0)){err('o1','s1','重さ・距離は0以上で入れてください。');return}
+  use.push([i,w,d])}
+ if(blank.length!==1){err('o1','s1','わからない所を1つだけ空らんにしてください（使わないおもりは重さ・距離とも空らん）。');return}
+ var b=blank[0],sL=0,sR=0,tL=[],tR=[],tot=0;
+ use.forEach(function(u){var s=P[u[0]][2];if(u[0]===b[0])return;var m=u[1]*u[2];if(s>0){sL+=m;tL.push(f(u[1])+'×'+f(u[2]))}else{sR+=m;tR.push(f(u[1])+'×'+f(u[2]))}});
+ var bu=use.filter(function(u){return u[0]===b[0]})[0],side=P[b[0]][2],need=side>0?sR-sL:sL-sR,ans;
+ L.push('左をかたむけるはたらき'+(tL.length?'＝'+tL.join('＋')+'＝'+f(sL):'＝0')+(side>0?'（＋'+P[b[0]][1]+'）':''));
+ L.push('右をかたむけるはたらき'+(tR.length?'＝'+tR.join('＋')+'＝'+f(sR):'＝0')+(side<0?'（＋'+P[b[0]][1]+'）':''));
+ if(!(need>0)){err('o1','s1',L.join('<br>')+'<br>'+P[b[0]][1]+'のがわはすでに同じか重いので、つりあわせる正の値はありません。');return}
+ L.push(P[b[0]][1]+'のはたらき＝'+f(need));
+ if(b[1]==='w'){var d=bu[2];if(!(d>0)){err('o1','s1','距離が0では求められません。');return}ans=need/d;L.push(P[b[0]][1]+'の重さ＝'+f(need)+'÷'+f(d)+'＝'+f(ans));O.push([P[b[0]][1]+'の重さ',f(ans),1])}
+ else{var w=bu[1];if(!(w>0)){err('o1','s1','重さが0では求められません。');return}ans=need/w;L.push(P[b[0]][1]+'の支点からの距離＝'+f(need)+'÷'+f(w)+'＝'+f(ans));O.push([P[b[0]][1]+'の支点からの距離',f(ans),1])}
+ use.forEach(function(u){tot+=(u[0]===b[0]&&b[1]==='w')?ans:u[1]});
+ L.push('支点にかかる力＝おもりの重さの合計＝'+f(tot)+'（棒の重さなし）');
+ O.push(['左右のはたらき',f(side>0?sR:sL)]);O.push(['支点にかかる力',f(tot)]);
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var m=$('pm').value,W=num($('pw').value),n=num($('pn').value),p=num($('pp').value),h=num($('ph').value),L=[],O=[],F,k;
+ $('pnl').textContent=m==='a'?'動滑車の数（個）':'物を支えるひもの本数（本）';
+ if(isNaN(p))p=0;
+ if(!(W>0)||!(n>=0)||Math.floor(n)!==n||p<0){err('o2','s2','重さと、動滑車の数（ひもの本数）を整数で入れてください。');return}
+ if(m==='a'){if(n>10){err('o2','s2','動滑車は10個までにしてください。');return}
+  F=W;L.push('定滑車は向きを変えるだけなので力は変わりません');
+  for(var i=1;i<=n;i++){var nf=(F+p)/2;L.push('動滑車'+i+'個目：('+f(F)+(p?'＋'+f(p):'')+')÷2＝'+f(nf));F=nf}
+  k=Math.pow(2,n);
+ }else{if(!(n>=1)){err('o2','s2','ひもの本数は1以上で入れてください。');return}
+  k=n;var mv=Math.floor(n/2),tot=W+p*mv;
+  if(p)L.push('動滑車の数は約 '+n+'÷2＝'+mv+'個として重さを足す：'+f(W)+'＋'+f(p)+'×'+mv+'＝'+f(tot));
+  F=tot/n;L.push('引く力＝'+f(tot)+'÷'+n+'＝'+f(F));}
+ O.push(['引く力',f(F),1]);O.push(['引く力は物の何分の1','1/'+f(W/F)]);
+ if(h>0){var len=h*k;L.push('引く長さ＝上げる高さ×'+k+'＝'+f(h)+'×'+k+'＝'+f(len));
+  O.push(['ひもを引く長さ',f(len)]);O.push(['仕事（力×引く長さ）',f(F*len)]);
+  L.push('仕事＝'+f(F)+'×'+f(len)+'＝'+f(F*len)+'（物だけなら '+f(W)+'×'+f(h)+'＝'+f(W*h)+'）')}
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+function c3(){var K=['wR','wr','wF','wW'],v={},bl=[],L=[],O=[];
+ K.forEach(function(k){v[k]=num($(k).value);if(isNaN(v[k]))bl.push(k);else if(!(v[k]>0))bl.push('x')});
+ if(bl.indexOf('x')>=0||bl.length!==1){err('o3','s3','半径・力・重さのうち1つだけ空らんにして、ほかは0より大きい数を入れてください。');return}
+ var b=bl[0],nm={wR:'大きい輪の半径',wr:'軸の半径',wF:'大きい輪にかける力',wW:'軸にさげる重さ'};
+ L.push('つりあい：力×大きい輪の半径＝重さ×軸の半径');
+ if(b==='wF'){v.wF=v.wW*v.wr/v.wR;L.push('力＝'+f(v.wW)+'×'+f(v.wr)+'÷'+f(v.wR)+'＝'+f(v.wF))}
+ if(b==='wW'){v.wW=v.wF*v.wR/v.wr;L.push('重さ＝'+f(v.wF)+'×'+f(v.wR)+'÷'+f(v.wr)+'＝'+f(v.wW))}
+ if(b==='wR'){v.wR=v.wW*v.wr/v.wF;L.push('大きい輪の半径＝'+f(v.wW)+'×'+f(v.wr)+'÷'+f(v.wF)+'＝'+f(v.wR))}
+ if(b==='wr'){v.wr=v.wF*v.wR/v.wW;L.push('軸の半径＝'+f(v.wF)+'×'+f(v.wR)+'÷'+f(v.wW)+'＝'+f(v.wr))}
+ O.push([nm[b],f(v[b]),1]);O.push(['半径の比（大：小）',f(v.wR/v.wr)+' ： 1']);
+ var h=num($('wh').value);
+ if(h>0){var len=h*v.wR/v.wr;L.push('大きい輪で引く長さ＝'+f(h)+'×'+f(v.wR)+'÷'+f(v.wr)+'＝'+f(len));O.push(['大きい輪で引く長さ',f(len)])}
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+var IDS=['l1w','l1d','l2w','l2d','r1w','r1d','r2w','r2d','pm','pw','pn','pp','ph','wR','wr','wF','wW','wh'];
+function all(){c1();c2();c3()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
