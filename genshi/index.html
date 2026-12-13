@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原子物理の計算｜光子のエネルギー・光電効果（仕事関数・限界振動数・阻止電圧）・ド・ブロイ波長・水素原子のスペクトル・半減期（途中式つき）</title>
+<meta name="description" content="光子のエネルギーと運動量、光電効果の限界振動数・限界波長・光電子の最大運動エネルギー・阻止電圧、電子や陽子のド・ブロイ波長、水素原子のエネルギー準位と出る光の波長、放射性元素の半減期を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/genshi/">
+<meta property="og:title" content="原子物理の計算（光電効果・ド・ブロイ波長・水素原子・半減期、途中式つき）">
+<meta property="og:description" content="E＝hν、K＝hν−W、λ＝h/p、1/λ＝R(1/n²−1/m²)、N＝N₀(1/2)^(t/T) を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/genshi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"原子物理の計算","url":"https://mirai-type-lab.github.io/genshi/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"光電効果の式は？","acceptedAnswer":{"@type":"Answer","text":"飛び出す電子の運動エネルギーの最大値は K₀＝hν−W（W は仕事関数）。限界振動数は ν₀＝W/h、阻止電圧は V₀＝K₀/e です。"}},{"@type":"Question","name":"ド・ブロイ波長の求め方は？","acceptedAnswer":{"@type":"Answer","text":"λ＝h/(mv)。電圧Vで加速した電子なら eV＝½mv² より λ＝h/√(2meV) です。"}},{"@type":"Question","name":"半減期の式は？","acceptedAnswer":{"@type":"Answer","text":"残る原子核の数は N＝N₀(1/2)^(t/T)。T は半減期で、半減期の2倍の時間で1/4、3倍で1/8 になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>原子物理の計算</h1>
+<p class="sub">光子・光電効果・ド・ブロイ波長・水素原子・半減期を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。6.6×10⁻³⁴ は「6.6e-34」と入れられます。</p>
+
+<h2>1. 光子のエネルギーと運動量</h2>
+<div class="card">
+<div class="g">
+<span>わかっている値</span><select id="pk"><option value="l">波長 λ（nm）</option><option value="n">振動数 ν（Hz）</option><option value="e">エネルギー（eV）</option></select>
+<span>値</span><input id="p1" inputmode="decimal" value="500">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 光電効果</h2>
+<div class="card">
+<div class="g">
+<span>金属の仕事関数 W <small>eV</small></span><input id="W2" inputmode="decimal" value="2.3">
+<span>当てる光の波長 λ <small>nm</small></span><input id="l2" inputmode="decimal" value="400">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. ド・ブロイ波長（物質波）</h2>
+<div class="card">
+<div class="g">
+<span>粒子</span><select id="mk"><option value="e">電子</option><option value="p">陽子</option><option value="n">中性子</option><option value="x">質量を入れる</option></select>
+<span>質量 m <small>kg（「質量を入れる」のとき）</small></span><input id="m3" inputmode="decimal" value="9.11e-31">
+<span>わかっている値</span><select id="vk3"><option value="V">加速電圧 V（V）</option><option value="v">速さ v（m/s）</option></select>
+<span>値</span><input id="v3" inputmode="decimal" value="100">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 水素原子のエネルギー準位とスペクトル</h2>
+<div class="card">
+<div class="g">
+<span>はじめの軌道 n <small>（上の準位）</small></span><input id="n4a" inputmode="numeric" value="3">
+<span>移った先の軌道 n′ <small>（下の準位、1ならライマン系列）</small></span><input id="n4b" inputmode="numeric" value="2">
+</div>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+
+<h2>5. 放射性崩壊と半減期</h2>
+<div class="card">
+<div class="g">
+<span>はじめの量 N₀ <small>個・g・％など</small></span><input id="N5" inputmode="decimal" value="100">
+<span>半減期 T</span><input id="T5" inputmode="decimal" value="5730">
+<span>たった時間 t <small>T と同じ単位</small></span><input id="t5" inputmode="decimal" value="11460">
+<span>残った量 <small>（時間を逆に求めるとき、空でもよい）</small></span><input id="r5" inputmode="decimal" value="">
+</div>
+<div class="res" id="o5"></div>
+<div class="steps" id="s5"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>光子のエネルギーは？</dt><dd>E＝hν＝hc/λ（h はプランク定数 6.626×10⁻³⁴ J·s）。eV に直すには電気素量 e＝1.602×10⁻¹⁹ C で割ります。波長 nm なら E[eV]≒1240/λ[nm] です。運動量は p＝h/λ です。</dd>
+<dt>光電効果の式は？</dt><dd>飛び出す電子（光電子）の運動エネルギーの最大値は K₀＝hν−W（W は仕事関数）。限界振動数は ν₀＝W/h、限界波長は λ₀＝hc/W、阻止電圧は V₀＝K₀/e です。ν＜ν₀ ならどれだけ強い光でも電子は出ません。</dd>
+<dt>ド・ブロイ波長の求め方は？</dt><dd>λ＝h/(mv)。電圧 V で加速した電子なら eV＝½mv² より λ＝h/√(2meV) です。光の速さに近い場合（相対論）はこのページでは扱いません。</dd>
+<dt>水素原子のスペクトルは？</dt><dd>エネルギー準位は Eₙ＝−13.6/n² eV。n から n′ へ移るとき出る光は 1/λ＝R(1/n′²−1/n²)（R はリュードベリ定数 1.097×10⁷ /m）。n′＝1 がライマン系列（紫外線）、2 がバルマー系列（目に見える光をふくむ）、3 がパッシェン系列（赤外線）です。</dd>
+<dt>半減期の式は？</dt><dd>残る量は N＝N₀(1/2)^(t/T)。半減期の2倍の時間で1/4、3倍で1/8 になります。残った量から時間を出すときは t＝T×log₂(N₀/N) です。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。定数は h＝6.626×10⁻³⁴ J·s、c＝2.998×10⁸ m/s、e＝1.602×10⁻¹⁹ C、電子 9.109×10⁻³¹ kg、陽子 1.673×10⁻²⁷ kg、中性子 1.675×10⁻²⁷ kg、R＝1.097×10⁷ /m で計算しています。問題文で c＝3.0×10⁸ などと指定があるときは、最後のけたが少しずれることがあります。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/hikari/?utm_source=genshi&amp;utm_medium=site&amp;utm_campaign=hikari">光の屈折とレンズ</a><a href="https://mirai-type-lab.github.io/nami/?utm_source=genshi&amp;utm_medium=site&amp;utm_campaign=nami">波とドップラー効果</a><a href="https://mirai-type-lab.github.io/condenser/?utm_source=genshi&amp;utm_medium=site&amp;utm_campaign=condenser">コンデンサーと電場</a><a href="https://mirai-type-lab.github.io/denji/?utm_source=genshi&amp;utm_medium=site&amp;utm_campaign=denji">磁場と電磁誘導</a><a href="https://mirai-type-lab.github.io/koryu/?utm_source=genshi&amp;utm_medium=site&amp;utm_campaign=koryu">交流回路</a><a href="https://mirai-type-lab.github.io/?utm_source=genshi&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','genshi_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/×10\^?/g,'e').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(x===0)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function msg(o,s,t){box(o,[]);$(s).innerHTML=t}
+
+var H=6.626e-34,C=2.998e8,E=1.602e-19,ME=9.109e-31,MP=1.673e-27,MN=1.675e-27,RY=1.097e7;
+function c1(){var k=$('pk').value,v=num($('p1').value),R=[],L=[],lam,nu,J;
+ if(!(v>0)){msg('o1','s1','値を0より大きく入れてください。');return}
+ if(k==='l'){lam=v*1e-9;nu=C/lam;J=H*nu;L.push('λ＝'+f(v)+' nm＝'+f(lam)+' m、ν＝c/λ＝'+f(C)+'÷'+f(lam)+'＝'+f(nu)+' Hz');L.push('E＝hν＝'+f(H)+'×'+f(nu)+'＝'+f(J)+' J')}
+ else if(k==='n'){nu=v;lam=C/nu;J=H*nu;L.push('E＝hν＝'+f(H)+'×'+f(nu)+'＝'+f(J)+' J、λ＝c/ν＝'+f(lam)+' m')}
+ else{J=v*E;nu=J/H;lam=C/nu;L.push('E＝'+f(v)+' eV＝'+f(v)+'×'+f(E)+'＝'+f(J)+' J、ν＝E/h＝'+f(nu)+' Hz、λ＝c/ν＝'+f(lam)+' m')}
+ var p=H/lam;L.push('eV に直すと E/e＝'+f(J)+'÷'+f(E)+'＝'+f(J/E)+' eV');L.push('運動量 p＝h/λ＝'+f(H)+'÷'+f(lam)+'＝'+f(p)+' kg·m/s（＝E/c）');
+ var nm=lam*1e9,kind=nm<10?'X線など':nm<380?'紫外線':nm<=780?'目に見える光（可視光）':nm<1e6?'赤外線':'電波';
+ R.push(['エネルギー',f(J)+' J'],['エネルギー',f(J/E)+' eV'],['振動数 ν',f(nu)+' Hz'],['波長 λ',f(nm)+' nm'],['運動量 p',f(p)+' kg·m/s'],['光の種類（目安）',kind]);
+ box('o1',R);$('s1').innerHTML=L.join('<br>')}
+function c2(){var W=num($('W2').value),l=num($('l2').value),R=[],L=[];
+ if(!(W>0)){msg('o2','s2','仕事関数 W を0より大きく入れてください。');return}
+ var WJ=W*E,nu0=WJ/H,l0=C/nu0;R.push(['限界振動数 ν₀',f(nu0)+' Hz'],['限界波長 λ₀',f(l0*1e9)+' nm']);
+ L.push('W＝'+f(W)+' eV＝'+f(WJ)+' J、ν₀＝W/h＝'+f(WJ)+'÷'+f(H)+'＝'+f(nu0)+' Hz、λ₀＝c/ν₀＝'+f(l0*1e9)+' nm');
+ if(l>0){var lam=l*1e-9,nu=C/lam,hn=H*nu,K=hn-WJ;L.push('光子のエネルギー hν＝hc/λ＝'+f(hn)+' J＝'+f(hn/E)+' eV');
+  if(K<=0){R.push(['光電子','出ない']);L.push('hν＜W（λ＞λ₀）なので、光をどれだけ強くしても電子は飛び出しません。')}
+  else{var V0=K/E,vmax=Math.sqrt(2*K/ME);R.push(['最大運動エネルギー K₀',f(K)+' J'],['K₀',f(K/E)+' eV'],['阻止電圧 V₀',f(V0)+' V'],['光電子の最大の速さ',f(vmax)+' m/s']);
+   L.push('K₀＝hν−W＝'+f(hn/E)+'−'+f(W)+'＝'+f(K/E)+' eV＝'+f(K)+' J');L.push('阻止電圧 V₀＝K₀/e＝'+f(V0)+' V');L.push('½mv²＝K₀ より v＝√(2K₀/m)＝'+f(vmax)+' m/s')}}
+ box('o2',R);$('s2').innerHTML=L.join('<br>')}
+function c3(){var k=$('mk').value,m=k==='e'?ME:k==='p'?MP:k==='n'?MN:num($('m3').value),vk=$('vk3').value,x=num($('v3').value),R=[],L=[],p,v;
+ if(!(m>0)){msg('o3','s3','質量を0より大きく入れてください。');return}
+ if(!(x>0)){msg('o3','s3','値を0より大きく入れてください。');return}
+ if(vk==='V'){if(k==='n'){msg('o3','s3','中性子は電気を持たないので電圧では加速できません。速さで入れてください。');return}
+  var K=E*x;p=Math.sqrt(2*m*K);v=p/m;L.push('eV＝½mv² より 運動エネルギー K＝eV＝'+f(E)+'×'+f(x)+'＝'+f(K)+' J');L.push('p＝√(2mK)＝√(2×'+f(m)+'×'+f(K)+')＝'+f(p)+' kg·m/s、v＝p/m＝'+f(v)+' m/s')}
+ else{v=x;p=m*v;L.push('p＝mv＝'+f(m)+'×'+f(v)+'＝'+f(p)+' kg·m/s')}
+ var lam=H/p;L.push('λ＝h/p＝'+f(H)+'÷'+f(p)+'＝'+f(lam)+' m＝'+f(lam*1e9)+' nm');
+ R.push(['ド・ブロイ波長 λ',f(lam)+' m'],['λ',f(lam*1e9)+' nm'],['運動量 p',f(p)+' kg·m/s'],['速さ v',f(v)+' m/s']);
+ if(v>0.1*C)L.push('※速さが光の速さの10％をこえています。正確には相対論の式が必要です。');
+ box('o3',R);$('s3').innerHTML=L.join('<br>')}
+function c4(){var a=num($('n4a').value),b=num($('n4b').value),R=[],L=[];
+ if(!(a>=1&&b>=1&&a%1===0&&b%1===0)){msg('o4','s4','n と n′ を1以上の整数で入れてください。');return}
+ var Ea=-13.6/(a*a),Eb=-13.6/(b*b);R.push(['E_'+a,f(Ea)+' eV'],['E_'+b,f(Eb)+' eV']);
+ L.push('Eₙ＝−13.6/n² より E_'+a+'＝'+f(Ea)+' eV、E_'+b+'＝'+f(Eb)+' eV');
+ if(a===b){box('o4',R);$('s4').innerHTML=L.join('<br>')+'<br>同じ軌道なので光は出ません。';return}
+ var hi=Math.max(a,b),lo=Math.min(a,b),dE=13.6*(1/(lo*lo)-1/(hi*hi)),inv=RY*(1/(lo*lo)-1/(hi*hi)),lam=1/inv,nm=lam*1e9;
+ var ser=lo===1?'ライマン系列':lo===2?'バルマー系列':lo===3?'パッシェン系列':lo===4?'ブラケット系列':lo===5?'プント系列':'n′＝'+lo+' の系列';
+ var kind=nm<380?'紫外線':nm<=780?'目に見える光':'赤外線';
+ R.push([a>b?'出す光のエネルギー':'吸収する光のエネルギー',f(dE)+' eV'],['波長 λ',f(nm)+' nm'],['振動数 ν',f(C/lam)+' Hz'],['系列・種類',ser+'（'+kind+'）']);
+ L.push((a>b?'出る':'吸収される')+'光のエネルギー＝|E_'+a+'−E_'+b+'|＝'+f(dE)+' eV');
+ L.push('1/λ＝R(1/'+lo+'²−1/'+hi+'²)＝'+f(RY)+'×'+f(1/(lo*lo)-1/(hi*hi))+'＝'+f(inv)+' /m、λ＝'+f(lam)+' m＝'+f(nm)+' nm');
+ L.push('n＝1 から電子を取り去るエネルギー（イオン化エネルギー）は 13.6 eV');
+ box('o4',R);$('s4').innerHTML=L.join('<br>')}
+function c5(){var N0=num($('N5').value),T=num($('T5').value),t=num($('t5').value),r=num($('r5').value),R=[],L=[];
+ if(!(N0>0)||!(T>0)){msg('o5','s5','はじめの量と半減期を0より大きく入れてください。');return}
+ var lamd=Math.LN2/T;
+ if(t>=0){var k=t/T,N=N0*Math.pow(0.5,k);R.push(['残った量 N',f(N)],['残った割合',f(N/N0*100)+' ％'],['崩壊した量',f(N0-N)],['t/T',f(k)+' 回分']);
+  L.push('t/T＝'+f(t)+'÷'+f(T)+'＝'+f(k));L.push('N＝N₀(1/2)^(t/T)＝'+f(N0)+'×(1/2)^'+f(k)+'＝'+f(N)+'（はじめの '+f(N/N0*100)+' ％）')}
+ if(r>0&&r<N0){var tt=T*Math.log(N0/r)/Math.LN2;R.push(['その量になる時間 t',f(tt)]);L.push('逆に求める：t＝T×log₂(N₀/N)＝'+f(T)+'×log₂('+f(N0)+'÷'+f(r)+')＝'+f(tt))}
+ else if(!isNaN(r)&&(r<=0||r>=N0))L.push('残った量は0より大きく、はじめの量より小さく入れてください。');
+ R.push(['崩壊定数 λ＝ln2/T',f(lamd)]);L.push('崩壊定数 λ＝ln2/T＝0.6931÷'+f(T)+'＝'+f(lamd)+'（T の単位の逆数）');
+ box('o5',R);$('s5').innerHTML=L.join('<br>')}
+var IDS=['pk','p1','W2','l2','mk','m3','vk3','v3','n4a','n4b','N5','T5','t5','r5'];
+function all(){c1();c2();c3();c4();c5()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
