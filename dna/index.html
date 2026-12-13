@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNAと遺伝情報の計算｜塩基の割合（シャルガフの規則）・相補鎖とmRNA・アミノ酸の数・複製の時間（途中式つき）</title>
+<meta name="description" content="2本鎖DNAの塩基の割合（A＝T・G＝C）、1本の鎖の割合から相手の鎖と全体・mRNAの割合、塩基配列から相補鎖・mRNA・アミノ酸の並び、塩基対の数とDNAの長さ・アミノ酸の数、複製にかかる時間、メセルソンとスタールの実験の比を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/dna/">
+<meta property="og:title" content="DNAと遺伝情報の計算（塩基の割合・mRNA・アミノ酸・複製、途中式つき）">
+<meta property="og:description" content="A が30％なら T 30％・G と C は20％ずつ。相補鎖・mRNA・アミノ酸の並び、複製の時間も途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/dna/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"DNAと遺伝情報の計算","url":"https://mirai-type-lab.github.io/dna/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2本鎖DNAで A が30％なら G は何％？","acceptedAnswer":{"@type":"Answer","text":"A と T、G と C は同じ数ずつあるので T も30％。残り40％を G と C で分けて、G は20％です。"}},{"@type":"Question","name":"アミノ酸100個のタンパク質をつくるには塩基がいくつ必要？","acceptedAnswer":{"@type":"Answer","text":"3つの塩基（コドン）で1つのアミノ酸を指定するので、mRNA の塩基は 300個（終止コドンを入れると303個）、DNA では300塩基対（2本で600塩基）です。"}},{"@type":"Question","name":"メセルソンとスタールの実験で2回分裂したあとの比は？","acceptedAnswer":{"@type":"Answer","text":"15N だけの DNA をもつ大腸菌を 14N で2回分裂させると、中間の重さ：軽い＝1：1（2本：2本）です。重いものはできません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>DNAと遺伝情報の計算</h1>
+<p class="sub">塩基の割合・相補鎖とmRNA・アミノ酸の数・複製を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。</p>
+
+<h2>1. 2本鎖DNAの塩基の割合（シャルガフの規則）</h2>
+<div class="card">
+<div class="g">
+<span>わかっている塩基</span><select id="kb"><option>A</option><option>T</option><option>G</option><option>C</option></select>
+<span>その割合（％）</span><input id="kp" inputmode="decimal" value="30">
+<span>全部の塩基の数 <small>個数のめやすを出す。空でもよい</small></span><input id="kn" inputmode="numeric" value="1000">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 1本の鎖の割合から、相手の鎖・全体・mRNA</h2>
+<div class="card">
+<div class="g">
+<span>鎖①の A（％）</span><input id="xa" inputmode="decimal" value="28">
+<span>鎖①の T（％）</span><input id="xt" inputmode="decimal" value="22">
+<span>鎖①の G（％）</span><input id="xg" inputmode="decimal" value="30">
+<span>鎖①の C（％） <small>空なら 100 から引く</small></span><input id="xc" inputmode="decimal" value="">
+<span>mRNA の型になるのは</span><select id="xm"><option value="1">鎖①（鎖①を写しとる）</option><option value="2">鎖②（相手の鎖）</option></select>
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 塩基配列から相補鎖・mRNA・アミノ酸</h2>
+<div class="card">
+<div class="g">
+<span>入れる配列 <small>ふつうは左が 5' 側</small></span><select id="sk"><option value="s">DNA の非鋳型鎖（センス鎖・mRNA と同じ並び）</option><option value="t">DNA の鋳型鎖（5'→3' の向き）</option><option value="t3">DNA の鋳型鎖（3'→5' の向き・mRNA と並べて書いたもの）</option><option value="m">mRNA（U をふくむ）</option></select>
+<span>翻訳の始まり</span><select id="ss"><option value="a">最初の AUG（開始コドン）から</option><option value="0">配列の1文字目から</option></select>
+</div>
+<textarea id="sq" spellcheck="false" aria-label="塩基配列">TACATGGCTTGGAAAGGCTAAGC</textarea>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 塩基対の数・DNAの長さ・アミノ酸の数</h2>
+<div class="card">
+<div class="g">
+<span>DNA の塩基対の数 <small>例：大腸菌 約460万（4600000）</small></span><input id="bp" inputmode="numeric" value="4600000">
+<span>1つの遺伝子の平均の塩基対 <small>空でもよい</small></span><input id="gl" inputmode="numeric" value="1000">
+<span>アミノ酸の数（タンパク質）</span><input id="aa" inputmode="numeric" value="300">
+<span>アミノ酸1個の平均の分子量 <small>教科書・問題に合わせる（110・120 など）</small></span><input id="am" inputmode="decimal" value="110">
+</div>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+
+<h2>5. 複製の時間・メセルソンとスタールの実験</h2>
+<div class="card">
+<div class="g">
+<span>複製する塩基対の数</span><input id="rb" inputmode="numeric" value="4600000">
+<span>複製の速さ（塩基対/秒） <small>片方向・1か所の速さ</small></span><input id="rv" inputmode="decimal" value="1000">
+<span>複製起点の数 <small>起点から両方向に進む</small></span><input id="ro" inputmode="numeric" value="1">
+<span>14N の培地で分裂した回数 <small>はじめは 15N だけの DNA</small></span><input id="rn" inputmode="numeric" value="3">
+</div>
+<div class="res" id="o5"></div>
+<div class="steps" id="s5"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>2本鎖DNAで A が30％なら G は何％？</dt><dd>2本鎖では A と T、G と C が向かい合って対になるので、A＝T、G＝C です（シャルガフの規則）。T も30％、残りの40％を G と C で半分ずつにして、G＝C＝20％です。</dd>
+<dt>1本の鎖の割合から全体の割合を出すには？</dt><dd>相手の鎖は A と T、G と C が入れかわります。全体の A は（鎖①の A＋鎖②の A）÷2＝（鎖①の A＋鎖①の T）÷2 で求めます。G と C の合計の割合（GC含量）は、鎖①・鎖②・全体のどれでも同じです。</dd>
+<dt>mRNA の塩基の割合はどうなる？</dt><dd>mRNA は鋳型にした鎖と相補的で、T のかわりに U が入ります。鋳型の A→U、T→A、G→C、C→G です。だから mRNA は、鋳型でない鎖（センス鎖）の T を U にかえたものと同じ並びになります。</dd>
+<dt>アミノ酸100個のタンパク質には塩基がいくつ必要？</dt><dd>3つの塩基（コドン）で1つのアミノ酸を指定するので、mRNA は 300塩基（終止コドンを入れると303塩基）、DNA は300塩基対（2本合わせて600塩基）です。真核生物ではイントロンがあるので、DNA はもっと長くなります。</dd>
+<dt>コドンは何種類？</dt><dd>4種類の塩基が3つ並ぶので 4×4×4＝64種類です。このうち3つ（UAA・UAG・UGA）は終止コドンで、61種類が20種類のアミノ酸を指定します。AUG はメチオニンで、開始コドンにもなります。</dd>
+<dt>メセルソンとスタールの実験の比は？</dt><dd>半保存的複製では、もとの 15N の鎖は1本ずつ別のDNAに分かれて残ります。n回分裂するとDNAは 2ⁿ 本になり、中間の重さ（15N と 14N）がいつも2本、残りの 2ⁿ−2 本が軽い（14N だけ）です。1回目は中間だけ、2回目は 中間：軽い＝1：1、3回目は 1：3 です。</dd>
+</dl>
+<p class="note">DNA の長さは 1塩基対あたり 0.34nm、らせん1回転あたり10塩基対（3.4nm）として計算します。アミノ酸の数は、イントロンや遺伝子でない部分がないとしたときの最大の数です。タンパク質の分子量は「アミノ酸の数×平均の分子量」のめやすで、問題に「水がとれる分を引く」とあれば 18×（アミノ酸の数−1）を引いてください（下に両方出します）。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/iden/?utm_source=dna&amp;utm_medium=site&amp;utm_campaign=iden">遺伝の計算（3:1・9:3:3:1）</a><a href="https://mirai-type-lab.github.io/ketsueki/?utm_source=dna&amp;utm_medium=site&amp;utm_campaign=ketsueki">血液型の遺伝</a><a href="https://mirai-type-lab.github.io/mol/?utm_source=dna&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=dna&amp;utm_medium=site&amp;utm_campaign=wariai">割合の計算</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=dna&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=dna&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','dna_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).trim()}
+function num(s){s=z2h(s).replace(/[\s,，]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';var a=Math.abs(x);if(a!==0&&(a>=1e9||a<1e-4)){var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);return m+'×10<sup>'+e+'</sup>'}return String(+x.toPrecision(6))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+var PAIR={A:'T',T:'A',G:'C',C:'G'};
+function c1(){var b=$('kb').value,p=num($('kp').value),n=num($('kn').value),L=[],O=[];
+ if(!(p>=0&&p<=50)){err('o1','s1','2本鎖では A＝T・G＝C なので、1つの塩基の割合は0〜50％で入れてください。');return}
+ var pb=PAIR[b],q=(100-2*p)/2,o=(b==='A'||b==='T')?['G','C']:['A','T'];
+ L.push(b+' と '+pb+' は対になるので同じ割合：'+pb+'＝'+f(p)+'％');
+ L.push('残りは 100−'+f(p)+'×2＝'+f(100-2*p)+'％、これを '+o[0]+' と '+o[1]+' で半分ずつ → '+f(q)+'％');
+ var v={};v[b]=p;v[pb]=p;v[o[0]]=q;v[o[1]]=q;
+ ['A','T','G','C'].forEach(function(k){O.push([k,f(v[k])+'％'])});
+ O.push(['GC含量（G＋C）',f(v.G+v.C)+'％']);O.push(['AT含量（A＋T）',f(v.A+v.T)+'％']);
+ if(n>0){O.push(['個数のめやす（A・T・G・C）',['A','T','G','C'].map(function(k){return f(n*v[k]/100)}).join('・'),1]);L.push('全部 '+f(n)+' 個なら A '+f(n)+'×'+f(v.A)+'/100＝'+f(n*v.A/100)+'、G '+f(n)+'×'+f(v.G)+'/100＝'+f(n*v.G/100)+'（塩基対の数は '+f(n/2)+'）')}
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var a=num($('xa').value),t=num($('xt').value),g=num($('xg').value),c=num($('xc').value),m=$('xm').value,L=[],O=[];
+ if(isNaN(c))c=100-a-t-g;
+ if([a,t,g,c].some(function(x){return !(x>=0)})){err('o2','s2','A・T・G の割合を入れてください（合計は100％まで）。');return}
+ var s=a+t+g+c;if(Math.abs(s-100)>0.01){err('o2','s2','4つの合計が '+f(s)+'％ です。100％になるようにしてください。');return}
+ L.push('鎖①の C＝'+f(c)+'％（合計100％）');
+ var A2=t,T2=a,G2=c,C2=g;
+ L.push('鎖②は向かい合う塩基：A②＝T①＝'+f(A2)+'、T②＝A①＝'+f(T2)+'、G②＝C①＝'+f(G2)+'、C②＝G①＝'+f(C2)+'（％）');
+ var A=(a+A2)/2,T=(t+T2)/2,G=(g+G2)/2,C=(c+C2)/2;
+ L.push('全体は2本の平均：A＝T＝('+f(a)+'＋'+f(t)+')÷2＝'+f(A)+'％、G＝C＝('+f(g)+'＋'+f(c)+')÷2＝'+f(G)+'％');
+ var tp=m==='1'?[a,t,g,c]:[A2,T2,G2,C2];
+ var mr={U:tp[0],A:tp[1],C:tp[2],G:tp[3]};
+ L.push('mRNA は鎖'+(m==='1'?'①':'②')+'を写しとる：鋳型の A→U、T→A、G→C、C→G → A '+f(mr.A)+'・U '+f(mr.U)+'・G '+f(mr.G)+'・C '+f(mr.C)+'（％）');
+ O.push(['鎖②（A・T・G・C ％）',[A2,T2,G2,C2].map(f).join('・'),1]);
+ O.push(['2本鎖全体（A・T・G・C ％）',[A,T,G,C].map(f).join('・'),1]);
+ O.push(['mRNA（A・U・G・C ％）',[mr.A,mr.U,mr.G,mr.C].map(f).join('・'),1]);
+ O.push(['GC含量（どの鎖でも）',f(g+c)+'％']);O.push(['全体の A',f(A)+'％']);
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+var CT='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG',IX={U:0,C:1,A:2,G:3};
+var AN={F:'Phe',L:'Leu',S:'Ser',Y:'Tyr',C:'Cys',W:'Trp',P:'Pro',H:'His',Q:'Gln',R:'Arg',I:'Ile',M:'Met',T:'Thr',N:'Asn',K:'Lys',V:'Val',A:'Ala',D:'Asp',E:'Glu',G:'Gly'};
+function rc(s,comp){return s.split('').reverse().map(function(x){return comp[x]}).join('')}
+function c3(){var raw=$('sq').value.toUpperCase().replace(/[\s\d\-'’5３５]/g,''),k=$('sk').value,st=$('ss').value,L=[],O=[];
+ raw=raw.replace(/[ＡＴＧＣＵ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});
+ if(!raw){err('o3','s3','塩基配列（A・T・G・C、mRNA なら U も）を入れてください。');return}
+ if(/[^ATGCU]/.test(raw)){err('o3','s3','A・T・G・C・U 以外の文字があります：'+raw.replace(/[ATGCU]/g,'').slice(0,10));return}
+ if(k!=='m'&&raw.indexOf('U')>=0){err('o3','s3','DNA に U はありません。mRNA なら「入れる配列」を mRNA にしてください。');return}
+ if(k==='m'&&raw.indexOf('T')>=0){err('o3','s3','mRNA に T はありません。DNA なら「入れる配列」を DNA にしてください。');return}
+ var sense;
+ if(k==='s'){sense=raw;L.push('センス鎖の T を U にかえると mRNA')}
+ else if(k==='t3'){sense=raw.split('').map(function(x){return PAIR[x]}).join('');L.push('3\'→5\' で書いた鋳型鎖は、そのまま A↔T・G↔C を入れかえるとセンス鎖（5\'→3\'）、その T を U にかえると mRNA')}
+ else if(k==='t'){sense=rc(raw,PAIR);L.push('鋳型鎖と相補的な並びを 5\'→3\' に読みなおす（逆向きにして A↔T・G↔C）とセンス鎖、その T を U にかえると mRNA')}
+ else{sense=raw.replace(/U/g,'T');L.push('mRNA の U を T にかえるとセンス鎖（DNA の非鋳型鎖）')}
+ var mrna=sense.replace(/T/g,'U'),temp=rc(sense,PAIR);
+ var gc=(sense.match(/[GC]/g)||[]).length;
+ O.push(['mRNA（5\'→3\'）',mrna,1]);
+ O.push(['センス鎖（5\'→3\'）',sense,1]);
+ O.push(['鋳型鎖（5\'→3\'）',temp,1]);
+ O.push(['塩基の数',f(sense.length)]);O.push(['GC含量',f(gc/sense.length*100)+'％']);
+ var p0=0;if(st==='a'){p0=mrna.indexOf('AUG');if(p0<0){O.push(['アミノ酸','AUG がありません',1]);box('o3',O);$('s3').innerHTML=L.concat(['mRNA に開始コドン AUG がないので翻訳されません。「配列の1文字目から」にすると読めます。']).join('<br>');return}}
+ var cod=[],aa=[],stop='';
+ for(var i=p0;i+3<=mrna.length;i+=3){var c=mrna.substr(i,3),x=CT.charAt(16*IX[c[0]]+4*IX[c[1]]+IX[c[2]]);if(x==='*'){stop=c;break}cod.push(c);aa.push(AN[x])}
+ L.push((st==='a'?'最初の AUG は '+(p0+1)+' 文字目。':'1文字目から。')+'そこから3つずつ区切る：'+cod.join(' ')+(stop?' '+stop+'（終止）':''));
+ if(!stop)L.push('終止コドン（UAA・UAG・UGA）までに配列が終わりました。');
+ O.push(['アミノ酸の並び（'+aa.length+'個）',aa.join('-')||'なし',1]);
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+function c4(){var bp=num($('bp').value),gl=num($('gl').value),aa=num($('aa').value),am=num($('am').value),L=[],O=[];
+ if(bp>0){var nm=bp*0.34;O.push(['DNA の長さ',f(nm)+' nm'+(nm>=1e6?'（'+f(nm/1e6)+' mm）':(nm>=1000?'（'+f(nm/1000)+' μm）':''))]);O.push(['らせんの回転数',f(bp/10)+' 回']);
+  O.push(['指定できるアミノ酸の最大',f(Math.floor(bp/3))+' 個']);
+  L.push('長さ＝'+f(bp)+'×0.34nm＝'+f(nm)+'nm、らせん＝'+f(bp)+'÷10＝'+f(bp/10)+'回');
+  L.push('3塩基対で1アミノ酸 → '+f(bp)+'÷3＝'+f(bp/3)+' → 最大 '+f(Math.floor(bp/3))+'個');
+  if(gl>0){O.push(['遺伝子の数のめやす',f(Math.floor(bp/gl))+' 個']);L.push('遺伝子の数＝'+f(bp)+'÷'+f(gl)+'＝'+f(bp/gl)+'（すべてが遺伝子だとしたとき）')}}
+ if(aa>0){O.push(['mRNA の塩基（終止なし／あり）',f(3*aa)+'／'+f(3*aa+3)]);O.push(['DNA の塩基対（2本の塩基）',f(3*aa)+'（'+f(6*aa)+'）']);
+  L.push('アミノ酸 '+f(aa)+' 個 → コドン '+f(aa)+' 個 → mRNA '+f(aa)+'×3＝'+f(3*aa)+'塩基（終止コドン3つを足すと '+f(3*aa+3)+'）、DNA は '+f(3*aa)+'塩基対＝2本で '+f(6*aa)+'塩基');
+  if(am>0){var mw=aa*am,mw2=mw-18*(aa-1);O.push(['分子量のめやす',f(mw)]);O.push(['水の分を引くと',f(mw2)]);L.push('分子量＝'+f(aa)+'×'+f(am)+'＝'+f(mw)+'（ペプチド結合でとれる水を引くと '+f(mw)+'−18×'+f(aa-1)+'＝'+f(mw2)+'）')}}
+ if(!O.length){err('o4','s4','塩基対の数か、アミノ酸の数を入れてください。');return}
+ box('o4',O);$('s4').innerHTML=L.join('<br>')}
+function tm(s){if(s<60)return f(s)+' 秒';var m=s/60;if(m<60)return f(m)+' 分';return f(m/60)+' 時間'}
+function c5(){var b=num($('rb').value),v=num($('rv').value),o=num($('ro').value),n=num($('rn').value),L=[],O=[];
+ if(b>0&&v>0&&o>0){var s=b/(2*v*o);O.push(['複製にかかる時間',tm(s)]);O.push(['秒にすると',f(s)+' 秒']);
+  L.push('1つの起点から両方向に進むので、1秒に 2×'+f(v)+'×'+f(o)+'＝'+f(2*v*o)+' 塩基対');
+  L.push('時間＝'+f(b)+'÷'+f(2*v*o)+'＝'+f(s)+'秒'+(s>=60?'＝'+tm(s):''))}
+ if(n>=0&&n===Math.floor(n)&&n<=40){var tot=Math.pow(2,n),hv=n===0?tot:0,md=n===0?0:2,lt=n===0?0:tot-2;
+  O.push(['DNA の数',f(tot)+' 本']);O.push(['重い：中間：軽い',hv+'：'+md+'：'+f(lt)]);
+  var r=n<=1?(n===0?'1：0：0':'0：1：0'):'0：1：'+f(lt/2);O.push(['比',r]);O.push(['軽いものの割合',f(lt/tot*100)+'％']);
+  L.push(n+'回分裂すると DNA は 2<sup>'+n+'</sup>＝'+f(tot)+'本');
+  if(n===0)L.push('分裂前はすべて 15N の重い DNA');
+  else L.push('半保存的複製なので、もとの 15N の鎖2本は別々の DNA に1本ずつ残る → 中間（15N＋14N）は2本、残り '+f(tot)+'−2＝'+f(lt)+'本は軽い（14N だけ）');}
+ else L.push('分裂の回数は0〜40の整数で入れてください。');
+ if(!O.length){err('o5','s5',L.join('<br>')||'数を入れてください。');return}
+ box('o5',O);$('s5').innerHTML=L.join('<br>')}
+var IDS=['kb','kp','kn','xa','xt','xg','xc','xm','sk','ss','sq','bp','gl','aa','am','rb','rv','ro','rn'];
+function all(){c1();c2();c3();c4();c5()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>

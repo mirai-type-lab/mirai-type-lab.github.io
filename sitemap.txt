@@ -328,3 +328,4 @@ https://mirai-type-lab.github.io/zettaichi/
 https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/tentai/
 https://mirai-type-lab.github.io/iden/
+https://mirai-type-lab.github.io/dna/
