@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電流による発熱の計算｜電力・発熱量（J）・電力量（Wh）・水の上昇温度を途中式つきで</title>
+<meta name="description" content="電圧と電流（または抵抗）から電力W、時間から発熱量J・電力量Wh・kWh・cal、水の質量から上昇温度、実験の結果から電力・時間・水の量を変えたときの上昇温度を途中式つきで計算。中学理科2年の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hatsunetsu/">
+<meta property="og:title" content="電流による発熱の計算（途中式つき）">
+<meta property="og:description" content="電力・発熱量・電力量・水の上昇温度を途中式つきで。中学理科2年の答え合わせに。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hatsunetsu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"電流による発熱の計算","url":"https://mirai-type-lab.github.io/hatsunetsu/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"電熱線の発熱量の求め方は？","acceptedAnswer":{"@type":"Answer","text":"発熱量（J）＝電力（W）×時間（秒）です。電力は電圧（V）×電流（A）です。6Vで1.5Aの電熱線（9W）に5分間電流を流すと、9×300＝2700Jです。"}},{"@type":"Question","name":"水の上昇温度の求め方は？","acceptedAnswer":{"@type":"Answer","text":"水1gを1℃上げるのに約4.2Jが必要です。発熱量が全部水に使われたとすると、上昇温度＝発熱量÷(4.2×水の質量g)です。2700Jで水100gなら、2700÷420≒6.4℃上がります。"}},{"@type":"Question","name":"電力量のWhとkWhとは？","acceptedAnswer":{"@type":"Answer","text":"電力量は電力×時間で、1Wの電力を1時間使うと1Wh＝3600Jです。1000Whが1kWhです。1200Wのドライヤーを15分使うと、1200×0.25＝300Wh＝0.3kWhです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>電流による発熱の計算</h1>
+<p class="sub">電力・発熱量・電力量・水の上昇温度を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。水1gを1℃上げる熱量は 4.2J（1cal≒4.2J）とします。</p>
+
+<h2>1. 電力・発熱量・電力量</h2>
+<div class="card">
+<div class="g">
+<span>電圧 (V)</span><input id="av" inputmode="decimal" value="6">
+<span>電流 (A) <small>抵抗から求めるときは空に</small></span><input id="ai" inputmode="decimal" value="1.5">
+<span>抵抗 (Ω) <small>電流がわからないときに入れる</small></span><input id="ar" inputmode="decimal" value="">
+<span>電力 (W) <small>電圧・電流がわからず電力だけわかるとき</small></span><input id="ap" inputmode="decimal" value="">
+<span>時間 (分)</span><input id="am" inputmode="decimal" value="5">
+<span>時間 (秒) <small>分に足されます</small></span><input id="as" inputmode="decimal" value="0">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 水の上昇温度（熱が全部水に使われたとき）</h2>
+<div class="card">
+<div class="g">
+<span>電熱線の電力 (W)</span><input id="bp" inputmode="decimal" value="9">
+<span>水の質量 (g) <small>水1cm³＝1g</small></span><input id="bm" inputmode="decimal" value="100">
+<span>電流を流す時間 (分) <small>上昇温度から時間を求めるときは空に</small></span><input id="bt" inputmode="decimal" value="5">
+<span>上げたい温度 (℃) <small>時間を求めるときに入れる</small></span><input id="bd" inputmode="decimal" value="">
+<span>はじめの水温 (℃) <small>わからなければ空</small></span><input id="b0" inputmode="decimal" value="20">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 実験の結果から、条件を変えたときの上昇温度</h2>
+<div class="card">
+<p class="note" style="margin:0 0 8px">上昇温度は、電力と時間に比例し、水の質量に反比例します。実験でわかった1つの結果を入れて、条件を変えたときを求めます。</p>
+<div class="g">
+<span>実験：電力 (W)</span><input id="cp1" inputmode="decimal" value="6">
+<span>実験：時間 (分)</span><input id="ct1" inputmode="decimal" value="5">
+<span>実験：水の質量 (g)</span><input id="cm1" inputmode="decimal" value="100">
+<span>実験：上昇温度 (℃)</span><input id="cd1" inputmode="decimal" value="3.6">
+<span>変えた後：電力 (W)</span><input id="cp2" inputmode="decimal" value="9">
+<span>変えた後：時間 (分)</span><input id="ct2" inputmode="decimal" value="10">
+<span>変えた後：水の質量 (g)</span><input id="cm2" inputmode="decimal" value="150">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のhttps://mirai-type-lab.github.io/hatsunetsu/をコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>電力が大きい電熱線はどれ？</dt><dd>同じ電圧をかけたとき、抵抗が小さい電熱線ほど電流が多く流れ、電力が大きくなります（電力＝電圧×電流＝電圧²÷抵抗）。「6V-9W」と書かれた電熱線は、6Vをかけると9Wになるという意味です。</dd>
+<dt>計算より温度が上がらないのはなぜ？</dt><dd>発生した熱の一部が、容器や空気に逃げたり、水をかき混ぜる前にかたよったりするからです。教科書の計算は「熱が全部水に使われた」として考えます。</dd>
+<dt>直列・並列にした電熱線では？</dt><dd>直列では電流が同じなので、抵抗が大きい電熱線ほど発熱が大きくなります。並列では電圧が同じなので、抵抗が小さい電熱線ほど発熱が大きくなります。それぞれの電圧と電流は<a href="https://mirai-type-lab.github.io/ohm/?utm_source=hatsunetsu&amp;utm_medium=site&amp;utm_campaign=ohm">オームの法則</a>で求められます。</dd>
+<dt>電気代は？</dt><dd>電力量（kWh）×1kWhあたりの料金です。家電の電気代は<a href="https://mirai-type-lab.github.io/denkidai/?utm_source=hatsunetsu&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代計算</a>で求められます。</dd>
+</dl>
+<p class="note">理科の問題の答え合わせ用の計算です。電熱線の抵抗は温度で少し変わりますが、ここでは変わらないとしています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/ohm/?utm_source=hatsunetsu&amp;utm_medium=site&amp;utm_campaign=ohm">オームの法則・抵抗</a><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=hatsunetsu&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代計算</a><a href="https://mirai-type-lab.github.io/energy/?utm_source=hatsunetsu&amp;utm_medium=site&amp;utm_campaign=energy">仕事とエネルギー</a><a href="https://mirai-type-lab.github.io/bane/?utm_source=hatsunetsu&amp;utm_medium=site&amp;utm_campaign=bane">ばねののび</a><a href="https://mirai-type-lab.github.io/shitsuryo/?utm_source=hatsunetsu&amp;utm_medium=site&amp;utm_campaign=shitsuryo">化学変化と質量</a><a href="https://mirai-type-lab.github.io/?utm_source=hatsunetsu&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','hatsunetsu_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、：]/g,function(c){if(c==='，'||c==='、')return ',';if(c==='：')return ':';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)x=0;return String(+x.toPrecision(4))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function c1(){var v=num($('av').value),i=num($('ai').value),r=num($('ar').value),p=num($('ap').value),m=num($('am').value),s=num($('as').value),O=[],S=[],P;
+ if(isNaN(m))m=0;if(isNaN(s))s=0;var t=m*60+s;
+ if(v>0&&i>0){P=v*i;S.push('電力＝電圧×電流＝'+f(v)+'×'+f(i)+'＝'+f(P)+'W');O.push(['抵抗',f(v/i)+' Ω'])}
+ else if(v>0&&r>0){i=v/r;P=v*i;S.push('電流＝電圧÷抵抗＝'+f(v)+'÷'+f(r)+'＝'+f(i)+'A');S.push('電力＝電圧×電流＝'+f(v)+'×'+f(i)+'＝'+f(P)+'W');O.push(['電流',f(i)+' A'])}
+ else if(p>0){P=p;S.push('電力＝'+f(P)+'W')}
+ else{err('o1','s1','電圧と電流（または抵抗）か、電力を0より大きい数で入れてください。');return}
+ O.unshift(['電力',f(P)+' W',1]);
+ if(t>0){var Q=P*t;S.push('時間＝'+f(m)+'分'+(s?'＋'+f(s)+'秒':'')+'＝'+f(t)+'秒');S.push('発熱量＝電力×時間（秒）＝'+f(P)+'×'+f(t)+'＝'+f(Q)+'J');
+  S.push('電力量＝'+f(P)+'W×'+f(t/3600)+'時間＝'+f(P*t/3600)+'Wh');
+  O.push(['発熱量（熱量）',f(Q)+' J',1]);O.push(['電力量',f(P*t/3600)+' Wh']);O.push(['電力量 (kWh)',f(P*t/3600000)+' kWh']);O.push(['カロリーにすると',f(Q/4.2)+' cal']);O.push(['水100gなら上がる温度',f(Q/420)+' ℃'])}
+ else S.push('時間を入れると、発熱量と電力量も出ます。');
+ box('o1',O);$('s1').innerHTML=S.join('<br>')}
+function c2(){var p=num($('bp').value),m=num($('bm').value),t=num($('bt').value),d=num($('bd').value),t0=num($('b0').value),O=[],S=[];
+ if(!(p>0)||!(m>0)){err('o2','s2','電力と水の質量を0より大きい数で入れてください。');return}
+ if(t>0){var Q=p*t*60,D=Q/(4.2*m);S.push('発熱量＝'+f(p)+'×'+f(t)+'×60＝'+f(Q)+'J');S.push('上昇温度＝'+f(Q)+'÷(4.2×'+f(m)+')＝'+f(D)+'℃');
+  O.push(['上昇温度',f(D)+' ℃',1]);O.push(['発熱量',f(Q)+' J']);
+  if(!isNaN(t0)){O.push(['水温',f(t0+D)+' ℃']);S.push('水温＝'+f(t0)+'＋'+f(D)+'＝'+f(t0+D)+'℃');if(t0+D>100)S.push('※100℃をこえました。実際は水が沸とうしてそれ以上は上がりません。')}}
+ else if(d>0){var Q2=4.2*m*d,T=Q2/p;S.push('必要な熱量＝4.2×'+f(m)+'×'+f(d)+'＝'+f(Q2)+'J');S.push('時間＝'+f(Q2)+'÷'+f(p)+'＝'+f(T)+'秒＝'+f(T/60)+'分');
+  O.push(['必要な時間',f(T/60)+' 分（'+f(T)+' 秒）',1]);O.push(['必要な熱量',f(Q2)+' J'])}
+ else{err('o2','s2','時間か、上げたい温度を入れてください。');return}
+ box('o2',O);$('s2').innerHTML=S.join('<br>')}
+function c3(){var p1=num($('cp1').value),t1=num($('ct1').value),m1=num($('cm1').value),d1=num($('cd1').value),p2=num($('cp2').value),t2=num($('ct2').value),m2=num($('cm2').value),O=[],S=[];
+ if(![p1,t1,m1,d1,p2,t2,m2].every(function(x){return x>0})){err('o3','s3','7つとも0より大きい数で入れてください。');return}
+ var d2=d1*(p2/p1)*(t2/t1)*(m1/m2);
+ S.push('電力は'+f(p2/p1)+'倍、時間は'+f(t2/t1)+'倍、水の質量は'+f(m2/m1)+'倍');
+ S.push('上昇温度＝'+f(d1)+'×'+f(p2)+'/'+f(p1)+'×'+f(t2)+'/'+f(t1)+'×'+f(m1)+'/'+f(m2)+'＝'+f(d2)+'℃');
+ var eff=(4.2*m1*d1)/(p1*t1*60);
+ O.push(['変えた後の上昇温度',f(d2)+' ℃',1]);O.push(['実験で水が受けとった熱の割合',f(eff*100)+' %']);
+ S.push('（実験の熱量 '+f(p1*t1*60)+'J のうち水が受けとったのは 4.2×'+f(m1)+'×'+f(d1)+'＝'+f(4.2*m1*d1)+'J）');
+ box('o3',O);$('s3').innerHTML=S.join('<br>')}
+var IDS=['av','ai','ar','ap','am','as','bp','bm','bt','bd','b0','cp1','ct1','cm1','cd1','cp2','ct2','cm2'];
+function all(){c1();c2();c3()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
