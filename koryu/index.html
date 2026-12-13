@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交流回路の計算｜実効値・リアクタンス・RLC直列回路のインピーダンス・力率・消費電力・共振周波数・電気振動（途中式つき）</title>
+<meta name="description" content="交流の最大値と実効値、周波数と角周波数、コイルとコンデンサーのリアクタンス、RLC直列回路のインピーダンス・電流・位相差・力率・消費電力、共振周波数、LC回路の電気振動の周期と最大電流を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/koryu/">
+<meta property="og:title" content="交流回路の計算（実効値・リアクタンス・インピーダンス・共振、途中式つき）">
+<meta property="og:description" content="Z＝√(R²＋(ωL−1/ωC)²) から共振周波数・電気振動まで途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/koryu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"交流回路の計算","url":"https://mirai-type-lab.github.io/koryu/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"実効値と最大値の関係は？","acceptedAnswer":{"@type":"Answer","text":"正弦波の交流では、実効値＝最大値÷√2 です。家庭のコンセントの100Vは実効値で、最大値は約141Vです。"}},{"@type":"Question","name":"リアクタンスとインピーダンスとは？","acceptedAnswer":{"@type":"Answer","text":"コイルのリアクタンスは X_L＝ωL、コンデンサーは X_C＝1/(ωC)（ω＝2πf）。RLC直列回路のインピーダンスは Z＝√(R²＋(X_L−X_C)²) で、電流の実効値は I＝V/Z です。"}},{"@type":"Question","name":"共振周波数は？","acceptedAnswer":{"@type":"Answer","text":"X_L＝X_C となる f₀＝1/(2π√(LC)) で、RLC直列回路ではインピーダンスが最小の R になり電流が最大になります。LC回路の電気振動の周波数も同じ式です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>交流回路の計算</h1>
+<p class="sub">実効値・リアクタンス・RLC直列回路・共振・電気振動を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。10μF は「10e-6」と入れられます。</p>
+
+<h2>1. 最大値・実効値と周波数</h2>
+<div class="card">
+<div class="g">
+<span>わかっている値</span><select id="vk"><option value="m">最大値 V₀</option><option value="e">実効値 Vₑ</option></select>
+<span>電圧 <small>V</small></span><input id="v1" inputmode="decimal" value="100">
+<span>周波数 f <small>Hz</small></span><input id="f1" inputmode="decimal" value="50">
+<span>抵抗 R <small>Ω（空でもよい）</small></span><input id="r1" inputmode="decimal" value="20">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. RLC直列回路（インピーダンス・力率・共振）</h2>
+<div class="card">
+<div class="g">
+<span>電源の電圧 V <small>V（実効値）</small></span><input id="V2" inputmode="decimal" value="100">
+<span>周波数 f <small>Hz</small></span><input id="f2" inputmode="decimal" value="50">
+<span>抵抗 R <small>Ω（なければ 0）</small></span><input id="R2" inputmode="decimal" value="30">
+<span>自己インダクタンス L <small>H（なければ 0）</small></span><input id="L2" inputmode="decimal" value="0.2">
+<span>電気容量 C <small>F（なければ空）</small></span><input id="C2" inputmode="decimal" value="1e-4">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. LC回路の電気振動</h2>
+<div class="card">
+<div class="g">
+<span>自己インダクタンス L <small>H</small></span><input id="L3" inputmode="decimal" value="0.01">
+<span>電気容量 C <small>F</small></span><input id="C3" inputmode="decimal" value="1e-6">
+<span>はじめのコンデンサーの電圧 V₀ <small>V</small></span><input id="V3" inputmode="decimal" value="10">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>実効値と最大値の関係は？</dt><dd>正弦波の交流では、実効値＝最大値÷√2 です。家庭のコンセントの100Vは実効値で、最大値は約141Vです。抵抗での平均の消費電力は Vₑ²/R です。</dd>
+<dt>リアクタンスとインピーダンスとは？</dt><dd>コイルのリアクタンスは X_L＝ωL、コンデンサーは X_C＝1/(ωC)（ω＝2πf）。RLC直列回路のインピーダンスは Z＝√(R²＋(X_L−X_C)²) で、電流の実効値は I＝V/Z です。</dd>
+<dt>電流と電圧の位相は？</dt><dd>抵抗では同じ位相、コイルでは電流が電圧より π/2 おくれ、コンデンサーでは電流が π/2 進みます。直列回路全体では tanφ＝(X_L−X_C)/R だけ電流がおくれます（負なら進み）。</dd>
+<dt>共振周波数は？</dt><dd>X_L＝X_C となる f₀＝1/(2π√(LC)) で、RLC直列回路ではインピーダンスが最小の R になり電流が最大になります。LC回路の電気振動の周波数も同じ式です。</dd>
+<dt>力率と消費電力は？</dt><dd>力率は cosφ＝R/Z、消費電力（平均）は P＝VI cosφ＝I²R です。コイルとコンデンサーは平均すると電力を消費しません。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。電圧・電流は正弦波の交流として計算し、コイルの抵抗や電源の内部抵抗は0とします。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/denji/?utm_source=koryu&amp;utm_medium=site&amp;utm_campaign=denji">磁場と電磁誘導</a><a href="https://mirai-type-lab.github.io/condenser/?utm_source=koryu&amp;utm_medium=site&amp;utm_campaign=condenser">コンデンサーと電場</a><a href="https://mirai-type-lab.github.io/ohm/?utm_source=koryu&amp;utm_medium=site&amp;utm_campaign=ohm">オームの法則</a><a href="https://mirai-type-lab.github.io/tanshindo/?utm_source=koryu&amp;utm_medium=site&amp;utm_campaign=tanshindo">単振動</a><a href="https://mirai-type-lab.github.io/nami/?utm_source=koryu&amp;utm_medium=site&amp;utm_campaign=nami">波とドップラー効果</a><a href="https://mirai-type-lab.github.io/?utm_source=koryu&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','koryu_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').replace(/×10\^?/g,'e').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(x===0)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function msg(o,s,t){box(o,[]);$(s).innerHTML=t}
+var PI2=2*Math.PI,RT2=Math.SQRT2;
+function c1(){var k=$('vk').value,v=num($('v1').value),fr=num($('f1').value),r=num($('r1').value),R=[],L=[],V0,Ve;
+ if(!(v>0)){msg('o1','s1','電圧を0より大きく入れてください。');return}
+ if(k==='m'){V0=v;Ve=v/RT2;L.push('実効値 Vₑ＝V₀/√2＝'+f(V0)+'÷√2＝'+f(Ve)+' V')}else{Ve=v;V0=v*RT2;L.push('最大値 V₀＝√2 Vₑ＝√2×'+f(Ve)+'＝'+f(V0)+' V')}
+ R.push(['最大値 V₀',f(V0)+' V'],['実効値 Vₑ',f(Ve)+' V']);
+ if(fr>0){var w=PI2*fr;R.push(['角周波数 ω',f(w)+' rad/s'],['周期 T',f(1/fr)+' s']);L.push('ω＝2πf＝2π×'+f(fr)+'＝'+f(w)+' rad/s、T＝1/f＝'+f(1/fr)+' s');L.push('式で書くと v＝'+f(V0)+' sin('+f(w)+' t) [V]')}
+ if(r>0){var Ie=Ve/r,I0=V0/r;R.push(['電流の実効値 Iₑ',f(Ie)+' A'],['電流の最大値 I₀',f(I0)+' A'],['平均の消費電力 P',f(Ve*Ie)+' W'],['電力の最大値',f(V0*I0)+' W']);
+  L.push('Iₑ＝Vₑ/R＝'+f(Ve)+'÷'+f(r)+'＝'+f(Ie)+' A、I₀＝V₀/R＝'+f(I0)+' A');L.push('平均の電力 P＝VₑIₑ＝'+f(Ve*Ie)+' W（＝V₀I₀/2、最大は V₀I₀＝'+f(V0*I0)+' W）')}
+ box('o1',R);$('s1').innerHTML=L.join('<br>')}
+function c2(){var V=num($('V2').value),fr=num($('f2').value),r=num($('R2').value),l=num($('L2').value),c=num($('C2').value),R=[],L=[];
+ if(!(V>0)||!(fr>0)){msg('o2','s2','電圧 V と周波数 f を0より大きく入れてください。');return}
+ if(!(r>=0))r=0;if(!(l>=0))l=0;var hasC=c>0;
+ var w=PI2*fr,XL=w*l,XC=hasC?1/(w*c):0;L.push('ω＝2πf＝'+f(w)+' rad/s');
+ R.push(['コイルのリアクタンス X_L',f(XL)+' Ω'],['コンデンサーのリアクタンス X_C',hasC?f(XC)+' Ω':'なし']);
+ L.push('X_L＝ωL＝'+f(w)+'×'+f(l)+'＝'+f(XL)+' Ω'+(hasC?'、X_C＝1/(ωC)＝1÷('+f(w)+'×'+f(c)+')＝'+f(XC)+' Ω':'（コンデンサーなし）'));
+ var X=XL-XC,Z=Math.sqrt(r*r+X*X);
+ if(!(Z>0)){msg('o2','s2','インピーダンスが0になります（共振で R＝0）。電流が限りなく大きくなるので R を入れてください。');return}
+ var I=V/Z,ph=Math.atan2(X,r)*180/Math.PI,pf=r/Z,P=I*I*r;
+ R.push(['インピーダンス Z',f(Z)+' Ω'],['電流 I（実効値）',f(I)+' A'],['位相',Math.abs(ph)<1e-9?'電流と電圧が同じ位相':(ph>0?'電流が '+f(ph)+'° おくれ':'電流が '+f(-ph)+'° 進み')],['力率 cosφ',f(pf)],['消費電力 P',f(P)+' W'],['R・L・C の電圧',f(I*r)+'／'+f(I*XL)+'／'+(hasC?f(I*XC):'-')+' V']);
+ L.push('Z＝√(R²＋(X_L−X_C)²)＝√('+f(r)+'²＋'+f(X)+'²)＝'+f(Z)+' Ω');
+ L.push('I＝V/Z＝'+f(V)+'÷'+f(Z)+'＝'+f(I)+' A');
+ L.push('tanφ＝(X_L−X_C)/R、φ＝'+f(ph)+'°、力率 cosφ＝R/Z＝'+f(pf));
+ L.push('P＝I²R＝'+f(I)+'²×'+f(r)+'＝'+f(P)+' W（＝VI cosφ）');
+ L.push('各部分の電圧：V_R＝IR＝'+f(I*r)+' V、V_L＝IX_L＝'+f(I*XL)+' V'+(hasC?'、V_C＝IX_C＝'+f(I*XC)+' V':'')+'（位相がずれるので足しても V にはならない）');
+ if(hasC&&l>0){var f0=1/(PI2*Math.sqrt(l*c));R.push(['共振周波数 f₀',f(f0)+' Hz']);L.push('共振周波数 f₀＝1/(2π√(LC))＝1÷(2π√('+f(l)+'×'+f(c)+'))＝'+f(f0)+' Hz'+(r>0?'（このとき Z＝R＝'+f(r)+' Ω、電流は最大 '+f(V/r)+' A）':''))}
+ box('o2',R);$('s2').innerHTML=L.join('<br>')}
+function c3(){var l=num($('L3').value),c=num($('C3').value),V0=num($('V3').value),R=[],L=[];
+ if(!(l>0)||!(c>0)){msg('o3','s3','L と C を0より大きく入れてください。');return}
+ var s=Math.sqrt(l*c),f0=1/(PI2*s),T=PI2*s;R.push(['固有周波数 f₀',f(f0)+' Hz'],['周期 T',f(T)+' s']);
+ L.push('T＝2π√(LC)＝2π√('+f(l)+'×'+f(c)+')＝'+f(T)+' s、f₀＝1/T＝'+f(f0)+' Hz');
+ if(V0>0){var Q0=c*V0,I0=V0*Math.sqrt(c/l),U=0.5*c*V0*V0;R.push(['はじめの電荷 Q₀',f(Q0)+' C'],['電流の最大値 I₀',f(I0)+' A'],['全体のエネルギー',f(U)+' J'],['電流が最大になる時刻',f(T/4)+' s']);
+  L.push('Q₀＝CV₀＝'+f(c)+'×'+f(V0)+'＝'+f(Q0)+' C');
+  L.push('エネルギー保存 ½CV₀²＝½LI₀² より I₀＝V₀√(C/L)＝'+f(I0)+' A（＝Q₀/√(LC)）');
+  L.push('エネルギー ½CV₀²＝'+f(U)+' J。電流が最大になるのは T/4＝'+f(T/4)+' s 後（コンデンサーの電荷が0）')}
+ box('o3',R);$('s3').innerHTML=L.join('<br>')}
+var IDS=['vk','v1','f1','r1','V2','f2','R2','L2','C2','L3','C3','V3'];
+function all(){c1();c2();c3()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+
+})();
+</script>
+</body>
+</html>
