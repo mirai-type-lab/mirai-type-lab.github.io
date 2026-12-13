@@ -337,3 +337,4 @@ https://mirai-type-lab.github.io/kumo/
 https://mirai-type-lab.github.io/kassha/
 https://mirai-type-lab.github.io/shitsuryo/
 https://mirai-type-lab.github.io/oto/
+https://mirai-type-lab.github.io/bane/

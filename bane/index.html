@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ばねののびの計算｜フックの法則・おもりの重さ・もとの長さ・ばね2本の直列と並列（途中式つき）</title>
+<meta name="description" content="ばねののびはおもりの重さに比例する（フックの法則）を使って、おもりの重さからのび・全体の長さ、のびから重さ、2回の測定からもとの長さとばね定数、ばね2本を直列・並列につないだときののびを途中式つきで計算。中学理科1年の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bane/">
+<meta property="og:title" content="ばねののびの計算（途中式つき）">
+<meta property="og:description" content="フックの法則で、のび・全体の長さ・おもりの重さ・もとの長さ・ばね2本の直列と並列を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bane/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ばねののびの計算","url":"https://mirai-type-lab.github.io/bane/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ばねののびの求め方は？","acceptedAnswer":{"@type":"Answer","text":"ばねののびはおもりの重さに比例します（フックの法則）。100gで2cmのびるばねに300gをつるすと、2×300÷100＝6cmのびます。全体の長さは、もとの長さ＋のびです。"}},{"@type":"Question","name":"ばねのもとの長さの求め方は？","acceptedAnswer":{"@type":"Answer","text":"2つの重さと全体の長さの組から、重さの差で長さの差を割って1gあたりののびを出し、全体の長さからのびを引きます。100gで14cm・300gで18cmなら、1gあたり4÷200＝0.02cm、もとの長さは14−0.02×100＝12cmです。"}},{"@type":"Question","name":"ばね2本を直列・並列にするとのびはどうなる？","acceptedAnswer":{"@type":"Answer","text":"同じばね2本を直列につなぐと、どちらのばねにもおもりの重さ全部がかかるので、のびの合計は1本のときの2倍です。並列（横にならべて1つのおもりをつるす）にすると、重さが半分ずつかかるので、のびは1本のときの半分です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ばねののびの計算</h1>
+<p class="sub">フックの法則で、のび・長さ・重さ・ばね2本のつなぎ方を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。重さは g で入れます（100g の物体にはたらく重力をおよそ 1N とします）。ばねの重さは考えません。</p>
+
+<h2>1. おもりの重さ ⇔ ばねののび</h2>
+<div class="card">
+<div class="g">
+<span>ばねの性質：何 g で <small>（例：100g で 2cm のびる）</small></span><input id="ag" inputmode="decimal" value="100">
+<span>何 cm のびる</span><input id="ac" inputmode="decimal" value="2">
+<span>つるすおもり (g) <small>のびから重さを求めるときは空に</small></span><input id="aw" inputmode="decimal" value="300">
+<span>ばねののび (cm) <small>重さを求めるときに入れる</small></span><input id="ax" inputmode="decimal" value="">
+<span>もとの長さ (cm) <small>わからなければ空</small></span><input id="al" inputmode="decimal" value="12">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 2回の測定から、もとの長さとのび方</h2>
+<div class="card">
+<p class="note" style="margin:0 0 8px">表やグラフから2つの点（重さと、そのときの全体の長さ）を読んで入れます。</p>
+<div class="g">
+<span>1回目のおもり (g)</span><input id="bw1" inputmode="decimal" value="100">
+<span>1回目の全体の長さ (cm)</span><input id="bl1" inputmode="decimal" value="14">
+<span>2回目のおもり (g)</span><input id="bw2" inputmode="decimal" value="300">
+<span>2回目の全体の長さ (cm)</span><input id="bl2" inputmode="decimal" value="18">
+<span>長さを知りたいおもり (g) <small>使わなければ空</small></span><input id="bw3" inputmode="decimal" value="250">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. ばね2本のつなぎ方（直列・並列）</h2>
+<div class="card">
+<p class="note" style="margin:0 0 8px">並列は、2本を横にならべて下の棒が水平になるようにおもりをつるした場合です（2本ののびは同じになります）。</p>
+<div class="g">
+<span>ばねA：100g で何 cm のびる</span><input id="ca" inputmode="decimal" value="2">
+<span>ばねB：100g で何 cm のびる <small>同じばねならAと同じ数</small></span><input id="cb" inputmode="decimal" value="2">
+<span>おもり (g)</span><input id="cw" inputmode="decimal" value="200">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>フックの法則とは？</dt><dd>ばねののびは、ばねを引く力（つるしたおもりの重さ）に比例する、というきまりです。力が2倍になるとのびも2倍になります。比例するのは「のび」で、「全体の長さ」は比例しないので気をつけましょう。</dd>
+<dt>のびと全体の長さのちがいは？</dt><dd>のびは、もとの長さから長くなった分です。全体の長さ＝もとの長さ＋のび です。グラフの縦軸が全体の長さのときは、原点を通らず、重さ0のところ（縦軸と交わる点）がもとの長さになります。</dd>
+<dt>ばねを両側から引いたら？</dt><dd>壁につないだばねを 1N で引いても、両はしを 1N ずつで引き合っても、ばねにかかる力は 1N で、のびは同じです。片方は壁が同じ力で引き返しているからです。</dd>
+<dt>ばね定数とは？</dt><dd>ばねを 1cm（または 1m）のばすのに必要な力で、N/cm や N/m で表します。100g で 2cm のびるばねは 1N÷2cm＝0.5N/cm、つまり 50N/m です。大きいほどかたいばねです。</dd>
+</dl>
+<p class="note">理科の問題の答え合わせ用の計算です。ばねは、のばしすぎる（弾性の限界をこえる）と比例しなくなります。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/furyoku/?utm_source=bane&amp;utm_medium=site&amp;utm_campaign=furyoku">圧力と浮力</a><a href="https://mirai-type-lab.github.io/kassha/?utm_source=bane&amp;utm_medium=site&amp;utm_campaign=kassha">てこ・滑車・輪軸</a><a href="https://mirai-type-lab.github.io/moment/?utm_source=bane&amp;utm_medium=site&amp;utm_campaign=moment">力のつりあいとモーメント</a><a href="https://mirai-type-lab.github.io/tanshindo/?utm_source=bane&amp;utm_medium=site&amp;utm_campaign=tanshindo">単振動（ばね振り子）</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=bane&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=bane&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','bane_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、：]/g,function(c){if(c==='，'||c==='、')return ',';if(c==='：')return ':';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)x=0;return String(+x.toPrecision(4))}
+function g(x){return f(x)+' g'}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function cm(x){return f(x)+' cm'}
+function c1(){var g=num($('ag').value),c=num($('ac').value),w=num($('aw').value),x=num($('ax').value),l=num($('al').value),O=[],S=[];
+ if(!(g>0)||!(c>0)){err('o1','s1','ばねの性質（何gで何cm）を0より大きい数で入れてください。');return}
+ var r=c/g;S.push('1gあたりののび＝'+f(c)+'÷'+f(g)+'＝'+f(r)+'cm');
+ if(!isNaN(w)&&w>=0){var d=r*w;O.push(['ばねののび',cm(d),1]);S.push('のびは重さに比例：'+f(c)+'×'+f(w)+'÷'+f(g)+'＝'+f(d)+'cm');
+  if(!isNaN(l)&&l>=0){O.push(['全体の長さ',cm(l+d)]);S.push('全体の長さ＝もとの長さ＋のび＝'+f(l)+'＋'+f(d)+'＝'+f(l+d)+'cm')}
+  O.push(['ばねを引く力（目安）',f(w/100)+' N'])}
+ else if(!isNaN(x)&&x>=0){var W=x/r;O.push(['おもりの重さ',f(W)+' g',1]);O.push(['ばねを引く力（目安）',f(W/100)+' N']);S.push('重さ＝'+f(g)+'×'+f(x)+'÷'+f(c)+'＝'+f(W)+'g');
+  if(!isNaN(l)&&l>=0){O.push(['全体の長さ',cm(l+x)])}}
+ else{err('o1','s1','おもりの重さか、のびを入れてください。');return}
+ O.push(['ばね定数',f(1/(r*100))+' N/cm（'+f(100/(r*100))+' N/m）']);
+ box('o1',O);$('s1').innerHTML=S.join('<br>')}
+function c2(){var w1=num($('bw1').value),l1=num($('bl1').value),w2=num($('bw2').value),l2=num($('bl2').value),w3=num($('bw3').value),O=[],S=[];
+ if([w1,l1,w2,l2].some(isNaN)||w1===w2){err('o2','s2','2回分の重さと長さを入れてください（重さはちがう数で）。');return}
+ var r=(l2-l1)/(w2-w1),l0=l1-r*w1;
+ if(!(r>0)){err('o2','s2','重いほうが長くなる数を入れてください。');return}
+ O.push(['もとの長さ',cm(l0),1]);O.push(['100gあたりののび',cm(r*100)]);O.push(['ばね定数',f(1/(r*100))+' N/cm']);
+ S.push('重さの差＝'+f(w2)+'−'+f(w1)+'＝'+f(w2-w1)+'g、長さの差＝'+f(l2)+'−'+f(l1)+'＝'+f(l2-l1)+'cm');
+ S.push('1gあたりののび＝'+f(l2-l1)+'÷'+f(w2-w1)+'＝'+f(r)+'cm（100gで'+f(r*100)+'cm）');
+ S.push('もとの長さ＝'+f(l1)+'−'+f(r)+'×'+f(w1)+'＝'+f(l0)+'cm');
+ if(l0<0)S.push('※もとの長さがマイナスになりました。読んだ数をたしかめてください。');
+ if(!isNaN(w3)&&w3>=0){O.push([f(w3)+'g のときの全体の長さ',cm(l0+r*w3),1]);S.push(f(w3)+'gのとき：'+f(l0)+'＋'+f(r)+'×'+f(w3)+'＝'+f(l0+r*w3)+'cm')}
+ box('o2',O);$('s2').innerHTML=S.join('<br>')}
+function c3(){var a=num($('ca').value),b=num($('cb').value),w=num($('cw').value),O=[],S=[];
+ if(!(a>0)||!(b>0)||!(w>0)){err('o3','s3','ばねA・Bののび方とおもりを0より大きい数で入れてください。');return}
+ var da=a*w/100,db=b*w/100;
+ O.push(['直列：のびの合計',cm(da+db),1]);O.push(['直列：Aののび',cm(da)]);O.push(['直列：Bののび',cm(db)]);
+ S.push('直列：どちらのばねにもおもり全部の'+f(w)+'gがかかる');S.push('Aののび＝'+f(a)+'×'+f(w)+'÷100＝'+f(da)+'cm、Bののび＝'+f(b)+'×'+f(w)+'÷100＝'+f(db)+'cm、合計'+f(da+db)+'cm');
+ var x=w/(100/a+100/b),fa=x*100/a,fb=x*100/b;
+ O.push(['並列：のび（2本同じ）',cm(x),1]);O.push(['並列：Aにかかる重さ',f(fa)+' g']);O.push(['並列：Bにかかる重さ',f(fb)+' g']);
+ if(a===b){S.push('並列：同じばね2本なので重さは半分ずつ '+f(w)+'÷2＝'+f(w/2)+'g、のび＝'+f(a)+'×'+f(w/2)+'÷100＝'+f(x)+'cm')}
+ else{S.push('並列：のびを x cm とすると、Aが支える重さ＝100x÷'+f(a)+'、Bが支える重さ＝100x÷'+f(b));S.push('合計が'+f(w)+'gなので x＝'+f(w)+'÷('+f(100/a)+'＋'+f(100/b)+')＝'+f(x)+'cm（A '+f(fa)+'g・B '+f(fb)+'g）')}
+ box('o3',O);$('s3').innerHTML=S.join('<br>')}
+var IDS=['ag','ac','aw','ax','al','bw1','bl1','bw2','bl2','bw3','ca','cb','cw'];
+function all(){c1();c2();c3()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
