@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>力のつりあいとモーメントの計算｜斜面と摩擦・2本の糸の張力・棒のつりあい・重心・立てかけた棒（途中式つき）</title>
+<meta name="description" content="斜面の上の物体の垂直抗力・摩擦力・すべる加速度、2本の糸でつるした物体の張力、両はしを支えた棒の支える力（力のモーメント）、いくつかの物体の重心、かべに立てかけた棒がすべらない条件を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/moment/">
+<meta property="og:title" content="力のつりあいとモーメントの計算（斜面と摩擦・張力・棒のつりあい・重心、途中式つき）">
+<meta property="og:description" content="N＝mg cosθ、T₁＝W sinβ/sin(α＋β)、モーメントのつりあい、x_G＝Σmx/Σm、μ≧1/(2tanθ) を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/moment/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"力のつりあいとモーメントの計算","url":"https://mirai-type-lab.github.io/moment/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"斜面の上の物体が止まっていられる条件は？","acceptedAnswer":{"@type":"Answer","text":"mg sinθ ≦ μmg cosθ、つまり tanθ ≦ μ のとき止まっていられます。すべるときの加速度は a＝g(sinθ−μ′cosθ) です。"}},{"@type":"Question","name":"力のモーメントとは？","acceptedAnswer":{"@type":"Answer","text":"力の大きさ×回転の中心から作用線までの距離です。剛体のつりあいには、力の合計が0、モーメントの合計が0の両方が必要です。"}},{"@type":"Question","name":"重心の公式は？","acceptedAnswer":{"@type":"Answer","text":"x_G＝(m₁x₁＋m₂x₂＋…)／(m₁＋m₂＋…) で、y 座標も同じです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>力のつりあいとモーメントの計算</h1>
+<p class="sub">斜面と摩擦・2本の糸の張力・棒のつりあい・重心・立てかけた棒を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。重力加速度 g は各欄で変えられます（初めは 9.8 m/s²）。</p>
+
+<h2>1. 斜面の上の物体と摩擦</h2>
+<div class="card">
+<div class="g">
+<span>質量 m（kg）</span><input id="m1" inputmode="decimal" value="2">
+<span>斜面の角度 θ（度）</span><input id="a1" inputmode="decimal" value="30">
+<span>静止摩擦係数 μ <small>（なめらかなら 0）</small></span><input id="u1" inputmode="decimal" value="0.6">
+<span>動摩擦係数 μ′</span><input id="k1" inputmode="decimal" value="0.3">
+<span>重力加速度 g</span><input id="g1" inputmode="decimal" value="9.8">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 2本の糸でつるした物体の張力</h2>
+<div class="card">
+<div class="g">
+<span>物体の重さ W（N）</span><input id="w2" inputmode="decimal" value="19.6">
+<span>左の糸と鉛直のなす角 α（度）</span><input id="a2" inputmode="decimal" value="30">
+<span>右の糸と鉛直のなす角 β（度）</span><input id="b2" inputmode="decimal" value="60">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 棒のつりあい（両はしを支える・力のモーメント）</h2>
+<div class="card">
+<div class="g">
+<span>棒の長さ L（m）</span><input id="L3" inputmode="decimal" value="2">
+<span>棒の質量 M（kg） <small>一様な棒・重心は真ん中</small></span><input id="M3" inputmode="decimal" value="1">
+<span>おもりの質量 m（kg）</span><input id="m3" inputmode="decimal" value="3">
+<span>おもりの位置 x（m） <small>左はしから</small></span><input id="x3" inputmode="decimal" value="0.5">
+<span>重力加速度 g</span><input id="g3" inputmode="decimal" value="9.8">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 重心の位置（いくつかの物体）</h2>
+<div class="card">
+<table class="h"><tr><th class="n"></th><th>質量</th><th>x 座標</th><th>y 座標</th></tr>
+<tr><td class="n">1</td><td><input id="q1" inputmode="decimal" value="2"></td><td><input id="x41" inputmode="decimal" value="0"></td><td><input id="y41" inputmode="decimal" value="0"></td></tr>
+<tr><td class="n">2</td><td><input id="q2" inputmode="decimal" value="1"></td><td><input id="x42" inputmode="decimal" value="3"></td><td><input id="y42" inputmode="decimal" value="0"></td></tr>
+<tr><td class="n">3</td><td><input id="q3" inputmode="decimal" value="1"></td><td><input id="x43" inputmode="decimal" value="0"></td><td><input id="y43" inputmode="decimal" value="4"></td></tr>
+<tr><td class="n">4</td><td><input id="q4" inputmode="decimal" value=""></td><td><input id="x44" inputmode="decimal" value=""></td><td><input id="y44" inputmode="decimal" value=""></td></tr>
+</table>
+<p class="note">使わない行は質量を空にしてください。</p>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+
+<h2>5. かべに立てかけた棒（かべはなめらか・床に摩擦）</h2>
+<div class="card">
+<div class="g">
+<span>棒の重さ W（N）</span><input id="w5" inputmode="decimal" value="49">
+<span>棒と床のなす角 θ（度）</span><input id="a5" inputmode="decimal" value="60">
+<span>床との静止摩擦係数 μ</span><input id="u5" inputmode="decimal" value="0.4">
+</div>
+<div class="res" id="o5"></div>
+<div class="steps" id="s5"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>斜面の上の物体にはたらく力は？</dt><dd>重力 mg を斜面にそった成分 mg sinθ と、斜面に垂直な成分 mg cosθ に分けます。垂直抗力は N＝mg cosθ、最大摩擦力は μN です。mg sinθ ≦ μmg cosθ（tanθ ≦ μ）なら物体は止まっていられます。すべるときの加速度は a＝g(sinθ − μ′cosθ) です。</dd>
+<dt>2本の糸の張力の求め方は？</dt><dd>水平方向と鉛直方向でつりあいの式を立てます。糸が鉛直と α・β の角をなすとき、T₁ sinα＝T₂ sinβ、T₁ cosα＋T₂ cosβ＝W。解くと T₁＝W sinβ / sin(α＋β)、T₂＝W sinα / sin(α＋β) です（ラミの定理と同じ結果）。</dd>
+<dt>力のモーメントとは？</dt><dd>物体を回そうとするはたらきで、力の大きさ × 回転の中心から力の作用線までの距離（うでの長さ）です。剛体が止まっているには「力の合計が0」と「どの点のまわりでもモーメントの合計が0」の両方が必要です。</dd>
+<dt>重心の公式は？</dt><dd>x_G＝(m₁x₁＋m₂x₂＋…)／(m₁＋m₂＋…)、y 座標も同じです。一様な棒や板なら、形の真ん中が重心です。</dd>
+<dt>立てかけた棒がすべらない条件は？</dt><dd>かべがなめらかで床にだけ摩擦があるとき、床の垂直抗力は W、かべの垂直抗力と床の摩擦力は W/(2tanθ) です。摩擦力が μW 以下なら止まっているので、条件は μ ≧ 1/(2tanθ)、つまり tanθ ≧ 1/(2μ) です。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。角度は度で入れます。棒はすべて一様（重心が真ん中）として計算しています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/touka/?utm_source=moment&amp;utm_medium=site&amp;utm_campaign=touka">等加速度運動</a><a href="https://mirai-type-lab.github.io/energy/?utm_source=moment&amp;utm_medium=site&amp;utm_campaign=energy">仕事とエネルギー</a><a href="https://mirai-type-lab.github.io/undouryo/?utm_source=moment&amp;utm_medium=site&amp;utm_campaign=undouryo">運動量と衝突</a><a href="https://mirai-type-lab.github.io/enundou/?utm_source=moment&amp;utm_medium=site&amp;utm_campaign=enundou">円運動と万有引力</a><a href="https://mirai-type-lab.github.io/bekutoru/?utm_source=moment&amp;utm_medium=site&amp;utm_campaign=bekutoru">ベクトル</a><a href="https://mirai-type-lab.github.io/sankansu/?utm_source=moment&amp;utm_medium=site&amp;utm_campaign=sankansu">三角関数</a><a href="https://mirai-type-lab.github.io/?utm_source=moment&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','moment_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)return '0';return String(+x.toPrecision(4))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function msg(o,s,t){box(o,[]);$(s).innerHTML=t}
+var D=Math.PI/180;
+function c1(){var m=num($('m1').value),a=num($('a1').value),u=num($('u1').value),k=num($('k1').value),g=num($('g1').value),R=[],L=[];
+ if(!(m>0)||!(g>0)){msg('o1','s1','質量と g を0より大きく入れてください。');return}
+ if(!(a>=0&&a<90)){msg('o1','s1','角度は0以上90未満で入れてください。');return}
+ if(isNaN(u))u=0;if(isNaN(k))k=0;if(u<0||k<0){msg('o1','s1','摩擦係数は0以上で入れてください。');return}
+ var W=m*g,Fs=W*Math.sin(a*D),N=W*Math.cos(a*D),Fmax=u*N;
+ L.push('重力 mg＝'+f(m)+'×'+f(g)+'＝'+f(W)+' N');
+ L.push('斜面にそった成分 mg sinθ＝'+f(W)+'×sin'+f(a)+'°＝'+f(Fs)+' N、垂直抗力 N＝mg cosθ＝'+f(N)+' N');
+ L.push('最大摩擦力 μN＝'+f(u)+'×'+f(N)+'＝'+f(Fmax)+' N');
+ R.push(['斜面にそった重力',f(Fs)+' N'],['垂直抗力 N',f(N)+' N'],['最大摩擦力',f(Fmax)+' N']);
+ var stay=Fs<=Fmax+1e-12;
+ if(stay){R.push(['止まっていられるか','止まる'],['はたらく摩擦力',f(Fs)+' N']);L.push('mg sinθ ≦ μN なので止まっていられます。摩擦力は重力の成分とつりあう '+f(Fs)+' N（最大摩擦力ではありません）。')}
+ else{var acc=g*(Math.sin(a*D)-k*Math.cos(a*D));R.push(['止まっていられるか','すべる'],['すべる加速度 a',f(Math.max(acc,0))+' m/s²']);L.push('mg sinθ ＞ μN なのですべり出します。a＝g(sinθ−μ′cosθ)＝'+f(g)+'×('+f(Math.sin(a*D))+'−'+f(k)+'×'+f(Math.cos(a*D))+')＝'+f(acc)+' m/s²'+(acc<0?'（μ′が大きく、すべり出してもすぐ止まる値です）':''))}
+ var up=Fs+u*N;R.push(['引き上げ始めるのに要る力',f(up)+' N']);L.push('斜面にそって引き上げ始める力：mg sinθ＋μN＝'+f(Fs)+'＋'+f(Fmax)+'＝'+f(up)+' N');
+ if(u>0){var ac=Math.atan(u)/D;R.push(['すべり出す角度（摩擦角）',f(ac)+'°']);L.push('tanθ＝μ となる角度 θ＝'+f(ac)+'° をこえるとすべり出します。')}
+ box('o1',R);$('s1').innerHTML=L.join('<br>')}
+function c2(){var W=num($('w2').value),a=num($('a2').value),b=num($('b2').value),R=[],L=[];
+ if(!(W>0)){msg('o2','s2','重さを0より大きく入れてください。');return}
+ if(!(a>=0&&a<90&&b>=0&&b<90)||a+b<=0){msg('o2','s2','角度は0以上90未満で、2つ合わせて0より大きく入れてください。');return}
+ var s=Math.sin((a+b)*D),T1=W*Math.sin(b*D)/s,T2=W*Math.sin(a*D)/s;
+ L.push('水平：T₁ sin'+f(a)+'°＝T₂ sin'+f(b)+'°、鉛直：T₁ cos'+f(a)+'°＋T₂ cos'+f(b)+'°＝'+f(W));
+ L.push('T₁＝W sinβ／sin(α＋β)＝'+f(W)+'×'+f(Math.sin(b*D))+'÷'+f(s)+'＝'+f(T1)+' N');
+ L.push('T₂＝W sinα／sin(α＋β)＝'+f(W)+'×'+f(Math.sin(a*D))+'÷'+f(s)+'＝'+f(T2)+' N');
+ L.push('確かめ：水平 '+f(T1*Math.sin(a*D))+'＝'+f(T2*Math.sin(b*D))+'、鉛直 '+f(T1*Math.cos(a*D)+T2*Math.cos(b*D))+'＝'+f(W));
+ R.push(['左の糸の張力 T₁',f(T1)+' N'],['右の糸の張力 T₂',f(T2)+' N']);
+ box('o2',R);$('s2').innerHTML=L.join('<br>')}
+function c3(){var Lb=num($('L3').value),M=num($('M3').value),m=num($('m3').value),x=num($('x3').value),g=num($('g3').value),R=[],L=[];
+ if(!(Lb>0)||!(g>0)){msg('o3','s3','長さと g を0より大きく入れてください。');return}
+ if(isNaN(M))M=0;if(isNaN(m))m=0;if(M<0||m<0){msg('o3','s3','質量は0以上で入れてください。');return}
+ if(!(x>=0&&x<=Lb)){msg('o3','s3','おもりの位置は0から L の間で入れてください。');return}
+ var WM=M*g,Wm=m*g,NB=(WM*Lb/2+Wm*x)/Lb,NA=WM+Wm-NB;
+ L.push('棒の重さ Mg＝'+f(WM)+' N（真ん中 '+f(Lb/2)+' m）、おもり mg＝'+f(Wm)+' N（'+f(x)+' m）');
+ L.push('左はし A のまわりのモーメント：N_B×'+f(Lb)+'＝'+f(WM)+'×'+f(Lb/2)+'＋'+f(Wm)+'×'+f(x)+' → N_B＝'+f(NB)+' N');
+ L.push('上下のつりあい：N_A＋N_B＝'+f(WM+Wm)+' → N_A＝'+f(NA)+' N');
+ R.push(['左はしの支える力 N_A',f(NA)+' N'],['右はしの支える力 N_B',f(NB)+' N']);
+ var tot=M+m;if(tot>0){var xg=(M*Lb/2+m*x)/tot;R.push(['全体の重心（左から）',f(xg)+' m']);L.push('全体の重心 x_G＝('+f(M)+'×'+f(Lb/2)+'＋'+f(m)+'×'+f(x)+')÷'+f(tot)+'＝'+f(xg)+' m')}
+ box('o3',R);$('s3').innerHTML=L.join('<br>')}
+function c4(){var sm=0,sx=0,sy=0,n=0,tx=[],ty=[],R=[],L=[];
+ for(var i=1;i<=4;i++){var q=num($('q'+i).value);if(isNaN(q))continue;var x=num($('x4'+i).value),y=num($('y4'+i).value);if(isNaN(x))x=0;if(isNaN(y))y=0;
+  if(q<0){msg('o4','s4','質量は0以上で入れてください。');return}
+  sm+=q;sx+=q*x;sy+=q*y;n++;tx.push(f(q)+'×'+f(x));ty.push(f(q)+'×'+f(y))}
+ if(!(sm>0)){msg('o4','s4','質量を1つ以上、合計が0より大きくなるように入れてください。');return}
+ var xg=sx/sm,yg=sy/sm;
+ L.push('質量の合計＝'+f(sm));L.push('x_G＝('+tx.join('＋')+')÷'+f(sm)+'＝'+f(sx)+'÷'+f(sm)+'＝'+f(xg));L.push('y_G＝('+ty.join('＋')+')÷'+f(sm)+'＝'+f(sy)+'÷'+f(sm)+'＝'+f(yg));
+ R.push(['重心の x 座標',f(xg)],['重心の y 座標',f(yg)],['質量の合計',f(sm)],['使った物体',n+' 個']);
+ box('o4',R);$('s4').innerHTML=L.join('<br>')}
+function c5(){var W=num($('w5').value),a=num($('a5').value),u=num($('u5').value),R=[],L=[];
+ if(!(W>0)){msg('o5','s5','重さを0より大きく入れてください。');return}
+ if(!(a>0&&a<90)){msg('o5','s5','角度は0より大きく90未満で入れてください。');return}
+ var t=Math.tan(a*D),F=W/(2*t);
+ L.push('床の垂直抗力 N＝W＝'+f(W)+' N（上下のつりあい）');
+ L.push('床との接点のまわりのモーメント：かべの抗力 R×L sinθ＝W×(L/2)cosθ → R＝W/(2tanθ)＝'+f(W)+'÷(2×'+f(t)+')＝'+f(F)+' N');
+ L.push('水平のつりあいより、床の摩擦力 F＝R＝'+f(F)+' N');
+ R.push(['床の垂直抗力 N',f(W)+' N'],['かべの垂直抗力 R',f(F)+' N'],['床の摩擦力 F',f(F)+' N'],['必要な μ の最小',f(1/(2*t))]);
+ var amin=Math.atan(1/(2*(u>0?u:1e-12)))/D;
+ if(u>=0&&!isNaN(u)){var ok=F<=u*W+1e-12;R.push(['すべらないか',ok?'すべらない':'すべる'],['すべらない最小の角度',u>0?f(amin)+'°':'-']);
+  L.push('最大摩擦力 μN＝'+f(u)+'×'+f(W)+'＝'+f(u*W)+' N → '+(ok?'F ≦ μN なのですべりません。':'F ＞ μN なのですべります。'));
+  if(u>0)L.push('すべらない条件 tanθ ≧ 1/(2μ)＝'+f(1/(2*u))+' → θ ≧ '+f(amin)+'°')}
+ box('o5',R);$('s5').innerHTML=L.join('<br>')}
+var IDS=['m1','a1','u1','k1','g1','w2','a2','b2','L3','M3','m3','x3','g3','q1','x41','y41','q2','x42','y42','q3','x43','y43','q4','x44','y44','w5','a5','u5'];
+function all(){c1();c2();c3();c4();c5()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
