@@ -335,3 +335,4 @@ https://mirai-type-lab.github.io/kotaisu/
 https://mirai-type-lab.github.io/shinkei/
 https://mirai-type-lab.github.io/kumo/
 https://mirai-type-lab.github.io/kassha/
+https://mirai-type-lab.github.io/shitsuryo/

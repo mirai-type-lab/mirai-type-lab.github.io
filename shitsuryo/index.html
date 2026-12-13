@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>化学変化と質量の計算｜銅・マグネシウムの酸化、反応しなかった銅、酸化銅の還元、発生した気体（途中式つき）</title>
+<meta name="description" content="銅と酸素4：1、マグネシウムと酸素3：2、鉄と硫黄7：4の結びつく質量、加熱前後の質量から反応しなかった金属、酸化銅と炭素の還元でできる銅と二酸化炭素、気体が出る反応の質量保存と過不足なく反応する量を途中式つきで計算。中学理科2年の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shitsuryo/">
+<meta property="og:title" content="化学変化と質量の計算（途中式つき）">
+<meta property="og:description" content="銅・マグネシウムの酸化、反応しなかった銅、酸化銅の還元、発生した気体の質量を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shitsuryo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"化学変化と質量の計算","url":"https://mirai-type-lab.github.io/shitsuryo/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"銅と酸素が結びつく質量の比は？","acceptedAnswer":{"@type":"Answer","text":"中学の教科書では 銅：酸素＝4：1、銅：酸化銅＝4：5 として計算します。銅2.0gを完全に酸化すると、酸素0.5gと結びついて酸化銅2.5gになります。"}},{"@type":"Question","name":"反応しなかった銅の質量の求め方は？","acceptedAnswer":{"@type":"Answer","text":"加熱後の質量−加熱前の質量 が結びついた酸素の質量です。結びついた酸素×4 が反応した銅なので、加熱前の銅からそれを引くと反応しなかった銅になります。銅2.0gが2.3gになったら、酸素0.3g、反応した銅1.2g、反応しなかった銅0.8gです。"}},{"@type":"Question","name":"酸化銅と炭素の反応でできる銅は？","acceptedAnswer":{"@type":"Answer","text":"2CuO＋C→2Cu＋CO2 で、質量の比は 酸化銅：炭素：銅：二酸化炭素＝160：12：128：44（酸化銅：炭素＝40：3）です。酸化銅2.0gと炭素0.15gなら過不足なく反応し、銅1.6gと二酸化炭素0.55gができます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>化学変化と質量の計算</h1>
+<p class="sub">金属の酸化・反応しなかった金属・酸化銅の還元・発生した気体を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。質量の比は中学の教科書でよく使う値（銅：酸素＝4：1 など）です。問題文に別の比が書いてあるときは「自分で入れる」を選んでください。</p>
+
+<h2>1. 結びつく質量（全部反応するとき）</h2>
+<div class="card">
+<div class="g">
+<span>結びつく2つの物</span><select id="ap"><option value="cu">銅＋酸素→酸化銅（4：1）</option><option value="mg">マグネシウム＋酸素→酸化マグネシウム（3：2）</option><option value="fe">鉄＋硫黄→硫化鉄（7：4）</option><option value="x">自分で入れる</option></select>
+<span>比（物A：物B）<small>自分で入れるときだけ</small></span><input id="ar" value="4:1">
+<span id="aal">銅の質量 (g)</span><input id="aa" inputmode="decimal" value="2.0">
+<span id="abl">酸素の質量 (g) <small>空なら足りるだけある</small></span><input id="ab" inputmode="decimal" value="">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 加熱前と後の質量から（反応しなかった金属）</h2>
+<div class="card">
+<div class="g">
+<span>金属</span><select id="bp"><option value="cu">銅（銅：酸素＝4：1）</option><option value="mg">マグネシウム（3：2）</option><option value="x">自分で入れる</option></select>
+<span>比（金属：酸素）<small>自分で入れるときだけ</small></span><input id="br" value="4:1">
+<span>加熱前の金属の質量 (g)</span><input id="ba" inputmode="decimal" value="2.0">
+<span>加熱後の質量 (g)</span><input id="bb" inputmode="decimal" value="2.3">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 酸化銅と炭素の反応（還元）</h2>
+<div class="card">
+<p class="note" style="margin:0 0 8px">2CuO＋C→2Cu＋CO<sub>2</sub>。質量の比 酸化銅：炭素：銅：二酸化炭素＝160：12：128：44 で計算します。</p>
+<div class="g">
+<span>酸化銅の質量 (g)</span><input id="ca" inputmode="decimal" value="2.0">
+<span>炭素の質量 (g)</span><input id="cb" inputmode="decimal" value="0.15">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 気体が出る反応（質量保存・過不足なく反応する量）</h2>
+<div class="card">
+<p class="note" style="margin:0 0 8px">石灰石や炭酸水素ナトリウムに塩酸を加える実験など。ふたをしない容器では、出た気体のぶん質量が減ります。使わない欄は空らんで。</p>
+<div class="g">
+<span>反応前の全体の質量 (g)</span><input id="dp" inputmode="decimal" value="80.0">
+<span>反応後の全体の質量 (g)</span><input id="dq" inputmode="decimal" value="79.56">
+<span>固体の質量 (g) <small>上の実験で入れた量</small></span><input id="da" inputmode="decimal" value="1.0">
+<span>塩酸がなくなった時の気体の最大量 (g) <small>わからなければ空</small></span><input id="dm" inputmode="decimal" value="1.32">
+<span>調べたい固体の質量 (g)</span><input id="ds" inputmode="decimal" value="4.0">
+</div>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>質量保存の法則とは？</dt><dd>化学変化の前と後で、反応に関係する物全体の質量は変わらないという決まりです。気体が出る反応でも、ふたをして密閉すれば質量は変わりません。ふたを開けると気体が出ていくぶん軽くなります。</dd>
+<dt>銅を加熱すると質量がふえるのはなぜ？</dt><dd>銅が空気中の酸素と結びついて酸化銅になるからです。ふえた質量＝結びついた酸素の質量です。何回か加熱すると、全部が酸化銅になったところで質量がふえなくなります。</dd>
+<dt>マグネシウムと酸素の比は？</dt><dd>マグネシウム：酸素＝3：2、マグネシウム：酸化マグネシウム＝3：5 です。マグネシウム0.6gなら酸素0.4gと結びつき、酸化マグネシウム1.0gになります。</dd>
+<dt>反応しなかった銅はどう求める？</dt><dd>①ふえた質量（加熱後−加熱前）＝結びついた酸素、②酸素×4＝反応した銅、③加熱前の銅−反応した銅＝反応しなかった銅、の3段で求めます。マグネシウムなら②は 酸素×3÷2 です。</dd>
+<dt>酸化銅の還元で試験管に残る物は？</dt><dd>過不足なく反応すれば銅だけが残ります。炭素が多いと銅と余った炭素、炭素が少ないと銅と反応しなかった酸化銅が残ります。減った質量は出ていった二酸化炭素の質量です。</dd>
+<dt>過不足なく反応する量の求め方は？</dt><dd>固体が少ないうちは、出る気体は固体の質量に比例します。塩酸がなくなると気体はそれ以上ふえません。気体の最大量÷（固体1gあたりの気体）＝塩酸と過不足なく反応する固体の量です。</dd>
+</dl>
+<p class="note">理科の問題の答え合わせ用の計算です。実験の結果は、加熱の仕方や測り方で教科書の比から少しずれることがあります。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/mol/?utm_source=shitsuryo&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）</a><a href="https://mirai-type-lab.github.io/hannoushiki/?utm_source=shitsuryo&amp;utm_medium=site&amp;utm_campaign=hannoushiki">化学反応式と量的関係</a><a href="https://mirai-type-lab.github.io/noudo/?utm_source=shitsuryo&amp;utm_medium=site&amp;utm_campaign=noudo">食塩水の濃度</a><a href="https://mirai-type-lab.github.io/sanka/?utm_source=shitsuryo&amp;utm_medium=site&amp;utm_campaign=sanka">酸化還元滴定</a><a href="https://mirai-type-lab.github.io/?utm_source=shitsuryo&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shitsuryo_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、：]/g,function(c){if(c==='，'||c==='、')return ',';if(c==='：')return ':';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)x=0;return String(+x.toPrecision(4))}
+function g(x){return f(x)+' g'}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function ratio(s){var m=z2h(s).split(/[:\/]/);if(m.length!==2)return null;var p=Number(m[0]),q=Number(m[1]);return p>0&&q>0?[p,q]:null}
+var PA={cu:['銅','酸素','酸化銅',4,1],mg:['マグネシウム','酸素','酸化マグネシウム',3,2],fe:['鉄','硫黄','硫化鉄',7,4]};
+function c1(){var k=$('ap').value,P;
+ if(k==='x'){var r=ratio($('ar').value);if(!r){err('o1','s1','比を「4:1」のように入れてください。');return}P=['物A','物B','できる物',r[0],r[1]]}else P=PA[k];
+ $('aal').textContent=P[0]+'の質量 (g)';$('abl').innerHTML=P[1]+'の質量 (g) <small>空なら足りるだけある</small>';
+ var a=num($('aa').value),b=num($('ab').value),p=P[3],q=P[4],L=[],O=[];
+ if(!(a>0)||(!isNaN(b)&&b<0)){err('o1','s1',P[0]+'の質量を0より大きい数で入れてください。');return}
+ L.push(P[0]+'：'+P[1]+'＝'+p+'：'+q+'、'+P[0]+'：'+P[2]+'＝'+p+'：'+(p+q));
+ var need=a*q/p,ra=a,rb;
+ L.push(P[0]+' '+f(a)+'g と結びつく'+P[1]+'＝'+f(a)+'×'+q+'÷'+p+'＝'+f(need)+'g');
+ if(isNaN(b)||b>=need){rb=need;if(!isNaN(b))L.push(P[1]+'は '+f(b)+'g あるので足りる（'+f(b-need)+'g 余る）')}
+ else{rb=b;ra=b*p/q;L.push(P[1]+'は '+f(b)+'g しかないので'+P[1]+'が全部反応：反応する'+P[0]+'＝'+f(b)+'×'+p+'÷'+q+'＝'+f(ra)+'g（'+f(a-ra)+'g 余る）')}
+ L.push('できる'+P[2]+'＝'+f(ra)+'＋'+f(rb)+'＝'+f(ra+rb)+'g');
+ O.push(['できる'+P[2],g(ra+rb),1]);O.push(['結びつく'+P[1],g(rb)]);O.push(['反応する'+P[0],g(ra)]);
+ if(!isNaN(b))O.push(['余る物',a-ra>1e-12?P[0]+' '+g(a-ra):(b-rb>1e-12?P[1]+' '+g(b-rb):'なし')]);
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var k=$('bp').value,P;
+ if(k==='x'){var r=ratio($('br').value);if(!r){err('o2','s2','比を「4:1」のように入れてください。');return}P=['金属','酸素','酸化物',r[0],r[1]]}else P=PA[k];
+ var a=num($('ba').value),b=num($('bb').value),p=P[3],q=P[4],L=[],O=[];
+ if(!(a>0)||!(b>0)){err('o2','s2','加熱前と加熱後の質量を入れてください。');return}
+ var full=a*(p+q)/p;
+ if(b<a){err('o2','s2','加熱後が加熱前より軽くなっています。酸化なら質量はふえるので、数を確かめてください。');return}
+ if(b>full+1e-9){err('o2','s2','全部が'+P[2]+'になっても '+f(full)+'g までしかふえません（'+p+'：'+(p+q)+'）。数か比を確かめてください。');return}
+ var o=b-a,rm=o*p/q,un=a-rm;
+ L.push('結びついた'+P[1]+'＝加熱後−加熱前＝'+f(b)+'−'+f(a)+'＝'+f(o)+'g');
+ L.push('反応した'+P[0]+'＝'+f(o)+'×'+p+'÷'+q+'＝'+f(rm)+'g');
+ L.push('反応しなかった'+P[0]+'＝'+f(a)+'−'+f(rm)+'＝'+f(un)+'g');
+ L.push('全部反応したときの質量＝'+f(a)+'×'+(p+q)+'÷'+p+'＝'+f(full)+'g');
+ O.push(['反応しなかった'+P[0],g(un),1]);O.push(['結びついた'+P[1],g(o)]);O.push(['反応した'+P[0],g(rm)]);O.push(['できた'+P[2],g(rm+o)]);O.push(['反応した割合',f(rm/a*100)+' %']);O.push(['全部反応したとき',g(full)]);
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+function c3(){var a=num($('ca').value),b=num($('cb').value),L=[],O=[];
+ if(!(a>0)||!(b>0)){err('o3','s3','酸化銅と炭素の質量を0より大きい数で入れてください。');return}
+ var need=a*12/160,ra,rc,left;
+ L.push('酸化銅 '+f(a)+'g と過不足なく反応する炭素＝'+f(a)+'×12÷160＝'+f(need)+'g（40：3）');
+ if(b>=need){ra=a;rc=need;left=['炭素',b-need];L.push('炭素が足りる → 酸化銅が全部反応'+(b-need>1e-12?'（炭素 '+f(b-need)+'g 余る）':'（過不足なし）'))}
+ else{rc=b;ra=b*160/12;left=['酸化銅',a-ra];L.push('炭素が足りない → 炭素が全部反応：反応する酸化銅＝'+f(b)+'×160÷12＝'+f(ra)+'g（酸化銅 '+f(a-ra)+'g 残る）')}
+ var cu=ra*128/160,co=rc*44/12;
+ L.push('できる銅＝'+f(ra)+'×128÷160＝'+f(cu)+'g');
+ L.push('出ていく二酸化炭素＝'+f(rc)+'×44÷12＝'+f(co)+'g（'+f(ra)+'＋'+f(rc)+'−'+f(cu)+'＝'+f(ra+rc-cu)+'g と同じ）');
+ var res=cu+left[1];L.push('試験管に残る固体＝'+f(a)+'＋'+f(b)+'−'+f(co)+'＝'+f(res)+'g');
+ O.push(['できる銅',g(cu),1]);O.push(['出ていく二酸化炭素',g(co)]);O.push(['残る固体の質量',g(res)]);O.push(['余る物',left[1]>1e-12?left[0]+' '+g(left[1]):'なし']);O.push(['反応した酸化銅',g(ra)]);
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+function c4(){var P=num($('dp').value),Q=num($('dq').value),a=num($('da').value),M=num($('dm').value),s=num($('ds').value),L=[],O=[],x=NaN;
+ if(P>0&&Q>0){if(Q>P){err('o4','s4','反応後が反応前より重くなっています。数を確かめてください。');return}
+  x=P-Q;L.push('出ていった気体＝反応前−反応後＝'+f(P)+'−'+f(Q)+'＝'+f(x)+'g');O.push(['出ていった気体',g(x),1])}
+ if(a>0&&x>0){var per=x/a;L.push('固体1gあたりの気体＝'+f(x)+'÷'+f(a)+'＝'+f(per)+'g');O.push(['固体1gあたりの気体',g(per)]);
+  if(M>0){var just=M/per;L.push('塩酸と過不足なく反応する固体＝'+f(M)+'÷'+f(per)+'＝'+f(just)+'g');O.push(['過不足なく反応する固体',g(just)])}
+  if(s>0){var gs=s*per;if(M>0&&gs>M){L.push('固体 '+f(s)+'g では '+f(s)+'×'+f(per)+'＝'+f(gs)+'g だが、塩酸が足りないので気体は最大の '+f(M)+'g');L.push('反応しないで残る固体＝'+f(s)+'−'+f(M/per)+'＝'+f(s-M/per)+'g');O.push(['固体 '+f(s)+'g で出る気体',g(M)]);O.push(['反応しないで残る固体',g(s-M/per)])}
+   else{L.push('固体 '+f(s)+'g で出る気体＝'+f(s)+'×'+f(per)+'＝'+f(gs)+'g'+(M>0?'（最大 '+f(M)+'g 以下なので全部反応）':''));O.push(['固体 '+f(s)+'g で出る気体',g(gs)])}}}
+ if(!O.length){err('o4','s4','反応前と反応後の全体の質量を入れてください。');return}
+ box('o4',O);$('s4').innerHTML=L.join('<br>')}
+var IDS=['ap','ar','aa','ab','bp','br','ba','bb','ca','cb','dp','dq','da','dm','ds'];
+function all(){c1();c2();c3();c4()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
