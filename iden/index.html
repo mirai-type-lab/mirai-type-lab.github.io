@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遺伝の計算｜メンデルの法則・交配の結果の比（3:1・9:3:3:1）・自家受粉を続けたとき（途中式つき）</title>
+<meta name="description" content="親の遺伝子の組み合わせ（AA・Aa・aa、AaBb など）から子の遺伝子の組み合わせと形質の比を表つきで計算。不完全優性、2つの形質の9:3:3:1、自家受粉を何代も続けたときのAaの割合、F2を自家受粉したF3の比（5:1・5:3）、比と全部の数から個体数まで。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/iden/">
+<meta property="og:title" content="遺伝の計算（メンデルの法則・3:1・9:3:3:1・自家受粉、途中式つき）">
+<meta property="og:description" content="Aa×Aa は AA:Aa:aa＝1:2:1、形質は3:1。AaBb×AaBb は9:3:3:1。表と途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/iden/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"遺伝の計算","url":"https://mirai-type-lab.github.io/iden/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Aa と Aa をかけ合わせると子の比は？","acceptedAnswer":{"@type":"Answer","text":"遺伝子の組み合わせは AA:Aa:aa＝1:2:1、形質は 顕性（優性）:潜性（劣性）＝3:1 です。"}},{"@type":"Question","name":"AaBb どうしをかけ合わせると？","acceptedAnswer":{"@type":"Answer","text":"2つの遺伝子が別々に伝わるとき、形質の比は 9:3:3:1 になります。"}},{"@type":"Question","name":"F2の顕性の個体を自家受粉するとF3の比は？","acceptedAnswer":{"@type":"Answer","text":"F2の顕性はAA:Aa＝1:2なので、F3は 顕性:潜性＝5:1 になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+h3{font-size:13px;margin:10px 0 4px;color:#555}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+.pun{border-collapse:collapse;margin:8px auto 0;font-size:14px;font-variant-numeric:tabular-nums}
+.pun td,.pun th{border:1px solid #d5dbe6;padding:4px 10px;text-align:center}
+.pun th{background:#eef2f9;font-weight:600}
+.sm{overflow-x:auto}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>遺伝の計算</h1>
+<p class="sub">メンデルの法則・交配の結果の比・自家受粉を続けたときを表と途中式つきで</p>
+<p class="note">入っている組み合わせは例なので、問題文に合わせて入れかえてください。A は顕性（優性）、a は潜性（劣性）の遺伝子として計算します。</p>
+
+<h2>1. 1つの形質のかけ合わせ</h2>
+<div class="card">
+<div class="g">
+<span>親①の遺伝子</span><select id="p1"><option>AA</option><option selected>Aa</option><option>aa</option></select>
+<span>親②の遺伝子</span><select id="p2"><option>AA</option><option selected>Aa</option><option>aa</option></select>
+<span>形質の出かた <small>不完全優性は Aa が中間の形質（例：マルバアサガオの桃色）</small></span><select id="ty"><option value="0">顕性・潜性（完全優性）</option><option value="1">不完全優性（中間が出る）</option></select>
+<span>子の数（全部） <small>個体数のめやすを出す。空でもよい</small></span><input id="n1" inputmode="numeric" value="400">
+</div>
+<div class="sm" id="t1"></div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 2つの形質のかけ合わせ（独立の法則）</h2>
+<div class="card">
+<div class="g">
+<span>親①の A と B</span><span style="display:flex;gap:6px"><select id="a1"><option>AA</option><option selected>Aa</option><option>aa</option></select><select id="b1"><option>BB</option><option selected>Bb</option><option>bb</option></select></span>
+<span>親②の A と B</span><span style="display:flex;gap:6px"><select id="a2"><option>AA</option><option selected>Aa</option><option>aa</option></select><select id="b2"><option>BB</option><option selected>Bb</option><option>bb</option></select></span>
+<span>子の数（全部） <small>空でもよい</small></span><input id="n2" inputmode="numeric" value="1600">
+</div>
+<div class="sm" id="t2"></div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 自家受粉を続けたとき・F2から次の代</h2>
+<div class="card">
+<div class="g">
+<span>Aa から自家受粉を何代 <small>1代で F2 にあたる</small></span><input id="gn" inputmode="numeric" value="3">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 比と全部の数から個体数</h2>
+<div class="card">
+<div class="g">
+<span>比 <small>「9:3:3:1」「3:1」の形</small></span><input id="rt" value="9:3:3:1">
+<span>全部の数 <small>空にすると下の「1つの数」から計算</small></span><input id="tn" inputmode="numeric" value="">
+<span>いちばん左の形質の数</span><input id="fn" inputmode="numeric" value="315">
+</div>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>Aa×Aa の子の比は？</dt><dd>親はそれぞれ A と a の生殖細胞を 1:1 でつくる（分離の法則）ので、子は AA:Aa:aa＝1:2:1 です。A をもつ AA と Aa は顕性の形質なので、形質の比は 顕性:潜性＝3:1 になります。</dd>
+<dt>AA×aa の子はどうなる？</dt><dd>子はすべて Aa で、すべて顕性の形質になります（F1）。この F1 どうしをかけ合わせた F2 で 3:1 が出ます。</dd>
+<dt>9:3:3:1 はどうして出る？</dt><dd>AaBb は AB・Ab・aB・ab の4種類の生殖細胞を同じ数ずつつくります。2つの遺伝子が別々に伝わる（独立の法則）と、子は 4×4＝16 通りで、形質は（A と B）9：（A だけ）3：（B だけ）3：（どちらもない）1 になります。</dd>
+<dt>F2 の顕性の個体だけを自家受粉すると？</dt><dd>F2 の顕性は AA:Aa＝1:2 です。AA からはすべて顕性、Aa からは 3:1 なので、まとめると 顕性:潜性＝5:1 になります。F2 全部を自家受粉すると 5:3、F2 の顕性どうしを自由にかけ合わせると 8:1 です。</dd>
+<dt>「優性・劣性」と「顕性・潜性」はちがう？</dt><dd>同じ意味です。いまの教科書では、形質の良い悪いと誤解されないように「顕性・潜性」と言います。</dd>
+</dl>
+<p class="note">メンデルの法則（分離の法則・独立の法則）にしたがう場合の理論の比です。実際の数は比どおりにならず、少しばらつきます。2つの遺伝子が同じ染色体の近くにある（連鎖している）ときは、2. の比にはなりません。血液型の遺伝は別のページで計算できます。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/ketsueki/?utm_source=iden&amp;utm_medium=site&amp;utm_campaign=ketsueki">血液型の遺伝</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=iden&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率の計算</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=iden&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/tentai/?utm_source=iden&amp;utm_medium=site&amp;utm_campaign=tentai">天体の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=iden&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','iden_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－：]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).trim()}
+function num(s){s=z2h(s).replace(/[\s,，]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';return String(+x.toPrecision(6))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a}
+function ratio(arr){var g=0;arr.forEach(function(x){g=gcd(g,x)});return arr.map(function(x){return g?x/g:0})}
+function sortg(g){return g.split('').sort(function(x,y){return (x===x.toUpperCase()?0:1)-(y===y.toUpperCase()?0:1)}).join('')}
+function gam(g){return [g.charAt(0),g.charAt(1)]}
+function uniq(a){var o=[];a.forEach(function(x){if(o.indexOf(x)<0)o.push(x)});return o}
+function cnt(n,parts,tot){if(!(n>0))return '';return '（'+parts.map(function(p){return f(n*p/tot)}).join('：')+'）'}
+function c1(){var p1=$('p1').value,p2=$('p2').value,ty=$('ty').value,n=num($('n1').value),g1=gam(p1),g2=gam(p2),C={},L=[];
+ var h='<table class="pun"><tr><th>①＼②</th><th>'+g2[0]+'</th><th>'+g2[1]+'</th></tr>';
+ g1.forEach(function(x){h+='<tr><th>'+x+'</th>';g2.forEach(function(y){var z=sortg(x+y);C[z]=(C[z]||0)+1;h+='<td>'+z+'</td>'});h+='</tr>'});
+ $('t1').innerHTML=h+'</table>';
+ L.push('親①の生殖細胞は '+uniq(g1).join('・')+'、親②は '+uniq(g2).join('・')+'（分離の法則で1つずつ受けつぐ）');
+ var ks=['AA','Aa','aa'].filter(function(k){return C[k]}),r=ratio(ks.map(function(k){return C[k]}));
+ L.push('4通りを数えると '+ks.map(function(k){return k+' '+C[k]+'通り'}).join('、')+' → '+ks.join(':')+'＝'+r.join(':'));
+ var O=[['遺伝子の比',ks.join(':')+'＝'+r.join(':')]],ph,pk;
+ if(ty==='0'){var d=(C.AA||0)+(C.Aa||0),q=C.aa||0;pk=[];ph=[];if(d){pk.push('顕性');ph.push(d)}if(q){pk.push('潜性');ph.push(q)}
+  L.push('A を1つでももてば顕性：AA＋Aa＝'+d+'通り、aa＝'+q+'通り')}
+ else{pk=[];ph=[];[['AA','A の形質'],['Aa','中間'],['aa','a の形質']].forEach(function(x){if(C[x[0]]){pk.push(x[1]);ph.push(C[x[0]])}});L.push('不完全優性なので Aa は中間の形質になり、遺伝子の比がそのまま形質の比')}
+ var pr=ratio(ph);O.push(['形質の比',pk.join(':')+'＝'+pr.join(':')]);
+ O.push([ty==='0'?'潜性（aa）の割合':'aa の割合',f((C.aa||0)/4*100)+'%']);
+ if(n>0){O.push(['個体数のめやす',pk.map(function(k,i){return k+' '+f(n*ph[i]/4)}).join('、')]);L.push('子が'+f(n)+'なら '+pk.map(function(k,i){return k+' '+f(n)+'×'+ph[i]+'/4＝'+f(n*ph[i]/4)}).join('、'))}
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function g2s(a,b){var r=[];gam(a).forEach(function(x){gam(b).forEach(function(y){r.push(x+y)})});return r}
+function c2(){var A1=$('a1').value,B1=$('b1').value,A2=$('a2').value,B2=$('b2').value,n=num($('n2').value),G1=g2s(A1,B1),G2=g2s(A2,B2),L=[],P={};
+ var u1=uniq(G1),u2=uniq(G2);
+ L.push('親①（'+A1+B1+'）の生殖細胞は '+u1.join('・')+'、親②（'+A2+B2+'）は '+u2.join('・')+'（独立の法則で A と B は別々に分かれる）');
+ var h='<table class="pun"><tr><th>①＼②</th>'+G2.map(function(y){return '<th>'+y+'</th>'}).join('')+'</tr>';
+ G1.forEach(function(x){h+='<tr><th>'+x+'</th>';G2.forEach(function(y){var a=sortg(x.charAt(0)+y.charAt(0)),b=sortg(x.charAt(1)+y.charAt(1));var k=(a.indexOf('A')>=0?'A':'a')+(b.indexOf('B')>=0?'B':'b');P[k]=(P[k]||0)+1;h+='<td>'+a+b+'</td>'});h+='</tr>'});
+ $('t2').innerHTML=h+'</table>';
+ var nm={AB:'A と B の形質',Ab:'A だけ',aB:'B だけ',ab:'どちらも潜性'},ks=['AB','Ab','aB','ab'].filter(function(k){return P[k]}),v=ks.map(function(k){return P[k]}),r=ratio(v);
+ L.push('16通りを形質で分けると '+ks.map(function(k){return nm[k]+' '+P[k]+'通り'}).join('、'));
+ var pa=function(x,y){var c=0;gam(x).forEach(function(p){gam(y).forEach(function(q){if(p===p.toUpperCase()||q===q.toUpperCase())c++})});return c};
+ var ta=pa(A1,A2),tb=pa(B1,B2);L.push('別々に考えると A の形質 '+ta+'/4・B の形質 '+tb+'/4 → かけ算でも同じ比になる（例：A と B の形質は '+ta+'/4×'+tb+'/4＝'+(ta*tb)+'/16）');
+ var O=[['形質の比',r.join(':')],['内わけ',ks.map(function(k){return nm[k]}).join('：')]];
+ O.push(['どちらも潜性',f((P.ab||0)/16*100)+'%']);
+ if(n>0){O.push(['個体数のめやす',v.map(function(x){return f(n*x/16)}).join('：')]);L.push('子が'+f(n)+'なら '+v.map(function(x){return f(n)+'×'+x+'/16＝'+f(n*x/16)}).join('、'))}
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+function c3(){var g=num($('gn').value),O=[],L=[];
+ if(!(g>=0)||g!==Math.floor(g)||g>60){$('o3').innerHTML='';$('s3').innerHTML='代の数を0〜60の整数で入れてください。';return}
+ var he=Math.pow(0.5,g),ho=(1-he)/2;
+ L.push('Aa を自家受粉すると子の Aa は半分になり、AA・aa は自家受粉しても同じまま → '+f(g)+'代後の Aa＝(1/2)<sup>'+f(g)+'</sup>＝'+f(he*100)+'%');
+ L.push('残りを AA と aa で半分ずつ：(1−'+f(he)+')÷2＝'+f(ho*100)+'%');
+ O.push(['Aa',f(he*100)+'%'],['AA・aa それぞれ',f(ho*100)+'%'],['顕性:潜性',f((ho+he)*100)+'%：'+f(ho*100)+'%']);
+ L.push('F2（AA:Aa:aa＝1:2:1）から：顕性だけを自家受粉 → 1/3×1＋2/3×3/4＝5/6 で 顕性:潜性＝5:1');
+ L.push('F2 全部を自家受粉 → AA 3/8・Aa 2/8・aa 3/8 で 顕性:潜性＝5:3');
+ L.push('F2 の顕性どうしを自由にかけ合わせる → A の割合 2/3・a 1/3、aa＝(1/3)²＝1/9 で 顕性:潜性＝8:1');
+ O.push(['F2顕性を自家受粉','5:1'],['F2全部を自家受粉','5:3'],['F2顕性どうし自由交配','8:1']);
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+function c4(){var s=z2h($('rt').value).replace(/[：∶]/g,':').replace(/\s/g,''),p=s.split(':').map(Number),t=num($('tn').value),fi=num($('fn').value),O=[],L=[];
+ if(p.length<2||p.some(function(x){return !(x>=0)||isNaN(x)})||!(p[0]>0)){$('o4').innerHTML='';$('s4').innerHTML='比を「3:1」の形で入れてください（いちばん左は0より大きく）。';return}
+ var sum=p.reduce(function(a,b){return a+b},0);
+ if(t>0){L.push('全部 '+f(t)+' を '+p.join('＋')+'＝'+f(sum)+' に分けると 1つ分は '+f(t)+'÷'+f(sum)+'＝'+f(t/sum))}
+ else if(fi>0){t=fi/p[0]*sum;L.push('いちばん左が '+f(fi)+' なので 1つ分は '+f(fi)+'÷'+f(p[0])+'＝'+f(fi/p[0])+'、全部は '+f(fi/p[0])+'×'+f(sum)+'＝'+f(t))}
+ else{$('o4').innerHTML='';$('s4').innerHTML='全部の数か、いちばん左の形質の数を入れてください。';return}
+ var c=p.map(function(x){return t*x/sum});
+ L.push('それぞれ '+p.map(function(x,i){return f(t/sum)+'×'+f(x)+'＝'+f(c[i])}).join('、'));
+ O.push(['全部',f(t)],['それぞれの数',c.map(f).join('：')]);
+ box('o4',O);$('s4').innerHTML=L.join('<br>')}
+var IDS=['p1','p2','ty','n1','a1','b1','a2','b2','n2','gn','rt','tn','fn'];
+function all(){c1();c2();c3();c4()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
