@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圧力と浮力の計算｜圧力 p＝F/S・水圧・浮力（アルキメデスの原理）・パスカルの原理（途中式つき）</title>
+<meta name="description" content="圧力 p＝F/S（Pa・hPa）、水の深さと水圧 p₀＋ρgh、浮力 ρVg と浮くか沈むか・水面の上に出る割合・ばねばかりの読み、パスカルの原理（油圧ジャッキ）を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/furyoku/">
+<meta property="og:title" content="圧力と浮力の計算（圧力・水圧・浮力・パスカルの原理、途中式つき）">
+<meta property="og:description" content="p＝F/S、p₀＋ρgh、F＝ρVg、F₂＝F₁S₂/S₁ を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/furyoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"圧力と浮力の計算","url":"https://mirai-type-lab.github.io/furyoku/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"浮力の公式は？","acceptedAnswer":{"@type":"Answer","text":"液体中の物体が受ける浮力は、物体がおしのけた液体の重さに等しく、F＝ρVg（ρ：液体の密度、V：液体中にある部分の体積、g：重力加速度）です（アルキメデスの原理）。"}},{"@type":"Question","name":"水深と水圧の関係は？","acceptedAnswer":{"@type":"Answer","text":"深さ h の液体の圧力は ρgh だけ大きくなり、大気圧 p₀ を足すと p＝p₀＋ρgh です。水では約10mで大気圧1つ分ふえます。"}},{"@type":"Question","name":"パスカルの原理とは？","acceptedAnswer":{"@type":"Answer","text":"閉じこめた液体の一部に加えた圧力は、液体のどこにも同じ大きさで伝わります。そのため F₁／S₁＝F₂／S₂ となり、広いピストンほど大きな力が出ます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>圧力と浮力の計算</h1>
+<p class="sub">圧力・水圧・浮力（アルキメデスの原理）・パスカルの原理を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。重力加速度 g は 9.8 m/s²（下で変えられます）、1 Pa＝1 N/m²、1 hPa＝100 Pa で計算します。</p>
+<div class="g"><span>重力加速度 g（m/s²） <small>中学で「100gで1N」なら 10</small></span><input id="g" inputmode="decimal" value="9.8"></div>
+
+<h2>1. 圧力 p＝F／S</h2>
+<div class="card">
+<div class="g">
+<span>押す力 F（N） <small>空なら下の質量から重さを計算</small></span><input id="F1" inputmode="decimal" value="">
+<span>質量（kg） <small>物体を置いたときの重さ mg</small></span><input id="m1" inputmode="decimal" value="2">
+<span>ふれている面積</span><input id="S1" inputmode="decimal" value="50">
+<span>面積の単位</span><select id="u1"><option value="cm">cm²</option><option value="m">m²</option></select>
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 液体の深さと圧力（水圧）</h2>
+<div class="card">
+<div class="g">
+<span>液体の密度 ρ（g/cm³） <small>水 1.0・海水 約1.03・水銀 13.6</small></span><input id="r2" inputmode="decimal" value="1.0">
+<span>深さ h（m）</span><input id="h2" inputmode="decimal" value="10">
+<span>大気圧 p₀（hPa） <small>空なら液体の重さの分だけ</small></span><input id="p02" inputmode="decimal" value="1013">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 浮力（アルキメデスの原理）・浮くか沈むか</h2>
+<div class="card">
+<div class="g">
+<span>物体の体積 V（cm³）</span><input id="V3" inputmode="decimal" value="100">
+<span>物体の質量（g） <small>空なら下の密度から計算</small></span><input id="m3" inputmode="decimal" value="">
+<span>物体の密度（g/cm³） <small>木 約0.5・氷 0.92・鉄 7.9</small></span><input id="d3" inputmode="decimal" value="2.7">
+<span>液体の密度 ρ（g/cm³）</span><input id="r3" inputmode="decimal" value="1.0">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. パスカルの原理（油圧ジャッキ・水圧機）</h2>
+<div class="card">
+<div class="g">
+<span>小さいピストンの面積 S₁（cm²）</span><input id="a4" inputmode="decimal" value="10">
+<span>大きいピストンの面積 S₂（cm²）</span><input id="b4" inputmode="decimal" value="500">
+<span>小さいピストンを押す力 F₁（N）</span><input id="f4" inputmode="decimal" value="50">
+<span>小さいピストンを押し下げる長さ（cm） <small>空でもよい</small></span><input id="x4" inputmode="decimal" value="20">
+</div>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>圧力の公式と単位は？</dt><dd>圧力 p＝F／S（F：面を垂直に押す力〔N〕、S：面積〔m²〕）。単位は Pa（パスカル）＝N/m² です。cm² で計算したときは、1 m²＝10000 cm² なので N/cm² を 10000 倍すると Pa になります。</dd>
+<dt>水深と水圧の関係は？</dt><dd>深さ h の液体の圧力は ρgh だけ大きくなり、大気圧 p₀ を足すと p＝p₀＋ρgh です（ρ は kg/m³。水は 1000 kg/m³）。水では深さ約10mで大気圧（約1013 hPa）1つ分ふえます。同じ深さなら、向きや容器の形によらず同じ圧力です。</dd>
+<dt>浮力の公式は？</dt><dd>F＝ρVg（ρ：液体の密度、V：液体中にある部分の体積、g：重力加速度）。物体がおしのけた液体の重さと同じ大きさで、上向きにはたらきます（アルキメデスの原理）。浮力は物体の重さではなく、液体中の体積で決まります。</dd>
+<dt>浮くか沈むかはどう決まる？</dt><dd>物体の密度が液体の密度より小さければ浮き、大きければ沈みます。浮いて止まっているときは「浮力＝重さ」で、液体中に沈んでいる体積の割合は（物体の密度）÷（液体の密度）です。たとえば氷（0.92）は海水（1.03）に約89％沈みます。</dd>
+<dt>ばねばかりの読みが減るのはなぜ？</dt><dd>水に入れると上向きの浮力がはたらくので、ばねばかりが支える力は「重さ−浮力」に減ります。空気中と水中の読みの差が浮力の大きさです。</dd>
+<dt>パスカルの原理とは？</dt><dd>閉じこめた液体の一部に加えた圧力は、液体のすべての部分に同じ大きさで伝わります。F₁／S₁＝F₂／S₂ なので F₂＝F₁×S₂／S₁。ただし液体の体積は変わらないので、大きいピストンが動く長さは S₁／S₂ 倍になり、仕事 F×距離 は同じです。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。液体は縮まないもの、物体は液体を吸わないものとして計算しています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/moment/?utm_source=furyoku&amp;utm_medium=site&amp;utm_campaign=moment">力のつりあい</a><a href="https://mirai-type-lab.github.io/energy/?utm_source=furyoku&amp;utm_medium=site&amp;utm_campaign=energy">仕事とエネルギー</a><a href="https://mirai-type-lab.github.io/kitai/?utm_source=furyoku&amp;utm_medium=site&amp;utm_campaign=kitai">気体の法則</a><a href="https://mirai-type-lab.github.io/netsuriki/?utm_source=furyoku&amp;utm_medium=site&amp;utm_campaign=netsuriki">熱と熱力学</a><a href="https://mirai-type-lab.github.io/touka/?utm_source=furyoku&amp;utm_medium=site&amp;utm_campaign=touka">等加速度運動</a><a href="https://mirai-type-lab.github.io/?utm_source=furyoku&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','furyoku_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-40)return '0';var a=Math.abs(x);if(a>=1e6||a<1e-3){var e=x.toExponential(3).split('e');return (+e[0])+'×10<sup>'+(+e[1])+'</sup>'}return String(+x.toPrecision(4))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function msg(o,s,t){box(o,[]);$(s).innerHTML=t}
+function G(){var g=num($('g').value);return g>0?g:NaN}
+function c1(){var g=G(),F=num($('F1').value),m=num($('m1').value),S=num($('S1').value),u=$('u1').value,O=[],L=[];
+ if(!(g>0)){msg('o1','s1','重力加速度を0より大きく入れてください。');return}
+ if(isNaN(F)){if(!(m>0)){msg('o1','s1','押す力 F か質量を入れてください。');return}F=m*g;L.push('重さ F＝mg＝'+f(m)+'×'+f(g)+'＝'+f(F)+' N')}
+ if(!(F>=0)){msg('o1','s1','力は0以上で入れてください。');return}
+ if(!(S>0)){msg('o1','s1','面積を0より大きく入れてください。');return}
+ var Sm=u==='cm'?S/10000:S;
+ if(u==='cm')L.push('面積 S＝'+f(S)+' cm²＝'+f(S)+'÷10000＝'+f(Sm)+' m²');
+ var p=F/Sm;L.push('圧力 p＝F÷S＝'+f(F)+'÷'+f(Sm)+'＝'+f(p)+' Pa＝'+f(p/100)+' hPa');
+ if(u==='cm')L.push('（N/cm² で計算すると '+f(F)+'÷'+f(S)+'＝'+f(F/S)+' N/cm²）');
+ O.push(['力 F',f(F)+' N'],['圧力',f(p)+' Pa'],['圧力（hPa）',f(p/100)+' hPa'],['大気圧の何倍',f(p/101300)+' 倍']);
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var g=G(),r=num($('r2').value),h=num($('h2').value),p0=num($('p02').value),O=[],L=[];
+ if(!(g>0)||!(r>0)||!(h>=0)){msg('o2','s2','重力加速度・密度を0より大きく、深さを0以上で入れてください。');return}
+ var rk=r*1000,ph=rk*g*h;L.push('密度 ρ＝'+f(r)+' g/cm³＝'+f(rk)+' kg/m³');
+ L.push('液体の重さによる圧力 ρgh＝'+f(rk)+'×'+f(g)+'×'+f(h)+'＝'+f(ph)+' Pa＝'+f(ph/100)+' hPa');
+ O.push(['液体による圧力',f(ph/100)+' hPa']);
+ if(!isNaN(p0)){var pt=p0*100+ph;L.push('全体の圧力 p＝p₀＋ρgh＝'+f(p0*100)+'＋'+f(ph)+'＝'+f(pt)+' Pa＝'+f(pt/100)+' hPa');
+  O.push(['全体の圧力',f(pt/100)+' hPa'],['大気圧の何倍',f(pt/(p0*100))+' 倍']);
+  var h1=p0*100/(rk*g);L.push('この液体で大気圧1つ分ふえる深さは '+f(p0*100)+'÷('+f(rk)+'×'+f(g)+')＝'+f(h1)+' m');O.push(['大気圧1つ分の深さ',f(h1)+' m'])}
+ O.push(['1 cm²を押す力',f((isNaN(p0)?ph:p0*100+ph)/10000)+' N']);
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+function c3(){var g=G(),V=num($('V3').value),m=num($('m3').value),d=num($('d3').value),r=num($('r3').value),O=[],L=[];
+ if(!(g>0)||!(V>0)||!(r>0)){msg('o3','s3','重力加速度・物体の体積・液体の密度を0より大きく入れてください。');return}
+ if(isNaN(m)){if(!(d>0)){msg('o3','s3','物体の質量か密度を入れてください。');return}m=d*V;L.push('物体の質量＝密度×体積＝'+f(d)+'×'+f(V)+'＝'+f(m)+' g')}
+ else{if(!(m>0)){msg('o3','s3','物体の質量を0より大きく入れてください。');return}d=m/V;L.push('物体の密度＝質量÷体積＝'+f(m)+'÷'+f(V)+'＝'+f(d)+' g/cm³')}
+ var W=m/1000*g,Fb=r*1000*(V/1e6)*g;
+ L.push('重さ W＝mg＝'+f(m/1000)+'×'+f(g)+'＝'+f(W)+' N');
+ L.push('全部しずめたときの浮力 F＝ρVg＝'+f(r*1000)+'×'+f(V/1e6)+'×'+f(g)+'＝'+f(Fb)+' N（おしのけた液体 '+f(r*V)+' g の重さ）');
+ O.push(['重さ',f(W)+' N'],['全部しずめた浮力',f(Fb)+' N']);
+ if(d<r){var k=d/r;L.push('物体の密度 '+f(d)+' ＜ 液体の密度 '+f(r)+' なので浮く');
+  L.push('浮いて止まると 浮力＝重さ。液体中の体積＝'+f(m)+'÷'+f(r)+'＝'+f(V*k)+' cm³、割合＝'+f(d)+'÷'+f(r)+'＝'+f(k)+'（'+f(k*100)+'％）');
+  O.push(['結果','浮く'],['液体中に沈む割合',f(k*100)+' ％'],['液面の上に出る割合',f((1-k)*100)+' ％'],['全部しずめるのに要る力',f(Fb-W)+' N'])}
+ else{var T=W-Fb;L.push(d===r?'密度が同じなので、液体中のどこでも止まる（浮きも沈みもしない）':'物体の密度 '+f(d)+' ＞ 液体の密度 '+f(r)+' なので沈む');
+  L.push('ばねばかりでつるして全部しずめたときの読み＝重さ−浮力＝'+f(W)+'−'+f(Fb)+'＝'+f(T)+' N');
+  O.push(['結果',d===r?'浮きも沈みもしない':'沈む'],['液体中のばねばかりの読み',f(T)+' N'],['空気中の読み',f(W)+' N'],['読みの減り（浮力）',f(Fb)+' N'])}
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+function c4(){var a=num($('a4').value),b=num($('b4').value),F=num($('f4').value),x=num($('x4').value),O=[],L=[];
+ if(!(a>0)||!(b>0)||!(F>=0)){msg('o4','s4','2つの面積を0より大きく、力を0以上で入れてください。');return}
+ var p=F/(a/10000),F2=F*b/a;
+ L.push('小さいピストンが液体に加える圧力 p＝F₁÷S₁＝'+f(F)+'÷'+f(a/10000)+'＝'+f(p)+' Pa');
+ L.push('同じ圧力が大きいピストンに伝わるので F₂＝p×S₂＝F₁×S₂÷S₁＝'+f(F)+'×'+f(b)+'÷'+f(a)+'＝'+f(F2)+' N');
+ O.push(['液体の圧力',f(p)+' Pa'],['大きいピストンの力 F₂',f(F2)+' N'],['力の倍率',f(b/a)+' 倍']);
+ var g=G();if(g>0){O.push(['持ち上げられる質量',f(F2/g)+' kg']);L.push('持ち上げられる質量＝F₂÷g＝'+f(F2)+'÷'+f(g)+'＝'+f(F2/g)+' kg')}
+ if(x>0){var y=x*a/b;L.push('押しこんだ液体の体積 '+f(a)+'×'+f(x)+'＝'+f(a*x)+' cm³ が大きい側へ移るので、上がる長さ＝'+f(a*x)+'÷'+f(b)+'＝'+f(y)+' cm');
+  L.push('仕事の確かめ：F₁×'+f(x/100)+' m＝'+f(F*x/100)+' J、F₂×'+f(y/100)+' m＝'+f(F2*y/100)+' J（同じ）');O.push(['大きいピストンが上がる長さ',f(y)+' cm'])}
+ box('o4',O);$('s4').innerHTML=L.join('<br>')}
+var IDS=['g','F1','m1','S1','u1','r2','h2','p02','V3','m3','d3','r3','a4','b4','f4','x4'];
+function all(){c1();c2();c3();c4()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
