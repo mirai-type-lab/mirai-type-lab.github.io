@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光の屈折とレンズの計算｜屈折の法則・全反射の臨界角・見かけの深さ・レンズと鏡の式（途中式つき）</title>
+<meta name="description" content="屈折の法則 n₁sinθ₁＝n₂sinθ₂ で屈折角、全反射の臨界角、媒質中の光の速さと波長、真上から見た見かけの深さ、凸レンズ・凹レンズの写像公式 1/a＋1/b＝1/f と倍率・実像か虚像か、凹面鏡・凸面鏡を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hikari/">
+<meta property="og:title" content="光の屈折とレンズの計算（全反射・見かけの深さ・レンズと鏡、途中式つき）">
+<meta property="og:description" content="n₁sinθ₁＝n₂sinθ₂ から 1/a＋1/b＝1/f まで途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hikari/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"光の屈折とレンズの計算","url":"https://mirai-type-lab.github.io/hikari/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"屈折の法則は？","acceptedAnswer":{"@type":"Answer","text":"屈折率 n₁ の媒質から n₂ の媒質へ光が進むとき、入射角 θ₁ と屈折角 θ₂ の間に n₁ sinθ₁＝n₂ sinθ₂ が成り立ちます。速さと波長は v₁/v₂＝λ₁/λ₂＝n₂/n₁ で、振動数は変わりません。"}},{"@type":"Question","name":"全反射の臨界角は？","acceptedAnswer":{"@type":"Answer","text":"屈折率の大きい媒質 n₁ から小さい媒質 n₂ へ進むとき、sinθc＝n₂/n₁ となる角 θc より入射角が大きいと全反射します。水（1.33）から空気では約48.8°です。"}},{"@type":"Question","name":"レンズの式（写像公式）は？","acceptedAnswer":{"@type":"Answer","text":"物体からレンズまで a、レンズから像まで b、焦点距離 f のとき 1/a＋1/b＝1/f（凹レンズは f を負）。b が正なら実像（倒立）、負なら虚像（正立）で、倍率は |b/a| です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:left;vertical-align:middle}
+table.h input{font-size:15px;padding:4px 5px}
+table.h td.n{width:44px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>光の屈折とレンズの計算</h1>
+<p class="sub">屈折の法則・全反射・見かけの深さ・レンズと球面鏡の式を途中式つきで</p>
+<p class="note">入っている数字は例なので、問題文の値に入れかえてください。屈折率の例：空気 1.00、水 1.33、ガラス 1.5、ダイヤモンド 2.42。</p>
+
+<h2>1. 屈折の法則と全反射</h2>
+<div class="card">
+<div class="g">
+<span>入射側の屈折率 n₁</span><input id="n1" inputmode="decimal" value="1.00">
+<span>屈折側の屈折率 n₂</span><input id="n2" inputmode="decimal" value="1.33">
+<span>入射角 θ₁ <small>度（境界面に垂直な線からの角）</small></span><input id="t1" inputmode="decimal" value="45">
+<span>真空中の波長 <small>nm（空でもよい）</small></span><input id="lam" inputmode="decimal" value="589">
+</div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 見かけの深さ（真上から見る）</h2>
+<div class="card">
+<div class="g">
+<span>物体のある側の屈折率 <small>水なら 1.33</small></span><input id="nd" inputmode="decimal" value="1.33">
+<span>見ている側の屈折率 <small>空気なら 1.00</small></span><input id="ne" inputmode="decimal" value="1.00">
+<span>わかっている深さ</span><select id="hk"><option value="r">本当の深さ</option><option value="a">見かけの深さ</option></select>
+<span>深さ <small>m や cm（同じ単位で返します）</small></span><input id="h" inputmode="decimal" value="2">
+</div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. レンズ・球面鏡の像</h2>
+<div class="card">
+<div class="g">
+<span>種類</span><select id="ty"><option value="vx">凸レンズ</option><option value="vc">凹レンズ</option><option value="mc">凹面鏡</option><option value="mv">凸面鏡</option></select>
+<span>焦点距離 f <small>正の値で（鏡は半径の半分）</small></span><input id="fl" inputmode="decimal" value="10">
+<span>物体までの距離 a <small>f と同じ単位</small></span><input id="a" inputmode="decimal" value="15">
+<span>物体の大きさ <small>空でもよい</small></span><input id="ho" inputmode="decimal" value="2">
+</div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>屈折率と光の速さの関係は？</dt><dd>真空中の光の速さを c とすると、屈折率 n の媒質中の速さは v＝c/n、波長は λ＝λ₀/n になります。振動数（色）は変わりません。</dd>
+<dt>全反射が起きる条件は？</dt><dd>屈折率の大きい側から小さい側へ進み、入射角が臨界角 θc（sinθc＝n₂/n₁）より大きいときです。光ファイバーはこれを使っています。</dd>
+<dt>水の中の物が浅く見えるのはなぜ？</dt><dd>水から空気へ出る光が屈折して広がるためで、真上近くから見ると見かけの深さは本当の深さ×(空気の屈折率÷水の屈折率)＝約3/4 になります。</dd>
+<dt>レンズの式の符号は？</dt><dd>このページでは 1/a＋1/b＝1/f で、凸レンズ・凹面鏡は f を正、凹レンズ・凸面鏡は f を負として計算します。b が正なら実像（レンズは反対側・鏡は手前側、倒立）、負なら虚像（正立）です。</dd>
+</dl>
+<p class="note">表示は有効数字4けたまでです。見かけの深さは真上近くから見たときの近似です。光の速さは c＝2.998×10⁸ m/s を使います。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nami/?utm_source=hikari&amp;utm_medium=site&amp;utm_campaign=nami">波とドップラー効果</a><a href="https://mirai-type-lab.github.io/tanshindo/?utm_source=hikari&amp;utm_medium=site&amp;utm_campaign=tanshindo">単振動</a><a href="https://mirai-type-lab.github.io/enundou/?utm_source=hikari&amp;utm_medium=site&amp;utm_campaign=enundou">円運動と万有引力</a><a href="https://mirai-type-lab.github.io/energy/?utm_source=hikari&amp;utm_medium=site&amp;utm_campaign=energy">仕事とエネルギー</a><a href="https://mirai-type-lab.github.io/sankansu/?utm_source=hikari&amp;utm_medium=site&amp;utm_campaign=sankansu">三角関数</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','hikari_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－＋ｅＥ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[ー−]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/\s/g,'');if(s==='')return NaN;return Number(s)}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)return '0';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(4));var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);if(Math.abs(m)>=10){m=+(m/10).toPrecision(4);e++}return m+'×10'+String(e).replace(/./g,function(c){return SUP[c]})}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+var D=Math.PI/180,C=2.998e8;
+function dg(x){return f(x)+'°'}
+/* 1 */
+function c1(){var n1=num($('n1').value),n2=num($('n2').value),t1=num($('t1').value),lam=num($('lam').value),L=[],R=[];
+ if(!(n1>0)||!(n2>0)){box('r1',[]);$('s1').innerHTML='屈折率を0より大きく入れてください。';return}
+ if(!(t1>=0&&t1<90)){box('r1',[]);$('s1').innerHTML='入射角は0°以上90°未満で入れてください。';return}
+ var s2=n1*Math.sin(t1*D)/n2,n12=n2/n1;
+ L.push('相対屈折率 n₁₂＝n₂÷n₁＝'+f(n2)+'÷'+f(n1)+'＝'+f(n12));
+ L.push('n₁ sinθ₁＝n₂ sinθ₂ → sinθ₂＝'+f(n1)+'×sin'+f(t1)+'°÷'+f(n2)+'＝'+f(s2));
+ if(s2>1){R.push(['屈折角 θ₂','全反射'],['反射角',dg(t1)]);L.push('sinθ₂ が1を超えるので屈折光は出ず、全反射します（反射角＝入射角＝'+dg(t1)+'）。')}
+ else{var t2=Math.asin(s2)/D;R.push(['屈折角 θ₂',dg(t2)],['曲がった角',dg(Math.abs(t1-t2))]);L.push('θ₂＝'+dg(t2)+'（'+(t2<t1?'境界面に垂直な線に近づく向き':(t2>t1?'垂直な線から離れる向き':'まっすぐ進む'))+'）')}
+ if(n1>n2){var tc=Math.asin(n2/n1)/D;R.push(['臨界角 θc',dg(tc)]);L.push('臨界角：sinθc＝n₂÷n₁＝'+f(n2/n1)+' → θc＝'+dg(tc)+'。入射角がこれより大きいと全反射')}
+ else{R.push(['臨界角 θc','なし']);L.push('n₁≦n₂ なので全反射は起きません（逆向きに進むときの臨界角は '+dg(Math.asin(n1/n2)/D)+'）。')}
+ R.push(['媒質1の光の速さ',f(C/n1)+' m/s'],['媒質2の光の速さ',f(C/n2)+' m/s']);
+ L.push('光の速さ v＝c÷n：媒質1 '+f(C)+'÷'+f(n1)+'＝'+f(C/n1)+' m/s、媒質2 '+f(C/n2)+' m/s');
+ if(lam>0){R.push(['媒質1の波長',f(lam/n1)+' nm'],['媒質2の波長',f(lam/n2)+' nm']);L.push('波長 λ＝λ₀÷n：媒質1 '+f(lam/n1)+' nm、媒質2 '+f(lam/n2)+' nm（振動数は同じ '+f(C/(lam*1e-9))+' Hz）')}
+ box('r1',R);$('s1').innerHTML=L.join('<br>')}
+/* 2 */
+function c2(){var nd=num($('nd').value),ne=num($('ne').value),h=num($('h').value),k=$('hk').value,L=[],R=[];
+ if(!(nd>0)||!(ne>0)||!(h>0)){box('r2',[]);$('s2').innerHTML='屈折率と深さを0より大きく入れてください。';return}
+ var r=ne/nd,hr,ha;
+ if(k==='r'){hr=h;ha=h*r;L.push('見かけの深さ h′＝h×(見ている側÷物体側)＝'+f(h)+'×'+f(ne)+'÷'+f(nd)+'＝'+f(ha))}
+ else{ha=h;hr=h/r;L.push('本当の深さ h＝h′×(物体側÷見ている側)＝'+f(h)+'×'+f(nd)+'÷'+f(ne)+'＝'+f(hr))}
+ R.push(['本当の深さ',f(hr)],['見かけの深さ',f(ha)],['見かけ÷本当',f(r)],['浮き上がり（差）',f(hr-ha)]);
+ L.push(r<1?'浅く見えます（浮き上がって見える）。':(r>1?'深く見えます。':'同じ深さに見えます。'));
+ box('r2',R);$('s2').innerHTML=L.join('<br>')}
+/* 3 */
+function c3(){var ty=$('ty').value,f0=num($('fl').value),a=num($('a').value),ho=num($('ho').value),L=[],R=[];
+ if(!(f0>0)||!(a>0)){box('r3',[]);$('s3').innerHTML='焦点距離と物体までの距離を0より大きく入れてください。';return}
+ var lens=ty==='vx'||ty==='vc',conv=ty==='vx'||ty==='mc',F=conv?f0:-f0,nm={vx:'凸レンズ',vc:'凹レンズ',mc:'凹面鏡',mv:'凸面鏡'}[ty];
+ L.push(nm+'：f＝'+(conv?'＋':'−')+f(f0)+(lens?'':'（球面の半径 R＝'+f(2*f0)+'）'));
+ if(conv&&Math.abs(a-f0)<1e-12){box('r3',[['像','できない']]);L.push('a＝f（焦点の上）なので、出た光は平行になり像はできません。');$('s3').innerHTML=L.join('<br>');return}
+ var b=1/(1/F-1/a),m=b/a,M=Math.abs(m);
+ L.push('1/a＋1/b＝1/f → 1/b＝1/('+f(F)+')−1/'+f(a)+'＝'+f(1/F-1/a)+' → b＝'+f(b));
+ L.push('倍率 m＝|b÷a|＝|'+f(b)+'÷'+f(a)+'|＝'+f(M)+' 倍');
+ var real=b>0,pos=lens?(real?'レンズの反対側':'物体と同じ側'):(real?'鏡の前（物体側）':'鏡のうしろ');
+ R.push(['像の位置 b',f(b)],['倍率',f(M)+' 倍'],['像の種類',real?'実像・倒立':'虚像・正立'],['像のできる所',pos+' '+f(Math.abs(b))]);
+ L.push('b が'+(real?'正 → 実像（光が実際に集まる・さかさま）':'負 → 虚像（光が集まって見えるだけ・向きはそのまま）')+'、'+(M>1?'拡大':(M<1?'縮小':'同じ大きさ')));
+ if(ho>0){R.push(['像の大きさ',f(ho*M)]);L.push('像の大きさ＝'+f(ho)+'×'+f(M)+'＝'+f(ho*M))}
+ box('r3',R);$('s3').innerHTML=L.join('<br>')}
+var IDS=['n1','n2','t1','lam','nd','ne','hk','h','ty','fl','a','ho'];
+function all(){c1();c2();c3()}
+try{var q=new URLSearchParams(location.search);IDS.forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
