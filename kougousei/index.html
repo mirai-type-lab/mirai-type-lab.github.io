@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光合成・呼吸・蒸散の計算｜ワセリンの蒸散量・見かけの光合成速度・グルコースの量・呼吸商（途中式つき）</title>
+<meta name="description" content="ワセリンをぬった葉の実験から葉の表・裏・茎の蒸散量、見かけの光合成速度と呼吸速度から光合成速度と1日にふえる量、CO2・O2・グルコース（ブドウ糖）の質量の換算、KOHを使った実験の呼吸商を途中式つきで計算。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kougousei/">
+<meta property="og:title" content="光合成・呼吸・蒸散の計算（蒸散量・光合成速度・グルコース・呼吸商、途中式つき）">
+<meta property="og:description" content="ワセリンの実験の蒸散量、見かけの光合成速度＋呼吸速度、CO2からグルコースの量、呼吸商まで途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kougousei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"光合成・呼吸・蒸散の計算","url":"https://mirai-type-lab.github.io/kougousei/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ワセリンの実験で葉の裏からの蒸散量はどう出す？","acceptedAnswer":{"@type":"Answer","text":"何もぬらない枝（表＋裏＋茎）から、裏にワセリンをぬった枝（表＋茎）を引くと、葉の裏からの蒸散量になります。"}},{"@type":"Question","name":"光合成速度と見かけの光合成速度のちがいは？","acceptedAnswer":{"@type":"Answer","text":"光が当たっているときも呼吸はしているので、はかれる CO2 の吸収（見かけの光合成速度）は光合成から呼吸の分を引いたものです。光合成速度＝見かけの光合成速度＋呼吸速度 です。"}},{"@type":"Question","name":"CO2 264mg からグルコースは何mgできる？","acceptedAnswer":{"@type":"Answer","text":"6CO2 から C6H12O6 が1つできるので、CO2 6×44＝264 に対してグルコース 180。CO2 264mg からグルコース 180mg です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+</head>
+<body>
+<div class="wrap">
+<h1>光合成・呼吸・蒸散の計算</h1>
+<p class="sub">蒸散量・光合成速度・グルコースの量・呼吸商を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。</p>
+
+<h2>1. 蒸散量（ワセリンをぬる実験）</h2>
+<div class="card">
+<div class="g">
+<span>A 何もぬらない <small>葉の表＋裏＋茎</small></span><input id="ta" inputmode="decimal" value="8.4">
+<span>B 葉の表にぬる <small>裏＋茎</small></span><input id="tb" inputmode="decimal" value="6.2">
+<span>C 葉の裏にぬる <small>表＋茎</small></span><input id="tc" inputmode="decimal" value="2.6">
+<span>D 表と裏の両方にぬる <small>茎だけ。空でもよい</small></span><input id="td" inputmode="decimal" value="">
+<span>単位</span><select id="tu"><option>mL</option><option>g</option><option>cm³</option></select>
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 光合成速度・呼吸速度と1日にふえる量</h2>
+<div class="card">
+<div class="g">
+<span>見かけの光合成速度 <small>光を当てたときの CO2 吸収（mg/100cm²・時）。吸収より放出が多ければマイナス</small></span><input id="pa" inputmode="decimal" value="12">
+<span>呼吸速度 <small>暗いところの CO2 放出（mg/100cm²・時）</small></span><input id="pr" inputmode="decimal" value="4">
+<span>葉の面積（cm²）</span><input id="ps" inputmode="decimal" value="200">
+<span>光を当てる時間（時間）</span><input id="pl" inputmode="decimal" value="12">
+<span>暗い時間（時間） <small>空なら 24 から引く</small></span><input id="pd" inputmode="decimal" value="">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. CO2・O2・水・グルコースの質量の換算</h2>
+<div class="card">
+<div class="g">
+<span>わかっている物質</span><select id="mk"><option value="c">CO2（二酸化炭素）</option><option value="g">グルコース（ブドウ糖）C6H12O6</option><option value="o">O2（酸素）</option><option value="w">H2O（水・差し引き）</option></select>
+<span>その質量</span><input id="mv" inputmode="decimal" value="264">
+<span>単位</span><select id="mu"><option>mg</option><option>g</option><option>kg</option></select>
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 呼吸商（KOH を入れた実験）</h2>
+<div class="card">
+<div class="g">
+<span>KOH 水溶液を入れたフラスコで減った気体 <small>CO2 は KOH が吸うので＝吸った O2</small></span><input id="rx" inputmode="decimal" value="1.2">
+<span>水を入れたフラスコで減った気体 <small>＝吸った O2−出した CO2。ふえたらマイナス</small></span><input id="ry" inputmode="decimal" value="0.36">
+</div>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ワセリンの実験で、葉の表・裏・茎の蒸散量はどう出す？</dt><dd>ワセリンをぬったところからは水が出なくなります。A（何もぬらない）＝表＋裏＋茎、B（表にぬる）＝裏＋茎、C（裏にぬる）＝表＋茎 なので、表＝A−B、裏＝A−C、茎＝B＋C−A です。両面にぬった D があれば、茎＝D です。</dd>
+<dt>葉の裏の蒸散量が多いのはなぜ？</dt><dd>多くの植物では、気孔が葉の裏側に多くあるからです。蒸散は主に気孔から水蒸気が出ていくはたらきです。</dd>
+<dt>光合成速度と見かけの光合成速度のちがいは？</dt><dd>光が当たっているときも植物は呼吸をしています。はかれる CO2 の吸収は「光合成で吸った分−呼吸で出した分」なので、これを見かけの光合成速度といいます。本当の光合成速度＝見かけの光合成速度＋呼吸速度 です。</dd>
+<dt>1日で植物がふえる（たくわえる）量は？</dt><dd>光が当たる時間は「見かけの光合成速度×時間」だけ CO2 を吸い、暗い時間は「呼吸速度×時間」だけ CO2 を出します。その差が1日に正味で吸った CO2 で、グルコースにすると ×180÷264 です。</dd>
+<dt>CO2 からグルコースの量を出すには？</dt><dd>光合成の式は 6CO2＋12H2O → C6H12O6＋6O2＋6H2O です。CO2 6個（6×44＝264）からグルコース1個（180）と O2 6個（6×32＝192）ができます。だから グルコース＝CO2×180÷264、O2＝CO2×192÷264 です。呼吸はこの逆向きで、同じ比になります。</dd>
+<dt>呼吸商とは？</dt><dd>呼吸で出した CO2 の体積÷吸った O2 の体積です。使う物質のめやすは、炭水化物 1.0、タンパク質 約0.8、脂肪 約0.7 です。KOH は CO2 を吸うので、KOH のフラスコで減った分が吸った O2、水のフラスコで減った分が「O2−CO2」で、CO2＝（KOH の減り）−（水の減り）になります。</dd>
+</dl>
+<p class="note">原子の重さ（原子量）は C＝12、H＝1、O＝16 として、CO2＝44、O2＝32、H2O＝18、C6H12O6＝180 で計算します。気体の体積は 0℃・1気圧で 1mol＝22.4L のめやすです。光合成速度は「葉 100cm²・1時間あたりの CO2 の mg」で入れる形にしていますが、単位がちがう問題でも同じ式で計算できます（面積の欄は「100cm² の何倍か」として使います）。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/dna/?utm_source=kougousei&amp;utm_medium=site&amp;utm_campaign=dna">DNAと遺伝情報の計算</a><a href="https://mirai-type-lab.github.io/iden/?utm_source=kougousei&amp;utm_medium=site&amp;utm_campaign=iden">遺伝の計算</a><a href="https://mirai-type-lab.github.io/mol/?utm_source=kougousei&amp;utm_medium=site&amp;utm_campaign=mol">物質量（mol）</a><a href="https://mirai-type-lab.github.io/hannoushiki/?utm_source=kougousei&amp;utm_medium=site&amp;utm_campaign=hannoushiki">化学反応式</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=kougousei&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=kougousei&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kougousei_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,，]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';var a=Math.abs(x);if(a!==0&&(a>=1e9||a<1e-4)){var e=Math.floor(Math.log10(a)),m=+(x/Math.pow(10,e)).toPrecision(4);return m+'×10<sup>'+e+'</sup>'}return String(+x.toPrecision(6))}
+function p(x){return x<0?'('+f(x)+')':f(x)}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function c1(){var A=num($('ta').value),B=num($('tb').value),C=num($('tc').value),D=num($('td').value),u=' '+$('tu').value,L=[],O=[];
+ if(!(A>=0&&B>=0&&C>=0)){err('o1','s1','A・B・C の3つを入れてください（D は空でもかまいません）。');return}
+ var omote=A-B,ura=A-C,kuki=B+C-A;
+ L.push('表＝A−B＝'+f(A)+'−'+f(B)+'＝'+f(omote)+u);
+ L.push('裏＝A−C＝'+f(A)+'−'+f(C)+'＝'+f(ura)+u);
+ L.push('茎＝B＋C−A＝'+f(B)+'＋'+f(C)+'−'+f(A)+'＝'+f(kuki)+u+'（B＋C には茎が2回入っているので A を引く）');
+ if(D>=0){L.push('D（茎だけ）＝'+f(D)+u+(Math.abs(D-kuki)<1e-9?'で、計算と一致':'。A・B・C からの計算 '+f(kuki)+u+' とちがいます。問題が D を使う形なら、表＝C−D＝'+f(C-D)+'、裏＝B−D＝'+f(B-D)+' になります'))}
+ if(omote<0||ura<0||kuki<0)L.push('マイナスになった所があります。A・B・C の入れる場所を確かめてください。');
+ O.push(['葉の表',f(omote)+u]);O.push(['葉の裏',f(ura)+u]);O.push(['茎',f(kuki)+u]);O.push(['葉全体（表＋裏）',f(omote+ura)+u]);
+ if(omote>0)O.push(['裏は表の',f(ura/omote)+' 倍',1]);
+ box('o1',O);$('s1').innerHTML=L.join('<br>')}
+function c2(){var a=num($('pa').value),r=num($('pr').value),s=num($('ps').value),l=num($('pl').value),d=num($('pd').value),L=[],O=[];
+ if(isNaN(a)||!(r>=0)){err('o2','s2','見かけの光合成速度と呼吸速度を入れてください。');return}
+ var g=a+r;O.push(['光合成速度',f(g)+' mg/100cm²・時']);
+ L.push('光合成速度＝見かけの光合成速度＋呼吸速度＝'+f(a)+'＋'+f(r)+'＝'+f(g));
+ if(a<0)L.push('見かけの光合成速度がマイナス＝光が弱く、光合成より呼吸のほうが多い状態です。');
+ if(s>0&&l>=0){if(isNaN(d))d=24-l;if(d<0){err('o2','s2','光を当てる時間と暗い時間を確かめてください。');return}
+  var k=s/100,inL=a*l*k,outD=r*d*k,net=inL-outD,gross=g*l*k;
+  L.push('葉 '+f(s)+'cm² は 100cm² の '+f(k)+' 倍');
+  L.push('光の時間に吸う CO2＝'+f(a)+'×'+f(l)+'×'+f(k)+'＝'+f(inL)+'mg、暗い時間に出す CO2＝'+f(r)+'×'+f(d)+'×'+f(k)+'＝'+f(outD)+'mg');
+  L.push('1日の差し引き＝'+f(inL)+'−'+f(outD)+'＝'+f(net)+'mg → グルコース '+f(net)+'×180÷264＝'+f(net*180/264)+'mg');
+  L.push('光合成でつくったグルコース（全部）＝'+f(g)+'×'+f(l)+'×'+f(k)+'＝'+f(gross)+'mg の CO2 → '+f(gross*180/264)+'mg');
+  O.push(['1日に正味で吸う CO2',f(net)+' mg']);O.push(['ふえるグルコース',f(net*180/264)+' mg']);
+  O.push(['光合成でつくるグルコース',f(gross*180/264)+' mg']);O.push(['呼吸で使うグルコース',f(r*(l+d)*k*180/264)+' mg']);
+  if(net<0)L.push('差し引きがマイナス＝この条件では1日で植物のたくわえがへります。');
+  if(r>0&&g>0){var lmin=24*r/g;O.push(['ふえも へりもしない光の時間',f(lmin)+' 時間',1]);L.push('見かけ×x＝呼吸×(24−x) → x＝24×'+f(r)+'÷'+f(g)+'＝'+f(lmin)+'時間 より長く光が当たれば正味でふえる')}}
+ box('o2',O);$('s2').innerHTML=L.join('<br>')}
+var MW={c:[44,6,'CO2'],g:[180,1,'グルコース'],o:[32,6,'O2'],w:[18,6,'H2O（差し引き）']};
+function c3(){var k=$('mk').value,v=num($('mv').value),u=$('mu').value,L=[],O=[];
+ if(!(v>0)){err('o3','s3','質量を入れてください。');return}
+ var m=MW[k],unit=m[0]*m[1];
+ L.push('6CO2＋12H2O → C6H12O6＋6O2＋6H2O（差し引きで水は6個使う）');
+ L.push('質量の比 CO2：H2O：グルコース：O2＝6×44：6×18：180：6×32＝264：108：180：192');
+ ['c','w','g','o'].forEach(function(j){var n=MW[j],w=v*n[0]*n[1]/unit;O.push([n[2],f(w)+' '+u]);if(j!==k)L.push(n[2]+'＝'+f(v)+'×'+(n[0]*n[1])+'÷'+unit+'＝'+f(w)+u)});
+ var mul=u==='mg'?1e-3:(u==='kg'?1e3:1),mol=v*mul/unit;
+ O.push(['グルコースの物質量',f(mol)+' mol']);O.push(['CO2・O2 の体積（0℃・1気圧）',f(mol*6*22.4)+' L']);
+ L.push('グルコース '+f(mol)+'mol、CO2・O2 はその6倍の '+f(mol*6)+'mol → ×22.4L＝'+f(mol*6*22.4)+'L');
+ L.push('呼吸（C6H12O6＋6O2＋6H2O → 6CO2＋12H2O）でも同じ比です。');
+ box('o3',O);$('s3').innerHTML=L.join('<br>')}
+function c4(){var x=num($('rx').value),y=num($('ry').value),L=[],O=[];
+ if(!(x>0)||isNaN(y)){err('o4','s4','2つのフラスコで減った気体の量を入れてください（ふえたときはマイナス）。');return}
+ var co2=x-y,rq=co2/x;
+ L.push('吸った O2＝KOH のフラスコの減り＝'+f(x));
+ L.push('出した CO2＝'+f(x)+'−'+p(y)+'＝'+f(co2)+'（水のフラスコの減りは O2−CO2）');
+ L.push('呼吸商＝CO2÷O2＝'+f(co2)+'÷'+f(x)+'＝'+f(rq));
+ var t=rq>1.05?'1より大きい：発酵（O2 を使わない呼吸）もまじっている可能性':(rq>=0.9?'約1.0：炭水化物':(rq>=0.75?'約0.8：タンパク質':(rq>=0.6?'約0.7：脂肪':'0.7より小さい：数を確かめてください')));
+ O.push(['吸った O2',f(x)]);O.push(['出した CO2',f(co2)]);O.push(['呼吸商',f(rq)]);O.push(['使っている物質のめやす',t,1]);
+ box('o4',O);$('s4').innerHTML=L.join('<br>')}
+var IDS=['ta','tb','tc','td','tu','pa','pr','ps','pl','pd','mk','mv','mu','rx','ry'];
+function all(){c1();c2();c3();c4()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
