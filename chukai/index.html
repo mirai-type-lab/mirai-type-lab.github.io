@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仲介手数料の計算（不動産の売買・賃貸）｜上限額を税込で・速算式と早見表</title>
+<meta name="description" content="家・土地・マンションの売買の仲介手数料の上限（代金×3%＋6万円＋消費税）を、200万・400万円の段階ごとの内訳つきで。800万円以下の空き家等の特例（33万円）、賃貸の家賃1か月分（居住用は0.55か月ずつ）、長期の空き家の貸主2.2か月分、代金別の早見表も。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/chukai/">
+<meta property="og:title" content="仲介手数料の計算（不動産の売買・賃貸）">
+<meta property="og:description" content="売買代金から仲介手数料の上限を税込で。800万円以下の特例・賃貸・早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/chukai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"不動産の仲介手数料の計算","url":"https://mirai-type-lab.github.io/chukai/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"仲介手数料の上限の速算式は？","acceptedAnswer":{"@type":"Answer","text":"売買の代金（税抜）が400万円をこえるときは「代金×3%＋6万円」に消費税を足した額が上限です。200万円をこえ400万円以下は「×4%＋2万円」、200万円以下は「×5%」です。"}},{"@type":"Question","name":"代金は税込で入れる？","acceptedAnswer":{"@type":"Answer","text":"いいえ。上限は消費税をのぞいた代金で計算します。土地には消費税がかからず、建物の価格に消費税が含まれているときは、その分を引いた額を入れてください。"}},{"@type":"Question","name":"800万円以下の空き家の特例とは？","acceptedAnswer":{"@type":"Answer","text":"2024年7月1日から、代金800万円以下の宅地・建物（低廉な空家等）の売買の媒介では、事前に説明して合意すれば、売主・買主それぞれから30万円の1.1倍（33万円）まで受け取れるようになりました。"}},{"@type":"Question","name":"賃貸の仲介手数料の上限は？","acceptedAnswer":{"@type":"Answer","text":"貸主と借主から受け取る合計で家賃（税抜）1か月分の1.1倍までです。居住用の部屋は、借主の承諾がなければ借主・貸主それぞれ0.55か月分までです。"}},{"@type":"Question","name":"上限より安くなることはある？","acceptedAnswer":{"@type":"Answer","text":"はい。ここで出るのは法律（国土交通省の告示）で決められた上限で、実際の手数料は不動産会社との話し合いで決まります。上限より低い会社もあります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.row{display:flex;gap:4px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}label.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:10px}label.ck input{width:auto;margin-top:5px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>仲介手数料の計算</h1>
+<p class="sub">不動産の売買・賃貸の仲介手数料の上限を、消費税込みで（国土交通省の告示どおり）</p>
+
+<h2>1. 売買（家・土地・マンション）</h2>
+<div class="card">
+<div class="g"><span>売買代金（税抜）<small>万円。建物の消費税はのぞく</small></span><input id="p" value="3000" inputmode="decimal"></div>
+<label class="ck"><input type="checkbox" id="ak"><span>800万円以下の空き家等の特例を使う<small style="display:block;color:#888;font-size:11px">不動産会社が事前に説明し、合意したときだけ。売主・買主それぞれ33万円（税込）まで</small></span></label>
+<div class="big"><small>片方（売主または買主）から受け取れる上限（税込）</small><b id="o1">-</b></div>
+<div class="res"><div>税抜の上限<b id="o1n">-</b></div><div>うち消費税10%<b id="o1t">-</b></div><div>売主と買主の両方から（両手）<b id="o1w">-</b></div><div>代金に対する割合<b id="o1r">-</b></div></div>
+<div class="steps" id="x1"></div>
+</div>
+
+<h2>2. 賃貸（部屋を借りる・貸す）</h2>
+<div class="card">
+<div class="g"><span>家賃1か月（税抜）<small>円。管理費・共益費はのぞく</small></span><input id="y" value="80000" inputmode="numeric"></div>
+<div class="g" style="margin-top:8px"><span>部屋の使いみち</span><select id="yk"><option value="h">住まい（居住用）</option><option value="b">事務所・店舗など</option></select></div>
+<label class="ck"><input type="checkbox" id="ch"><span>長期の空き家等の特例（貸主から多めに）<small style="display:block;color:#888;font-size:11px">長いあいだ使われていない空き家など。貸主と借主の合計で2.2か月分まで</small></span></label>
+<div class="res"><div>合計の上限（税込）<b id="o2a">-</b></div><div>借主から（承諾なし）<b id="o2b">-</b></div><div>貸主から（承諾なし）<b id="o2c">-</b></div><div>借主が承諾したら借主から<b id="o2d">-</b></div></div>
+<div class="steps" id="x2"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+
+<h2>3. 売買代金ごとの早見表（片方から・税込の上限）</h2>
+<div class="card" style="overflow-x:auto"><table id="tb"></table>
+<p class="note">800万円以下の「特例」の列は、空き家等で事前に説明・合意したときの上限です。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>仲介手数料の上限の速算式は？</dt><dd>売買の代金（税抜）が400万円をこえるときは「代金×3%＋6万円」に消費税を足した額が上限です。200万円をこえ400万円以下は「×4%＋2万円」、200万円以下は「×5%」です。</dd><dt>代金は税込で入れる？</dt><dd>いいえ。上限は消費税をのぞいた代金で計算します。土地には消費税がかからず、建物の価格に消費税が含まれているときは、その分を引いた額を入れてください。</dd><dt>800万円以下の空き家の特例とは？</dt><dd>2024年7月1日から、代金800万円以下の宅地・建物（低廉な空家等）の売買の媒介では、事前に説明して合意すれば、売主・買主それぞれから30万円の1.1倍（33万円）まで受け取れるようになりました。</dd><dt>賃貸の仲介手数料の上限は？</dt><dd>貸主と借主から受け取る合計で家賃（税抜）1か月分の1.1倍までです。居住用の部屋は、借主の承諾がなければ借主・貸主それぞれ0.55か月分までです。</dd><dt>上限より安くなることはある？</dt><dd>はい。ここで出るのは法律（国土交通省の告示）で決められた上限で、実際の手数料は不動産会社との話し合いで決まります。上限より低い会社もあります。</dd></dl>
+<p class="note">上限は「宅地建物取引業者が宅地又は建物の売買等に関して受けることができる報酬の額」（国土交通省告示、2024年7月1日改正）にもとづきます。消費税は10%で計算しています。計算はこのページの中だけで行います。実際の金額は契約書で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/loan/?utm_source=chukai&amp;utm_medium=site&amp;utm_campaign=loan">ローン計算</a><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=chukai&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="https://mirai-type-lab.github.io/inshi/?utm_source=chukai&amp;utm_medium=site&amp;utm_campaign=inshi">印紙税（契約書）</a><a href="https://mirai-type-lab.github.io/yachin/?utm_source=chukai&amp;utm_medium=site&amp;utm_campaign=yachin">家賃の目安</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=chukai&amp;utm_medium=site&amp;utm_campaign=hiwari">日割り計算</a><a href="https://mirai-type-lab.github.io/hirosa/?utm_source=chukai&amp;utm_medium=site&amp;utm_campaign=hirosa">坪・畳・平米の換算</a><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=chukai&amp;utm_medium=site&amp;utm_campaign=zeikomi">消費税計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．，]/g,function(c){return c==='，'?',':String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[,\s円]/g,'')}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','chukai_calc')}catch(e){}}}
+function Y(n){return Math.floor(n+1e-6).toLocaleString('ja-JP')+'円'}
+function base(p){var a=Math.min(p,2000000)*0.05,b=Math.max(0,Math.min(p,4000000)-2000000)*0.04,c=Math.max(0,p-4000000)*0.03;return {a:a,b:b,c:c,t:Math.floor(a+b+c+1e-6)}}
+function cap(p,sp){var b=base(p).t;if(sp&&p<=8000000)return Math.max(b,300000);return b}
+function one(){var v=parseFloat(z2h($('p').value));
+ if(!(v>0&&v<1e6)){['o1','o1n','o1t','o1w','o1r'].forEach(function(k){$(k).textContent='-'});$('x1').textContent='';return}
+ var p=Math.round(v*10000),sp=$('ak').checked,b=base(p),n=cap(p,sp),t=Math.floor(n*0.1+1e-6),g=n+t;
+ $('o1').textContent=Y(g);$('o1n').textContent=Y(n);$('o1t').textContent=Y(t);$('o1w').textContent=Y(g*2);$('o1r').textContent=(g/p*100).toFixed(2)+'%';
+ var h='200万円までの部分：'+Y(Math.min(p,2000000))+'×5%＝'+Y(b.a);
+ if(p>2000000)h+='<br>200万円〜400万円の部分：'+Y(Math.min(p,4000000)-2000000)+'×4%＝'+Y(b.b);
+ if(p>4000000)h+='<br>400万円をこえる部分：'+Y(p-4000000)+'×3%＝'+Y(b.c);
+ h+='<br>合計（税抜）＝'+Y(b.t);
+ if(p>4000000)h+='（速算式：'+Y(p)+'×3%＋60,000円＝'+Y(Math.floor(p*0.03+60000+1e-6))+'）';
+ else if(p>2000000)h+='（速算式：'+Y(p)+'×4%＋20,000円＝'+Y(Math.floor(p*0.04+20000+1e-6))+'）';
+ if(sp&&p<=8000000)h+='<br>800万円以下の空き家等の特例：300,000円'+(b.t<300000?'（ふつうの上限 '+Y(b.t)+' より大きいので 300,000円）':'');
+ if(sp&&p>8000000)h+='<br><span class="warn">代金が800万円をこえるので、特例は使えません（ふつうの上限で計算）。</span>';
+ h+='<br>消費税10%：'+Y(n)+'×10%＝'+Y(t)+'　→　税込 '+Y(g);
+ $('x1').innerHTML=h;ev()}
+function two(){var y=parseFloat(z2h($('y').value)),res=$('yk').value==='h',lg=$('ch').checked;
+ if(!(y>0&&y<1e9)){['o2a','o2b','o2c','o2d'].forEach(function(k){$(k).textContent='-'});$('x2').textContent='';return}
+ var m1=Math.floor(y*1.1+1e-6),half=Math.floor(y*0.55+1e-6),m2=Math.floor(y*2.2+1e-6),h;
+ if(!lg){$('o2a').textContent=Y(m1);
+  if(res){$('o2b').textContent=Y(half);$('o2c').textContent=Y(half);$('o2d').textContent=Y(m1)+'（貸主は0円）';
+   h='合計：'+Y(y)+'×1.1＝'+Y(m1)+'<br>住まいの部屋は、借主の承諾がなければ借主・貸主それぞれ'+Y(y)+'×0.55＝'+Y(half)+'まで。借主が承諾すれば借主から1.1か月分まで受け取れますが、そのとき貸主からは受け取れません（合計は1.1か月分のまま）。'}
+  else{$('o2b').textContent='合計の範囲で';$('o2c').textContent='合計の範囲で';$('o2d').textContent='-';
+   h='合計：'+Y(y)+'×1.1＝'+Y(m1)+'<br>事務所・店舗などは、借主・貸主の分け方の決まりはなく、2人から受け取る合計が'+Y(m1)+'までです。'}}
+ else{$('o2a').textContent=Y(m2);var bb=res?half:m1;$('o2b').textContent=Y(bb)+'まで';$('o2c').textContent=Y(m2-bb)+'まで';$('o2d').textContent=Y(m1)+'まで';
+  h='長期の空き家等の特例：貸主と借主の合計で'+Y(y)+'×2.2＝'+Y(m2)+'まで。<br>借主から受け取るのはふつうの上限（'+(res?'住まいは承諾がなければ0.55か月分＝'+Y(half)+'、承諾があれば1.1か月分＝'+Y(m1):'1.1か月分＝'+Y(m1))+'）の範囲だけで、多くなる分は貸主からです。<br>例：借主から'+Y(bb)+'なら、貸主からは'+Y(m2-bb)+'まで。'}
+ $('x2').innerHTML=h;ev()}
+var tr='<tr><th>代金</th><th>上限（税込）</th><th>特例</th><th>両手</th></tr>';
+[100,200,300,400,500,600,700,800,1000,1500,2000,2500,3000,3500,4000,5000,6000,7000,8000,10000].forEach(function(m){var p=m*10000,n=base(p).t,g=Math.floor(n*1.1+1e-6),s=p<=8000000?Y(330000):'－';tr+='<tr><td>'+m.toLocaleString('ja-JP')+'万円</td><td>'+Y(g)+'</td><td>'+s+'</td><td>'+Y(g*2)+'</td></tr>'});
+$('tb').innerHTML=tr;
+var K=['p','ak','y','yk','ch'];
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v===null||v.length>20)return;if($(k).type==='checkbox')$(k).checked=v==='1';else $(k).value=v})}catch(e){}
+function all(){one();two()}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,$(k).type==='checkbox'?($(k).checked?'1':'0'):z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s).then(function(){$('cp').textContent='コピーしました'},function(){prompt('URL',s)})}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
