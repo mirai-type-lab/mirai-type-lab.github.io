@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>減価償却の計算（定額法）｜パソコン・車・建物の毎年の償却費・中古の耐用年数・10万円/20万円の判定</title>
+<meta name="description" content="取得価額・耐用年数・使い始めた月から、定額法の毎年の減価償却費と未償却残高を表で計算（月割・最後は1円残す・事業で使う割合つき）。中古資産の耐用年数（簡便法）、10万円未満・20万円未満（一括償却資産）の判定も。個人事業主・フリーランスの確定申告の下書きに。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shokyaku/">
+<meta property="og:title" content="減価償却の計算（定額法・中古の耐用年数）">
+<meta property="og:description" content="定額法の毎年の償却費を表で。月割・1円残す・事業割合つき。中古の耐用年数と10万円・20万円の判定も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shokyaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"減価償却の計算（定額法）","url":"https://mirai-type-lab.github.io/shokyaku/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"定額法の減価償却費の計算式は？","acceptedAnswer":{"@type":"Answer","text":"取得価額×定額法の償却率×その年に業務に使った月数÷12です。1か月未満の端数は1か月と数えます。"}},{"@type":"Question","name":"最後の年はいくら償却する？","acceptedAnswer":{"@type":"Answer","text":"未償却残高が1円になるまで償却します。最後の年は残高から1円を引いた金額が上限です。"}},{"@type":"Question","name":"中古資産の耐用年数は？","acceptedAnswer":{"@type":"Answer","text":"簡便法では、法定耐用年数を全部過ぎていれば法定耐用年数×20％、一部なら（法定耐用年数−経過年数）＋経過年数×20％。1年未満は切り捨て、2年未満なら2年です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;font-variant-numeric:tabular-nums}.tb th,.tb td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:right;white-space:nowrap}.tb th{color:#666;font-weight:400}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>減価償却の計算（定額法）</h1>
+<p class="sub">毎年の償却費・中古の耐用年数・10万円／20万円の判定を、途中式つきで</p>
+<p class="note">入っている数は例です。平成19年4月1日以後に取得した資産を、定額法で償却する場合の計算です。数は全角でも入れられます。</p>
+<h2>1. 定額法の毎年の償却費</h2>
+<div class="card">
+<div class="g">
+<span>取得価額（円）<small>買った値段＋運送料・据付費など</small></span><input id="a1" inputmode="decimal" value="300000">
+<span>よくある耐用年数</span><select id="ap"><option value="">（自分で入れる）</option><option value="4">パソコン（サーバー用を除く）4年</option><option value="6">自動車（新車・普通）6年</option><option value="4">軽自動車（0.66L以下）新車 4年</option><option value="3">二輪・三輪の自動車 3年</option><option value="2">自転車 2年</option><option value="22">木造の住宅・店舗 22年</option><option value="24">木造の事務所 24年</option><option value="47">鉄筋コンクリート造の住宅 47年</option><option value="50">鉄筋コンクリート造の事務所 50年</option></select>
+<span>耐用年数（年）<small>中古なら下の2.で出した年数</small></span><input id="a2" inputmode="numeric" value="4">
+<span>使い始めた年</span><input id="a3" inputmode="numeric" value="2026">
+<span>使い始めた月<small>途中の日からでもその月を1か月と数えます</small></span><select id="a4"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option selected>10</option><option>11</option><option>12</option></select>
+<span>事業で使う割合（％）<small>家と仕事で使うなら仕事の分</small></span><input id="a5" inputmode="decimal" value="100">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+<div class="tw"><table class="tb" id="t1"></table></div>
+</div>
+<h2>2. 中古資産の耐用年数（簡便法）</h2>
+<div class="card">
+<div class="g">
+<span>新品のときの法定耐用年数（年）</span><input id="b1" inputmode="numeric" value="6">
+<span>経過した年数（年）<small>前の持ち主が使った期間</small></span><input id="b2" inputmode="numeric" value="3">
+<span>＋か月</span><input id="b3" inputmode="numeric" value="0">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+<button class="c" id="bu" type="button">この年数を1.に入れる</button>
+</div>
+<h2>3. 10万円未満・20万円未満の判定</h2>
+<div class="card">
+<div class="g">
+<span>取得価額（円）<small>1つ（1組）あたりの金額</small></span><input id="c1" inputmode="decimal" value="150000">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>定額法の計算式は？</dt><dd>取得価額×定額法の償却率×その年に業務に使った月数÷12 です。1か月未満の端数は1か月と数えます。例：100万円・耐用年数10年（償却率0.100）を1年じゅう使えば、毎年10万円です。</dd>
+<dt>最後の年はどうなる？</dt><dd>未償却残高が1円になるまで償却します。最後の年は「残高−1円」が上限なので、上の例では10年目が99,999円になり、1円が帳簿に残ります。</dd>
+<dt>償却率はどう決まる？</dt><dd>耐用年数ごとに表で決まっています。定額法の率はおよそ1÷耐用年数で、小数第3位までに切り上げた数です（例：3年0.334、9年0.112、22年0.046、47年0.022）。このページはこの決まりで率を出しています。</dd>
+<dt>個人は定額法？定率法？</dt><dd>届け出をしていなければ定額法です。建物（平成19年4月1日以後の取得）などは定額法に限られます。定率法を届け出た資産は、このページでは計算できません。</dd>
+<dt>家と仕事の両方で使うときは？</dt><dd>その年の償却費のうち、仕事で使った割合の分を必要経費にします。残高は割合をかける前の償却費で減っていきます。</dd>
+<dt>中古の耐用年数の決まりは？</dt><dd>法定耐用年数を全部過ぎていれば法定耐用年数×20％、一部なら（法定耐用年数−経過年数）＋経過年数×20％。1年未満の端数は切り捨て、2年に満たなければ2年です。使えるようにするための修理などの費用が取得価額の50％を超えるときは使えません。</dd>
+</dl>
+<p class="note">確定申告の下書き・確かめ用の計算です。耐用年数は資産の種類・構造・用途で細かく決まっています。青色申告の中小事業者向けの少額減価償却資産の特例など、金額や期限が改正で変わる決まりは、必ず国税庁や税務署・税理士で確かめてください。</p>
+<p class="note">出どころ：国税庁 <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2106.htm">No.2106 定額法と定率法による減価償却</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5404.htm">No.5404 中古資産の耐用年数</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/kojin_jigyo/kichou10.pdf">記帳の手引き（償却率表・耐用年数表）</a></p>
+<p class="links"><a href="https://mirai-type-lab.github.io/gensen/?utm_source=shokyaku&amp;utm_medium=site&amp;utm_campaign=gensen">源泉徴収税額</a><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=shokyaku&amp;utm_medium=site&amp;utm_campaign=zeikomi">消費税（税込⇔税抜）</a><a href="https://mirai-type-lab.github.io/inshi/?utm_source=shokyaku&amp;utm_medium=site&amp;utm_campaign=inshi">印紙税</a><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=shokyaku&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="https://mirai-type-lab.github.io/tetsuzuki/?utm_source=shokyaku&amp;utm_medium=site&amp;utm_campaign=tetsuzuki">確定申告などの期限</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shokyaku_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,円]/g,'');if(s==='')return NaN;return Number(s)}
+function y(x){return Math.round(x).toLocaleString('ja-JP')}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function rate(n){return Math.ceil(1000/n-1e-9)/1000}
+function c1(){var P=num($('a1').value),n=num($('a2').value),Y=num($('a3').value),M=+$('a4').value,r5=num($('a5').value);
+ $('t1').innerHTML='';
+ if(!(P>=2)||!(n>=2&&n<=100&&n%1===0)||!(Y>=1990&&Y<=2200&&Y%1===0)||!(r5>0&&r5<=100)){err('o1','s1','取得価額は2円以上、耐用年数は2〜100の整数、年は西暦、事業の割合は0より大きく100以下で入れてください。');return}
+ var R=rate(n),A=Math.floor(P*R),B=P,rows=[],yr=Y,mo=13-M,tot=0;
+ while(B>1&&rows.length<200){var d=Math.floor(P*R*mo/12+1e-6);if(d>B-1)d=B-1;B-=d;var k=Math.floor(d*r5/100);rows.push([yr,mo,d,k,B]);tot+=k;yr++;mo=12}
+ box('o1',[['定額法の償却率',R.toFixed(3)],['1年分（12か月）',y(A)+' 円'],[Y+'年の償却費（'+(13-M)+'か月）',y(rows[0][2])+' 円'],[Y+'年の必要経費',y(rows[0][3])+' 円'],['償却が終わる年',rows[rows.length-1][0]+'年（残り1円）',1]]);
+ $('s1').innerHTML='償却率：1÷'+n+'＝'+(1/n).toFixed(5)+' → 小数第3位までに切り上げて '+R.toFixed(3)+
+ '<br>1年分＝'+y(P)+'×'+R.toFixed(3)+'＝'+y(A)+'円'+
+ '<br>'+Y+'年は'+M+'月〜12月の'+(13-M)+'か月：'+y(P)+'×'+R.toFixed(3)+'×'+(13-M)+'÷12＝'+y(rows[0][2])+'円'+(r5<100?'<br>必要経費＝償却費×'+r5+'％（残高は割合をかける前の償却費で減らします）':'')+
+ '<br>最後の年は「残高−1円」まで。円未満は切り捨てて表示しています。';
+ $('t1').innerHTML='<tr><th>年</th><th>月数</th><th>償却費</th><th>必要経費</th><th>年末の残高</th></tr>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+y(r[2])+'</td><td>'+y(r[3])+'</td><td>'+y(r[4])+'</td></tr>'}).join('')+'<tr><th>合計</th><th></th><th>'+y(P-1)+'</th><th>'+y(tot)+'</th><th></th></tr>'}
+var used=NaN;
+function c2(){var L=num($('b1').value),Ey=num($('b2').value),Em=num($('b3').value||'0');used=NaN;
+ if(!(L>=1&&L%1===0)||!(Ey>=0&&Ey%1===0)||!(Em>=0&&Em<12&&Em%1===0)){err('o2','s2','法定耐用年数は1以上の整数、経過年数は0以上の整数、月は0〜11で入れてください。');return}
+ var Lm=L*12,Xm=Ey*12+Em,S=[],v;
+ if(Xm>=Lm){v=Lm*0.2;S.push('法定耐用年数を全部過ぎているので：'+L+'年×20％＝'+(v/12).toFixed(2)+'年')}
+ else{v=(Lm-Xm)+Xm*0.2;S.push('一部過ぎているので：（'+L+'年−'+Ey+'年'+(Em?Em+'か月':'')+'）＋'+Ey+'年'+(Em?Em+'か月':'')+'×20％');S.push('＝'+((Lm-Xm)/12).toFixed(2)+'年＋'+(Xm*0.2/12).toFixed(2)+'年＝'+(v/12).toFixed(2)+'年')}
+ var Yr=Math.floor(v/12+1e-9);S.push('1年未満を切り捨てて '+Yr+'年');if(Yr<2){Yr=2;S.push('2年に満たないので 2年')}
+ used=Yr;box('o2',[['中古の耐用年数',Yr+' 年'],['定額法の償却率',rate(Yr).toFixed(3)]]);$('s2').innerHTML=S.join('<br>')}
+function c3(){var P=num($('c1').value);
+ if(!(P>0)){err('o3','s3','取得価額を0より大きい数で入れてください。');return}
+ if(P<100000){box('o3',[['判定','10万円未満',1],['扱い','使った年に全額を必要経費',1]]);$('s3').innerHTML='10万円未満（または使える期間が1年未満）の資産は、減価償却せず、使い始めた年の必要経費にします。（貸付けを主な事業としない場合）'}
+ else if(P<200000){var t=Math.floor(P/3);box('o3',[['判定','10万円以上20万円未満',1],['一括償却なら毎年',y(t)+' 円（3年）'],['通常の償却も','選べます']]);$('s3').innerHTML='一括償却資産：取得価額の合計の3分の1ずつを、使った年から3年間必要経費にします（月割なし）。<br>'+y(P)+'÷3＝'+(P/3).toFixed(2)+'円'}
+ else{box('o3',[['判定','20万円以上',1],['扱い','耐用年数で減価償却（1.で計算）',1]]);$('s3').innerHTML='20万円以上は、原則として耐用年数にわたって減価償却します。青色申告の中小事業者には少額減価償却資産の特例がありますが、金額の上限や期限は改正で変わるため、国税庁で確かめてください。'}}
+var IDS=['a1','a2','a3','a4','a5','b1','b2','b3','c1'];
+function all(){c1();c2();c3()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',all)});
+$('ap').addEventListener('change',function(){if(this.value){$('a2').value=this.value;ev();all()}});
+$('bu').addEventListener('click',function(){if(used>=2){$('a2').value=used;$('ap').value='';ev();all();$('a2').scrollIntoView({block:'center'})}});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
