@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>損益分岐点の計算｜固定費・変動費から赤字にならない売上と販売数、安全余裕率</title>
+<meta name="description" content="売上高・変動費・固定費（または売値・1個の変動費・販売数）から、損益分岐点売上高・販売数・限界利益率・安全余裕率・営業利益を計算。目標利益に必要な売上、値下げ・値上げしたとき同じ利益に必要な数、売上ごとの利益の表つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bunkiten/">
+<meta property="og:title" content="損益分岐点の計算">
+<meta property="og:description" content="固定費・変動費から赤字にならない売上と販売数、安全余裕率、目標利益に必要な売上を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bunkiten/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"損益分岐点の計算","url":"https://mirai-type-lab.github.io/bunkiten/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"損益分岐点売上高の計算式は？","acceptedAnswer":{"@type":"Answer","text":"固定費÷限界利益率です。限界利益率は（売上高−変動費）÷売上高、1個あたりなら（売値−1個の変動費）÷売値です。"}},{"@type":"Question","name":"安全余裕率とは？","acceptedAnswer":{"@type":"Answer","text":"（今の売上高−損益分岐点売上高）÷今の売上高です。売上があと何％減ると赤字になるかの目安です。"}},{"@type":"Question","name":"値下げするとどれだけ多く売る必要がある？","acceptedAnswer":{"@type":"Answer","text":"同じ利益を残すのに必要な数は（固定費＋利益）÷（値下げ後の売値−1個の変動費）です。1個あたりのもうけが減るので、値下げ率より大きく数を増やす必要があります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>損益分岐点の計算</h1>
+<p class="sub">固定費と変動費から「赤字にならない売上・販売数」を計算（送信しません）</p>
+
+<h2>1. 売上・費用を入れる</h2>
+<div class="card">
+<div class="g">
+<span>入れ方</span><select id="md"><option value="a">売上高・変動費の合計で</option><option value="u">売値・1個の変動費・販売数で</option></select>
+<span id="la">売上高（円）</span><input id="a" value="10000000" inputmode="decimal">
+<span id="lb">変動費の合計（円）<small>仕入れ・材料・外注・送料など売上とともに増える費用</small></span><input id="b" value="6000000" inputmode="decimal">
+<span id="lc" style="display:none">販売数（個）</span><input id="c" value="10000" inputmode="decimal" style="display:none">
+<span>固定費（円）<small>家賃・人件費・リース・減価償却など売上に関係なくかかる費用</small></span><input id="f" value="3000000" inputmode="decimal">
+</div>
+<div class="big"><small>損益分岐点売上高</small><b id="o1">-</b></div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 目標の利益に必要な売上</h2>
+<div class="card">
+<div class="g"><span>ほしい利益（営業利益・円）</span><input id="t" value="2000000" inputmode="decimal"></div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 値下げ・値上げしたら</h2>
+<div class="card">
+<div class="g"><span>売値を変える（％）<small>値下げは −10、値上げは 10</small></span><input id="d" value="-10" inputmode="decimal"></div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 売上ごとの利益（変動費率・固定費は同じ）</h2>
+<div class="card"><div class="tw" id="t4"></div>
+<p class="steps">今の売上を100％として、売上が増えたり減ったりしたときの営業利益の目安。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>損益分岐点売上高の計算式は？</dt><dd>固定費 ÷ 限界利益率 です。限界利益率は（売上高 − 変動費）÷ 売上高。1個あたりで考えると（売値 − 1個の変動費）÷ 売値 です。損益分岐点の販売数は 固定費 ÷（売値 − 1個の変動費）で、1個未満は切り上げます。</dd>
+<dt>変動費と固定費はどう分ける？</dt><dd>売上や販売数に合わせて増えるのが変動費（仕入れ・材料・外注費・販売手数料・送料など）、売上がゼロでもかかるのが固定費（家賃・人件費・水道光熱の基本料・リース・減価償却など）です。両方の性質がある費用は、だいたいの割合で分けて入れると目安になります（按分計算のページも使えます）。</dd>
+<dt>安全余裕率とは？</dt><dd>（今の売上高 − 損益分岐点売上高）÷ 今の売上高 です。売上があと何％減ると赤字になるかの目安で、損益分岐点比率（損益分岐点売上高 ÷ 今の売上高）と足すと100％になります。</dd>
+<dt>値下げするとどれだけ多く売る必要がある？</dt><dd>同じ利益を残すのに必要な数は（固定費 ＋ 利益）÷（値下げ後の売値 − 1個の変動費）です。1個あたりのもうけ（限界利益）が大きく減るため、10％の値下げでも数を30％以上増やす必要があることがよくあります。</dd>
+<dt>税込・税抜どちらで入れる？</dt><dd>売上と変動費を同じ方法（どちらも税抜、またはどちらも税込）でそろえて入れてください。会計では税抜でそろえるのが一般的です。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/genka/?utm_source=bunkiten&amp;utm_medium=site&amp;utm_campaign=genka">原価率・利益率</a><a href="https://mirai-type-lab.github.io/soneki/?utm_source=bunkiten&amp;utm_medium=site&amp;utm_campaign=soneki">損益算</a><a href="https://mirai-type-lab.github.io/anbun/?utm_source=bunkiten&amp;utm_medium=site&amp;utm_campaign=anbun">按分計算</a><a href="https://mirai-type-lab.github.io/shokyaku/?utm_source=bunkiten&amp;utm_medium=site&amp;utm_campaign=shokyaku">減価償却</a><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=bunkiten&amp;utm_medium=site&amp;utm_campaign=zeikomi">税込・税抜</a><a href="https://mirai-type-lab.github.io/waribiki/?utm_source=bunkiten&amp;utm_medium=site&amp;utm_campaign=waribiki">割引計算</a><a href="https://mirai-type-lab.github.io/?utm_source=bunkiten&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','bunkiten_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,円％%個]/g,'');if(s==='')return NaN;return Number(s)}
+function y(x){var s=x<0?'−':'';return s+Math.round(Math.abs(x)).toLocaleString('ja-JP')+'円'}
+function pc(x){return (Math.round(x*1000)/10).toLocaleString('ja-JP')+'％'}
+function n0(x){return Math.round(x).toLocaleString('ja-JP')}
+function box(id,a){$(id).innerHTML=a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')}
+function calc(){
+ var md=$('md').value,u=md==='u';
+ $('la').textContent=u?'売値（1個・円）':'売上高（円）';
+ $('lb').innerHTML=u?'1個の変動費（円）<small>仕入れ・材料・送料・手数料など1個売るごとにかかる費用</small>':'変動費の合計（円）<small>仕入れ・材料・外注・送料など売上とともに増える費用</small>';
+ $('lc').style.display=$('c').style.display=u?'':'none';
+ var a=num($('a').value),b=num($('b').value),c=u?num($('c').value):NaN,F=num($('f').value),T=num($('t').value),d=num($('d').value);
+ var S,V,m,mu;
+ if(u){S=a*c;V=b*c;mu=a-b}else{S=a;V=b}
+ if(!(S>0)||!(V>=0)||!(F>=0)||(u&&!(c>0))){$('o1').textContent='数字を入れてください';['r1','r2','r3','s1','s2','s3','t4'].forEach(function(k){$(k).innerHTML=''});return}
+ m=(S-V)/S;
+ if(!(m>0)){$('o1').textContent='変動費が売上以上なので、いくら売っても固定費をまかなえません';['r1','r2','r3','s1','s2','s3','t4'].forEach(function(k){$(k).innerHTML=''});return}
+ var bep=F/m,P=S*m-F,sf=(S-bep)/S;
+ $('o1').textContent=y(bep);
+ var r=[['限界利益率',pc(m)],['変動費率',pc(1-m)],['今の営業利益',y(P)],['安全余裕率',pc(sf)],['損益分岐点比率',pc(bep/S)],['限界利益',y(S-V)]];
+ var st=(u?'売上高 '+n0(a)+'×'+n0(c)+'＝'+y(S)+'、変動費 '+n0(b)+'×'+n0(c)+'＝'+y(V)+'。':'')+'限界利益率＝('+y(S)+'−'+y(V)+')÷'+y(S)+'＝'+pc(m)+'。損益分岐点売上高＝固定費 '+y(F)+'÷'+pc(m)+'＝'+y(bep)+'。';
+ var bq;
+ if(u){bq=Math.ceil(F/mu-1e-9);r.splice(1,0,['損益分岐点の販売数',bq.toLocaleString('ja-JP')+'個']);st+='損益分岐点の販売数＝'+y(F)+'÷(売値 '+n0(a)+'−変動費 '+n0(b)+')＝'+(Math.round(F/mu*100)/100).toLocaleString('ja-JP')+' → '+bq.toLocaleString('ja-JP')+'個（切り上げ）。'}
+ st+='安全余裕率＝('+y(S)+'−'+y(bep)+')÷'+y(S)+'＝'+pc(sf)+(sf<0?'（いまは赤字）':'')+'。';
+ box('r1',r);$('s1').textContent=st;
+ // 2
+ if(T>=0||T<0){var need=(F+T)/m,r2=[['必要な売上高',y(need)],['今の売上との差',(need>=S?'＋':'')+y(need-S)]];
+  var s2='必要な売上高＝(固定費 '+y(F)+'＋利益 '+y(T)+')÷'+pc(m)+'＝'+y(need)+'。';
+  if(u){var nq=Math.ceil((F+T)/mu-1e-9);r2.push(['必要な販売数',nq.toLocaleString('ja-JP')+'個']);r2.push(['今の販売数との差',(nq>=c?'＋':'')+(nq-c).toLocaleString('ja-JP')+'個']);s2+='必要な販売数＝('+y(F)+'＋'+y(T)+')÷'+n0(mu)+'＝'+nq.toLocaleString('ja-JP')+'個（切り上げ）。'}
+  box('r2',r2);$('s2').textContent=s2}else{$('r2').innerHTML='';$('s2').textContent=''}
+ // 3
+ if(isNaN(d)||d<=-100){$('r3').innerHTML='';$('s3').textContent='−100より大きい％を入れてください。'}else{
+  var k=1+d/100,mu1,mu0;
+  if(u){mu0=a-b;mu1=a*k-b}else{mu0=S-V;mu1=S*k-V} // 売上全体を同じ数だけ売ったと考える
+  if(!(mu1>0)){$('r3').innerHTML='';$('s3').textContent='変えた後の売値が変動費以下になり、売るほど赤字です。'}else{
+   var ratio=(F+P)/mu1/((F+P)/mu0);
+   var nm=mu1/(S*k)*(u?c:1);
+   var nb=F/(mu1/(u?a*k:S*k));
+   var r3=[['変えた後の限界利益率',pc(mu1/(u?a*k:S*k))],['同じ利益に必要な数量',(ratio>=1?'＋':'')+pc(ratio-1)],['新しい損益分岐点売上高',y(nb)],['数を変えないと利益は',y(P+(mu1-mu0)*(u?c:1))]];
+   var s3='1個（同じ数量）あたりのもうけが '+(u?n0(mu0)+'円→'+n0(mu1)+'円':pc(mu0/S)+'→'+pc(mu1/S)+'（もとの売上に対する割合）')+'。同じ利益 '+y(P)+' に必要な数量は もとの '+(Math.round(mu0/mu1*1000)/1000)+'倍。';
+   if(u){var q1=Math.ceil((F+P)/mu1-1e-9);r3.push(['同じ利益に必要な販売数',q1.toLocaleString('ja-JP')+'個']);var q2=Math.ceil(F/mu1-1e-9);r3.push(['新しい損益分岐点の販売数',q2.toLocaleString('ja-JP')+'個']);s3+='必要な販売数＝('+y(F)+'＋'+y(P)+')÷'+n0(mu1)+'＝'+q1.toLocaleString('ja-JP')+'個（切り上げ）。'}
+   box('r3',r3);$('s3').textContent=s3}}
+ // 4
+ var h='<table><tr><th>売上（今を100％）</th><th>売上高</th><th>営業利益</th></tr>';
+ [50,70,80,90,100,110,120,150].forEach(function(p){var s=S*p/100,pr=s*m-F;h+='<tr><td>'+p+'％</td><td>'+y(s)+'</td><td'+(pr>=0?' class="best"':'')+'>'+y(pr)+'</td></tr>'});
+ h+='<tr><td>損益分岐点（'+pc(bep/S)+'）</td><td>'+y(bep)+'</td><td>0円</td></tr>';
+ $('t4').innerHTML=h+'</table>';
+ ev();
+ try{var q=new URLSearchParams();['a','b','c','f','t','d'].forEach(function(k){q.set(k,$(k).value)});q.set('md',md);history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);
+ ['a','b','c','f','t','d'].forEach(function(k){if(q.has(k))$(k).value=q.get(k)});
+ if(q.get('md')==='u')$('md').value='u';}catch(e){}
+$('md').addEventListener('change',function(){if($('md').value==='u'){if($('a').value==='10000000'){$('a').value='1000';$('b').value='600'}}else if($('a').value==='1000'){$('a').value='10000000';$('b').value='6000000'}});
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
