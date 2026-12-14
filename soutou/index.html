@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相当算・還元算・はね返りの計算｜全体の量・もとの数を途中式つきで</title>
+<meta name="description" content="相当算（全体の2/5を使い、残りの1/3より20多く使ったら…の全体）、還元算（□に足して掛けて引いた答えからもとの数を逆算）、ボールのはね返り（もとの高さ・n回目の高さ・動いたきょり）を分数のまま途中式つきで。中学受験の文章題の答え合わせに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/soutou/">
+<meta property="og:title" content="相当算・還元算・はね返りの計算（途中式つき）">
+<meta property="og:description" content="全体の量・もとの数・もとの高さを、うしろから戻して途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/soutou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"相当算・還元算・はね返りの計算","url":"https://mirai-type-lab.github.io/soutou/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"相当算とは？","acceptedAnswer":{"@type":"Answer","text":"ある量が全体のどれだけ（分数・割合）にあたるかから、全体の量を求める問題です。「全体の2/5が60ページ」なら、全体＝60÷2/5＝150ページです。"}},{"@type":"Question","name":"「残りの1/3より20多く読んだ」ときの戻し方は？","acceptedAnswer":{"@type":"Answer","text":"読んだあとの残りは「残りの2/3より20少ない」ので、その日の初めの量＝（読んだあとの残り＋20）÷2/3 です。少なく読んだときは20を引きます。"}},{"@type":"Question","name":"還元算のやり方は？","acceptedAnswer":{"@type":"Answer","text":"答えからうしろ向きに、足したなら引く、引いたなら足す、掛けたなら割る、割ったなら掛ける、と逆の計算をしてもとの数に戻します。"}},{"@type":"Question","name":"はね返りの問題のもとの高さは？","acceptedAnswer":{"@type":"Answer","text":"毎回 落ちた高さのrだけはね上がるなら、n回目の高さ＝もとの高さ×rのn乗です。もとの高さ＝n回目の高さ÷rのn乗で戻せます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.row{display:flex;gap:4px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.big{text-align:center;margin:6px 0}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
+.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>相当算・還元算・はね返りの計算</h1>
+<p class="sub">全体の量・もとの数・もとの高さを、うしろから戻して途中式つきで（中学受験の文章題）</p>
+
+<h2>1. 相当算（全体の○分の○が□）</h2>
+<div class="card">
+<div class="g"><span>全体の割合<small>2/5・0.4・40% のどれでも</small></span><input id="sf" value="2/5"></div>
+<div class="g" style="margin-top:8px"><span>それにあたる量</span><input id="sx" value="60" inputmode="decimal"></div>
+<div class="big"><small>全体</small><b id="so">-</b></div>
+<div class="steps" id="sxp"></div>
+</div>
+
+<h2>2. 相当算（何日かに分けて使う・読む）</h2>
+<div class="card">
+<p class="note" style="margin:0 0 6px">1日目は「全体の」、2日目からは「その日の残りの」割合です。多くなら＋、少なくなら −（例 −10）。使わない日は割合を空に。</p>
+<div class="g"><span>1日目：全体の<small>割合 と より○多く(＋)/少なく(−)</small></span><div class="row"><input id="f1" value="2/5"><input id="p1" value="20" inputmode="numeric"></div></div>
+<div class="g" style="margin-top:8px"><span>2日目：残りの</span><div class="row"><input id="f2" value="1/4"><input id="p2" value="-10" inputmode="numeric"></div></div>
+<div class="g" style="margin-top:8px"><span>3日目：残りの</span><div class="row"><input id="f3" value=""><input id="p3" value="" inputmode="numeric"></div></div>
+<div class="g" style="margin-top:8px"><span>最後に残った量</span><input id="r" value="130" inputmode="decimal"></div>
+<div class="big"><small>全体（はじめの量）</small><b id="o2">-</b></div>
+<div class="steps" id="x2"></div>
+</div>
+
+<h2>3. 還元算（逆算でもとの数）</h2>
+<div class="card">
+<p class="note" style="margin:0 0 6px">「ある数に ○を足して、×○して、−○したら□になった」の順に入れます。使わない行は数を空に。</p>
+<div id="ops"></div>
+<div class="g" style="margin-top:8px"><span>さいごの答え</span><input id="e" value="52" inputmode="decimal"></div>
+<div class="big"><small>もとの数</small><b id="o3">-</b></div>
+<div class="steps" id="x3"></div>
+</div>
+
+<h2>4. ボールのはね返り</h2>
+<div class="card">
+<div class="g"><span>はね返る割合<small>落ちた高さの 3/5・0.6・60%</small></span><input id="br" value="3/5"></div>
+<div class="g" style="margin-top:8px"><span>何回目のはね返り</span><input id="bn" value="3" inputmode="numeric"></div>
+<div class="g" style="margin-top:8px"><span>わかっている高さ</span><select id="bk"><option value="n">n回目にはね上がった高さ</option><option value="h">もとの高さ（落とした高さ）</option></select></div>
+<div class="g" style="margin-top:8px"><span>その高さ（cm）</span><input id="bh" value="54" inputmode="decimal"></div>
+<div class="res"><div>もとの高さ<b id="bH">-</b></div><div>n回目の高さ<b id="bN">-</b></div></div>
+<div class="steps" id="x4"></div>
+<button class="c" id="cp">この条件のURLをコピー</button>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>相当算とは？</dt><dd>ある量が全体のどれだけ（分数・割合）にあたるかから、全体の量を求める問題です。「全体の2/5が60ページ」なら、全体＝60÷2/5＝150ページです。</dd><dt>「残りの1/3より20多く読んだ」ときの戻し方は？</dt><dd>読んだあとの残りは「残りの2/3より20少ない」ので、その日の初めの量＝（読んだあとの残り＋20）÷2/3 です。少なく読んだときは20を引きます。線分図をうしろから戻すのと同じです。</dd><dt>還元算のやり方は？</dt><dd>答えからうしろ向きに、足したなら引く、引いたなら足す、掛けたなら割る、割ったなら掛ける、と逆の計算をしてもとの数に戻します。</dd><dt>はね返りの問題のもとの高さは？</dt><dd>毎回 落ちた高さのrだけはね上がるなら、n回目の高さ＝もとの高さ×rのn乗です。もとの高さ＝n回目の高さ÷rのn乗で戻せます。</dd><dt>答えが分数になったら？</dt><dd>このページは分数のまま計算します。ページ数や人数の問題で整数にならないときは、割合や数の入れまちがいを確かめてください。</dd></dl>
+<p class="note">計算はこのページの中だけで行います。割合は分数のまま計算するので、小数の丸めによるずれは出ません。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=soutou&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=soutou&amp;utm_medium=site&amp;utm_campaign=wariai">割合の計算</a><a href="https://mirai-type-lab.github.io/tsurukame/?utm_source=soutou&amp;utm_medium=site&amp;utm_campaign=tsurukame">つるかめ算・和差算・年齢算</a><a href="https://mirai-type-lab.github.io/baisu/?utm_source=soutou&amp;utm_medium=site&amp;utm_campaign=baisu">分配算・倍数算・平均算</a><a href="https://mirai-type-lab.github.io/nichireki/?utm_source=soutou&amp;utm_medium=site&amp;utm_campaign=nichireki">日暦算・周期算・消去算</a><a href="https://mirai-type-lab.github.io/soneki/?utm_source=soutou&amp;utm_medium=site&amp;utm_campaign=soneki">損益算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function z2h(s){return String(s).replace(/[０-９．－，／％＋]/g,function(c){return c==='－'?'-':c==='，'?',':c==='／'?'/':c==='％'?'%':c==='＋'?'+':String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-')}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','soutou_calc')}catch(e){}}}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function F(n,d){if(d<0){n=-n;d=-d}var g=gcd(n,d);return [n/g,d/g]}
+function add(a,b){return F(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}
+function sub(a,b){return add(a,[-b[0],b[1]])}
+function mul(a,b){return F(a[0]*b[0],a[1]*b[1])}
+function div(a,b){return F(a[0]*b[1],a[1]*b[0])}
+function ok(a){return a&&isFinite(a[0])&&isFinite(a[1])&&a[1]!==0&&Math.abs(a[0])<1e15&&Math.abs(a[1])<1e15}
+function dec(s){var m=/^([+-]?)(\d*)(?:\.(\d+))?$/.exec(s);if(!m||(m[2]===''&&!m[3]))return null;var f=m[3]||'';var n=parseInt((m[2]||'0')+f,10);return F((m[1]==='-'?-1:1)*n,Math.pow(10,f.length))}
+function P(s){s=z2h(s).replace(/,/g,'').replace(/\s/g,'');if(s==='')return null;var pc=false;if(/%$/.test(s)){pc=true;s=s.slice(0,-1)}var r;
+ var m=/^([+-]?[\d.]+)\/([\d.]+)$/.exec(s);if(m){var a=dec(m[1]),b=dec(m[2]);r=a&&b&&b[0]!==0?div(a,b):null}else r=dec(s);
+ if(r&&pc)r=div(r,[100,1]);return r}
+function S(a){if(a[1]===1)return String(a[0]);var w=Math.trunc(a[0]/a[1]);var s=(a[0]<0?'−':'')+Math.abs(a[0])+'/'+a[1];if(w!==0)s+='（'+(a[0]<0?'−':'')+Math.abs(w)+'と'+Math.abs(a[0]-w*a[1])+'/'+a[1]+'）';var v=a[0]/a[1];return s+' ≒ '+(+v.toFixed(4))}
+function T(a){return a[1]===1?String(a[0]).replace('-','−'):(a[0]<0?'−':'')+Math.abs(a[0])+'/'+a[1]}
+var ONE=[1,1];
+function one(){var f=P($('sf').value),x=P($('sx').value);
+ if(!f||!x||f[0]===0){$('so').textContent='-';$('sxp').textContent='';return}
+ var w=div(x,f);$('so').textContent=T(w);
+ $('sxp').innerHTML='全体×'+T(f)+'＝'+T(x)+'<br>全体＝'+T(x)+'÷'+T(f)+'＝'+T(x)+'×'+T(div(ONE,f))+'＝'+S(w)+'<br>確かめ：'+T(w)+'×'+T(f)+'＝'+T(mul(w,f));ev()}
+function two(){var st=[];for(var i=1;i<=3;i++){var f=P($('f'+i).value),p=P($('p'+i).value)||[0,1];if(f)st.push({i:i,f:f,p:p})}
+ var R=P($('r').value);
+ if(!st.length||!R){$('o2').textContent='-';$('x2').textContent='';return}
+ for(var k=0;k<st.length;k++)if(!(st[k].f[0]<st[k].f[1])){$('o2').textContent='-';$('x2').innerHTML='<span class="warn">割合は1より小さくしてください（全部以上は使えません）。</span>';return}
+ var h='うしろから戻します（その日の初めの量を□とすると、使ったあとの残り＝□×(1−割合)−多く使った分）<br>',cur=R;
+ for(k=st.length-1;k>=0;k--){var s=st[k],q=sub(ONE,s.f),nx=div(add(cur,s.p),q);
+  h+=s.i+'日目の初め：（'+T(cur)+(s.p[0]>=0?'＋'+T(s.p):'−'+T([-s.p[0],s.p[1]]))+'）÷'+T(q)+'＝'+T(nx)+'<br>';cur=nx}
+ $('o2').textContent=T(cur);
+ var c=cur,t='確かめ：全体 '+T(c);
+ st.forEach(function(s){var u=add(mul(c,s.f),s.p);t+='<br>'+s.i+'日目：'+T(c)+'×'+T(s.f)+(s.p[0]>=0?'＋'+T(s.p):'−'+T([-s.p[0],s.p[1]]))+'＝'+T(u)+' 使って 残り '+T(sub(c,u));c=sub(c,u)});
+ h+='全体＝'+S(cur)+'<br>'+t;
+ if(cur[1]!==1)h+='<br><span class="warn">全体が整数になりません。ページ数などの問題なら、数を確かめてください。</span>';
+ var bad=false;c=cur;st.forEach(function(s){var u=add(mul(c,s.f),s.p);if(u[0]<0||sub(c,u)[0]<0)bad=true;c=sub(c,u)});
+ if(bad)h+='<br><span class="warn">途中で使う量か残りがマイナスになります。数を確かめてください。</span>';
+ $('x2').innerHTML=h;ev()}
+var OPN=[['+','足す'],['-','引く'],['*','掛ける'],['/','割る']],DEF=[['+','8'],['*','3'],['-','10'],['/','2'],['+','']];
+var oh='';for(var i=0;i<5;i++){oh+='<div class="g" style="margin-top:'+(i?8:0)+'px"><span>'+(i+1)+'番目の計算</span><div class="row"><select id="q'+i+'">'+OPN.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select><input id="v'+i+'" inputmode="decimal"></div></div>'}
+$('ops').innerHTML=oh;for(i=0;i<5;i++){$('q'+i).value=DEF[i][0];$('v'+i).value=DEF[i][1]}
+var SY={'+':'＋','-':'−','*':'×','/':'÷'},INV={'+':'-','-':'+','*':'/','/':'*'};
+function ap(o,a,b){return o==='+'?add(a,b):o==='-'?sub(a,b):o==='*'?mul(a,b):div(a,b)}
+function three(){var L=[];for(var i=0;i<5;i++){var v=P($('v'+i).value);if(v)L.push([$('q'+i).value,v])}
+ var E=P($('e').value);
+ if(!L.length||!E){$('o3').textContent='-';$('x3').textContent='';return}
+ if(L.some(function(x){return (x[0]==='*'||x[0]==='/')&&x[1][0]===0})){$('o3').textContent='-';$('x3').innerHTML='<span class="warn">0を掛ける・0で割る計算は戻せません。</span>';return}
+ var ex='□';L.forEach(function(x,j){ex=(j?'(':'')+ex+(j?')':'')+SY[x[0]]+T(x[1])});
+ var h='式：'+ex+'＝'+T(E)+'<br>うしろから逆の計算：',c=E;
+ for(var k=L.length-1;k>=0;k--){var o=INV[L[k][0]],n=ap(o,c,L[k][1]);h+='<br>'+T(c)+SY[o]+T(L[k][1])+'＝'+T(n);c=n}
+ $('o3').textContent=T(c);
+ var d=c,t='<br>確かめ：'+T(d);L.forEach(function(x){d=ap(x[0],d,x[1]);t+=SY[x[0]]+T(x[1])+'→'+T(d)});
+ $('x3').innerHTML=h+'<br>もとの数＝'+S(c)+t;ev()}
+function four(){var r=P($('br').value),n=parseInt(z2h($('bn').value),10),v=P($('bh').value),kd=$('bk').value;
+ if(!r||!v||!(n>=1&&n<=20)||!(r[0]>0&&r[0]<r[1])){$('bH').textContent='-';$('bN').textContent='-';$('x4').innerHTML=r&&!(r[0]>0&&r[0]<r[1])?'<span class="warn">はね返る割合は0より大きく1より小さくしてください。</span>':'';return}
+ var rn=ONE;for(var i=0;i<n;i++)rn=mul(rn,r);
+ var H,N,h;
+ if(kd==='h'){H=v;N=mul(v,rn);h=n+'回目の高さ＝'+T(H)+'×('+T(r)+')^'+n+'＝'+T(H)+'×'+T(rn)+'＝'+S(N)}
+ else{N=v;H=div(v,rn);h='もとの高さ＝'+T(N)+'÷('+T(r)+')^'+n+'＝'+T(N)+'÷'+T(rn)+'＝'+S(H)}
+ $('bH').textContent=T(H)+'cm';$('bN').textContent=T(N)+'cm';
+ var hs=[H],c=H;for(i=1;i<=n;i++){c=mul(c,r);hs.push(c)}
+ h+='<br>高さの移り変わり：'+hs.map(T).join(' → ');
+ var D=H,parts=[T(H)];for(i=1;i<n;i++){D=add(D,mul(hs[i],[2,1]));parts.push(T(hs[i])+'×2')}D=add(D,hs[n]);parts.push(T(hs[n]));
+ h+='<br>落としてから'+n+'回目にはね上がりきるまでに動いたきょり：'+parts.join('＋')+'＝'+S(D)+'cm';
+ var D2=sub(D,hs[n]);h+='<br>'+n+'回目に床につくまで（'+n+'回目のはね上がりの前）なら：'+S(D2)+'cm';
+ $('x4').innerHTML=h;ev()}
+var K=['sf','sx','f1','p1','f2','p2','f3','p3','r','e','br','bn','bk','bh'];for(i=0;i<5;i++){K.push('q'+i);K.push('v'+i)}
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){var v=u.get(k);if(v!==null&&v.length<40)$(k).value=v})}catch(e){}
+function all(){one();two();three();four()}
+K.forEach(function(k){$(k).addEventListener('input',all);$(k).addEventListener('change',all)});
+$('cp').onclick=function(){var u=new URLSearchParams();K.forEach(function(k){u.set(k,z2h($(k).value))});var s=location.origin+location.pathname+'?'+u.toString();
+ try{navigator.clipboard.writeText(s).then(function(){$('cp').textContent='コピーしました'},function(){prompt('URL',s)})}catch(e){prompt('URL',s)}};
+all();
+})();
+</script>
+</body>
+</html>
