@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不動産取得税の計算｜土地・新築・中古住宅の軽減つき（宅地1/2・1,200万円控除）</title>
+<meta name="description" content="固定資産税評価額から不動産取得税を計算。土地・住宅3％／住宅以外4％、宅地の評価額1/2、新築住宅1,200万円（認定長期優良住宅1,300万円）控除、中古住宅の築年数ごとの控除、住宅用土地の軽減（45,000円か1m²あたり価格×床面積×2）、免税点まで取得日から自動で判定。途中式つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shutokuzei/">
+<meta property="og:title" content="不動産取得税の計算">
+<meta property="og:description" content="家や土地を買った・建てたときの不動産取得税を、軽減を入れて計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shutokuzei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"不動産取得税の計算","url":"https://mirai-type-lab.github.io/shutokuzei/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"不動産取得税の計算式は？","acceptedAnswer":{"@type":"Answer","text":"固定資産税評価額（課税標準）×税率です。土地と住宅は令和9年3月31日までの取得なら3％、住宅以外の建物は4％です。宅地は令和9年3月31日までの取得なら評価額の2分の1が課税標準です。"}},{"@type":"Question","name":"新築住宅の控除はいくら？","acceptedAnswer":{"@type":"Answer","text":"床面積などの条件にあえば1戸につき1,200万円（認定長期優良住宅は1,300万円）を評価額から引けます。"}},{"@type":"Question","name":"住宅用の土地の軽減は？","acceptedAnswer":{"@type":"Answer","text":"45,000円と、土地1m²あたりの価格×住宅の床面積の2倍（200m²まで）×税率の、高いほうが税額から引かれます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>不動産取得税の計算</h1>
+<p class="sub">家や土地を買った・建てたときに1回だけかかる都道府県の税の目安（送信しません）</p>
+
+<h2>1. いつ・何を取得したか</h2>
+<div class="card">
+<div class="g">
+<span>取得した日<small>登記の日ではなく、引き渡し・契約・新築の日</small></span><input id="d" type="date">
+<span>建物の種類</span><select id="t"><option value="new">新築の住宅（建てた・新築を買った）</option><option value="old">中古の住宅</option><option value="biz">住宅以外の建物（店・事務所など）</option><option value="none">建物はない（土地だけ）</option></select>
+</div>
+</div>
+
+<h2>2. 土地</h2>
+<div class="card">
+<div class="g">
+<span>土地の固定資産税評価額（円）<small>評価証明書・課税明細の「価格」。土地を取得しないなら0</small></span><input id="lv" value="20000000" inputmode="numeric">
+<span>地目<small>評価が「宅地」か（宅地比準の土地を含む）</small></span><select id="lt"><option value="1">宅地</option><option value="0">宅地以外（農地・山林など）</option></select>
+<span>土地の面積（m²）</span><input id="la" value="120" inputmode="decimal">
+<span>住宅用の土地の軽減<small>土地の上に条件にあう住宅がある・決まった期間内に建てる</small></span><select id="lr"><option value="1">あてはまる</option><option value="0">あてはまらない</option></select>
+</div>
+</div>
+
+<h2>3. 建物</h2>
+<div class="card">
+<div class="g">
+<span>建物の評価額（円）<small>新築は都道府県が決める額。わからなければ見積もり（請負額の5〜7割がめやす）</small></span><input id="bv" value="15000000" inputmode="numeric">
+<span>住宅の床面積（m²）<small>1戸あたり。マンションは共用部分の持分を含む</small></span><input id="bf" value="100" inputmode="decimal">
+<span>認定長期優良住宅（新築）</span><select id="lg"><option value="0">ちがう</option><option value="1">認定を受けている</option></select>
+<span>中古：建物が新築された日<small>登記簿の「新築年月日」</small></span><input id="bd" type="date" value="2005-04-01">
+<span>中古：自分で住む</span><select id="sl"><option value="1">住む</option><option value="0">住まない（貸す・別荘など）</option></select>
+<span>中古：耐震<small>昭和57年1月1日より前の建物は、取得前2年以内の耐震基準の証明などが要る</small></span><select id="tq"><option value="1">昭和57年以降の建物か、証明がある</option><option value="0">証明がない</option></select>
+</div>
+</div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>不動産取得税（目安）</small><b id="o1">-</b></div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>4. 中古住宅の控除額（建てた時期ごと）</h2>
+<div class="card"><div class="tw"><table>
+<tr><th>建物が新築された時期</th><th>控除額</th></tr>
+<tr><td>昭和29年7月1日〜昭和38年12月31日</td><td>100万円</td></tr>
+<tr><td>昭和39年1月1日〜昭和47年12月31日</td><td>150万円</td></tr>
+<tr><td>昭和48年1月1日〜昭和50年12月31日</td><td>230万円</td></tr>
+<tr><td>昭和51年1月1日〜昭和56年6月30日</td><td>350万円</td></tr>
+<tr><td>昭和56年7月1日〜昭和60年6月30日</td><td>420万円</td></tr>
+<tr><td>昭和60年7月1日〜平成元年3月31日</td><td>450万円</td></tr>
+<tr><td>平成元年4月1日〜平成9年3月31日</td><td>1,000万円</td></tr>
+<tr><td>平成9年4月1日以降</td><td>1,200万円</td></tr>
+</table></div><p class="steps">京都府・群馬県の案内（2026年）より。控除は評価額が上限です。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>不動産取得税の計算式は？</dt><dd>課税標準（固定資産税評価額。1,000円未満切り捨て）×税率で、100円未満は切り捨てです。税率は土地と住宅が3％（令和9年3月31日までの取得）、住宅以外の建物が4％です。</dd>
+<dt>宅地の2分の1とは？</dt><dd>令和9年3月31日までに取得した宅地（宅地評価の土地）は、評価額の2分の1を課税標準にします。</dd>
+<dt>新築住宅の控除は？</dt><dd>床面積が40m²以上240m²以下（令和8年3月31日までの取得は50m²以上）なら、1戸につき1,200万円を評価額から引けます。認定長期優良住宅は1,300万円（令和13年3月31日までの新築）です。</dd>
+<dt>住宅用の土地の軽減は？</dt><dd>45,000円と「土地1m²あたりの価格（宅地は1/2後）×住宅の床面積の2倍（1戸200m²まで）×税率」の高いほうを税額から引きます。土地を買ってから決まった期間内に住宅を建てる、などの条件があります。</dd>
+<dt>免税点は？</dt><dd>令和8年4月1日からの取得は、土地16万円未満、新築などの家屋66万円未満（1戸）、売買などの家屋34万円未満（1戸）なら税がかかりません（それより前は10万・23万・12万円）。</dd>
+<dt>いつ払う？</dt><dd>取得してから数か月〜1年ほどで、都道府県から納税通知書が届きます。軽減は申告が必要なことがあります。</dd>
+</dl>
+<p class="steps">このページは目安です。日付で税率・特例・免税点・床面積の条件を自動で切りかえます。令和9年3月31日を過ぎた日を入れると、法律で決まっている本来の税率（4％）と、宅地1/2なしで計算します（延長された場合はこのページを直します）。都道府県によって独自の減免があること、相続での取得は非課税なことなどは入っていません。実際の税額は、都道府県の税事務所に確かめてください。<br>出どころ：<a href="https://www.pref.kyoto.jp/zeimu/11600015.html">京都府 不動産取得税</a>・<a href="https://www.pref.kyoto.jp/zeimu/11600014.html">京都府 軽減措置</a>・<a href="https://www.pref.gunma.jp/site/tax/5381.html">群馬県 不動産取得税</a>・<a href="https://www.tax.metro.tokyo.lg.jp/shitsumon/real_estate/f">東京都主税局 Q&amp;A</a></p>
+<p class="links"><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=shutokuzei&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="https://mirai-type-lab.github.io/joto/?utm_source=shutokuzei&amp;utm_medium=site&amp;utm_campaign=joto">売ったときの税金</a><a href="https://mirai-type-lab.github.io/chukai/?utm_source=shutokuzei&amp;utm_medium=site&amp;utm_campaign=chukai">仲介手数料</a><a href="https://mirai-type-lab.github.io/inshi/?utm_source=shutokuzei&amp;utm_medium=site&amp;utm_campaign=inshi">印紙税</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=shutokuzei&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済</a><a href="https://mirai-type-lab.github.io/kenpei/?utm_source=shutokuzei&amp;utm_medium=site&amp;utm_campaign=kenpei">建ぺい率・容積率</a><a href="https://mirai-type-lab.github.io/rimawari/?utm_source=shutokuzei&amp;utm_medium=site&amp;utm_campaign=rimawari">利回り</a><a href="https://mirai-type-lab.github.io/?utm_source=shutokuzei&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shutokuzei_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,円％%㎡m²]/g,'');if(s==='')return NaN;return Number(s)}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function box(id,a){$(id).innerHTML=a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')}
+function ds(d){return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?Number(m[1])*10000+Number(m[2])*100+Number(m[3]):NaN}
+function oldDed(b){
+ if(b>=19970401)return 12e6;if(b>=19890401)return 10e6;if(b>=19850701)return 4.5e6;if(b>=19810701)return 4.2e6;
+ if(b>=19760101)return 3.5e6;if(b>=19730101)return 2.3e6;if(b>=19640101)return 1.5e6;if(b>=19540701)return 1e6;return 0}
+function k1000(x){return Math.floor(x/1000)*1000}
+function k100(x){return Math.floor(x/100)*100}
+function calc(){
+ var D=pd($('d').value),T=$('t').value;
+ var LV=num($('lv').value),LA=num($('la').value),BV=num($('bv').value),BF=num($('bf').value);
+ if(isNaN(D)){$('o1').textContent='-';$('s1').textContent='取得した日を入れてください。';$('r1').innerHTML='';return}
+ if(!(LV>=0)||(T!=='none'&&!(BV>=0))){$('o1').textContent='-';$('s1').textContent='評価額を0以上で入れてください。';$('r1').innerHTML='';return}
+ var sp=D<=20270331, rate=sp?0.03:0.04, nw=D>=20260401;
+ var mL=nw?160000:100000,mNew=nw?660000:230000,mOld=nw?340000:120000,minF=nw?40:50;
+ var st=[],res=[];
+ // 土地
+ var lStd=0,lTax=0,lRed=0;
+ if(LV>0){
+  lStd=($('lt').value==='1'&&sp)?LV/2:LV;
+  var lStdK=k1000(lStd);
+  st.push('土地：評価額'+yen(LV)+(lStd!==LV?'×1/2（宅地・令和9年3月31日まで）':'')+'＝課税標準'+yen(lStdK));
+  if(lStdK<mL){st.push('土地は免税点（'+yen(mL)+'未満）なので0円');}
+  else{
+   lTax=k100(lStdK*rate);
+   st.push('土地の税＝'+yen(lStdK)+'×'+(rate*100)+'％＝'+yen(lTax));
+   var house=(T==='new'||T==='old')&&$('lr').value==='1'&&BF>0&&LA>0;
+   if(house){
+    var per=lStd/LA, ar=Math.min(BF*2,200), b=per*ar*rate;
+    lRed=Math.min(lTax,Math.max(45000,b));
+    st.push('住宅用の土地の軽減＝45,000円と（1m²あたり'+yen(per)+'×'+ar.toLocaleString('ja-JP')+'m²×'+(rate*100)+'％＝'+yen(b)+'）の高いほう→'+yen(Math.max(45000,b))+'（税額が上限）');
+   }
+  }
+ }
+ var lPay=k100(Math.max(0,lTax-lRed));
+ // 建物
+ var bTax=0,bDed=0,bRate=T==='biz'?0.04:rate,bStdK=0,ok=true,why='';
+ if(T!=='none'&&BV>0){
+  if(T==='new'){
+   if(BF>=minF&&BF<=240){bDed=($('lg').value==='1'&&D<=20310331)?13e6:12e6}else{why='床面積が'+minF+'〜240m²でないので控除なし'}
+  }else if(T==='old'){
+   var BD=pd($('bd').value);
+   if($('sl').value!=='1')why='自分で住まないので控除なし';
+   else if(!(BF>=minF&&BF<=240))why='床面積が'+minF+'〜240m²でないので控除なし';
+   else if(isNaN(BD))why='新築された日を入れてください';
+   else if(BD<19820101&&$('tq').value!=='1')why='昭和57年より前の建物で耐震の証明がないので控除なし';
+   else bDed=oldDed(BD);
+  }
+  var bv0=k1000(BV);
+  var mB=T==='new'?mNew:(T==='old'?mOld:mNew);
+  if(T==='biz')mB=null;
+  bStdK=k1000(Math.max(0,BV-bDed));
+  if(bv0<(T==='biz'?mOld:mB)&&T!=='biz'){st.push('建物は免税点（'+yen(mB)+'未満）なので0円')}
+  else{
+   bTax=k100(bStdK*bRate);
+   st.push('建物：評価額'+yen(BV)+(bDed?'−控除'+yen(bDed):'')+(why?'（'+why+'）':'')+'＝課税標準'+yen(bStdK)+'、×'+(bRate*100)+'％＝'+yen(bTax));
+  }
+ }
+ if(T==='biz')st.push('住宅以外の建物は4％。免税点は新築66万円・売買など34万円（令和8年4月から）の評価額未満で0円になります（このページでは入れた評価額が免税点以上として計算）。');
+ var total=lPay+bTax;
+ $('o1').textContent=yen(total);
+ box('r1',[['土地の税（軽減前）',yen(lTax)],['住宅用の土地の軽減',yen(lRed)],['土地の税（軽減後）',yen(lPay)],['建物の控除',yen(bDed)],['建物の税',yen(bTax)],['税率',(rate*100)+'％'+(T==='biz'?'（建物4％）':'')]]);
+ st.push('取得日が'+(sp?'令和9年3月31日まで：土地・住宅3％の特例を使用':'令和9年4月1日以降：本来の4％（特例が延長されれば変わります）')+'。');
+ $('s1').textContent=st.join('。 ').replace(/。。/g,'。');
+ ev();
+ try{var q=new URLSearchParams();['d','t','lv','lt','la','lr','bv','bf','lg','bd','sl','tq'].forEach(function(k){q.set(k,$(k).value)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+try{var td=new Date();$('d').value=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0')}catch(e){}
+try{var q=new URLSearchParams(location.search);['d','t','lv','lt','la','lr','bv','bf','lg','bd','sl','tq'].forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
