@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外貨両替・為替の計算｜円⇔ドル・ユーロ・ウォンを手数料こみで</title>
+<meta name="description" content="仲値（TTM）と両替の手数料から、円を外貨にかえると何ドル受け取れるか・外貨を円に戻すといくらかを計算。往復で減る額、海外でカードを使ったときの円の請求額（事務手数料つき）、買ったときと今のレートの損益と損をしないレート、早見表も。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kawase/">
+<meta property="og:title" content="外貨両替・為替の計算">
+<meta property="og:description" content="円⇔外貨を手数料こみで。往復の損・カードの請求額・損益分岐レート・早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kawase/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"外貨両替・為替の計算","url":"https://mirai-type-lab.github.io/kawase/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"TTM・TTS・TTBとは？","acceptedAnswer":{"@type":"Answer","text":"TTMは銀行がその日に決める基準の値段（仲値）です。円を外貨にかえるときはTTM＋手数料のTTS、外貨を円に戻すときはTTM−手数料のTTBが使われます。"}},{"@type":"Question","name":"手数料はいくら？","acceptedAnswer":{"@type":"Answer","text":"銀行・両替所・ネット・通貨によってちがいます。このページの初めの数字は計算の例なので、使うお店のTTS・TTBか手数料を入れてください。"}},{"@type":"Question","name":"今日のレートは自動で入る？","acceptedAnswer":{"@type":"Answer","text":"入りません。このページは外から何も読みこまず、送信もしません。銀行や両替所で見たレートを入れてください。"}},{"@type":"Question","name":"ウォンは1ウォンのレート？","acceptedAnswer":{"@type":"Answer","text":"ウォンやベトナムドンなどは100単位のレートで出ることが多いので、「レートの単位」を100にすると、表示どおりの数字をそのまま入れられます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:28px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>外貨両替・為替の計算</h1>
+<p class="sub">円⇔外貨を手数料こみで。レートは自分で入れる方式（外から読みこまず、送信もしません）</p>
+
+<h2>0. 通貨とレート</h2>
+<div class="card">
+<div class="g">
+<span>通貨</span><select id="cur"><option value="USD|ドル|1">米ドル（USD）</option><option value="EUR|ユーロ|1">ユーロ（EUR）</option><option value="GBP|ポンド|1">英ポンド（GBP）</option><option value="AUD|豪ドル|1">豪ドル（AUD）</option><option value="CAD|カナダドル|1">カナダドル（CAD）</option><option value="CHF|フラン|1">スイスフラン（CHF）</option><option value="CNY|元|1">中国人民元（CNY）</option><option value="HKD|香港ドル|1">香港ドル（HKD）</option><option value="TWD|台湾ドル|1">台湾ドル（TWD）</option><option value="SGD|シンガポールドル|1">シンガポールドル（SGD）</option><option value="THB|バーツ|1">タイバーツ（THB）</option><option value="KRW|ウォン|100">韓国ウォン（KRW・100ウォンあたり）</option><option value="VND|ドン|100">ベトナムドン（VND・100ドンあたり）</option><option value="IDR|ルピア|100">インドネシアルピア（IDR・100ルピアあたり）</option><option value="X|外貨|1">そのほか</option></select>
+<span>レートの単位<small>ウォンなどは100単位の表示が多い</small></span><select id="unit"><option value="1">1外貨あたり</option><option value="100">100外貨あたり</option></select>
+<span>仲値 TTM（円）<small>銀行の「仲値」「基準」。例の数字です</small></span><input id="ttm" value="150" inputmode="decimal">
+<span>手数料の決め方</span><select id="fm"><option value="y">片道○円（1単位あたり）</option><option value="p">片道○％</option><option value="d">TTS・TTBを直接入れる</option></select>
+<span id="fl1">片道の手数料（円）<small>例：窓口1円、ネット0.25円など</small></span><input id="fee" value="1" inputmode="decimal">
+<span id="fl2">TTB（円）<small>外貨→円のレート</small></span><input id="ttb" value="149" inputmode="decimal">
+</div>
+<div class="res" id="o0"></div>
+</div>
+
+<h2>1. 円を外貨にかえる（いくら受け取れる？）</h2>
+<div class="card">
+<div class="g"><span>出す円</span><input id="yen" value="100000" inputmode="decimal">
+<span>外貨の受け取り単位<small>紙幣だけなど、端数の切り方</small></span><select id="rd"><option value="0.01">0.01（セント）まで</option><option value="1">1まで（切り捨て）</option><option value="10">10まで（切り捨て）</option><option value="100">100まで（切り捨て）</option><option value="1000">1000まで（切り捨て）</option></select></div>
+<div class="big"><small>受け取る外貨</small><b id="o1">-</b></div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 外貨がほしい額から、いる円を逆算</h2>
+<div class="card">
+<div class="g"><span>ほしい外貨</span><input id="fx" value="500" inputmode="decimal"></div>
+<div class="big"><small>いる円（1円未満切り上げ）</small><b id="o2">-</b></div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 外貨を円に戻す・往復でいくら減る？</h2>
+<div class="card">
+<div class="g"><span>戻す外貨</span><input id="bk" value="200" inputmode="decimal"></div>
+<div class="big"><small>受け取る円（1円未満切り捨て）</small><b id="o3">-</b></div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 海外でカードを使ったときの円の請求額</h2>
+<div class="card">
+<div class="g"><span>使った額（外貨）</span><input id="cd" value="80" inputmode="decimal">
+<span>カード会社の換算レート（円）<small>わからなければ仲値に近い数字</small></span><input id="cr" value="150" inputmode="decimal">
+<span>海外事務手数料（％）<small>カードで決まっている。例の数字です</small></span><input id="cp" value="2.2" inputmode="decimal"></div>
+<div class="big"><small>円での請求額（目安）</small><b id="o4">-</b></div>
+<div class="res" id="r4"></div>
+<div class="steps" id="s4"></div>
+</div>
+
+<h2>5. 買ったときと今のレートで損益</h2>
+<div class="card">
+<div class="g"><span>持っている外貨</span><input id="hd" value="1000" inputmode="decimal">
+<span>買ったときのレート（TTS・円）</span><input id="br" value="145" inputmode="decimal">
+<span>今、円に戻すレート（TTB・円）<small>空らんなら上の0.のTTB</small></span><input id="nr" value="" inputmode="decimal"></div>
+<div class="big"><small>今、円に戻したときの損益</small><b id="o5">-</b></div>
+<div class="res" id="r5"></div>
+<div class="steps" id="s5"></div>
+</div>
+
+<h2>6. 早見表（外貨→円）</h2>
+<div class="card" id="t6"></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>TTM・TTS・TTBとは？</dt><dd>TTM（仲値）は銀行がその日に決める基準の値段です。円を外貨にかえる（外貨を買う）ときは「TTM＋手数料」のTTS、外貨を円に戻す（外貨を売る）ときは「TTM−手数料」のTTBが使われます。だから同じ日に往復すると手数料2回分が減ります。</dd>
+<dt>手数料はいくら？</dt><dd>銀行・両替所・ネット・空港・通貨によってちがい、日によって変わることもあります。このページの初めの数字は計算の例なので、使うお店で表示されているTTS・TTBか手数料を入れてください。</dd>
+<dt>今日のレートは自動で入る？</dt><dd>入りません。このページは外から何も読みこまず、入れた数字も送信・保存しません。</dd>
+<dt>カードの請求額がぴったり合わないのはなぜ？</dt><dd>カード会社の換算レートは使った日ではなく、カード会社が処理した日のレートになることがあり、手数料の率もカードごとにちがいます。ここで出るのは目安です。</dd>
+<dt>投資のすすめ？</dt><dd>いいえ。旅行や送金のときの計算用で、外貨を買うこと・売ることをすすめるものではありません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/jisa/?utm_source=kawase&amp;utm_medium=site&amp;utm_campaign=jisa">時差計算</a><a href="https://mirai-type-lab.github.io/waribiki/?utm_source=kawase&amp;utm_medium=site&amp;utm_campaign=waribiki">割引計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=kawase&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/risoku/?utm_source=kawase&amp;utm_medium=site&amp;utm_campaign=risoku">預金の利息計算</a><a href="https://mirai-type-lab.github.io/tani/?utm_source=kawase&amp;utm_medium=site&amp;utm_campaign=tani">単位換算</a><a href="https://mirai-type-lab.github.io/size/?utm_source=kawase&amp;utm_medium=site&amp;utm_campaign=size">サイズ換算</a><a href="https://mirai-type-lab.github.io/?utm_source=kawase&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。外貨の売買をすすめるものではありません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kawase_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,円%％]/g,'');if(s==='')return NaN;return Number(s)}
+function r9(x){return Math.round(x*1e9)/1e9}
+function fl(x){return Math.floor(r9(x))}
+function ce(x){return Math.ceil(r9(x))}
+function y(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function yd(x){return r9(x).toLocaleString('ja-JP',{maximumFractionDigits:4})+'円'}
+function box(id,a){$(id).innerHTML=a.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+var C={};
+function cur(){var v=$('cur').value.split('|');C.code=v[0];C.nm=v[1]}
+function f(x,d){var s=r9(x).toLocaleString('ja-JP',{maximumFractionDigits:d===undefined?2:d});return s+' '+C.nm}
+// 1外貨あたりのレート
+function rates(){var u=Number($('unit').value),t=num($('ttm').value),m=$('fm').value,fe=num($('fee').value),S,B;
+ if(!(t>0))return null;
+ if(m==='y'){if(!(fe>=0))return null;S=t+fe;B=t-fe}
+ else if(m==='p'){if(!(fe>=0&&fe<50))return null;S=t*(1+fe/100);B=t*(1-fe/100)}
+ else{S=num($('fee').value);B=num($('ttb').value);if(!(S>0&&B>0))return null}
+ if(!(B>0))return null;
+ return {u:u,M:t/u,S:S/u,B:B/u,Sd:S,Bd:B,Md:t}}
+function lab(){var m=$('fm').value;
+ $('fl1').innerHTML=m==='y'?'片道の手数料（円）<small>レートの単位あたり。例：窓口1円、ネット0.25円など</small>':m==='p'?'片道の手数料（％）<small>仲値に対する割合</small>':'TTS（円）<small>円→外貨のレート</small>';
+ $('fl2').style.display=$('ttb').style.display=m==='d'?'':'none'}
+function calc(){cur();lab();var R=rates(),ul=$('unit').value==='100'?'（100'+C.nm+'あたり）':'';
+ var ids=['o1','o2','o3','o4','o5'];
+ if(!R){box('o0',[['','仲値と手数料を正しく入れてください（TTBが0以下にならないように）']]);ids.forEach(function(i){$(i).textContent='-'});return}
+ box('o0',[['TTS 円→外貨'+ul,yd(R.Sd)],['TTB 外貨→円'+ul,yd(R.Bd)],['往復の差'+ul,yd(R.Sd-R.Bd)],['往復で減る割合',(r9((R.S-R.B)/R.S*100)).toFixed(2)+'％']]);
+ // 1
+ var Y=num($('yen').value),rd=Number($('rd').value);
+ if(Y>0){var raw=Y/R.S,got=Math.floor(r9(raw/rd))*rd,used=rd===0.01?ce(got*R.S):ce(got*R.S),fee=got*(R.S-R.M);
+  $('o1').textContent=f(got);
+  box('r1',[['実際に使う円（目安）',y(used)],['おつりの円',y(Y-used)],['手数料の分',y(fee)],['仲値なら',f(fl(Y/R.M*100)/100)]]);
+  $('s1').innerHTML=y(Y)+'÷TTS '+yd(R.S)+(R.u>1?'（1'+C.nm+'あたり）':'')+'＝'+f(raw,4)+' → '+(rd===0.01?'0.01未満を切り捨てて ':rd+'未満を切り捨てて ')+f(got)+'<br>手数料の分＝'+f(got)+'×(TTS−TTM)＝'+y(fee)+'。実際のおつり・端数の扱いはお店で変わります。'}
+ else{$('o1').textContent='-';$('r1').innerHTML='';$('s1').textContent='出す円を入れてください。'}
+ // 2
+ var X=num($('fx').value);
+ if(X>0){var need=ce(X*R.S);$('o2').textContent=y(need);
+  box('r2',[['うち手数料の分',y(X*(R.S-R.M))],['仲値なら',y(ce(X*R.M))]]);
+  $('s2').innerHTML=f(X)+'×TTS '+yd(R.S)+'＝'+yd(X*R.S)+' → 切り上げて '+y(need)}
+ else{$('o2').textContent='-';$('r2').innerHTML='';$('s2').textContent='ほしい外貨を入れてください。'}
+ // 3
+ var K=num($('bk').value);
+ if(K>0){var back=fl(K*R.B),cost=K*R.S;$('o3').textContent=y(back);
+  box('r3',[['同じ日にその外貨を買ったときの円',y(cost)],['往復で減る額',y(cost-back)],['往復の手数料の割合',(r9((cost-back)/cost*100)).toFixed(2)+'％'],['損をしないTTB（買った日のTTSと同じ）',yd(R.Sd)]]);
+  $('s3').innerHTML=f(K)+'×TTB '+yd(R.B)+'＝'+yd(K*R.B)+' → 切り捨てて '+y(back)+'<br>同じ日に買って戻すと、TTSとTTBの差 '+yd(R.S-R.B)+'×'+f(K)+' の分が減ります。'}
+ else{$('o3').textContent='-';$('r3').innerHTML='';$('s3').textContent='戻す外貨を入れてください。'}
+ // 4
+ var D=num($('cd').value),cr=num($('cr').value),cp=num($('cp').value);
+ if(D>0&&cr>0&&cp>=0&&cp<20){var cr1=cr/R.u,base=D*cr1,bill=Math.round(r9(base*(1+cp/100)));$('o4').textContent=y(bill);
+  box('r4',[['換算レートだけの円',y(base)],['事務手数料の分',y(base*cp/100)],['手数料こみの1'+C.nm+'あたり',yd(cr1*(1+cp/100))],['両替（TTS）で払ったら',y(ce(D*R.S))]]);
+  $('s4').innerHTML=f(D)+'×'+yd(cr1)+'×(1＋'+cp+'％)＝'+yd(base*(1+cp/100))+' → 約'+y(bill)+'（端数の扱いはカード会社で異なります）'}
+ else{$('o4').textContent='-';$('r4').innerHTML='';$('s4').textContent='使った額・換算レート・手数料（0〜20％）を入れてください。'}
+ // 5
+ var H=num($('hd').value),br=num($('br').value),nrs=$('nr').value.trim(),nr=nrs===''?R.Bd:num(nrs);
+ if(H>0&&br>0&&nr>0){var b1=br/R.u,n1=nr/R.u,cost5=H*b1,val=fl(H*n1),pl=val-cost5;
+  $('o5').textContent=(pl>=0?'＋':'−')+y(Math.abs(pl));
+  box('r5',[['買ったときの円',y(cost5)],['今、戻すと受け取る円',y(val)],['損益の割合',(pl>=0?'+':'')+(r9(pl/cost5*100)).toFixed(2)+'％'],['損をしないTTB',yd(br)+'以上']]);
+  $('s5').innerHTML=f(H)+'×'+yd(n1)+'＝'+y(val)+'、買ったとき '+f(H)+'×'+yd(b1)+'＝'+y(cost5)+'<br>差＝'+(pl>=0?'＋':'−')+y(Math.abs(pl))+'。仲値で考えると、買ったときの仲値より手数料2回分ほど円安（数字が大きく）にならないと損はなくなりません。'}
+ else{$('o5').textContent='-';$('r5').innerHTML='';$('s5').textContent='持っている外貨と買ったときのレートを入れてください。'}
+ // 6
+ var base6=R.u>1?[1000,5000,10000,20000,50000,100000,500000,1000000]:[1,5,10,20,50,100,500,1000,5000,10000];
+ var h='<table><tr><th>'+C.nm+'</th><th>仲値</th><th>買うとき TTS</th><th>戻すとき TTB</th></tr>';
+ base6.forEach(function(a){h+='<tr><td>'+a.toLocaleString()+'</td><td>'+Math.round(r9(a*R.M)).toLocaleString()+'</td><td>'+ce(a*R.S).toLocaleString()+'</td><td>'+fl(a*R.B).toLocaleString()+'</td></tr>'});
+ $('t6').innerHTML=h+'</table><p class="note">単位は円。TTSは切り上げ、TTBは切り捨て、仲値は四捨五入。</p>';
+ ev();
+ try{var q=new URLSearchParams();['ttm','fee','ttb','yen','fx','bk','cd','cr','cp','hd','br','nr'].forEach(function(k){q.set(k,$(k).value)});q.set('cur',C.code);q.set('unit',$('unit').value);q.set('fm',$('fm').value);history.replaceState(null,'','?'+q.toString())}catch(e){}}
+// URLから開く
+try{var p=new URLSearchParams(location.search);
+ ['ttm','fee','ttb','yen','fx','bk','cd','cr','cp','hd','br','nr'].forEach(function(k){if(p.has(k))$(k).value=p.get(k)});
+ if(p.has('cur')){var o=$('cur').options;for(var i=0;i<o.length;i++)if(o[i].value.split('|')[0]===p.get('cur'))$('cur').selectedIndex=i}
+ if(p.has('unit'))$('unit').value=p.get('unit')==='100'?'100':'1';
+ if(p.has('fm')&&/^[ypd]$/.test(p.get('fm')))$('fm').value=p.get('fm');}catch(e){}
+$('cur').addEventListener('change',function(){var u=$('cur').value.split('|')[2];$('unit').value=u;calc()});
+$('fm').addEventListener('change',function(){var m=$('fm').value,t=num($('ttm').value)||150;if(m==='d'){$('fee').value=r9(t+1);$('ttb').value=r9(t-1)}else if(m==='p'){$('fee').value='0.5'}else{$('fee').value='1'}calc()});
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
