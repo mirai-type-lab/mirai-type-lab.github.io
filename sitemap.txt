@@ -252,6 +252,7 @@ https://mirai-type-lab.github.io/kaitentai/
 https://mirai-type-lab.github.io/kakomu/
 https://mirai-type-lab.github.io/kami/
 https://mirai-type-lab.github.io/kansu/
+https://mirai-type-lab.github.io/karikae/
 https://mirai-type-lab.github.io/kassha/
 https://mirai-type-lab.github.io/kawase/
 https://mirai-type-lab.github.io/keisan/

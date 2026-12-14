@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>住宅ローン借り換えの計算｜金利・諸費用から得になる額と元が取れる金利差を出す</title>
+<meta name="description" content="今の残高・金利・残りの期間と、借り換え後の金利・期間・諸費用（事務手数料・登記費用など）から、毎月の返済の差・返し終わるまでの総額の差・諸費用を引いて得になる額を計算。元が取れる金利のめやす、金利別の早見表、諸費用をローンに含める場合も。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/karikae/">
+<meta property="og:title" content="住宅ローン借り換えの計算">
+<meta property="og:description" content="借り換えると諸費用を引いてもいくら得になるか、元が取れる金利差のめやすを出す。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/karikae/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "住宅ローン借り換えの計算", "url": "https://mirai-type-lab.github.io/karikae/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>住宅ローン借り換えの計算</h1>
+<p class="sub">諸費用を引いても得になるか、元が取れる金利のめやす（送信しません）</p>
+
+<h2>1. 今のローン</h2>
+<div class="card"><div class="g">
+<span>今の借入残高（円）</span><input id="p" value="25000000" inputmode="numeric">
+<span>今の金利（年％）</span><input id="i1" value="1.8" inputmode="decimal">
+<span>残りの返済期間（年）</span><input id="y" value="25" inputmode="numeric">
+<span>＋（か月）</span><input id="m" value="0" inputmode="numeric">
+</div></div>
+
+<h2>2. 借り換え後</h2>
+<div class="card"><div class="g">
+<span>借り換え後の金利（年％）</span><input id="i2" value="1.2" inputmode="decimal">
+<span>借り換え後の期間（年）<small>空らんなら今の残りと同じ</small></span><input id="y2" value="" inputmode="numeric">
+<span>事務手数料（借りる額の％）<small>定率型は2.2％（税込）が多い。定額型なら0にして下へ</small></span><input id="fr" value="2.2" inputmode="decimal">
+<span>その他の諸費用（円）<small>登記費用・印紙代・保証料・今のローンの完済手数料など</small></span><input id="fx" value="300000" inputmode="numeric">
+<span>諸費用もローンに含める</span><select id="inc"><option value="0">含めない（手元のお金で払う）</option><option value="1">含める（借りる額に上乗せ）</option></select>
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>諸費用を引いて得になる額（目安）</small><b id="o">-</b></div>
+<div class="res" id="r"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>3. 借り換え後の金利を変えたら</h2>
+<div class="card"><div class="tw"><table id="t"></table></div>
+<p class="steps" id="be"></p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>計算のしかたは？</dt><dd>元利均等返済（毎月同じ額）・金利はずっと同じとして、毎月の返済＝借りる額×r÷(1−(1＋r)<sup>−n</sup>)（r＝年利÷12、n＝回数）で出します。得になる額＝今のまま返す総額−（借り換え後に返す総額＋手元から払う諸費用）です。</dd>
+<dt>「金利差1％・残り10年・残高1,000万円」は本当？</dt><dd>よく言われるめやすですが、諸費用や残りの期間で変わります。このページの「元が取れる金利」は、入れた条件で得になる額がちょうど0円になる借り換え後の金利です。これより低い金利なら、計算の上では得になります。</dd>
+<dt>期間を長くすると？</dt><dd>毎月の返済は下がりますが、返す回数が増えるので総額は増えやすくなります。このページでは期間を変えた場合も総額でくらべます。</dd>
+<dt>住宅ローン控除は？</dt><dd>借り換えても続けて受けられる場合がありますが、借り換え直前の残高を超えて借りた分は対象にならない、などの決まりがあります。くわしくは国税庁のタックスアンサーや税務署で確かめてください。控除の差はこの計算に入れていません。</dd>
+<dt>団体信用生命保険・変動金利は？</dt><dd>保険料が金利に含まれるかどうか、金利が変わるかどうかで結果は変わります。正確な額は借り換え先の試算で確かめてください。</dd>
+</dl>
+<p class="steps">このページは目安です。借り換えをすすめるものではありません。審査や諸費用の額は金融機関ごとにちがいます。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kuriage/?utm_source=karikae&amp;utm_medium=site&amp;utm_campaign=kuriage">繰り上げ返済</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=karikae&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/toroku/?utm_source=karikae&amp;utm_medium=site&amp;utm_campaign=toroku">登録免許税</a><a href="https://mirai-type-lab.github.io/inshi/?utm_source=karikae&amp;utm_medium=site&amp;utm_campaign=inshi">印紙税</a><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=karikae&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','karikae_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/[\s,円％%]/g,'');if(s==='')return NaN;return Number(s)}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function sy(x){return (x<0?'−':'')+yen(Math.abs(x))}
+function pay(P,r,n){return r===0?P/n:P*r/(1-Math.pow(1+r,-n))}
+function ev2(P,n,I2,n2,FR,FX,inc){
+ var fee0=FX,L=P,fee;
+ if(inc){L=(P+FX)/(1-FR/100);fee=L-P}else{fee=P*FR/100+FX}
+ var M2=pay(L,I2/100/12,n2),T2=M2*n2+(inc?0:fee);
+ return {L:L,fee:fee,M2:M2,T2:T2};
+}
+function calc(){
+ var P=num($('p').value),I1=num($('i1').value),Y=num($('y').value),Mo=num($('m').value)||0,I2=num($('i2').value),Y2=num($('y2').value),FR=num($('fr').value)||0,FX=num($('fx').value)||0,inc=$('inc').value==='1';
+ var n=Math.round(Y*12+Mo),n2=isNaN(Y2)?n:Math.round(Y2*12);
+ function bad(t){$('o').textContent='-';$('r').innerHTML='';$('t').innerHTML='';$('be').textContent='';$('s').textContent=t}
+ if(!(P>0)||!(n>0)||n>600||!(I1>=0)||I1>30||!(I2>=0)||I2>30||!(n2>0)||n2>600||FR<0||FR>=50||FX<0)return bad('残高・金利（0〜30％）・残りの期間（50年まで）・借り換え後の金利を入れてください。');
+ var M1=pay(P,I1/100/12,n),T1=M1*n;
+ var a=ev2(P,n,I2,n2,FR,FX,inc),G=T1-a.T2;
+ $('o').textContent=sy(G);$('o').style.color=G<0?'#b3261e':'#0a6b3d';
+ $('r').innerHTML=[['今の毎月',yen(M1)],['借り換え後の毎月',yen(a.M2)],['毎月の差',sy(M1-a.M2)],['諸費用',yen(a.fee)],['今のまま返す総額',yen(T1)],['借り換え後の総額'+(inc?'':'＋諸費用'),yen(a.T2)]].map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('');
+ var d=M1-a.M2,pb=(!inc&&d>0)?Math.ceil(a.fee/d):0;
+ $('s').textContent='月の利率：今'+I1+'％÷12、借り換え後'+I2+'％÷12。今の毎月'+yen(M1)+'×'+n+'回＝'+yen(T1)+'。'+(inc?'諸費用を含めて借りる額＝'+yen(a.L)+'（事務手数料はこの額の'+FR+'％）、':'諸費用＝'+yen(P)+'×'+FR+'％＋'+yen(FX)+'＝'+yen(a.fee)+'（手元から払う）、')+'借り換え後の毎月'+yen(a.M2)+'×'+n2+'回'+(inc?'':'＋諸費用')+'＝'+yen(a.T2)+'。得になる額＝'+yen(T1)+'−'+yen(a.T2)+'＝'+sy(G)+'。'+(pb?'毎月の差で諸費用を取り戻すまで約'+pb+'か月（'+Math.floor(pb/12)+'年'+(pb%12)+'か月）。':'');
+ // 元が取れる金利（得が0になる I2）
+ var lo=0,hi=I1+5,fz=function(x){return T1-ev2(P,n,x,n2,FR,FX,inc).T2};
+ var bt;if(fz(0)<=0){bt='金利0％でも諸費用の分を取り戻せません（この条件では借り換えで得になりません）。'}
+ else{for(var k=0;k<60;k++){var mid=(lo+hi)/2;if(fz(mid)>0)lo=mid;else hi=mid}bt='元が取れる借り換え後の金利は約'+lo.toFixed(3)+'％（今との差 約'+(I1-lo).toFixed(3)+'％）。これより低ければ、計算の上では得になります。'}
+ $('be').textContent=bt;
+ var L=[];for(var j=-6;j<=2;j++){var v=Math.round((I2+j*0.1)*1000)/1000;if(v>=0)L.push(v)}
+ $('t').innerHTML='<tr><th>借り換え後の金利</th><th>毎月</th><th>毎月の差</th><th>得になる額</th></tr>'+L.map(function(v){var q=ev2(P,n,v,n2,FR,FX,inc),g=T1-q.T2;var c=Math.abs(v-I2)<1e-9?' class="best"':'';return '<tr><td'+c+'>'+v.toFixed(2)+'％</td><td>'+yen(q.M2)+'</td><td>'+sy(M1-q.M2)+'</td><td'+(g<0?' class="neg"':'')+'>'+sy(g)+'</td></tr>'}).join('');
+ try{var q=new URLSearchParams();['p','i1','y','m','i2','y2','fr','fx','inc'].forEach(function(k){q.set(k,$(k).value)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+ ev();
+}
+try{var q=new URLSearchParams(location.search);['p','i1','y','m','i2','y2','fr','fx','inc'].forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
