@@ -347,3 +347,4 @@ https://mirai-type-lab.github.io/dosu/
 https://mirai-type-lab.github.io/sanheiho/
 https://mirai-type-lab.github.io/tape/
 https://mirai-type-lab.github.io/kairo/
+https://mirai-type-lab.github.io/chikara/
