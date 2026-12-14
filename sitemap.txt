@@ -270,6 +270,7 @@ https://mirai-type-lab.github.io/koteishisan/
 https://mirai-type-lab.github.io/kougousei/
 https://mirai-type-lab.github.io/kukan/
 https://mirai-type-lab.github.io/kumo/
+https://mirai-type-lab.github.io/kuriage/
 https://mirai-type-lab.github.io/kyokugen/
 https://mirai-type-lab.github.io/kyokuzahyo/
 https://mirai-type-lab.github.io/mahjong/

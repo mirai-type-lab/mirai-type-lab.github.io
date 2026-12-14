@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>繰り上げ返済の計算｜住宅ローンの期間短縮型と返済額軽減型、減る利息をくらべる</title>
+<meta name="description" content="今の残高・金利・残りの期間と繰り上げて返す額から、期間短縮型と返済額軽減型それぞれで減る利息・早く終わる期間・毎月減る額を計算。手数料を引いた得になる額、50万〜500万円の早見表、借りた額から残高を出す機能つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kuriage/">
+<meta property="og:title" content="繰り上げ返済の計算">
+<meta property="og:description" content="住宅ローンを前もって返すと利息がいくら減るか、期間短縮型と返済額軽減型でくらべる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kuriage/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "繰り上げ返済の計算", "url": "https://mirai-type-lab.github.io/kuriage/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>繰り上げ返済の計算</h1>
+<p class="sub">住宅ローンなどを前もって返すと、利息がいくら減るか（送信しません）</p>
+
+<h2>1. 今のローン</h2>
+<div class="card">
+<div class="g">
+<span>今の借入残高（円）<small>返済予定表・ネットバンキングの「残高」</small></span><input id="p" value="25000000" inputmode="numeric">
+<span>金利（年％）<small>変動金利なら今の金利で計算します</small></span><input id="i" value="1.5" inputmode="decimal">
+<span>残りの返済期間（年）</span><input id="y" value="25" inputmode="numeric">
+<span>＋（か月）</span><input id="m" value="0" inputmode="numeric">
+</div>
+<details style="margin-top:10px;font-size:13px"><summary>残高がわからないとき（借りた時の額から出す）</summary>
+<div class="g" style="margin-top:8px">
+<span>借りた額（円）</span><input id="p0" value="30000000" inputmode="numeric">
+<span>借りた時の期間（年）</span><input id="n0" value="35" inputmode="numeric">
+<span>もう返した年数（年）</span><input id="k0" value="10" inputmode="numeric">
+</div>
+<p style="margin-top:8px"><button id="fill" type="button" style="font-size:14px;padding:6px 12px;border-radius:6px;border:1px solid #222;background:#222;color:#fff">残高と残り期間を上に入れる</button></p>
+<p class="steps" id="s0">ずっと同じ金利・元利均等・ボーナス払いなしとして計算します。</p>
+</details>
+</div>
+
+<h2>2. 繰り上げ返済</h2>
+<div class="card">
+<div class="g">
+<span>繰り上げて返す額（円）</span><input id="x" value="2000000" inputmode="numeric">
+<span>手数料（円）<small>ネットなら0円のことが多い。銀行の窓口や固定金利型は数万円のことも</small></span><input id="f" value="0" inputmode="numeric">
+</div>
+</div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>期間短縮型で減る利息（目安）</small><b id="o1">-</b></div>
+<div class="res" id="r1"></div>
+<div class="big" style="margin-top:14px"><small>返済額軽減型で減る利息（目安）</small><b id="o2">-</b></div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>3. 返す額を変えたら</h2>
+<div class="card"><div class="tw"><table id="t1"></table></div>
+<p class="steps">手数料を引いた「得になる額」です。同じ額なら、ふつうは期間短縮型のほうが利息は多く減ります。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>期間短縮型と返済額軽減型のちがいは？</dt><dd>期間短縮型は毎月の返済額をそのままにして、返し終わる時期を早めます。返済額軽減型は返し終わる時期をそのままにして、毎月の返済額を下げます。減る利息は期間短縮型のほうが多くなりますが、毎月の負担を軽くしたいときは返済額軽減型が向いています。</dd>
+<dt>計算のしかたは？</dt><dd>元利均等返済（毎月同じ額）として、月の利率＝年利÷12で計算します。期間短縮型は、繰り上げ後の残高を今の毎月の返済額で返したときの回数と利息を1か月ずつ計算します（最後の回は少なくなります）。返済額軽減型は、残高を残りの回数で返し直したときの毎月の額から利息を出します。</dd>
+<dt>早く返すほど得？</dt><dd>利息は残高にかかるので、同じ額なら早い時期に繰り上げるほど減る利息は多くなります。ただし、手元のお金が少なくなりすぎないよう、急な出費の分は残しておくのが安心です。</dd>
+<dt>住宅ローン控除を使っているときは？</dt><dd>住宅ローン控除は年末の残高をもとに決まるので、繰り上げ返済で残高が減ると控除も減ることがあります。また、期間短縮型で、借りた日から最後の返済までの期間が10年未満になると、住宅ローン控除の対象から外れます。くわしくは国税庁のタックスアンサー（No.1211-1 ほか）や税務署で確かめてください。</dd>
+<dt>ボーナス払い・変動金利は？</dt><dd>このページは毎月の返済だけ・金利はずっと同じとして計算します。正確な額は借りている金融機関の試算で確かめてください。</dd>
+</dl>
+<p class="steps">このページは目安です。金融機関によって利息の1円未満の扱いや、繰り上げのできる最低額・手数料がちがいます。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/loan/?utm_source=kuriage&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/toroku/?utm_source=kuriage&amp;utm_medium=site&amp;utm_campaign=toroku">登録免許税</a><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=kuriage&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="https://mirai-type-lab.github.io/rimawari/?utm_source=kuriage&amp;utm_medium=site&amp;utm_campaign=rimawari">不動産の利回り</a><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=kuriage&amp;utm_medium=site&amp;utm_campaign=fukuri">複利</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kuriage_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/[\s,円％%]/g,'');if(s==='')return 0;return Number(s)}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function ym(n){var a=Math.floor(n/12),b=n%12;return (a?a+'年':'')+(b?b+'か月':(a?'':'0か月'))}
+function pay(P,r,n){if(n<=0)return P;return r===0?P/n:P*r/(1-Math.pow(1+r,-n))}
+function sim(P,r,M){var b=P,k=0,t=0;while(b>0.0001&&k<1200){var it=b*r;var pm=Math.min(M,b+it);t+=pm;b=b+it-pm;k++}return {n:k,total:t,last:k?0:0}}
+function bal(P,r,M,k){if(r===0)return P-M*k;var g=Math.pow(1+r,k);return P*g-M*(g-1)/r}
+function res(id,a){$(id).innerHTML=a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')}
+function both(P,r,n,X){
+ var M=pay(P,r,n),before=M*n-P,P2=P-X;
+ if(P2<=0)return {M:M,before:before,all:true,s1:before,s2:before,n1:0,M2:0};
+ var s=sim(P2,r,M),aft1=s.total-P2,M2=pay(P2,r,n),aft2=M2*n-P2;
+ return {M:M,before:before,n1:s.n,s1:before-aft1,M2:M2,s2:before-aft2};
+}
+function calc(){
+ var P=num($('p').value),I=num($('i').value),Y=num($('y').value),Mo=num($('m').value),X=num($('x').value),F=num($('f').value);
+ var n=Math.round(Y*12+Mo),r=I/100/12;
+ function bad(t){$('o1').textContent='-';$('o2').textContent='-';$('r1').innerHTML='';$('r2').innerHTML='';$('t1').innerHTML='';$('s1').textContent=t}
+ if(!(P>0)||!(n>0)||!(I>=0)||I>30||!(X>=0)||!(F>=0)||n>600)return bad('残高・残りの期間（50年まで）・金利（0〜30％）・繰り上げ額を入れてください。');
+ var o=both(P,r,n,X);
+ if(o.all){$('o1').textContent=yen(o.before-F);$('o2').textContent=yen(o.before-F);$('r1').innerHTML='';$('r2').innerHTML='';$('s1').textContent='繰り上げ額が残高以上なので、全部返し終わります（一括返済）。残りの利息'+yen(o.before)+'がかからなくなります（手数料を引いた額）。'}
+ else{
+ $('o1').textContent=yen(o.s1);
+ res('r1',[['返し終わるまで',ym(o.n1)],['早く終わる',ym(n-o.n1)],['毎月の返済','そのまま '+yen(o.M)],['手数料を引くと',yen(o.s1-F)]]);
+ $('o2').textContent=yen(o.s2);
+ res('r2',[['毎月の返済',yen(o.M2)],['毎月減る',yen(o.M-o.M2)],['返し終わるまで','そのまま '+ym(n)],['手数料を引くと',yen(o.s2-F)]]);
+ $('s1').textContent='月の利率＝'+I+'％÷12。今の毎月の返済＝'+yen(o.M)+'（残り'+n+'回）、このままの利息の合計＝'+yen(o.before)+'。繰り上げ後の残高＝'+yen(P-X)+'。期間短縮型は'+yen(o.M)+'ずつ返して'+o.n1+'回（最後の回は少なめ）、返済額軽減型は'+n+'回で毎月'+yen(o.M2)+'。';
+ }
+ var L=[500000,1000000,2000000,3000000,5000000,X].filter(function(v,ix,a){return v>0&&v<P&&a.indexOf(v)===ix}).sort(function(a,b){return a-b});
+ $('t1').innerHTML='<tr><th>繰り上げ額</th><th>期間短縮型</th><th>早く終わる</th><th>返済額軽減型</th><th>毎月減る</th></tr>'+L.map(function(v){var q=both(P,r,n,v);var c=v===X?' class="best"':'';return '<tr><td'+c+'>'+yen(v)+'</td><td>'+yen(q.s1-F)+'</td><td>'+ym(n-q.n1)+'</td><td>'+yen(q.s2-F)+'</td><td>'+yen(q.M-q.M2)+'</td></tr>'}).join('');
+ try{var q=new URLSearchParams();['p','i','y','m','x','f'].forEach(function(k){q.set(k,$(k).value)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+ ev();
+}
+$('fill').addEventListener('click',function(){
+ var P0=num($('p0').value),N0=Math.round(num($('n0').value)*12),K=Math.round(num($('k0').value)*12),r=num($('i').value)/100/12;
+ if(!(P0>0)||!(N0>0)||!(K>=0)||K>=N0){$('s0').textContent='借りた額・期間・返した年数（期間より短く）を入れてください。';return}
+ var M0=pay(P0,r,N0),B=bal(P0,r,M0,K),R=N0-K;
+ $('p').value=Math.round(B);$('y').value=Math.floor(R/12);$('m').value=R%12;
+ $('s0').textContent='毎月の返済'+yen(M0)+'、'+K+'回返した後の残高は約'+yen(B)+'、残り'+R+'回。上の金利で計算しました。';calc();
+});
+try{var q=new URLSearchParams(location.search);['p','i','y','m','x','f'].forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
