@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定期券の損益分岐計算｜IC運賃と定期どっちが安い？（テレワーク・週○日出社）</title>
+<meta name="description" content="片道の運賃と1か月・3か月・6か月定期の値段から、月に何日通えば定期が得か（損益分岐の日数）、ICで払う場合と1か月あたりいくら違うかを計算。週の出社日数ごとの比較表、休日のおでかけ分も入れられます。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/teiki/">
+<meta property="og:title" content="定期券の損益分岐計算">
+<meta property="og:description" content="IC運賃と定期どっちが安い？月に何日で元が取れるか・週○日出社の比較表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/teiki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"定期券の損益分岐計算","url":"https://mirai-type-lab.github.io/teiki/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"月に何日通えば定期券が得？","acceptedAnswer":{"@type":"Answer","text":"定期券の1か月あたりの値段を、往復の運賃（片道×2）で割った日数より多く通えば定期券が安くなります。このページで運賃と定期の値段を入れると日数が出ます。"}},{"@type":"Question","name":"運賃や定期の値段は自動で入る？","acceptedAnswer":{"@type":"Answer","text":"入りません。鉄道・バス会社の運賃検索で調べた値段を入れてください。初めの数字は計算の例です。"}},{"@type":"Question","name":"1か月の日数はどう数える？","acceptedAnswer":{"@type":"Answer","text":"週の日数から出す場合は、1年52週÷12か月で週の日数×約4.33日として計算します。祝日や休みが多い月は、日数を直接入れてください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>定期券の損益分岐計算</h1>
+<p class="sub">ICで毎回払うのと定期券、どっちが安い？　運賃は自分で入れる方式（送信しません）</p>
+
+<h2>1. 運賃と定期の値段</h2>
+<div class="card">
+<div class="g">
+<span>片道の運賃（IC・円）<small>例の数字です。運賃検索で調べた額を</small></span><input id="f" value="300" inputmode="decimal">
+<span>1か月定期（円）<small>空らんなら比べない</small></span><input id="t1" value="10500" inputmode="decimal">
+<span>3か月定期（円）</span><input id="t3" value="29930" inputmode="decimal">
+<span>6か月定期（円）</span><input id="t6" value="56700" inputmode="decimal">
+<span>通う日数の決め方</span><select id="dm"><option value="w">週○日から</option><option value="m">1か月○日を直接</option></select>
+<span id="dl">週に通う日数<small>1か月＝週×52÷12（約4.33）</small></span><input id="d" value="5" inputmode="decimal">
+<span>定期区間を休日にも使う回数<small>1か月の往復の回数（なければ0）</small></span><input id="x" value="0" inputmode="decimal">
+</div>
+<div class="big"><small>1か月あたりいちばん安いのは</small><b id="o1">-</b></div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 何日通えば元が取れる？（損益分岐）</h2>
+<div class="card"><div class="tw" id="t2"></div>
+<p class="steps" id="s2"></p></div>
+
+<h2>3. 週の出社日数ごとの比較（テレワーク）</h2>
+<div class="card"><div class="tw" id="t3t"></div>
+<p class="steps">1か月あたりの金額。緑の太字がその日数でいちばん安い買い方です。休日に使う分（1.の入力）も足しています。</p></div>
+
+<h2>4. 定期を買った後に休みがふえたら？</h2>
+<div class="card">
+<div class="g">
+<span>定期の期間</span><select id="pk"><option value="1">1か月</option><option value="3">3か月</option><option value="6" selected>6か月</option></select>
+<span>その期間に実際に通う日数（合計）</span><input id="ad" value="70" inputmode="decimal">
+</div>
+<div class="big"><small>ICで払っていた場合との差</small><b id="o4">-</b></div>
+<div class="steps" id="s4"></div>
+<p class="steps">定期の払い戻しのきまり（手数料・使った月の数え方）は会社ごとにちがいます。払い戻すかどうかは、使っている鉄道・バス会社の案内で確かめてください。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>月に何日通えば定期券が得？</dt><dd>「定期券の1か月あたりの値段 ÷ 往復の運賃（片道×2）」の日数より多く通えば定期券が安くなります。ぴったり同じ日数なら同じ金額です。</dd>
+<dt>運賃や定期の値段は自動で入る？</dt><dd>入りません。このページは外から何も読みこまず、入れた数字も送信・保存しません。鉄道・バス会社の運賃検索で調べた値段を入れてください。初めの数字は計算の例です。</dd>
+<dt>1か月の日数はどう数える？</dt><dd>週の日数から出すときは、1年＝52週として「週の日数×52÷12（約4.33）」で数えます。祝日や長い休みがある月は少なくなるので、「1か月○日を直接」で入れると正確です。</dd>
+<dt>ICのポイントや割引は？</dt><dd>オフピークの割引や、乗った回数でつくポイントがある路線もあります。その分は「片道の運賃」を割引後の額にして入れると比べられます。</dd>
+<dt>会社から通勤手当が出る場合は？</dt><dd>定期代で支給されるか、通った日の運賃で支給されるかは会社のきまりによります。このページは自分で払う額の比較です。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/nissu/?utm_source=teiki&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/nenpi/?utm_source=teiki&amp;utm_medium=site&amp;utm_campaign=nenpi">燃費・ガソリン代</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=teiki&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=teiki&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/?utm_source=teiki&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','teiki_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,円日回]/g,'');if(s==='')return NaN;return Number(s)}
+function r9(x){return Math.round(x*1e9)/1e9}
+function y(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function dd(x){return r9(Math.round(x*100)/100).toLocaleString('ja-JP')}
+function box(id,a){$(id).innerHTML=a.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+var KEYS=['f','t1','t3','t6','d','x','ad'];
+function passes(){var a=[];[['1か月定期','t1',1],['3か月定期','t3',3],['6か月定期','t6',6]].forEach(function(p){var v=num($(p[1]).value);if(v>0)a.push({n:p[0],m:p[2],p:v,pm:v/p[2]})});return a}
+function calc(){
+ var f=num($('f').value),d=num($('d').value),x=num($('x').value)||0,mode=$('dm').value;
+ $('dl').innerHTML=mode==='w'?'週に通う日数<small>1か月＝週×52÷12（約4.33）</small>':'1か月に通う日数<small>出社・登校する日の数</small>';
+ var P=passes();
+ if(!(f>0)||!(d>=0)||x<0){$('o1').textContent='運賃と日数を入れてください';$('r1').innerHTML='';$('s1').textContent='';$('t2').innerHTML='';$('s2').textContent='';$('t3t').innerHTML='';$('o4').textContent='-';$('s4').textContent='';return}
+ var rt=f*2,days=mode==='w'?d*52/12:d,trips=days+x;
+ var ic=rt*trips;
+ var opts=[{n:'ICで毎回払う',pm:ic}].concat(P);
+ var best=opts.reduce(function(a,b){return b.pm<a.pm-1e-9?b:a});
+ $('o1').textContent=best.n+'（月'+y(best.pm)+'）';
+ var r=[['ICで毎回（1か月）',y(ic)]];P.forEach(function(p){r.push([p.n+'（1か月あたり）',y(p.pm)])});
+ r.push(['往復の運賃',y(rt)]);r.push(['1か月の往復の回数',dd(trips)+'回']);
+ box('r1',r);
+ var st='往復 '+f+'×2＝'+rt.toLocaleString('ja-JP')+'円。1か月の往復＝'+(mode==='w'?d+'×52÷12＝'+dd(days):dd(days))+(x?'＋休日'+x+'＝'+dd(trips):'')+'回。IC：'+rt.toLocaleString('ja-JP')+'×'+dd(trips)+'＝'+y(ic)+'。';
+ P.forEach(function(p){st+=p.n+'：'+p.p.toLocaleString('ja-JP')+(p.m>1?'÷'+p.m+'＝'+y(p.pm):'円')+'。'});
+ if(best.n!=='ICで毎回払う')st+='ICより1か月 '+y(ic-best.pm)+' 安い（'+best.m+'か月で '+y((ic-best.pm)*best.m)+'）。';
+ else if(P.length&&Math.min.apply(null,P.map(function(p){return p.pm}))-ic<0.5)st+='いちばん安い定期と同じ金額。';
+ else if(P.length)st+='いちばん安い定期より1か月 '+y(Math.min.apply(null,P.map(function(p){return p.pm}))-ic)+' 安い。';
+ $('s1').textContent=st;
+ // 2 損益分岐
+ if(P.length){
+  var h='<table><tr><th>買い方</th><th>1か月あたり</th><th>元が取れる往復</th><th>週あたり</th></tr>';
+  var s2='';
+  P.forEach(function(p){var be=p.pm/rt,need=Math.floor(r9(be))+1;h+='<tr><td>'+p.n+'</td><td>'+y(p.pm)+'</td><td>月'+need+'回〜</td><td>週'+dd(need*12/52)+'日〜</td></tr>';s2+=p.n+'：'+y(p.pm)+'÷'+rt.toLocaleString('ja-JP')+'＝'+dd(be)+'回 → '+(Number.isInteger(r9(be))?r9(be)+'回で同じ、':'')+need+'回以上で定期が安い。'});
+  $('t2').innerHTML=h+'</table>';$('s2').textContent=s2+'（週あたりは×12÷52、休日に使う回数もふくむ）';
+  // 3 table
+  var hh='<table><tr><th>週</th><th>IC</th>'+P.map(function(p){return '<th>'+p.n.replace('定期','')+'</th>'}).join('')+'</tr>';
+  for(var w=1;w<=5;w++){var t=w*52/12+x,c=rt*t,row=[c].concat(P.map(function(p){return p.pm})),mn=Math.min.apply(null,row);
+   hh+='<tr><td>'+w+'日</td>'+row.map(function(v){return '<td'+(Math.abs(v-mn)<1e-9?' class="best"':'')+'>'+y(v)+'</td>'}).join('')+'</tr>'}
+  $('t3t').innerHTML=hh+'</table>';
+ }else{$('t2').innerHTML='<p class="steps">定期の値段を1つ以上入れてください。</p>';$('s2').textContent='';$('t3t').innerHTML=''}
+ // 4
+ var pk=Number($('pk').value),pp=num($('t'+pk).value),ad=num($('ad').value);
+ if(pp>0&&ad>=0){var icp=rt*ad,df=pp-icp,be4=Math.floor(r9(pp/rt))+1;
+  $('o4').textContent=df>0?'定期のほうが '+y(df)+' 高かった':(df<0?'定期のほうが '+y(-df)+' 安かった':'同じ');
+  $('s4').textContent=pk+'か月定期 '+y(pp)+'。ICなら '+rt.toLocaleString('ja-JP')+'×'+ad+'回＝'+y(icp)+'。この期間に往復'+be4+'回以上なら定期が安い（休日に使った往復も回数に入れてください）。'}
+ else{$('o4').textContent='-';$('s4').textContent='4.で選んだ期間の定期の値段を1.に入れてください。'}
+ ev();
+ try{var q=new URLSearchParams();KEYS.forEach(function(k){q.set(k,$(k).value)});q.set('dm',mode);q.set('pk',$('pk').value);history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+try{var p=new URLSearchParams(location.search);
+ KEYS.forEach(function(k){if(p.has(k))$(k).value=p.get(k)});
+ if(p.get('dm')==='m')$('dm').value='m';
+ if(/^[136]$/.test(p.get('pk')||''))$('pk').value=p.get('pk');}catch(e){}
+$('dm').addEventListener('change',function(){$('d').value=$('dm').value==='m'?'20':'5';calc()});
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
