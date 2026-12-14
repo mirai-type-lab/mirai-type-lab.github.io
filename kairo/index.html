@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>直列回路・並列回路の電流と電圧の計算｜各抵抗の電流・電圧・電力の表と実験グラフから抵抗（途中式つき）</title>
+<meta name="description" content="電源の電圧と抵抗（2〜3個）から、直列回路・並列回路・直列と並列の組み合わせの全体の抵抗、各抵抗に流れる電流・かかる電圧・電力を表と途中式で計算。電圧と電流の実験データから抵抗と比例の確認も。中学理科2年の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kairo/">
+<meta property="og:title" content="直列回路・並列回路の電流と電圧の計算（途中式つき）">
+<meta property="og:description" content="各抵抗の電流・電圧・電力を表と途中式で。中学理科2年の答え合わせに。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kairo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"直列回路・並列回路の電流と電圧の計算","url":"https://mirai-type-lab.github.io/kairo/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"直列回路の電流と電圧はどうなる？","acceptedAnswer":{"@type":"Answer","text":"直列回路では、電流はどこでも同じ大きさです。各抵抗にかかる電圧の和が電源の電圧に等しく、全体の抵抗は各抵抗の和になります。"}},{"@type":"Question","name":"並列回路の電流と電圧はどうなる？","acceptedAnswer":{"@type":"Answer","text":"並列回路では、各抵抗にかかる電圧は電源の電圧と同じです。各抵抗に流れる電流の和が全体の電流になり、全体の抵抗は1/R＝1/R1＋1/R2で求めます。全体の抵抗は、どの抵抗よりも小さくなります。"}},{"@type":"Question","name":"10Ωと20Ωを並列につなぐと全体の抵抗は？","acceptedAnswer":{"@type":"Answer","text":"1/R＝1/10＋1/20＝3/20 なので R＝20/3≒6.67Ω です。2つのときは (R1×R2)÷(R1＋R2)＝200÷30 でも求められます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tb{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}.tb th,.tb td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:right}.tb th{color:#666;font-weight:400}
+.fig{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;text-align:center;color:#3b5bdb;margin-top:8px}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>直列回路・並列回路の計算</h1>
+<p class="sub">各抵抗の電流・電圧・電力を、表と途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。数は全角でも入れられます。</p>
+
+<h2>1. 回路の電流と電圧</h2>
+<div class="card">
+<div class="g">
+<span>つなぎ方</span><select id="md"><option value="s">直列（R1−R2−R3）</option><option value="p">並列（R1・R2・R3）</option><option value="m">R1 と（R2・R3の並列）を直列</option></select>
+<span>電源の電圧 (V)</span><input id="ve" inputmode="decimal" value="6">
+<span>R1 (Ω)</span><input id="r1" inputmode="decimal" value="10">
+<span>R2 (Ω)</span><input id="r2" inputmode="decimal" value="20">
+<span>R3 (Ω) <small>2個だけなら空に（組み合わせでは必要）</small></span><input id="r3" inputmode="decimal" value="">
+</div>
+<p class="fig" id="fg"></p>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+<div id="t1"></div>
+</div>
+
+<h2>2. 実験の結果から抵抗（電圧と電流のグラフ）</h2>
+<div class="card">
+<div class="g">
+<span>電流の単位</span><select id="iu"><option value="0.001">mA</option><option value="1">A</option></select>
+</div>
+<p class="note">「電圧, 電流」を1行に1組ずつ入れます（例：2, 100）。</p>
+<textarea id="dd">0, 0
+1.0, 50
+2.0, 100
+3.0, 150
+4.0, 200</textarea>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+<div id="t2"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>直列回路のきまりは？</dt><dd>電流はどこでも同じ（I＝I1＝I2）、電圧は分かれる（V＝V1＋V2）、全体の抵抗は和（R＝R1＋R2）です。抵抗が大きいほど、かかる電圧も大きくなります。</dd>
+<dt>並列回路のきまりは？</dt><dd>電圧はどこでも電源と同じ（V＝V1＝V2）、電流は分かれる（I＝I1＋I2）、全体の抵抗は 1/R＝1/R1＋1/R2 です。抵抗が小さいほど、流れる電流が大きくなります。</dd>
+<dt>豆電球を直列と並列でつなぐと、どちらが明るい？</dt><dd>同じ豆電球2個なら、並列のほうが1個あたりの電圧が電源と同じで電力が大きいので明るくなります。直列だと電圧が半分ずつになり、電力は並列の1/4になります。</dd>
+<dt>mA と A のかえ方は？</dt><dd>1A＝1000mA です。mA を A にするには1000でわり、A を mA にするには1000をかけます。オームの法則 V＝R×I は A で計算します。</dd>
+</dl>
+<p class="note">理科の問題の答え合わせ用の計算です。電源・導線・電流計の抵抗は0として計算しています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/ohm/?utm_source=kairo&amp;utm_medium=site&amp;utm_campaign=ohm">オームの法則・合成抵抗</a><a href="https://mirai-type-lab.github.io/hatsunetsu/?utm_source=kairo&amp;utm_medium=site&amp;utm_campaign=hatsunetsu">電流による発熱</a><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=kairo&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代</a><a href="https://mirai-type-lab.github.io/condenser/?utm_source=kairo&amp;utm_medium=site&amp;utm_campaign=condenser">コンデンサーと電場</a><a href="https://mirai-type-lab.github.io/?utm_source=kairo&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kairo_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、]/g,function(c){if(c==='，'||c==='、')return ',';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)x=0;return String(+x.toPrecision(4))}
+function ma(x){return f(x)+'A（'+f(x*1000)+'mA）'}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function c1(){var md=$('md').value,V=num($('ve').value),R=[num($('r1').value),num($('r2').value),num($('r3').value)],O=[],S=[];$('t1').innerHTML='';
+ if(!(V>=0)){$('fg').textContent='';err('o1','s1','電源の電圧を0以上の数で入れてください。');return}
+ if(!(R[0]>0)||!(R[1]>0)){$('fg').textContent='';err('o1','s1','R1とR2を0より大きい数で入れてください。');return}
+ var n=(R[2]>0)?3:2;if(md==='m'&&n<3){$('fg').textContent='';err('o1','s1','組み合わせでは R3 も入れてください。');return}
+ if(!isNaN(R[2])&&!(R[2]>0)){$('fg').textContent='';err('o1','s1','R3は0より大きい数か、空にしてください。');return}
+ var rs=R.slice(0,n),rows=[],Rt,It;
+ if(md==='s'){$('fg').textContent='電源 ─ '+rs.map(function(r,i){return 'R'+(i+1)}).join(' ─ ')+' ─ 電源';
+  Rt=0;rs.forEach(function(r){Rt+=r});It=V/Rt;
+  S.push('全体の抵抗＝'+rs.map(f).join('＋')+'＝'+f(Rt)+'Ω');
+  S.push('電流（どこも同じ）＝'+f(V)+'÷'+f(Rt)+'＝'+f(It)+'A');
+  rs.forEach(function(r,i){rows.push([i+1,r,It*r,It]);S.push('R'+(i+1)+'の電圧＝'+f(r)+'×'+f(It)+'＝'+f(It*r)+'V')});
+  S.push('確かめ：'+rows.map(function(x){return f(x[2])}).join('＋')+'＝'+f(V)+'V（電圧の和＝電源の電圧）')}
+ else if(md==='p'){$('fg').textContent='電源に R1'+(n===3?'・R2・R3':'・R2')+' をそれぞれつなぐ';
+  var inv=0;rs.forEach(function(r){inv+=1/r});Rt=1/inv;It=V/Rt;
+  S.push('1/R＝'+rs.map(function(r){return '1/'+f(r)}).join('＋')+'＝'+f(inv)+' → 全体の抵抗＝'+f(Rt)+'Ω'+(n===2?'（(R1×R2)÷(R1＋R2)＝'+f(rs[0]*rs[1])+'÷'+f(rs[0]+rs[1])+'）':''));
+  rs.forEach(function(r,i){rows.push([i+1,r,V,V/r]);S.push('R'+(i+1)+'の電流＝'+f(V)+'÷'+f(r)+'＝'+f(V/r)+'A（電圧は電源と同じ'+f(V)+'V）')});
+  S.push('全体の電流＝'+rows.map(function(x){return f(x[3])}).join('＋')+'＝'+f(It)+'A')}
+ else{$('fg').textContent='電源 ─ R1 ─ ［R2 と R3 の並列］ ─ 電源';
+  var Rp=rs[1]*rs[2]/(rs[1]+rs[2]);Rt=rs[0]+Rp;It=V/Rt;var V1=It*rs[0],Vp=It*Rp;
+  S.push('R2とR3の並列＝('+f(rs[1])+'×'+f(rs[2])+')÷('+f(rs[1])+'＋'+f(rs[2])+')＝'+f(Rp)+'Ω');
+  S.push('全体の抵抗＝'+f(rs[0])+'＋'+f(Rp)+'＝'+f(Rt)+'Ω、全体の電流＝'+f(V)+'÷'+f(Rt)+'＝'+f(It)+'A');
+  S.push('R1の電圧＝'+f(rs[0])+'×'+f(It)+'＝'+f(V1)+'V、並列部分の電圧＝'+f(V)+'−'+f(V1)+'＝'+f(Vp)+'V');
+  S.push('R2の電流＝'+f(Vp)+'÷'+f(rs[1])+'＝'+f(Vp/rs[1])+'A、R3の電流＝'+f(Vp)+'÷'+f(rs[2])+'＝'+f(Vp/rs[2])+'A（和＝'+f(It)+'A）');
+  rows.push([1,rs[0],V1,It]);rows.push([2,rs[1],Vp,Vp/rs[1]]);rows.push([3,rs[2],Vp,Vp/rs[2]])}
+ O.push(['全体の抵抗',f(Rt)+' Ω']);O.push(['全体の電流',ma(It)]);O.push(['全体の電力',f(V*It)+' W',1]);
+ box('o1',O);$('s1').innerHTML=S.join('<br>');
+ var h='<table class="tb"><tr><th>抵抗</th><th>Ω</th><th>電圧 (V)</th><th>電流 (A)</th><th>mA</th><th>電力 (W)</th></tr>';
+ rows.forEach(function(x){h+='<tr><td>R'+x[0]+'</td><td>'+f(x[1])+'</td><td>'+f(x[2])+'</td><td>'+f(x[3])+'</td><td>'+f(x[3]*1000)+'</td><td>'+f(x[2]*x[3])+'</td></tr>'});
+ $('t1').innerHTML=h+'</table>'}
+function c2(){var u=+$('iu').value,O=[],S=[];$('t2').innerHTML='';
+ var L=z2h($('dd').value).split(/\n/).map(function(l){return l.split(/[\s,]+/).filter(function(x){return x!==''}).map(Number)}).filter(function(a){return a.length});
+ if(!L.length||L.some(function(a){return a.length<2||!(a[0]>=0)||!(a[1]>=0)})){err('o2','s2','「電圧, 電流」を1行に1組ずつ、数で入れてください。');return}
+ var P=L.filter(function(a){return a[1]>0}),sxy=0,sxx=0;
+ if(!P.length){err('o2','s2','電流が0より大きい行を1つ以上入れてください。');return}
+ L.forEach(function(a){var I=a[1]*u;sxy+=a[0]*I;sxx+=I*I});
+ var Rf=sxy/sxx,Rs=P.map(function(a){return a[0]/(a[1]*u)}),mx=Math.max.apply(null,Rs),mn=Math.min.apply(null,Rs);
+ var h='<table class="tb"><tr><th>電圧 (V)</th><th>電流</th><th>電圧÷電流 (Ω)</th></tr>';
+ L.forEach(function(a){h+='<tr><td>'+f(a[0])+'</td><td>'+f(a[1])+(u<1?' mA':' A')+'</td><td>'+(a[1]>0?f(a[0]/(a[1]*u)):'-')+'</td></tr>'});
+ $('t2').innerHTML=h+'</table>';
+ O.push(['抵抗（原点を通る直線で）',f(Rf)+' Ω',1]);O.push(['いちばん小さい値',f(mn)+' Ω']);O.push(['いちばん大きい値',f(mx)+' Ω']);
+ var ok=(mx-mn)<=0.05*mx;O.push(['電圧と電流の関係',ok?'比例している（オームの法則が成り立つ）':'比例からずれている（電熱線の温度変化や読みとり誤差を確かめる）',1]);
+ if(u<1)S.push('mAをAに：電流÷1000');
+ S.push('抵抗＝電圧÷電流。例：'+f(P[0][0])+'÷'+f(P[0][1]*u)+'＝'+f(Rs[0])+'Ω');
+ S.push('グラフの傾き（電流が横軸なら）が抵抗。全部の点に近い原点を通る直線で求めると '+f(Rf)+'Ω');
+ box('o2',O);$('s2').innerHTML=S.join('<br>')}
+var IDS=['md','ve','r1','r2','r3','iu','dd'];
+function all(){c1();c2()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',all)});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
