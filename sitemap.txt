@@ -345,3 +345,4 @@ https://mirai-type-lab.github.io/hatsunetsu/
 https://mirai-type-lab.github.io/mitsudo/
 https://mirai-type-lab.github.io/dosu/
 https://mirai-type-lab.github.io/sanheiho/
+https://mirai-type-lab.github.io/tape/

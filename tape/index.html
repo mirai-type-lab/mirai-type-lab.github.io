@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>記録タイマーと平均の速さの計算｜テープの長さ・打点・1/50秒と1/60秒・等速直線運動（途中式つき）</title>
+<meta name="description" content="記録タイマーのテープの長さと打点の数から各区間の時間と平均の速さ、速さの増え方（一定か・ふえるか）を、東日本1秒50打点・西日本60打点の両方で計算。距離と時間から平均の速さ cm/s・m/s・km/h、等速直線運動の移動距離も途中式つき。中学理科3年の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tape/">
+<meta property="og:title" content="記録タイマーと平均の速さの計算（途中式つき）">
+<meta property="og:description" content="テープの長さと打点から、区間の時間・平均の速さ・速さのふえ方を途中式つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tape/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"記録タイマーと平均の速さの計算","url":"https://mirai-type-lab.github.io/tape/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"記録タイマーの5打点は何秒？","acceptedAnswer":{"@type":"Answer","text":"1秒間に50回打つ記録タイマー（東日本・50Hz）なら1打点は1/50秒なので、5打点は5÷50＝0.1秒です。1秒間に60回打つ記録タイマー（西日本・60Hz）なら6打点で0.1秒です。"}},{"@type":"Question","name":"テープから平均の速さを求めるには？","acceptedAnswer":{"@type":"Answer","text":"平均の速さ＝移動距離÷かかった時間です。5打点ごとに切ったテープ（0.1秒分）の長さが3.6cmなら、3.6÷0.1＝36cm/sです。"}},{"@type":"Question","name":"斜面を下る台車のテープはどうなる？","acceptedAnswer":{"@type":"Answer","text":"斜面を下る台車は速さがだんだん速くなるので、同じ時間ごとに切ったテープはだんだん長くなります。テープの長さが一定の割合でふえていれば、速さが一定の割合でふえていることがわかります。テープの長さが同じなら等速直線運動です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tb{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}.tb th,.tb td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:right}.tb th{color:#666;font-weight:400}.bar{display:inline-block;height:10px;background:#3b5bdb;border-radius:2px;vertical-align:middle}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>記録タイマーと平均の速さの計算</h1>
+<p class="sub">テープの長さと打点から、時間・平均の速さ・速さのふえ方を途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。数は全角でも入れられます。</p>
+
+<h2>1. 記録タイマーのテープ</h2>
+<div class="card">
+<div class="g">
+<span>1秒間に打つ回数 <small>東日本はふつう50、西日本は60（問題文にしたがう）</small></span><select id="hz"><option value="50">50回（1打点＝1/50秒）</option><option value="60">60回（1打点＝1/60秒）</option></select>
+<span>何打点ごとに切ったか <small>例：5打点ごと</small></span><input id="dt" inputmode="decimal" value="5">
+</div>
+<p class="note">切ったテープの長さ (cm) を、左（はじめ）から順に「,」か空白で区切って入れます。</p>
+<textarea id="tl">1.2, 2.4, 3.6, 4.8, 6.0, 7.2</textarea>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+<div id="t1"></div>
+</div>
+
+<h2>2. 平均の速さ（距離と時間から）</h2>
+<div class="card">
+<div class="g">
+<span>移動距離</span><input id="bd" inputmode="decimal" value="150">
+<span>距離の単位</span><select id="bu"><option value="1">cm</option><option value="100">m</option><option value="100000">km</option></select>
+<span>かかった時間</span><input id="bt" inputmode="decimal" value="2.5">
+<span>時間の単位</span><select id="bv"><option value="1">秒</option><option value="60">分</option><option value="3600">時間</option></select>
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 等速直線運動（一定の速さで進む）</h2>
+<div class="card">
+<div class="g">
+<span>速さ (cm/s)</span><input id="cv" inputmode="decimal" value="40">
+<span>時間 (秒) <small>距離から時間を求めるときは空に</small></span><input id="ct" inputmode="decimal" value="3">
+<span>移動距離 (cm) <small>時間を求めるときに入れる</small></span><input id="cd" inputmode="decimal" value="">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>1打点は何秒？</dt><dd>1秒間に50回打つ記録タイマーなら 1÷50＝0.02秒、60回なら 1÷60≒0.0167秒です。50回のタイマーで5打点、60回のタイマーで6打点がちょうど0.1秒になるので、問題ではこの区切りがよく使われます。</dd>
+<dt>平均の速さと瞬間の速さのちがいは？</dt><dd>平均の速さは、ある区間を一定の速さで進んだとみなした速さ（距離÷時間）です。瞬間の速さは、ごく短い時間で見た速さで、スピードメーターに出る速さです。記録タイマーのテープを短く切るほど、瞬間の速さに近くなります。</dd>
+<dt>テープの長さがふえる・同じ・へるはそれぞれ何の運動？</dt><dd>同じ時間ごとのテープが長くなっていくのは速さがふえる運動（斜面を下る・落下など）、同じ長さなら等速直線運動（水平面でまさつがない場合など）、短くなっていくのは速さがへる運動（斜面を上る・まさつで止まるなど）です。</dd>
+<dt>cm/s を km/h にするには？</dt><dd>1cm/s は1時間（3600秒）で3600cm＝0.036km 進むので、cm/s の数に 0.036 をかけると km/h になります。m/s なら 3.6 をかけます。</dd>
+</dl>
+<p class="note">理科の問題の答え合わせ用の計算です。打点の間かくの読みまちがい（はじめの打点が重なっている部分など）に気をつけてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/hayasa/?utm_source=tape&amp;utm_medium=site&amp;utm_campaign=hayasa">速さ・時間・距離（はじき）</a><a href="https://mirai-type-lab.github.io/touka/?utm_source=tape&amp;utm_medium=site&amp;utm_campaign=touka">等加速度運動</a><a href="https://mirai-type-lab.github.io/moment/?utm_source=tape&amp;utm_medium=site&amp;utm_campaign=moment">力のつりあいとモーメント</a><a href="https://mirai-type-lab.github.io/bane/?utm_source=tape&amp;utm_medium=site&amp;utm_campaign=bane">ばねののび</a><a href="https://mirai-type-lab.github.io/?utm_source=tape&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','tape_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、：]/g,function(c){if(c==='，'||c==='、')return ',';if(c==='：')return ':';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)x=0;return String(+x.toPrecision(4))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function c1(){var hz=+$('hz').value,d=num($('dt').value),O=[],S=[];$('t1').innerHTML='';
+ var L=z2h($('tl').value).split(/[\s,]+/).filter(function(x){return x!==''}).map(Number);
+ if(!(d>0)){err('o1','s1','何打点ごとに切ったかを0より大きい数で入れてください。');return}
+ if(!L.length||L.some(function(x){return !(x>=0)})){err('o1','s1','テープの長さを数で入れてください（例：1.2, 2.4, 3.6）。');return}
+ var t=d/hz,sum=0;L.forEach(function(x){sum+=x});
+ S.push('1打点＝1÷'+hz+'＝'+f(1/hz)+'秒、'+f(d)+'打点＝'+f(d)+'÷'+hz+'＝'+f(t)+'秒');
+ S.push('各テープの平均の速さ＝長さ÷'+f(t)+'秒（例：'+f(L[0])+'÷'+f(t)+'＝'+f(L[0]/t)+'cm/s）');
+ var T=L.length*t;O.push(['1本あたりの時間',f(t)+' 秒']);O.push(['全体の時間',f(T)+' 秒']);O.push(['全体の距離',f(sum)+' cm']);O.push(['全体の平均の速さ',f(sum/T)+' cm/s',0]);
+ S.push('全体の平均の速さ＝'+f(sum)+'÷('+f(t)+'×'+L.length+')＝'+f(sum)+'÷'+f(T)+'＝'+f(sum/T)+'cm/s');
+ if(L.length>=2){var D=[];for(var i=1;i<L.length;i++)D.push(L[i]-L[i-1]);
+  var mx=Math.max.apply(null,D),mn=Math.min.apply(null,D),avg=(L[L.length-1]-L[0])/(L.length-1),tol=0.05*Math.max.apply(null,L)+1e-9,kind;
+  if(Math.abs(mx)<=tol&&Math.abs(mn)<=tol)kind='長さがほぼ同じ → 速さが一定（等速直線運動）';
+  else if(mn>0&&mx-mn<=tol)kind='一定の割合で長くなる → 速さが一定の割合でふえる（斜面を下る運動など）';
+  else if(mx<0&&mx-mn<=tol)kind='一定の割合で短くなる → 速さが一定の割合でへる（斜面を上る運動など）';
+  else if(mn>=0)kind='だんだん長くなる → 速さがふえている（ふえ方は一定ではない）';
+  else if(mx<=0)kind='だんだん短くなる → 速さがへっている';
+  else kind='長くなったり短くなったりしている';
+  O.push(['運動のようす',kind,1]);
+  if(Math.abs(mx-mn)<=tol&&Math.abs(avg)>tol){var a=(avg/t)/t;O.push(['1本ごとの長さのふえ方',f(avg)+' cm']);O.push(['速さのふえ方（1秒あたり）',f(a)+' cm/s²']);
+   S.push('となりのテープの差は平均'+f(avg)+'cm → 速さは'+f(t)+'秒ごとに'+f(avg)+'÷'+f(t)+'＝'+f(avg/t)+'cm/s ずつふえる（1秒で'+f(a)+'cm/s）')}}
+ box('o1',O);$('s1').innerHTML=S.join('<br>');
+ var m=Math.max.apply(null,L)||1,h='<table class="tb"><tr><th>番号</th><th>時間 (秒)</th><th>長さ (cm)</th><th>平均の速さ (cm/s)</th><th style="text-align:left">長さ</th></tr>';
+ L.forEach(function(x,i){h+='<tr><td>'+(i+1)+'</td><td>'+f(i*t)+'〜'+f((i+1)*t)+'</td><td>'+f(x)+'</td><td>'+f(x/t)+'</td><td style="text-align:left"><span class="bar" style="width:'+Math.round(60*x/m)+'px"></span></td></tr>'});
+ $('t1').innerHTML=h+'</table>'}
+function c2(){var d=num($('bd').value),u=+$('bu').value,t=num($('bt').value),v=+$('bv').value,O=[],S=[];
+ if(!(d>=0)||!(t>0)){err('o2','s2','距離と時間（0より大きい数）を入れてください。');return}
+ var cm=d*u,s=t*v,cs=cm/s;
+ if(u!==1)S.push('距離をcmに：'+f(d)+'×'+u+'＝'+f(cm)+'cm');if(v!==1)S.push('時間を秒に：'+f(t)+'×'+v+'＝'+f(s)+'秒');
+ S.push('平均の速さ＝'+f(cm)+'÷'+f(s)+'＝'+f(cs)+'cm/s');S.push('m/s＝'+f(cs)+'÷100＝'+f(cs/100)+'、km/h＝'+f(cs/100)+'×3.6＝'+f(cs*0.036));
+ O.push(['平均の速さ',f(cs)+' cm/s',1]);O.push(['m/s',f(cs/100)]);O.push(['km/h',f(cs*0.036)]);O.push(['m/分',f(cs*0.6)]);
+ box('o2',O);$('s2').innerHTML=S.join('<br>')}
+function c3(){var v=num($('cv').value),t=num($('ct').value),d=num($('cd').value),O=[],S=[];
+ if(!(v>0)){err('o3','s3','速さを0より大きい数で入れてください。');return}
+ if(t>=0){O.push(['移動距離',f(v*t)+' cm',1]);O.push(['m',f(v*t/100)]);S.push('距離＝速さ×時間＝'+f(v)+'×'+f(t)+'＝'+f(v*t)+'cm')}
+ else if(d>=0){O.push(['かかる時間',f(d/v)+' 秒',1]);O.push(['分',f(d/v/60)]);S.push('時間＝距離÷速さ＝'+f(d)+'÷'+f(v)+'＝'+f(d/v)+'秒')}
+ else{err('o3','s3','時間か移動距離を入れてください。');return}
+ S.push('等速直線運動では、時間と移動距離は比例する（グラフは原点を通る直線）。速さ−時間のグラフは横軸に平行な直線。');
+ box('o3',O);$('s3').innerHTML=S.join('<br>')}
+var IDS=['hz','dt','tl','bd','bu','bt','bv','cv','ct','cd'];
+function all(){c1();c2();c3()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',all)});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
