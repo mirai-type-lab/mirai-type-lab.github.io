@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>標本調査の計算｜標本の割合から母集団を推定・袋の玉の数・乱数で無作為抽出（途中式つき）</title>
+<meta name="description" content="標本の割合から母集団の数を推定、印をつけた玉（赤玉を入れる・印をつけて戻す）から袋の中の玉の数を推定、標本の平均から全体の合計を推定、乱数で無作為に選ぶ、母比率の95％信頼区間と必要な標本の大きさを途中式つきで計算。中学数学3年・高校数学Bの答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hyohon/">
+<meta property="og:title" content="標本調査の計算（途中式つき）">
+<meta property="og:description" content="標本の割合から母集団を推定・袋の玉の数・無作為抽出・信頼区間を途中式で。中学数学3年・高校数学Bの答え合わせに。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hyohon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"標本調査の計算","url":"https://mirai-type-lab.github.io/hyohon/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"標本調査で母集団の数を推定するには？","acceptedAnswer":{"@type":"Answer","text":"標本の中の割合が、母集団の中の割合とほぼ同じと考えます。母集団の数×(標本で当てはまった数÷標本の大きさ)で推定します。"}},{"@type":"Question","name":"袋に赤玉を入れて白玉の数を推定するには？","acceptedAnswer":{"@type":"Answer","text":"赤玉m個を入れてよく混ぜ、n個取り出して赤玉がx個なら、白玉：赤玉＝(n−x)：x と考えて、白玉はおよそ m×(n−x)÷x 個です。"}},{"@type":"Question","name":"全数調査と標本調査のちがいは？","acceptedAnswer":{"@type":"Answer","text":"全数調査は集団のすべてを調べます（国勢調査など）。標本調査は一部を無作為に取り出して調べ、全体を推定します（世論調査・製品の検査など）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input,textarea{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;height:72px;margin-top:8px}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tb{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}.tb th,.tb td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:right}.tb th{color:#666;font-weight:400}
+.fig{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;text-align:center;color:#3b5bdb;margin-top:8px}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>標本調査の計算</h1>
+<p class="sub">母集団の推定・袋の玉の数・無作為抽出を、途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。数は全角でも入れられます。推定の答えは「およそ」の数です。</p>
+
+<h2>1. 標本の割合から母集団の数を推定</h2>
+<div class="card">
+<div class="g">
+<span>母集団の大きさ（全体の数）</span><input id="a1" inputmode="decimal" value="5000">
+<span>標本の大きさ（取り出した数）</span><input id="a2" inputmode="decimal" value="200">
+<span>標本の中で当てはまった数<small>不良品・ある答えの人など</small></span><input id="a3" inputmode="decimal" value="6">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 袋の中の玉の数を推定</h2>
+<div class="card">
+<div class="g">
+<span>やり方</span><select id="bm"><option value="add">別の色の玉（赤玉）を入れて混ぜる</option><option value="mark">取り出した玉に印をつけて戻す</option></select>
+<span id="bl">入れた赤玉の数</span><input id="b1" inputmode="decimal" value="100">
+<span>よく混ぜて取り出した数</span><input id="b2" inputmode="decimal" value="50">
+<span id="bl3">その中の赤玉の数</span><input id="b3" inputmode="decimal" value="4">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 標本の平均から全体の合計を推定</h2>
+<div class="card">
+<div class="g">
+<span>全体の数<small>本の総ページ数なら1ページ、など</small></span><input id="c1" inputmode="decimal" value="300">
+</div>
+<span style="font-size:14px">標本の値（スペース・改行・カンマ区切り）</span>
+<textarea id="c2">352 410 389 401 376 395 368 422 380 407</textarea>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 乱数で無作為に選ぶ</h2>
+<div class="card">
+<div class="g">
+<span>番号の範囲 1〜</span><input id="d1" inputmode="numeric" value="40">
+<span>選ぶ数</span><input id="d2" inputmode="numeric" value="5">
+</div>
+<button class="c" id="dg" type="button">選ぶ（もう一度押すと選び直し）</button>
+<div class="res" id="o4"></div>
+<p class="note">同じ番号は2回選びません。ブラウザの乱数を使い、結果はどこにも送りません。</p>
+</div>
+
+<h2>5. 母比率の推定（高校数学B）</h2>
+<div class="card">
+<div class="g">
+<span>標本の大きさ n</span><input id="e1" inputmode="decimal" value="400">
+<span>当てはまった数</span><input id="e2" inputmode="decimal" value="240">
+<span>信頼度</span><select id="e3"><option value="1.96">95％（1.96）</option><option value="2.58">99％（2.58）</option></select>
+<span>誤差をこれ以下にしたい<small>必要な n の計算用。0.03＝±3％</small></span><input id="e4" inputmode="decimal" value="0.03">
+</div>
+<div class="res" id="o5"></div>
+<div class="steps" id="s5"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>母集団・標本とは？</dt><dd>調べたい集団全体が母集団、その中から取り出して実際に調べる一部が標本です。取り出した数を標本の大きさといいます。</dd>
+<dt>なぜ「無作為に」取り出すの？</dt><dd>かたよりなく選ばないと、標本の割合が母集団の割合とずれてしまうからです。くじや乱数を使って、どれも同じ確からしさで選ばれるようにします。</dd>
+<dt>袋の玉の問題で「印をつけて戻す」と「赤玉を入れる」のちがいは？</dt><dd>赤玉を入れる方法では、もとの玉の数＝赤玉の数×(取り出した数−赤玉の数)÷赤玉の数 です。印をつけて戻す方法では、袋の玉の数＝印をつけた数×取り出した数÷印のついた数 です（印をつけた玉ももとの玉なので引きません）。</dd>
+<dt>答えは「およそ何個」と聞かれたら？</dt><dd>推定なので、問題の指示に合わせて一の位や十の位で四捨五入して答えます。このページでは両方を出しています。</dd>
+<dt>信頼区間の意味は？</dt><dd>95％信頼区間は、同じやり方で何度も標本を取って区間を作ると、およそ95％の区間が本当の母比率をふくむ、という意味です。</dd>
+</dl>
+<p class="note">数学の問題の答え合わせ用の計算です。実際の調査では、選び方のかたよりや答えない人の影響も考える必要があります。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kotaisu/?utm_source=hyohon&amp;utm_medium=site&amp;utm_campaign=kotaisu">標識再捕法（個体数）</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=hyohon&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率</a><a href="https://mirai-type-lab.github.io/dosu/?utm_source=hyohon&amp;utm_medium=site&amp;utm_campaign=dosu">度数分布表</a><a href="https://mirai-type-lab.github.io/bunseki/?utm_source=hyohon&amp;utm_medium=site&amp;utm_campaign=bunseki">データの分析</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=hyohon&amp;utm_medium=site&amp;utm_campaign=wariai">割合</a><a href="https://mirai-type-lab.github.io/?utm_source=hyohon&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','hyohon_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-9)x=0;return String(+x.toPrecision(6))}
+function r1(x){return String(Math.round(x))}function r10(x){return String(Math.round(x/10)*10)}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function c1(){var N=num($('a1').value),n=num($('a2').value),x=num($('a3').value);
+ if(!(N>0)||!(n>0)||!(x>=0)){err('o1','s1','3つとも数で入れてください（全体と標本は0より大きく）。');return}
+ if(x>n){err('o1','s1','当てはまった数は、標本の大きさ以下にしてください。');return}
+ if(n>N){err('o1','s1','標本の大きさは、母集団の大きさ以下にしてください。');return}
+ var p=x/n,E=N*p;
+ box('o1',[['標本の中の割合',f(p)+'（'+f(p*100)+'％）'],['母集団の中の推定数',f(E)],['一の位で四捨五入','およそ '+r1(E)],['十の位で四捨五入','およそ '+r10(E)]]);
+ $('s1').innerHTML='標本の割合＝'+f(x)+'÷'+f(n)+'＝'+f(p)+'<br>母集団でも同じ割合と考えて '+f(N)+'×'+f(x)+'÷'+f(n)+'＝'+f(E)+'<br>（比で：x：'+f(N)+'＝'+f(x)+'：'+f(n)+'）'}
+function lb(){var m=$('bm').value;$('bl').textContent=m==='add'?'入れた赤玉の数':'印をつけて戻した数';$('bl3').textContent=m==='add'?'その中の赤玉の数':'その中の印のついた数'}
+function c2(){lb();var m=$('bm').value,a=num($('b1').value),n=num($('b2').value),x=num($('b3').value);
+ if(!(a>0)||!(n>0)||!(x>0)){err('o2','s2','3つとも0より大きい数で入れてください（印・赤玉が0個だと推定できません）。');return}
+ if(x>n){err('o2','s2','印・赤玉の数は、取り出した数以下にしてください。');return}
+ if(m==='add'){var w=a*(n-x)/x,t=a*n/x;
+  box('o2',[['もとの玉（白玉）の推定',f(w)+' 個'],['赤玉を入れた後の全体',f(t)+' 個'],['白玉・一の位で四捨五入','およそ '+r1(w)+' 個'],['白玉・十の位で四捨五入','およそ '+r10(w)+' 個']]);
+  $('s2').innerHTML='取り出した中の白玉＝'+f(n)+'−'+f(x)+'＝'+f(n-x)+'個<br>白玉：赤玉＝'+f(n-x)+'：'+f(x)+' が袋の中でも同じと考えて<br>白玉＝'+f(a)+'×'+f(n-x)+'÷'+f(x)+'＝'+f(w)+'個'}
+ else{var T=a*n/x;
+  box('o2',[['袋の玉の推定数',f(T)+' 個'],['印のついた割合',f(x/n)],['一の位で四捨五入','およそ '+r1(T)+' 個'],['十の位で四捨五入','およそ '+r10(T)+' 個']]);
+  $('s2').innerHTML='印のついた割合＝'+f(x)+'÷'+f(n)+'＝'+f(x/n)+'<br>袋全体でも同じ割合と考えて　全体×'+f(x/n)+'＝'+f(a)+'<br>全体＝'+f(a)+'×'+f(n)+'÷'+f(x)+'＝'+f(T)+'個'}}
+function c3(){var N=num($('c1').value),L=z2h($('c2').value).split(/[\s,、]+/).filter(function(s){return s!==''}).map(num);
+ if(!(N>0)){err('o3','s3','全体の数を0より大きい数で入れてください。');return}
+ if(!L.length||L.some(function(v){return !isFinite(v)})){err('o3','s3','標本の値を数で入れてください。');return}
+ var s=L.reduce(function(a,b){return a+b},0),av=s/L.length,E=av*N;
+ box('o3',[['標本の大きさ',String(L.length)],['標本の平均',f(av)],['全体の合計の推定',f(E),1],['十の位で四捨五入','およそ '+r10(E)],['上から2けた','およそ '+f(+E.toPrecision(2))]]);
+ $('s3').innerHTML='標本の合計＝'+f(s)+'、平均＝'+f(s)+'÷'+L.length+'＝'+f(av)+'<br>全体の合計≒平均×全体の数＝'+f(av)+'×'+f(N)+'＝'+f(E)}
+function rnd(k){var u=new Uint32Array(1);var lim=Math.floor(4294967296/k)*k,v;do{crypto.getRandomValues(u);v=u[0]}while(v>=lim);return v%k}
+function c4(){var N=num($('d1').value),k=num($('d2').value);
+ if(!(N>=1&&N<=100000&&N%1===0)||!(k>=1&&k%1===0)){$('o4').innerHTML='<div class="w">範囲は1〜100000の整数、選ぶ数は1以上の整数で入れてください。</div>';return}
+ if(k>N){$('o4').innerHTML='<div class="w">選ぶ数は範囲の数以下にしてください。</div>';return}
+ var S={},A=[];while(A.length<k){var v=rnd(N)+1;if(!S[v]){S[v]=1;A.push(v)}}
+ var B=A.slice().sort(function(a,b){return a-b});
+ box('o4',[['選ばれた番号（小さい順）',B.join('、'),1],['選んだ順',A.join('、'),1]])}
+function c5(){var n=num($('e1').value),x=num($('e2').value),z=num($('e3').value),e=num($('e4').value);
+ if(!(n>0)||!(x>=0)||x>n){err('o5','s5','標本の大きさは0より大きく、当てはまった数は0以上で標本の大きさ以下にしてください。');return}
+ var p=x/n,se=Math.sqrt(p*(1-p)/n),lo=Math.max(0,p-z*se),hi=Math.min(1,p+z*se),S=[];
+ S.push('標本比率 p̂＝'+f(x)+'÷'+f(n)+'＝'+f(p));
+ S.push('√(p̂(1−p̂)/n)＝√('+f(p)+'×'+f(1-p)+'÷'+f(n)+')＝'+f(se));
+ S.push('区間＝'+f(p)+'±'+f(z)+'×'+f(se)+'＝'+f(p)+'±'+f(z*se)+' → '+f(lo)+'〜'+f(hi));
+ var R=[['標本比率',f(p)+'（'+f(p*100)+'％）'],['誤差 ±',f(z*se)],['信頼区間',f(lo)+' 〜 '+f(hi),1]];
+ if(e>0&&e<1){var nn=Math.ceil((z/e)*(z/e)*p*(1-p)-1e-9),nh=Math.ceil((z/e)*(z/e)*0.25-1e-9);
+  S.push('必要な n：('+f(z)+'÷'+f(e)+')²×p̂(1−p̂)＝'+f((z/e)*(z/e)*p*(1-p))+' → '+nn+' 以上（p がわからないときは p＝0.5 で '+nh+' 以上）');
+  R.push(['誤差±'+f(e)+'に必要な n',nn+' 以上'],['p不明（0.5）なら',nh+' 以上'])}
+ if(n*p<5||n*(1-p)<5)S.push('※ 標本が小さい・割合が0や1に近いと、この近似は合いにくくなります。');
+ box('o5',R);$('s5').innerHTML=S.join('<br>')}
+var IDS=['a1','a2','a3','bm','b1','b2','b3','c1','c2','d1','d2','e1','e2','e3','e4'];
+function all(){c1();c2();c3();c5()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',all)});
+$('dg').addEventListener('click',function(){ev();c4()});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();c4();
+})();
+</script>
+</body>
+</html>
