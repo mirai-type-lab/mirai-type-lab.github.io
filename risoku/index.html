@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>預金の利息計算（税引後）｜定期預金の利息はいくら？20.315％の税金も</title>
+<meta name="description" content="定期預金・普通預金の利息を、預ける額・年利・期間から計算。税金（所得税・復興特別所得税15.315％と住民税5％、合計20.315％）を引いた手取りの利息、単利と半年複利、金利別の早見表、目標の利息に必要な額も。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/risoku/">
+<meta property="og:title" content="預金の利息計算（税引後の手取りつき）">
+<meta property="og:description" content="100万円を年0.5％で1年預けると、税引後の利息はいくら？">
+<meta property="og:url" content="https://mirai-type-lab.github.io/risoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"預金の利息計算（税引後）","url":"https://mirai-type-lab.github.io/risoku/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"預金の利息にかかる税金は何％？","acceptedAnswer":{"@type":"Answer","text":"所得税と復興特別所得税で15.315％、ほかに住民税（地方税）5％で、合計20.315％です。銀行が利息から差し引く源泉分離課税なので、確定申告はしません（国税庁 タックスアンサー No.1310）。"}},{"@type":"Question","name":"100万円を年0.5％で1年預けると利息はいくら？","acceptedAnswer":{"@type":"Answer","text":"税引前は5,000円、税金は所得税等765円＋住民税250円で1,015円、手取りの利息は3,985円です（単利の目安）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px}
+.res div.r b{color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{max-height:320px;overflow:auto;margin-top:8px}
+.tb{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}.tb th,.tb td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:right;white-space:nowrap}.tb th{color:#666;font-weight:400;position:sticky;top:0;background:#fff}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>預金の利息計算（税引後）</h1>
+<p class="sub">定期預金・普通預金の利息は、税金を引くといくら？</p>
+<p class="note">入っている数は例です。銀行の店頭やアプリにある「年利（％）」に入れかえてください。数は全角やカンマつきでも入れられます。</p>
+
+<h2>1. 預けた額から利息を計算</h2>
+<div class="card">
+<div class="g">
+<span>預ける額（円）</span><input id="p" inputmode="numeric" value="1000000">
+<span>年利（％）<small>「年0.5％」なら 0.5</small></span><input id="r" inputmode="decimal" value="0.5">
+<span>期間の数</span><input id="n" inputmode="numeric" value="1">
+<span>期間の単位</span><select id="u"><option value="y">年</option><option value="m">か月</option><option value="d">日</option></select>
+<span>利息の付け方<small>3年以上の定期で選べる銀行もあります</small></span><select id="k"><option value="s">単利（利息は最後にまとめて）</option><option value="h">半年複利（半年ごとに元金に足す）</option></select>
+</div>
+<button class="c" id="b1">計算する</button>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+<div class="tw" id="t1"></div>
+</div>
+
+<h2>2. 目標の利息から、預ける額を逆算</h2>
+<div class="card">
+<div class="g">
+<span>1年でほしい手取りの利息（円）</span><input id="g" inputmode="numeric" value="10000">
+<span>年利（％）</span><input id="gr" inputmode="decimal" value="0.5">
+</div>
+<button class="c" id="b2">計算する</button>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>利息にかかる税金は何％？</dt><dd>預貯金の利息には、所得税と復興特別所得税で15.315％、ほかに住民税（地方税）5％がかかり、合計20.315％です。銀行が利息から差し引いて納める「源泉分離課税」なので、確定申告はしません（国税庁 タックスアンサー No.1310）。</dd>
+<dt>2027年から税率は変わる？</dt><dd>2027年（令和9年）分からは防衛特別所得税ができ、復興特別所得税の率が下がりますが、国税庁は「合計税率に変更はありません」としています。このページは合計 15.315％＋5％ で計算しています。</dd>
+<dt>「年利0.5％」で6か月預けると？</dt><dd>年利は1年あたりの率なので、6か月なら半分の0.25％ぶんです。100万円なら税引前2,500円です。日数で計算する銀行では「元金×年利×日数÷365」になります。</dd>
+<dt>単利と半年複利のちがいは？</dt><dd>単利は、利息を最後にまとめて受け取る計算です。半年複利は、半年ごとに付いた利息を元金に足し、次の半年はふえた元金に利息が付きます。長く預けるほど少し多くなります。</dd>
+<dt>銀行の金額と1円ずれるのは？</dt><dd>銀行によって、日数で数えるか月で数えるか、端数の切り捨ての順番、中間に利息を払うかどうか（中間利払い）がちがいます。このページは、利息・所得税等・住民税をそれぞれ1円未満切り捨てにした目安です。</dd>
+</dl>
+<p class="note">このページは目安の計算で、特定の銀行や商品をすすめるものではありません。実際の利息・税額は銀行の案内や明細で確かめてください。法人の口座や、障害者等の少額貯蓄非課税制度（マル優）の対象は計算がちがいます。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=risoku&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=risoku&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/ribo/?utm_source=risoku&amp;utm_medium=site&amp;utm_campaign=ribo">リボ払い・分割払いの手数料</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=risoku&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/gensen/?utm_source=risoku&amp;utm_medium=site&amp;utm_campaign=gensen">源泉徴収税額計算</a><a href="https://mirai-type-lab.github.io/?utm_source=risoku&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<p class="note">出典：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1310.htm" rel="noopener">国税庁 No.1310 利息を受け取ったとき（利子所得）</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','risoku_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,円%％]/g,'');if(s==='')return NaN;return Number(s)}
+function y(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="'+r[2]+'"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+// 小数の誤差を避けて切り捨て
+function fl(x){return Math.floor(x+1e-9)}
+function tax(g){var a=fl(g*0.15315),b=fl(g*0.05);return [a,b,g-a-b]}
+// 期間を年に直す
+function yrs(n,u){return u==='y'?n:u==='m'?n/12:n/365}
+function gross(P,R,n,u,k){var t=yrs(n,u);
+ if(k==='s'){if(u==='d')return fl(P*R/100*n/365);if(u==='m')return fl(P*R/100*n/12);return fl(P*R/100*n)}
+ var halves=Math.floor(t*2+1e-9),b=P,rest=t-halves/2;
+ for(var i=0;i<halves;i++)b+=fl(b*R/100/2);
+ return b-P+fl(b*R/100*rest)}
+function c1(){var P=num($('p').value),R=num($('r').value),n=num($('n').value),u=$('u').value,k=$('k').value;
+ if(!(P>0)){$('o1').innerHTML='';$('s1').innerHTML='預ける額を0より大きい数で入れてください。';$('t1').innerHTML='';return}
+ if(!(R>=0&&R<=20)){$('o1').innerHTML='';$('s1').innerHTML='年利は0〜20％で入れてください。';$('t1').innerHTML='';return}
+ if(!(n>0)||yrs(n,u)>50){$('o1').innerHTML='';$('s1').innerHTML='期間は0より大きく、50年までで入れてください。';$('t1').innerHTML='';return}
+ var G=gross(P,R,n,u,k),T=tax(G);
+ box('o1',[['税引前の利息',y(G)],['手取りの利息',y(T[2]),'r'],['税金（所得税等15.315％）',y(T[0])],['税金（住民税5％）',y(T[1])],['満期に受け取る額（元金＋手取り）',y(P+T[2]),'w']]);
+ var S=[];
+ if(k==='s'){S.push('税引前の利息＝'+y(P)+'×'+R+'％'+(u==='y'?'×'+n+'年':u==='m'?'×'+n+'か月÷12':'×'+n+'日÷365')+'＝'+y(G)+'（1円未満切り捨て）')}
+ else{S.push('半年ごとに 元金×'+R+'％÷2 の利息（1円未満切り捨て）を元金に足していく計算です。半年に満たない残りの期間は単利です。');
+  var s=gross(P,R,n,u,'s');if(G>s)S.push('単利なら '+y(s)+' なので、半年複利のほうが '+y(G-s)+' 多い')}
+ S.push('所得税等＝'+y(G)+'×15.315％＝'+y(T[0])+'、住民税＝'+y(G)+'×5％＝'+y(T[1]));
+ S.push('手取り＝'+y(G)+'−'+y(T[0])+'−'+y(T[1])+'＝'+y(T[2])+'（税引後の実質の年利 約'+(R*(1-0.20315)).toFixed(4).replace(/0+$/,'').replace(/\.$/,'')+'％）');
+ $('s1').innerHTML=S.join('<br>');
+ var rates=[0.001,0.02,0.1,0.2,0.3,0.4,0.5,0.75,1,1.5,2];
+ var h='<table class="tb"><tr><th>年利</th><th>税引前</th><th>税金</th><th>手取り</th></tr>';
+ rates.forEach(function(x){var g=gross(P,x,n,u,k),t=tax(g);h+='<tr><td>'+x+'％</td><td>'+g.toLocaleString()+'</td><td>'+(t[0]+t[1]).toLocaleString()+'</td><td>'+t[2].toLocaleString()+'</td></tr>'});
+ $('t1').innerHTML='<p class="note">同じ額・期間で年利をかえたとき（円）</p>'+h+'</table>';ev()}
+function c2(){var g=num($('g').value),R=num($('gr').value);
+ if(!(g>0)){$('o2').innerHTML='';$('s2').innerHTML='ほしい利息を0より大きい数で入れてください。';return}
+ if(!(R>0&&R<=20)){$('o2').innerHTML='';$('s2').innerHTML='年利は0より大きく20％までで入れてください。';return}
+ var P=Math.ceil(g/(R/100*(1-0.20315))/1000)*1000;
+ while(P>1000&&tax(fl((P-1000)*R/100))[2]>=g)P-=1000;
+ while(tax(fl(P*R/100))[2]<g)P+=1000;
+ var G=fl(P*R/100),T=tax(G);
+ box('o2',[['必要な額（千円単位）',y(P),'w'],['税引前の利息',y(G)],['手取りの利息',y(T[2]),'r']]);
+ $('s2').innerHTML='目安の式：ほしい利息÷（年利×(1−20.315％)）＝'+y(g)+'÷('+R+'％×0.79685)。1年・単利で、千円単位に切り上げています。';ev()}
+$('b1').onclick=c1;$('b2').onclick=c2;
+var q=new URLSearchParams(location.search);['p','r','n','u','k','g','gr'].forEach(function(i){if(q.has(i))$(i).value=q.get(i)});
+c1();c2();gt=false;
+})();
+</script>
+</body>
+</html>
