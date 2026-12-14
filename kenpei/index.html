@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>建ぺい率・容積率の計算｜建てられる建築面積・延べ床面積（前面道路・角地緩和つき）</title>
+<meta name="description" content="敷地面積・指定建ぺい率・指定容積率・前面道路の幅から、建てられる建築面積と延べ床面積の上限を計算。前面道路幅員による容積率の制限（×4/10・×6/10）、角地・防火地域の建ぺい率緩和、今の計画の建ぺい率・容積率の確認、坪換算つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kenpei/">
+<meta property="og:title" content="建ぺい率・容積率の計算">
+<meta property="og:description" content="敷地にどれだけの広さの家が建てられるかを、前面道路・角地緩和を入れて計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kenpei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"建ぺい率・容積率の計算","url":"https://mirai-type-lab.github.io/kenpei/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"建ぺい率の計算式は？","acceptedAnswer":{"@type":"Answer","text":"建築面積÷敷地面積×100です。建てられる建築面積の上限は 敷地面積×建ぺい率 です。"}},{"@type":"Question","name":"容積率の計算式は？","acceptedAnswer":{"@type":"Answer","text":"延べ面積÷敷地面積×100です。前面道路が12m未満なら、道路の幅×4/10（住居系）または×6/10（その他）と指定容積率の小さいほうが上限です。"}},{"@type":"Question","name":"角地緩和とは？","acceptedAnswer":{"@type":"Answer","text":"特定行政庁が定める条件にあう角地では、建ぺい率に10％を加えられます。準防火地域の耐火・準耐火建築物等の緩和と重ねられます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>建ぺい率・容積率の計算</h1>
+<p class="sub">敷地にどれだけの広さの建物が建てられるかの目安（送信しません）</p>
+
+<h2>1. 敷地と地域を入れる</h2>
+<div class="card">
+<div class="g">
+<span>敷地面積（m²）<small>セットバック部分は除いた面積</small></span><input id="a" value="120" inputmode="decimal">
+<span>指定建ぺい率（％）<small>30〜80。都市計画で決まっている数字</small></span><input id="k" value="60" inputmode="decimal">
+<span>指定容積率（％）<small>50〜1300</small></span><input id="y" value="200" inputmode="decimal">
+<span>用途地域</span><select id="z"><option value="4">住居系（低層・中高層・住居・田園住居など）×4/10</option><option value="6">商業・工業系など ×6/10</option></select>
+<span>前面道路の幅（m）<small>2つ以上の道路に面するときは広いほう</small></span><input id="w" value="4" inputmode="decimal">
+<span>道路の乗数（例外）<small>特定行政庁が別の数を決めていればここで選ぶ</small></span><select id="m"><option value="0">用途地域どおり</option><option value="4">4/10</option><option value="6">6/10</option><option value="8">8/10</option></select>
+<span>角地緩和<small>市区町村などが決めた条件にあう角地</small></span><select id="c"><option value="0">あてはまらない</option><option value="1">あてはまる（＋10％）</option></select>
+<span>防火の緩和</span><select id="f"><option value="0">あてはまらない</option><option value="1">防火地域で耐火建築物等（＋10％）</option><option value="2">準防火地域で耐火・準耐火建築物等（＋10％）</option></select>
+</div>
+<div class="big"><small>建てられる延べ床面積の上限</small><b id="o1">-</b></div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 今の計画が入るか確かめる</h2>
+<div class="card">
+<div class="g">
+<span>計画の建築面積（m²）<small>真上から見た面積（1階の外まわり程度）</small></span><input id="pb" value="65" inputmode="decimal">
+<span>計画の延べ床面積（m²）<small>各階の床面積の合計</small></span><input id="pf" value="110" inputmode="decimal">
+</div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 前面道路の幅ごとの容積率</h2>
+<div class="card"><div class="tw" id="t3"></div>
+<p class="steps">敷地面積・指定容積率・用途地域は同じで、前面道路の幅だけを変えたときの目安。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>建ぺい率の計算式は？</dt><dd>建築面積 ÷ 敷地面積 × 100 です。建てられる建築面積の上限は 敷地面積 × 建ぺい率 で、120m²・60％なら72m²です。</dd>
+<dt>容積率の計算式は？</dt><dd>延べ面積 ÷ 敷地面積 × 100 です。前面道路の幅が12m未満のときは、道路の幅（m）×4/10（住居系の地域）または ×6/10（その他の地域）を％にした数字と、指定容積率の小さいほうが上限になります（建築基準法52条）。4m道路の住居系なら 4×0.4＝160％ で、指定が200％でも160％までです。</dd>
+<dt>角地緩和・防火の緩和とは？</dt><dd>特定行政庁が定めた条件にあう角地は建ぺい率に10％、準防火地域の耐火・準耐火建築物等（または防火地域の耐火建築物等）も10％を加えられ、両方なら20％です（建築基準法53条）。建ぺい率80％の地域で防火地域内の耐火建築物等は、建ぺい率の制限がかかりません。</dd>
+<dt>延べ床面積に入らない部分は？</dt><dd>地階の住宅部分（延べ面積の1/3まで）、車庫（1/5まで）などは容積率の計算で除けるきまりがあります。このページでは入れた数字そのままで計算します。</dd>
+<dt>高さの制限は？</dt><dd>斜線制限・日影規制・絶対高さ・地区計画などでも建てられる大きさは変わります。このページは建ぺい率と容積率だけの目安です。</dd>
+</dl>
+<p class="steps">このページは目安です。特定道路による緩和、地区計画、条例、壁面線、敷地が2つの地域にまたがる場合などは入っていません。実際に建てられるかは、市区町村などの建築指導の窓口や建築士に確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=kenpei&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=kenpei&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済</a><a href="https://mirai-type-lab.github.io/joto/?utm_source=kenpei&amp;utm_medium=site&amp;utm_campaign=joto">売ったときの税金</a><a href="https://mirai-type-lab.github.io/rimawari/?utm_source=kenpei&amp;utm_medium=site&amp;utm_campaign=rimawari">利回り</a><a href="https://mirai-type-lab.github.io/menseki/?utm_source=kenpei&amp;utm_medium=site&amp;utm_campaign=menseki">面積の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=kenpei&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kenpei_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,％%㎡m²]/g,'');if(s==='')return NaN;return Number(s)}
+function r2(x){return Math.round(x*100)/100}
+function sq(x){return r2(x).toLocaleString('ja-JP')+'m²'}
+function tb(x){return (Math.round(x/3.305785*100)/100).toLocaleString('ja-JP')+'坪'}
+function pc(x){return r2(x).toLocaleString('ja-JP')+'％'}
+function box(id,a){$(id).innerHTML=a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')}
+function yoseki(Y,W,M){return W<12?Math.min(Y,W*M*10):Y}
+function calc(){
+ var A=num($('a').value),K=num($('k').value),Y=num($('y').value),W=num($('w').value);
+ var M=Number($('m').value)||Number($('z').value),C=$('c').value==='1',F=$('f').value;
+ if(!(A>0)||!(K>0)||K>100||!(Y>0)||!(W>=0)){$('o1').textContent='-';$('r1').innerHTML='';$('s1').textContent='敷地面積・建ぺい率（100以下）・容積率を0より大きく、道路の幅を0以上で入れてください。';$('r2').innerHTML='';$('s2').textContent='';$('t3').innerHTML='';return}
+ var add=0,note=[],free=false;
+ if(F==='1'&&K>=80){free=true}
+ else{if(C){add+=10;note.push('角地＋10％')}if(F!=='0'){add+=10;note.push((F==='1'?'防火地域の耐火':'準防火地域の耐火・準耐火')+'＋10％')}}
+ var KE=free?100:Math.min(100,K+add);
+ var YE=yoseki(Y,W,M),YR=W*M*10;
+ var BA=A*KE/100,FA=A*YE/100;
+ $('o1').textContent=sq(FA)+'（'+tb(FA)+'）';
+ box('r1',[['使える建ぺい率',pc(KE)+(free?'（制限なし）':'')],['使える容積率',pc(YE)],['建築面積の上限',sq(BA)],['建築面積（坪）',tb(BA)],['延べ床面積の上限',sq(FA)],['延べ床（坪）',tb(FA)],['道路で決まる容積率',W<12?pc(YR):'12m以上で制限なし'],['上限いっぱいの階数めやす',BA>0?(Math.ceil(FA/BA*10)/10).toLocaleString('ja-JP')+'階分':'-']]);
+ var st='建ぺい率：指定'+pc(K)+(free?'。建ぺい率80％の地域で防火地域内の耐火建築物等なので制限なし':(note.length?'＋'+note.join('・')+'＝'+pc(KE):''))+'。建築面積の上限＝'+sq(A)+'×'+pc(KE)+'＝'+sq(BA)+'。';
+ st+='容積率：'+(W<12?'道路'+W+'m×'+M+'/10＝'+pc(YR)+'と指定'+pc(Y)+'の小さいほう＝'+pc(YE):'道路が12m以上なので指定'+pc(Y))+'。延べ床面積の上限＝'+sq(A)+'×'+pc(YE)+'＝'+sq(FA)+'。';
+ $('s1').textContent=st;
+ var PB=num($('pb').value),PF=num($('pf').value);
+ if(PB>=0&&PF>=0&&!isNaN(PB)&&!isNaN(PF)){
+  var kb=PB/A*100,kf=PF/A*100,okb=kb<=KE+1e-9,okf=kf<=YE+1e-9;
+  box('r2',[['計画の建ぺい率',pc(kb)],['判定（建ぺい率）',okb?'○ 入る':'× '+sq(PB-BA)+' 超え'],['計画の容積率',pc(kf)],['判定（容積率）',okf?'○ 入る':'× '+sq(PF-FA)+' 超え'],['建築面積の残り',okb?sq(BA-PB):'0m²'],['延べ床の残り',okf?sq(FA-PF):'0m²']]);
+  $('s2').textContent='建ぺい率＝'+sq(PB)+'÷'+sq(A)+'＝'+pc(kb)+'（上限'+pc(KE)+'）。容積率＝'+sq(PF)+'÷'+sq(A)+'＝'+pc(kf)+'（上限'+pc(YE)+'）。';
+ }else{$('r2').innerHTML='';$('s2').textContent='計画の面積を0以上で入れてください。'}
+ var h='<table><tr><th>道路の幅</th><th>容積率</th><th>延べ床の上限</th></tr>';
+ [4,5,6,8,10,12].forEach(function(x){var v=yoseki(Y,x,M);h+='<tr><td>'+x+'m'+(x==W?'（今）':'')+'</td><td>'+pc(v)+'</td><td>'+sq(A*v/100)+'</td></tr>'});
+ $('t3').innerHTML=h+'</table>';
+ ev();
+ try{var q=new URLSearchParams();['a','k','y','w','pb','pf','z','m','c','f'].forEach(function(k){q.set(k,$(k).value)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);['a','k','y','w','pb','pf','z','m','c','f'].forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
