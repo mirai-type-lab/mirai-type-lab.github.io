@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不動産の利回り計算｜表面利回り・実質利回り・買ってよい価格の逆算</title>
+<meta name="description" content="物件価格・家賃・空室率・年間の経費・購入時の諸費用から、表面利回り・実質利回り（ネット利回り）・年間の手残り・元が取れる年数を計算。ほしい利回りから買ってよい価格の上限を逆算、空室率ごとの表つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/rimawari/">
+<meta property="og:title" content="不動産の利回り計算">
+<meta property="og:description" content="表面利回り・実質利回りと、ほしい利回りから買ってよい価格を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/rimawari/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"不動産の利回り計算","url":"https://mirai-type-lab.github.io/rimawari/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"表面利回りの計算式は？","acceptedAnswer":{"@type":"Answer","text":"満室のときの年間家賃収入÷物件価格×100です。経費や空室は入りません。"}},{"@type":"Question","name":"実質利回り（ネット利回り）の計算式は？","acceptedAnswer":{"@type":"Answer","text":"（空室を引いた年間家賃収入−年間の経費）÷（物件価格＋購入時の諸費用）×100です。"}},{"@type":"Question","name":"ほしい利回りから買ってよい価格は？","acceptedAnswer":{"@type":"Answer","text":"表面利回りなら年間家賃÷ほしい利回り、実質利回りなら年間の手残り÷ほしい利回り−諸費用です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>不動産の利回り計算</h1>
+<p class="sub">表面利回り・実質利回りと、買ってよい価格の上限を計算（送信しません）</p>
+
+<h2>1. 物件と家賃を入れる</h2>
+<div class="card">
+<div class="g">
+<span>物件価格（円）</span><input id="p" value="20000000" inputmode="decimal">
+<span>家賃の入れ方</span><select id="rm"><option value="m">月の家賃の合計（満室）</option><option value="y">年間の家賃収入（満室）</option></select>
+<span id="lr">月の家賃の合計（円）<small>共益費・駐車場代を含めるならここに足す</small></span><input id="r" value="120000" inputmode="decimal">
+<span>空室率（％）<small>1年のうち空いている割合の見込み。0でも可</small></span><input id="v" value="5" inputmode="decimal">
+<span>年間の経費（円）<small>管理委託料・管理費・修繕積立金・固定資産税・保険・修繕など</small></span><input id="e" value="300000" inputmode="decimal">
+<span>購入時の諸費用（円）<small>仲介手数料・登記・不動産取得税・ローン手数料など</small></span><input id="c" value="1400000" inputmode="decimal">
+</div>
+<div class="big"><small>実質利回り（ネット利回り）</small><b id="o1">-</b></div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. ほしい利回りから買ってよい価格</h2>
+<div class="card">
+<div class="g"><span>ほしい利回り（％）</span><input id="t" value="8" inputmode="decimal"></div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 空室率ごとの利回り</h2>
+<div class="card"><div class="tw" id="t3"></div>
+<p class="steps">物件価格・経費・諸費用は同じで、空室率だけを変えたときの目安。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>表面利回りの計算式は？</dt><dd>満室のときの年間家賃収入 ÷ 物件価格 × 100 です。広告や物件情報に出ている「利回り」はふつうこの表面利回りで、空室や経費、購入時の諸費用は入っていません。</dd>
+<dt>実質利回り（ネット利回り）の計算式は？</dt><dd>（空室を引いた年間家賃収入 − 年間の経費）÷（物件価格 ＋ 購入時の諸費用）× 100 です。分子の「年間の手残り」はNOI（営業純収益）とも呼ばれます。ローンの返済や所得税・住民税はここには入れません。</dd>
+<dt>年間の経費には何を入れる？</dt><dd>管理会社への委託料、区分マンションの管理費・修繕積立金、固定資産税・都市計画税、火災・地震保険料、退去時の原状回復や設備の修繕、入居者募集の広告料など、持っている間に毎年かかる費用です。わからないときは家賃収入の15〜25％くらいで仮に置いて比べる方法もあります（物件によって大きく違います）。</dd>
+<dt>買ってよい価格の上限はどう出す？</dt><dd>表面利回りで考えるなら 年間家賃 ÷ ほしい利回り。実質利回りで考えるなら 年間の手残り ÷ ほしい利回り − 購入時の諸費用 です。値下げ交渉の目安に使えます。</dd>
+<dt>「元が取れる年数」とは？</dt><dd>（物件価格 ＋ 諸費用）÷ 年間の手残り です。家賃・経費が今のまま続いたと仮定した単純な目安で、売却時の価格、ローンの利息、税金、大規模修繕は入っていません。</dd>
+</dl>
+<p class="steps">この計算は入れた数字による目安です。実際の収支は、家賃の下落・ローン・税金・大きな修繕などで変わります。投資の判断はご自身で行ってください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/loan/?utm_source=rimawari&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済</a><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=rimawari&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="https://mirai-type-lab.github.io/yachin/?utm_source=rimawari&amp;utm_medium=site&amp;utm_campaign=yachin">家賃の目安</a><a href="https://mirai-type-lab.github.io/chukai/?utm_source=rimawari&amp;utm_medium=site&amp;utm_campaign=chukai">仲介手数料</a><a href="https://mirai-type-lab.github.io/shokyaku/?utm_source=rimawari&amp;utm_medium=site&amp;utm_campaign=shokyaku">減価償却</a><a href="https://mirai-type-lab.github.io/bunkiten/?utm_source=rimawari&amp;utm_medium=site&amp;utm_campaign=bunkiten">損益分岐点</a><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=rimawari&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a><a href="https://mirai-type-lab.github.io/?utm_source=rimawari&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','rimawari_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,円％%]/g,'');if(s==='')return NaN;return Number(s)}
+function y(x){var s=x<0?'−':'';return s+Math.round(Math.abs(x)).toLocaleString('ja-JP')+'円'}
+function pc(x){return (Math.round(x*10000)/100).toLocaleString('ja-JP',{minimumFractionDigits:2})+'％'}
+function box(id,a){$(id).innerHTML=a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')}
+function calc(){
+ var P=num($('p').value),R=num($('r').value),V=num($('v').value),E=num($('e').value),C=num($('c').value),T=num($('t').value);
+ if(isNaN(V))V=0;if(isNaN(E))E=0;if(isNaN(C))C=0;
+ var ym=$('rm').value==='y';
+ $('lr').firstChild.textContent=ym?'年間の家賃収入（円）':'月の家賃の合計（円）';
+ if(!(P>0)||!(R>0)||V<0||V>100){$('o1').textContent='-';$('r1').innerHTML='';$('s1').textContent='物件価格と家賃を0より大きく、空室率は0〜100で入れてください。';$('r2').innerHTML='';$('s2').textContent='';$('t3').innerHTML='';return}
+ var G=ym?R:R*12,inc=G*(1-V/100),noi=inc-E,cost=P+C;
+ var sy=G/P,ny=noi/cost;
+ $('o1').textContent=pc(ny);
+ var r=[['表面利回り',pc(sy)],['実質利回り',pc(ny)],['年間家賃（満室）',y(G)],['空室を引いた家賃',y(inc)],['年間の手残り',y(noi)],['月あたりの手残り',y(noi/12)],['経費率（家賃に対して）',pc(inc>0?E/inc:0)],['元が取れる年数',noi>0?(Math.round(cost/noi*10)/10).toLocaleString('ja-JP')+'年':'手残りがマイナス']];
+ box('r1',r);
+ var st='表面利回り＝'+y(G)+'÷'+y(P)+'＝'+pc(sy)+'。';
+ st+='空室を引いた家賃＝'+y(G)+'×(1−'+V+'％)＝'+y(inc)+'。手残り＝'+y(inc)+'−経費 '+y(E)+'＝'+y(noi)+'。';
+ st+='実質利回り＝'+y(noi)+'÷('+y(P)+'＋諸費用 '+y(C)+')＝'+pc(ny)+'。';
+ $('s1').textContent=st;
+ if(T>0){var ps=G/(T/100),pn=noi/(T/100)-C;
+  var r2=[['表面'+T+'％になる価格',y(ps)],['実質'+T+'％になる価格',pn>0?y(pn):'届かない'],['今の価格との差（表面）',(ps>=P?'＋':'')+y(ps-P)],['今の価格との差（実質）',pn>0?(pn>=P?'＋':'')+y(pn-P):'-']];
+  box('r2',r2);
+  $('s2').textContent='表面：'+y(G)+'÷'+T+'％＝'+y(ps)+'。実質：'+y(noi)+'÷'+T+'％−諸費用 '+y(C)+'＝'+y(pn)+(pn>0?'':'（手残りが少なく、この利回りには届きません）')+'。'+(pn>0&&pn<P?'今の価格より '+y(P-pn)+' 安く買えればほしい実質利回りになります。':'')}
+ else{$('r2').innerHTML='';$('s2').textContent='ほしい利回りを0より大きく入れてください。'}
+ var h='<table><tr><th>空室率</th><th>年間の手残り</th><th>実質利回り</th></tr>';
+ [0,5,10,15,20,30].forEach(function(k){var n=G*(1-k/100)-E;h+='<tr><td>'+k+'％'+(k==V?'（今）':'')+'</td><td'+(n<0?' class="neg"':'')+'>'+y(n)+'</td><td'+(n<0?' class="neg"':'')+'>'+pc(n/cost)+'</td></tr>'});
+ $('t3').innerHTML=h+'</table>';
+ ev();
+ try{var q=new URLSearchParams();['p','r','v','e','c','t'].forEach(function(k){q.set(k,$(k).value)});q.set('rm',$('rm').value);history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);
+ ['p','r','v','e','c','t'].forEach(function(k){if(q.has(k))$(k).value=q.get(k)});
+ if(q.get('rm')==='y')$('rm').value='y';}catch(e){}
+$('rm').addEventListener('change',function(){var x=num($('r').value);if(!isNaN(x)){$('r').value=String($('rm').value==='y'?x*12:Math.round(x/12))}});
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
