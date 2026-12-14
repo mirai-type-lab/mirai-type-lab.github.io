@@ -350,3 +350,4 @@ https://mirai-type-lab.github.io/kairo/
 https://mirai-type-lab.github.io/chikara/
 https://mirai-type-lab.github.io/hyohon/
 https://mirai-type-lab.github.io/shokyaku/
+https://mirai-type-lab.github.io/ribo/

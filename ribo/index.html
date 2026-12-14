@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>リボ払い・分割払いの手数料計算｜何回で終わる？手数料はいくら？返済表つき</title>
+<meta name="description" content="リボ払い（元金定額・元利定額）の支払回数・手数料の合計・支払総額を毎月の表で計算。毎月の支払額を増やすと手数料がいくら減るか、分割払い（3回・6回・12回など）の毎月の額と手数料、100円あたりの手数料も。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/ribo/">
+<meta property="og:title" content="リボ払い・分割払いの手数料計算（返済表つき）">
+<meta property="og:description" content="リボ払いは何回で終わる？手数料はいくら？分割払いとの比べ方も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/ribo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"リボ払い・分割払いの手数料計算","url":"https://mirai-type-lab.github.io/ribo/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"リボ払いの手数料はどう計算する？","acceptedAnswer":{"@type":"Answer","text":"おおまかには、その月の残高×年率÷12 がその月の手数料です（実際は日割りで、残高×年率÷365×日数）。残高が減るほど手数料も減ります。"}},{"@type":"Question","name":"元金定額と元利定額のちがいは？","acceptedAnswer":{"@type":"Answer","text":"元金定額は、決めた額（元金）に手数料を足して払う方式で、毎月の支払額は少しずつ減ります。元利定額は、手数料込みで毎月同じ額を払う方式で、はじめは支払額の多くが手数料になります。"}},{"@type":"Question","name":"10万円を年15％・毎月1万円（元利定額）で払うと？","acceptedAnswer":{"@type":"Answer","text":"月割りの目安で11回、手数料は約7,500円です。毎月の額を2万円にすると6回・約3,900円に減ります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px}
+.res div.r b{color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{max-height:320px;overflow:auto;margin-top:8px}
+.tb{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}.tb th,.tb td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:right;white-space:nowrap}.tb th{color:#666;font-weight:400;position:sticky;top:0;background:#fff}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>リボ払い・分割払いの手数料計算</h1>
+<p class="sub">何回で終わる？手数料はいくら？毎月の表つき</p>
+<p class="note">入っている数は例です。カードの明細や会員ページの「残高」「手数料率（実質年率）」「毎月の支払額」に入れかえてください。数は全角やカンマつきでも入れられます。</p>
+
+<h2>1. リボ払い（いまの残高から）</h2>
+<div class="card">
+<div class="g">
+<span>リボの残高（円）</span><input id="p" inputmode="numeric" value="100000">
+<span>手数料率（実質年率 ％）</span><input id="r" inputmode="decimal" value="15">
+<span>支払い方式</span><select id="m"><option value="ri">元利定額（手数料込みで毎月同じ額）</option><option value="gan">元金定額（決めた額＋その月の手数料）</option></select>
+<span>毎月の支払額（円）<small>元金定額なら元金の部分</small></span><input id="a" inputmode="numeric" value="10000">
+<span>これから追加で使う額（毎月・円）<small>ふつうは0</small></span><input id="u" inputmode="numeric" value="0">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+<div class="tw" id="t1"></div>
+</div>
+
+<h2>2. 分割払い（回数を決めて払う）</h2>
+<div class="card">
+<div class="g">
+<span>買い物の金額（円）</span><input id="q" inputmode="numeric" value="120000">
+<span>手数料率（実質年率 ％）</span><input id="qr" inputmode="decimal" value="15">
+<span>支払回数</span><select id="qn"><option>3</option><option>5</option><option>6</option><option>10</option><option selected>12</option><option>15</option><option>18</option><option>20</option><option>24</option><option>30</option><option>36</option></select>
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>リボ払いの手数料はどう計算する？</dt><dd>おおまかには「その月の残高×年率÷12」がその月の手数料です。実際の明細は日割り（残高×年率÷365×日数）で、締め日や支払日の位置によって数十円ずれます。このページは月割りの目安です。</dd>
+<dt>元金定額と元利定額のちがいは？</dt><dd>元金定額は「決めた額（元金）＋その月の手数料」を払う方式で、支払額は少しずつ減ります。元利定額は「手数料込みで毎月同じ額」で、はじめは支払額の多くが手数料になり、元金がなかなか減りません。</dd>
+<dt>手数料を減らすには？</dt><dd>毎月の支払額を増やす、または会員ページから「増額」「一部繰上げ（臨時）返済」をすると、残高が早く減って手数料の合計が小さくなります。上の結果に「毎月の額を増やしたとき」を出しています。リボ払い中にカードを使い続けると残高が減りにくいので、追加で使う額も入れて確かめてください。</dd>
+<dt>分割払いとリボ払いはどちらが得？</dt><dd>同じ年率なら、手数料は「残高がどれだけ長く残るか」で決まります。分割払いは回数が決まっているので終わりが見えます。リボ払いは支払額が少ないほど回数がのび、手数料が大きくなります。2回払いやボーナス一括払いは手数料がかからないカードも多いので、カード会社の案内を確かめてください。</dd>
+<dt>「100円あたりの手数料」とは？</dt><dd>分割払いの案内でよく使われる表し方で、利用額100円につき払う手数料の合計です。このページの値は元利均等の計算による目安で、カード会社の表とは計算方法のちがいで少しずれることがあります。</dd>
+</dl>
+<p class="note">このページは目安の計算です。実際の支払額・手数料はカード会社の明細や会員ページで確かめてください。返済がむずかしいときは、早めにカード会社や公的な相談窓口（消費生活センター〔局番なし188〕など）に相談してください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/loan/?utm_source=ribo&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=ribo&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=ribo&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=ribo&amp;utm_medium=site&amp;utm_campaign=hiwari">日割り計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=ribo&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/?utm_source=ribo&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','ribo_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,円%％]/g,'');if(s==='')return NaN;return Number(s)}
+function y(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="'+r[2]+'"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+// リボ：月割り、手数料は1円未満切り捨て
+function sim(P,R,mode,A,U){var b=P,rows=[],tf=0,tp=0,n=0,mr=R/100/12;
+ while(b>0.5&&n<600){n++;var fee=Math.floor(b*mr),pr,pay;
+  if(mode==='ri'){if(A<=fee)return {stuck:true,fee:fee,n:n};pr=Math.min(A-fee,b);pay=pr+fee}
+  else{pr=Math.min(A,b);pay=pr+fee}
+  var b0=b;b=b-pr;tf+=fee;tp+=pay;rows.push([n,b0,pay,pr,fee,b]);
+  if(U>0&&b>0.5)b+=U;}
+ return {n:n,tf:tf,tp:tp,rows:rows,over:b>0.5}}
+function c1(){var P=num($('p').value),R=num($('r').value),m=$('m').value,A=num($('a').value),U=num($('u').value)||0;
+ if(!(P>0)){err('o1','s1','残高を0より大きい数で入れてください。');$('t1').innerHTML='';return}
+ if(!(R>=0&&R<=30)){err('o1','s1','年率は0〜30％で入れてください。');$('t1').innerHTML='';return}
+ if(!(A>0)){err('o1','s1','毎月の支払額を入れてください。');$('t1').innerHTML='';return}
+ if(U<0){U=0}
+ var s=sim(P,R,m,A,U),S=[];
+ if(s.stuck){box('o1',[[s.n+'か月目の手数料',y(s.fee),'w r']]);$('s1').innerHTML='毎月の支払額（'+y(A)+'）が'+s.n+'か月目の手数料（'+y(s.fee)+'）以下になり、残高が減らなくなります。'+(U>0?'追加で使う額を減らすか、':'')+'支払額を増やしてください。';$('t1').innerHTML='';return}
+ if(s.over){box('o1',[['50年たっても終わりません','追加で使う額が、毎月減る元金より多い','w r']]);$('s1').innerHTML='毎月使う額（'+y(U)+'）を減らすか、支払額を増やしてください。';$('t1').innerHTML='';return}
+ var yrs=Math.floor(s.n/12),mo=s.n%12;
+ var out=[['支払回数',s.n+'回'],['終わるまで',(yrs?yrs+'年':'')+(mo?mo+'か月':'')],['手数料の合計',y(s.tf),'r'],['支払総額',y(s.tp)]];
+ if(U===0){out.push(['手数料は元の額の',(s.tf/P*100).toFixed(1)+'％'])}
+ S.push('1か月目の手数料＝'+y(P)+'×'+R+'％÷12＝'+y(Math.floor(P*R/1200))+'（1円未満切り捨て）');
+ if(m==='ri')S.push('元利定額：毎月'+y(A)+'のうち、手数料を引いた残りが元金の返済になります。1か月目の元金は '+y(A-Math.floor(P*R/1200)));
+ else S.push('元金定額：毎月 元金'+y(A)+'＋その月の手数料 を払います。1か月目は '+y(A+Math.floor(P*R/1200)));
+ var alt=[];[2,3].forEach(function(k){var t=sim(P,R,m,A*k,U);if(!t.stuck&&!t.over&&t.n<s.n)alt.push('毎月'+y(A*k)+'なら '+t.n+'回・手数料 '+y(t.tf)+'（'+y(s.tf-t.tf)+' 減る）')});
+ if(alt.length)S.push('<b>毎月の額を増やしたとき：</b><br>'+alt.join('<br>'));
+ if(U>0)S.push('毎月'+y(U)+'ずつ追加で使い、その分も同じ方式で払っていく計算です。');
+ box('o1',out.map(function(r,i){return i===4?[r[0],r[1],'w']:r}));$('s1').innerHTML=S.join('<br>');
+ var h='<table class="tb"><tr><th>回</th><th>月初の残高</th><th>支払額</th><th>うち元金</th><th>うち手数料</th><th>支払後の残高</th></tr>';
+ s.rows.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td>'+Math.round(r[1]).toLocaleString()+'</td><td>'+Math.round(r[2]).toLocaleString()+'</td><td>'+Math.round(r[3]).toLocaleString()+'</td><td>'+Math.round(r[4]).toLocaleString()+'</td><td>'+Math.round(r[5]).toLocaleString()+'</td></tr>'});
+ $('t1').innerHTML=h+'</table>'}
+function c2(){var P=num($('q').value),R=num($('qr').value),n=Number($('qn').value);
+ if(!(P>0)){err('o2','s2','金額を0より大きい数で入れてください。');return}
+ if(!(R>=0&&R<=30)){err('o2','s2','年率は0〜30％で入れてください。');return}
+ var r=R/100/12,pay=r===0?P/n:P*r/(1-Math.pow(1+r,-n)),tot=pay*n,fee=tot-P;
+ box('o2',[['毎月の支払額（目安）',y(pay)],['手数料の合計',y(fee),'r'],['支払総額',y(tot)],['100円あたりの手数料',(fee/P*100).toFixed(2)+'円']]);
+ var rv=sim(P,R,'ri',Math.ceil(pay),0);
+ var S=['毎月＝金額×月利÷(1−(1＋月利)^−回数)、月利＝'+R+'％÷12＝'+(r*100).toFixed(4)+'％'];
+ S.push('＝'+y(P)+'×'+r.toFixed(6)+'÷(1−'+(1+r).toFixed(6)+'^−'+n+')＝'+y(pay));
+ if(!rv.stuck&&!rv.over)S.push('同じ毎月'+y(Math.ceil(pay))+'をリボ（元利定額）で払うと '+rv.n+'回・手数料 '+y(rv.tf)+'（ほぼ同じになります）');
+ $('s2').innerHTML=S.join('<br>')}
+var IDS=['p','r','m','a','u','q','qr','qn'];
+function all(){c1();c2()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',all)});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
