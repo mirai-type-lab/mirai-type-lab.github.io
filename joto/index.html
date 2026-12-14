@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>土地・家を売ったときの税金計算｜譲渡所得税・長期短期の判定・3,000万円控除・取得費の減価償却</title>
+<meta name="description" content="売った値段・買った値段・建物の構造・買った日と売った日・売るときの費用から、建物の減価償却費・取得費・譲渡所得・所得税・復興特別所得税・住民税の目安を計算。長期（5年超）・短期の判定、マイホームの3,000万円特別控除、10年超の軽減税率、概算取得費5％にも対応。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/joto/">
+<meta property="og:title" content="土地・家を売ったときの税金計算">
+<meta property="og:description" content="譲渡所得税の目安を、長期・短期の判定と3,000万円控除つきで計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/joto/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"土地・家を売ったときの税金計算","url":"https://mirai-type-lab.github.io/joto/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"長期譲渡と短期譲渡の分かれ目は？","acceptedAnswer":{"@type":"Answer","text":"売った年の1月1日の時点で、持っていた期間が5年を超えていれば長期、5年以下なら短期です。買った年に6を足した年以降に売れば長期になります。"}},{"@type":"Question","name":"譲渡所得の税率は？","acceptedAnswer":{"@type":"Answer","text":"長期は所得税15％・住民税5％、短期は所得税30％・住民税9％です。所得税にはその2.1％の復興特別所得税（令和9年分以後は防衛特別所得税及び復興特別所得税）が加わります。"}},{"@type":"Question","name":"買った値段がわからないときは？","acceptedAnswer":{"@type":"Answer","text":"売った値段の5％を取得費にできます（概算取得費）。実際の取得費が5％より少ないときも5％を使えます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>土地・家を売ったときの税金計算</h1>
+<p class="sub">譲渡所得税（所得税・復興特別所得税・住民税）の目安を計算（送信しません）</p>
+
+<h2>1. 売った値段と費用</h2>
+<div class="card">
+<div class="g">
+<span>売った値段（円）<small>土地と建物の合計</small></span><input id="s" value="50000000" inputmode="decimal">
+<span>売るときにかかった費用（円）<small>仲介手数料・印紙代・測量費・立ち退き料など</small></span><input id="f" value="1700000" inputmode="decimal">
+<span>買った日</span><input id="d1" type="date" value="2012-04-01">
+<span>売った日（引き渡し日など）</span><input id="d2" type="date" value="2026-12-15">
+</div>
+</div>
+
+<h2>2. 取得費（買った値段）</h2>
+<div class="card">
+<div class="g">
+<span>取得費の出し方</span><select id="am"><option value="a">買った値段がわかる</option><option value="g">わからない（売った値段の5％）</option></select>
+<span class="ac">土地を買った値段（円）<small>買ったときの仲介手数料・登記費用なども足す</small></span><input class="ac" id="l" value="20000000" inputmode="decimal">
+<span class="ac">建物を買った（建てた）値段（円）</span><input class="ac" id="b" value="15000000" inputmode="decimal">
+<span class="ac">建物の構造<small>住まい用（事業に使っていない）の償却率</small></span><select class="ac" id="k"><option value="0.031">木造（0.031）</option><option value="0.034">木骨モルタル（0.034）</option><option value="0.015">鉄骨鉄筋・鉄筋コンクリート（0.015）</option><option value="0.036">軽量鉄骨 骨格材3mm以下（0.036）</option><option value="0.025">軽量鉄骨 3mm超4mm以下（0.025）</option></select>
+</div>
+<div class="steps" id="s0"></div>
+</div>
+
+<h2>3. マイホームの特例</h2>
+<div class="card">
+<div class="g">
+<span>住んでいた家と土地を売った<small>3,000万円特別控除を使う（条件は下の質問を確認）</small></span><select id="h"><option value="0">いいえ（相続した土地・貸していた家など）</option><option value="1">はい（3,000万円控除を使う）</option></select>
+</div>
+<div class="big"><small>税金の合計（目安）</small><b id="o1">-</b></div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>4. 持っている期間・特例でどう変わるか</h2>
+<div class="card"><div class="tw" id="t3"></div>
+<p class="steps">同じ譲渡所得で、短期・長期・マイホームの特例を当てはめたときの税金の目安。実際にどれが使えるかは期間と条件で決まります。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>長期譲渡と短期譲渡の分かれ目は？</dt><dd>売った年の1月1日の時点で、持っていた期間が5年を超えていれば「長期」、5年以下なら「短期」です。たとえば令和8年（2026年）に売るなら、令和2年（2020年）12月31日までに買った物が長期になります。目安として「買った年＋6年」の年以降に売れば長期です。</dd>
+<dt>税率は？</dt><dd>長期は所得税15％・住民税5％、短期は所得税30％・住民税9％です。所得税にはその2.1％が上乗せされます（復興特別所得税。令和9年分以後は「防衛特別所得税及び復興特別所得税」）。この計算では、合わせて長期20.315％、短期39.63％になります。</dd>
+<dt>建物の取得費はなぜ減る？</dt><dd>建物は年がたつと価値が減るため、買った値段から「減価償却費に当たる額」を引いた額が取得費になります。住まい用の建物は「建物の取得価額×0.9×償却率×経過年数」で、経過年数は6か月以上の端数を1年、6か月未満を切り捨てます。引く額は取得価額の95％までです。貸していた・事業に使っていた期間がある建物は計算が変わります。土地は減りません。</dd>
+<dt>買った値段がわからないときは？</dt><dd>売った値段の5％を取得費にできます（概算取得費）。実際の取得費が売った値段の5％より少ないときも、5％を使えます。このページでは少ない場合は自動で5％を使います。</dd>
+<dt>3,000万円特別控除の主な条件は？</dt><dd>自分が住んでいる家（とその土地）を売ること、住まなくなってから3年目の年末までに売ること、親子・夫婦など特別な関係の人に売ったのではないこと、前年・前々年にこの特例などを使っていないこと、などです。長期・短期のどちらでも使えます。使うには確定申告が必要です。くわしくは国税庁のタックスアンサー（No.3302）で確認してください。</dd>
+<dt>10年超の軽減税率とは？</dt><dd>売った年の1月1日に家も土地も10年を超えて持っていたマイホームは、3,000万円控除のあとの金額のうち6,000万円までの部分が所得税10％・住民税4％、それを超える部分が所得税15％・住民税5％になります。</dd>
+</dl>
+<p class="steps">この計算は目安です。実際の税額は、ほかの所得との通算、相続した物の取得日・取得費の引きつぎ、買いかえ特例、事業用の期間、端数処理などで変わります。申告は国税庁の案内や税務署・税理士で確認してください。出どころ：国税庁 タックスアンサー No.3208・No.3261・No.3302・No.3305、パンフレット「暮らしの税情報」（令和8年度版）。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/chukai/?utm_source=joto&amp;utm_medium=site&amp;utm_campaign=chukai">仲介手数料</a><a href="https://mirai-type-lab.github.io/rimawari/?utm_source=joto&amp;utm_medium=site&amp;utm_campaign=rimawari">不動産の利回り</a><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=joto&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="https://mirai-type-lab.github.io/shokyaku/?utm_source=joto&amp;utm_medium=site&amp;utm_campaign=shokyaku">減価償却</a><a href="https://mirai-type-lab.github.io/souzoku/?utm_source=joto&amp;utm_medium=site&amp;utm_campaign=souzoku">相続税</a><a href="https://mirai-type-lab.github.io/inshi/?utm_source=joto&amp;utm_medium=site&amp;utm_campaign=inshi">印紙税</a><a href="https://mirai-type-lab.github.io/?utm_source=joto&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','joto_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,円％%]/g,'');if(s==='')return NaN;return Number(s)}
+function y(x){var s=x<0?'−':'';return s+Math.round(Math.abs(x)).toLocaleString('ja-JP')+'円'}
+function box(id,a){$(id).innerHTML=a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')}
+function pd(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?{y:+m[1],m:+m[2],d:+m[3]}:null}
+function tax(T,mode){/* T: 課税譲渡所得（千円未満切捨て済み） mode: s短期 l長期 r10年超軽減 */
+ var it,rt;
+ if(mode==='s'){it=Math.floor(T*0.30);rt=Math.floor(T*0.09)}
+ else if(mode==='r'){var a=Math.min(T,60000000),c=Math.max(T-60000000,0);it=Math.floor(a*0.10+c*0.15);rt=Math.floor(a*0.04+c*0.05)}
+ else{it=Math.floor(T*0.15);rt=Math.floor(T*0.05)}
+ var fk=Math.floor(it*0.021);return {it:it,fk:fk,rt:rt,all:it+fk+rt}}
+function calc(){
+ var S=num($('s').value),F=num($('f').value),L=num($('l').value),B=num($('b').value),R=Number($('k').value),am=$('am').value,H=$('h').value==='1';
+ if(isNaN(F))F=0;if(isNaN(L))L=0;if(isNaN(B))B=0;
+ var a=pd($('d1').value),b=pd($('d2').value);
+ document.querySelectorAll('.ac').forEach(function(e){e.style.display=am==='a'?'':'none'});
+ if(!(S>0)||!a||!b||(b.y*10000+b.m*100+b.d)<(a.y*10000+a.m*100+a.d)||F<0||L<0||B<0){$('o1').textContent='-';$('r1').innerHTML='';$('s1').textContent='売った値段を0より大きく、日付は「買った日≦売った日」で入れてください。';$('s0').textContent='';$('t3').innerHTML='';return}
+ var mon=(b.y-a.y)*12+(b.m-a.m)-(b.d<a.d?1:0),yrs=Math.floor(mon/12)+(mon%12>=6?1:0);
+ var lng=b.y>=a.y+6,ten=b.y>=a.y+11;
+ var dep=0,bn=0,acq,s0='',g5=Math.floor(S*0.05);
+ if(am==='a'){dep=Math.min(Math.floor(B*0.9*R*yrs),Math.floor(B*0.95));bn=B-dep;acq=L+bn;
+  s0='経過年数：'+Math.floor(mon/12)+'年'+(mon%12)+'か月→'+yrs+'年。減価償却費＝'+y(B)+'×0.9×'+R+'×'+yrs+'年＝'+y(Math.floor(B*0.9*R*yrs))+(Math.floor(B*0.9*R*yrs)>Math.floor(B*0.95)?'（95％の '+y(Math.floor(B*0.95))+' までに止める）':'')+'。建物の取得費＝'+y(B)+'−'+y(dep)+'＝'+y(bn)+'。取得費＝土地 '+y(L)+'＋建物 '+y(bn)+'＝'+y(acq)+'。';
+  if(acq<g5){s0+='売った値段の5％（'+y(g5)+'）より少ないので、5％を取得費にします。';acq=g5}}
+ else{acq=g5;s0='取得費＝売った値段 '+y(S)+'×5％＝'+y(acq)+'（概算取得費）。'}
+ $('s0').textContent=s0;
+ var gain=S-acq-F,sp=H?Math.min(30000000,Math.max(gain,0)):0,TT=Math.max(gain-sp,0),T=Math.floor(TT/1000)*1000;
+ var mode=lng?((H&&ten)?'r':'l'):'s',x=tax(T,mode);
+ $('o1').textContent=gain<=0?'0円（もうけなし）':y(x.all);
+ var lab={s:'短期（39.63％）',l:'長期（20.315％）',r:'長期・10年超の軽減税率'}[mode];
+ box('r1',[['区分',lab],['持っていた期間（売った年の1/1時点）',(function(){var m=(b.y-a.y)*12+(1-a.m)-(1<a.d?1:0);return m<0?'0か月':Math.floor(m/12)+'年'+(m%12)+'か月'})()],['取得費',y(acq)],['譲渡所得（控除前）',y(gain)],['特別控除',y(sp)],['課税譲渡所得（千円未満切捨て）',y(T)],['所得税',y(x.it)],['復興特別所得税など（2.1％）',y(x.fk)],['住民税',y(x.rt)],['手もとに残るお金（目安）',y(S-F-x.all)]]);
+ var st='譲渡所得＝'+y(S)+'−取得費 '+y(acq)+'−費用 '+y(F)+'＝'+y(gain)+'。';
+ if(gain<=0)st+='もうけ（譲渡所得）が出ていないので、譲渡所得の税金はかかりません。';
+ else{if(H)st+='3,000万円控除で '+y(sp)+' を引いて '+y(TT)+'。';
+  if(mode==='r')st+='6,000万円までの部分は所得税10％・住民税4％、超える部分は15％・5％。';
+  else st+='所得税 '+y(T)+'×'+(mode==='s'?'30':'15')+'％＝'+y(x.it)+'、住民税 '+y(T)+'×'+(mode==='s'?'9':'5')+'％＝'+y(x.rt)+'。';
+  st+='上乗せ分＝所得税 '+y(x.it)+'×2.1％＝'+y(x.fk)+'。合計 '+y(x.all)+'。'}
+ if(!lng)st+=' あと '+(a.y+6-b.y)+' 年後（'+(a.y+6)+'年1月1日以降）に売れば長期になります。';
+ else if(H&&!ten)st+=' '+(a.y+11)+'年1月1日以降に売れば10年超の軽減税率の対象になります（家も土地も10年超が条件）。';
+ $('s1').textContent=st;
+ var G=Math.max(gain,0),rows=[['短期',G,'s'],['長期',G,'l'],['短期＋3,000万円控除',Math.max(G-30000000,0),'s'],['長期＋3,000万円控除',Math.max(G-30000000,0),'l'],['10年超＋3,000万円控除＋軽減税率',Math.max(G-30000000,0),'r']];
+ var h='<table><tr><th>区分</th><th>課税譲渡所得</th><th>税金の合計</th></tr>';
+ rows.forEach(function(r){var t=Math.floor(r[1]/1000)*1000,q=tax(t,r[2]),now=(r[2]===mode)&&((r[0].indexOf('3,000')>=0)===H);h+='<tr><td>'+r[0]+(now?'（今）':'')+'</td><td>'+y(t)+'</td><td'+(now?' class="best"':'')+'>'+y(q.all)+'</td></tr>'});
+ $('t3').innerHTML=h+'</table>';
+ ev();
+ try{var q=new URLSearchParams();['s','f','d1','d2','l','b','k','am','h'].forEach(function(k){q.set(k,$(k).value)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);
+ ['s','f','d1','d2','l','b','k','am','h'].forEach(function(k){if(q.has(k))$(k).value=q.get(k)});}catch(e){}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
