@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登録免許税の計算｜家・土地の登記（売買・新築・相続・贈与・住宅ローン）軽減税率つき</title>
+<meta name="description" content="固定資産税評価額と借入額から、不動産の登記にかかる登録免許税を計算。土地の売買1.5％（令和11年3月31日まで）、住宅の保存0.15％・移転0.3％・抵当権0.1％、長期優良住宅・低炭素住宅・買取再販の軽減、相続0.4％、贈与2％。登記する日で特例を自動で切りかえ。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/toroku/">
+<meta property="og:title" content="登録免許税の計算">
+<meta property="og:description" content="家や土地を登記するときの登録免許税を、軽減税率を入れて計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/toroku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "登録免許税の計算", "url": "https://mirai-type-lab.github.io/toroku/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "登録免許税の計算式は？", "acceptedAnswer": {"@type": "Answer", "text": "課税標準（土地・建物は固定資産税評価額、抵当権は借りた額）×税率です。課税標準は1,000円未満、税額は100円未満を切り捨て、1件の税額が1,000円に満たないときは1,000円です。"}}, {"@type": "Question", "name": "家を買ったときの軽減税率は？", "acceptedAnswer": {"@type": "Answer", "text": "自分が住む床面積50m²以上の住宅などの条件にあえば、令和9年3月31日までの登記は、建物の所有権保存0.15％、売買の所有権移転0.3％、住宅ローンの抵当権設定0.1％です。"}}, {"@type": "Question", "name": "土地の売買の税率は？", "acceptedAnswer": {"@type": "Answer", "text": "本来は2％ですが、令和11年3月31日までの登記は1.5％です。相続は0.4％、贈与は2％です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>登録免許税の計算</h1>
+<p class="sub">家や土地の名義を登記するときに国に納める税の目安（送信しません）</p>
+
+<h2>1. いつ・どんな登記か</h2>
+<div class="card">
+<div class="g">
+<span>登記する日<small>特例の期限は「登記を受ける日」で決まります</small></span><input id="d" type="date">
+<span>土地の登記</span><select id="lc"><option value="buy">売買で買った</option><option value="inh">相続でもらった</option><option value="gift">贈与でもらった</option><option value="none">土地の登記はしない</option></select>
+<span>土地の固定資産税評価額（円）<small>評価証明書・課税明細の「価格」（持分ならその割合をかけた額）</small></span><input id="lv" value="20000000" inputmode="numeric">
+<span>建物の登記</span><select id="bc"><option value="new">新築した・新築を買った（所有権保存）</option><option value="buy">中古・売買で買った（所有権移転）</option><option value="inh">相続でもらった</option><option value="gift">贈与でもらった</option><option value="none">建物の登記はしない</option></select>
+<span>建物の評価額（円）<small>新築でまだ評価額がないときは、法務局が決める額（新築建物課税標準価格認定基準）。見積もりで入れてもかまいません</small></span><input id="bv" value="12000000" inputmode="numeric">
+<span>住宅ローンなどの借入額（円）<small>抵当権の「債権額」。借りないなら0</small></span><input id="mv" value="30000000" inputmode="numeric">
+</div>
+</div>
+
+<h2>2. 住宅の軽減（建物と抵当権）</h2>
+<div class="card">
+<div class="g">
+<span>住宅の軽減の条件<small>個人が自分で住む・床面積50m²以上・新築や取得から1年以内の登記・中古は昭和57年以降の建物か耐震基準にあう、など。市区町村の住宅用家屋証明書を登記のときに付けます</small></span><select id="hr"><option value="1">あてはまる</option><option value="0">あてはまらない</option></select>
+<span>住宅の種類</span><select id="hk"><option value="std">ふつうの住宅</option><option value="cyk">認定長期優良住宅（一戸建て）</option><option value="myk">認定長期優良住宅（マンションなど）</option><option value="lc">認定低炭素住宅</option><option value="kai">買取再販住宅（業者がリフォームして売った中古）</option></select>
+</div>
+</div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>登録免許税の合計（目安）</small><b id="o1">-</b></div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>3. 税率の一覧</h2>
+<div class="card"><div class="tw"><table>
+<tr><th>登記</th><th>本来の税率</th><th>軽減（期限）</th></tr>
+<tr><td>土地の売買（所有権移転）</td><td>2％</td><td>1.5％（令和11年3月31日まで）</td></tr>
+<tr><td>土地・建物の相続</td><td>0.4％</td><td>評価額100万円以下の土地は免税（令和9年3月31日まで）</td></tr>
+<tr><td>土地・建物の贈与</td><td>2％</td><td>なし</td></tr>
+<tr><td>建物の所有権保存（新築）</td><td>0.4％</td><td>住宅0.15％・長期優良/低炭素0.1％（令和9年3月31日まで）</td></tr>
+<tr><td>建物の売買（所有権移転）</td><td>2％</td><td>住宅0.3％・長期優良（一戸建て）0.2％・マンションの長期優良/低炭素/買取再販0.1％（令和9年3月31日まで）</td></tr>
+<tr><td>抵当権の設定（住宅ローン）</td><td>0.4％</td><td>住宅0.1％（令和9年3月31日まで）</td></tr>
+</table></div><p class="steps">国税庁 タックスアンサー No.7191「登録免許税の税額表」・財務省「登録免許税に関する資料」（2026年12月に確認）より。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>登録免許税の計算式は？</dt><dd>課税標準（土地・建物は固定資産税評価額、抵当権は借りた額）×税率です。課税標準は1,000円未満、税額は100円未満を切り捨て、1件の税額が1,000円に満たないときは1,000円です。</dd><dt>家を買ったときの軽減税率は？</dt><dd>自分が住む床面積50m²以上の住宅などの条件にあえば、令和9年3月31日までの登記は、建物の所有権保存0.15％、売買の所有権移転0.3％、住宅ローンの抵当権設定0.1％です。</dd><dt>土地の売買の税率は？</dt><dd>本来は2％ですが、令和11年3月31日までの登記は1.5％です。相続は0.4％、贈与は2％です。</dd>
+<dt>不動産取得税とのちがいは？</dt><dd>登録免許税は登記のときに国に納める税、不動産取得税は取得したあとで都道府県から通知が来る税です。両方かかります。</dd>
+<dt>司法書士の報酬は入っている？</dt><dd>入っていません。このページは税だけの目安です。</dd>
+</dl>
+<p class="steps">このページは目安です。登記する日で特例を自動で切りかえます。期限を過ぎた日を入れると本来の税率で計算します（延長された場合はこのページを直します）。土地が何筆かに分かれるときや持分の登記、相続の免税は1筆ごとに判断します。正確な額は法務局・司法書士に確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=toroku&amp;utm_medium=site&amp;utm_campaign=shutokuzei">不動産取得税</a><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=toroku&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="https://mirai-type-lab.github.io/chukai/?utm_source=toroku&amp;utm_medium=site&amp;utm_campaign=chukai">仲介手数料</a><a href="https://mirai-type-lab.github.io/joto/?utm_source=toroku&amp;utm_medium=site&amp;utm_campaign=joto">売ったときの税金</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=toroku&amp;utm_medium=site&amp;utm_campaign=loan">ローン</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','toroku_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).trim()}
+function num(s){s=z2h(s).replace(/[\s,円]/g,'');if(s==='')return 0;return Number(s)}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function pct(r){return (Math.round(r*10000)/100)+'％'}
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?Number(m[1])*10000+Number(m[2])*100+Number(m[3]):NaN}
+function tax(base,r){var b=Math.floor(base/1000)*1000;var t=Math.floor(b*r/100)*100;if(t<1000)t=1000;return [b,t]}
+function calc(){
+ var D=pd($('d').value),LC=$('lc').value,BC=$('bc').value,HR=$('hr').value==='1',HK=$('hk').value;
+ var LV=num($('lv').value),BV=num($('bv').value),MV=num($('mv').value);
+ if(isNaN(D)){$('o1').textContent='-';$('s1').textContent='登記する日を入れてください。';$('r1').innerHTML='';return}
+ if(!(LV>=0&&BV>=0&&MV>=0)){$('o1').textContent='-';$('s1').textContent='金額を0以上の数字で入れてください。';$('r1').innerHTML='';return}
+ var h=HR&&D<=20270331, st=[], lt=0, bt=0, mt=0;
+ if(LC!=='none'&&LV>0){
+  var r=LC==='buy'?(D<=20290331?0.015:0.02):(LC==='inh'?0.004:0.02);
+  if(LC==='inh'&&LV<=1000000&&D<=20270331){st.push('土地：相続で評価額100万円以下なので免税（令和9年3月31日まで）')}
+  else{var a=tax(LV,r);lt=a[1];st.push('土地：'+yen(a[0])+'×'+pct(r)+(LC==='buy'&&r===0.015?'（売買の軽減・令和11年3月31日まで）':'')+'＝'+yen(lt))}
+ }
+ if(BC!=='none'&&BV>0){
+  var r2,nt='';
+  if(BC==='inh')r2=0.004;else if(BC==='gift')r2=0.02;
+  else if(BC==='new'){r2=0.004;if(h){if(HK==='cyk'||HK==='myk'||HK==='lc'){r2=0.001;nt='長期優良/低炭素の軽減'}else{r2=0.0015;nt='住宅の軽減'}}}
+  else{r2=0.02;if(h){if(HK==='cyk'){r2=0.002;nt='長期優良（一戸建て）の軽減'}else if(HK==='std'){r2=0.003;nt='住宅の軽減'}else{r2=0.001;nt=(HK==='kai'?'買取再販':'長期優良/低炭素')+'の軽減'}}}
+  if(BC==='new'&&HK==='kai'&&h){nt+='（買取再販は売買の移転だけが対象。新築の保存はふつうの住宅の0.15％）'}
+  var b=tax(BV,r2);bt=b[1];st.push('建物：'+yen(b[0])+'×'+pct(r2)+(nt?'（'+nt+'）':'')+'＝'+yen(bt));
+ }
+ if(MV>0){var r3=h?0.001:0.004;var c=tax(MV,r3);mt=c[1];st.push('抵当権：借入額'+yen(c[0])+'×'+pct(r3)+(h?'（住宅ローンの軽減）':'')+'＝'+yen(mt))}
+ if(HR&&D>20270331)st.push('登記する日が令和9年4月1日以降なので、住宅の軽減はなしで計算（延長されれば変わります）');
+ if(LC==='buy'&&D>20290331)st.push('土地の売買は令和11年4月1日以降なので本来の2％で計算');
+ st.push('課税標準は1,000円未満、税額は100円未満を切り捨て、1件が1,000円未満なら1,000円');
+ $('o1').textContent=yen(lt+bt+mt);
+ $('r1').innerHTML=[['土地',yen(lt)],['建物',yen(bt)],['抵当権',yen(mt)],['住宅の軽減',h?'使う':'使わない']].map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('');
+ $('s1').textContent=st.join('。 ')+'。';
+ ev();
+ try{var q=new URLSearchParams();['d','lc','lv','bc','bv','mv','hr','hk'].forEach(function(k){q.set(k,$(k).value)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+try{var td=new Date();$('d').value=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0')}catch(e){}
+try{var q=new URLSearchParams(location.search);['d','lc','lv','bc','bv','mv','hr','hk'].forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
