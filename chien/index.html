@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遅延損害金の計算｜法定利率3％・日割り・支払いが遅れた日数から</title>
+<meta name="description" content="払う期限を過ぎたお金の遅延損害金（遅延利息）を、元本・年率・期限と支払日から日割りで計算。法定利率（2020年4月1日以降は年3％、それより前は年5％）の目安、うるう年の366日割り、早見表、1日あたりの額つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/chien/">
+<meta property="og:title" content="遅延損害金の計算">
+<meta property="og:description" content="元本・年率・遅れた日数から遅延損害金を日割りで計算。法定利率の目安と早見表つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/chien/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"遅延損害金の計算","url":"https://mirai-type-lab.github.io/chien/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"遅延損害金の計算式は？","acceptedAnswer":{"@type":"Answer","text":"元本×年率×遅れた日数÷365日です。遅れた日数は、ふつう払う期限の翌日から実際に払った日までを数えます。"}},{"@type":"Question","name":"約束の利率がないときは何％？","acceptedAnswer":{"@type":"Answer","text":"民法の法定利率を使います。2020年4月1日以降は年3％（法務省の発表では2029年3月31日までは年3％）、2020年3月31日までは年5％です。遅れが始まった時点の利率が使われます。"}},{"@type":"Question","name":"税金の延滞金も計算できる？","acceptedAnswer":{"@type":"Answer","text":"できません。税金や社会保険料の延滞金は別の割合と決まりで計算されるので、役所や税務署の案内で確かめてください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>遅延損害金の計算</h1>
+<p class="sub">払う期限を過ぎたお金の「遅れた分の利息」を日割りで計算（送信しません）</p>
+
+<h2>1. 元本・利率・日付</h2>
+<div class="card">
+<div class="g">
+<span>元本（払うはずのお金・円）</span><input id="p" value="1000000" inputmode="decimal">
+<span>利率<small>約束（契約）があればその利率</small></span><select id="rs"><option value="h">法定利率（期限の日から自動）</option><option value="3">年3％</option><option value="5">年5％</option><option value="14.6">年14.6％</option><option value="c">自分で入れる</option></select>
+<span>年率（％）</span><input id="r" value="3" inputmode="decimal">
+<span>払う期限<small>この日までに払えばよかった日</small></span><input id="d1" type="date" value="2026-09-30">
+<span>実際に払う日</span><input id="d2" type="date" value="2026-12-14">
+<span>うるう年の日の数え方</span><select id="lp"><option value="365">いつも365日で割る</option><option value="366">うるう年の日は366日で割る</option></select>
+</div>
+<div class="big"><small>遅延損害金（円未満切り捨て）</small><b id="o1">-</b></div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 早見表（同じ元本・利率）</h2>
+<div class="card"><div class="tw" id="t2"></div>
+<p class="steps">遅れた日数ごとの額（365日で割り、円未満切り捨て）。</p></div>
+
+<h2>3. 法定利率の移りかわり（民法404条）</h2>
+<div class="card"><div class="tw"><table><tr><th>期間</th><th>法定利率</th></tr>
+<tr><td>2020年3月31日まで</td><td>年5％</td></tr>
+<tr><td>2020年4月1日〜2023年3月31日</td><td>年3％</td></tr>
+<tr><td>2023年4月1日〜2026年3月31日</td><td>年3％</td></tr>
+<tr><td>2026年4月1日〜2029年3月31日</td><td>年3％</td></tr>
+<tr><td>2029年4月1日から</td><td>未定（3年ごとに見直し）</td></tr></table></div>
+<p class="steps">出どころ：法務省「令和8年4月1日以降の法定利率について」。遅延損害金は、遅れが始まった時点（払う期限の翌日など）の法定利率で、払い終わるまで同じ利率です（民法419条）。2029年4月以降の利率は発表があり次第この表に足します。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>遅延損害金の計算式は？</dt><dd>元本 × 年率 × 遅れた日数 ÷ 365日 です。遅れた日数は、ふつう「払う期限の翌日」から「実際に払った日」までを数えます（期限の日そのものは入れません）。</dd>
+<dt>約束の利率がないときは何％？</dt><dd>民法の法定利率を使います。2020年4月1日以降に遅れが始まったものは年3％、2020年3月31日までに始まったものは年5％です。「法定利率（期限の日から自動）」を選ぶと、期限の翌日でどちらかを選びます。</dd>
+<dt>年14.6％は何の数字？</dt><dd>家賃や代金の契約で遅延損害金としてよく決められる利率の一つです（消費者契約法では、消費者が払う遅延損害金は年14.6％をこえる部分が無効とされています）。お金の借り入れでは利息制限法など別の上限があります。</dd>
+<dt>税金の延滞金も計算できる？</dt><dd>できません。税金や社会保険料の延滞金は別の割合と決まりで計算されます。役所・税務署・年金事務所の案内で確かめてください。</dd>
+<dt>この計算で請求してよい？</dt><dd>このページは計算の目安です。契約の中身や途中で払った分によって変わります。もめているときは、法テラスや弁護士・司法書士に相談してください。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/nissu/?utm_source=chien&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/risoku/?utm_source=chien&amp;utm_medium=site&amp;utm_campaign=risoku">預金の利息</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=chien&amp;utm_medium=site&amp;utm_campaign=hiwari">日割り計算</a><a href="https://mirai-type-lab.github.io/shiharai/?utm_source=chien&amp;utm_medium=site&amp;utm_campaign=shiharai">支払日計算</a><a href="https://mirai-type-lab.github.io/?utm_source=chien&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','chien_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,円％%]/g,'');if(s==='')return NaN;return Number(s)}
+function y(x){return Math.floor(x+1e-9).toLocaleString('ja-JP')+'円'}
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?Date.UTC(+m[1],m[2]-1,+m[3]):NaN}
+function leap(yr){return (yr%4===0&&yr%100!==0)||yr%400===0}
+function fmt(t){var d=new Date(t);return d.getUTCFullYear()+'/'+(d.getUTCMonth()+1)+'/'+d.getUTCDate()}
+var DAY=864e5;
+function hou(t){if(t<Date.UTC(2020,3,1))return 5;if(t<Date.UTC(2029,3,1))return 3;return null}
+function calc(){
+ var p=num($('p').value),rs=$('rs').value,a=pd($('d1').value),b=pd($('d2').value),lp=$('lp').value,note='';
+ if(rs==='h'){var st=a+DAY,h=isNaN(a)?null:hou(st);$('r').disabled=true;if(h===null){$('r').value='';note=isNaN(a)?'':'2029年4月1日以降の法定利率はまだ決まっていません。'}else{$('r').value=h;note='期限の翌日 '+fmt(st)+' の法定利率 年'+h+'％。'}}
+ else if(rs==='c'){$('r').disabled=false}else{$('r').disabled=true;$('r').value=rs}
+ var r=num($('r').value);
+ if(!(p>0)||!(r>=0)||isNaN(a)||isNaN(b)){$('o1').textContent=note||'元本・利率・日付を入れてください';$('r1').innerHTML='';$('s1').textContent='';$('t2').innerHTML='';return}
+ var n=Math.round((b-a)/DAY);
+ if(n<=0){$('o1').textContent='0円';$('r1').innerHTML='';$('s1').textContent=note+'払う日が期限の日か、それより前なので遅れはありません。';$('t2').innerHTML='';return}
+ var tot,st2;
+ if(lp==='366'){var n5=0,n6=0;for(var t=a+DAY;t<=b;t+=DAY){if(leap(new Date(t).getUTCFullYear()))n6++;else n5++}
+  tot=p*r/100*n5/365+p*r/100*n6/366;
+  var pt=[];if(n5)pt.push(p.toLocaleString('ja-JP')+'×'+r+'％×'+n5+'日÷365');if(n6)pt.push(p.toLocaleString('ja-JP')+'×'+r+'％×'+n6+'日÷366（うるう年の日）');st2=pt.join('＋')+'＝'+(Math.round(tot*100)/100).toLocaleString('ja-JP')+'円 → '+y(tot)}
+ else{tot=p*r/100*n/365;st2=p.toLocaleString('ja-JP')+'×'+r+'％×'+n+'日÷365＝'+(Math.round(tot*100)/100).toLocaleString('ja-JP')+'円 → '+y(tot)}
+ $('o1').textContent=y(tot);
+ var day=p*r/100/365;
+ $('r1').innerHTML=[['遅れた日数',n+'日'],['元本と合わせて',y(p+Math.floor(tot+1e-9))],['1日あたり（365日割り）',(Math.round(day*100)/100).toLocaleString('ja-JP')+'円'],['1年遅れると',y(p*r/100)]].map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('');
+ $('s1').textContent=note+'遅れた日数：期限の翌日 '+fmt(a+DAY)+' 〜 '+fmt(b)+' ＝ '+n+'日。'+st2+'。';
+ var h2='<table><tr><th>遅れた日数</th><th>遅延損害金</th><th>元本と合計</th></tr>';
+ [7,30,60,90,180,365,730].forEach(function(k){var v=p*r/100*k/365;h2+='<tr><td>'+k+'日</td><td>'+y(v)+'</td><td>'+y(p+Math.floor(v+1e-9))+'</td></tr>'});
+ $('t2').innerHTML=h2+'</table>';
+ ev();
+ try{var q=new URLSearchParams();['p','r','d1','d2'].forEach(function(k){q.set(k,$(k).value)});q.set('rs',rs);q.set('lp',lp);history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);
+ ['p','r','d1','d2'].forEach(function(k){if(q.has(k))$(k).value=q.get(k)});
+ if(q.has('rs')&&/^(h|3|5|14\.6|c)$/.test(q.get('rs')))$('rs').value=q.get('rs');
+ if(q.get('lp')==='366')$('lp').value='366';}catch(e){}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
