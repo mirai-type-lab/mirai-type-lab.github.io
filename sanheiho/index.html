@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三平方の定理の計算｜斜辺・残りの辺・2点間の距離・対角線・円錐の高さを√のまま途中式つきで</title>
+<meta name="description" content="三平方の定理（ピタゴラスの定理）で直角三角形の斜辺・残りの辺、特別な直角三角形（1:1:√2・1:2:√3）、座標の2点間の距離、長方形・直方体の対角線、円錐・正四角錐の高さと体積、直角三角形かどうかの判定を√のまま途中式つきで計算。中学数学3年の答え合わせに。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/sanheiho/">
+<meta property="og:title" content="三平方の定理の計算（√のまま途中式つき）">
+<meta property="og:description" content="斜辺・残りの辺・1:1:√2・1:2:√3・2点間の距離・対角線・円錐の高さを√のまま途中式つきで。中学数学3年の答え合わせに。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/sanheiho/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"三平方の定理の計算","url":"https://mirai-type-lab.github.io/sanheiho/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"三平方の定理とは？","acceptedAnswer":{"@type":"Answer","text":"直角三角形で、直角をはさむ2辺をa・b、斜辺をcとすると、a²＋b²＝c²が成り立ちます。a＝3、b＝4なら、c²＝9＋16＝25で、c＝5です。"}},{"@type":"Question","name":"斜辺でない辺の求め方は？","acceptedAnswer":{"@type":"Answer","text":"斜辺cともう1辺aがわかっていれば、b²＝c²−a²です。c＝7、a＝4なら、b²＝49−16＝33で、b＝√33です。"}},{"@type":"Question","name":"2点間の距離の求め方は？","acceptedAnswer":{"@type":"Answer","text":"2点(x₁,y₁)と(x₂,y₂)の距離は√{(x₂−x₁)²＋(y₂−y₁)²}です。(1,2)と(4,6)なら√(9＋16)＝5です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+table.t{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.t th,table.t td{border-bottom:1px solid #e3e7ef;padding:4px 6px;text-align:left}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>三平方の定理の計算</h1>
+<p class="sub">a²＋b²＝c²（c が斜辺）を √ のまま途中式つきで</p>
+<p class="note">入っている数は例なので、問題文に合わせて入れかえてください。整数で入れると答えを「2√3」のような形でも出します。</p>
+
+<h2>1. 直角三角形の残りの辺</h2>
+<div class="card">
+<div class="g">
+<span>わかっている辺</span><select id="am"><option value="ab">直角をはさむ2辺 a・b → 斜辺 c</option><option value="ac">斜辺 c と 1辺 a → 残りの辺 b</option></select>
+<span>a</span><input id="aa" inputmode="decimal" value="3">
+<span>b <small>上で「a・b」を選んだとき</small></span><input id="ab" inputmode="decimal" value="4">
+<span>斜辺 c <small>上で「c と a」を選んだとき</small></span><input id="ac" inputmode="decimal" value="7">
+</div>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 特別な直角三角形（45°・30°60°）</h2>
+<div class="card">
+<div class="g">
+<span>三角形</span><select id="bt"><option value="45">直角二等辺三角形（45°・45°・90°）1:1:√2</option><option value="30">30°・60°・90° の三角形 1:2:√3</option></select>
+<span>わかっている辺</span><select id="bs"><option value="s">短い辺（45°なら直角をはさむ辺）</option><option value="h">斜辺</option><option value="m">30°60°の √3 の辺（中くらいの辺）</option></select>
+<span>その長さ</span><input id="bv" inputmode="decimal" value="6">
+</div>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 座標の2点間の距離</h2>
+<div class="card">
+<div class="g">
+<span>点A の x</span><input id="cx1" inputmode="decimal" value="1">
+<span>点A の y</span><input id="cy1" inputmode="decimal" value="2">
+<span>点B の x</span><input id="cx2" inputmode="decimal" value="4">
+<span>点B の y</span><input id="cy2" inputmode="decimal" value="6">
+</div>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 長方形・直方体の対角線</h2>
+<div class="card">
+<div class="g">
+<span>縦</span><input id="dx" inputmode="decimal" value="3">
+<span>横</span><input id="dy" inputmode="decimal" value="4">
+<span>高さ <small>空なら長方形（正方形）の対角線</small></span><input id="dz" inputmode="decimal" value="12">
+</div>
+<div class="res" id="o4"></div>
+<div class="steps" id="s4"></div>
+</div>
+
+<h2>5. 円錐・正四角錐の高さと体積</h2>
+<div class="card">
+<div class="g">
+<span>立体</span><select id="et"><option value="en">円錐（底面の半径 r と母線 ℓ）</option><option value="shi">正四角錐（底面の1辺 a と側面の辺 ℓ）</option></select>
+<span>r または a</span><input id="er" inputmode="decimal" value="3">
+<span>母線 ℓ または側面の辺 ℓ</span><input id="el" inputmode="decimal" value="5">
+</div>
+<div class="res" id="o5"></div>
+<div class="steps" id="s5"></div>
+</div>
+
+<h2>6. 直角三角形かどうか（3辺から）</h2>
+<div class="card">
+<div class="g">
+<span>辺1</span><input id="f1" inputmode="decimal" value="5">
+<span>辺2</span><input id="f2" inputmode="decimal" value="12">
+<span>辺3</span><input id="f3" inputmode="decimal" value="13">
+</div>
+<div class="res" id="o6"></div>
+<div class="steps" id="s6"></div>
+</div>
+<button class="c" id="cp" type="button">この入力のURLをコピー</button>
+
+<h2>よく出る3辺の組（ピタゴラス数）</h2>
+<table class="t"><tr><th>a</th><th>b</th><th>斜辺 c</th></tr><tr><td>3</td><td>4</td><td>5</td></tr><tr><td>5</td><td>12</td><td>13</td></tr><tr><td>8</td><td>15</td><td>17</td></tr><tr><td>7</td><td>24</td><td>25</td></tr><tr><td>20</td><td>21</td><td>29</td></tr></table>
+<p class="note">3:4:5 を2倍した 6:8:10 なども直角三角形です。</p>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>どれが斜辺？</dt><dd>直角の向かい側にある、いちばん長い辺が斜辺です。式 a²＋b²＝c² の c に入れます。</dd>
+<dt>√ の中を簡単にするには？</dt><dd>√ の中の数を「平方数×残り」に分けて、平方数を外に出します。√48＝√(16×3)＝4√3 です。くわしくは<a href="https://mirai-type-lab.github.io/heihokon/?utm_source=sanheiho&amp;utm_medium=site&amp;utm_campaign=heihokon">平方根の計算</a>で。</dd>
+<dt>立体の最短距離は？</dt><dd>側面を開いた展開図の上で、2点を結ぶ直線が最短です。その直線を斜辺とする直角三角形を見つけて三平方の定理を使います。</dd>
+</dl>
+<p class="note">数学の問題の答え合わせ用の計算です。小数の答えは四捨五入して表示しています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/heihokon/?utm_source=sanheiho&amp;utm_medium=site&amp;utm_campaign=heihokon">平方根</a><a href="https://mirai-type-lab.github.io/sankaku/?utm_source=sanheiho&amp;utm_medium=site&amp;utm_campaign=sankaku">三角形</a><a href="https://mirai-type-lab.github.io/soujihi/?utm_source=sanheiho&amp;utm_medium=site&amp;utm_campaign=soujihi">相似</a><a href="https://mirai-type-lab.github.io/rittai/?utm_source=sanheiho&amp;utm_medium=site&amp;utm_campaign=rittai">立体の体積</a><a href="https://mirai-type-lab.github.io/enshukaku/?utm_source=sanheiho&amp;utm_medium=site&amp;utm_campaign=enshukaku">円周角</a><a href="https://mirai-type-lab.github.io/?utm_source=sanheiho&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','sanheiho_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，、]/g,function(c){if(c==='，'||c==='、')return ',';return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-').trim()}
+function num(s){s=z2h(s).replace(/[\s,]/g,'');if(s==='')return NaN;return Number(s)}
+function f(x){if(!isFinite(x))return '-';if(Math.abs(x)<1e-12)x=0;return String(+x.toPrecision(6))}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="w"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function err(o,s,m){$(o).innerHTML='';$(s).innerHTML=m}
+function isInt(x){return isFinite(x)&&Math.abs(x-Math.round(x))<1e-9&&Math.abs(x)<1e12}
+/* √n を k√m に。n が整数でなければ null */
+function rt(n){if(!isInt(n)||n<0)return null;n=Math.round(n);if(n===0)return '0';var k=1,m=n;for(var p=2;p*p<=m;p++){while(m%(p*p)===0){m/=p*p;k*=p}}if(m===1)return String(k);return (k===1?'':k)+'√'+m}
+/* 有理数 × √n の形（係数 c が整数のとき） */
+function crt(c,n){var r=rt(n);if(r===null||!isInt(c))return null;c=Math.round(c);if(r==='0'||c===0)return '0';var k=1,m=n;var mm=r.indexOf('√');if(mm<0){return String(c*Number(r))}k=mm===0?1:Number(r.slice(0,mm));m=Number(r.slice(mm+1));return (c*k===1?'':String(c*k))+'√'+m}
+function ans(sq){var r=rt(sq);var d=f(Math.sqrt(sq));if(r===null)return d;if(r.indexOf('√')<0)return r;return r+'（≒'+d+'）'}
+function c1(){var mo=$('am').value,a=num($('aa').value),b=num($('ab').value),c=num($('ac').value),O=[],S=[];
+ if(mo==='ab'){if(!(a>0)||!(b>0)){err('o1','s1','a と b を0より大きい数で入れてください。');return}
+  var c2=a*a+b*b;S.push('c²＝a²＋b²＝'+f(a)+'²＋'+f(b)+'²＝'+f(a*a)+'＋'+f(b*b)+'＝'+f(c2));S.push('c＝√'+f(c2)+'＝'+ans(c2));
+  O.push(['斜辺 c',ans(c2),1]);O.push(['面積',f(a*b/2)]);O.push(['周の長さ',f(a+b+Math.sqrt(c2))]);O.push(['斜辺への高さ',f(a*b/Math.sqrt(c2))]);S.push('斜辺への高さ＝a×b÷c（面積を2通りに表す）')}
+ else{if(!(a>0)||!(c>0)){err('o1','s1','斜辺 c と a を0より大きい数で入れてください。');return}
+  if(!(c>a)){err('o1','s1','斜辺 c はいちばん長い辺なので、a より大きい数にしてください。');return}
+  var b2=c*c-a*a;S.push('b²＝c²−a²＝'+f(c)+'²−'+f(a)+'²＝'+f(c*c)+'−'+f(a*a)+'＝'+f(b2));S.push('b＝√'+f(b2)+'＝'+ans(b2));
+  var bb=Math.sqrt(b2);O.push(['残りの辺 b',ans(b2),1]);O.push(['面積',f(a*bb/2)]);O.push(['周の長さ',f(a+bb+c)]);O.push(['斜辺への高さ',f(a*bb/c)])}
+ box('o1',O);$('s1').innerHTML=S.join('<br>')}
+function c2(){var t=$('bt').value,s=$('bs').value,v=num($('bv').value),O=[],S=[];
+ if(!(v>0)){err('o2','s2','長さを0より大きい数で入れてください。');return}
+ if(t==='45'){if(s==='m'){err('o2','s2','直角二等辺三角形には √3 の辺はありません。「短い辺」か「斜辺」を選んでください。');return}
+  S.push('辺の比は 1：1：√2');
+  if(s==='s'){var h=crt(v,2);S.push('斜辺＝'+f(v)+'×√2');O.push(['斜辺',(h?h+'（≒'+f(v*Math.SQRT2)+'）':f(v*Math.SQRT2)),1]);O.push(['直角をはさむ辺',f(v)]);O.push(['面積',f(v*v/2)])}
+  else{var x=v/Math.SQRT2;S.push('直角をはさむ辺＝'+f(v)+'÷√2＝'+f(v)+'√2÷2');var e=isInt(v)&&isInt(v/2)?crt(v/2,2):null;O.push(['直角をはさむ辺',(e?e+'（≒'+f(x)+'）':f(x)),1]);O.push(['斜辺',f(v)]);O.push(['面積',f(x*x/2)])}}
+ else{S.push('辺の比は 短い辺：斜辺：中くらいの辺＝1：2：√3');var a;
+  if(s==='s')a=v;else if(s==='h'){a=v/2;S.push('短い辺＝'+f(v)+'÷2＝'+f(a))}else{a=v/Math.sqrt(3);S.push('短い辺＝'+f(v)+'÷√3＝'+f(v)+'√3÷3')}
+  var exA=(s==='m')?(isInt(v)&&isInt(v/3)?crt(v/3,3):null):(isInt(a)?String(Math.round(a)):null);
+  var exM=(s==='m')?(isInt(v)?String(Math.round(v)):null):(isInt(a)?crt(a,3):null);
+  var exH=(s==='m')?(isInt(v)&&isInt(2*v/3)?crt(2*v/3,3):null):(isInt(2*a)?String(Math.round(2*a)):null);
+  function w(ex,x){return ex&&ex.indexOf('√')>=0?ex+'（≒'+f(x)+'）':(ex||f(x))}
+  O.push(['短い辺（30°の向かい）',w(exA,a)]);O.push(['斜辺',w(exH,2*a)]);O.push(['中くらいの辺（60°の向かい）',w(exM,a*Math.sqrt(3)),1]);O.push(['面積',f(a*a*Math.sqrt(3)/2)])}
+ box('o2',O);$('s2').innerHTML=S.join('<br>')}
+function c3(){var x1=num($('cx1').value),y1=num($('cy1').value),x2=num($('cx2').value),y2=num($('cy2').value),O=[],S=[];
+ if([x1,y1,x2,y2].some(isNaN)){err('o3','s3','4つの座標を入れてください。');return}
+ var dx=x2-x1,dy=y2-y1,d2=dx*dx+dy*dy;
+ S.push('x の差＝'+f(x2)+'−('+f(x1)+')＝'+f(dx)+'、y の差＝'+f(y2)+'−('+f(y1)+')＝'+f(dy));S.push('AB²＝'+f(dx)+'²＋'+f(dy)+'²＝'+f(d2)+'、AB＝√'+f(d2)+'＝'+ans(d2));
+ O.push(['2点間の距離 AB',ans(d2),1]);O.push(['中点',' ('+f((x1+x2)/2)+', '+f((y1+y2)/2)+')']);O.push(['直線の傾き',dx===0?'なし（y軸に平行）':f(dy/dx)]);
+ box('o3',O);$('s3').innerHTML=S.join('<br>')}
+function c4(){var x=num($('dx').value),y=num($('dy').value),z=num($('dz').value),O=[],S=[];
+ if(!(x>0)||!(y>0)){err('o4','s4','縦と横を0より大きい数で入れてください。');return}
+ var p=x*x+y*y;S.push('底面（長方形）の対角線²＝'+f(x)+'²＋'+f(y)+'²＝'+f(p));O.push(['長方形の対角線',ans(p),!(z>0)]);
+ if(z>0){var q=p+z*z;S.push('直方体の対角線²＝'+f(x)+'²＋'+f(y)+'²＋'+f(z)+'²＝'+f(q)+'、対角線＝'+ans(q));O.push(['直方体の対角線',ans(q),1]);O.push(['体積',f(x*y*z)]);O.push(['表面積',f(2*(x*y+y*z+z*x))])}
+ box('o4',O);$('s4').innerHTML=S.join('<br>')}
+function c5(){var t=$('et').value,r=num($('er').value),l=num($('el').value),O=[],S=[];
+ if(!(r>0)||!(l>0)){err('o5','s5','2つの長さを0より大きい数で入れてください。');return}
+ if(t==='en'){if(!(l>r)){err('o5','s5','母線 ℓ は半径 r より長くしてください。');return}
+  var h2=l*l-r*r,h=Math.sqrt(h2);S.push('高さ²＝ℓ²−r²＝'+f(l)+'²−'+f(r)+'²＝'+f(h2)+'、高さ＝'+ans(h2));
+  var hx=rt(h2),vol=Math.PI*r*r*h/3;S.push('体積＝⅓×π×'+f(r)+'²×高さ');
+  var vs=(hx!==null&&hx.indexOf('√')<0&&isInt(r*r*Number(hx)/3))?f(r*r*Number(hx)/3)+'π（≒'+f(vol)+'）':f(vol);
+  O.push(['高さ',ans(h2),1]);O.push(['体積',vs]);O.push(['側面積 πrℓ',(isInt(r*l)?f(r*l)+'π（≒'+f(Math.PI*r*l)+'）':f(Math.PI*r*l))]);O.push(['表面積',(isInt(r*l+r*r)?f(r*l+r*r)+'π（≒'+f(Math.PI*(r*l+r*r))+'）':f(Math.PI*(r*l+r*r)))])}
+ else{var a=r,half=a*a/2;if(!(l*l>half)){err('o5','s5','側面の辺 ℓ が短すぎて、正四角錐になりません。');return}
+  var dd=2*a*a;S.push('底面の対角線＝'+f(a)+'√2、その半分の2乗＝'+f(a)+'²×2÷4＝'+f(half));
+  var h2=l*l-half,h=Math.sqrt(h2);S.push('高さ²＝ℓ²−'+f(half)+'＝'+f(l*l)+'−'+f(half)+'＝'+f(h2)+'、高さ＝'+ans(h2));
+  var sl2=l*l-a*a/4;S.push('側面の三角形の高さ²＝ℓ²−(a÷2)²＝'+f(sl2));
+  O.push(['高さ',ans(h2),1]);O.push(['体積 ⅓×a²×高さ',f(a*a*h/3)]);O.push(['側面の三角形の高さ',ans(sl2)]);O.push(['表面積',f(a*a+2*a*Math.sqrt(sl2))])}
+ box('o5',O);$('s5').innerHTML=S.join('<br>')}
+function c6(){var v=[num($('f1').value),num($('f2').value),num($('f3').value)],O=[],S=[];
+ if(v.some(function(x){return !(x>0)})){err('o6','s6','3辺を0より大きい数で入れてください。');return}
+ v.sort(function(a,b){return a-b});var a=v[0],b=v[1],c=v[2];
+ if(!(a+b>c)){err('o6','s6','いちばん長い辺がほかの2辺の和以上なので、三角形になりません。');return}
+ var l=a*a+b*b,r=c*c,tol=1e-9*Math.max(1,r);
+ S.push('いちばん長い辺 '+f(c)+' を斜辺と考える');S.push(f(a)+'²＋'+f(b)+'²＝'+f(l)+'、'+f(c)+'²＝'+f(r));
+ var k=Math.abs(l-r)<=tol?'直角三角形（斜辺 '+f(c)+'）':(l>r?'鋭角三角形（直角ではない）':'鈍角三角形（直角ではない）');
+ S.push(Math.abs(l-r)<=tol?'等しいので直角三角形':(l>r?'a²＋b²＞c² なので鋭角三角形':'a²＋b²＜c² なので鈍角三角形'));
+ O.push(['判定',k,1]);
+ box('o6',O);$('s6').innerHTML=S.join('<br>')}
+var IDS=['am','aa','ab','ac','bt','bs','bv','cx1','cy1','cx2','cy2','dx','dy','dz','et','er','el','f1','f2','f3'];
+function all(){c1();c2();c3();c4();c5();c6()}
+try{var Q=new URLSearchParams(location.search);IDS.forEach(function(k){if(Q.has(k))$(k).value=Q.get(k)})}catch(e){}
+IDS.forEach(function(k){$(k).addEventListener('input',function(){ev();all()});$(k).addEventListener('change',function(){ev();all()})});
+$('cp').addEventListener('click',function(){var q=new URLSearchParams();IDS.forEach(function(k){q.set(k,$(k).value)});var u=location.origin+location.pathname+'?'+q.toString();try{navigator.clipboard.writeText(u);this.textContent='コピーしました'}catch(e){prompt('URL',u)}});
+all();
+})();
+</script>
+</body>
+</html>
