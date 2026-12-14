@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>支払日計算｜締め日と支払サイトから支払日・土日祝は前後の平日に</title>
+<meta name="description" content="「月末締め翌月末払い」「20日締め翌月10日払い」などの条件から、取引した日の締め日と支払日を計算。土日祝・年末年始は前の平日か次の平日にずらせます。これから12回分の支払日の一覧と、受け取った日から○日以内の期日も。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shiharai/">
+<meta property="og:title" content="支払日計算（締め日と支払サイト）">
+<meta property="og:description" content="20日締め翌月10日払い、12月21日の取引はいつ払う？土日祝もふくめて計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shiharai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"支払日計算（締め日と支払サイト）","url":"https://mirai-type-lab.github.io/shiharai/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"「月末締め翌月末払い」とは？","acceptedAnswer":{"@type":"Answer","text":"1日〜月末までの取引を月末でまとめ、その次の月の末日に払うという意味です。12月10日の取引なら、締めは12月31日、支払いは1月31日です。"}},{"@type":"Question","name":"「20日締め翌月10日払い」で21日に取引したら？","acceptedAnswer":{"@type":"Answer","text":"20日を過ぎているので次の締め（翌月20日）に入ります。12月21日の取引なら、締めは1月20日、支払いは2月10日です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px}
+.res div.r b{color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{max-height:320px;overflow:auto;margin-top:8px}
+.tb{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}.tb th,.tb td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:right;white-space:nowrap}.tb th{color:#666;font-weight:400;position:sticky;top:0;background:#fff}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>支払日計算（締め日と支払サイト）</h1>
+<p class="sub">「月末締め翌月末払い」「20日締め翌月10日払い」の支払日を、土日祝もふくめて出す</p>
+<h2>1. 取引した日 → 締め日と支払日</h2>
+<div class="card">
+<div class="g">
+<span>取引した日<small>納品日・請求日・カードを使った日など</small></span><input id="d" type="date">
+<span>締め日</span><select id="c"></select>
+<span>支払う月<small>締め日から見て</small></span><select id="mo"><option value="0">当月</option><option value="1" selected>翌月</option><option value="2">翌々月</option><option value="3">3か月後</option><option value="4">4か月後</option></select>
+<span>支払日</span><select id="p"></select>
+<span>支払日が土日祝なら</span><select id="h"><option value="b">前の平日にずらす</option><option value="a" selected>次の平日にずらす</option><option value="n">ずらさない</option></select>
+<span>12/31〜1/3<small>銀行が休みの日</small></span><select id="ny"><option value="1" selected>休みとして扱う</option><option value="0">平日と同じ</option></select>
+</div>
+<button class="c" id="b1">計算する</button>
+<div class="res" id="o1"></div>
+<div class="steps" id="s1"></div>
+</div>
+<h2>2. この条件の、これから12回分の支払日</h2>
+<div class="card">
+<p class="note" style="margin-top:0">上と同じ条件で、今日から先の締め日ごとの支払日です。日付は毎回その日に合わせて作るので、年をまたいでもそのまま使えます。</p>
+<div class="tw" id="t2"></div>
+</div>
+<h2>3. 受け取った日から○日以内の期日</h2>
+<div class="card">
+<div class="g">
+<span>受け取った日<small>納品・請求書を受け取った日など</small></span><input id="r" type="date">
+<span>何日以内</span><input id="n" inputmode="numeric" value="60">
+<span>受け取った日を</span><select id="k"><option value="0" selected>1日目に数えない（翌日から数える）</option><option value="1">1日目に数える</option></select>
+<span>比べる支払日<small>空でもよい</small></span><input id="q" type="date">
+</div>
+<button class="c" id="b3">計算する</button>
+<div class="res" id="o3"></div>
+<div class="steps" id="s3"></div>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>「月末締め翌月末払い」とは？</dt><dd>1日〜月末までの取引を月末でまとめ（締め）、その次の月の末日に払うという意味です。12月10日の取引なら、締めは12月31日、支払いは1月31日です。</dd>
+<dt>「20日締め翌月10日払い」で21日に取引したら？</dt><dd>20日を過ぎているので次の締め（翌月20日）に入ります。12月21日の取引なら、締めは1月20日、支払いは2月10日です。</dd>
+<dt>支払日が土日祝のときは前？後ろ？</dt><dd>決まりはなく、契約や会社のルールで決めます。「前営業日」が多い会社、「翌営業日」が多い会社があるので、両方を選べるようにしています。カードの引き落としは翌営業日になることが多いです。</dd>
+<dt>支払サイトとは？</dt><dd>締め日から支払日までの日数のことです。たとえば月末締め翌月末払いなら、だいたい30日（月によって28〜31日）です。このページでは「締め日から支払日まで」と「取引した日から支払日まで」の両方の日数を出します。</dd>
+<dt>祝日は何年まで入っていますか？</dt><dd>祝日法の決まり（春分・秋分は計算による目安）で毎年自動で作るので、年が変わっても使えます。新しく祝日が決まったときは、このページを直します。</dd>
+</dl>
+<p class="note">このページは日付の計算の目安です。実際の支払日は、契約書・取引先・カード会社の決まりで確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nissu/?utm_source=shiharai&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/calendar/?utm_source=shiharai&amp;utm_medium=site&amp;utm_campaign=calendar">祝日入りカレンダー</a><a href="https://mirai-type-lab.github.io/gensen/?utm_source=shiharai&amp;utm_medium=site&amp;utm_campaign=gensen">源泉徴収の計算</a><a href="https://mirai-type-lab.github.io/anbun/?utm_source=shiharai&amp;utm_medium=site&amp;utm_campaign=anbun">按分計算</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=shiharai&amp;utm_medium=site&amp;utm_campaign=hiwari">日割り計算</a></p>
+<p class="note">祝日：<a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" rel="noopener">内閣府「国民の祝日」について</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた日付はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var W="日月火水木金土",DAY=864e5;
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shiharai_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function D(y,m,d){return new Date(Date.UTC(y,m-1,d))}
+function key(t){return t.toISOString().slice(0,10)}
+function nthMon(y,m,n){var f=D(y,m,1).getUTCDay();return 1+((8-f)%7)+(n-1)*7}
+function eq(y,b){return Math.floor(b+0.242194*(y-1980)-Math.floor((y-1980)/4))}
+var HC={};
+function hols(y){
+ if(HC[y])return HC[y];var h={};function a(m,d,n){h[key(D(y,m,d))]=n}
+ a(1,1,"元日");a(1,nthMon(y,1,2),"成人の日");a(2,11,"建国記念の日");
+ if(y>=2020)a(2,23,"天皇誕生日");else if(y<=2018)a(12,23,"天皇誕生日");
+ a(3,eq(y,20.8431),"春分の日");a(4,29,"昭和の日");a(5,3,"憲法記念日");a(5,4,"みどりの日");a(5,5,"こどもの日");
+ if(y==2020){a(7,23,"海の日");a(7,24,"スポーツの日");a(8,10,"山の日")}
+ else if(y==2021){a(7,22,"海の日");a(7,23,"スポーツの日");a(8,8,"山の日")}
+ else{a(7,nthMon(y,7,3),"海の日");if(y>=2016)a(8,11,"山の日");a(10,nthMon(y,10,2),y>=2020?"スポーツの日":"体育の日")}
+ a(9,nthMon(y,9,3),"敬老の日");a(9,eq(y,23.2488),"秋分の日");a(11,3,"文化の日");a(11,23,"勤労感謝の日");
+ if(y==2019){a(4,30,"国民の休日");a(5,1,"天皇の即位の日");a(5,2,"国民の休日");a(10,22,"即位礼正殿の儀の行われる日")}
+ for(var t=D(y,1,2).getTime();t<D(y,12,31).getTime();t+=DAY){var k=key(new Date(t));if(!h[k]&&new Date(t).getUTCDay()!=0&&h[key(new Date(t-DAY))]&&h[key(new Date(t+DAY))]&&h[key(new Date(t-DAY))]!="振替休日")h[k]="国民の休日"}
+ Object.keys(h).sort().forEach(function(k){var t=new Date(k+"T00:00:00Z");if(t.getUTCDay()==0){var n=t.getTime()+DAY;while(h[key(new Date(n))])n+=DAY;h[key(new Date(n))]="振替休日"}});
+ return HC[y]=h}
+function why(t){var w=t.getUTCDay(),hn=hols(t.getUTCFullYear())[key(t)];if(hn)return hn;if(w==0)return"日曜";if(w==6)return"土曜";
+ if($('ny').value==='1'){var m=t.getUTCMonth()+1,d=t.getUTCDate();if((m==12&&d==31)||(m==1&&d<=3))return"年末年始（銀行休業日）"}return""}
+function last(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate()}
+function fmt(t){return t.getUTCFullYear()+"年"+(t.getUTCMonth()+1)+"月"+t.getUTCDate()+"日（"+W[t.getUTCDay()]+"）"}
+function sfmt(t){return t.getUTCFullYear()+"/"+(t.getUTCMonth()+1)+"/"+t.getUTCDate()+"("+W[t.getUTCDay()]+")"}
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?D(+m[1],+m[2],+m[3]):null}
+function dd(a,b){return Math.round((b-a)/DAY)}
+function opts(id,sel){var h="";[5,10,15,20,25].forEach(function(v){h+='<option value="'+v+'"'+(v==sel?' selected':'')+'>'+v+'日</option>'});
+ for(var v=1;v<=28;v++)if([5,10,15,20,25].indexOf(v)<0)h+='<option value="'+v+'">'+v+'日</option>';h+='<option value="31"'+(sel==31?' selected':'')+'>末日</option>';$(id).innerHTML=h}
+function cday(y,m,c){return c>=31?last(y,m):Math.min(c,last(y,m))}
+function closeOf(t,c){var y=t.getUTCFullYear(),m=t.getUTCMonth()+1;if(t.getUTCDate()<=cday(y,m,c))return D(y,m,cday(y,m,c));m++;if(m>12){m=1;y++}return D(y,m,cday(y,m,c))}
+function payOf(cl,mo,p){var y=cl.getUTCFullYear(),m=cl.getUTCMonth()+1+mo;while(m>12){m-=12;y++}var t=D(y,m,cday(y,m,p));
+ if(mo==0&&t<cl){m++;if(m>12){m=1;y++}t=D(y,m,cday(y,m,p))}return t}
+function adj(t,h){var r=t,n=0,ws=[];if(h==='n')return [t,[]];while(why(r)&&n<20){ws.push(sfmt(r)+" "+why(r));r=new Date(r.getTime()+(h==='b'?-DAY:DAY));n++}return [r,ws]}
+function cond(){var c=+$('c').value,p=+$('p').value,mo=+$('mo').value;return (c==31?"末日":c+"日")+"締め"+["当月","翌月","翌々月","3か月後","4か月後"][mo]+(p==31?"末日":p+"日")+"払い"}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div'+(r[2]?' class="'+r[2]+'"':'')+'>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function c1(){var t=pd($('d').value);if(!t){$('o1').textContent='取引した日を入れてください。';$('s1').innerHTML='';return}
+ var c=+$('c').value,p=+$('p').value,mo=+$('mo').value,h=$('h').value;
+ var cl=closeOf(t,c),raw=payOf(cl,mo,p),A=adj(raw,h),pay=A[0];
+ box('o1',[['締め日',fmt(cl)],['支払日',fmt(pay),'r'],['締め日から',dd(cl,pay)+'日後'],['取引した日から',dd(t,pay)+'日後']]);
+ $('s1').innerHTML='条件：'+cond()+'。'+fmt(t)+'の取引は、'+(t.getTime()==cl.getTime()?'締め日当日なので':'次の締め日の')+fmt(cl)+'で締めます。支払日は'+fmt(raw)+(A[1].length?'ですが、'+A[1].join('・')+'のため'+(h==='b'?'前':'次')+'の平日の'+fmt(pay)+'にしました。':'です。')+(p>28&&p<31?'（'+p+'日が無い月は月末にしています）':'');
+ tbl();ev();try{history.replaceState(null,'','?c='+c+'&mo='+mo+'&p='+p+'&h='+h)}catch(e){}}
+function tbl(){var c=+$('c').value,p=+$('p').value,mo=+$('mo').value,h=$('h').value,n=new Date(),t=D(n.getFullYear(),n.getMonth()+1,n.getDate()),rows='';
+ for(var i=0;i<12;i++){var cl=closeOf(t,c),raw=payOf(cl,mo,p),A=adj(raw,h);rows+='<tr><td>'+sfmt(cl)+'</td><td><b>'+sfmt(A[0])+'</b></td><td>'+(A[1].length?'もとは'+sfmt(raw):'')+'</td><td>'+dd(cl,A[0])+'日</td></tr>';t=new Date(cl.getTime()+DAY)}
+ $('t2').innerHTML='<p class="note" style="margin-top:0">'+cond()+'・土日祝は'+({b:'前の平日',a:'次の平日',n:'ずらさない'})[h]+'</p><table class="tb"><tr><th>締め日</th><th>支払日</th><th>ずらす前</th><th>サイト</th></tr>'+rows+'</table>'}
+function c3(){var r=pd($('r').value),n=parseInt(String($('n').value).replace(/[０-９]/g,function(x){return String.fromCharCode(x.charCodeAt(0)-0xFEE0)}),10),k=+$('k').value;
+ if(!r||!(n>=1&&n<=3650)){$('o3').textContent='受け取った日と、1〜3650の日数を入れてください。';$('s3').innerHTML='';return}
+ var e=new Date(r.getTime()+(n-k)*DAY),q=pd($('q').value),arr=[['期日（この日まで）',fmt(e),'r']],w=why(e);
+ if(w)arr.push(['期日は休み',w]);
+ if(q){var df=dd(q,e);arr.push(['比べる支払日',fmt(q)]);arr.push(['期日との差',df>=0?'期日の'+df+'日前（間に合う）':'期日を'+(-df)+'日過ぎる'])}
+ box('o3',arr);$('s3').innerHTML=fmt(r)+'を'+(k?'1日目':'0日目')+'として'+n+'日目＝'+fmt(e)+'。'+(w?'期日が休みの日です。休みの日の扱いは契約などで確かめ、前の平日までに払うと安心です。':'');ev()}
+opts('c',31);opts('p',31);
+var n0=new Date(),today=n0.getFullYear()+'-'+('0'+(n0.getMonth()+1)).slice(-2)+'-'+('0'+n0.getDate()).slice(-2);$('d').value=today;$('r').value=today;
+try{var sp=new URLSearchParams(location.search);['c','mo','p','h'].forEach(function(x){var v=sp.get(x);if(v&&$(x).querySelector('option[value="'+v+'"]'))$(x).value=v})}catch(e){}
+$('b1').onclick=c1;$('b3').onclick=c3;['c','mo','p','h','ny','d'].forEach(function(x){$(x).onchange=c1});['r','k','q'].forEach(function(x){$(x).onchange=c3});
+gt=true;c1();c3();gt=false;
+})();
+</script>
+</body>
+</html>
