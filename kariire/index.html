@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>住宅ローンはいくら借りられる？借入可能額の計算｜年収・返済負担率・審査金利から</title>
+<meta name="description" content="年収（夫婦の合算も）・ほかのローンの返済・返済負担率・審査金利・期間から、住宅ローンで借りられる額のめやすを計算。実際の金利での毎月の返済・総額、頭金と諸費用を入れた物件価格のめやす、借りたい額に必要な年収、年収別の早見表つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kariire/">
+<meta property="og:title" content="住宅ローンはいくら借りられる？借入可能額の計算">
+<meta property="og:description" content="年収と返済負担率・審査金利から借りられる額のめやすと、実際の毎月の返済を出す。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kariire/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "住宅ローンの借入可能額の計算", "url": "https://mirai-type-lab.github.io/kariire/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>住宅ローンはいくら借りられる？</h1>
+<p class="sub">年収と返済負担率から借りられる額のめやす（送信しません）</p>
+
+<h2>1. 年収とほかの返済</h2>
+<div class="card"><div class="g">
+<span>あなたの年収（税込・万円）</span><input id="a1" value="500" inputmode="decimal">
+<span>合算する人の年収（万円）<small>夫婦で収入合算するとき。なければ0</small></span><input id="a2" value="0" inputmode="decimal">
+<span>ほかのローンの毎月の返済（円）<small>車・カード分割・奨学金など</small></span><input id="o" value="0" inputmode="numeric">
+</div></div>
+
+<h2>2. 審査の条件</h2>
+<div class="card"><div class="g">
+<span>返済負担率の上限（％）<small>自動＝フラット35の基準（年収400万円未満30％・400万円以上35％）</small></span><select id="rt"><option value="a">自動（30％/35％）</option><option value="20">20％</option><option value="25">25％</option><option value="30">30％</option><option value="35">35％</option><option value="40">40％</option></select>
+<span>審査に使う金利（年％）<small>銀行は実際の金利より高い金利（3〜4％ほどのことが多い）で審査することがあります</small></span><input id="ri" value="3" inputmode="decimal">
+<span>返済期間（年）</span><input id="y" value="35" inputmode="numeric">
+</div></div>
+
+<h2>3. 実際の返済と物件</h2>
+<div class="card"><div class="g">
+<span>実際に借りる金利（年％）</span><input id="ai" value="1" inputmode="decimal">
+<span>頭金（万円）</span><input id="h" value="0" inputmode="decimal">
+<span>諸費用（万円）<small>手数料・登記・税金など。手元から払う分</small></span><input id="c" value="0" inputmode="decimal">
+<span>借りたい額（万円）<small>入れると必要な年収も出します</small></span><input id="w" value="" inputmode="decimal">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>借りられる額のめやす（上限）</small><b id="out">-</b></div>
+<div class="res" id="r"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>4. 年収別の早見表（今の条件・合算なし・ほかの返済なし）</h2>
+<div class="card"><div class="tw"><table id="t"></table></div></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>計算のしかたは？</dt><dd>1年に返せる上限＝年収×返済負担率−ほかのローンの返済×12。毎月の上限＝その÷12。借りられる額＝毎月の上限×(1−(1＋r)<sup>−n</sup>)÷r（r＝審査金利÷12、n＝期間×12、元利均等返済）。</dd>
+<dt>返済負担率とは？</dt><dd>年収に対する、すべてのローンの1年の返済額の割合です。フラット35は年収400万円未満で30％以下、400万円以上で35％以下が基準です。銀行の基準は金融機関ごとにちがいます。</dd>
+<dt>上限まで借りて大丈夫？</dt><dd>審査で通るめやすと、無理なく返せる額は別です。手取りや生活費、教育費、金利が上がったときも考えて、下の「実際の毎月の返済」と手元の家計を見くらべてください。返済負担率を20〜25％にして計算することもできます。</dd>
+<dt>なぜ審査金利と実際の金利が別なの？</dt><dd>変動金利などで、金利が上がっても返せるかを見るために、銀行が高めの金利で審査することがあるためです。フラット35は実際の金利で計算するため、そのときは両方に同じ金利を入れてください。</dd>
+<dt>年齢は？</dt><dd>完済時の年齢の上限（80歳未満などが多い）で期間が短くなることがあります。期間を変えて計算してください。</dd>
+</dl>
+<p class="steps">このページは目安です。審査の結果や借りられる額を約束するものではありません。実際の条件は金融機関で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/loan/?utm_source=kariire&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/karikae/?utm_source=kariire&amp;utm_medium=site&amp;utm_campaign=karikae">借り換え</a><a href="https://mirai-type-lab.github.io/kuriage/?utm_source=kariire&amp;utm_medium=site&amp;utm_campaign=kuriage">繰り上げ返済</a><a href="https://mirai-type-lab.github.io/toroku/?utm_source=kariire&amp;utm_medium=site&amp;utm_campaign=toroku">登録免許税</a><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=kariire&amp;utm_medium=site&amp;utm_campaign=shutokuzei">不動産取得税</a><a href="https://mirai-type-lab.github.io/chukai/?utm_source=kariire&amp;utm_medium=site&amp;utm_campaign=chukai">仲介手数料</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=kariire&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kariire_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．，]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/[\s,円％%万]/g,'');if(s==='')return NaN;return Number(s)}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function man(x){return (Math.floor(x/1000)/10).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円'}
+function fac(r,n){return r===0?n:(1-Math.pow(1+r,-n))/r}
+function rate(inc,sel){return sel==='a'?(inc<400?30:35):Number(sel)}
+function lim(inc,o,sel,ri,n){var R=rate(inc,sel),M=(inc*10000*R/100-o*12)/12;return {R:R,M:M,L:M>0?M*fac(ri/100/12,n):0}}
+function calc(){
+ var a1=num($('a1').value),a2=num($('a2').value)||0,o=num($('o').value)||0,sel=$('rt').value,ri=num($('ri').value),Y=num($('y').value),ai=num($('ai').value),h=num($('h').value)||0,c=num($('c').value)||0,w=num($('w').value);
+ var n=Math.round(Y*12);
+ function bad(t){$('out').textContent='-';$('r').innerHTML='';$('t').innerHTML='';$('s').textContent=t}
+ if(!(a1>=0)||!(a1+a2>0)||a2<0||o<0||!(ri>=0)||ri>30||!(n>0)||n>600||!(ai>=0)||ai>30||h<0||c<0)return bad('年収・審査金利（0〜30％）・期間（50年まで）・実際の金利を入れてください。');
+ var inc=a1+a2,x=lim(inc,o,sel,ri,n);
+ if(!(x.M>0))return bad('ほかのローンの返済が、返済負担率の上限（年収'+inc+'万円×'+x.R+'％）をこえています。');
+ var L=x.L,ra=ai/100/12,Ma=L/fac(ra,n),T=Ma*n,P=L+h*10000-c*10000;
+ $('out').textContent=man(L);
+ var cells=[['返済負担率',x.R+'％'],['審査での毎月の上限',yen(x.M)],['実際の金利での毎月の返済',yen(Ma)],['返す総額（実際の金利）',yen(T)],['うち利息',yen(T-L)],['物件価格のめやす',P>0?man(P):'-']];
+ var st='年収'+inc+'万円×'+x.R+'％＝1年'+yen(inc*10000*x.R/100)+(o?'、ほかの返済'+yen(o)+'×12を引いて':'')+'、÷12＝毎月の上限'+yen(x.M)+'。審査金利'+ri+'％÷12、'+n+'回で、借りられる額＝'+yen(x.M)+'×'+fac(ri/100/12,n).toFixed(3)+'＝'+yen(L)+'。実際の金利'+ai+'％なら毎月'+yen(Ma)+'。物件価格＝借りる額＋頭金'+h+'万円−諸費用'+c+'万円。';
+ if(w>0){var Wm=w*10000/fac(ri/100/12,n),need=(Wm+o)*12;var need1=need/0.30,need2=need/0.35,ni;
+  if(sel==='a'){ni=need2>=4000000?need2:(need1<4000000?need1:4000000)}else{ni=need/(Number(sel)/100)}
+  var Mw=w*10000/fac(ra,n);
+  cells.push([''+w.toLocaleString('ja-JP')+'万円に必要な年収',man(ni)]);cells.push(['その額の実際の毎月',yen(Mw)]);
+  st+=' 借りたい額'+w+'万円：審査金利での毎月'+yen(Wm)+(o?'＋ほかの返済'+yen(o):'')+'、×12÷返済負担率＝必要な年収'+man(ni)+'（合算した年収で）。';}
+ $('r').innerHTML=cells.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent=st;
+ var rows='<tr><th>年収</th><th>負担率</th><th>借りられる額</th><th>実際の毎月</th></tr>';
+ for(var k=300;k<=1500;k+=(k<1000?100:250)){var q=lim(k,0,sel,ri,n);rows+='<tr><td>'+k+'万円</td><td>'+q.R+'％</td><td'+(k===inc?' class="best"':'')+'>'+man(q.L)+'</td><td>'+yen(q.L/fac(ra,n))+'</td></tr>'}
+ $('t').innerHTML=rows;ev();
+ try{var u=new URLSearchParams();['a1','a2','o','rt','ri','y','ai','h','c','w'].forEach(function(k){var v=$(k).value;if(v!=='')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);['a1','a2','o','rt','ri','y','ai','h','c','w'].forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+['a1','a2','o','rt','ri','y','ai','h','c','w'].forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
