@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>按分計算（比例配分）｜合計を比や割合で分ける・家事按分・端数ぴったり</title>
+<meta name="description" content="合計の金額や数を、比（3:2:1）・割合（％）・面積・時間・人数などの重みで分ける按分計算。1円単位で合計がぴったり合うように端数を配る（最大剰余法）。個人事業主の家事按分（家賃・電気代・通信費を事業の割合で経費に）も。入力は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/anbun/">
+<meta property="og:title" content="按分計算（比例配分・家事按分）">
+<meta property="og:description" content="10,000円を3:2:2で分けると？端数まで合計ぴったりに。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/anbun/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"按分計算（比例配分）","url":"https://mirai-type-lab.github.io/anbun/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"按分とはどういう計算？","acceptedAnswer":{"@type":"Answer","text":"合計を、決めた基準（比・面積・時間・人数など）の大きさに比例して分ける計算です。各自の取り分＝合計×（その人の重み÷重みの合計）です。"}},{"@type":"Question","name":"10,000円を3:2:2で分けると？","acceptedAnswer":{"@type":"Answer","text":"重みの合計は7で、3/7・2/7・2/7。1円単位で合計を10,000円に合わせると、4,286円・2,857円・2,857円です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res div.w{grid-column:1/-1}
+.res div.w b{font-size:14px}
+.res div.r b{color:#c92a2a}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{max-height:320px;overflow:auto;margin-top:8px}
+.tb{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}.tb th,.tb td{border-bottom:1px solid #e3e7ef;padding:4px 3px;text-align:right;white-space:nowrap}.tb th{color:#666;font-weight:400;position:sticky;top:0;background:#fff}
+@media (max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>按分計算（比例配分）</h1>
+<p class="sub">合計を、比・割合・面積・時間などに合わせて分ける</p>
+<p class="note">入っている数は例です。数は全角やカンマつきでも入れられます。</p>
+<h2>1. 合計を重み（比）で分ける</h2>
+<div class="card">
+<div class="g">
+<span>分ける合計<small>金額・個数・時間など</small></span><input id="t" inputmode="decimal" value="10000">
+<span>重み（比）<small>「3:2:2」「50,30,20」「3 2 2」など。名前をつけるなら 1行に「名前 重み」</small></span><textarea id="w" rows="4" style="font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;width:100%">Aさん 3
+Bさん 2
+Cさん 2</textarea>
+<span>1つの単位<small>この単位で分けて合計を合わせる</small></span><select id="q"><option value="1">1（1円・1個）</option><option value="10">10</option><option value="100">100</option><option value="1000">1000</option><option value="0.1">0.1</option><option value="0.01">0.01</option></select>
+<span>端数の配り方</span><select id="m"><option value="r">合計ぴったり（端数の大きい順に配る）</option><option value="f">それぞれ切り捨て（余りを残す）</option><option value="n">それぞれ四捨五入（合計がずれることも）</option><option value="l">合計ぴったり（端数は一番重い人へ）</option></select>
+</div>
+<button class="c" id="b1">計算する</button>
+<div class="res" id="o1"></div>
+<div class="tw" id="t1"></div>
+<div class="steps" id="s1"></div>
+</div>
+<h2>2. 家事按分（事業で使う割合を経費に）</h2>
+<div class="card">
+<div class="g">
+<span>1年の支払い（円）<small>家賃・電気代・通信費など</small></span><input id="hp" inputmode="numeric" value="960000">
+<span>按分の基準</span><select id="hk"><option value="a">面積（仕事部屋 ÷ 家全体）</option><option value="h">時間（仕事の時間 ÷ 使う時間）</option><option value="p">割合（％）を直接入れる</option></select>
+<span id="hl1">事業で使う量<small>面積なら㎡、時間なら時間</small></span><input id="h1" inputmode="decimal" value="12">
+<span id="hl2">全体の量</span><input id="h2" inputmode="decimal" value="60">
+</div>
+<button class="c" id="b2">計算する</button>
+<div class="res" id="o2"></div>
+<div class="steps" id="s2"></div>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>按分とはどういう計算？</dt><dd>合計を、決めた基準（比・面積・時間・人数・売上など）の大きさに比例して分ける計算です。取り分＝合計×その人の重み÷重みの合計 です。比例配分ともいいます。</dd>
+<dt>1円の端数が出たときは？</dt><dd>10,000円を3人で分けるように割り切れないときは、全員を切り捨てると合計が足りなくなります。「合計ぴったり」は、まず全員を切り捨ててから、残りの1円ずつを、切り捨てた端数が大きい順に配ります（最大剰余法）。決まりがある場合（契約・規約・会社のルール）はそちらに従ってください。</dd>
+<dt>家事按分の割合はどう決める？</dt><dd>家賃なら仕事に使う部屋の面積、電気代やネットなら仕事に使う時間など、説明できる基準で決めます。国税庁は、家事関連費のうち業務に必要な部分が明らかに区分できる場合、その部分を必要経費にできるとしています（所得税法施行令第96条）。どの基準が認められるかは、使い方の実態で判断されます。</dd>
+<dt>「％」で入れてもいい？</dt><dd>はい。50,30,20 のように入れれば、重みの合計100に対する割合として分けます。合計が100でなくても、比として扱います。</dd>
+</dl>
+<p class="note">このページは計算の目安です。税金の扱いは個別の事情で変わるので、迷うときは税務署や税理士に確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/warikan/?utm_source=anbun&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘計算</a><a href="https://mirai-type-lab.github.io/hi/?utm_source=anbun&amp;utm_medium=site&amp;utm_campaign=hi">比の計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=anbun&amp;utm_medium=site&amp;utm_campaign=wariai">割合の計算</a><a href="https://mirai-type-lab.github.io/shokyaku/?utm_source=anbun&amp;utm_medium=site&amp;utm_campaign=shokyaku">減価償却の計算</a><a href="https://mirai-type-lab.github.io/gensen/?utm_source=anbun&amp;utm_medium=site&amp;utm_campaign=gensen">源泉徴収の計算</a></p>
+<p class="note">出典：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm" rel="noopener">国税庁 No.2210 やさしい必要経費の知識</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','anbun_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．－，：　]/g,function(c){return c==='　'?' ':String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー]/g,'-')}
+function num(s){s=z2h(s).replace(/[\s,円%％]/g,'');if(s==='')return NaN;return Number(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dec(q){return q>=1?0:(q===0.1?1:2)}
+function f(x,d){return x.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function parse(s){s=z2h(s);var lines=s.split(/\n/).map(function(l){return l.trim()}).filter(Boolean),out=[];
+ if(lines.length===1&&!/[^\d.:\s,\/、]/.test(lines[0])){lines[0].split(/[:\s,\/、]+/).filter(Boolean).forEach(function(v,i){out.push([String.fromCharCode(65+i%26)+(i>=26?Math.floor(i/26):''),Number(v)])});return out}
+ lines.forEach(function(l,i){var m=l.match(/^(.*?)[\s:,、]*([\d.]+)\s*%?$/);if(m)out.push([m[1].trim()||('#'+(i+1)),Number(m[2])]);else out.push([l,NaN])});return out}
+function box(id,arr){$(id).innerHTML=arr.map(function(r){return '<div>'+r[0]+'<b>'+r[1]+'</b></div>'}).join('')}
+function c1(){var T=num($('t').value),q=Number($('q').value),m=$('m').value,W=parse($('w').value);
+ if(!isFinite(T)||T<0){$('o1').textContent='合計を数で入れてください。';$('t1').innerHTML='';$('s1').innerHTML='';return}
+ if(W.length<1||W.some(function(x){return !isFinite(x[1])||x[1]<0})){$('o1').textContent='重みは0以上の数で入れてください。';$('t1').innerHTML='';$('s1').innerHTML='';return}
+ var S=W.reduce(function(a,x){return a+x[1]},0);if(S<=0){$('o1').textContent='重みの合計が0です。';$('t1').innerHTML='';$('s1').innerHTML='';return}
+ var d=dec(q),U=Math.round(T/q*1e6)/1e6;var units=Math.floor(U+1e-9);
+ var ex=W.map(function(x){return units*x[1]/S}),base=ex.map(function(e){return Math.floor(e+1e-9)}),give=base.slice();
+ var rest=units-base.reduce(function(a,b){return a+b},0);
+ if(m==='r'){var ord=ex.map(function(e,i){return [e-base[i],W[i][1],i]}).sort(function(a,b){return b[0]-a[0]||b[1]-a[1]||a[2]-b[2]});for(var k=0;k<rest;k++)give[ord[k%ord.length][2]]++}
+ else if(m==='l'){var mx=0;W.forEach(function(x,i){if(x[1]>W[mx][1])mx=i});give[mx]+=rest}
+ else if(m==='n'){give=ex.map(function(e){return Math.round(e+1e-9)})}
+ var sum=give.reduce(function(a,b){return a+b},0);
+ var rows='<table><tr><th>名前</th><th>重み</th><th>割合</th><th>計算上</th><th>取り分</th></tr>'+W.map(function(x,i){return '<tr><td>'+esc(x[0])+'</td><td>'+x[1]+'</td><td>'+f(x[1]/S*100,2)+'％</td><td>'+f(ex[i]*q,Math.max(d,2))+'</td><td><b>'+f(give[i]*q,d)+'</b></td></tr>'}).join('')+'</table>';
+ $('t1').innerHTML=rows;
+ box('o1',[['重みの合計',String(Math.round(S*1e6)/1e6)],['取り分の合計',f(sum*q,d)],['余り・ずれ',f((U-sum)*q,d)]]);
+ $('s1').innerHTML='取り分＝'+f(T,Math.max(d,0))+'×重み÷'+(Math.round(S*1e6)/1e6)+'。'+(m==='r'?'まず全員を'+f(q,d)+'単位で切り捨て、残り'+rest+'単位を、切り捨てた端数が大きい順に1つずつ配りました（同じなら重い人・上の人から）。':m==='l'?'切り捨てた残り'+rest+'単位を、一番重い人に足しました。':m==='n'?'それぞれ四捨五入したので、合計がずれることがあります。':'それぞれ切り捨てたので、余りが残ります。');
+ ev();try{history.replaceState(null,'','?t='+encodeURIComponent($('t').value)+'&w='+encodeURIComponent($('w').value))}catch(e){}}
+function hk(){var k=$('hk').value;$('hl1').innerHTML=k==='p'?'事業で使う割合（％）':'事業で使う量<small>'+(k==='a'?'㎡・畳など':'時間')+'</small>';$('hl2').parentNode&&($('hl2').style.display=$('h2').style.display=(k==='p'?'none':''))}
+function c2(){var P=num($('hp').value),k=$('hk').value,a=num($('h1').value),b=num($('h2').value),r;
+ if(!isFinite(P)||P<0){$('o2').textContent='支払いの額を入れてください。';$('s2').innerHTML='';return}
+ if(k==='p'){r=a/100}else{if(!(b>0)||!(a>=0)){$('o2').textContent='量は0以上、全体は0より大きい数で。';$('s2').innerHTML='';return}r=a/b}
+ if(!(r>=0&&r<=1)){$('o2').textContent='割合は0〜100％の間になるように入れてください。';$('s2').innerHTML='';return}
+ var e=Math.floor(P*r+1e-9);box('o2',[['事業の割合',f(r*100,2)+'％'],['経費にする額',e.toLocaleString('ja-JP')+'円'],['家計の分',(P-e).toLocaleString('ja-JP')+'円']]);
+ $('s2').innerHTML=(k==='p'?'':a+'÷'+b+'＝'+f(r*100,2)+'％、')+P.toLocaleString('ja-JP')+'円×'+f(r*100,2)+'％＝'+e.toLocaleString('ja-JP')+'円（1円未満切り捨て）。月ごとの支払いなら、月の額で入れて12倍しても同じです。';ev()}
+$('b1').onclick=c1;$('b2').onclick=c2;$('hk').onchange=function(){hk();c2()};
+try{var sp=new URLSearchParams(location.search);if(sp.get('t'))$('t').value=sp.get('t');if(sp.get('w'))$('w').value=sp.get('w')}catch(e){}
+hk();gt=true;c1();c2();gt=false;
+})();
+</script>
+</body>
+</html>
