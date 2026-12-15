@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ボーナス払いありの住宅ローン計算｜毎月とボーナス月の返済額</title>
+<meta name="description" content="借入額・金利・期間と、ボーナス払いにする割合（または額）を入れて、毎月の返済・ボーナス月に足す額・総返済額を計算。ボーナス払いなしとの差、割合ごとの早見表、途中式つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bonus/">
+<meta property="og:title" content="ボーナス払いありの住宅ローン計算">
+<meta property="og:description" content="毎月の返済とボーナス月に足す額、ボーナス払いなしとの総返済額の差を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bonus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ボーナス払いありの住宅ローン計算", "url": "https://mirai-type-lab.github.io/bonus/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ボーナス払いありの住宅ローン計算</h1>
+<p class="sub">毎月の返済とボーナス月に足す額、ボーナス払いなしとの差（送信しません）</p>
+
+<h2>1. 借りる額・金利・期間</h2>
+<div class="card"><div class="g">
+<span>借入額（万円）</span><input id="a" value="4000" inputmode="decimal">
+<span>金利（年％）<small>全期間この金利として計算</small></span><input id="r" value="1.5" inputmode="decimal">
+<span>返済期間（年）</span><input id="y" value="35" inputmode="numeric">
+</div></div>
+
+<h2>2. ボーナス払いにする分</h2>
+<div class="card"><div class="g">
+<span>決め方</span><select id="m"><option value="p">借入額の何％か</option><option value="b">ボーナス払いの元金（万円）</option><option value="k">ボーナス月に足したい額（万円）</option></select>
+<span id="vl">ボーナス払いの割合（％）<small>多くの金融機関は借入額の40〜50％まで</small></span><input id="v" value="20" inputmode="decimal">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small id="lab">毎月の返済</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>3. ボーナス払いの割合ごとの早見表</h2>
+<div class="card"><div class="tw"><table id="t"></table></div></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>どう計算している？</dt><dd>借入額を「毎月払う分」と「ボーナス払いの分」に分け、どちらも元利均等返済で計算しています。毎月払う分は 年利÷12 で12×年数の回、ボーナス払いの分は 年利÷2 で2×年数の回（年2回）。1回分＝元金×r÷(1−(1＋r)<sup>−回数</sup>)。</dd>
+<dt>ボーナス払いにすると総返済額は増える？</dt><dd>ボーナス払いの分は半年に1回まとめて返すので、毎月返すより元金の減り方が少し遅く、同じ金利なら総返済額はわずかに増えます。毎月の返済は軽くなりますが、ボーナスが減ったり出なかったりしても返済額は変わらない点に注意してください。</dd>
+<dt>「ボーナス月に足したい額」とは？</dt><dd>ボーナス月に毎月の返済へ上乗せする1回分の額から、ボーナス払いにできる元金を逆に出します。上限（借入額の50％）を超える場合は50％で止めています。</dd>
+<dt>入っていないものは？</dt><dd>保証料・事務手数料などの諸費用、団体信用生命保険の上乗せ金利、変動金利の見直し、住宅ローン控除、繰り上げ返済は入っていません。初回のボーナス払いまでの日数による利息の調整も省いています。</dd>
+</dl>
+<p class="steps">このページは目安です。実際の返済額・ボーナス払いの上限は金融機関の返済予定表で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/loan/?utm_source=bonus&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/kariire/?utm_source=bonus&amp;utm_medium=site&amp;utm_campaign=kariire">借入可能額</a><a href="https://mirai-type-lab.github.io/hendou/?utm_source=bonus&amp;utm_medium=site&amp;utm_campaign=hendou">変動と固定の比較</a><a href="https://mirai-type-lab.github.io/kuriage/?utm_source=bonus&amp;utm_medium=site&amp;utm_campaign=kuriage">繰り上げ返済</a><a href="https://mirai-type-lab.github.io/karikae/?utm_source=bonus&amp;utm_medium=site&amp;utm_campaign=karikae">借り換え</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=bonus&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['a','r','y','m','v'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','bonus_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function pmt(P,ry,n,k){if(P<=0)return 0;var r=ry/100/k;if(r===0)return P/n;return P*r/(1-Math.pow(1+r,-n))}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function man(x){return (Math.round(x/1000)/10).toLocaleString('ja-JP')+'万円'}
+function split(L,R,Y,p){var B=L*p,M=pmt(L-B,R,Y*12,12),K2=pmt(B,R,Y*2,2);return {B:B,M:M,K:K2,tot:M*Y*12+K2*Y*2}}
+function lbl(){var m=$('m').value;$('vl').innerHTML=m==='p'?'ボーナス払いの割合（％）<small>多くの金融機関は借入額の40〜50％まで</small>':m==='b'?'ボーナス払いの元金（万円）<small>借入額の50％まで</small>':'ボーナス月に足したい額（万円）<small>1回分。年2回</small>'}
+function calc(){
+ lbl();
+ var L=num('a')*10000,R=num('r'),Y=Math.round(num('y')),m=$('m').value,v=num('v');
+ if(!(L>0)||!(R>=0)||!(Y>=1&&Y<=50)||!(v>=0)){$('out').textContent='数字を入れてください';$('res').innerHTML='';$('s').textContent='';$('t').innerHTML='';return}
+ var p,cap=false;
+ if(m==='p')p=v/100;else if(m==='b')p=v*10000/L;else{var unit=pmt(1,R,Y*2,2);p=v*10000/unit/L}
+ if(p>0.5){p=0.5;cap=true}
+ var S=split(L,R,Y,p),N=split(L,R,Y,0),d=S.tot-N.tot;
+ $('lab').textContent='毎月の返済（ボーナス払い'+(Math.round(p*1000)/10)+'％）';
+ $('out').textContent=yen(S.M);
+ var cells=[['ボーナス月に足す額（1回）',yen(S.K)],['ボーナス月の返済の合計',yen(S.M+S.K)],['1年の返済額',man(S.M*12+S.K*2)],['総返済額',man(S.tot)],['ボーナス払いなしの毎月',yen(N.M)],['ボーナス払いなしの総返済額',man(N.tot)],['毎月の返済が軽くなる額',yen(N.M-S.M)],['総返済額の増え方',(d>=0?'＋':'')+yen(d)]];
+ $('res').innerHTML=cells.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent=(cap?'50％を超えたので50％で計算。':'')+'ボーナス払いの元金＝'+man(S.B)+'、毎月払う分＝'+man(L-S.B)+'。毎月：'+man(L-S.B)+'を年'+R+'％÷12・'+(Y*12)+'回で'+yen(S.M)+'。ボーナス：'+man(S.B)+'を年'+R+'％÷2・'+(Y*2)+'回で'+yen(S.K)+'。総返済額＝'+yen(S.M)+'×'+(Y*12)+'＋'+yen(S.K)+'×'+(Y*2)+'＝'+man(S.tot)+'。';
+ var rows='<tr><th>ボーナス払い</th><th>毎月</th><th>ボーナス月に足す</th><th>総返済額</th></tr>';
+ [0,10,20,30,40,50].forEach(function(q){var o=split(L,R,Y,q/100);rows+='<tr><td>'+q+'％</td><td>'+yen(o.M)+'</td><td>'+yen(o.K)+'</td><td>'+man(o.tot)+'</td></tr>'});
+ $('t').innerHTML=rows;ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var x=$(k).value;if(x!=='')u.set(k,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
