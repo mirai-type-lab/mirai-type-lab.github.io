@@ -196,6 +196,7 @@ https://mirai-type-lab.github.io/bunshishiki/
 https://mirai-type-lab.github.io/chien/
 https://mirai-type-lab.github.io/chikara/
 https://mirai-type-lab.github.io/chintai/
+https://mirai-type-lab.github.io/hendou/
 https://mirai-type-lab.github.io/chukai/
 https://mirai-type-lab.github.io/coffee/
 https://mirai-type-lab.github.io/condenser/

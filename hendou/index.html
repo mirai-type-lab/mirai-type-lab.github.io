@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>変動金利と固定金利はどっちが得？住宅ローンの総返済額を比べる計算</title>
+<meta name="description" content="借入額・期間・固定金利・変動金利と、金利が何年後から何％ずつ上がるかを入れて、住宅ローンの総返済額と毎月の返済を比べる計算。5年ルール・125％ルールの未払利息、変動が固定と同じになる上がり方、5年ごとの表、途中式つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hendou/">
+<meta property="og:title" content="変動金利と固定金利はどっちが得？総返済額を比べる計算">
+<meta property="og:description" content="金利が上がる場合を入れて、変動金利と固定金利の毎月の返済・総返済額・逆転する上がり方を比べる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hendou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "変動金利と固定金利の比較の計算", "url": "https://mirai-type-lab.github.io/hendou/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>変動金利と固定金利はどっちが得？</h1>
+<p class="sub">金利が上がる場合を入れて、住宅ローンの総返済額を比べる（送信しません）</p>
+
+<h2>1. 借りる額と期間</h2>
+<div class="card"><div class="g">
+<span>借入額（万円）</span><input id="a" value="4000" inputmode="decimal">
+<span>返済期間（年）</span><input id="y" value="35" inputmode="numeric">
+</div></div>
+
+<h2>2. 金利</h2>
+<div class="card"><div class="g">
+<span>固定金利（全期間・年％）</span><input id="f" value="1.9" inputmode="decimal">
+<span>変動金利（はじめ・年％）<small>金融機関の引き下げ後の金利</small></span><input id="v0" value="0.8" inputmode="decimal">
+</div></div>
+
+<h2>3. 変動金利の上がり方（想定）</h2>
+<div class="card"><div class="g">
+<span>何年後から上がり始める？<small>1以上</small></span><input id="s0" value="3" inputmode="numeric">
+<span>1年に何％ずつ上がる？<small>下がるならマイナス。0なら変わらない</small></span><input id="st" value="0.1" inputmode="decimal">
+<span>どこまで上がる？（上限・年％）</span><input id="cap" value="2.5" inputmode="decimal">
+<span>5年ルール・125％ルール<small>返済額の見直しは5年ごと・1.25倍まで</small></span><select id="r5"><option value="1">あり（多くの銀行）</option><option value="0">なし（毎年見直し）</option></select>
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small id="lab">結果</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>4. 5年ごとの比較</h2>
+<div class="card"><div class="tw"><table id="t"></table></div></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>どう計算している？</dt><dd>どちらも元利均等返済で、毎月の返済＝残高×r÷(1−(1＋r)<sup>−残りの回数</sup>)（r＝年利÷12）。変動金利は「何年後から」の年のはじめから毎年「1年に何％」ずつ変わり、上限で止まるとしています（実際の見直しはふつう半年ごと）。</dd>
+<dt>5年ルール・125％ルールとは？</dt><dd>多くの銀行の変動金利では、金利が上がっても毎月の返済額は5年間変わらず、5年ごとの見直しでも前の1.25倍までしか上がりません。その間は返済のうち利息の割合が増え、利息が返済額を超えると「未払利息」として残ります。このページでは、最後に残った元金と未払利息を最終回にまとめて払う額として出しています。ルールが無い商品（フラット35の変動型や一部のネット銀行など）は「なし」を選んでください。</dd>
+<dt>変動が固定と同じになる上がり方とは？</dt><dd>「何年後から」と上限は入れたままで、「1年に何％ずつ」をいくつにすると総返済額が固定金利と同じになるかを探した値です。これより速く上がると固定のほうが少なくなります。上限が固定金利より低いと、同じにならないことがあります。</dd>
+<dt>入っていないものは？</dt><dd>保証料・事務手数料などの諸費用、団体信用生命保険の上乗せ金利、住宅ローン控除、繰り上げ返済は入っていません。金利の将来はだれにも分からないので、上がり方を変えていくつかの場合を見くらべてください。</dd>
+</dl>
+<p class="steps">このページは目安です。実際の金利・返済額・ルールは金融機関の商品説明で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/loan/?utm_source=hendou&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/kariire/?utm_source=hendou&amp;utm_medium=site&amp;utm_campaign=kariire">借入可能額</a><a href="https://mirai-type-lab.github.io/karikae/?utm_source=hendou&amp;utm_medium=site&amp;utm_campaign=karikae">借り換え</a><a href="https://mirai-type-lab.github.io/kuriage/?utm_source=hendou&amp;utm_medium=site&amp;utm_campaign=kuriage">繰り上げ返済</a><a href="https://mirai-type-lab.github.io/chintai/?utm_source=hendou&amp;utm_medium=site&amp;utm_campaign=chintai">賃貸と購入</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','hendou_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．，－]/g,function(c){return c==='－'?'-':String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/[\s,円％%万]/g,'');if(s==='')return NaN;return Number(s)}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function man(x){var s=x<0?'−':'';x=Math.abs(x);return s+(Math.round(x/1000)/10).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円'}
+var K=['a','y','f','v0','s0','st','cap','r5'];
+function pmt(L,r,n){if(L<=0||n<=0)return 0;var m=r/100/12;return m===0?L/n:L*m/(1-Math.pow(1+m,-n))}
+function sim(L,Y,v0,s0,st,cap,r5){
+ var n=Y*12,b=L,M=pmt(L,v0,n),tot=0,un=0,rows=[],rate=v0,firstM=M,maxM=M;
+ for(var k=0;k<n;k++){
+  var yr=Math.floor(k/12);
+  if(k%12===0){rate=v0;if(yr>=s0){rate=v0+st*(yr-s0+1);if(st>=0)rate=Math.min(rate,Math.max(cap,v0));else rate=Math.max(rate,0)}
+   if(!r5&&k>0)M=pmt(b,rate,n-k)}
+  if(r5&&k>0&&k%60===0){var nm=pmt(b,rate,n-k);M=Math.min(nm,M*1.25)}
+  var it=b*rate/100/12,pay=M;
+  if(it>pay){un+=it-pay;tot+=pay}else{var pr=pay-it,u=0;if(un>0){u=Math.min(un,pr);un-=u;pr-=u}pr=Math.min(pr,b);b-=pr;tot+=it+u+pr}
+  if(M>maxM)maxM=M;
+  if(k%12===11)rows.push({y:yr+1,rate:rate,M:M,b:b+un,tot:tot});
+ }
+ var last=b+un;return {tot:tot+last,last:last,first:firstM,max:maxM,rows:rows};
+}
+function calc(){
+ var v={};K.forEach(function(k){v[k]=num($(k).value)});
+ ['s0','st'].forEach(function(k){if(isNaN(v[k]))v[k]=0});
+ function bad(t){$('out').textContent='-';$('res').innerHTML='';$('t').innerHTML='';$('s').textContent=t;$('lab').textContent='結果'}
+ var Y=Math.round(v.y),S0=Math.max(1,Math.round(v.s0));
+ if(!(v.a>0)||!(Y>=1)||Y>50||!(v.f>=0)||v.f>20||!(v.v0>=0)||v.v0>20||v.st<-5||v.st>5)return bad('借入額・返済期間（1〜50年）・固定金利と変動金利（0〜20％）・上がり方（−5〜5％）を入れてください。');
+ if(isNaN(v.cap))v.cap=v.v0;
+ var L=v.a*10000,n=Y*12,r5=v.r5===1;
+ var MF=pmt(L,v.f,n),TF=MF*n,V=sim(L,Y,v.v0,S0,v.st,v.cap,r5),d=TF-V.tot;
+ // 同じになる上がり方
+ var be=null;{var lo=0,hi=5,tl=sim(L,Y,v.v0,S0,lo,v.cap,r5).tot,th=sim(L,Y,v.v0,S0,hi,v.cap,r5).tot;
+  if(tl<TF&&th>=TF){for(var j=0;j<60;j++){var mid=(lo+hi)/2;if(sim(L,Y,v.v0,S0,mid,v.cap,r5).tot<TF)lo=mid;else hi=mid}be=(lo+hi)/2}}
+ $('lab').textContent=Y+'年間の総返済額の差';
+ $('out').textContent=Math.abs(d)<5000?'ほぼ同じ':(d>0?'変動が '+man(d)+' 少ない':'固定が '+man(-d)+' 少ない');
+ var cells=[['固定の毎月の返済',yen(MF)],['固定の総返済額',man(TF)],['変動のはじめの毎月の返済',yen(V.first)],['変動のいちばん高い毎月の返済',yen(V.max)],['変動の総返済額',man(V.tot)],['最終回にまとめて払う額',V.last>=1?man(V.last):'なし'],['変動が固定と同じになる上がり方',be===null?(V.tot>=TF?'すでに変動のほうが多い':'上限までではならない'):'1年に'+(Math.round(be*1000)/1000)+'％ずつ'],['利息の差（固定−変動）',man(d)]];
+ $('res').innerHTML=cells.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent='固定：'+man(L)+'を年'+v.f+'％・'+n+'回で、毎月'+yen(MF)+'×'+n+'回＝'+man(TF)+'。変動：はじめ年'+v.v0+'％で毎月'+yen(V.first)+'、'+(S0+1)+'年目から毎年'+v.st+'％ずつ変わり上限'+v.cap+'％、返済額の見直しは'+(r5?'5年ごと・前の1.25倍まで':'毎年')+'。総返済額＝'+man(V.tot)+(V.last>=1?'（うち最終回にまとめて'+man(V.last)+'）':'')+'。';
+ var rows='<tr><th>年</th><th>変動の金利</th><th>変動の毎月</th><th>変動の残り</th><th>固定の残り</th></tr>',m=v.f/100/12;
+ function fb(k){if(k>=n)return 0;if(m===0)return L-MF*k;return L*Math.pow(1+m,k)-MF*(Math.pow(1+m,k)-1)/m}
+ V.rows.forEach(function(o){if(o.y===1||o.y%5===0||o.y===Y)rows+='<tr><td>'+o.y+'年</td><td>'+(Math.round(o.rate*1000)/1000)+'％</td><td>'+yen(o.M)+'</td><td>'+man(o.b)+'</td><td>'+man(fb(o.y*12))+'</td></tr>'});
+ $('t').innerHTML=rows;ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var x=$(k).value;if(x!=='')u.set(k,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
