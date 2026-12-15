@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平均賃金の計算｜休業手当・解雇予告手当はいくら？</title>
+<meta name="description" content="直前3か月の賃金と日数から労働基準法の平均賃金を計算。日給・時給の最低保障（÷労働日数×60％）、休業手当（60％以上）、解雇予告手当（30日分−予告日数）、減給の上限、有給1日分まで。銭未満切り捨て・途中式つき。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/heikinchingin/">
+<meta property="og:title" content="平均賃金の計算｜休業手当・解雇予告手当はいくら？">
+<meta property="og:description" content="直前3か月の賃金から、平均賃金・休業手当・解雇予告手当の目安。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/heikinchingin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "平均賃金・休業手当・解雇予告手当の計算", "url": "https://mirai-type-lab.github.io/heikinchingin/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "平均賃金はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "原則として、計算する日（解雇を伝えた日・休業した日など）の前日からさかのぼって3か月間に支払われた賃金の総額を、その3か月の暦の日数（土日も入れた日数）で割ります。給料の締切日がある会社は、直前の締切日からさかのぼります（労働基準法第12条）。銭未満は切り捨てます。"}}, {"@type": "Question", "name": "賃金の総額に入れるもの・入れないものは？", "acceptedAnswer": {"@type": "Answer", "text": "通勤手当・皆勤手当・残業代・年休の賃金など、税金や保険料を引く前の総額を入れます。結婚手当・退職金などの臨時の賃金、3か月を超える期間ごとに支払う賞与などは入れません。"}}, {"@type": "Question", "name": "日給・時給の人は？", "acceptedAnswer": {"@type": "Answer", "text": "日給・時給・出来高払いで休みが多いときは、「総額÷実際に働いた日数×60％」の最低保障額があり、原則の額より高ければそちらを使います。月給の部分と日給の部分がある時は、月給の部分÷暦日数と、日給の部分÷働いた日数×60％を足して比べます。"}}, {"@type": "Question", "name": "休業手当はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "会社の都合で休んだ時、会社は1日につき平均賃金の60％以上を支払う必要があります（労働基準法第26条）。支払う額の円未満は四捨五入します。"}}, {"@type": "Question", "name": "解雇予告手当はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "30日前に予告せずに解雇する時は平均賃金の30日分以上が必要です。予告した日数の分だけ減らせるので、例えば10日前に予告したら20日分です（労働基準法第20条）。"}}, {"@type": "Question", "name": "減給の制裁の上限は？", "acceptedAnswer": {"@type": "Answer", "text": "1回の額は平均賃金の1日分の半額まで、何回もの合計はその賃金支払期の賃金総額の10分の1までです（労働基準法第91条）。"}}, {"@type": "Question", "name": "3か月の間に休業や育休があった時は？", "acceptedAnswer": {"@type": "Answer", "text": "業務上のけがや病気の休業、産前産後休業、会社の都合の休業、育児・介護休業、試用期間がある時は、その日数と賃金を両方とも除いて計算します。入って3か月たっていない人は、入社日からの期間で計算します。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>平均賃金の計算</h1>
+<p class="sub">休業手当・解雇予告手当・減給の上限はいくら？（労働基準法・送信しません）</p>
+
+<h2>1. 直前3か月の賃金</h2>
+<div class="card"><div class="g">
+<span>3か月の暦の日数<small>土日・休みも入れた日数（例：10〜12月なら92日）。締切日がある会社は締切日で区切る</small></span><input id="cd" inputmode="numeric" value="92">
+<span>月給・月ぎめの手当の合計（円）<small>3か月分。基本給・通勤手当・皆勤手当など。賞与・退職金など臨時の賃金は入れない</small></span><input id="mw" inputmode="decimal" value="900000">
+<span>日給・時給・出来高・残業代の合計（円）<small>3か月分。無ければ0</small></span><input id="hw" inputmode="decimal" value="0">
+<span>3か月で実際に働いた日数<small>日給・時給の分がある時の最低保障に使う</small></span><input id="wd" inputmode="numeric" value="62">
+</div></div>
+
+<h2>2. 何に使う？</h2>
+<div class="card"><div class="g">
+<span>会社の都合で休んだ日数<small>休業手当</small></span><input id="kd" inputmode="numeric" value="5">
+<span>休業手当の率（％）<small>法律は60％以上。会社の決まりがあればその率</small></span><input id="kr" inputmode="decimal" value="60">
+<span>解雇を予告した日数<small>解雇の何日前に伝えたか。予告なしなら0</small></span><input id="yd" inputmode="numeric" value="0">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>平均賃金（1日あたり）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>3. 早見表：月給（月ぎめのみ）と平均賃金</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">3か月の暦の日数を92日とした目安（91日・90日なら少し高くなります）。残業代などは入れていません。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>平均賃金はどう計算する？</dt><dd>原則として、計算する日（解雇を伝えた日・休業した日など）の前日からさかのぼって3か月間に支払われた賃金の総額を、その3か月の暦の日数（土日も入れた日数）で割ります。給料の締切日がある会社は、直前の締切日からさかのぼります（労働基準法第12条）。銭未満は切り捨てます。</dd><dt>賃金の総額に入れるもの・入れないものは？</dt><dd>通勤手当・皆勤手当・残業代・年休の賃金など、税金や保険料を引く前の総額を入れます。結婚手当・退職金などの臨時の賃金、3か月を超える期間ごとに支払う賞与などは入れません。</dd><dt>日給・時給の人は？</dt><dd>日給・時給・出来高払いで休みが多いときは、「総額÷実際に働いた日数×60％」の最低保障額があり、原則の額より高ければそちらを使います。月給の部分と日給の部分がある時は、月給の部分÷暦日数と、日給の部分÷働いた日数×60％を足して比べます。</dd><dt>休業手当はいくら？</dt><dd>会社の都合で休んだ時、会社は1日につき平均賃金の60％以上を支払う必要があります（労働基準法第26条）。支払う額の円未満は四捨五入します。</dd><dt>解雇予告手当はいくら？</dt><dd>30日前に予告せずに解雇する時は平均賃金の30日分以上が必要です。予告した日数の分だけ減らせるので、例えば10日前に予告したら20日分です（労働基準法第20条）。</dd><dt>減給の制裁の上限は？</dt><dd>1回の額は平均賃金の1日分の半額まで、何回もの合計はその賃金支払期の賃金総額の10分の1までです（労働基準法第91条）。</dd><dt>3か月の間に休業や育休があった時は？</dt><dd>業務上のけがや病気の休業、産前産後休業、会社の都合の休業、育児・介護休業、試用期間がある時は、その日数と賃金を両方とも除いて計算します。入って3か月たっていない人は、入社日からの期間で計算します。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="steps">このページは目安です。正しい額は会社や労働基準監督署で確かめてください。計算のしかたの出どころ：<a href="https://jsite.mhlw.go.jp/kanagawa-roudoukyoku/hourei_seido_tetsuzuki/saiteichingin_chinginseido/heikinchi.html" rel="noopener">神奈川労働局「平均賃金について」</a>・<a href="https://www.pref.miyagi.jp/site/soudannqa/soudan3-4.html" rel="noopener">宮城県「休業手当について」</a>。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kaigokyu/?utm_source=heikinchingin&amp;utm_medium=site&amp;utm_campaign=kaigokyu">介護休業給付金</a><a href="https://mirai-type-lab.github.io/shobyo/?utm_source=heikinchingin&amp;utm_medium=site&amp;utm_campaign=shobyo">傷病手当金</a><a href="https://mirai-type-lab.github.io/shitsugyo/?utm_source=heikinchingin&amp;utm_medium=site&amp;utm_campaign=shitsugyo">失業保険</a><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=heikinchingin&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金</a><a href="https://mirai-type-lab.github.io/yukyu/?utm_source=heikinchingin&amp;utm_medium=site&amp;utm_campaign=yukyu">有給休暇</a><a href="https://mirai-type-lab.github.io/zangyo/?utm_source=heikinchingin&amp;utm_medium=site&amp;utm_campaign=zangyo">残業代</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=heikinchingin&amp;utm_medium=site&amp;utm_campaign=hiwari">給料の日割り</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=heikinchingin&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['cd','mw','hw','wd','kd','kr','yd'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','heikinchingin_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function sen(x){return Math.floor(x*100+1e-7)}
+function fs(s){return Math.floor(s/100).toLocaleString('ja-JP')+'円'+String(s%100).padStart(2,'0')+'銭'}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function avg(cd,mw,hw,wd){var a=sen((mw+hw)/cd),b=0;if(hw>0&&wd>0)b=sen(mw/cd)+sen(hw/wd*0.6);return {a:a,b:b,v:Math.max(a,b)}}
+function calc(){
+ var cd=Math.floor(num('cd')),mw=num('mw'),hw=num('hw'),wd=Math.floor(num('wd')),kd=num('kd'),kr=num('kr'),yd=Math.floor(num('yd'));
+ if(!isFinite(hw))hw=0;if(!isFinite(mw))mw=0;if(!isFinite(kd))kd=0;if(!isFinite(kr))kr=60;if(!isFinite(yd))yd=0;
+ if(!(cd>0)||mw<0||hw<0||!(mw+hw>0)){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='日数と賃金を入れてください';return}
+ var r=avg(cd,mw,hw,wd),v=r.v/100,kz=Math.max(0,30-yd);
+ $('out').textContent=fs(r.v);
+ var day=Math.round(v*kr/100);
+ var c=[['休業手当 1日',yen(v*kr/100)+'（'+kr+'％）'],['休業手当 '+kd+'日分',yen(v*kr/100*kd)],['解雇予告手当（'+kz+'日分）',yen(v*kz)],['解雇予告手当（予告なし30日分）',yen(v*30)],['減給の制裁 1回の上限',yen(v/2)+'（半額）'],['有給休暇 1日（平均賃金で払う時）',yen(v)]];
+ $('res').innerHTML=c.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ var t='原則：'+(mw+hw).toLocaleString('ja-JP')+'円÷'+cd+'日＝'+fs(r.a)+'（銭未満切り捨て）。';
+ if(hw>0&&wd>0)t+='最低保障：月ぎめ '+mw.toLocaleString('ja-JP')+'÷'+cd+'＋日給など '+hw.toLocaleString('ja-JP')+'÷'+wd+'×60％＝'+fs(r.b)+'。高い方の '+fs(r.v)+' を使います。';
+ t+=yd>=30?'30日以上前に予告したので解雇予告手当は要りません。':'解雇予告手当は30日−予告'+yd+'日＝'+kz+'日分。';
+ $('s').textContent=t+'支払う額は円未満を四捨五入。';
+ ev();
+ try{var q=new URLSearchParams();K.forEach(function(k){var x=$(k).value;if(x!=='')q.set(k,x)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+var Ms=[15,18,20,22,25,28,30,35,40,45,50,60],h='<tr><th>月給</th><th>平均賃金</th><th>休業手当1日</th><th>予告手当30日</th></tr>';
+Ms.forEach(function(x){var s=avg(92,x*30000,0,0).v,v=s/100;h+='<tr><td>'+x+'万円</td><td>'+fs(s)+'</td><td>'+yen(v*0.6)+'</td><td>'+yen(v*30)+'</td></tr>'});$('t2').innerHTML=h;
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x))$(x).value=q.get(x)})}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
