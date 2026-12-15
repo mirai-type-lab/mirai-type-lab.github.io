@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雇用保険料の計算｜給料・賞与から引かれる額（令和8年度の料率）</title>
+<meta name="description" content="月給や賞与から、雇用保険料の労働者負担・事業主負担・合計を計算。令和8年4月からの料率（一般13.5/1000・労働者5/1000）、令和7年度の料率、50銭の端数処理、年間の額、早見表。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/koyohoken/">
+<meta property="og:title" content="雇用保険料の計算｜給料・賞与から引かれる額">
+<meta property="og:description" content="令和8年度の料率で、雇用保険料の労働者負担・事業主負担を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/koyohoken/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "雇用保険料の計算", "url": "https://mirai-type-lab.github.io/koyohoken/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "雇用保険料率は？（令和8年度）", "acceptedAnswer": {"@type": "Answer", "text": "令和8年4月1日から令和9年3月31日までは、一般の事業が13.5/1000（労働者5/1000・事業主8.5/1000）、農林水産・清酒製造の事業が15.5/1000（労働者6/1000・事業主9.5/1000）、建設の事業が16.5/1000（労働者6/1000・事業主10.5/1000）です。"}}, {"@type": "Question", "name": "令和7年度との違いは？", "acceptedAnswer": {"@type": "Answer", "text": "令和7年度は一般の事業14.5/1000（労働者5.5/1000）、農林水産・清酒製造16.5/1000（労働者6.5/1000）、建設17.5/1000（労働者6.5/1000）でした。令和8年度は労働者・事業主とも失業等給付等の分が0.5/1000ずつ下がりました。"}}, {"@type": "Question", "name": "何に料率をかける？", "acceptedAnswer": {"@type": "Answer", "text": "その月に支払われる賃金の総額（基本給・残業代・各種手当・通勤手当を含む、税や社会保険料を引く前の額）です。賞与にも同じ料率がかかります。健康保険・厚生年金と違い、標準報酬月額の等級や上限はありません。"}}, {"@type": "Question", "name": "1円未満の端数は？", "acceptedAnswer": {"@type": "Answer", "text": "給与から差し引く労働者負担分は、特約が無ければ50銭以下は切り捨て、50銭1厘以上は切り上げです（現金払いの場合）。このページもその決まりで表示します。会社によって端数の扱いを決めている時はそちらが優先です。"}}, {"@type": "Question", "name": "事業主負担が多いのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "失業等給付・育児休業給付の分は労働者と事業主が半分ずつ、雇用保険二事業（3.5/1000、建設は4.5/1000）は事業主だけが負担するためです。"}}, {"@type": "Question", "name": "64歳以上も払う？", "acceptedAnswer": {"@type": "Answer", "text": "令和2年4月から、64歳以上の方も他の年齢と同じく保険料を払います（以前の免除はなくなりました）。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>雇用保険料の計算</h1>
+<p class="sub">給料・賞与から引かれる雇用保険料はいくら？（送信しません）</p>
+<h2>1. 料率と賃金</h2>
+<div class="card"><div class="g">
+<span>年度<small>毎年4月に変わります</small></span><select id="y"><option value="r8">令和8年度（2026年4月〜2027年3月）</option><option value="r7">令和7年度（2025年4月〜2026年3月）</option></select>
+<span>事業の種類</span><select id="j"><option value="0">一般の事業</option><option value="1">農林水産・清酒製造の事業</option><option value="2">建設の事業</option></select>
+<span>その月の賃金の総額（円）<small>税・社会保険料を引く前。残業代・手当・通勤手当も含む</small></span><input id="m" inputmode="decimal" value="300000">
+<span>賞与（円）<small>その月に賞与がある時。無ければ0</small></span><input id="b" inputmode="decimal" value="0">
+<span>年間の賞与の合計（円）<small>年間の目安の計算に使います。無ければ0</small></span><input id="ab" inputmode="decimal" value="600000">
+</div></div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>給与から引かれる雇用保険料（労働者負担）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+<h2>2. 早見表：月給ごとの労働者負担（<span id="ty"></span>）</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">賃金総額に労働者負担の料率をかけ、50銭以下切り捨て・50銭1厘以上切り上げにした額です。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>雇用保険料率は？（令和8年度）</dt><dd>令和8年4月1日から令和9年3月31日までは、一般の事業が13.5/1000（労働者5/1000・事業主8.5/1000）、農林水産・清酒製造の事業が15.5/1000（労働者6/1000・事業主9.5/1000）、建設の事業が16.5/1000（労働者6/1000・事業主10.5/1000）です。</dd><dt>令和7年度との違いは？</dt><dd>令和7年度は一般の事業14.5/1000（労働者5.5/1000）、農林水産・清酒製造16.5/1000（労働者6.5/1000）、建設17.5/1000（労働者6.5/1000）でした。令和8年度は労働者・事業主とも失業等給付等の分が0.5/1000ずつ下がりました。</dd><dt>何に料率をかける？</dt><dd>その月に支払われる賃金の総額（基本給・残業代・各種手当・通勤手当を含む、税や社会保険料を引く前の額）です。賞与にも同じ料率がかかります。健康保険・厚生年金と違い、標準報酬月額の等級や上限はありません。</dd><dt>1円未満の端数は？</dt><dd>給与から差し引く労働者負担分は、特約が無ければ50銭以下は切り捨て、50銭1厘以上は切り上げです（現金払いの場合）。このページもその決まりで表示します。会社によって端数の扱いを決めている時はそちらが優先です。</dd><dt>事業主負担が多いのはなぜ？</dt><dd>失業等給付・育児休業給付の分は労働者と事業主が半分ずつ、雇用保険二事業（3.5/1000、建設は4.5/1000）は事業主だけが負担するためです。</dd><dt>64歳以上も払う？</dt><dd>令和2年4月から、64歳以上の方も他の年齢と同じく保険料を払います（以前の免除はなくなりました）。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="steps">このページは厚生労働省・各都道府県労働局「令和8年度 雇用保険料率のご案内」（令和8年4月1日〜令和9年3月31日）をもとにした目安です。実際の額は会社の給与計算で変わることがあります。令和9年度の料率は発表されたら足し、4月になったら自動でその年度を選ぶようにします。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/tedori/?utm_source=koyohoken&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a><a href="https://mirai-type-lab.github.io/bonus/?utm_source=koyohoken&amp;utm_medium=site&amp;utm_campaign=bonus">ボーナス手取り</a><a href="https://mirai-type-lab.github.io/shitsugyo/?utm_source=koyohoken&amp;utm_medium=site&amp;utm_campaign=shitsugyo">失業保険</a><a href="https://mirai-type-lab.github.io/ikukyu/?utm_source=koyohoken&amp;utm_medium=site&amp;utm_campaign=ikukyu">育休の給付金</a><a href="https://mirai-type-lab.github.io/kaigokyu/?utm_source=koyohoken&amp;utm_medium=site&amp;utm_campaign=kaigokyu">介護休業給付金</a><a href="https://mirai-type-lab.github.io/saishushoku/?utm_source=koyohoken&amp;utm_medium=site&amp;utm_campaign=saishushoku">再就職手当</a><a href="https://mirai-type-lab.github.io/zangyo/?utm_source=koyohoken&amp;utm_medium=site&amp;utm_campaign=zangyo">残業代</a><a href="https://mirai-type-lab.github.io/jikyu/?utm_source=koyohoken&amp;utm_medium=site&amp;utm_campaign=jikyu">時給・月給</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['y','j','m','b','ab'];
+// 料率（/1000）：[労働者, 事業主（失業等給付等）, 二事業]。年度ごとに足す。start=その年度の4月1日
+var R={r8:{start:'2026-04-01',name:'令和8年度',v:[[5,5,3.5],[6,6,3.5],[6,6,4.5]]},r7:{start:'2025-04-01',name:'令和7年度',v:[[5.5,5.5,3.5],[6.5,6.5,3.5],[6.5,6.5,4.5]]}};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','koyohoken_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function r50(x){var c=Math.round(x*100);var f=Math.floor(c/100),rem=c-f*100;return rem>50?f+1:f}
+function wk(w,p){return r50(w*p/1000)}
+function calc(){
+ var r=R[$('y').value],v=r.v[parseInt($('j').value,10)],M=num('m'),B=num('b'),AB=num('ab');if(!isFinite(B))B=0;if(!isFinite(AB))AB=0;
+ if(!(M>=0)||B<0||AB<0||M>1e8||B>1e9||AB>1e9){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='数字を入れてください';return}
+ var pw=v[0],pe=v[1]+v[2],pt=pw+pe,W=M+B,w=wk(W,pw),e=W*pe/1000,yw=wk(M,pw)*12+wk(AB,pw),ye=(M*12+AB)*pe/1000;
+ $('out').textContent=yen(w);
+ var z=[['料率（合計）',pt+'/1000'],['労働者負担の料率',pw+'/1000'],['事業主負担の料率',pe+'/1000'],['事業主負担（目安）',yen(Math.floor(e))],['合計（目安）',yen(w+Math.floor(e))],['うち賞与の分',yen(wk(B,pw))],['年間の労働者負担（目安）',yen(yw)],['年間の事業主負担（目安）',yen(Math.floor(ye))]];
+ $('res').innerHTML=z.map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('s').textContent=r.name+'・'+$('j').options[$('j').selectedIndex].text+'。労働者負担＝'+yen(W)+'×'+pw+'/1000＝'+(W*pw/1000).toFixed(2)+'円→'+yen(w)+'（50銭以下切り捨て・50銭1厘以上切り上げ）。事業主負担＝'+yen(W)+'×'+pe+'/1000（失業等給付等'+v[1]+'/1000＋雇用保険二事業'+v[2]+'/1000）。年間は月'+yen(M)+'×12か月＋賞与'+yen(AB)+'で計算。';
+ $('ty').textContent=r.name;
+ var S=[150000,200000,250000,300000,350000,400000,500000,600000],h='<tr><th>月給</th><th>一般</th><th>農林水産・清酒</th><th>建設</th></tr>';
+ S.forEach(function(s){h+='<tr><td>'+(s/10000)+'万円</td>';r.v.forEach(function(q){h+='<td>'+yen(wk(s,q[0]))+'</td>'});h+='</tr>'});$('t2').innerHTML=h;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(x){var v=$(x).value;if(v!=='')u.set(x,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+// 今日の日付から年度を自動で選ぶ（いちばん新しい、始まっている年度）
+try{var d=new Date(),best=null;Object.keys(R).forEach(function(k){if(new Date(R[k].start+'T00:00:00+09:00')<=d&&(!best||R[k].start>R[best].start))best=k});if(best)$('y').value=best}catch(e){}
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x))$(x).value=q.get(x)});}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
