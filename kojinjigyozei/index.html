@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>個人事業税の計算｜いくらかかる？（事業主控除290万円・税率5％/4％/3％）</title>
+<meta name="description" content="フリーランス・個人事業主の個人事業税を計算。事業主控除290万円（月割り）、税率5％・4％・3％、青色申告特別控除の足し戻し、赤字の繰越、8月・11月の納付額の目安、早見表。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kojinjigyozei/">
+<meta property="og:title" content="個人事業税の計算｜フリーランス・個人事業主">
+<meta property="og:description" content="事業主控除290万円・税率5％/4％/3％で、個人事業税の目安を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kojinjigyozei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "個人事業税の計算", "url": "https://mirai-type-lab.github.io/kojinjigyozei/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "個人事業税の税率は？", "acceptedAnswer": {"@type": "Answer", "text": "法定の70業種のうち、物品販売業・飲食店業・不動産貸付業・駐車場業などの第1種事業（37業種）は5％、畜産業・水産業・薪炭製造業の第2種事業（3業種）は4％、第3種事業（30業種）は医業・税理士業・美容業などが5％、あんま・マッサージ・指圧・はり・きゅう・柔道整復など医業に類する事業と装蹄師業が3％です。"}}, {"@type": "Question", "name": "事業主控除はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "年間290万円です。その年の営業期間が1年未満の時は月割りで、たとえば6か月なら145万円です。所得が290万円以下なら個人事業税はかかりません。"}}, {"@type": "Question", "name": "青色申告特別控除は引ける？", "acceptedAnswer": {"@type": "Answer", "text": "引けません。個人事業税には青色申告特別控除が無いので、所得税で引いた65万円・55万円・10万円を所得に足し戻して計算します。"}}, {"@type": "Question", "name": "赤字は繰り越せる？", "acceptedAnswer": {"@type": "Answer", "text": "青色申告の事業の損失は、翌年以降3年間繰越控除ができます。白色申告でも被災事業用資産の損失は3年間繰り越せます。"}}, {"@type": "Question", "name": "いつ払う？", "acceptedAnswer": {"@type": "Answer", "text": "8月に届く納税通知書で、原則8月と11月の年2回に分けて払います（納期限は8月31日・11月30日、休日ならその翌日）。"}}, {"@type": "Question", "name": "申告は必要？", "acceptedAnswer": {"@type": "Answer", "text": "所得税の確定申告か住民税の申告をした人は、事業税の申告をしたことになるので別の申告は要りません（申告書の事業税の欄は書きます）。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>個人事業税の計算</h1>
+<p class="sub">フリーランス・個人事業主の事業税はいくら？（送信しません）</p>
+<h2>1. 業種と所得</h2>
+<div class="card"><div class="g">
+<span>業種の税率<small>迷ったら5％（ほとんどの業種）</small></span><select id="r"><option value="5">5％（物品販売・飲食・不動産貸付・駐車場・医業・税理士・美容・デザイン業など）</option><option value="4">4％（畜産業・水産業・薪炭製造業）</option><option value="3">3％（あんま・マッサージ・指圧・はり・きゅう・柔道整復など、装蹄師業）</option></select>
+<span>事業所得（不動産所得）（円）<small>確定申告書の所得の額（青色申告特別控除を引いた後）</small></span><input id="i" inputmode="decimal" value="5000000">
+<span>引いた青色申告特別控除（円）<small>事業税では足し戻します。白色は0</small></span><select id="a"><option value="650000">65万円</option><option value="550000">55万円</option><option value="100000">10万円</option><option value="0">なし（白色申告）</option></select>
+<span>繰り越した赤字（円）<small>青色申告の前3年の損失。無ければ0</small></span><input id="l" inputmode="decimal" value="0">
+<span>その年の営業月数<small>年の途中で開業・廃業した時（事業主控除が月割り）</small></span><select id="m"></select>
+</div></div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>個人事業税（1年分の目安）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+<h2>2. 早見表：所得ごとの個人事業税（12か月営業）</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">「所得」は青色申告特別控除を足し戻した後の額です。事業主控除290万円を引き、1,000円未満を切り捨てて税率をかけ、100円未満を切り捨てた目安です。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>個人事業税の税率は？</dt><dd>法定の70業種のうち、物品販売業・飲食店業・不動産貸付業・駐車場業などの第1種事業（37業種）は5％、畜産業・水産業・薪炭製造業の第2種事業（3業種）は4％、第3種事業（30業種）は医業・税理士業・美容業などが5％、あんま・マッサージ・指圧・はり・きゅう・柔道整復など医業に類する事業と装蹄師業が3％です。</dd><dt>事業主控除はいくら？</dt><dd>年間290万円です。その年の営業期間が1年未満の時は月割りで、たとえば6か月なら145万円です。所得が290万円以下なら個人事業税はかかりません。</dd><dt>青色申告特別控除は引ける？</dt><dd>引けません。個人事業税には青色申告特別控除が無いので、所得税で引いた65万円・55万円・10万円を所得に足し戻して計算します。</dd><dt>赤字は繰り越せる？</dt><dd>青色申告の事業の損失は、翌年以降3年間繰越控除ができます。白色申告でも被災事業用資産の損失は3年間繰り越せます。</dd><dt>いつ払う？</dt><dd>8月に届く納税通知書で、原則8月と11月の年2回に分けて払います（納期限は8月31日・11月30日、休日ならその翌日）。</dd><dt>申告は必要？</dt><dd>所得税の確定申告か住民税の申告をした人は、事業税の申告をしたことになるので別の申告は要りません（申告書の事業税の欄は書きます）。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="steps">このページは東京都主税局「個人事業税」の案内（税率・事業主控除の月割額・青色申告特別控除の扱い・繰越控除・納期）をもとにした目安です。不動産貸付業・駐車場業に当たるか（貸家10棟以上・10室以上など）や、事業専従者給与の扱い、地域ごとの細かい違いは都道府県税事務所の通知書が正です。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=kojinjigyozei&amp;utm_medium=site&amp;utm_campaign=shutokuzei">所得税</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=kojinjigyozei&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/furusato/?utm_source=kojinjigyozei&amp;utm_medium=site&amp;utm_campaign=furusato">ふるさと納税</a><a href="https://mirai-type-lab.github.io/shokyaku/?utm_source=kojinjigyozei&amp;utm_medium=site&amp;utm_campaign=shokyaku">減価償却</a><a href="https://mirai-type-lab.github.io/gensen/?utm_source=kojinjigyozei&amp;utm_medium=site&amp;utm_campaign=gensen">源泉徴収</a><a href="https://mirai-type-lab.github.io/inshi/?utm_source=kojinjigyozei&amp;utm_medium=site&amp;utm_campaign=inshi">印紙税</a><a href="https://mirai-type-lab.github.io/rimawari/?utm_source=kojinjigyozei&amp;utm_medium=site&amp;utm_campaign=rimawari">不動産の利回り</a><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=kojinjigyozei&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['r','i','a','l','m'];
+// 事業主控除の月割額（東京都主税局の表）
+var D=[0,242000,484000,725000,967000,1209000,1450000,1692000,1934000,2175000,2417000,2659000,2900000];
+for(var k=12;k>=1;k--){var o=document.createElement('option');o.value=k;o.textContent=k+'か月'+(k==12?'（1年じゅう）':'');$('m').appendChild(o)}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kojinjigyozei_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．－]/g,function(c){return c=='－'?'-':String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function tax(base,rate){var t=Math.floor(Math.max(0,base)/1000)*1000;return {t:t,z:Math.floor(t*rate/100/100)*100}}
+function calc(){
+ var R=parseFloat($('r').value),I=num('i'),A=parseFloat($('a').value),L=num('l'),M=parseInt($('m').value,10);if(!isFinite(L))L=0;
+ if(!isFinite(I)||L<0||Math.abs(I)>1e10||L>1e10){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='数字を入れてください';return}
+ var d=D[M],g=I+A,afterL=g-L,base=afterL-d,x=tax(base,R),h1=Math.ceil(x.z/2/100)*100,h2=x.z-h1;
+ $('out').textContent=yen(x.z);
+ var z=[['所得（青色控除を足し戻し）',yen(g)],['繰越の赤字を引いた後',yen(afterL)],['事業主控除',yen(d)],['課税標準（千円未満切捨て）',yen(x.t)],['8月の分（目安）',yen(h1)],['11月の分（目安）',yen(h2)],['かからない所得の上限',yen(d)],['ひと月あたり',yen(Math.floor(x.z/12))]];
+ $('res').innerHTML=z.map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('s').textContent=base<=0?('所得'+yen(g)+(L>0?'−繰越の赤字'+yen(L):'')+'が事業主控除'+yen(d)+'以下なので、個人事業税はかかりません。'):('（'+yen(I)+'＋青色申告特別控除'+yen(A)+(L>0?'−繰越の赤字'+yen(L):'')+'−事業主控除'+yen(d)+'）＝'+yen(base)+'→千円未満切捨て'+yen(x.t)+'×'+R+'％＝'+(x.t*R/100).toLocaleString('ja-JP')+'円→100円未満切捨て'+yen(x.z)+'。8月・11月の2回の分け方は目安で、実際は納税通知書の額です。');
+ var S=[2900000,3500000,4000000,5000000,6000000,8000000,10000000,15000000,20000000],h='<tr><th>所得</th><th>5％</th><th>4％</th><th>3％</th></tr>';
+ S.forEach(function(s){h+='<tr><td>'+(s/10000)+'万円</td>';[5,4,3].forEach(function(r){h+='<td>'+yen(tax(s-2900000,r).z)+'</td>'});h+='</tr>'});$('t2').innerHTML=h;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(x){var v=$(x).value;if(v!=='')u.set(x,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x))$(x).value=q.get(x)});}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
