@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金利の換算と実質年率の計算｜年利・月利・日利、分割払いの支払額やアドオン率から実質年率</title>
+<meta name="description" content="年利・月利・日利の換算、月ごと・日ごとの複利にした時の実効年利、分割払いの借りた額・毎月の支払額・回数から実質年率を逆算、アドオン率から実質年率への換算と早見表。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kinri/">
+<meta property="og:title" content="金利の換算と実質年率の計算｜分割払いの本当の金利は？">
+<meta property="og:description" content="年利⇔月利⇔日利、支払額やアドオン率から実質年率を出します。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kinri/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "金利の換算と実質年率の計算", "url": "https://mirai-type-lab.github.io/kinri/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年利15％は月利何％？", "acceptedAnswer": {"@type": "Answer", "text": "年利を12で割った1.25％が月の利率です（月利×12＝年利という表し方）。ただし毎月の利息を元本に組み込んで複利で増えていくと、1年で増える割合は (1＋0.0125)の12乗−1＝約16.08％になります。これを実効年利として並べて出しています。"}}, {"@type": "Question", "name": "実質年率とは？", "acceptedAnswer": {"@type": "Answer", "text": "分割払いやローンで、手数料や利息を、残っている元本に対する年あたりの割合で表したものです。このページでは、借りた額と毎月の支払額・回数から、元利均等で返した時に合う月の利率を求め、それを12倍して実質年率として出しています（1年複利に直した実効年利も併記）。"}}, {"@type": "Question", "name": "アドオン率と実質年率はどうちがう？", "acceptedAnswer": {"@type": "Answer", "text": "アドオン方式は、はじめに借りた額全体に年率と年数を掛けて手数料を決めます。返していくと元本は減るのに手数料は最初の額で決まっているので、実質年率に直すとおおよそ2倍近くになります。例：アドオン率5％・36回なら実質年率は約9.3％です。"}}, {"@type": "Question", "name": "日利は365日と360日のどちらで割る？", "acceptedAnswer": {"@type": "Answer", "text": "日本の預金やローンでは1年を365日として日割りすることが多く、このページも初めは365日です。うるう年も365日のままにする扱いが多いですが、契約によって違うので、ご自分の契約書で確かめてください。"}}, {"@type": "Question", "name": "ボーナス払いや手数料の端数は入っている？", "acceptedAnswer": {"@type": "Answer", "text": "入っていません。毎月同じ額を払う形で、1円未満の端数の扱いもしない目安です。契約書に書かれた実質年率や支払総額をあわせて見てください。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>金利の換算と実質年率の計算</h1>
+<p class="sub">年利・月利・日利、分割払いの本当の金利は？（送信しません）</p>
+
+<h2>1. 年利・月利・日利の換算</h2>
+<div class="card"><div class="g">
+<span>どれを入れる？</span><select id="k"><option value="y">年利（％）</option><option value="m">月利（％）</option><option value="d">日利（％）</option></select>
+<span>金利（％）</span><input id="v" inputmode="decimal" value="15">
+<span>1年の日数<small>日利の計算に使う</small></span><select id="dy"><option value="365">365日</option><option value="360">360日</option></select>
+<span>元本（万円）<small>1年の利息を見る。空でもよい</small></span><input id="pv" inputmode="decimal" value="100">
+</div>
+<div class="res" id="r1"></div>
+<div class="steps" id="s1"></div>
+</div>
+
+<h2>2. 分割払い・ローンの実質年率（支払額から逆算）</h2>
+<div class="card"><div class="g">
+<span>借りた額・分割にした額（円）</span><input id="b" inputmode="decimal" value="300000">
+<span>毎月の支払額（円）</span><input id="m" inputmode="decimal" value="10000">
+<span>支払回数（回）</span><input id="n" inputmode="decimal" value="36">
+</div>
+<div class="big"><small>実質年率（月の利率×12）</small><b id="o2">-</b></div>
+<div class="res" id="r2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. アドオン率から実質年率へ</h2>
+<div class="card"><div class="g">
+<span>アドオン率（年％）</span><input id="ad" inputmode="decimal" value="5">
+<span>借りた額（円）</span><input id="ab" inputmode="decimal" value="1000000">
+<span>支払回数（回）</span><input id="an" inputmode="decimal" value="36">
+</div>
+<div class="big"><small>実質年率</small><b id="o3">-</b></div>
+<div class="res" id="r3"></div>
+<div class="steps" id="s3"></div>
+</div>
+
+<h2>4. 早見表：アドオン率 → 実質年率</h2>
+<div class="card"><div class="tw"><table id="t4"></table></div><p class="steps">毎月同じ額を払う時の目安（月の利率×12、小数第2位まで）。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>年利15％は月利何％？</dt><dd>年利を12で割った1.25％が月の利率です（月利×12＝年利という表し方）。ただし毎月の利息を元本に組み込んで複利で増えていくと、1年で増える割合は (1＋0.0125)の12乗−1＝約16.08％になります。これを実効年利として並べて出しています。</dd>
+<dt>実質年率とは？</dt><dd>分割払いやローンで、手数料や利息を、残っている元本に対する年あたりの割合で表したものです。このページでは、借りた額と毎月の支払額・回数から、元利均等で返した時に合う月の利率を求め、それを12倍して実質年率として出しています（1年複利に直した実効年利も併記）。</dd>
+<dt>アドオン率と実質年率はどうちがう？</dt><dd>アドオン方式は、はじめに借りた額全体に年率と年数を掛けて手数料を決めます。返していくと元本は減るのに手数料は最初の額で決まっているので、実質年率に直すとおおよそ2倍近くになります。例：アドオン率5％・36回なら実質年率は約9.3％です。</dd>
+<dt>日利は365日と360日のどちらで割る？</dt><dd>日本の預金やローンでは1年を365日として日割りすることが多く、このページも初めは365日です。うるう年も365日のままにする扱いが多いですが、契約によって違うので、ご自分の契約書で確かめてください。</dd>
+<dt>ボーナス払いや手数料の端数は入っている？</dt><dd>入っていません。毎月同じ額を払う形で、1円未満の端数の扱いもしない目安です。契約書に書かれた実質年率や支払総額をあわせて見てください。</dd>
+<dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="steps">このページは目安です。実際の金利・手数料は契約書や<a href="https://www.fsa.go.jp/" rel="noopener">金融庁</a>の案内、借りる先の説明で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/ribo/?utm_source=kinri&amp;utm_medium=site&amp;utm_campaign=ribo">リボ払い・分割払いの手数料</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=kinri&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=kinri&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a><a href="https://mirai-type-lab.github.io/infure/?utm_source=kinri&amp;utm_medium=site&amp;utm_campaign=infure">インフレ計算</a><a href="https://mirai-type-lab.github.io/risoku/?utm_source=kinri&amp;utm_medium=site&amp;utm_campaign=risoku">預金の利息</a><a href="https://mirai-type-lab.github.io/chien/?utm_source=kinri&amp;utm_medium=site&amp;utm_campaign=chien">遅延損害金</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['k','v','dy','pv','b','m','n','ad','ab','an'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kinri_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[,，、]/g,'').replace(/[−ー－]/g,'-'));return isFinite(x)?x:NaN}
+function pc(x,d){d=d||4;var f=Math.pow(10,d);return (Math.round(x*f)/f).toLocaleString('ja-JP',{maximumFractionDigits:d})+'％'}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function pmt(i,n,P){return i===0?P/n:P*i/(1-Math.pow(1+i,-n))}
+function solve(P,M,n){if(M*n<=P)return M*n<P-0.5?NaN:0;var lo=0,hi=1;for(var t=0;t<200;t++){var mid=(lo+hi)/2;if(pmt(mid,n,P)>M)hi=mid;else lo=mid}return (lo+hi)/2}
+function c1(){
+ var v=num('v'),k=$('k').value,D=+$('dy').value,P=num('pv');
+ if(!isFinite(v)||v<0){$('r1').innerHTML='';$('s1').textContent='0以上の金利を入れてください';return}
+ var y=k==='y'?v:k==='m'?v*12:v*D,m=y/12,d=y/D,em=(Math.pow(1+m/100,12)-1)*100,ed=(Math.pow(1+d/100,D)-1)*100;
+ var c=[['年利（単利）',pc(y)],['月利（年利÷12）',pc(m)],['日利（年利÷'+D+'）',pc(d,5)],['月ごとの複利にした実効年利',pc(em)],['日ごとの複利にした実効年利',pc(ed)],['倍になるまで（月複利）',m>0?(Math.round(Math.log(2)/Math.log(1+m/100)/12*10)/10)+'年':'-']];
+ if(P>0){c.push(['元本'+P+'万円の1年の利息（単利）',yen(P*1e4*y/100)]);c.push(['月複利なら1年で',yen(P*1e4*em/100)])}
+ $('r1').innerHTML=c.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s1').textContent='年利'+pc(y)+'÷12＝月利'+pc(m)+'。月複利の実効年利＝(1＋'+pc(m)+')の12乗−1＝'+pc(em)+'。日利＝'+pc(y)+'÷'+D+'＝'+pc(d,5)+'。';
+}
+function c2(){
+ var P=num('b'),M=num('m'),n=Math.round(num('n'));
+ if(!(P>0)||!(M>0)||!(n>=1)||n>600){$('o2').textContent='-';$('r2').innerHTML='';$('s2').textContent='額・支払額・回数（600回まで）を入れてください';return}
+ var i=solve(P,M,n);
+ if(!isFinite(i)){$('o2').textContent='-';$('r2').innerHTML='';$('s2').textContent='支払額×回数（'+yen(M*n)+'）が借りた額より少ないので、計算できません。';return}
+ var tot=M*n,fee=tot-P;
+ $('o2').textContent=pc(i*1200,2);
+ $('r2').innerHTML=[['支払総額',yen(tot)],['手数料・利息の合計',yen(fee)],['借りた額に対する手数料の割合',pc(fee/P*100,2)],['月の利率',pc(i*100)],['1年複利に直した実効年利',pc((Math.pow(1+i,12)-1)*100,2)],['アドオン率に直すと（年）',pc(fee/P/(n/12)*100,2)]].map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s2').textContent='毎月'+yen(M)+'を'+n+'回払って'+yen(P)+'をちょうど返し終わる月の利率を、二分法で探しました：月'+pc(i*100)+'。実質年率＝月の利率×12＝'+pc(i*1200,2)+'。';
+}
+function addon(a,n){var P=1,fee=P*a/100*n/12;return solve(P,(P+fee)/n,n)*1200}
+function c3(){
+ var a=num('ad'),P=num('ab'),n=Math.round(num('an'));
+ if(!(a>=0)||!(P>0)||!(n>=1)||n>600){$('o3').textContent='-';$('r3').innerHTML='';$('s3').textContent='アドオン率・額・回数（600回まで）を入れてください';return}
+ var fee=P*a/100*n/12,M=(P+fee)/n,r=addon(a,n);
+ $('o3').textContent=pc(r,2);
+ $('r3').innerHTML=[['手数料（借りた額×率×年数）',yen(fee)],['毎月の支払額',yen(M)],['支払総額',yen(P+fee)],['実質年率はアドオン率の',a>0?(Math.round(r/a*100)/100)+'倍':'-']].map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s3').textContent='手数料＝'+yen(P)+'×'+a+'％×'+(Math.round(n/12*100)/100)+'年＝'+yen(fee)+'。毎月＝('+yen(P)+'＋'+yen(fee)+')÷'+n+'回＝'+yen(M)+'。この支払いで返し終わる月の利率×12＝'+pc(r,2)+'。';
+}
+var As=[1,2,3,4,5,6,8,10],Ns=[6,12,24,36,48,60,84,120],h='<tr><th>回数</th>'+As.map(function(x){return '<th>'+x+'％</th>'}).join('')+'</tr>';
+Ns.forEach(function(n){h+='<tr><td>'+n+'回</td>'+As.map(function(a){return '<td>'+addon(a,n).toFixed(2)+'</td>'}).join('')+'</tr>'});$('t4').innerHTML=h;
+function calc(){c1();c2();c3();ev();try{var u=new URLSearchParams();K.forEach(function(q){var x=$(q).value;if(x!=='')u.set(q,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}}
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x))$(x).value=q.get(x)});}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
