@@ -377,3 +377,4 @@ https://mirai-type-lab.github.io/zettaichi/
 https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/bonus/
 https://mirai-type-lab.github.io/torikuzushi/
+https://mirai-type-lab.github.io/nisa/

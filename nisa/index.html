@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新NISAの計算｜生涯投資枠1,800万円はいつうまる？将来いくら？</title>
+<meta name="description" content="毎月のつみたて額・成長投資枠の年額・利回りから、生涯投資枠1,800万円がうまるまでの年数、年ごとの元本・評価額・もうけ、NISAで引かれない税金（20.315％）の目安、目標額に必要な毎月の額、早見表。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/nisa/">
+<meta property="og:title" content="新NISAの計算｜1,800万円の枠はいつうまる？">
+<meta property="og:description" content="毎月のつみたて額と利回りから、枠がうまる年数・将来の評価額・非課税で得する額。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/nisa/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "新NISAの計算", "url": "https://mirai-type-lab.github.io/nisa/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "新NISAで1年に投資できる額は？", "acceptedAnswer": {"@type": "Answer", "text": "つみたて投資枠が年120万円（月10万円）、成長投資枠が年240万円で、合わせて年360万円までです。一生の上限（生涯投資枠）は1,800万円で、そのうち成長投資枠で使えるのは1,200万円までです。"}}, {"@type": "Question", "name": "月5万円ずつつみたてると枠はいつうまる？", "acceptedAnswer": {"@type": "Answer", "text": "1,800万円÷月5万円＝360か月なので30年かかります。月10万円なら15年、月10万円に成長投資枠を年240万円足すと5年でうまります。"}}, {"@type": "Question", "name": "非課税で得する額はどう出している？", "acceptedAnswer": {"@type": "Answer", "text": "ふつうの口座では、もうけ（売った時の利益や配当）に20.315％の税金がかかります。このページでは、評価額から元本を引いたもうけ×20.315％を「NISAなら引かれない税金」として出しています。"}}, {"@type": "Question", "name": "売ったら枠はどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "売った分の元本（買った時の額）は、次の年に生涯投資枠として使えるようにもどります。このページは売らずに持ち続ける場合の目安です。"}}, {"@type": "Question", "name": "利回りは毎年同じ？", "acceptedAnswer": {"@type": "Answer", "text": "実際の値動きは毎年ちがい、元本を下回ることもあります。このページは毎年同じ利回りが続いたとしたときの目安で、手数料（信託報酬）も入っていません。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>新NISAの計算</h1>
+<p class="sub">生涯投資枠1,800万円はいつうまる？将来いくらになる？（送信しません）</p>
+
+<h2>1. 投資する額</h2>
+<div class="card"><div class="g">
+<span>つみたて投資枠：毎月（万円）<small>0〜10（年120万円まで）</small></span><input id="m" value="5" inputmode="decimal">
+<span>成長投資枠：1年に（万円）<small>0〜240。毎月に分けて買う計算</small></span><input id="g" value="0" inputmode="decimal">
+<span>運用の利回り（年％）<small>毎年同じとして計算</small></span><input id="r" value="4" inputmode="decimal">
+<span>何年つづける？（年）<small>1〜50。枠がうまったら追加なしで持ち続ける</small></span><input id="y" value="30" inputmode="decimal">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small id="lab">将来の評価額</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>2. 目標の額から毎月いくら？（つみたて投資枠だけ）</h2>
+<div class="card"><div class="g">
+<span>ためたい額（万円）</span><input id="t" value="2000" inputmode="decimal">
+</div><div class="steps" id="s2"></div></div>
+
+<h2>3. 年ごとの元本と評価額</h2>
+<div class="card"><div class="tw"><table id="tb"></table></div></div>
+
+<h2>4. 早見表：つみたて投資枠だけで何年後にいくら</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">この利回りで計算した評価額（万円）。月10万円は15年で、月5万円は30年で生涯投資枠1,800万円がうまり、そのあとは追加なしで増える分だけです。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>どう計算している？</dt><dd>年利を「年1回の複利と同じ増え方」になる月の利率（(1＋年利)<sup>1/12</sup>−1）に直し、毎月 残高×(1＋月の利率)＋その月の投資額 をくり返しています。投資額は、つみたて投資枠・成長投資枠（1,200万円まで）・生涯投資枠（1,800万円）の残りを超えないように止めています。</dd><dt>新NISAで1年に投資できる額は？</dt><dd>つみたて投資枠が年120万円（月10万円）、成長投資枠が年240万円で、合わせて年360万円までです。一生の上限（生涯投資枠）は1,800万円で、そのうち成長投資枠で使えるのは1,200万円までです。</dd><dt>月5万円ずつつみたてると枠はいつうまる？</dt><dd>1,800万円÷月5万円＝360か月なので30年かかります。月10万円なら15年、月10万円に成長投資枠を年240万円足すと5年でうまります。</dd><dt>非課税で得する額はどう出している？</dt><dd>ふつうの口座では、もうけ（売った時の利益や配当）に20.315％の税金がかかります。このページでは、評価額から元本を引いたもうけ×20.315％を「NISAなら引かれない税金」として出しています。</dd><dt>売ったら枠はどうなる？</dt><dd>売った分の元本（買った時の額）は、次の年に生涯投資枠として使えるようにもどります。このページは売らずに持ち続ける場合の目安です。</dd><dt>利回りは毎年同じ？</dt><dd>実際の値動きは毎年ちがい、元本を下回ることもあります。このページは毎年同じ利回りが続いたとしたときの目安で、手数料（信託報酬）も入っていません。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="steps">このページは目安です。NISAのしくみは<a href="https://www.fsa.go.jp/policy/nisa2/" rel="noopener">金融庁のNISA特設ウェブサイト</a>で、商品や手数料は各金融機関の説明で確かめてください。投資には元本を下回るおそれがあります。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=nisa&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a><a href="https://mirai-type-lab.github.io/torikuzushi/?utm_source=nisa&amp;utm_medium=site&amp;utm_campaign=torikuzushi">老後資金の取り崩し</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=nisa&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/risoku/?utm_source=nisa&amp;utm_medium=site&amp;utm_campaign=risoku">預金の利息</a><a href="https://mirai-type-lab.github.io/soneki/?utm_source=nisa&amp;utm_medium=site&amp;utm_campaign=soneki">損益計算</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=nisa&amp;utm_medium=site&amp;utm_campaign=nenkin">年金</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=nisa&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['m','g','r','y','t'],TAX=0.20315,CAP=18e6,GCAP=12e6;
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','nisa_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function mi(R){return Math.pow(1+R/100,1/12)-1}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function man(x){return (Math.round(x/1000)/10).toLocaleString('ja-JP')+'万円'}
+function ym(n){var y=Math.floor(n/12),k=n%12;return (y?y+'年':'')+(k||!y?k+'か月':'')}
+function sim(M,G,i,Y){var B=0,P=0,PG=0,full=-1,rows=[];for(var n=1;n<=Y*12;n++){var room=CAP-P,a=Math.min(M,room);room-=a;var b=Math.min(G,room,GCAP-PG);B=B*(1+i)+a+b;P+=a+b;PG+=b;if(full<0&&P>=CAP-0.5)full=n;if(n%12===0)rows.push([n/12,P,B])}return {B:B,P:P,PG:PG,full:full,rows:rows}}
+function calc(){
+ var M=num('m')*1e4,G=num('g')*1e4/12,R=num('r'),Y=num('y'),T=num('t')*1e4;
+ if(!(M>=0&&M<=1e5)||!(G>=0&&G<=2e5)||M+G<=0||!(R>=0&&R<=20)||!(Y>=1&&Y<=50)){$('out').textContent='数字を入れてください（つみたては月10万円まで、成長は年240万円まで）';$('res').innerHTML='';$('s').textContent='';$('tb').innerHTML='';$('t2').innerHTML='';$('s2').textContent='';return}
+ Y=Math.round(Y);var i=mi(R),o=sim(M,G,i,Y),gain=o.B-o.P;
+ $('lab').textContent=Y+'年後の評価額';$('out').textContent=man(o.B);
+ var fy=o.full>0?ym(o.full):(function(){var p=sim(M,G,i,60);return p.full>0?ym(p.full)+'（'+Y+'年ではまだ）':'60年でもうまらない'})();
+ var cells=[['入れた元本',man(o.P)],['もうけ（増えた分）',man(gain)],['NISAで引かれない税金',man(Math.max(0,gain)*TAX)],['1,800万円の枠がうまるまで',fy],['生涯投資枠の残り',man(CAP-o.P)],['うち成長投資枠で使った額',man(o.PG)]];
+ $('res').innerHTML=cells.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent='毎月：残高×(1＋'+(Math.round(i*1e6)/1e4)+'％)＋その月の投資額（つみたて '+yen(M)+'＋成長 '+yen(G)+'、枠の残りまで）。ふつうの口座なら、もうけ '+man(gain)+'×20.315％＝'+man(Math.max(0,gain)*TAX)+' の税金がかかります（売った時・配当の時）。';
+ if(T>0){var n2=Y*12,need2=i===0?T/n2:T*i/(Math.pow(1+i,n2)-1);
+  var ok=need2<=1e5&&need2*n2<=CAP;$('s2').textContent=Y+'年で'+man(T)+'にするには、毎月 '+yen(need2)+'（元本 '+man(need2*n2)+'）。'+(ok?'つみたて投資枠の中におさまります。':(need2>1e5?'月10万円を超えるので、つみたて投資枠だけでは足りません（成長投資枠も使うか年数をのばす）。':'元本が生涯投資枠1,800万円を超えるので、NISAだけではおさまりません。'))}else $('s2').textContent='ためたい額を入れてください';
+ var h='<tr><th>年後</th><th>元本</th><th>評価額</th><th>もうけ</th></tr>';o.rows.forEach(function(z){h+='<tr><td>'+z[0]+'</td><td>'+man(z[1])+'</td><td>'+man(z[2])+'</td><td class="best">'+man(z[2]-z[1])+'</td></tr>'});$('tb').innerHTML=h;
+ var ys=[5,10,15,20,25,30],h2='<tr><th>毎月</th>'+ys.map(function(x){return '<th>'+x+'年</th>'}).join('')+'</tr>';
+ [1,3,5,7,10].forEach(function(w){h2+='<tr><td>'+w+'万円</td>'+ys.map(function(x){return '<td>'+(Math.round(sim(w*1e4,0,i,x).B/1e4)).toLocaleString('ja-JP')+'</td>'}).join('')+'</tr>'});$('t2').innerHTML=h2;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var x=$(k).value;if(x!=='')u.set(k,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k))$(k).value=q.get(k)});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
