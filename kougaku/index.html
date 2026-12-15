@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高額療養費の計算｜自己負担の上限と払い戻し額はいくら？（令和8年8月〜対応）</title>
+<meta name="description" content="1か月の医療費と年収の区分から、高額療養費の自己負担限度額と払い戻される額を計算。令和8年8月からの新しい上限・多数回該当・年間上限と、令和8年7月までの上限に対応。70歳以上の外来も。途中式・早見表つき。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kougaku/">
+<meta property="og:title" content="高額療養費の計算｜自己負担の上限と払い戻し額">
+<meta property="og:description" content="医療費と年収の区分から、ひと月の上限と戻ってくる額。令和8年8月〜の新しい上限に対応。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kougaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"高額療養費の計算","url":"https://mirai-type-lab.github.io/kougaku/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"高額療養費とは？","acceptedAnswer":{"@type":"Answer","text":"1か月（1日〜末日）に病院や薬局の窓口で払った額が、年齢と所得で決まる上限（自己負担限度額）を超えたとき、超えた分が加入している健康保険から払い戻される制度です。"}},{"@type":"Question","name":"令和8年8月から何が変わった？","acceptedAnswer":{"@type":"Answer","text":"令和8年8月診療分から、ひと月の上限額が引き上げられ、新しく年間上限（8月〜翌年7月の自己負担の合計の上限）ができました。70歳以上の一般区分の外来の上限は月18,000円から22,000円になりました。"}},{"@type":"Question","name":"多数回該当とは？","acceptedAnswer":{"@type":"Answer","text":"過去12か月以内に3回以上上限に達した場合、4回目からは上限がさらに下がります（例：年収約370万〜770万円の区分は44,400円）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input[type=checkbox]{width:22px;height:22px}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>高額療養費の計算</h1>
+<p class="sub">ひと月の自己負担の上限と、払い戻される額（令和8年8月〜対応・送信しません）</p>
+
+<h2>1. 受診した月と年齢</h2>
+<div class="card"><div class="g">
+<span>受診した月<small>1日〜末日で1か月。月をまたぐと別々</small></span><input id="ym" type="month" value="">
+<span>年齢</span><select id="ag"><option value="0">70歳未満</option><option value="1">70歳以上</option></select>
+<span>所得の区分<small>健保は標準報酬月額、国保は旧ただし書き所得で決まる</small></span><select id="kb"></select>
+</div></div>
+
+<h2>2. 医療費</h2>
+<div class="card"><div class="g">
+<span>その月の医療費の総額（10割）<small>領収書の「総点数」×10円。窓口で払った額ではない</small></span><input id="ip" inputmode="decimal" value="1000000">
+<span>窓口の負担割合</span><select id="wr"><option value="0.3">3割</option><option value="0.2">2割</option><option value="0.1">1割</option></select>
+<span id="olab">外来（通院）だけ<small>70歳以上は外来だけなら個人の上限が別にある</small></span><input id="ol" type="checkbox">
+<span>多数回該当<small>過去12か月で3回以上上限に達した（4回目から）</small></span><input id="ta" type="checkbox">
+<span>この年度にすでに払った自己負担<small>8月〜今月の前までの合計（年間上限を見る。空でよい）</small></span><input id="yr" inputmode="decimal" value="">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>払い戻される額（高額療養費）の目安</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+<div class="warn" id="w" hidden></div>
+</div>
+
+<h2>3. 早見表：ひと月の上限（70歳未満）</h2>
+<div class="card"><div class="tw"><table id="t1"></table></div><p class="steps">上の「受診した月」の時期の表です。医療費は10割の額。（ ）は多数回該当、年間は8月〜翌年7月の上限。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>高額療養費とは？</dt><dd>1か月（1日〜末日）に病院や薬局の窓口で払った額が、年齢と所得で決まる上限（自己負担限度額）を超えたとき、超えた分が加入している健康保険から払い戻される制度です。入院中の食事代・差額ベッド代・先進医療などは含みません。</dd>
+<dt>令和8年8月から何が変わった？</dt><dd>令和8年8月診療分から、ひと月の上限額が引き上げられ（例：年収約370万〜770万円は 80,100円＋1% → 85,800円＋1%）、新しく「年間上限」（8月〜翌年7月の自己負担の合計の上限）ができました。70歳以上の一般区分の外来の上限は月18,000円から22,000円になりました。</dd>
+<dt>多数回該当とは？</dt><dd>過去12か月以内に3回以上上限に達した場合、4回目からは上限がさらに下がります（例：年収約370万〜770万円の区分は44,400円）。</dd>
+<dt>窓口で上限だけ払うには？</dt><dd>マイナ保険証を使うか、加入している健康保険で「限度額適用認定証」をもらって出すと、窓口での支払いが上限までになります。</dd>
+<dt>令和9年8月からは？</dt><dd>厚生労働省は、令和9年8月から所得の区分をさらに細かく分け、年収200万円未満の課税世帯の多数回該当の額を引き下げるとしています。このページはその時期に表を差し替えます。</dd>
+</dl>
+<p class="steps">このページは目安です。世帯の合算（同じ保険の家族で21,000円以上の自己負担を合わせる）、病院ごと・入院と外来の分け方、付加給付、年間上限が41万円になる人などは反映していません。実際の額は加入している健康保険（協会けんぽ・健保組合・市区町村の国保など）で確かめてください。出どころ：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html" rel="noopener">厚生労働省「高額療養費制度を利用される皆さまへ」</a>・<a href="https://www.mhlw.go.jp/content/001726232.pdf" rel="noopener">高額療養費制度の見直しについて（令和8年8月診療分から）</a>・<a href="https://www.city.minato.tokyo.jp/kyufu/kurashi/hoken/kenkohoken/k-kyufu/kougakuhenkou.html" rel="noopener">港区「令和8年8月から高額療養費の自己負担限度額が変わります」</a></p>
+<p class="links"><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=kougaku&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除の計算</a><a href="https://mirai-type-lab.github.io/shobyo/?utm_source=kougaku&amp;utm_medium=site&amp;utm_campaign=shobyo">傷病手当金</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=kougaku&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/kaigokyu/?utm_source=kougaku&amp;utm_medium=site&amp;utm_campaign=kaigokyu">介護休業給付金</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['ym','ag','kb','ip','wr','ol','ta','yr'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kougaku_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、円]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function nz(i){var x=num(i);return isFinite(x)&&x>0?x:0}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+/* 区分: [名前, 基本, 1%の起点, 多数回, 年間上限, 外来(70以上), 外来の年間上限] 期間 0=〜令和8年7月 1=令和8年8月〜 */
+var U=[
+ [['ア 年収約1,160万円〜（標準報酬月額83万円以上／国保の所得901万円超）',252600,842000,140100,0],['イ 年収約770万〜1,160万円（53万〜79万円／600万〜901万円）',167400,558000,93000,0],['ウ 年収約370万〜770万円（28万〜50万円／210万〜600万円）',80100,267000,44400,0],['エ 〜年収約370万円（26万円以下／210万円以下）',57600,0,44400,0],['オ 住民税非課税',35400,0,24600,0]],
+ [['ア 年収約1,160万円〜（標準報酬月額83万円以上／国保の所得901万円超）',270300,901000,140100,1680000],['イ 年収約770万〜1,160万円（53万〜79万円／600万〜901万円）',179100,597000,93000,1110000],['ウ 年収約370万〜770万円（28万〜50万円／210万〜600万円）',85800,286000,44400,530000],['エ 〜年収約370万円（26万円以下／210万円以下）',61500,0,44400,530000],['オ 住民税非課税',36900,0,24600,290000]]];
+var O=[
+ [['現役並みⅢ（課税所得690万円以上）',252600,842000,140100,0,0,0],['現役並みⅡ（課税所得380万円以上）',167400,558000,93000,0,0,0],['現役並みⅠ（課税所得145万円以上）',80100,267000,44400,0,0,0],['一般（課税所得145万円未満など）',57600,0,44400,0,18000,144000],['低所得Ⅱ（住民税非課税）',24600,0,0,0,8000,0],['低所得Ⅰ（住民税非課税で所得が一定以下）',15000,0,0,0,8000,0]],
+ [['現役並みⅢ（課税所得690万円以上）',270300,901000,140100,1680000,0,0],['現役並みⅡ（課税所得380万円以上）',179100,597000,93000,1110000,0,0],['現役並みⅠ（課税所得145万円以上）',85800,286000,44400,530000,0,0],['一般（課税所得145万円未満など）',61500,0,44400,530000,22000,216000],['低所得Ⅱ（住民税非課税）',25700,0,24600,290000,11000,0],['低所得Ⅰ（住民税非課税で所得が一定以下）',15700,0,0,180000,8000,0]]];
+function per(ym){var m=/^(\d{4})-(\d{2})$/.exec(ym||'');if(!m)return 1;var v=+m[1]*12+(+m[2]);if(v<2026*12+8)return 0;return 1}
+function late(ym){var m=/^(\d{4})-(\d{2})$/.exec(ym||'');return m&&(+m[1]*12+(+m[2]))>=2027*12+8}
+var lastK='';
+function fill(){var a=$('ag').value,p=per($('ym').value),L=(a==='1'?O:U)[p],key=a+'-'+p;if(key===lastK)return;var cur=$('kb').value;$('kb').innerHTML=L.map(function(r,i){return '<option value="'+i+'">'+r[0]+'</option>'}).join('');$('kb').value=(cur!==''&&+cur<L.length)?cur:(a==='1'?'3':'2');lastK=key}
+function lim(r,ip,ta){var b=r[1]+(r[2]&&ip>r[2]?Math.round((ip-r[2])*0.01):0);return ta&&r[3]?Math.min(b,r[3]):b}
+function calc(){
+ fill();
+ var a=$('ag').value==='1',p=per($('ym').value),r=(a?O:U)[p][+$('kb').value||0];
+ if(!a)$('wr').value='0.3';else if(+$('kb').value<=2)$('wr').value='0.3';
+ $('ol').disabled=!a;$('olab').style.opacity=a?1:.4;
+ var ip=nz('ip'),wr=+$('wr').value,ta=$('ta').checked,ol=a&&$('ol').checked&&r[5]>0;
+ var pay=Math.round(ip*wr);
+ var L=ol?r[5]:lim(r,ip,ta),how;
+ if(ol)how='外来（個人）の上限 '+yen(r[5]);
+ else if(ta&&r[3])how='多数回該当 '+yen(r[3]);
+ else if(r[2])how=r[1].toLocaleString('ja-JP')+'円＋（'+ip.toLocaleString('ja-JP')+'円−'+r[2].toLocaleString('ja-JP')+'円）×1%＝'+yen(lim(r,ip,false));
+ else how=yen(r[1])+'（定額）';
+ var back=Math.max(0,pay-L),own=pay-back,yr=nz('yr'),cap=ol?r[6]:r[4],yb=0;
+ if(cap&&yr+own>cap){yb=Math.min(own,yr+own-cap)}
+ $('out').textContent=yen(back+yb);
+ $('res').innerHTML='<div>窓口で払う額（'+(wr*10)+'割）<b>'+yen(pay)+'</b></div><div>ひと月の上限<b>'+yen(L)+'</b></div><div>実際の自己負担<b>'+yen(own-yb)+'</b></div><div>年間上限（8月〜翌7月）<b>'+(cap?yen(cap):'なし')+'</b></div>';
+ var t='医療費'+yen(ip)+'×'+(wr*10)+'割＝窓口'+yen(pay)+'。上限：'+how+'。払い戻し：'+yen(pay)+'−'+yen(L)+'＝'+yen(back)+'。';
+ if(cap&&yr)t+='年間上限：すでに'+yen(yr)+'＋今月'+yen(own)+'＝'+yen(yr+own)+(yb?'。'+yen(cap)+'を超えた'+yen(yb)+'も戻る目安。':'で、'+yen(cap)+'まであと'+yen(cap-yr-own)+'。');
+ if(p===0)t+='（令和8年7月までの上限。年間上限はありません）';
+ $('s').textContent=t;
+ var w=[];if(late($('ym').value))w.push('令和9年8月からは所得の区分が細かく分かれ、上限額が変わる予定です。新しい表を反映するまで、令和8年8月からの表で計算しています。');
+ if(a&&wr===0.2&&+$('kb').value<=2)w.push('現役並み所得の人は3割負担です。');
+ $('w').hidden=!w.length;$('w').textContent=w.join(' ');
+ var T=U[p],tb='<tr><th>区分</th><th>上限の式</th><th>医療費100万円</th><th>年間</th></tr>';
+ T.forEach(function(x){tb+='<tr><td>'+x[0].split('（')[0]+'</td><td>'+(x[2]?x[1].toLocaleString('ja-JP')+'＋(医療費−'+x[2].toLocaleString('ja-JP')+')×1%':x[1].toLocaleString('ja-JP'))+'<br>（'+x[3].toLocaleString('ja-JP')+'）</td><td>'+yen(lim(x,1000000,false))+'</td><td>'+(x[4]?(x[4]/10000)+'万円':'なし')+'</td></tr>'});
+ $('t1').innerHTML=tb;
+ ev();
+ try{var q=new URLSearchParams();K.forEach(function(k){var e=$(k),v=e.type==='checkbox'?(e.checked?'1':''):e.value;if(v!=='')q.set(k,v)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+var d=new Date();$('ym').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2);
+try{var q=new URLSearchParams(location.search);['ym','ag'].forEach(function(x){if(q.has(x))$(x).value=q.get(x)});fill();K.forEach(function(x){if(q.has(x)){var e=$(x);if(e.type==='checkbox')e.checked=q.get(x)==='1';else e.value=q.get(x)}})}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
