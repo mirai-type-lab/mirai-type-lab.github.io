@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>簡易課税の消費税の計算｜みなし仕入率90％〜40％（第1種〜第6種）</title>
+<meta name="description" content="簡易課税で納める消費税を計算。第1種90％・第2種80％・第3種70％・第4種60％・第5種50％・第6種40％のみなし仕入率、標準税率10％と軽減税率8％の売上、地方消費税、原則課税との比較、早見表。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kanikazei/">
+<meta property="og:title" content="簡易課税の消費税の計算｜みなし仕入率">
+<meta property="og:description" content="事業区分のみなし仕入率で、簡易課税の消費税の目安と原則課税との差を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kanikazei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "簡易課税の消費税の計算", "url": "https://mirai-type-lab.github.io/kanikazei/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "みなし仕入率は？", "acceptedAnswer": {"@type": "Answer", "text": "第1種（卸売業）90％、第2種（小売業、飲食料品を売る農業・林業・漁業）80％、第3種（建設業・製造業・飲食料品以外の農林漁業など）70％、第4種（飲食店業など）60％、第5種（運輸通信業・金融保険業・サービス業）50％、第6種（不動産業）40％です。"}}, {"@type": "Question", "name": "簡易課税を使えるのは？", "acceptedAnswer": {"@type": "Answer", "text": "基準期間（個人は前々年）の課税売上高が5,000万円以下で、使う課税期間が始まる前の日までに消費税簡易課税制度選択届出書を出した課税事業者です。"}}, {"@type": "Question", "name": "2種類以上の事業をしている時は？", "acceptedAnswer": {"@type": "Answer", "text": "原則は事業ごとの売上の消費税にそれぞれのみなし仕入率をかけます。1種類の事業の売上が全体の75％以上なら、その率を全体にかけてもかまいません。区分していない売上には、その中でいちばん低い率をかけます。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>簡易課税の消費税の計算</h1>
+<p class="sub">みなし仕入率で、納める消費税はいくら？（送信しません）</p>
+<h2>1. 事業区分と売上</h2>
+<div class="card"><div class="g">
+<span>事業区分<small>いちばん多い売上の区分（75％以上なら全体に使える）</small></span><select id="k"><option value="90">第1種 90％（卸売業）</option><option value="80">第2種 80％（小売業・飲食料品を売る農林漁業）</option><option value="70">第3種 70％（建設・製造・飲食料品以外の農林漁業など）</option><option value="60">第4種 60％（飲食店業など）</option><option value="50" selected>第5種 50％（サービス業・運輸通信・金融保険）</option><option value="40">第6種 40％（不動産業）</option></select>
+<span>税込の売上・標準税率10％（円）<small>1年（課税期間）の合計</small></span><input id="a" inputmode="decimal" value="8800000">
+<span>税込の売上・軽減税率8％（円）<small>飲食料品など。無ければ0</small></span><input id="b" inputmode="decimal" value="0">
+<span>比べる：税込の経費（10％分）（円）<small>原則課税との比較用。仕入れ・外注・家賃など。0なら比較しない</small></span><input id="c" inputmode="decimal" value="2200000">
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>簡易課税で納める消費税（国＋地方の目安）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+<h2>2. 早見表：税込売上（10％分）ごとの納税額</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">標準税率10％の売上だけの時の目安です（国の消費税と地方消費税の合計）。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>みなし仕入率は？</dt><dd>第1種（卸売業）90％、第2種（小売業、飲食料品を売る農業・林業・漁業）80％、第3種（建設業・製造業・飲食料品以外の農林漁業など）70％、第4種（飲食店業など）60％、第5種（運輸通信業・金融保険業・サービス業）50％、第6種（不動産業）40％です。</dd><dt>簡易課税を使えるのは？</dt><dd>基準期間（個人は前々年）の課税売上高が5,000万円以下で、使う課税期間が始まる前の日までに消費税簡易課税制度選択届出書を出した課税事業者です。5,000万円を超えた年は使えません。</dd><dt>2種類以上の事業をしている時は？</dt><dd>原則は事業ごとの売上の消費税にそれぞれのみなし仕入率をかけます。1種類の事業の売上が全体の75％以上なら、その率を全体にかけてもかまいません。区分していない売上には、その中でいちばん低い率をかけます。このページは1つの区分で計算する目安です。</dd><dt>2割特例・3割特例とは？</dt><dd>インボイスの登録で免税事業者から課税事業者になった人などのための経過措置です。使える人と期間が決まっているので、国税庁の案内で確かめてください。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="steps">計算のしかた：税込売上×100/110（または100/108）の1,000円未満を切り捨てて課税標準、国の消費税はその7.8％（軽減は6.24％）、控除する額はその×みなし仕入率、差し引きの100円未満を切り捨て、地方消費税はその22/78（100円未満切捨て）。国税庁タックスアンサーNo.6505・No.6509（事業区分とみなし仕入率）をもとにした目安で、売上の返品・値引き、貸倒れ、中間納付は入れていません。原則課税との比較は経費がすべて10％の課税仕入れでインボイスがある前提です。令和9年4月1日からの飲食料品の税率引下げの期間は、軽減税率の売上の計算が変わります。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=kanikazei&amp;utm_medium=site&amp;utm_campaign=zeikomi">税込・税抜</a><a href="https://mirai-type-lab.github.io/kojinjigyozei/?utm_source=kanikazei&amp;utm_medium=site&amp;utm_campaign=kojinjigyozei">個人事業税</a><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=kanikazei&amp;utm_medium=site&amp;utm_campaign=shutokuzei">所得税</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=kanikazei&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/gensen/?utm_source=kanikazei&amp;utm_medium=site&amp;utm_campaign=gensen">源泉徴収</a><a href="https://mirai-type-lab.github.io/shokyaku/?utm_source=kanikazei&amp;utm_medium=site&amp;utm_campaign=shokyaku">減価償却</a><a href="https://mirai-type-lab.github.io/inshi/?utm_source=kanikazei&amp;utm_medium=site&amp;utm_campaign=inshi">印紙税</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['k','a','b','c'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kanikazei_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function f100(x){return Math.floor(Math.max(0,x)/100)*100}
+function kani(A,B,P){var ta=Math.floor(A*100/110/1000)*1000,tb=Math.floor(B*100/108/1000)*1000,u=ta*0.078+tb*0.0624,d=u*P/100,n=f100(u-d),l=f100(n*22/78);return {ta:ta,tb:tb,u:u,d:d,n:n,l:l,t:n+l}}
+function gen(A,B,C){var ta=Math.floor(A*100/110/1000)*1000,tb=Math.floor(B*100/108/1000)*1000,u=ta*0.078+tb*0.0624,d=C*7.8/110,n=f100(u-d),l=f100(n*22/78);return n+l}
+function calc(){
+ var P=parseFloat($('k').value),A=num('a'),B=num('b'),C=num('c');if(!isFinite(B))B=0;if(!isFinite(C))C=0;
+ try{$('w').hidden=!(new Date()>=new Date(2027,3,1)&&B>0);$('w').textContent='令和9年4月1日〜令和11年3月31日は飲食料品の税率引下げの期間です。軽減税率の売上は新しい税率と国税庁の特例の計算で確かめてください。'}catch(e){}
+ if(!isFinite(A)||A<0||B<0||C<0||A>1e11||B>1e11||C>1e11){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='数字を入れてください';return}
+ var x=kani(A,B,P);$('out').textContent=yen(x.t);
+ var z=[['課税標準（10％分）',yen(x.ta)],['課税標準（8％分）',yen(x.tb)],['売上の消費税（国）',yen(Math.floor(x.u))],['みなし仕入れで控除',yen(Math.floor(x.d))],['国の消費税',yen(x.n)],['地方消費税',yen(x.l)],['売上（税込）に対する割合',(A+B>0?(x.t/(A+B)*100).toFixed(2):'0')+'％'],['ひと月あたり',yen(Math.floor(x.t/12))]];
+ if(C>0){var g=gen(A,B,C);z.push(['原則課税なら（比較）',yen(g)]);z.push([x.t<=g?'簡易課税が少ない':'原則課税が少ない',yen(Math.abs(g-x.t))])}
+ $('res').innerHTML=z.map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('s').textContent='売上の消費税（国）'+yen(Math.floor(x.u))+'−控除'+yen(Math.floor(x.u))+'×'+P+'％＝'+(x.u-x.d).toLocaleString('ja-JP',{maximumFractionDigits:0})+'円→100円未満切捨て'+yen(x.n)+'、地方消費税＝'+yen(x.n)+'×22/78→'+yen(x.l)+'、合計'+yen(x.t)+'。'+(A+B>50000000?'※課税売上高が5,000万円を超えると、その年が基準期間になる2年後は簡易課税を使えません。':'');
+ var S=[3300000,5500000,8800000,11000000,16500000,22000000,33000000,55000000],h='<tr><th>税込売上</th>';[90,80,70,60,50,40].forEach(function(p){h+='<th>'+p+'％</th>'});h+='</tr>';
+ S.forEach(function(s){h+='<tr><td>'+(s/10000)+'万円</td>';[90,80,70,60,50,40].forEach(function(p){h+='<td>'+(kani(s,0,p).t).toLocaleString('ja-JP')+'</td>'});h+='</tr>'});$('t2').innerHTML=h;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!=='')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k))$(k).value=q.get(k)});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
