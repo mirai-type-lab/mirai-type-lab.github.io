@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>傷病手当金の計算｜病気やケガで休んだ時、1日いくら・合計いくらもらえる？</title>
+<meta name="description" content="病気やケガで会社を休んだ時の傷病手当金（協会けんぽ）を、標準報酬月額の平均・休んだ日数・休んだ日に出た給与から計算。1日あたりの額・待期3日・支給日数・合計・給与との差額・早見表。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shobyo/">
+<meta property="og:title" content="傷病手当金の計算｜1日いくら・合計いくら？">
+<meta property="og:description" content="標準報酬月額の平均と休んだ日数から、傷病手当金の目安。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shobyo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "傷病手当金の計算", "url": "https://mirai-type-lab.github.io/shobyo/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "傷病手当金の1日あたりの額は？", "acceptedAnswer": {"@type": "Answer", "text": "支給開始日の前12か月の標準報酬月額の平均÷30日×2/3です（協会けんぽ）。たとえば平均30万円なら、30万円÷30＝1万円、その2/3で1日約6,667円です。"}}, {"@type": "Question", "name": "いつから、いつまでもらえる？", "acceptedAnswer": {"@type": "Answer", "text": "仕事を休み始めた日から連続した3日間（待期期間）を除いて、4日目から支給の対象です。同じ病気やケガについて、支給を始めた日から通算して1年6か月までです。"}}, {"@type": "Question", "name": "入って12か月にならない時は？", "acceptedAnswer": {"@type": "Answer", "text": "次のどちらか低い方で計算します。ア：支給開始日の月以前の続いた各月の標準報酬月額の平均。イ：協会けんぽ全体の標準報酬月額の平均（支給開始日が令和7年4月1日以降は32万円、それより前は30万円）。"}}, {"@type": "Question", "name": "休んだ日に給料が少し出た時は？", "acceptedAnswer": {"@type": "Answer", "text": "出勤していない日に、傷病手当金より少ない給与が出ている時は、その差額が支給されます。傷病手当金より多い給与が出ていれば支給されません。"}}, {"@type": "Question", "name": "出産手当金と両方もらえる？", "acceptedAnswer": {"@type": "Answer", "text": "両方を受けられる期間は出産手当金だけが支給されます。出産手当金の方が少ない時は、傷病手当金を請求すると差額が支給されます。"}}, {"@type": "Question", "name": "健康保険組合・共済・国民健康保険は？", "acceptedAnswer": {"@type": "Answer", "text": "このページは協会けんぽ（全国健康保険協会）のしくみで計算しています。健康保険組合や共済では上乗せ（付加給付）がある所もあります。国民健康保険には、ふつう傷病手当金はありません。自分の保険の窓口で確かめてください。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>傷病手当金の計算</h1>
+<p class="sub">病気やケガで会社を休んだ時、1日いくら・合計いくら？（協会けんぽ・送信しません）</p>
+
+<h2>1. 給与と休んだ日数</h2>
+<div class="card"><div class="g">
+<span>標準報酬月額の平均（万円）<small>支給開始日の前12か月の平均。分からなければ毎月の給与の総額（手取りでなく、通勤手当なども入れた額）でだいたい</small></span><input id="m" inputmode="decimal" value="30">
+<span>入って12か月にならない<small>協会けんぽ全体の平均と比べて低い方</small></span><select id="k"><option value="0">12か月以上</option><option value="1">12か月未満（支給開始が令和7年4月以降）</option><option value="2">12か月未満（支給開始が令和7年3月以前）</option></select>
+<span>仕事を休んだ日数<small>休み始めの連続3日（待期）を含む。土日・祝日も入れる</small></span><input id="d" inputmode="decimal" value="30">
+<span>休んだ日に会社から出た給与（1日あたり円）<small>有給休暇・手当など。無ければ0</small></span><input id="w" inputmode="decimal" value="0">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small id="ol">傷病手当金の合計（目安）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>2. 早見表：標準報酬月額の平均と傷病手当金</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">給与なしで休んだ時の目安。30日分は待期3日のあとの30日分です。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>傷病手当金の1日あたりの額は？</dt><dd>支給開始日の前12か月の標準報酬月額の平均÷30日×2/3です（協会けんぽ）。たとえば平均30万円なら、30万円÷30＝1万円、その2/3で1日約6,667円です。</dd><dt>いつから、いつまでもらえる？</dt><dd>仕事を休み始めた日から連続した3日間（待期期間）を除いて、4日目から支給の対象です。同じ病気やケガについて、支給を始めた日から通算して1年6か月までです。</dd><dt>入って12か月にならない時は？</dt><dd>次のどちらか低い方で計算します。ア：支給開始日の月以前の続いた各月の標準報酬月額の平均。イ：協会けんぽ全体の標準報酬月額の平均（支給開始日が令和7年4月1日以降は32万円、それより前は30万円）。</dd><dt>休んだ日に給料が少し出た時は？</dt><dd>出勤していない日に、傷病手当金より少ない給与が出ている時は、その差額が支給されます。傷病手当金より多い給与が出ていれば支給されません。</dd><dt>出産手当金と両方もらえる？</dt><dd>両方を受けられる期間は出産手当金だけが支給されます。出産手当金の方が少ない時は、傷病手当金を請求すると差額が支給されます。</dd><dt>健康保険組合・共済・国民健康保険は？</dt><dd>このページは協会けんぽ（全国健康保険協会）のしくみで計算しています。健康保険組合や共済では上乗せ（付加給付）がある所もあります。国民健康保険には、ふつう傷病手当金はありません。自分の保険の窓口で確かめてください。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="steps">このページは目安です。1日あたりの額は、平均÷30を10円単位に四捨五入し、その2/3を1円単位に四捨五入して出しています。もらえるかどうか・正しい額は、<a href="https://www.kyoukaikenpo.or.jp/faq/benefit/002/index.html" rel="noopener">協会けんぽ「病気やケガで会社を休んだとき（傷病手当金）」</a>や会社・加入している保険の窓口で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/shitsugyo/?utm_source=shobyo&amp;utm_medium=site&amp;utm_campaign=shitsugyo">失業保険（基本手当）</a><a href="https://mirai-type-lab.github.io/ikukyu/?utm_source=shobyo&amp;utm_medium=site&amp;utm_campaign=ikukyu">育休の給付金</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=shobyo&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=shobyo&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除</a><a href="https://mirai-type-lab.github.io/kenpei/?utm_source=shobyo&amp;utm_medium=site&amp;utm_campaign=kenpei">健康保険・厚生年金</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=shobyo&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=shobyo&amp;utm_medium=site&amp;utm_campaign=hiwari">給料の日割り</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['m','k','d','w'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shobyo_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function day(M){var b=Math.round(M*10000/30/10)*10;return {b:b,a:Math.round(b*2/3)}}
+function calc(){
+ var M=num('m'),k=$('k').value,D=num('d'),W=num('w');if(!isFinite(W))W=0;
+ if(!(M>0)||!(D>=0)||D>3000||W<0){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='数字を入れてください';return}
+ D=Math.floor(D);var cap=k==='1'?32:k==='2'?30:null,Mu=cap!==null?Math.min(M,cap):M;
+ var r=day(Mu),pd=Math.max(0,D-3),lim=549,per=Math.max(0,r.a-W),tot=per*pd;
+ $('out').textContent=yen(tot);
+ var c=[['1日あたり（給与なし）',yen(r.a)],['1日あたり（給与との差額）',yen(per)],['支給される日数',pd+'日'+(pd>lim?'（1年6か月を超える分あり）':'')],['待期（支給なし）',Math.min(D,3)+'日'],['30日分の目安',yen(per*30)],['計算に使う平均',Mu+'万円'+(cap!==null&&M>cap?'（全体の平均'+cap+'万円の方が低い）':'')]];
+ $('res').innerHTML=c.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent='1日あたり＝'+Mu+'万円÷30＝'+r.b.toLocaleString('ja-JP')+'円（10円単位）×2/3＝'+yen(r.a)+'。'+(W>0?(W>=r.a?'休んだ日の給与'+yen(W)+'が傷病手当金以上なので支給されません。':'給与'+yen(W)+'を引いた差額'+yen(per)+'。'):'')+'支給日数＝休んだ'+D+'日−待期3日＝'+pd+'日。合計＝'+yen(per)+'×'+pd+'日＝'+yen(tot)+'。'+(D<4?'4日以上休まないと支給されません。':'')+'支給は、支給を始めた日から通算1年6か月までです。';
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(q){var x=$(q).value;if(x!=='')u.set(q,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+var Ms=[15,20,24,28,30,32,36,41,47,53,62,79],h2='<tr><th>平均月額</th><th>1日あたり</th><th>30日分</th><th>90日分</th></tr>';
+Ms.forEach(function(x){var a=day(x).a;h2+='<tr><td>'+x+'万円</td><td>'+yen(a)+'</td><td>'+yen(a*30)+'</td><td>'+yen(a*90)+'</td></tr>'});$('t2').innerHTML=h2;
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x))$(x).value=q.get(x)});}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>

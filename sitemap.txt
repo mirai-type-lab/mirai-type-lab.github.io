@@ -328,6 +328,7 @@ https://mirai-type-lab.github.io/shitaiho/
 https://mirai-type-lab.github.io/shitsudo/
 https://mirai-type-lab.github.io/shitsugyo/
 https://mirai-type-lab.github.io/shitsuryo/
+https://mirai-type-lab.github.io/shobyo/
 https://mirai-type-lab.github.io/shoki/
 https://mirai-type-lab.github.io/shokyaku/
 https://mirai-type-lab.github.io/shugo/
