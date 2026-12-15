@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インフレ計算｜物価が上がると今のお金は何年後にいくらの価値？実質の利回りも</title>
+<meta name="description" content="金額・インフレ率（物価上昇率）・年数から、将来同じ物を買うのに必要な額、今のお金の将来の価値（目減り）、価値が半分になる年数、預金や運用の実質の利回り、生活費の増え方、早見表を出します。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/infure/">
+<meta property="og:title" content="インフレ計算｜今の100万円は20年後にいくらの価値？">
+<meta property="og:description" content="物価が上がった時の将来の必要額・お金の目減り・実質の利回り。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/infure/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "インフレ計算", "url": "https://mirai-type-lab.github.io/infure/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "インフレ率2％だと、100万円の価値は何年で半分になる？", "acceptedAnswer": {"@type": "Answer", "text": "1年に2％ずつ物価が上がると、約35年で物の値段が2倍になり、今の100万円で買える量は半分になります。3％なら約23.4年、1％なら約69.7年です（72を％の数字で割る「72の法則」でもだいたい分かります）。"}}, {"@type": "Question", "name": "「将来いくら必要」と「今のお金の価値」のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "「将来いくら必要」は、今100万円で買える物をn年後に買うのに要る額で、100万円×(1＋インフレ率)のn乗です。「今のお金の価値」は、今の100万円をそのまま持っていた時に、n年後の物価で見ると今のいくら分の物が買えるかで、100万円÷(1＋インフレ率)のn乗です。"}}, {"@type": "Question", "name": "実質の利回りとは？", "acceptedAnswer": {"@type": "Answer", "text": "お金が増える割合（名目の利回り）から物価の上がり分を差し引いた、買える量の増え方です。このページでは (1＋利回り)÷(1＋インフレ率)−1 で出しています。預金の利息がインフレ率より低いと、実質の利回りはマイナスで、買える量は減っていきます。"}}, {"@type": "Question", "name": "インフレ率は何％で計算すればいい？", "acceptedAnswer": {"@type": "Answer", "text": "将来の物価の上がり方はだれにも分かりません。日本銀行は物価の安定の目標を前年比2％としているので、このページは2％を初めの値にしています。1％・3％なども入れて、幅をもって見てください。最新の物価の動きは総務省統計局の消費者物価指数で確かめられます。"}}, {"@type": "Question", "name": "税金や手数料は入っている？", "acceptedAnswer": {"@type": "Answer", "text": "入っていません。利息や運用益にかかる税金（20.315％など）や手数料を引く前の目安です。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>インフレ計算</h1>
+<p class="sub">物価が上がると、今のお金は何年後にいくらの価値？（送信しません）</p>
+
+<h2>1. 金額・インフレ率・年数</h2>
+<div class="card"><div class="g">
+<span>金額（万円）<small>貯金・必要なお金など</small></span><input id="a" inputmode="decimal" value="100">
+<span>インフレ率（物価上昇率・年％）<small>初めの値は日銀の目標の2％</small></span><input id="p" inputmode="decimal" value="2">
+<span>年数</span><input id="n" inputmode="decimal" value="20">
+<span>預金・運用の利回り（年％）<small>実質の利回りを見る。0でもよい</small></span><input id="r" inputmode="decimal" value="0.2">
+<span>今の毎月の生活費（万円）<small>空でもよい</small></span><input id="c" inputmode="decimal" value="25">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small id="ol">今と同じ物を買うのに必要な額</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>2. 年ごとの表</h2>
+<div class="card"><div class="tw"><table id="t1"></table></div></div>
+
+<h2>3. 早見表：今の100万円の価値（何年後に今のいくら分？）</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">100万円をそのまま持っていた時、その年の物価で見て今のいくら分の物が買えるか（万円）。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>インフレ率2％だと、100万円の価値は何年で半分になる？</dt><dd>1年に2％ずつ物価が上がると、約35年で物の値段が2倍になり、今の100万円で買える量は半分になります。3％なら約23.4年、1％なら約69.7年です（72を％の数字で割る「72の法則」でもだいたい分かります）。</dd>
+<dt>「将来いくら必要」と「今のお金の価値」のちがいは？</dt><dd>「将来いくら必要」は、今100万円で買える物をn年後に買うのに要る額で、100万円×(1＋インフレ率)のn乗です。「今のお金の価値」は、今の100万円をそのまま持っていた時に、n年後の物価で見ると今のいくら分の物が買えるかで、100万円÷(1＋インフレ率)のn乗です。</dd>
+<dt>実質の利回りとは？</dt><dd>お金が増える割合（名目の利回り）から物価の上がり分を差し引いた、買える量の増え方です。このページでは (1＋利回り)÷(1＋インフレ率)−1 で出しています。預金の利息がインフレ率より低いと、実質の利回りはマイナスで、買える量は減っていきます。</dd>
+<dt>インフレ率は何％で計算すればいい？</dt><dd>将来の物価の上がり方はだれにも分かりません。日本銀行は物価の安定の目標を前年比2％としているので、このページは2％を初めの値にしています。1％・3％なども入れて、幅をもって見てください。最新の物価の動きは総務省統計局の消費者物価指数で確かめられます。</dd>
+<dt>税金や手数料は入っている？</dt><dd>入っていません。利息や運用益にかかる税金（20.315％など）や手数料を引く前の目安です。</dd>
+<dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="steps">このページは目安です。将来の物価は分かりません。物価の動きは<a href="https://www.stat.go.jp/data/cpi/" rel="noopener">総務省統計局の消費者物価指数</a>で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nisa/?utm_source=infure&amp;utm_medium=site&amp;utm_campaign=nisa">新NISAの計算</a><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=infure&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a><a href="https://mirai-type-lab.github.io/torikuzushi/?utm_source=infure&amp;utm_medium=site&amp;utm_campaign=torikuzushi">老後資金の取り崩し</a><a href="https://mirai-type-lab.github.io/ideco/?utm_source=infure&amp;utm_medium=site&amp;utm_campaign=ideco">iDeCoの節税計算</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=infure&amp;utm_medium=site&amp;utm_campaign=chokin">貯金の計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['a','p','n','r','c'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','infure_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[−ー－]/g,'-'));return isFinite(x)?x:NaN}
+function man(x){return (Math.round(x*10)/10).toLocaleString('ja-JP')+'万円'}
+function pc(x){return (Math.round(x*100)/100).toLocaleString('ja-JP')+'％'}
+function calc(){
+ var A=num('a'),P=num('p'),N=num('n'),R=num('r'),C=num('c');if(!isFinite(R))R=0;
+ if(!(A>=0)||!isFinite(P)||P<=-100||!(N>=0)||N>200||R<=-100){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='数字を入れてください（年数は200年まで）';$('t1').innerHTML='';return}
+ var p=P/100,r=R/100,g=Math.pow(1+p,N),fut=A*g,val=A/g,real=(1+r)/(1+p)-1,grow=A*Math.pow(1+r,N),rv=grow/g;
+ var half=p>0?Math.log(2)/Math.log(1+p):NaN;
+ $('ol').textContent='今'+man(A)+'で買える物を'+N+'年後に買うのに必要な額';
+ $('out').textContent=man(fut);
+ var c=[['今の'+man(A)+'の'+N+'年後の価値（今のお金で）',man(val)],['目減りする割合',pc((1-1/g)*100)],['物価が何倍になるか',(Math.round(g*1000)/1000)+'倍'],['価値が半分になるまで',p>0?(Math.round(half*10)/10)+'年':'半分になりません'],['実質の利回り（年）',pc(real*100)],[R+'％で増やした時の'+N+'年後（額面）',man(grow)],['その実質の価値（今のお金で）',man(rv)],['インフレに追いつくのに要る利回り','年'+pc(P)]];
+ if(C>0)c.push(['今の生活費 月'+man(C)+'は'+N+'年後',man(C*g)+'/月']);
+ $('res').innerHTML=c.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent='必要な額＝'+man(A)+'×(1＋'+P+'％)の'+N+'乗＝'+man(A)+'×'+(Math.round(g*10000)/10000)+'＝'+man(fut)+'。今のお金の価値＝'+man(A)+'÷'+(Math.round(g*10000)/10000)+'＝'+man(val)+'。実質の利回り＝(1＋'+R+'％)÷(1＋'+P+'％)−1＝'+pc(real*100)+(real<0?'（マイナスなので、買える量は毎年減ります）':'（プラスなので、買える量は増えます）')+'。';
+ var h='<tr><th>年後</th><th>必要な額</th><th>今の'+man(A)+'の価値</th><th>'+R+'％で増やした実質</th></tr>',st=N<=30?1:N<=60?5:10,ys=[];for(var y=st;y<=N;y+=st)ys.push(y);if(ys[ys.length-1]!==N&&N>0)ys.push(Math.round(N*100)/100);
+ ys.forEach(function(y){var gy=Math.pow(1+p,y);h+='<tr><td>'+y+'年</td><td>'+man(A*gy)+'</td><td>'+man(A/gy)+'</td><td>'+man(A*Math.pow(1+r,y)/gy)+'</td></tr>'});$('t1').innerHTML=h;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(q){var x=$(q).value;if(x!=='')u.set(q,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+var Ps=[0.5,1,2,3,4,5],Ys=[5,10,20,30,40],h2='<tr><th>年後</th>'+Ps.map(function(x){return '<th>'+x+'％</th>'}).join('')+'</tr>';
+Ys.forEach(function(y){h2+='<tr><td>'+y+'年</td>'+Ps.map(function(x){return '<td>'+(Math.round(100/Math.pow(1+x/100,y)*10)/10).toFixed(1)+'</td>'}).join('')+'</tr>'});$('t2').innerHTML=h2;
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x))$(x).value=q.get(x)});}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
