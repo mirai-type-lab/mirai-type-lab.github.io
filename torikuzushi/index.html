@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老後資金の取り崩し計算｜貯金は何年もつ？毎月いくらまで使える？</title>
+<meta name="description" content="今の資産・毎月取り崩す額・運用の利回りから、お金が何年何か月もつか、年ごとの残高の表。何年もたせたいかから毎月いくらまで使えるか、4％ルール（定率）の目安、額と利回りの早見表。税・手数料なしの目安。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/torikuzushi/">
+<meta property="og:title" content="老後資金の取り崩し計算｜貯金は何年もつ？">
+<meta property="og:description" content="資産と毎月の取り崩し額・利回りから何年もつか、何年もたせるなら毎月いくらまで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/torikuzushi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "老後資金の取り崩し計算", "url": "https://mirai-type-lab.github.io/torikuzushi/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2,000万円を毎月10万円ずつ取り崩すと何年もつ？", "acceptedAnswer": {"@type": "Answer", "text": "増やさずに置いておくだけ（年0％）なら200か月＝16年8か月です。年3％で運用しながら取り崩すと23年まで延びます。このページで額と利回りを変えて確かめられます。"}}, {"@type": "Question", "name": "何年もたせたいときの毎月の額は？", "acceptedAnswer": {"@type": "Answer", "text": "「何年もたせたいか」を選ぶと、残高がちょうど0になる毎月の額を出します。2,000万円を30年もたせるなら、年0％で月約5.6万円、年3％で月約8.4万円です。"}}, {"@type": "Question", "name": "4％ルールとは？", "acceptedAnswer": {"@type": "Answer", "text": "はじめの資産の4％を1年に取り崩す額の目安にする、という考え方です。アメリカの過去の株と債券のデータから出た目安で、どの時代・どの国でも同じ結果になるとは限りません。下の「定率」の欄で、年4％で取り崩したときの毎月の額を出しています。"}}, {"@type": "Question", "name": "税金・手数料・物価の上がり方は入っている？", "acceptedAnswer": {"@type": "Answer", "text": "入っていません。運用益にかかる税金（約20％）、手数料、物価の上がり方は引く前の目安です。運用の利回りは毎年同じではなく、元本が減ることもあります。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>老後資金の取り崩し計算</h1>
+<p class="sub">貯金・資産は何年もつ？何年もたせるなら毎月いくらまで？（送信しません）</p>
+
+<h2>1. 今の資産と利回り</h2>
+<div class="card"><div class="g">
+<span>取り崩しをはじめる時の資産（万円）</span><input id="a" value="2000" inputmode="decimal">
+<span>運用の利回り（年％）<small>預金だけなら0〜0.3くらい。毎年同じとして計算</small></span><input id="r" value="3" inputmode="decimal">
+</div></div>
+
+<h2>2. 取り崩し方</h2>
+<div class="card"><div class="g">
+<span>決め方</span><select id="m"><option value="w">毎月取り崩す額から「何年もつか」</option><option value="y">もたせたい年数から「毎月いくらまで」</option></select>
+<span id="vl">毎月取り崩す額（万円）</span><input id="v" value="10" inputmode="decimal">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small id="lab">お金がもつ期間</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>3. 年ごとの残高</h2>
+<div class="card"><div class="tw"><table id="t"></table></div></div>
+
+<h2>4. 早見表：何年もつか（この資産の場合）</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">横が運用の利回り、縦が毎月取り崩す額。「減らない」は増える分の範囲で取り崩していて残高が減らないこと、「100年以上」はゆっくり減るが100年たっても0にならないことを表します。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>どう計算している？</dt><dd>年利を「年1回の複利と同じ増え方」になる月の利率（(1＋年利)<sup>1/12</sup>−1）に直し、毎月 残高×(1＋月の利率)−取り崩す額 をくり返して、残高が0になる月を数えています。毎月の額は 資産×月の利率÷(1−(1＋月の利率)<sup>−月数</sup>) です。</dd>
+<dt>2,000万円を毎月10万円ずつ取り崩すと何年もつ？</dt><dd>増やさずに置いておくだけ（年0％）なら200か月＝16年8か月です。年3％で運用しながら取り崩すと23年まで延びます。このページで額と利回りを変えて確かめられます。</dd><dt>何年もたせたいときの毎月の額は？</dt><dd>「何年もたせたいか」を選ぶと、残高がちょうど0になる毎月の額を出します。2,000万円を30年もたせるなら、年0％で月約5.6万円、年3％で月約8.4万円です。</dd><dt>4％ルールとは？</dt><dd>はじめの資産の4％を1年に取り崩す額の目安にする、という考え方です。アメリカの過去の株と債券のデータから出た目安で、どの時代・どの国でも同じ結果になるとは限りません。下の「定率」の欄で、年4％で取り崩したときの毎月の額を出しています。</dd><dt>税金・手数料・物価の上がり方は入っている？</dt><dd>入っていません。運用益にかかる税金（約20％）、手数料、物価の上がり方は引く前の目安です。運用の利回りは毎年同じではなく、元本が減ることもあります。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="steps">このページは目安です。年金の受け取り額は「ねんきん定期便」や「ねんきんネット」で、運用商品のしくみは各金融機関の説明で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=torikuzushi&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=torikuzushi&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=torikuzushi&amp;utm_medium=site&amp;utm_campaign=nenkin">年金</a><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=torikuzushi&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金の税金・手取り</a><a href="https://mirai-type-lab.github.io/risoku/?utm_source=torikuzushi&amp;utm_medium=site&amp;utm_campaign=risoku">預金の利息</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=torikuzushi&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢計算</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=torikuzushi&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['a','r','m','v'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','torikuzushi_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function mi(R){return Math.pow(1+R/100,1/12)-1}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function man(x){return (Math.round(x/1000)/10).toLocaleString('ja-JP')+'万円'}
+function ym(n){var y=Math.floor(n/12),m=n%12;return (y?y+'年':'')+(m||!y?m+'か月':'')}
+/* months until depleted; -1 = never (within 100 years) */
+function last(A,i,W){var B=A,n=0,tot=0;while(B>0&&n<1200){B=B*(1+i);var w=Math.min(W,B);B-=w;tot+=w;n++;if(B<0.5)B=0}return {n:B>0?-1:n,last:0,tot:tot}}
+function pay(A,i,n){if(i===0)return A/n;return A*i/(1-Math.pow(1+i,-n))}
+function lbl(){$('vl').innerHTML=$('m').value==='w'?'毎月取り崩す額（万円）':'もたせたい年数（年）<small>1〜60年</small>'}
+function calc(){
+ lbl();
+ var A=num('a')*10000,R=num('r'),m=$('m').value,v=num('v');
+ if(!(A>0)||!(R>=0&&R<=20)||!(v>0)||(m==='y'&&!(v>=1&&v<=60))){$('out').textContent='数字を入れてください';$('res').innerHTML='';$('s').textContent='';$('t').innerHTML='';$('t2').innerHTML='';return}
+ var i=mi(R),W,n,res;
+ if(m==='w'){W=v*10000;res=last(A,i,W);n=res.n;$('lab').textContent='毎月'+man(W)+'ずつ取り崩すと';$('out').textContent=n<0?(W<=A*i?'減らない（増える分の範囲）':'100年以上もつ'):ym(n)+'もつ'}
+ else{n=Math.round(v*12);W=pay(A,i,n);$('lab').textContent=v+'年もたせるなら毎月';$('out').textContent=yen(W)+'まで'}
+ var keep=A*i,rule4=A*0.04/12,tot=n>0?(m==='w'?res.tot:W*n):0;
+ var cells=[['減らさずに使える額（月）',yen(keep)],['4％ルールの目安（月）',yen(rule4)],['取り崩す合計',n>0?man(tot):'-'],['そのうち運用で増えた分',n>0?man(Math.max(0,tot-A)):'-'],['年0％（増やさない）なら',m==='w'?ym(Math.ceil(A/W))+'もつ':yen(A/n)+'まで'],['月の利率',(Math.round(i*1e6)/1e4)+'％']];
+ $('res').innerHTML=cells.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent=m==='w'?('毎月：残高×(1＋'+(Math.round(i*1e6)/1e4)+'％)−'+yen(W)+' をくり返し、'+(n<0?(W<=keep?'取り崩す額が増える分（'+yen(keep)+'）以下なので残高は減りません。':'100年（1,200か月）たっても0になりません。'):n+'回目で0になりました（最後の月は残りの額だけ）。')):('毎月の額＝'+man(A)+'×'+(Math.round(i*1e6)/1e4)+'％÷(1−(1＋'+(Math.round(i*1e6)/1e4)+'％)^−'+n+')＝'+yen(W)+'。'+n+'か月で残高がちょうど0になります。');
+ var rows='<tr><th>年目</th><th>年はじめの残高</th><th>取り崩し</th><th>増えた分</th><th>年末の残高</th></tr>',B=A;
+ for(var y=1;y<=60&&B>0;y++){var b0=B,out=0,gain=0;for(var k=0;k<12&&B>0;k++){var g=B*i;B+=g;gain+=g;var w=Math.min(W,B);B-=w;out+=w;if(B<0.5)B=0}rows+='<tr><td>'+y+'</td><td>'+man(b0)+'</td><td>'+man(out)+'</td><td>'+man(gain)+'</td><td'+(B===0?' class="neg"':'')+'>'+man(B)+'</td></tr>'}
+ $('t').innerHTML=rows;
+ var rs=[0,1,2,3,4,5],h='<tr><th>毎月</th>'+rs.map(function(x){return '<th>'+x+'％</th>'}).join('')+'</tr>';
+ [5,8,10,12,15,20,25,30].forEach(function(w){h+='<tr><td>'+w+'万円</td>'+rs.map(function(x){var o=last(A,mi(x),w*10000);return '<td>'+(o.n<0?(w*10000<=A*mi(x)?'減らない':'100年以上'):(Math.round(o.n/12*10)/10)+'年')+'</td>'}).join('')+'</tr>'});
+ $('t2').innerHTML=h;ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var x=$(k).value;if(x!=='')u.set(k,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k))$(k).value=q.get(k)});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
