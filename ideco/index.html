@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iDeCoの節税計算｜掛金の上限（2026年12月から）と所得税・住民税がいくら減るか</title>
+<meta name="description" content="働き方（自営業・会社員・公務員・専業主婦など）から2026年12月分からのiDeCoの掛金の上限、毎月の掛金と課税所得から1年で減る所得税・住民税、60〜70歳まで続けた時の節税の合計と将来の額、早見表。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/ideco/">
+<meta property="og:title" content="iDeCoの節税計算｜上限はいくら？税金はいくら減る？">
+<meta property="og:description" content="2026年12月からの新しい上限と、掛金で減る所得税・住民税、将来の額。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/ideco/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "iDeCoの節税計算", "url": "https://mirai-type-lab.github.io/ideco/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "iDeCoの掛金の上限はいくら？（2026年12月分から）", "acceptedAnswer": {"@type": "Answer", "text": "自営業など（国民年金の第1号）と任意加入の人は月75,000円（国民年金基金・付加保険料と合わせて）、会社員・公務員（第2号）は月62,000円から企業型DCの会社の掛金や確定給付年金など（他制度掛金相当額）を引いた額、専業主婦（主夫）など（第3号）は月23,000円です。"}}, {"@type": "Question", "name": "2026年11月分までの上限は？", "acceptedAnswer": {"@type": "Answer", "text": "自営業など月68,000円、企業年金のない会社員月23,000円、企業年金のある会社員・公務員は月20,000円（企業年金とあわせて55,000円まで）、第3号月23,000円でした。12月分の掛金は2027年1月26日に引き落とされます。"}}, {"@type": "Question", "name": "節税額はどう出している？", "acceptedAnswer": {"@type": "Answer", "text": "掛金は全額が所得控除（小規模企業共済等掛金控除）になります。このページでは、課税される所得から1年の掛金を引く前と後で、所得税（復興特別所得税2.1％込み）と住民税（所得割10％）の差を出しています。住民税は所得税と控除の額が少しちがうため目安です。"}}, {"@type": "Question", "name": "何歳まで掛金を出せる？", "acceptedAnswer": {"@type": "Answer", "text": "2026年12月から、一定の条件（老齢基礎年金やiDeCoの老齢給付金を受け取っていない、など）を満たせば、働き方にかかわらず70歳になるまで出せるようになりました。受け取りは原則60歳からです。"}}, {"@type": "Question", "name": "受け取る時に税金はかかる？", "acceptedAnswer": {"@type": "Answer", "text": "一時金なら退職所得控除、年金なら公的年金等控除の対象です。控除をこえると税金がかかるため、このページの将来の額は税引前の目安です。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>iDeCoの節税計算</h1>
+<p class="sub">掛金の上限はいくら？所得税・住民税はいくら減る？（送信しません）</p>
+
+<h2>1. 働き方と上限（2026年12月分から）</h2>
+<div class="card"><div class="g">
+<span>働き方</span><select id="k">
+<option value="1">自営業・フリーランス・学生など（第1号）</option>
+<option value="2" selected>会社員・公務員（第2号）</option>
+<option value="3">専業主婦（主夫）など（第3号）</option>
+<option value="4">国民年金の任意加入の人</option>
+<option value="5">60〜70歳で国民年金に入っていない人</option>
+</select>
+<span id="dl">差し引く額：月（円）<small id="dn"></small></span><input id="d" value="0" inputmode="numeric">
+</div>
+<div class="steps" id="s0"></div></div>
+
+<h2>2. 掛金と税金</h2>
+<div class="card"><div class="g">
+<span>毎月の掛金（円）<small>5,000円以上、1,000円単位。空なら上限</small></span><input id="m" value="23000" inputmode="numeric">
+<span>課税される所得（万円）<small>源泉徴収票の「給与所得控除後の金額」−「所得控除の額の合計額」</small></span><input id="t" value="300" inputmode="decimal">
+<span>今の年齢</span><input id="a" value="35" inputmode="numeric">
+<span>何歳まで出す？<small>70歳になるまで</small></span><input id="e" value="60" inputmode="numeric">
+<span>運用の利回り（年％）<small>毎年同じとして計算</small></span><input id="r" value="3" inputmode="decimal">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>1年で減る税金（所得税＋住民税）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>3. 早見表：1年で減る税金（所得税＋住民税）</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">課税される所得と毎月の掛金から出した、1年の節税額（円）。掛金が上限をこえる場合も、表では計算だけ出しています。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>iDeCoの掛金の上限はいくら？（2026年12月分から）</dt><dd>自営業など（国民年金の第1号）と任意加入の人は月75,000円（国民年金基金・付加保険料と合わせて）、会社員・公務員（第2号）は月62,000円から企業型DCの会社の掛金や確定給付年金など（他制度掛金相当額）を引いた額、専業主婦（主夫）など（第3号）は月23,000円です。</dd><dt>2026年11月分までの上限は？</dt><dd>自営業など月68,000円、企業年金のない会社員月23,000円、企業年金のある会社員・公務員は月20,000円（企業年金とあわせて55,000円まで）、第3号月23,000円でした。12月分の掛金は2027年1月26日に引き落とされます。</dd><dt>節税額はどう出している？</dt><dd>掛金は全額が所得控除（小規模企業共済等掛金控除）になります。このページでは、課税される所得から1年の掛金を引く前と後で、所得税（復興特別所得税2.1％込み）と住民税（所得割10％）の差を出しています。住民税は所得税と控除の額が少しちがうため目安です。</dd><dt>何歳まで掛金を出せる？</dt><dd>2026年12月から、一定の条件（老齢基礎年金やiDeCoの老齢給付金を受け取っていない、など）を満たせば、働き方にかかわらず70歳になるまで出せるようになりました。受け取りは原則60歳からです。</dd><dt>受け取る時に税金はかかる？</dt><dd>一時金なら退職所得控除、年金なら公的年金等控除の対象です。控除をこえると税金がかかるため、このページの将来の額は税引前の目安です。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+<dt>どう計算している？</dt><dd>所得税は 課税所得×税率−控除額（5％〜45％の7段階）に2.1％を足し、住民税は課税所得×10％としています。将来の額は、年利を「年1回の複利と同じ増え方」になる月の利率に直して毎月の掛金を足していく目安で、口座の手数料（月171円〜など）や信託報酬は入っていません。</dd>
+</dl>
+<p class="steps">出どころ：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/nenkin/kyoshutsu/ideco.html" rel="noopener">厚生労働省「iDeCoの概要」</a>・<a href="https://www.mhlw.go.jp/web_magazine/column/20261020.html" rel="noopener">厚生労働省「2026年12月からiDeCoがパワーアップ！」</a>。くわしい条件は加入している金融機関・国民年金基金連合会で確かめてください。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/nisa/?utm_source=ideco&amp;utm_medium=site&amp;utm_campaign=nisa">新NISAの計算</a><a href="https://mirai-type-lab.github.io/torikuzushi/?utm_source=ideco&amp;utm_medium=site&amp;utm_campaign=torikuzushi">老後資金の取り崩し</a><a href="https://mirai-type-lab.github.io/fukuri/?utm_source=ideco&amp;utm_medium=site&amp;utm_campaign=fukuri">複利計算</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=ideco&amp;utm_medium=site&amp;utm_campaign=nenkin">年金</a><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=ideco&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金の税金・手取り</a><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=ideco&amp;utm_medium=site&amp;utm_campaign=shutokuzei">所得税</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=ideco&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/furusato/?utm_source=ideco&amp;utm_medium=site&amp;utm_campaign=furusato">ふるさと納税</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=ideco&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=ideco&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=ideco&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['k','d','m','t','a','e','r'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','ideco_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function man(x){return (Math.round(x/1000)/10).toLocaleString('ja-JP')+'万円'}
+var B=[[1949000,.05,0],[3299000,.10,97500],[6949000,.20,427500],[8999000,.23,636000],[17999000,.33,1536000],[39999000,.40,2796000],[Infinity,.45,4796000]];
+function itax(T){T=Math.floor(Math.max(0,T)/1000)*1000;for(var j=0;j<B.length;j++)if(T<=B[j][0])return Math.floor((T*B[j][1]-B[j][2])*1.021);}
+function rtax(T){return Math.max(0,T)*0.10}
+function save(T,X){var x=Math.min(X,Math.max(0,T));return {i:itax(T)-itax(T-x),r:rtax(T)-rtax(T-x)}}
+function rate(T){T=Math.max(0,T);for(var j=0;j<B.length;j++)if(T<=B[j][0])return B[j][1]}
+var CAPS={1:75000,2:62000,3:23000,4:75000,5:62000};
+var DN={1:'国民年金基金の掛金・付加保険料（付加は400円）',2:'企業型DCの会社の掛金＋確定給付年金など（他制度掛金相当額）。企業年金なしは0、公務員（国家・地方共済）は8,000、私学共済は7,000',3:'差し引く額はありません',4:'国民年金基金の掛金・付加保険料',5:'企業型DCの会社の掛金＋確定給付年金など'};
+function calc(){
+ var k=$('k').value,d=Math.max(0,num('d')||0);if(k==='3')d=0;$('d').disabled=(k==='3');$('dn').textContent=DN[k];
+ var cap=Math.floor(Math.max(0,CAPS[k]-d)/1000)*1000;
+ $('s0').textContent='上限：月'+yen(CAPS[k])+(d>0?'−'+yen(d)+'＝月'+yen(cap):'')+'（1,000円単位）。'+(cap<5000?'5,000円に届かないので、この条件ではiDeCoに掛金を出せません。':'')+(k==='2'?' 2026年11月分までは、企業年金なしの会社員23,000円・ありの会社員と公務員20,000円が上限でした。':'')+(k==='1'?' 2026年11月分までは68,000円でした。':'');
+ var mv=$('m').value.trim(),M=mv===''?cap:num('m'),T=num('t')*1e4,A=num('a'),E=num('e'),R=num('r');
+ if(!(M>=0)||!(T>=0)||!(A>=0)||!(E>=0)||!isFinite(R)){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='数字を入れてください';return}
+ E=Math.min(E,70);var X=M*12,sv=save(T,X),tot=sv.i+sv.r,n=Math.max(0,Math.round((E-A)*12)),y=n/12;
+ var i=Math.pow(1+R/100,1/12)-1,b=0;for(var j=0;j<n;j++)b=b*(1+i)+M;
+ var warn=[];if(M>cap)warn.push('掛金が上限（月'+yen(cap)+'）をこえています');if(M>0&&M<5000)warn.push('掛金は5,000円以上です');if(M%1000)warn.push('掛金は1,000円単位です');if(X>T&&T>0)warn.push('掛金が課税所得より多いので、こえた分は節税になりません');
+ $('out').textContent=yen(tot);
+ var c=[['うち所得税',yen(sv.i)],['うち住民税',yen(sv.r)],['1年の掛金',yen(X)],['実質の負担（掛金−節税）',yen(X-tot)],[y+'年分の節税の合計',man(tot*y)],[E+'歳での資産（税引前）',man(b)],['入れた元本',man(M*n)],['運用で増えた分',man(b-M*n)]];
+ $('res').innerHTML=c.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent='所得税率 '+Math.round(rate(T)*100)+'％（＋復興税2.1％）＋住民税10％。課税所得 '+man(T)+'−掛金 '+yen(X)+'で、所得税 '+yen(itax(T))+'→'+yen(itax(T-Math.min(X,T)))+'、住民税 '+yen(rtax(T))+'→'+yen(rtax(T-Math.min(X,T)))+'。毎年同じ所得・同じ節税が続くとしたときの目安です。'+(warn.length?' ※'+warn.join('。'):'');
+ var Ts=[150,250,350,500,700,1000],Ms=[5000,10000,23000,30000,50000,62000,75000],h='<tr><th>掛金/月</th>'+Ts.map(function(x){return '<th>'+x+'万</th>'}).join('')+'</tr>';
+ Ms.forEach(function(m){h+='<tr><td>'+m.toLocaleString('ja-JP')+'</td>'+Ts.map(function(x){var s=save(x*1e4,m*12);return '<td>'+Math.round(s.i+s.r).toLocaleString('ja-JP')+'</td>'}).join('')+'</tr>'});$('t2').innerHTML=h;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(q){var x=$(q).value;if(x!=='')u.set(q,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x))$(x).value=q.get(x)});}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
