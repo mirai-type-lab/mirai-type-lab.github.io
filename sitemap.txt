@@ -347,6 +347,7 @@ https://mirai-type-lab.github.io/shukushaku/
 https://mirai-type-lab.github.io/shussan/
 https://mirai-type-lab.github.io/shutokuzei/
 https://mirai-type-lab.github.io/shuzei/
+https://mirai-type-lab.github.io/kabuzei/
 https://mirai-type-lab.github.io/sokudo/
 https://mirai-type-lab.github.io/soneki/
 https://mirai-type-lab.github.io/soujihi/
