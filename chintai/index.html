@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>賃貸と購入はどっちが得？家賃とマイホームの総額を比べる計算</title>
+<meta name="description" content="家賃・更新料・家賃の上がり方と、物件価格・頭金・諸費用・住宅ローン金利・固定資産税・管理費と修繕積立金・売るときの価値から、賃貸と購入の総額を年ごとに比べる計算。逆転する年、5年ごとの表、途中式つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/chintai/">
+<meta property="og:title" content="賃貸と購入はどっちが得？総額を比べる計算">
+<meta property="og:description" content="家賃を払い続けた総額と、家を買ったときの実質の負担（売るときの価値・ローン残高を差し引き）を年ごとに比べる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/chintai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "賃貸と購入の総額比較の計算", "url": "https://mirai-type-lab.github.io/chintai/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>賃貸と購入はどっちが得？</h1>
+<p class="sub">家賃を払い続けた総額と、買ったときの実質の負担を年ごとに比べる（送信しません）</p>
+
+<h2>1. 賃貸</h2>
+<div class="card"><div class="g">
+<span>家賃（管理費・共益費こみ・円/月）</span><input id="r" value="120000" inputmode="numeric">
+<span>更新料（家賃の何か月分）</span><input id="uf" value="1" inputmode="decimal">
+<span>更新の間隔（年）</span><input id="uk" value="2" inputmode="numeric">
+<span>家賃の上がり方（年％）<small>変わらないなら0</small></span><input id="g" value="0" inputmode="decimal">
+<span>はじめの費用（万円）<small>敷金・礼金・仲介手数料など</small></span><input id="ri" value="0" inputmode="decimal">
+</div></div>
+
+<h2>2. 購入</h2>
+<div class="card"><div class="g">
+<span>物件価格（万円）</span><input id="p" value="4500" inputmode="decimal">
+<span>頭金（万円）</span><input id="h" value="500" inputmode="decimal">
+<span>諸費用（物件価格の％）<small>新築3〜7％・中古6〜10％ほどがめやす</small></span><input id="cr" value="7" inputmode="decimal">
+<span>ローン金利（年％）</span><input id="i" value="1" inputmode="decimal">
+<span>ローン期間（年）</span><input id="ly" value="35" inputmode="numeric">
+<span>固定資産税・都市計画税（万円/年）</span><input id="tx" value="12" inputmode="decimal">
+<span>管理費＋修繕積立金（円/月）<small>一戸建てなら0</small></span><input id="mg" value="25000" inputmode="numeric">
+<span>修繕・リフォームの積み立て（万円/年）<small>一戸建ての外壁・屋根などのめやす</small></span><input id="rp" value="0" inputmode="decimal">
+<span>比べる年数の終わりに売ったときの値段（物件価格の％）<small>途中の年は直線で下がるとして計算</small></span><input id="rv" value="50" inputmode="decimal">
+</div></div>
+
+<h2>3. 比べる年数</h2>
+<div class="card"><div class="g">
+<span>何年住む？（年）</span><input id="n" value="35" inputmode="numeric">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small id="lab">結果</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>4. 年ごとの比較（5年ごと）</h2>
+<div class="card"><div class="tw"><table id="t"></table></div></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>「買ったときの実質の負担」とは？</dt><dd>その年までに払ったお金（頭金・諸費用・ローンの返済・固定資産税・管理費と修繕積立金・修繕費）から、その時点で家を売った値段を足し、ローンの残りを引いた手元の価値（＝売値−ローン残高）を差し引いたものです。家が残る分を引いて、家賃と同じように「消えたお金」として比べます。</dd>
+<dt>計算のしかたは？</dt><dd>ローンは元利均等返済。毎月の返済＝借りる額×r÷(1−(1＋r)<sup>−回数</sup>)（r＝年利÷12）。家賃は年ごとに上がり方の％で増え、更新料は更新の間隔ごとに家賃×か月分（最後の年は数えません）。売る値段は「物件価格→終わりの年の％」まで直線で下がるとしています。</dd>
+<dt>入っていないものは？</dt><dd>住宅ローン控除などの税の戻り、売るときの仲介手数料や税金、頭金を運用していた場合の増え方、引っ越しの費用、火災保険・団体信用生命保険の上乗せ、金利の変化は入っていません。必要なら諸費用や修繕費に足して調べてください。</dd>
+<dt>どちらを選べばいい？</dt><dd>お金だけでは決まりません。住みかえやすさ、老後の住まい、家族の変化、地域、物件の値下がりのしかたで結果は大きく変わります。売る値段の％や家賃の上がり方を変えて、いくつかの場合を見くらべてください。</dd>
+</dl>
+<p class="steps">このページは目安です。実際の費用・税金は物件や金融機関、自治体で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kariire/?utm_source=chintai&amp;utm_medium=site&amp;utm_campaign=kariire">借入可能額</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=chintai&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/karikae/?utm_source=chintai&amp;utm_medium=site&amp;utm_campaign=karikae">借り換え</a><a href="https://mirai-type-lab.github.io/kuriage/?utm_source=chintai&amp;utm_medium=site&amp;utm_campaign=kuriage">繰り上げ返済</a><a href="https://mirai-type-lab.github.io/yachin/?utm_source=chintai&amp;utm_medium=site&amp;utm_campaign=yachin">家賃</a><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=chintai&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="https://mirai-type-lab.github.io/chukai/?utm_source=chintai&amp;utm_medium=site&amp;utm_campaign=chukai">仲介手数料</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','chintai_calc')}catch(e){}}}
+function $(i){return document.getElementById(i)}
+function z2h(s){return String(s).replace(/[０-９．，－]/g,function(c){return c==='－'?'-':String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function num(s){s=z2h(s).replace(/[\s,円％%万]/g,'');if(s==='')return NaN;return Number(s)}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function man(x){var s=x<0?'−':'';x=Math.abs(x);return s+(Math.round(x/1000)/10).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円'}
+var K=['r','uf','uk','g','ri','p','h','cr','i','ly','tx','mg','rp','rv','n'];
+function calc(){
+ var v={};K.forEach(function(k){v[k]=num($(k).value)});
+ ['uf','g','ri','h','cr','i','tx','mg','rp'].forEach(function(k){if(isNaN(v[k]))v[k]=0});
+ function bad(t){$('out').textContent='-';$('res').innerHTML='';$('t').innerHTML='';$('s').textContent=t;$('lab').textContent='結果'}
+ var N=Math.round(v.n),LY=Math.round(v.ly),UK=Math.round(v.uk);
+ if(!(v.r>=0)||!(v.p>0)||v.h<0||v.h>v.p||!(N>=1)||N>60||!(LY>=1)||LY>50||!(v.rv>=0)||v.rv>300||v.i<0||v.i>30||v.g<-20||v.g>20||v.uf<0||v.cr<0||v.tx<0||v.mg<0||v.rp<0||v.ri<0)return bad('家賃・物件価格（頭金はそれ以下）・ローン期間（1〜50年）・住む年数（1〜60年）・売る値段の％を入れてください。');
+ if(!(UK>=1))UK=0;
+ var P=v.p*10000,H=v.h*10000,C=P*v.cr/100,L=P-H,m=v.i/100/12,nn=LY*12;
+ var M=L<=0?0:(m===0?L/nn:L*m/(1-Math.pow(1+m,-nn)));
+ function bal(k){if(L<=0||k>=nn)return 0;if(m===0)return L-M*k;return L*Math.pow(1+m,k)-M*(Math.pow(1+m,k)-1)/m}
+ function rentTo(t){var s=v.ri*10000;for(var y=0;y<t;y++){var ry=v.r*Math.pow(1+v.g/100,y);s+=ry*12;if(UK&&(y+1)%UK===0&&y+1<t)s+=ry*v.uf}return s}
+ function buyPaid(t){var k=Math.min(t*12,nn);return H+C+M*k+(v.tx*10000+v.mg*12+v.rp*10000)*t}
+ function val(t){return P*(1-(1-v.rv/100)*t/N)}
+ function buyNet(t){return buyPaid(t)-(val(t)-bal(t*12))}
+ var RN=rentTo(N),BP=buyPaid(N),BN=buyNet(N),d=RN-BN,be=0;
+ for(var y=1;y<=N;y++){if(buyNet(y)<rentTo(y)){be=y;break}}
+ $('lab').textContent=N+'年住んだときの差';
+ $('out').textContent=Math.abs(d)<5000?'ほぼ同じ':(d>0?'購入が '+man(d)+' 少ない':'賃貸が '+man(-d)+' 少ない');
+ var cells=[['賃貸の総額',man(RN)],['購入で払った総額',man(BP)],['売った値段（'+N+'年後）',man(val(N))],['ローンの残り（'+N+'年後）',man(bal(N*12))],['購入の実質の負担',man(BN)],['購入が下回る年',be?be+'年目から':'比べる年数の中ではなし'],['ローンの毎月の返済',yen(M)],['購入の毎月の住居費（返済中）',yen(M+v.mg+(v.tx+v.rp)*10000/12)]];
+ $('res').innerHTML=cells.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent='賃貸：はじめ'+v.ri+'万円＋家賃'+yen(v.r)+'×12か月（年'+v.g+'％ずつ変化）×'+N+'年'+(UK?'＋更新料（'+UK+'年ごと・家賃'+v.uf+'か月分）':'')+'＝'+man(RN)+'。購入：借りる額'+man(L)+'、年'+v.i+'％・'+LY+'年で毎月'+yen(M)+'。払った総額＝頭金'+man(H)+'＋諸費用'+man(C)+'＋返済'+yen(M)+'×'+Math.min(N*12,nn)+'回＋（固定資産税'+v.tx+'万円＋管理費等'+yen(v.mg*12)+'＋修繕'+v.rp+'万円）×'+N+'年＝'+man(BP)+'。実質の負担＝'+man(BP)+'−（売値'+man(val(N))+'−ローン残り'+man(bal(N*12))+'）＝'+man(BN)+'。';
+ var rows='<tr><th>年</th><th>賃貸の総額</th><th>購入の実質</th><th>差（賃貸−購入）</th></tr>',ys=[];
+ for(var y=5;y<N;y+=5)ys.push(y);if(N<5||ys[ys.length-1]!==N)ys.push(N);
+ if(ys[0]!==1)ys.unshift(1);
+ ys.forEach(function(y){var a=rentTo(y),b=buyNet(y),dd=a-b;rows+='<tr><td>'+y+'年</td><td>'+man(a)+'</td><td>'+man(b)+'</td><td class="'+(dd>0?'best':'neg')+'">'+man(dd)+'</td></tr>'});
+ $('t').innerHTML=rows;ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var x=$(k).value;if(x!=='')u.set(k,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
