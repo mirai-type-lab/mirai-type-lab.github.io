@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>労災の休業補償の計算｜仕事や通勤でけがをして休んだ時、1日いくら・合計いくら？</title>
+<meta name="description" content="労災保険の休業（補償）等給付60％と休業特別支給金20％を、前3か月の賃金・休んだ日数から計算。給付基礎日額・最低保障額4,350円・待期3日の会社の補償・一部だけ働いた日・早見表。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/rousai/">
+<meta property="og:title" content="労災の休業補償の計算｜1日いくら・合計いくら？">
+<meta property="og:description" content="前3か月の賃金と休んだ日数から、労災の休業補償（60％＋20％）の目安。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/rousai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "労災の休業補償の計算", "url": "https://mirai-type-lab.github.io/rousai/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "労災の休業補償はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "休業4日目から、給付基礎日額の60％の休業（補償）等給付と、20％の休業特別支給金が出ます。合わせて1日あたり給付基礎日額の80％です。"}}, {"@type": "Question", "name": "給付基礎日額とは？", "acceptedAnswer": {"@type": "Answer", "text": "原則として労働基準法の平均賃金です。けがや病気の原因となった事故の日（または病気と診断された日）の前3か月に支払われた賃金の総額を、その期間の暦日数で割った額です。ボーナスなど3か月を超える期間ごとに払われる賃金は入れません。1円未満は切り上げます。"}}, {"@type": "Question", "name": "給付基礎日額が低い時は？", "acceptedAnswer": {"@type": "Answer", "text": "最低保障額があります。令和8年8月1日以降は4,350円（それより前は4,250円）で、これより低い時はこの額で計算します。毎年8月に見直されます。"}}, {"@type": "Question", "name": "最初の3日間は？", "acceptedAnswer": {"@type": "Answer", "text": "休み始めの3日間（待期期間）は労災保険からは出ません。仕事中のけが（業務災害）なら、この3日分は会社が平均賃金の60％以上を休業補償として払う決まりです（労働基準法76条）。通勤中のけが（通勤災害）には会社の補償の決まりはありません。"}}, {"@type": "Question", "name": "休んだ日に会社から給料が出たら？", "acceptedAnswer": {"@type": "Answer", "text": "丸一日休んだ日に、会社から給付基礎日額の60％以上が払われた日は、休業（補償）等給付は出ません。一部だけ働いた日は、給付基礎日額からその日の賃金を引いた額の60％（特別支給金は20％）になります。"}}, {"@type": "Question", "name": "1年6か月たったら？", "acceptedAnswer": {"@type": "Answer", "text": "休業が1年6か月を超えると、年齢ごとの最低・最高限度額が給付基礎日額に使われます。また、けがや病気が治らず障害の程度が重い時は、傷病（補償）等年金に切り替わることがあります。くわしくは労働基準監督署で確かめてください。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>労災の休業補償の計算</h1>
+<p class="sub">仕事や通勤でけが・病気をして休んだ時、1日いくら・合計いくら？（労災保険・送信しません）</p>
+
+<h2>1. 賃金と休んだ日数</h2>
+<div class="card"><div class="g">
+<span>事故の日の前3か月の賃金の総額（円）<small>締め日がある時は直前の締め日から3か月。残業代・通勤手当は入れ、ボーナスは入れない。税金・社会保険料を引く前の額</small></span><input id="t" inputmode="decimal" value="900000">
+<span>その3か月の暦日数（日）<small>土日・祝日も入れる。だいたい89〜92日</small></span><input id="c" inputmode="decimal" value="92">
+<span>どこでのけが・病気？</span><select id="k"><option value="0">仕事中（業務災害）</option><option value="1">通勤中（通勤災害）</option></select>
+<span>仕事を休んだ日数<small>休み始めの3日（待期）を含む。土日・祝日も入れる</small></span><input id="d" inputmode="decimal" value="30">
+<span>休んだ日の働き方</span><select id="p"><option value="0">丸一日休んだ</option><option value="1">一部だけ働いた（その日の賃金を下に）</option></select>
+<span>休んだ日に会社から出た額（1日あたり円）<small>一部だけ働いた時はその日の賃金。無ければ0</small></span><input id="w" inputmode="decimal" value="0">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>労災保険から出る合計（目安・4日目から）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>2. 早見表：給付基礎日額と休業補償</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">丸一日休み、会社から何も出ない時の目安。1日あたりは休業（補償）等給付60％＋休業特別支給金20％の合計。30日分は待期3日のあとの30日分です。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>労災の休業補償はいくら？</dt><dd>休業4日目から、給付基礎日額の60％の休業（補償）等給付と、20％の休業特別支給金が出ます。合わせて1日あたり給付基礎日額の80％です。</dd><dt>給付基礎日額とは？</dt><dd>原則として労働基準法の平均賃金です。けがや病気の原因となった事故の日（または病気と診断された日）の前3か月に支払われた賃金の総額を、その期間の暦日数で割った額です。ボーナスなど3か月を超える期間ごとに払われる賃金は入れません。1円未満は切り上げます。</dd><dt>給付基礎日額が低い時は？</dt><dd>最低保障額があります。令和8年8月1日以降は4,350円（それより前は4,250円）で、これより低い時はこの額で計算します。毎年8月に見直されます。</dd><dt>最初の3日間は？</dt><dd>休み始めの3日間（待期期間）は労災保険からは出ません。仕事中のけが（業務災害）なら、この3日分は会社が平均賃金の60％以上を休業補償として払う決まりです（労働基準法76条）。通勤中のけが（通勤災害）には会社の補償の決まりはありません。</dd><dt>休んだ日に会社から給料が出たら？</dt><dd>丸一日休んだ日に、会社から給付基礎日額の60％以上が払われた日は、休業（補償）等給付は出ません。一部だけ働いた日は、給付基礎日額からその日の賃金を引いた額の60％（特別支給金は20％）になります。</dd><dt>1年6か月たったら？</dt><dd>休業が1年6か月を超えると、年齢ごとの最低・最高限度額が給付基礎日額に使われます。また、けがや病気が治らず障害の程度が重い時は、傷病（補償）等年金に切り替わることがあります。くわしくは労働基準監督署で確かめてください。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="steps">このページは労働者災害補償保険法・労働基準法と厚生労働省の告示（令和8年8月1日以降の給付基礎日額の最低保障額4,350円）をもとにした目安です。実際の額は労働基準監督署の決定によります。休業（補償）等給付の請求は、勤め先の会社または労働基準監督署に相談してください。</p>
+
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/heikinchingin/?utm_source=rousai&amp;utm_medium=site&amp;utm_campaign=heikinchingin">平均賃金・休業手当</a><a href="https://mirai-type-lab.github.io/shobyo/?utm_source=rousai&amp;utm_medium=site&amp;utm_campaign=shobyo">傷病手当金</a><a href="https://mirai-type-lab.github.io/kaigokyu/?utm_source=rousai&amp;utm_medium=site&amp;utm_campaign=kaigokyu">介護休業給付金</a><a href="https://mirai-type-lab.github.io/shitsugyo/?utm_source=rousai&amp;utm_medium=site&amp;utm_campaign=shitsugyo">失業保険</a><a href="https://mirai-type-lab.github.io/kougaku/?utm_source=rousai&amp;utm_medium=site&amp;utm_campaign=kougaku">高額療養費</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=rousai&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a><a href="https://mirai-type-lab.github.io/zangyo/?utm_source=rousai&amp;utm_medium=site&amp;utm_campaign=zangyo">残業代</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=rousai&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['t','c','k','d','p','w'],MIN=4350;
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','rousai_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function calc(){
+ var T=num('t'),C=num('c'),D=num('d'),W=num('w'),gy=$('k').value==='0',part=$('p').value==='1';if(!isFinite(W))W=0;
+ if(!(T>0)||!(C>0)||C>400||!(D>=0)||D>3000||W<0){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='数字を入れてください';return}
+ D=Math.floor(D);
+ var avg=Math.floor(T/C*100)/100,base=Math.ceil(avg),used=Math.max(base,MIN),pd=Math.max(0,D-3),q,a,b,note='';
+ if(part){q=Math.max(0,used-W);a=Math.floor(q*0.6);b=Math.floor(q*0.2);note='一部だけ働いた日は（'+yen(used)+'−'+yen(W)+'）＝'+yen(q)+'をもとに計算。'}
+ else if(W>=used*0.6){a=0;b=0;note='丸一日休んだ日に会社から給付基礎日額の60％（'+yen(used*0.6)+'）以上が出ているので、休業（補償）等給付は出ません。'}
+ else{a=Math.floor(used*0.6);b=Math.floor(used*0.2);if(W>0)note='会社から出た'+yen(W)+'は60％未満なので、給付はそのまま出ます。'}
+ var per=a+b,tot=per*pd,em=gy?Math.ceil(avg*0.6)*Math.min(D,3):0;
+ $('out').textContent=yen(tot);
+ var r=[['給付基礎日額',yen(used)+(base<MIN?'（最低保障額）':'')],['1日あたり（60％＋20％）',yen(per)],['休業（補償）等給付 60％',yen(a)+'/日'],['休業特別支給金 20％',yen(b)+'/日'],['支給される日数',pd+'日'],[gy?'待期3日の会社の補償（60％以上）':'待期3日',gy?yen(em)+'以上':'補償の決まりなし'],['30日分の目安',yen(per*30)],['合計（労災＋会社の待期分）',yen(tot+em)]];
+ $('res').innerHTML=r.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent='平均賃金＝'+T.toLocaleString('ja-JP')+'円÷'+C+'日＝'+avg.toLocaleString('ja-JP',{minimumFractionDigits:2})+'円（銭未満切り捨て）→給付基礎日額'+yen(base)+'（1円未満切り上げ）'+(base<MIN?'。最低保障額'+yen(MIN)+'より低いので'+yen(MIN)+'で計算':'')+'。'+note+'1日＝'+yen(a)+'＋'+yen(b)+'＝'+yen(per)+'。支給日数＝休んだ'+D+'日−待期3日＝'+pd+'日。合計＝'+yen(per)+'×'+pd+'日＝'+yen(tot)+'。'+(D<4?'4日以上休まないと労災保険からは出ません。':'')+(gy?'待期3日は会社が平均賃金の60％以上を払う決まり（労働基準法76条）。':'通勤災害の待期3日は会社の補償の決まりがありません（有給休暇を使う人もいます）。')+(D>548?'1年6か月を超える分は年齢ごとの限度額で額が変わることがあります。':'');
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(x){var v=$(x).value;if(v!=='')u.set(x,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+var B=[4350,5000,6000,7000,8000,9000,10000,12000,15000,20000],h='<tr><th>給付基礎日額</th><th>1日あたり</th><th>30日分</th><th>90日分</th></tr>';
+B.forEach(function(x){var p=Math.floor(x*0.6)+Math.floor(x*0.2);h+='<tr><td>'+yen(x)+'</td><td>'+yen(p)+'</td><td>'+yen(p*30)+'</td><td>'+yen(p*90)+'</td></tr>'});$('t2').innerHTML=h;
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x))$(x).value=q.get(x)});}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
