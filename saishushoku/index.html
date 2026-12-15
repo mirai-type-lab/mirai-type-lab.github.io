@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>再就職手当の計算｜早く就職したらいくらもらえる？</title>
+<meta name="description" content="失業保険をもらっている途中で就職した時の再就職手当を、所定給付日数・支給残日数（または就職日までにもらった日数）・基本手当日額・年齢から計算。70％か60％か・上限・あと何日早ければ70％・就業促進定着手当の目安・早見表。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/saishushoku/">
+<meta property="og:title" content="再就職手当の計算｜早く就職したらいくら？">
+<meta property="og:description" content="支給残日数と基本手当日額から、再就職手当の目安。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/saishushoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "再就職手当の計算", "url": "https://mirai-type-lab.github.io/saishushoku/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "再就職手当はいくらもらえる？", "acceptedAnswer": {"@type": "Answer", "text": "基本手当日額×支給残日数×給付率です。支給残日数が所定給付日数の3分の2以上なら70％、3分の1以上なら60％。基本手当日額には再就職手当用の上限があり、60歳未満は6,745円、60歳以上65歳未満は5,454円です（ハローワークインターネットサービスの記載。毎年8月1日以降に変わることがあります）。"}}, {"@type": "Question", "name": "支給残日数とは？", "acceptedAnswer": {"@type": "Answer", "text": "所定給付日数（失業保険をもらえる日数）のうち、就職日の前日までにまだもらっていない日数です。雇用保険受給資格者証や、ハローワークで確かめられます。"}}, {"@type": "Question", "name": "残りが3分の1より少ないと？", "acceptedAnswer": {"@type": "Answer", "text": "再就職手当は出ません。所定給付日数90日なら30日以上、120日なら40日以上残っている必要があります。"}}, {"@type": "Question", "name": "早く就職するほど得？", "acceptedAnswer": {"@type": "Answer", "text": "残りが3分の2以上の時は70％、3分の1以上は60％なので、3分の2の線をこえるかどうかで額が大きく変わります。このページの「あと何日早ければ70％」を見てください。"}}, {"@type": "Question", "name": "就業促進定着手当とは？", "acceptedAnswer": {"@type": "Answer", "text": "再就職手当をもらい、同じ会社に6か月以上つとめて、6か月の賃金が離職前より下がった時に出る手当です。（離職前の賃金日額−再就職後6か月の賃金の1日分）×6か月の賃金の支払基礎日数で、上限は基本手当日額×支給残日数×20％です。"}}, {"@type": "Question", "name": "ほかの条件は？", "acceptedAnswer": {"@type": "Answer", "text": "待期7日が終わってからの就職であること、1年をこえて勤めることが確実なこと、離職した会社（関係の会社も）への再就職でないこと、給付制限がある時は最初の1か月はハローワーク等の紹介による就職であること、などがあります。くわしくはハローワークで確かめてください。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>再就職手当の計算</h1>
+<p class="sub">失業保険の途中で就職したら、いくらもらえる？（送信しません）</p>
+
+<h2>1. 失業保険と就職の日</h2>
+<div class="card"><div class="g">
+<span>所定給付日数<small>失業保険をもらえる日数（受給資格者証に書いてあります）</small></span><select id="n"><option>90</option><option>120</option><option>150</option><option>180</option><option>210</option><option>240</option><option>270</option><option>300</option><option>330</option><option>360</option></select>
+<span>支給残日数<small>就職日の前日までに、まだもらっていない日数</small></span><input id="r" inputmode="numeric" value="70">
+<span>基本手当日額（円）<small>失業保険の1日あたりの額</small></span><input id="d" inputmode="decimal" value="5800">
+<span>離職した時の年齢</span><select id="a"><option value="0">60歳未満</option><option value="1">60歳以上65歳未満</option></select>
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>再就職手当（目安）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>2. 就業促進定着手当の目安（6か月つとめた後）</h2>
+<div class="card"><div class="g">
+<span>離職前の賃金日額（円）<small>受給資格者証の「賃金日額」</small></span><input id="w0" inputmode="decimal" value="">
+<span>再就職後6か月の賃金の合計（円）<small>税金などを引く前の額</small></span><input id="w6" inputmode="decimal" value="">
+<span>6か月の賃金の支払基礎日数<small>月給ならふつう180日前後</small></span><input id="bd" inputmode="numeric" value="180">
+</div>
+<div class="res" id="res2"></div>
+<div class="steps" id="s2"></div>
+</div>
+
+<h2>3. 早見表：支給残日数と再就職手当</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">所定給付日数・基本手当日額・年齢は上で入れた値（上限で頭打ち）。3分の1より少ない時は出ません。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>再就職手当はいくらもらえる？</dt><dd>基本手当日額×支給残日数×給付率です。支給残日数が所定給付日数の3分の2以上なら70％、3分の1以上なら60％。基本手当日額には再就職手当用の上限があり、60歳未満は6,745円、60歳以上65歳未満は5,454円です（ハローワークインターネットサービスの記載。毎年8月1日以降に変わることがあります）。</dd><dt>支給残日数とは？</dt><dd>所定給付日数（失業保険をもらえる日数）のうち、就職日の前日までにまだもらっていない日数です。雇用保険受給資格者証や、ハローワークで確かめられます。</dd><dt>残りが3分の1より少ないと？</dt><dd>再就職手当は出ません。所定給付日数90日なら30日以上、120日なら40日以上残っている必要があります。</dd><dt>早く就職するほど得？</dt><dd>残りが3分の2以上の時は70％、3分の1以上は60％なので、3分の2の線をこえるかどうかで額が大きく変わります。このページの「あと何日早ければ70％」を見てください。</dd><dt>就業促進定着手当とは？</dt><dd>再就職手当をもらい、同じ会社に6か月以上つとめて、6か月の賃金が離職前より下がった時に出る手当です。（離職前の賃金日額−再就職後6か月の賃金の1日分）×6か月の賃金の支払基礎日数で、上限は基本手当日額×支給残日数×20％です。</dd><dt>ほかの条件は？</dt><dd>待期7日が終わってからの就職であること、1年をこえて勤めることが確実なこと、離職した会社（関係の会社も）への再就職でないこと、給付制限がある時は最初の1か月はハローワーク等の紹介による就職であること、などがあります。くわしくはハローワークで確かめてください。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="steps">このページは目安です（1円未満は切り捨てて表示）。上限額は<a href="https://www.hellowork.mhlw.go.jp/insurance/insurance_stepup.html" rel="noopener">ハローワークインターネットサービス「就職促進給付」</a>の記載（令和8年8月1日から）で、毎年8月1日以降に変わることがあります。もらえるかどうか・正しい額は、ハローワークで確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/shitsugyo/?utm_source=saishushoku&amp;utm_medium=site&amp;utm_campaign=shitsugyo">失業保険</a><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=saishushoku&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金の税金</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=saishushoku&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a><a href="https://mirai-type-lab.github.io/shobyo/?utm_source=saishushoku&amp;utm_medium=site&amp;utm_campaign=shobyo">傷病手当金</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=saishushoku&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=saishushoku&amp;utm_medium=site&amp;utm_campaign=nenkin">年金</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['n','r','d','a','w0','w6','bd'];
+var CAP=[6745,5454];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','saishushoku_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function yen(x){return Math.floor(x).toLocaleString('ja-JP')+'円'}
+function rate(N,R){return R*3>=N*2?0.7:R*3>=N?0.6:0}
+function calc(){
+ var N=+$('n').value,R=num('r'),D=num('d'),A=+$('a').value,cap=CAP[A];
+ if(!(R>=0)||!(D>0)||R>N||R%1){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='支給残日数（0〜所定給付日数の整数）と基本手当日額を入れてください';$('res2').innerHTML='';$('s2').textContent='';tbl(N,NaN,cap);return}
+ var Du=Math.min(D,cap),p=rate(N,R),amt=Math.floor(R*p*Du),t70=Math.ceil(N*2/3),t60=Math.ceil(N/3);
+ $('out').textContent=p?yen(amt):'出ません';
+ var c=[['給付率',p?Math.round(p*100)+'％':'0％（残りが3分の1未満）'],['計算に使う日額',yen(Du)+(D>cap?'（上限）':'')],['70％になる残日数',t70+'日以上'],['60％になる残日数',t60+'日以上'],['あと何日早ければ70％',p===0.7?'もう70％':(t70-R)+'日'],['70％なら',yen(t70>R?t70*0.7*Du:amt)+(p===0.7?'':'（残'+t70+'日の時）')],['残りを全部もらうと',yen(R*D)],['定着手当の上限',yen(Du*R*0.2)]];
+ $('res').innerHTML=c.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent=p?('支給残日数'+R+'日は所定給付日数'+N+'日の'+(p===0.7?'3分の2（'+t70+'日）以上なので70％':'3分の1（'+t60+'日）以上・3分の2（'+t70+'日）未満なので60％')+'。'+(D>cap?'基本手当日額'+yen(D)+'は上限'+yen(cap)+'をこえるので上限で計算。':'')+R+'日×'+Math.round(p*100)+'％×'+yen(Du)+'＝'+yen(amt)+'。'):('支給残日数'+R+'日は所定給付日数'+N+'日の3分の1（'+t60+'日）より少ないので、再就職手当は出ません。');
+ var W0=num('w0'),W6=num('w6'),BD=num('bd');
+ if(p&&W0>0&&W6>0&&BD>0){var d6=W6/180,f=Math.max(0,(W0-d6)*BD),cp=Du*R*0.2,g=Math.floor(Math.min(f,cp));
+  $('res2').innerHTML=[['就業促進定着手当（目安）',yen(g)],['再就職後の賃金の1日分',yen(d6)],['下がった分×日数',yen(f)],['上限（日額×残日数×20％）',yen(cp)]].map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+  $('s2').textContent='再就職後の1日分＝'+yen(W6)+'÷180＝'+yen(d6)+'。（'+yen(W0)+'−'+yen(d6)+'）×'+BD+'日＝'+yen(f)+'、上限'+yen(cp)+'と比べて少ない方。'+(f<=0?'賃金が下がっていないので出ません。':'');
+ }else{$('res2').innerHTML='';$('s2').textContent=p?'離職前の賃金日額と再就職後6か月の賃金を入れると計算します（月給の時の1日分＝6か月の賃金÷180で概算）。':'再就職手当が出る時だけ対象です。'}
+ tbl(N,D,cap);ev();
+ try{var u=new URLSearchParams();K.forEach(function(q){var x=$(q).value;if(x!=='')u.set(q,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+function tbl(N,D,cap){
+ var Du=Math.min(D>0?D:cap,cap),h='<tr><th>支給残日数</th><th>給付率</th><th>再就職手当</th></tr>',st=N>=180?30:N>=120?20:10;
+ for(var R=N;R>=0;R-=st){var p=rate(N,R);h+='<tr><td>'+R+'日</td><td>'+(p?Math.round(p*100)+'％':'-')+'</td><td'+(p?'':' class="neg"')+'>'+(p?yen(R*p*Du):'出ません')+'</td></tr>'}
+ $('t2').innerHTML=h;
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x))$(x).value=q.get(x)});}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
