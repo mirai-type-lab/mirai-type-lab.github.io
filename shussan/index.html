@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出産手当金の計算｜産休中、1日いくら・合計いくらもらえる？</title>
+<meta name="description" content="産休中にもらえる出産手当金（協会けんぽ）を、標準報酬月額の平均・出産予定日・出産日・多胎かどうか・休んだ日の給与から計算。1日あたり・支給日数（産前42日＋産後56日・遅れた日数）・合計・期間の日付・早見表。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shussan/">
+<meta property="og:title" content="出産手当金の計算｜産休中いくらもらえる？">
+<meta property="og:description" content="標準報酬月額の平均と出産日から、出産手当金の目安と期間。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shussan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "出産手当金の計算", "url": "https://mirai-type-lab.github.io/shussan/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "出産手当金の1日あたりの額は？", "acceptedAnswer": {"@type": "Answer", "text": "支給開始日の前12か月の標準報酬月額の平均÷30日（10円未満四捨五入）×2/3（1円未満四捨五入）です（協会けんぽ）。たとえば平均17万円なら、17万円÷30≒5,670円、その2/3で1日3,780円です。"}}, {"@type": "Question", "name": "いつからいつまでもらえる？", "acceptedAnswer": {"@type": "Answer", "text": "出産の日（出産が予定日より後になった時は出産予定日）以前42日（多胎妊娠は98日）から、出産の翌日以後56日目までの間で、会社を休んだ日です。出産日は出産前の期間に入ります。"}}, {"@type": "Question", "name": "出産が予定日より遅れたら？", "acceptedAnswer": {"@type": "Answer", "text": "遅れた日数の分も出産手当金が支給されます。たとえば5日遅れたら、42日＋5日＋56日＝103日分です。"}}, {"@type": "Question", "name": "出産が予定日より早まったら？", "acceptedAnswer": {"@type": "Answer", "text": "出産前の期間は実際の出産日以前42日で数えるため、早まった日数の分、出産前の日数が少なくなります（出産前に休み始めた日がそれより前でも、その分は対象外）。"}}, {"@type": "Question", "name": "入って12か月にならない時は？", "acceptedAnswer": {"@type": "Answer", "text": "次のどちらか低い方で計算します。ア：支給開始日の月以前の続いた各月の標準報酬月額の平均。イ：協会けんぽ全体の標準報酬月額の平均（支給開始日が令和7年4月1日以降は32万円、それより前は30万円）。"}}, {"@type": "Question", "name": "休んだ日に給料が出た時は？", "acceptedAnswer": {"@type": "Answer", "text": "休んだ期間に給与が出ても、その日額が出産手当金の日額より少ない時は、差額が支給されます。"}}, {"@type": "Question", "name": "出産育児一時金とは別？", "acceptedAnswer": {"@type": "Answer", "text": "別の給付です。出産手当金は休んだ間の生活の保障、出産育児一時金は出産の費用のための一時金です。金額は加入している保険の窓口で確かめてください。"}}, {"@type": "Question", "name": "健康保険組合・共済・国民健康保険は？", "acceptedAnswer": {"@type": "Answer", "text": "このページは協会けんぽ（全国健康保険協会）のしくみで計算しています。健康保険組合や共済では上乗せがある所もあります。国民健康保険には、ふつう出産手当金はありません。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>出産手当金の計算</h1>
+<p class="sub">産休中、1日いくら・合計いくら・いつからいつまで？（協会けんぽ・送信しません）</p>
+
+<h2>1. 給与と出産の日</h2>
+<div class="card"><div class="g">
+<span>標準報酬月額の平均（万円）<small>支給開始日の前12か月の平均。分からなければ毎月の給与の総額（手取りでなく、通勤手当なども入れた額）でだいたい</small></span><input id="m" inputmode="decimal" value="25">
+<span>入って12か月にならない<small>協会けんぽ全体の平均と比べて低い方</small></span><select id="k"><option value="0">12か月以上</option><option value="1">12か月未満（支給開始が令和7年4月以降）</option><option value="2">12か月未満（支給開始が令和7年3月以前）</option></select>
+<span>出産予定日</span><input id="y" type="date">
+<span>出産日<small>まだなら空のまま（予定日どおりで計算）</small></span><input id="b" type="date">
+<span>多胎（ふたご以上）</span><select id="t"><option value="0">ひとり</option><option value="1">多胎</option></select>
+<span>休んだ日に会社から出た給与（1日あたり円）<small>無ければ0</small></span><input id="w" inputmode="decimal" value="0">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>出産手当金の合計（目安）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>2. 早見表：標準報酬月額の平均と出産手当金</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">予定日どおりに出産し、期間中ずっと給与なしで休んだ時の目安（ひとり98日・多胎154日）。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>出産手当金の1日あたりの額は？</dt><dd>支給開始日の前12か月の標準報酬月額の平均÷30日（10円未満四捨五入）×2/3（1円未満四捨五入）です（協会けんぽ）。たとえば平均17万円なら、17万円÷30≒5,670円、その2/3で1日3,780円です。</dd><dt>いつからいつまでもらえる？</dt><dd>出産の日（出産が予定日より後になった時は出産予定日）以前42日（多胎妊娠は98日）から、出産の翌日以後56日目までの間で、会社を休んだ日です。出産日は出産前の期間に入ります。</dd><dt>出産が予定日より遅れたら？</dt><dd>遅れた日数の分も出産手当金が支給されます。たとえば5日遅れたら、42日＋5日＋56日＝103日分です。</dd><dt>出産が予定日より早まったら？</dt><dd>出産前の期間は実際の出産日以前42日で数えるため、早まった日数の分、出産前の日数が少なくなります（出産前に休み始めた日がそれより前でも、その分は対象外）。</dd><dt>入って12か月にならない時は？</dt><dd>次のどちらか低い方で計算します。ア：支給開始日の月以前の続いた各月の標準報酬月額の平均。イ：協会けんぽ全体の標準報酬月額の平均（支給開始日が令和7年4月1日以降は32万円、それより前は30万円）。</dd><dt>休んだ日に給料が出た時は？</dt><dd>休んだ期間に給与が出ても、その日額が出産手当金の日額より少ない時は、差額が支給されます。</dd><dt>出産育児一時金とは別？</dt><dd>別の給付です。出産手当金は休んだ間の生活の保障、出産育児一時金は出産の費用のための一時金です。金額は加入している保険の窓口で確かめてください。</dd><dt>健康保険組合・共済・国民健康保険は？</dt><dd>このページは協会けんぽ（全国健康保険協会）のしくみで計算しています。健康保険組合や共済では上乗せがある所もあります。国民健康保険には、ふつう出産手当金はありません。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="steps">このページは目安です。期間中のすべての日を会社を休んだとして数えています。もらえるかどうか・正しい額は、<a href="https://www.kyoukaikenpo.or.jp/benefit/childbirth/001/index.html" rel="noopener">協会けんぽ「出産手当金」</a>や会社・加入している保険の窓口で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/ikukyu/?utm_source=shussan&amp;utm_medium=site&amp;utm_campaign=ikukyu">育休の給付金</a><a href="https://mirai-type-lab.github.io/shobyo/?utm_source=shussan&amp;utm_medium=site&amp;utm_campaign=shobyo">傷病手当金</a><a href="https://mirai-type-lab.github.io/jidouteate/?utm_source=shussan&amp;utm_medium=site&amp;utm_campaign=jidouteate">児童手当</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=shussan&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=shussan&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除</a><a href="https://mirai-type-lab.github.io/yoteibi/?utm_source=shussan&amp;utm_medium=site&amp;utm_campaign=yoteibi">出産予定日</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=shussan&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['m','k','y','b','t','w'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shussan_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function day(M){var b=Math.round(M*10000/30/10)*10;return {b:b,a:Math.round(b*2/3)}}
+function pd(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?Date.UTC(+m[1],m[2]-1,+m[3]):null}
+var DAY=86400000;function fd(t){var d=new Date(t);return d.getUTCFullYear()+'年'+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日'}
+if(!$('y').value){var n=new Date();n.setDate(n.getDate()+90);$('y').value=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}
+function calc(){
+ var M=num('m'),k=$('k').value,W=num('w'),Y=pd($('y').value),B=pd($('b').value),T=$('t').value==='1';if(!isFinite(W))W=0;
+ if(!(M>0)||Y===null||W<0){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='数字と出産予定日を入れてください';return}
+ if(B===null)B=Y;var pre=T?98:42,late=Math.round((B-Y)/DAY);if(Math.abs(late)>120){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='予定日と出産日が離れすぎています';return}
+ var base=late>0?Y:B,st=base-(pre-1)*DAY,en=B+56*DAY,preD=Math.round((B-st)/DAY)+1,tot=preD+56;
+ var cap=k==='1'?32:k==='2'?30:null,Mu=cap!==null?Math.min(M,cap):M,r=day(Mu),per=Math.max(0,r.a-W),sum=per*tot;
+ $('out').textContent=yen(sum);
+ var c=[['1日あたり（給与なし）',yen(r.a)],['1日あたり（給与との差額）',yen(per)],['支給日数',tot+'日'],['出産前／出産後',preD+'日／56日'],['期間のはじめ',fd(st)],['期間のおわり',fd(en)],['1か月（30日）あたり',yen(per*30)],['計算に使う平均',Mu+'万円'+(cap!==null&&M>cap?'（全体の平均'+cap+'万円の方が低い）':'')]];
+ $('res').innerHTML=c.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent='1日あたり＝'+Mu+'万円÷30＝'+r.b.toLocaleString('ja-JP')+'円（10円単位）×2/3＝'+yen(r.a)+'。'+(W>0?(W>=r.a?'休んだ日の給与'+yen(W)+'が出産手当金以上なので支給されません。':'給与'+yen(W)+'を引いた差額'+yen(per)+'。'):'')+'出産前＝'+(late>0?'予定日以前'+pre+'日＋遅れた'+late+'日':late<0?'出産日以前'+pre+'日（予定日より'+(-late)+'日早い）':'出産日以前'+pre+'日')+'＝'+preD+'日（出産日を含む）、出産後＝翌日から56日。合計＝'+yen(per)+'×'+tot+'日＝'+yen(sum)+'。';
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(q){var x=$(q).value;if(x!=='')u.set(q,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+var Ms=[15,18,20,22,24,26,28,30,32,36,41,47,53,62],h2='<tr><th>平均月額</th><th>1日あたり</th><th>ひとり98日</th><th>多胎154日</th></tr>';
+Ms.forEach(function(x){var a=day(x).a;h2+='<tr><td>'+x+'万円</td><td>'+yen(a)+'</td><td>'+yen(a*98)+'</td><td>'+yen(a*154)+'</td></tr>'});$('t2').innerHTML=h2;
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x))$(x).value=q.get(x)});}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
