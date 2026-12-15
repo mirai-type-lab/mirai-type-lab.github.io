@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>車の維持費の計算｜税金・重量税・自賠責・保険・ガソリン・駐車場を1年と月額で</title>
+<meta name="description" content="車の維持費を計算。自動車税（13年超の重課）・軽自動車税、重量税（0.5トンごと・エコカー・13年/18年）、自賠責（2026年11月〜）、任意保険、ガソリン代、駐車場、車検の整備費から、1年・ひと月・1kmあたりを出します。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/ijihi/">
+<meta property="og:title" content="車の維持費の計算｜1年・月額・1kmあたり">
+<meta property="og:description" content="税金・重量税・自賠責・保険・ガソリン・駐車場から、車の維持費を年額と月額で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/ijihi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "車の維持費の計算", "url": "https://mirai-type-lab.github.io/ijihi/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "車の維持費には何が入る？", "acceptedAnswer": {"@type": "Answer", "text": "自動車税（軽は軽自動車税）、自動車重量税、自賠責保険、任意保険、ガソリン代、駐車場代、車検の整備・手数料、オイルやタイヤなどの消耗品です。このページは入れた額から1年・ひと月・1kmあたりを出します。"}}, {"@type": "Question", "name": "自動車重量税はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "自家用の乗用車は車両重量0.5トンごとに1年4,100円（13年超は5,700円、18年超は6,300円）、エコカーは2,500円です。軽自動車は重さによらず1年3,300円（13年経過4,100円、18年経過4,400円）です。財務省の資料は令和8年5月1日〜令和9年4月30日の制度として示しています。"}}, {"@type": "Question", "name": "自賠責保険料は？", "acceptedAnswer": {"@type": "Answer", "text": "2026年11月1日以後に始まる契約は、離島・沖縄以外の自家用乗用車で24か月18,560円、軽自動車で18,660円です（それ以前は17,650円・17,540円）。地域や月数で変わるので、車検の見積もりで確かめてください。"}}, {"@type": "Question", "name": "13年をこえると高くなる？", "acceptedAnswer": {"@type": "Answer", "text": "ガソリン車の自動車税は登録から13年をこえた次の年度からおよそ15％、軽自動車税は12,900円に上がります。重量税も13年・18年で上がります。ハイブリッド車・電気自動車などは重課されません。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>車の維持費の計算</h1>
+<p class="sub">税金・保険・ガソリン・駐車場で、1年いくら？（送信しません）</p>
+<h2>1. 車</h2>
+<div class="card"><div class="g">
+<span>車の種類</span><select id="t"><option value="f">普通車（登録車）</option><option value="k">軽自動車</option></select>
+<span>排気量<small>普通車のみ</small></span><select id="cc"><option value="0">1リットル以下</option><option value="1" selected>1〜1.5リットル</option><option value="2">1.5〜2リットル</option><option value="3">2〜2.5リットル</option><option value="4">2.5〜3リットル</option><option value="5">3〜3.5リットル</option><option value="6">3.5〜4リットル</option><option value="7">4〜4.5リットル</option><option value="8">4.5〜6リットル</option><option value="9">6リットル超</option></select>
+<span>はじめの登録<small>自動車税の額が変わる</small></span><select id="r"><option value="n">新しい（普通車2019年10月〜／軽2015年4月〜）</option><option value="o">それより前</option></select>
+<span>車両重量（kg）<small>車検証の「車両重量」。普通車のみ</small></span><input id="w" inputmode="decimal" value="1200">
+<span>年数</span><select id="y"><option value="0">13年未満</option><option value="13">13年をこえた</option><option value="18">18年をこえた</option></select>
+<span>エコカー（重量税が本則）<small>ハイブリッド・電気など減免の対象。重課もしない</small></span><select id="e"><option value="0">いいえ</option><option value="1">はい</option></select>
+</div></div>
+<h2>2. 使い方と費用</h2>
+<div class="card"><div class="g">
+<span>1年に走るきょり（km）</span><input id="km" inputmode="decimal" value="8000">
+<span>燃費（km/L）</span><input id="nb" inputmode="decimal" value="15">
+<span>ガソリン1Lの値段（円）</span><input id="gp" inputmode="decimal" value="165">
+<span>任意保険（円/年）</span><input id="hk" inputmode="decimal" value="70000">
+<span>駐車場（円/月）<small>家にあれば0</small></span><input id="pk" inputmode="decimal" value="10000">
+<span>自賠責 24か月（円）<small>2026年11月〜 離島・沖縄以外：普通18,560円・軽18,660円</small></span><input id="jb" inputmode="decimal" value="18560">
+<span>車検の整備・手数料（円/回）<small>税・自賠責をのぞく。2年に1回</small></span><input id="sk" inputmode="decimal" value="60000">
+<span>オイル・タイヤなど（円/年）</span><input id="mt" inputmode="decimal" value="30000">
+<span>車の代金（円）と乗る年数<small>年あたりに入れるなら。0なら入れない</small></span><span style="display:flex;gap:6px"><input id="cp" inputmode="decimal" value="0"><input id="cy" inputmode="decimal" value="7" style="width:60px"></span>
+</div></div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>1年の維持費</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+<h2>3. 早見表：走るきょりごと（ほかは同じ）</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>車の維持費には何が入る？</dt><dd>自動車税（軽は軽自動車税）、自動車重量税、自賠責保険、任意保険、ガソリン代、駐車場代、車検の整備・手数料、オイルやタイヤなどの消耗品です。このページは入れた額から1年・ひと月・1kmあたりを出します。</dd><dt>自動車重量税はいくら？</dt><dd>自家用の乗用車は車両重量0.5トンごとに1年4,100円（13年超は5,700円、18年超は6,300円）、エコカーは2,500円です。軽自動車は重さによらず1年3,300円（13年経過4,100円、18年経過4,400円）です。財務省の資料は令和8年5月1日〜令和9年4月30日の制度として示しています。</dd><dt>自賠責保険料は？</dt><dd>2026年11月1日以後に始まる契約は、離島・沖縄以外の自家用乗用車で24か月18,560円、軽自動車で18,660円です（それ以前は17,650円・17,540円）。地域や月数で変わるので、車検の見積もりで確かめてください。</dd><dt>13年をこえると高くなる？</dt><dd>ガソリン車の自動車税は登録から13年をこえた次の年度からおよそ15％、軽自動車税は12,900円に上がります。重量税も13年・18年で上がります。ハイブリッド車・電気自動車などは重課されません。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="steps">計算のしかた：自動車税は排気量と登録の時期の年額（13年をこえたガソリン車は×1.15を100円未満切捨ての目安、軽は12,900円）、重量税は普通車が車両重量を0.5トン単位に切り上げ×1年の額（軽は定額）、自賠責と車検の整備費は2年分÷2、ガソリン代は走るきょり÷燃費×1Lの値段、駐車場は×12。重量税は財務省「自動車重量税の税率」の資料（令和8年5月1日〜令和9年4月30日の制度）と自動車会社の案内（軽の13年・18年）、自賠責は2026年11月1日からの保険料（JAFの記事）で照合した目安です。ディーゼル車の重課は11年、エコカー減税・グリーン化特例、月割、高速代・洗車・税金の地域差は入れていません。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/jidoushazei/?utm_source=ijihi&amp;utm_medium=site&amp;utm_campaign=jidoushazei">自動車税</a><a href="https://mirai-type-lab.github.io/nenpi/?utm_source=ijihi&amp;utm_medium=site&amp;utm_campaign=nenpi">燃費</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=ijihi&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=ijihi&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=ijihi&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代</a><a href="https://mirai-type-lab.github.io/kinri/?utm_source=ijihi&amp;utm_medium=site&amp;utm_campaign=kinri">金利</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['t','cc','r','w','y','e','km','nb','gp','hk','pk','jb','sk','mt','cp','cy'];
+var NEW=[25000,30500,36000,43500,50000,57000,65500,75500,87000,110000],OLD=[29500,34500,39500,45000,51000,58000,66500,76500,88000,111000];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','ijihi_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function z0(i){var v=num(i);return isFinite(v)&&v>0?v:0}
+function parts(km){
+ var t=$('t').value,y=+$('y').value,e=$('e').value==='1',tax,wt,u=0;
+ if(t==='k'){tax=(y>=13&&!e)?12900:($('r').value==='n'?10800:7200);wt=e?2500:(y>=18?4400:y>=13?4100:3300)}
+ else{var b=($('r').value==='n'?NEW:OLD)[+$('cc').value];tax=(y>=13&&!e)?Math.floor(b*1.15/100)*100:b;var w=z0('w');u=Math.max(1,Math.ceil(w/500));wt=u*(e?2500:(y>=18?6300:y>=13?5700:4100))}
+ var nb=num('nb'),gas=(nb>0)?km/nb*z0('gp'):0,car=(z0('cp')>0&&z0('cy')>0)?z0('cp')/z0('cy'):0;
+ return {tax:tax,wt:wt,u:u,jb:z0('jb')/2,gas:gas,hk:z0('hk'),pk:z0('pk')*12,sk:z0('sk')/2,mt:z0('mt'),car:car};
+}
+function sum(p){return p.tax+p.wt+p.jb+p.gas+p.hk+p.pk+p.sk+p.mt+p.car}
+var lastT=$('t').value;
+function calc(){
+ if($('t').value!==lastT){lastT=$('t').value;var j=$('jb').value;if(j==='18560'||j==='18660')$('jb').value=lastT==='k'?'18660':'18560'}
+ var k=$('t').value==='k';$('cc').disabled=k;$('w').disabled=k;
+ var km=z0('km');if(!isFinite(num('nb'))||num('nb')<=0){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='燃費を入れてください';return}
+ var p=parts(km),T=sum(p);$('out').textContent=yen(T);
+ var z=[['ひと月あたり',yen(T/12)],['1kmあたり',km>0?(T/km).toFixed(1)+'円':'-'],[k?'軽自動車税':'自動車税',yen(p.tax)],['重量税（1年分）',yen(p.wt)],['自賠責（1年分）',yen(p.jb)],['ガソリン代',yen(p.gas)],['任意保険',yen(p.hk)],['駐車場',yen(p.pk)],['車検の整備（1年分）',yen(p.sk)],['オイル・タイヤなど',yen(p.mt)]];
+ if(p.car>0)z.push(['車の代金（1年分）',yen(p.car)]);
+ $('res').innerHTML=z.map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('s').textContent='ガソリン＝'+km.toLocaleString('ja-JP')+'km÷'+num('nb')+'km/L×'+z0('gp')+'円＝'+yen(p.gas)+'、重量税＝'+(k?'軽の定額':p.u*0.5+'トン分（0.5トン×'+p.u+'）')+'で1年'+yen(p.wt)+'（車検2年で'+yen(p.wt*2)+'）、自賠責'+yen(z0('jb'))+'÷2、車検の整備'+yen(z0('sk'))+'÷2。合計'+yen(T)+'、12で割って'+yen(T/12)+'。';
+ var h='<tr><th>年間きょり</th><th>1年</th><th>ひと月</th><th>1km</th></tr>';[3000,5000,8000,10000,15000,20000].forEach(function(d){var s=sum(parts(d));h+='<tr><td>'+d.toLocaleString('ja-JP')+'km</td><td>'+yen(s)+'</td><td>'+yen(s/12)+'</td><td>'+(s/d).toFixed(1)+'円</td></tr>'});$('t2').innerHTML=h;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!=='')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k))$(k).value=q.get(k)});lastT=$('t').value;}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
