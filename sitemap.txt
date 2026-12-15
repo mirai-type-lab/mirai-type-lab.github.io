@@ -386,3 +386,4 @@ https://mirai-type-lab.github.io/zettaichi/
 https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/shussan/
 https://mirai-type-lab.github.io/saishushoku/
+https://mirai-type-lab.github.io/kaigokyu/
