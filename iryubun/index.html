@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>遺留分の計算｜相続人ごとの遺留分と侵害額はいくら？</title>
+<meta name="description" content="相続人の組み合わせと財産・贈与・借金から、民法の遺留分（全体1/2・親だけなら1/3）と一人ひとりの遺留分、遺留分侵害額の目安を計算。兄弟姉妹は遺留分なし。途中式つき。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/iryubun/">
+<meta property="og:title" content="遺留分の計算｜相続人ごとの遺留分と侵害額はいくら？">
+<meta property="og:description" content="相続人の組み合わせから、一人ひとりの遺留分と侵害額の目安。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/iryubun/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "遺留分の計算", "url": "https://mirai-type-lab.github.io/iryubun/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "遺留分とは？", "acceptedAnswer": {"@type": "Answer", "text": "亡くなった人の兄弟姉妹以外の相続人（配偶者・子・親など）に、最低限残される取り分です。遺言や生前の贈与で取り分が少なくなった時、多く受け取った人にお金で払うよう求められます（民法第1042条・第1046条）。"}}, {"@type": "Question", "name": "遺留分の割合は？", "acceptedAnswer": {"@type": "Answer", "text": "全体で、親など直系尊属だけが相続人の時は財産の3分の1、それ以外は2分の1です。これに各自の法定相続分をかけたものが一人ひとりの遺留分です（民法第1042条）。"}}, {"@type": "Question", "name": "兄弟姉妹に遺留分はある？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。民法第1042条は「兄弟姉妹以外の相続人」に遺留分があると定めています。配偶者と兄弟姉妹が相続人の時は、配偶者の遺留分は2分の1です。"}}, {"@type": "Question", "name": "もとにする財産はどう決まる？", "acceptedAnswer": {"@type": "Answer", "text": "亡くなった時の財産に、生前の贈与の額を足し、借金などの債務の全額を引きます（民法第1043条）。相続人以外への贈与は亡くなる前1年間のもの、相続人への贈与は亡くなる前10年間の、結婚・養子縁組のためか生計の資本として受けたものが入ります。両方が遺留分を害すると知ってした贈与は、それより前でも入ります（民法第1044条）。"}}, {"@type": "Question", "name": "遺留分侵害額はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "遺留分から、その人が受けた遺贈と特別受益の贈与、遺産分割で取得すべき財産の額を引き、その人が引き継ぐ相続債務の額を足します（民法第1046条）。"}}, {"@type": "Question", "name": "いつまでに請求する？", "acceptedAnswer": {"@type": "Answer", "text": "相続の開始と遺留分を害する贈与・遺贈があったことを知った時から1年、または相続開始から10年で請求できなくなります（民法第1048条）。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>遺留分の計算</h1>
+<p class="sub">相続人ごとの最低限の取り分と、足りない額（民法・送信しません）</p>
+
+<h2>1. 相続人</h2>
+<div class="card"><div class="g">
+<span>配偶者<small>亡くなった人の夫・妻</small></span><select id="sp"><option value="1">いる</option><option value="0">いない</option></select>
+<span>子の人数<small>亡くなった子の代わりの孫も1人ずつ数える目安</small></span><input id="ch" inputmode="numeric" value="2">
+<span>親の人数<small>子がいない時だけ相続人</small></span><input id="pa" inputmode="numeric" value="0">
+<span>兄弟姉妹の人数<small>子も親もいない時だけ相続人。遺留分はない</small></span><input id="si" inputmode="numeric" value="0">
+</div></div>
+
+<h2>2. 財産（円）</h2>
+<div class="card"><div class="g">
+<span>亡くなった時の財産<small>預金・不動産・株など（遺贈する分も入れる）</small></span><input id="as" inputmode="decimal" value="60000000">
+<span>相続人以外への贈与<small>亡くなる前1年間の分</small></span><input id="g1" inputmode="decimal" value="0">
+<span>相続人への贈与<small>亡くなる前10年間の、結婚・養子縁組・生計の資本のための分</small></span><input id="g2" inputmode="decimal" value="0">
+<span>借金などの債務<small>全額</small></span><input id="db" inputmode="decimal" value="0">
+</div></div>
+
+<h2>3. 侵害額を見る人</h2>
+<div class="card"><div class="g">
+<span>だれの分を見る？</span><select id="who"></select>
+<span>その人が受けた遺贈・贈与<small>遺言でもらう分＋上の「相続人への贈与」のうちその人の分</small></span><input id="rc" inputmode="decimal" value="0">
+<span>遺産分割で受け取る額<small>遺言で全部が決まっていれば0</small></span><input id="bk" inputmode="decimal" value="0">
+<span>その人が引き継ぐ債務<small>空なら債務×法定相続分</small></span><input id="sd" inputmode="decimal" value="">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small id="wl">遺留分侵害額（請求できる額の目安）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>4. 早見表：遺留分の割合</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">子・親が2人以上なら、その欄を人数で等しく分けます。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>遺留分とは？</dt><dd>亡くなった人の兄弟姉妹以外の相続人（配偶者・子・親など）に、最低限残される取り分です。遺言や生前の贈与で取り分が少なくなった時、多く受け取った人にお金で払うよう求められます（民法第1042条・第1046条）。</dd><dt>遺留分の割合は？</dt><dd>全体で、親など直系尊属だけが相続人の時は財産の3分の1、それ以外は2分の1です。これに各自の法定相続分をかけたものが一人ひとりの遺留分です（民法第1042条）。</dd><dt>兄弟姉妹に遺留分はある？</dt><dd>ありません。民法第1042条は「兄弟姉妹以外の相続人」に遺留分があると定めています。配偶者と兄弟姉妹が相続人の時は、配偶者の遺留分は2分の1です。</dd><dt>もとにする財産はどう決まる？</dt><dd>亡くなった時の財産に、生前の贈与の額を足し、借金などの債務の全額を引きます（民法第1043条）。相続人以外への贈与は亡くなる前1年間のもの、相続人への贈与は亡くなる前10年間の、結婚・養子縁組のためか生計の資本として受けたものが入ります。両方が遺留分を害すると知ってした贈与は、それより前でも入ります（民法第1044条）。</dd><dt>遺留分侵害額はどう計算する？</dt><dd>遺留分から、その人が受けた遺贈と特別受益の贈与、遺産分割で取得すべき財産の額を引き、その人が引き継ぐ相続債務の額を足します（民法第1046条）。</dd><dt>いつまでに請求する？</dt><dd>相続の開始と遺留分を害する贈与・遺贈があったことを知った時から1年、または相続開始から10年で請求できなくなります（民法第1048条）。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd>
+</dl>
+<p class="steps">このページは目安です。代襲相続・相続放棄・寄与分・財産の評価などで変わります。実際の請求は弁護士・司法書士などの専門家や家庭裁判所で確かめてください。条文：民法第1042条〜第1048条（<a href="https://www.crear-ac.co.jp/shoshi/takuitsu_minpou/minpou_1042-00/" rel="noopener">第1042条</a>・<a href="https://law-lib.jp/subjects/2/provisions/1290" rel="noopener">第1044条</a>）。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/souzoku/?utm_source=iryubun&amp;utm_medium=site&amp;utm_campaign=souzoku">法定相続分・相続税</a><a href="https://mirai-type-lab.github.io/zouyo/?utm_source=iryubun&amp;utm_medium=site&amp;utm_campaign=zouyo">贈与税</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=iryubun&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a><a href="https://mirai-type-lab.github.io/wariai/?utm_source=iryubun&amp;utm_medium=site&amp;utm_campaign=wariai">パーセント計算</a><a href="https://mirai-type-lab.github.io/tetsuzuki/?utm_source=iryubun&amp;utm_medium=site&amp;utm_campaign=tetsuzuki">くらしの手続きカレンダー</a><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=iryubun&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['sp','ch','pa','si','as','g1','g2','db','who','rc','bk','sd'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','iryubun_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function nz(i){var x=num(i);return isFinite(x)&&x>0?x:0}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function fr(n,d){var g=gcd(n,d);return (n/g)+'/'+(d/g)}
+/* returns list of [name, 法定相続分 n/d, 遺留分 n/d] and total ratio */
+function heirs(sp,ch,pa,si){
+ var L=[],tot=[1,2];
+ if(ch>0){if(sp){L.push(['配偶者',[1,2]]);for(var i=1;i<=ch;i++)L.push(['子'+i,[1,2*ch]])}else for(var i=1;i<=ch;i++)L.push(['子'+i,[1,ch]])}
+ else if(pa>0){if(sp){L.push(['配偶者',[2,3]]);for(var i=1;i<=pa;i++)L.push(['親'+i,[1,3*pa]])}else{tot=[1,3];for(var i=1;i<=pa;i++)L.push(['親'+i,[1,pa]])}}
+ else if(si>0){if(sp){L.push(['配偶者',[3,4]]);for(var i=1;i<=si;i++)L.push(['兄弟姉妹'+i,[1,4*si]])}else for(var i=1;i<=si;i++)L.push(['兄弟姉妹'+i,[1,si]])}
+ else if(sp)L.push(['配偶者',[1,1]]);
+ var sib=!(ch>0)&&!(pa>0)&&si>0;
+ return L.map(function(h){var z=/^兄弟/.test(h[0])?[0,1]:(sib&&sp?[1,2]:[h[1][0]*tot[0],h[1][1]*tot[1]]);return [h[0],h[1],z]});
+}
+var lastOpt='';
+function calc(){
+ var sp=$('sp').value==='1',ch=Math.floor(nz('ch')),pa=Math.floor(nz('pa')),si=Math.floor(nz('si'));
+ var H=heirs(sp,ch,pa,si);
+ var opt=H.map(function(h){return h[0]}).join(',');
+ if(opt!==lastOpt){var cur=$('who').value;$('who').innerHTML=H.map(function(h,i){return '<option value="'+i+'">'+h[0]+'</option>'}).join('');if(cur&&+cur<H.length)$('who').value=cur;lastOpt=opt}
+ if(!H.length){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='相続人を入れてください（だれもいない時は遺留分はありません）';return}
+ var as=nz('as'),g1=nz('g1'),g2=nz('g2'),db=nz('db');
+ var base=Math.max(0,as+g1+g2-db);
+ $('res').innerHTML='<div>遺留分のもとになる財産<b>'+yen(base)+'</b></div>'+H.map(function(h){return '<div>'+h[0]+'（'+(h[2][0]?fr(h[2][0],h[2][1]):'なし')+'）<b>'+yen(base*h[2][0]/h[2][1])+'</b></div>'}).join('');
+ var w=+$('who').value||0;if(w>=H.length)w=0;var h=H[w];
+ var ir=base*h[2][0]/h[2][1],rc=nz('rc'),bk=nz('bk'),sdv=num('sd'),sd=isFinite(sdv)&&sdv>=0?sdv:db*h[1][0]/h[1][1];
+ var x=ir-rc-bk+sd;
+ $('wl').textContent=h[0]+'の遺留分侵害額（請求できる額の目安）';
+ $('out').textContent=h[2][0]?(x>0?yen(x):'0円（足りています）'):'なし（兄弟姉妹は遺留分なし）';
+ var t='もとになる財産：'+as.toLocaleString('ja-JP')+'＋'+g1.toLocaleString('ja-JP')+'＋'+g2.toLocaleString('ja-JP')+'−'+db.toLocaleString('ja-JP')+'＝'+yen(base)+'。';
+ var sb=!(ch>0)&&!(pa>0)&&si>0;if(h[2][0])t+=h[0]+'の遺留分：'+(sb?'兄弟姉妹は遺留分がないので配偶者が全体の1/2':'法定相続分'+fr(h[1][0],h[1][1])+'×全体の'+(!(ch>0)&&pa>0&&!sp?'1/3':'1/2')+'＝'+fr(h[2][0],h[2][1]))+'→'+yen(ir)+'。侵害額：'+yen(ir)+'−受けた遺贈・贈与'+yen(rc)+'−遺産分割'+yen(bk)+'＋引き継ぐ債務'+yen(sd)+'＝'+yen(x)+'。';
+ else t+='兄弟姉妹には遺留分がありません（民法第1042条）。';
+ $('s').textContent=t;
+ ev();
+ try{var q=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!=='')q.set(k,v)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+var C=[['配偶者だけ',[1,0,0,0]],['配偶者＋子1人',[1,1,0,0]],['配偶者＋子2人',[1,2,0,0]],['子だけ（1人）',[0,1,0,0]],['配偶者＋親1人',[1,0,1,0]],['親だけ（1人）',[0,0,1,0]],['配偶者＋兄弟姉妹',[1,0,0,1]],['兄弟姉妹だけ',[0,0,0,1]]];
+var tb='<tr><th>相続人</th><th>全体</th><th>配偶者</th><th>子・親（1人）</th></tr>';
+C.forEach(function(c){var a=c[1],H=heirs(!!a[0],a[1],a[2],a[3]),tot=0,spv='−',ot='−';H.forEach(function(h){tot+=h[2][0]/h[2][1];if(h[0]==='配偶者')spv=fr(h[2][0],h[2][1]);else if(/^(子|親)/.test(h[0])&&ot==='−')ot=fr(h[2][0],h[2][1]);else if(/^兄弟/.test(h[0]))ot='なし'});var tt=tot===0?'なし':(Math.abs(tot-1/3)<1e-9?'1/3':'1/2');tb+='<tr><td>'+c[0]+'</td><td>'+tt+'</td><td>'+spv+'</td><td>'+ot+'</td></tr>'});
+$('t2').innerHTML=tb;
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x)&&x!=='who')$(x).value=q.get(x)});calc();if(q.has('who'))$('who').value=q.get('who')}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
