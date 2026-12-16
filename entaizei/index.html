@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>延滞税の計算｜令和8年 年2.8％・9.1％、令和9年 3.2％・9.5％</title>
+<meta name="description" content="税金を納期限までに納めなかった時の延滞税を計算。納期限・納める日・税額から、2か月までの割合と2か月を過ぎた割合を年ごとに分けて日割り。本税1万円未満・延滞税100円未満の切り捨て、1,000円未満は不要、早見表。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/entaizei/">
+<meta property="og:title" content="延滞税の計算｜納めるのが遅れたらいくら？">
+<meta property="og:description" content="納期限と納める日から、国税の延滞税を年ごとの割合で日割り計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/entaizei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "延滞税の計算", "url": "https://mirai-type-lab.github.io/entaizei/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "延滞税の割合は？", "acceptedAnswer": {"@type": "Answer", "text": "令和8年は納期限の翌日から2か月を経過する日まで年2.8％、その後は年9.1％です。令和9年は年3.2％と年9.5％です。令和7年は2.4％と8.7％でした。割合は毎年、延滞税特例基準割合をもとに決まります（2か月までは年7.3％と特例基準割合＋1％の低い方、その後は年14.6％と特例基準割合＋7.3％の低い方）。"}}, {"@type": "Question", "name": "いつからいつまでの日数？", "acceptedAnswer": {"@type": "Answer", "text": "法定納期限の翌日から納める日までです。期限後申告・修正申告は、出した日が納期限になり、その翌日から2か月を経過する日までが低い割合、その後が高い割合です。"}}, {"@type": "Question", "name": "端数はどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "もとになる税金（本税）は1万円未満を切り捨て、延滞税は100円未満を切り捨てます。延滞税が1,000円未満なら納めなくてかまいません。うるう年も365日で割ります。"}}, {"@type": "Question", "name": "加算税にも延滞税がかかる？", "acceptedAnswer": {"@type": "Answer", "text": "かかりません。延滞税は本税だけにかかります。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>延滞税の計算</h1>
+<p class="sub">税金を納めるのが遅れたら、延滞税はいくら？（国税・送信しません）</p>
+<h2>1. 税額と日付</h2>
+<div class="card"><div class="g">
+<span>納める税金（本税）（円）<small>加算税は入れない。1万円未満は切り捨て</small></span><input id="a" inputmode="decimal" value="500000">
+<span>法定納期限<small>確定申告の所得税は3月15日（土日なら次の平日）など</small></span><input id="d" type="date" value="2026-03-16">
+<span>納期限<small>期限内申告なら法定納期限と同じで空のまま。期限後申告・修正申告は出した日</small></span><input id="n" type="date" value="">
+<span>納める日（払う予定の日）</span><input id="p" type="date" value="2026-08-31">
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>延滞税の目安</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<p class="steps" id="s"></p>
+</div>
+<h2>2. 年ごとの延滞税の割合</h2>
+<div class="card tw"><table id="t1"></table></div>
+<h2>3. 早見表（今年1月31日が納期限・遅れた長さ別）</h2>
+<div class="card tw"><table id="t2"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>延滞税の割合は？</dt><dd>令和8年は納期限の翌日から2か月を経過する日まで年2.8％、その後は年9.1％です。令和9年は年3.2％と年9.5％です。令和7年は2.4％と8.7％でした。割合は毎年、延滞税特例基準割合をもとに決まります（2か月までは年7.3％と特例基準割合＋1％の低い方、その後は年14.6％と特例基準割合＋7.3％の低い方）。</dd><dt>いつからいつまでの日数？</dt><dd>法定納期限の翌日から納める日までです。期限後申告・修正申告は、出した日が納期限になり、その翌日から2か月を経過する日までが低い割合、その後が高い割合です。</dd><dt>端数はどうなる？</dt><dd>もとになる税金（本税）は1万円未満を切り捨て、延滞税は100円未満を切り捨てます。延滞税が1,000円未満なら納めなくてかまいません。うるう年も365日で割ります。</dd><dt>加算税にも延滞税がかかる？</dt><dd>かかりません。延滞税は本税だけにかかります。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd><dt>計算期間の特例とは？</dt><dd>申告から1年以上たって修正申告・更正があった時などは、一部の期間を延滞税の計算から外す特例があります。重加算税が課される時は使えません。このページは特例を入れていない目安です。</dd><dt>住民税・固定資産税が遅れた時は？</dt><dd>地方税は延滞税ではなく「延滞金」で、割合は国税と同じ考え方ですが、計算や端数の扱いは市区町村の案内で確かめてください。</dd></dl>
+<p class="steps">計算のしかた：本税（1万円未満切捨て）×割合×日数÷365を、2か月まで／2か月を過ぎた後、さらに暦年ごとに分けて計算（それぞれ1円未満切捨て）し、合計の100円未満を切り捨て。1,000円未満なら0円。割合は国税庁「延滞税の割合」（令和3年1月1日以後）・タックスアンサーNo.9205をもとにしています。令和10年以後の割合は発表されたら足します（それまでは令和9年の割合で表示）。納付の猶予・換価の猶予、計算期間の特例、一部だけ先に納めた時は入れていません。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/jumin/?utm_source=entaizei&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=entaizei&amp;utm_medium=site&amp;utm_campaign=shutokuzei">所得税</a><a href="https://mirai-type-lab.github.io/kojinjigyozei/?utm_source=entaizei&amp;utm_medium=site&amp;utm_campaign=kojinjigyozei">個人事業税</a><a href="https://mirai-type-lab.github.io/kanikazei/?utm_source=entaizei&amp;utm_medium=site&amp;utm_campaign=kanikazei">簡易課税の消費税</a><a href="https://mirai-type-lab.github.io/kabuzei/?utm_source=entaizei&amp;utm_medium=site&amp;utm_campaign=kabuzei">株の税金</a><a href="https://mirai-type-lab.github.io/jidoushazei/?utm_source=entaizei&amp;utm_medium=site&amp;utm_campaign=jidoushazei">自動車税</a><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=entaizei&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=entaizei&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/risoku/?utm_source=entaizei&amp;utm_medium=site&amp;utm_campaign=risoku">利息の計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['a','d','n','p'];
+var R={2021:[2.5,8.8],2022:[2.4,8.7],2023:[2.4,8.7],2024:[2.4,8.7],2025:[2.4,8.7],2026:[2.8,9.1],2027:[3.2,9.5]},YMIN=2021,YMAX=2027;
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','entaizei_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、円]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3]):NaN}
+var DAY=86400000;
+function add2m(t){var d=new Date(t),y=d.getUTCFullYear(),m=d.getUTCMonth()+2,dd=d.getUTCDate();var last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return Date.UTC(y,m,Math.min(dd,last))}
+function fd(t){var d=new Date(t);return d.getUTCFullYear()+'/'+(d.getUTCMonth()+1)+'/'+d.getUTCDate()}
+function rate(y,k){var yy=Math.min(Math.max(y,YMIN),YMAX);return R[yy][k]}
+function seg(B,s,e,k,out){/* days s..e inclusive, split by year */var t=s;while(t<=e){var y=new Date(t).getUTCFullYear(),ye=Math.min(e,Date.UTC(y,11,31)),days=Math.round((ye-t)/DAY)+1,r=rate(y,k),v=Math.floor(B*r/100*days/365);out.push({y:y,k:k,s:t,e:ye,days:days,r:r,v:v});t=ye+DAY}}
+function calc0(A,D,N,P){var B=Math.floor(A/10000)*10000,o=[];if(B<=0||P<=D)return {B:B,o:o,sum:0,t:0};var e1=Math.min(P,add2m(N));if(D+DAY<=e1)seg(B,D+DAY,e1,0,o);var s2=Math.max(D+DAY,add2m(N)+DAY);if(s2<=P)seg(B,s2,P,1,o);var sum=o.reduce(function(a,x){return a+x.v},0),t=Math.floor(sum/100)*100;if(t<1000)t=0;return {B:B,o:o,sum:sum,t:t}}
+function calc(){
+ var A=num('a'),D=pd($('d').value),N=$('n').value?pd($('n').value):D,P=pd($('p').value);
+ if(!isFinite(A)||A<0||A>1e12||!isFinite(D)||!isFinite(N)||!isFinite(P)){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='数字と日付を入れてください';return}
+ if(N<D)N=D;
+ var x=calc0(A,D,N,P),w=[];
+ if(new Date(D).getUTCFullYear()<YMIN)w.push('令和3年より前の期間の割合は入っていません（令和3年の割合で計算しています）。');
+ if(new Date(P).getUTCFullYear()>YMAX)w.push('令和'+(YMAX-2018+1)+'年以後の割合はまだ入っていません（令和'+(YMAX-2018)+'年の割合で計算しています）。');
+ if(A>0&&x.B===0)w.push('本税が1万円未満なので延滞税はかかりません。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ $('out').textContent=yen(x.t);
+ var days=P>D?Math.round((P-D)/DAY):0;
+ var z=[['もとにする本税',yen(x.B)],['遅れた日数',days+'日'],['2か月を経過する日',fd(add2m(N))],['合計（切捨て前）',yen(x.sum)],['本税と合わせて',yen((isFinite(A)?A:0)+x.t)],['1日あたり（今の割合）',yen(x.o.length?Math.floor(x.B*x.o[x.o.length-1].r/100/365):0)]];
+ $('res').innerHTML=z.map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('s').textContent=x.o.length?x.o.map(function(q){return fd(q.s)+'〜'+fd(q.e)+'（'+q.days+'日・'+(q.k?'2か月後':'2か月まで')+' 年'+q.r+'％）：'+x.B.toLocaleString('ja-JP')+'×'+q.r+'％×'+q.days+'/365＝'+yen(q.v)}).join('、')+'。合計'+yen(x.sum)+'→100円未満切捨て'+yen(Math.floor(x.sum/100)*100)+(x.t===0&&x.sum>0?'→1,000円未満なので0円':'')+'。':(x.B===0?'本税が1万円未満（または0円）なので延滞税はかかりません。':'遅れていなければ延滞税はかかりません。');
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!=='')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+function tables(){
+ var now=new Date(),cy=now.getFullYear(),h='<tr><th>年</th><th>2か月まで</th><th>2か月後</th></tr>';
+ for(var y=YMAX;y>=YMIN;y--){h+='<tr><td>'+(y===cy?'<b>':'')+y+'年（令和'+(y-2018)+'年）'+(y===cy?'</b>':'')+'</td><td>'+R[y][0]+'％</td><td>'+R[y][1]+'％</td></tr>'}$('t1').innerHTML=h;
+ var D=Date.UTC(Math.min(Math.max(cy,YMIN),YMAX),0,31),M=[1,2,3,6,12],S=[100000,300000,500000,1000000,3000000];
+ h='<tr><th>本税</th>'+M.map(function(m){return '<th>'+(m<12?m+'か月':'1年')+'</th>'}).join('')+'</tr>';
+ S.forEach(function(s){h+='<tr><td>'+(s/10000)+'万円</td>';M.forEach(function(m){var d=new Date(D);var P=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+m,d.getUTCDate());h+='<td>'+calc0(s,D,D,P).t.toLocaleString('ja-JP')+'</td>'});h+='</tr>'});$('t2').innerHTML=h;
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k))$(k).value=q.get(k)});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+tables();calc();
+})();
+</script>
+</body>
+</html>
