@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国民健康保険料の計算｜令和8年度の7割・5割・2割軽減と限度額113万円（子ども・子育て支援金分も）</title>
+<meta name="description" content="国民健康保険料（国保税）を世帯の所得と人数から計算。医療分・後期高齢者支援金分・介護分・子ども・子育て支援金分、7割・5割・2割軽減（令和8年度 31万円・57万円）、未就学児の軽減、限度額。率はお住まいの市区町村の値に変えられます。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kokuho/">
+<meta property="og:title" content="国民健康保険料の計算｜令和8年度の軽減と限度額">
+<meta property="og:description" content="世帯の所得と人数から、国保の保険料と軽減を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kokuho/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "国民健康保険料の計算", "url": "https://mirai-type-lab.github.io/kokuho/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "国民健康保険料はどう決まる？", "acceptedAnswer": {"@type": "Answer", "text": "医療分・後期高齢者支援金分・介護分（40〜64歳の人だけ）と、令和8年度から加わった子ども・子育て支援金分の4つを、それぞれ「所得割（所得×率）＋均等割（人数×額）＋平等割（1世帯の額）」で計算し、限度額で頭打ちにして合計します。率と額は市区町村ごとに違います。"}}, {"@type": "Question", "name": "所得割のもとになる所得は？", "acceptedAnswer": {"@type": "Answer", "text": "前年の総所得金額等から基礎控除43万円を引いた額（旧ただし書き所得）です。このページはこの考え方で計算します。くわしくはお住まいの市区町村の案内で確かめてください。"}}, {"@type": "Question", "name": "7割・5割・2割の軽減の基準は？", "acceptedAnswer": {"@type": "Answer", "text": "令和8年度は、世帯の所得が 43万円＋10万円×（給与所得者等の数−1）以下で7割、さらに＋31万円×加入者数以下で5割、＋57万円×加入者数以下で2割、均等割と平等割が軽くなります（令和7年度は5割30.5万円・2割56万円）。"}}, {"@type": "Question", "name": "令和8年度の限度額は？", "acceptedAnswer": {"@type": "Answer", "text": "医療分67万円・後期高齢者支援金分26万円・介護分17万円に、子ども・子育て支援金分3万円が新しく加わり、合計113万円です。市区町村がこれより低く決めている場合もあるので、欄で変えられます。"}}, {"@type": "Question", "name": "子どもの分はどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "子ども・子育て支援金分の均等割は18歳になった年度末までの子はかかりません。未就学児は医療分・後期高齢者支援金分の均等割が5割軽くなります（軽減のあとの額をさらに半分）。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>国民健康保険料の計算</h1>
+<p class="sub">世帯の所得と人数から1年の保険料・軽減を計算（送信しません）</p>
+<h2>1. 世帯の国保に入る人（4人まで）</h2>
+<div class="card"><div class="g"><span>1人目 年齢<small>世帯主など</small></span><select id="a1"><option value="0">未就学児</option><option value="1">小学生〜18歳の年度末</option><option value="2">19〜39歳</option><option value="3" selected>40〜64歳</option><option value="4">65〜74歳</option></select><span>1人目 前年の所得（円）<small>総所得金額等。給与なら給与所得控除のあと</small></span><input id="i1" inputmode="decimal" value="2000000"><span>2人目 年齢<small>いなければ「いない」</small></span><select id="a2"><option value="9">いない</option><option value="0">未就学児</option><option value="1">小学生〜18歳の年度末</option><option value="2">19〜39歳</option><option value="3" selected>40〜64歳</option><option value="4">65〜74歳</option></select><span>2人目 前年の所得（円）<small>総所得金額等。給与なら給与所得控除のあと</small></span><input id="i2" inputmode="decimal" value="0"><span>3人目 年齢<small>いなければ「いない」</small></span><select id="a3"><option value="9">いない</option><option value="0">未就学児</option><option value="1" selected>小学生〜18歳の年度末</option><option value="2">19〜39歳</option><option value="3">40〜64歳</option><option value="4">65〜74歳</option></select><span>3人目 前年の所得（円）<small>総所得金額等。給与なら給与所得控除のあと</small></span><input id="i3" inputmode="decimal" value="0"><span>4人目 年齢<small>いなければ「いない」</small></span><select id="a4"><option value="9">いない</option><option value="0" selected>未就学児</option><option value="1">小学生〜18歳の年度末</option><option value="2">19〜39歳</option><option value="3">40〜64歳</option><option value="4">65〜74歳</option></select><span>4人目 前年の所得（円）<small>総所得金額等。給与なら給与所得控除のあと</small></span><input id="i4" inputmode="decimal" value="0"><span>給与所得者等の数<small>給与か公的年金がある人の数（0なら1として計算）</small></span><input id="kyu" inputmode="decimal" value="1"></div>
+<p class="warn" id="w" hidden></p></div>
+<h2>2. お住まいの市区町村の率と額</h2>
+<div class="card"><p class="warn">最初の率・額は<b>仮の例の値</b>で、実在の市区町村の値ではありません。お住まいの市区町村の「国民健康保険料（税）の率」のページの値に変えてください。限度額は令和8年度の国の上限です。</p><div class="g" style="margin-top:8px"><span>医療分 所得割（％）</span><input id="mr" inputmode="decimal" value="7.5"><span>医療分 均等割（1人・円）</span><input id="me" inputmode="decimal" value="40000"><span>医療分 平等割（1世帯・円）<small>無い市区町村は0</small></span><input id="mh" inputmode="decimal" value="0"><span>医療分 限度額（円）<small>令和8年度の国の上限</small></span><input id="ml" inputmode="decimal" value="670000"><span>後期高齢者支援金分 所得割（％）</span><input id="kr" inputmode="decimal" value="2.5"><span>後期高齢者支援金分 均等割（1人・円）</span><input id="ke" inputmode="decimal" value="13000"><span>後期高齢者支援金分 平等割（1世帯・円）<small>無い市区町村は0</small></span><input id="kh" inputmode="decimal" value="0"><span>後期高齢者支援金分 限度額（円）<small>令和8年度の国の上限</small></span><input id="kl" inputmode="decimal" value="260000"><span>子ども・子育て支援金分 所得割（％）</span><input id="cr" inputmode="decimal" value="0.3"><span>子ども・子育て支援金分 均等割（1人・円）</span><input id="ce" inputmode="decimal" value="1500"><span>子ども・子育て支援金分 平等割（1世帯・円）<small>無い市区町村は0</small></span><input id="ch" inputmode="decimal" value="0"><span>子ども・子育て支援金分 限度額（円）<small>令和8年度の国の上限</small></span><input id="cl" inputmode="decimal" value="30000"><span>介護分（40〜64歳） 所得割（％）</span><input id="vr" inputmode="decimal" value="2.2"><span>介護分（40〜64歳） 均等割（1人・円）</span><input id="ve" inputmode="decimal" value="15000"><span>介護分（40〜64歳） 平等割（1世帯・円）<small>無い市区町村は0</small></span><input id="vh" inputmode="decimal" value="0"><span>介護分（40〜64歳） 限度額（円）<small>令和8年度の国の上限</small></span><input id="vl" inputmode="decimal" value="170000"></div></div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>1年の保険料（目安）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<p class="steps" id="s"></p>
+</div>
+<h2>令和8年度の軽減の基準（給与所得者等が1人の時）</h2>
+<div class="card tw"><table id="t2"></table><p class="steps">世帯の所得（国保に入る人と世帯主の所得の合計）がこの額以下なら、均等割と平等割がその割合だけ軽くなります。給与所得者等が2人以上なら1人ごとに10万円ずつ上がります。令和7年度は5割30.5万円・2割56万円でした。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq card"><dt>国民健康保険料はどう決まる？</dt><dd>医療分・後期高齢者支援金分・介護分（40〜64歳の人だけ）と、令和8年度から加わった子ども・子育て支援金分の4つを、それぞれ「所得割（所得×率）＋均等割（人数×額）＋平等割（1世帯の額）」で計算し、限度額で頭打ちにして合計します。率と額は市区町村ごとに違います。</dd><dt>所得割のもとになる所得は？</dt><dd>前年の総所得金額等から基礎控除43万円を引いた額（旧ただし書き所得）です。このページはこの考え方で計算します。くわしくはお住まいの市区町村の案内で確かめてください。</dd><dt>7割・5割・2割の軽減の基準は？</dt><dd>令和8年度は、世帯の所得が 43万円＋10万円×（給与所得者等の数−1）以下で7割、さらに＋31万円×加入者数以下で5割、＋57万円×加入者数以下で2割、均等割と平等割が軽くなります（令和7年度は5割30.5万円・2割56万円）。</dd><dt>令和8年度の限度額は？</dt><dd>医療分67万円・後期高齢者支援金分26万円・介護分17万円に、子ども・子育て支援金分3万円が新しく加わり、合計113万円です。市区町村がこれより低く決めている場合もあるので、欄で変えられます。</dd><dt>子どもの分はどうなる？</dt><dd>子ども・子育て支援金分の均等割は18歳になった年度末までの子はかかりません。未就学児は医療分・後期高齢者支援金分の均等割が5割軽くなります（軽減のあとの額をさらに半分）。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd><dt>このページで計算しない物は？</dt><dd>65歳以上の年金の15万円の特別控除（軽減の判定だけで使う）、国保に入っていない世帯主の所得、会社を辞めた人の軽減（非自発的失業）、産前産後の軽減、市区町村の独自の減免、端数処理の違いは入っていません。正確な額は市区町村からの通知で確かめてください。</dd></dl>
+<h2>出どころ</h2>
+<p class="steps">軽減の基準（令和8年度）：<a href="https://www.city.hiroshima.lg.jp/living/hoken-nenkin/1021143/1025566/1022691.html">広島市「低所得世帯の国民健康保険料の軽減」</a>・<a href="https://www.city.setagaya.lg.jp/02060/300.html">世田谷区</a>。限度額と子ども・子育て支援金分（18歳年度末までは均等割なし）：<a href="https://www.city.toda.saitama.jp/koho-toda/260401/pdf/07.pdf">戸田市 広報（令和8年4月）</a>・<a href="https://www.city.takasaki.gunma.jp/uploaded/attachment/41416.pdf">高崎市</a>。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/tedori/?utm_source=kokuho&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=kokuho&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=kokuho&amp;utm_medium=site&amp;utm_campaign=nenkin">年金</a><a href="https://mirai-type-lab.github.io/shitsugyo/?utm_source=kokuho&amp;utm_medium=site&amp;utm_campaign=shitsugyo">失業保険</a><a href="https://mirai-type-lab.github.io/haiguusha/?utm_source=kokuho&amp;utm_medium=site&amp;utm_campaign=haiguusha">配偶者控除</a><a href="https://mirai-type-lab.github.io/fuyou/?utm_source=kokuho&amp;utm_medium=site&amp;utm_campaign=fuyou">扶養控除</a><a href="https://mirai-type-lab.github.io/kojinjigyozei/?utm_source=kokuho&amp;utm_medium=site&amp;utm_campaign=kojinjigyozei">個人事業税</a><a href="https://mirai-type-lab.github.io/?utm_source=kokuho&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var K=["a1", "i1", "a2", "i2", "a3", "i3", "a4", "i4", "kyu", "mr", "me", "mh", "ml", "kr", "ke", "kh", "kl", "cr", "ce", "ch", "cl", "vr", "ve", "vh", "vl"];
+var P=[['m','医療分'],['k','後期高齢者支援金分'],['c','子ども・子育て支援金分'],['v','介護分']];
+function $(i){return document.getElementById(i)}
+function num(i){var s=String($(i).value).replace(/[,，円\s]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)});if(s==='')return 0;var x=Number(s);return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kokuho_calc')}catch(e){}}}
+function f100(x){return Math.floor(x/100)*100}
+function keigen(tot,n,kyu){var b=430000+100000*(Math.max(1,kyu)-1);if(tot<=b)return 7;if(tot<=b+310000*n)return 5;if(tot<=b+570000*n)return 2;return 0}
+function calc0(M,kyu,R){
+ var n=M.length,tot=0;M.forEach(function(m){tot+=Math.max(0,m.inc)});
+ var kg=keigen(tot,n,kyu),f=1-kg/10,out={kg:kg,tot:tot,parts:[],sum:0};
+ P.forEach(function(p){var k=p[0],r=R[k],base=0,eq=0,cnt=0,hit=false;
+  M.forEach(function(m){var ok=(k!=='v'||m.age===3);if(!ok)return;hit=true;base+=Math.max(0,m.inc-430000);
+   var e=r.e;if(k==='c'&&m.age<=1)e=0;e=e*f;if((k==='m'||k==='k')&&m.age===0)e=e*0.5;if(e>0)cnt++;eq+=e});
+  var sh=hit?Math.floor(base*r.r/100):0,hh=hit?r.h*f:0,raw=f100(sh+eq+hh),v=Math.min(raw,r.l);
+  out.parts.push({n:p[1],sh:sh,eq:Math.floor(eq),hh:Math.floor(hh),raw:raw,v:v,cap:raw>r.l,hit:hit});out.sum+=v});
+ return out}
+function calc(){
+ var M=[],bad=false;[1,2,3,4].forEach(function(i){var a=parseInt($('a'+i).value,10),x=num('i'+i);if(a===9)return;if(!isFinite(x)||x<0||x>1e11){bad=true;return}M.push({age:a,inc:x})});
+ var kyu=num('kyu'),R={};P.forEach(function(p){var k=p[0],o={r:num(k+'r'),e:num(k+'e'),h:num(k+'h'),l:num(k+'l')};if(!isFinite(o.r)||!isFinite(o.e)||!isFinite(o.h)||!isFinite(o.l)||o.r<0||o.r>50||o.e<0||o.h<0||o.l<0)bad=true;R[k]=o});
+ if(bad||!isFinite(kyu)||kyu<0||!M.length){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='0以上の数字を入れてください';return}
+ var x=calc0(M,Math.round(kyu),R),w=[];
+ if(M.some(function(m){return m.age===4}))w.push('65〜74歳で公的年金がある人は、軽減の判定のときだけ年金の所得からさらに15万円引けます（このページでは引いていません）。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ $('out').textContent=yen(x.sum);
+ var z=[['軽減',x.kg?x.kg+'割軽減':'なし'],['月あたり（12で割る）',yen(Math.floor(x.sum/12))]];
+ x.parts.forEach(function(p){z.push([p.n+(p.cap?'（限度額）':''),p.hit?yen(p.v):'対象者なし'])});
+ $('res').innerHTML=z.map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('s').textContent='世帯の所得 '+yen(x.tot)+'（'+M.length+'人）→ '+(x.kg?x.kg+'割軽減。':'軽減なし。')+x.parts.filter(function(p){return p.hit}).map(function(p){return p.n+'：所得割'+yen(p.sh)+'＋均等割'+yen(p.eq)+'＋平等割'+yen(p.hh)+'＝'+yen(p.raw)+(p.cap?'→限度額'+yen(p.v):'')}).join('／')+'（100円未満切捨て。市区町村により端数処理や納める回数〔10回など〕が違います）';
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){u.set(k,$(k).value)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+function tables(){var h='<tr><th>加入者数</th><th>7割軽減</th><th>5割軽減</th><th>2割軽減</th></tr>';[1,2,3,4,5].forEach(function(n){h+='<tr><td>'+n+'人</td><td>43万円以下</td><td>'+(43+31*n)+'万円以下</td><td>'+(43+57*n)+'万円以下</td></tr>'});$('t2').innerHTML=h}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k))$(k).value=q.get(k)});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+tables();calc();
+})();
+</script>
+</body>
+</html>
