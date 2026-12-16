@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>住宅ローン控除の計算｜入居年・新築/中古・省エネ区分から毎年の控除額と13年の合計</title>
+<meta name="description" content="入居した年、新築か中古か、認定住宅・ZEH・省エネ基準・その他の区分、子育て世帯・若者夫婦世帯かどうか、借入額と金利から、住宅ローン控除（住宅借入金等特別控除）の毎年の額と合計を計算。所得税から引ききれない分の住民税（5％・97,500円まで）も。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jutakukoujo/">
+<meta property="og:title" content="住宅ローン控除の計算（入居年・省エネ区分・13年の合計）">
+<meta property="og:description" content="入居年と住宅の区分から、住宅ローン控除の毎年の額と合計を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jutakukoujo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "住宅ローン控除の計算", "url": "https://mirai-type-lab.github.io/jutakukoujo/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "住宅ローン控除はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "年末のローン残高（借入限度額まで）の0.7％が、所得税から引かれます。100円未満は切り捨てです。所得税から引ききれない分は、翌年の住民税から、所得税の課税総所得金額等の5％（最高97,500円）まで引かれます。"}}, {"@type": "Question", "name": "令和8年以降に入居すると何が変わった？", "acceptedAnswer": {"@type": "Answer", "text": "国税庁の案内（令和8年4月1日現在）では、令和8年から令和12年の入居が対象になり、中古（既存）の認定住宅・ZEH水準・省エネ基準適合住宅は控除期間が13年に、限度額も上がりました。新築の省エネ基準適合住宅は令和8・9年入居で借入限度2,000万円（子育て世帯・若者夫婦世帯は3,000万円）です。"}}, {"@type": "Question", "name": "省エネ基準を満たさない新築は？", "acceptedAnswer": {"@type": "Answer", "text": "令和6年以降に入居する新築の「その他の住宅」は、令和5年12月31日までに建築確認を受けたか令和6年6月30日までに建築されたものだけが対象で、借入限度2,000万円・10年です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>住宅ローン控除の計算</h1>
+<p class="sub">入居年と住宅の区分から、毎年の控除と合計（送信しません）</p>
+<h2>1. 入力</h2>
+<div class="card"><div class="g">
+<span>住み始めた年<small>令和4年〜令和12年の入居が対象（国税庁 令和8年4月1日現在）</small></span><select id="y"></select>
+<span>住み始めた月</span><select id="m"></select>
+<span>新築か中古か<small>買取再販は中古でなく新築側の扱いになる場合あり（このページでは中古として計算）</small></span><select id="k"><option value="n">新築・新築を買う</option><option value="o">中古（既存住宅）を買う</option></select>
+<span>住宅の区分<small>証明書（長期優良住宅の認定通知書・BELS など）で確認</small></span><select id="t"><option value="nin">認定長期優良・認定低炭素</option><option value="zeh">ZEH水準省エネ</option><option value="sho">省エネ基準適合</option><option value="etc">その他（省エネ基準を満たさない）</option></select>
+<span>新築の「その他」・令和10年以降の「省エネ基準」で、早い時期に建築確認を受けた？<small>その他：令和5年12月31日まで（または令和6年6月30日までに建築）／省エネ：令和9年12月31日まで（または令和10年6月30日までに建築）</small></span><select id="c"><option value="0">いいえ・わからない</option><option value="1">はい</option></select>
+<span>子育て世帯・若者夫婦世帯？<small>入居年の12月31日に、本人か配偶者が40歳未満で配偶者あり、または19歳未満の扶養親族あり</small></span><select id="f"><option value="0">いいえ</option><option value="1">はい</option></select>
+<span>床面積</span><select id="a"><option value="50">50㎡以上</option><option value="40">40㎡以上50㎡未満</option></select>
+<span>合計所得金額（円）<small>会社員なら給与所得。2,000万円以下（40〜50㎡は1,000万円以下）</small></span><input id="g" inputmode="decimal" value="5000000">
+<span>借入額（円）</span><input id="b" inputmode="decimal" value="40000000">
+<span>金利（年％）<small>変動でも今の金利で一定として目安</small></span><input id="r" inputmode="decimal" value="0.9">
+<span>返済年数<small>10年以上が条件</small></span><input id="n" inputmode="decimal" value="35">
+<span>年間の所得税（控除前・円）<small>源泉徴収票の「源泉徴収税額」など。復興特別所得税を除いた額が目安</small></span><input id="it" inputmode="decimal" value="150000">
+<span>所得税の課税総所得金額等（円）<small>住民税で引ける上限（5％・最高97,500円）に使う</small></span><input id="tx" inputmode="decimal" value="3000000">
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small id="ol">控除の合計（所得税＋住民税）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+</div>
+<h2>2. 年ごとの控除</h2>
+<div class="card tw"><table id="t2"></table></div>
+<h2>3. 入居年と区分ごとの借入限度額・控除期間</h2>
+<div class="card tw"><table id="t3"></table><p class="steps">（ ）は子育て世帯・若者夫婦世帯。年間の控除の上限は借入限度額×0.7％。0は対象外（早い時期の建築確認があれば2,000万円・10年）。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>住宅ローン控除はいくら？</dt><dd>年末のローン残高（借入限度額まで）の0.7％が、所得税から引かれます。100円未満は切り捨てです。所得税から引ききれない分は、翌年の住民税から、所得税の課税総所得金額等の5％（最高97,500円）まで引かれます。</dd><dt>令和8年以降に入居すると何が変わった？</dt><dd>国税庁の案内（令和8年4月1日現在）では、令和8年から令和12年の入居が対象になり、中古（既存）の認定住宅・ZEH水準・省エネ基準適合住宅は控除期間が13年に、限度額も上がりました。新築の省エネ基準適合住宅は令和8・9年入居で借入限度2,000万円（子育て世帯・若者夫婦世帯は3,000万円）です。</dd><dt>省エネ基準を満たさない新築は？</dt><dd>令和6年以降に入居する新築の「その他の住宅」は、令和5年12月31日までに建築確認を受けたか令和6年6月30日までに建築されたものだけが対象で、借入限度2,000万円・10年です。</dd><dt>40㎡台の家でも使える？</dt><dd>40㎡以上50㎡未満でも、合計所得金額が1,000万円以下の年は使えます。令和8年以降の入居では、40㎡台の家に子育て世帯・若者夫婦世帯の上乗せはありません。</dd><dt>最初の年はどうする？</dt><dd>会社員でも1年目は確定申告が必要で、2年目からは年末調整で受けられます。</dd></dl>
+<p class="warn">計算のもと：国税庁タックスアンサーNo.1211-1（新築）・No.1211-3（既存住宅）（どちらも令和8年4月1日現在法令等、2026年12月17日に本文の表と照合：0.7％、居住年ごとの控除期間と年間の控除限度額、特例対象個人の上乗せ、40〜50㎡は合計所得1,000万円以下、新築の「その他」「令和10年以降の省エネ基準」の建築確認の条件）、国土交通省「住宅ローン減税」（2026年6月 令和8年度税制改正を踏まえて更新）。住民税の5％・97,500円は横浜市・港区の案内（令和4〜7年入居の記載）によるもので、令和8年以降の入居も同じとして目安にしています。令和13年以降の入居は延長が決まるまで対象外として表示し、決まったら足します。ローン残高は元利均等・金利一定・住んだ翌月から返済として計算した目安で、実際は金融機関の残高証明書の額、家の取得対価が残高より少ない時はその額が上限です。実際の申告は税務署・税理士にご確認ください。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/loan/?utm_source=jutakukoujo&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済</a><a href="https://mirai-type-lab.github.io/kariire/?utm_source=jutakukoujo&amp;utm_medium=site&amp;utm_campaign=kariire">借入可能額</a><a href="https://mirai-type-lab.github.io/kuriage/?utm_source=jutakukoujo&amp;utm_medium=site&amp;utm_campaign=kuriage">繰り上げ返済</a><a href="https://mirai-type-lab.github.io/karikae/?utm_source=jutakukoujo&amp;utm_medium=site&amp;utm_campaign=karikae">借り換え</a><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=jutakukoujo&amp;utm_medium=site&amp;utm_campaign=shutokuzei">不動産取得税</a><a href="https://mirai-type-lab.github.io/toroku/?utm_source=jutakukoujo&amp;utm_medium=site&amp;utm_campaign=toroku">登録免許税</a><a href="https://mirai-type-lab.github.io/koteishisan/?utm_source=jutakukoujo&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=jutakukoujo&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/furusato/?utm_source=jutakukoujo&amp;utm_medium=site&amp;utm_campaign=furusato">ふるさと納税</a><a href="https://mirai-type-lab.github.io/?utm_source=jutakukoujo&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var K=['y','m','k','t','c','f','a','g','b','r','n','it','tx'];
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+function man(v){return v?(v/1e4).toLocaleString('ja-JP')+'万円':'対象外'}
+function num(i){var v=parseFloat(String($(i).value).replace(/[,，円\s]/g,''));return isFinite(v)?v:0}
+var L1=2022,L2=2030;/* 対象の入居年（延長が決まったら L2 を変える） */
+var now=new Date(),cy=now.getFullYear(),ys='',ms='';
+for(var i=Math.min(L1,cy-4);i<=Math.max(L2,cy+1);i++)ys+='<option value="'+i+'"'+(i===cy?' selected':'')+'>'+i+'年（令和'+(i-2018)+'年）</option>';$('y').innerHTML=ys;
+for(var j=1;j<=12;j++)ms+='<option value="'+j+'"'+(j===now.getMonth()+1?' selected':'')+'>'+j+'月</option>';$('m').innerHTML=ms;
+/* 借入限度額（円）と控除期間。[限度, 子育て等の限度, 年数] */
+function rule(y,k,t,c){
+ var M=1e4;
+ if(y<L1||y>L2)return null;
+ if(k==='n'){
+  if(y<=2023)return {nin:[5000,5000,13],zeh:[4500,4500,13],sho:[4000,4000,13],etc:[3000,3000,13]}[t].map(function(v,i){return i<2?v*M:v});
+  var r={nin:[4500,5000,13],zeh:[3500,4500,13]};
+  r.sho=y<=2025?[3000,4000,13]:y<=2027?[2000,3000,13]:(c?[2000,2000,10]:[0,0,0]);
+  r.etc=c?[2000,2000,10]:[0,0,0];
+  return r[t].map(function(v,i){return i<2?v*M:v});
+ }
+ var o=y<=2025?{nin:[3000,3000,10],zeh:[3000,3000,10],sho:[3000,3000,10],etc:[2000,2000,10]}:{nin:[3500,4500,13],zeh:[3500,4500,13],sho:[2000,3000,13],etc:[2000,2000,10]};
+ return o[t].map(function(v,i){return i<2?v*M:v});
+}
+function calc(){
+ var y=+$('y').value,mo=+$('m').value,k=$('k').value,t=$('t').value,c=$('c').value==='1',fam=$('f').value==='1',a=+$('a').value;
+ var g=num('g'),B=Math.max(0,num('b')),R=Math.max(0,num('r'))/100/12,N=Math.round(Math.max(0,num('n'))*12),IT=Math.max(0,num('it')),TX=Math.max(0,num('tx')),w=[];
+ var ru=rule(y,k,t,c),lim=0,yrs=0;
+ if(!ru)w.push(y>L2?y+'年の入居は、今の法令では対象外です（令和12年12月31日までの入居が対象）。延長が決まったらこのページに足します。':'令和3年以前の入居はこのページでは計算していません。');
+ else{
+  var up=fam&&a>=50&&y>=2024&&!(k==='o'&&y<=2025);
+  lim=up?ru[1]:ru[0];yrs=ru[2];
+  if(fam&&!up)w.push(a<50?'40㎡台の家には子育て世帯・若者夫婦世帯の上乗せはありません。':'この入居年・区分には子育て世帯・若者夫婦世帯の上乗せはありません。');
+  if(!lim)w.push(t==='etc'?'令和6年以降に入居する新築の「その他の住宅」は、令和5年12月31日までに建築確認（または令和6年6月30日までに建築）でないと対象外です。':'令和10年以降に入居する新築の省エネ基準適合住宅は、令和9年12月31日までに建築確認（または令和10年6月30日までに建築）でないと対象外です。');
+  if(c&&lim&&ru[2]===10&&k==='n')w.push('早い時期の建築確認の特例として、借入限度2,000万円・10年で計算しています。');
+ }
+ if(num('n')<10)w.push('返済期間が10年未満のローンは対象外です。');
+ var ginc=a<50?10000000:20000000;
+ if(g>ginc)w.push('合計所得金額が'+(ginc/1e4).toLocaleString('ja-JP')+'万円を超える年は控除を受けられません（このページでは毎年同じ所得として計算）。');
+ if(N<120)lim=0;if(g>ginc)lim=0;
+ var pay=N?(R?B*R/(1-Math.pow(1+R,-N)):B/N):0;
+ function bal(p){if(p>=N)return 0;return R?B*Math.pow(1+R,p)-pay*(Math.pow(1+R,p)-1)/R:B-pay*p}
+ var cap=Math.min(97500,Math.floor(TX*0.05)),rows='',tot=0,ti=0,tj=0;
+ for(var i=1;i<=yrs;i++){
+  var p=(12-mo)+12*(i-1),bl=Math.max(0,bal(p)),cr=lim?Math.floor(Math.min(bl,lim)*0.007/100)*100:0,ci=Math.min(cr,IT),cj=Math.min(cr-ci,cap);
+  tot+=ci+cj;ti+=ci;tj+=cj;
+  rows+='<tr><td>'+i+'年目（'+(y+i-1)+'年）</td><td>'+yen(bl)+'</td><td>'+yen(cr)+'</td><td>'+yen(ci)+'</td><td>'+yen(cj)+'</td></tr>';
+ }
+ $('t2').innerHTML='<tr><th>年</th><th>年末残高</th><th>控除できる額</th><th>所得税から</th><th>住民税から</th></tr>'+(rows||'<tr><td colspan="5">対象外です</td></tr>');
+ var c1=lim?Math.floor(Math.min(bal(12-mo),lim)*0.007/100)*100:0;
+ $('out').textContent=yen(tot);
+ $('res').innerHTML=[['借入限度額',man(lim)],['控除期間',yrs&&lim?yrs+'年':'-'],['1年目の控除できる額',yen(c1)],['毎月の返済',yen(pay)],['所得税からの合計',yen(ti)],['住民税からの合計',yen(tj)]].map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('st').textContent=lim?'1年目：年末残高 '+yen(bal(12-mo))+' と借入限度 '+man(lim)+' の少ない方×0.7％＝'+yen(c1)+'（100円未満切捨て）。所得税 '+yen(IT)+' から引き、残りは住民税から 上限 '+yen(cap)+'（課税総所得金額等×5％、最高97,500円）。':'控除の対象になりません。';
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ var tb='<tr><th>入居年</th><th>認定</th><th>ZEH</th><th>省エネ</th><th>その他</th></tr>';
+ [[2022,'令和4・5年'],[2024,'令和6・7年'],[2026,'令和8・9年'],[2028,'令和10〜12年']].forEach(function(z){
+  tb+='<tr><td>'+z[1]+' '+(k==='n'?'新築':'中古')+'</td>'+['nin','zeh','sho','etc'].map(function(q){var r=rule(z[0],k,q,false);return '<td>'+(r[0]?(r[0]/1e4)+(r[1]!==r[0]&&z[0]>=2024&&!(k==='o'&&z[0]<2026)?'（'+r[1]/1e4+'）':'')+'万・'+r[2]+'年':'0')+'</td>'}).join('')+'</tr>';
+ });
+ $('t3').innerHTML=tb;
+ try{var q=new URLSearchParams();K.forEach(function(k){var x=$(k).value;if(x!==''&&!(k==='y'&&x==String(cy))&&k!=='m')q.set(k,x)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k)){var x=q.get(k);if((k==='y'||k==='m')&&!$(k).querySelector('option[value="'+x+'"]'))return;$(k).value=x}});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
