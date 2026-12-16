@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一時所得の計算｜満期保険金・競馬の払戻金・懸賞金の税金（特別控除50万円・2分の1）</title>
+<meta name="description" content="生命保険の満期金・一時金、競馬や競輪の払戻金、懸賞の賞金などの一時所得を計算。受け取った額−使ったお金−特別控除50万円、その2分の1が課税の対象。所得税の税率から増える税金の目安と早見表。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/ichiji/">
+<meta property="og:title" content="一時所得の計算｜満期保険金・払戻金の税金はいくら？">
+<meta property="og:description" content="受け取った額と使ったお金から、一時所得と増える税金の目安を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/ichiji/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "一時所得の計算", "url": "https://mirai-type-lab.github.io/ichiji/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "一時所得の計算式は？", "acceptedAnswer": {"@type": "Answer", "text": "総収入金額から、その収入を得るために直接使ったお金と特別控除額（最高50万円）を引いた額が一時所得の金額です。税金の計算では、その2分の1を給与などほかの所得と合計します（国税庁タックスアンサーNo.1490）。"}}, {"@type": "Question", "name": "どんな物が一時所得？", "acceptedAnswer": {"@type": "Answer", "text": "懸賞や福引きの賞金品、競馬・競輪の払戻金（営利を目的とする継続的行為から生じたものを除く）、生命保険の一時金や損害保険の満期返戻金など、法人から贈与された金品、落とし物を届けたお礼（報労金）などです。"}}, {"@type": "Question", "name": "同じ年に2つ以上あったら？", "acceptedAnswer": {"@type": "Answer", "text": "その年の一時所得は合計し、特別控除の50万円も1年でまとめて最高50万円です。このページでは3つまで入れて合計できます。"}}, {"@type": "Question", "name": "引ける「使ったお金」は？", "acceptedAnswer": {"@type": "Answer", "text": "その収入を生んだ行為のため、またはその収入の原因が起きたことに伴って直接要した金額だけです。たとえば満期保険金なら払い込んだ保険料、払戻金なら当たった券を買ったお金などが考え方の基本です。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>一時所得の計算</h1>
+<p class="sub">満期保険金・払戻金・懸賞金、税金はいくら増える？（送信しません）</p>
+<h2>1. 受け取ったお金（同じ年の分）</h2>
+<div class="card"><div class="g"><span>1つ目 受け取った額（円）<small>満期保険金・払戻金・賞金など</small></span><input id="r1" inputmode="decimal" value="3000000"><span>1つ目 そのために使ったお金（円）<small>払い込んだ保険料・当たった券の代金など</small></span><input id="c1" inputmode="decimal" value="2200000"><span>2つ目 受け取った額（円）<small>なければ0</small></span><input id="r2" inputmode="decimal" value="0"><span>2つ目 そのために使ったお金（円）<small>なければ0</small></span><input id="c2" inputmode="decimal" value="0"><span>3つ目 受け取った額（円）<small>なければ0</small></span><input id="r3" inputmode="decimal" value="0"><span>3つ目 そのために使ったお金（円）<small>なければ0</small></span><input id="c3" inputmode="decimal" value="0">
+<span>今の所得税の税率<small>給与など、ほかの所得にかかっている一番上の税率</small></span><select id="t"><option value="5">5％（課税所得195万円以下）</option><option value="10">10％（〜330万円）</option><option value="20" selected>20％（〜695万円）</option><option value="23">23％（〜900万円）</option><option value="33">33％（〜1,800万円）</option><option value="40">40％（〜4,000万円）</option><option value="45">45％（4,000万円超）</option></select>
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>課税の対象になる額（一時所得の2分の1）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<p class="steps" id="s"></p>
+</div>
+<h2>2. 早見表（使ったお金0円・所得税20％の人）</h2>
+<div class="card tw"><table id="t2"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>一時所得の計算式は？</dt><dd>総収入金額から、その収入を得るために直接使ったお金と特別控除額（最高50万円）を引いた額が一時所得の金額です。税金の計算では、その2分の1を給与などほかの所得と合計します（国税庁タックスアンサーNo.1490）。</dd><dt>どんな物が一時所得？</dt><dd>懸賞や福引きの賞金品、競馬・競輪の払戻金（営利を目的とする継続的行為から生じたものを除く）、生命保険の一時金や損害保険の満期返戻金など、法人から贈与された金品、落とし物を届けたお礼（報労金）などです。</dd><dt>同じ年に2つ以上あったら？</dt><dd>その年の一時所得は合計し、特別控除の50万円も1年でまとめて最高50万円です。このページでは3つまで入れて合計できます。</dd><dt>引ける「使ったお金」は？</dt><dd>その収入を生んだ行為のため、またはその収入の原因が起きたことに伴って直接要した金額だけです。たとえば満期保険金なら払い込んだ保険料、払戻金なら当たった券を買ったお金などが考え方の基本です。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="steps">計算のしかた：受け取った額の合計−使ったお金の合計（マイナスは0）−特別控除（最高50万円）＝一時所得の金額。その2分の1を給与などと合計して税金を計算します（国税庁タックスアンサーNo.1490）。増える税金は、選んだ所得税率×1.021（復興特別所得税）＋住民税10％で出した目安です。税率の段をまたぐ時、扶養や配偶者の控除・社会保険料・国民健康保険料などへの影響、源泉分離課税になる物（一時払養老保険などの一定の差益・懸賞金付預貯金の懸賞金など、20.315％で申告できない物）はこの目安に入りません。保険の満期金は、保険料を払った人と受け取る人が違うと贈与税や相続税になることがあります。確かな額は税務署・税理士に確かめてください。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=ichiji&amp;utm_medium=site&amp;utm_campaign=shutokuzei">所得税</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=ichiji&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/kabuzei/?utm_source=ichiji&amp;utm_medium=site&amp;utm_campaign=kabuzei">株の税金</a><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=ichiji&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金の税金</a><a href="https://mirai-type-lab.github.io/joto/?utm_source=ichiji&amp;utm_medium=site&amp;utm_campaign=joto">譲渡所得</a><a href="https://mirai-type-lab.github.io/zouyo/?utm_source=ichiji&amp;utm_medium=site&amp;utm_campaign=zouyo">贈与税</a><a href="https://mirai-type-lab.github.io/entaizei/?utm_source=ichiji&amp;utm_medium=site&amp;utm_campaign=entaizei">延滞税</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['r1','c1','r2','c2','r3','c3','t'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','ichiji_calc')}catch(e){}}}
+function num(i){var s=String($(i).value).replace(/[,，、円]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});if(s==='')return 0;var x=parseFloat(s);return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function calc0(R,C,t){var g=Math.max(0,R-C),sp=Math.min(500000,g),ich=g-sp,half=Math.floor(ich/2),it=Math.floor(half*t*1021/100000),jt=Math.floor(half*0.1);return {g:g,sp:sp,ich:ich,half:half,it:it,jt:jt}}
+function calc(){
+ var R=0,C=0,bad=false,w=[];[1,2,3].forEach(function(i){var r=num('r'+i),c=num('c'+i);if(!isFinite(r)||!isFinite(c)||r<0||c<0||r>1e12||c>1e12){bad=true;return}R+=r;C+=c;if(c>r&&r>0)w.push(i+'つ目は使ったお金の方が多く、もうけはありません（ほかの一時所得と合計して計算しています）。')});
+ var t=parseFloat($('t').value);
+ if(bad){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='0以上の数字を入れてください';return}
+ var x=calc0(R,C,t);
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ $('out').textContent=yen(x.half);
+ var z=[['もうけ（受取−使った）',yen(x.g)],['特別控除',yen(x.sp)],['一時所得の金額',yen(x.ich)],['増える所得税の目安',yen(x.it)],['増える住民税の目安',yen(x.jt)],['合わせて増える目安',yen(x.it+x.jt)]];
+ $('res').innerHTML=z.map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('s').textContent='受取'+yen(R)+'−使ったお金'+yen(C)+'＝'+yen(x.g)+'、特別控除'+yen(x.sp)+'を引いて一時所得'+yen(x.ich)+'、その2分の1＝'+yen(x.half)+'。所得税 '+yen(x.half)+'×'+t+'％×1.021≒'+yen(x.it)+'、住民税 '+yen(x.half)+'×10％≒'+yen(x.jt)+'。'+(x.ich===0?'もうけが50万円以下なので一時所得は0円です。':'');
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!==''&&v!=='0')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+function tables(){
+ var S=[500000,700000,1000000,2000000,3000000,5000000,10000000],h='<tr><th>もうけ</th><th>一時所得</th><th>2分の1</th><th>増える税の目安</th></tr>';
+ S.forEach(function(s){var x=calc0(s,0,20);h+='<tr><td>'+(s/10000)+'万円</td><td>'+x.ich.toLocaleString('ja-JP')+'</td><td>'+x.half.toLocaleString('ja-JP')+'</td><td>'+(x.it+x.jt).toLocaleString('ja-JP')+'</td></tr>'});$('t2').innerHTML=h;
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k))$(k).value=q.get(k)});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+tables();calc();
+})();
+</script>
+</body>
+</html>
