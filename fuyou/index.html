@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扶養控除・特定親族特別控除の計算｜子ども・親の年収いくらまで？（令和8年分 62万円・136万円に対応）</title>
+<meta name="description" content="扶養する家族の生まれ年と給与収入（または合計所得金額）から、所得税の扶養控除（一般38万円・特定63万円・老人48万円/同居老親58万円）や19〜22歳の特定親族特別控除（最高63万円）と、税金が減る目安を計算。令和8年分（2026年分）の62万円・給与136万円・197万円に対応、年を選ぶと自動で切替。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/fuyou/">
+<meta property="og:title" content="扶養控除・特定親族特別控除の計算｜子ども・親の年収いくらまで？">
+<meta property="og:description" content="家族の生まれ年と年収から、扶養控除・特定親族特別控除と所得税が減る目安を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/fuyou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "扶養控除・特定親族特別控除の計算", "url": "https://mirai-type-lab.github.io/fuyou/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "扶養控除の金額は？", "acceptedAnswer": {"@type": "Answer", "text": "控除対象扶養親族（その年12月31日で16歳以上）1人につき、一般38万円、19歳以上23歳未満の特定扶養親族63万円、70歳以上の老人扶養親族48万円（あなたか配偶者の親・祖父母で同居なら58万円）です（国税庁タックスアンサーNo.1180）。"}}, {"@type": "Question", "name": "子どもや親の年収いくらまで扶養に入れる？", "acceptedAnswer": {"@type": "Answer", "text": "令和8年分（2026年分）からは、扶養親族の合計所得金額が62万円以下、給与だけなら給与収入136万円以下です（令和8年12月1日施行・令和8年分から）。令和7年分は58万円以下（給与123万円以下）でした。"}}, {"@type": "Question", "name": "大学生の子がアルバイトで136万円を超えたら？", "acceptedAnswer": {"@type": "Answer", "text": "19歳以上23歳未満なら、合計所得金額123万円以下（給与だけなら197万円以下、令和7年分は188万円以下）まで「特定親族特別控除」を受けられます。所得62万円超85万円以下で63万円、そこから61・51・41・31・21・11・6・3万円と段階的に減ります（国税庁タックスアンサーNo.1177）。"}}, {"@type": "Question", "name": "15歳以下の子は？", "acceptedAnswer": {"@type": "Answer", "text": "その年12月31日で16歳未満の子（年少扶養親族）は、所得税の扶養控除の対象になりません。"}}, {"@type": "Question", "name": "住民税や社会保険の扶養は？", "acceptedAnswer": {"@type": "Answer", "text": "このページは所得税だけです。住民税の扶養控除・特定親族特別控除は別の金額です。健康保険の扶養（いわゆる130万円など）は税金とは別の決まりなので、勤め先や健康保険組合で確かめてください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>扶養控除・特定親族特別控除の計算</h1>
+<p class="sub">家族の生まれ年と年収から、所得税の控除額と減る税金の目安（送信しません）</p>
+<h2>1. 入力</h2>
+<div class="card"><div class="g">
+<span>何年分？<small>2026年分から62万円・136万円に改正</small></span><select id="y"></select>
+<span>家族の生まれ年<small>年齢はその年の12月31日で決まります</small></span><select id="b"></select>
+<span>70歳以上のとき<small>あなたか配偶者の親・祖父母で同居か</small></span><select id="d"><option value="0">同居していない・親や祖父母ではない</option><option value="1">同居の親・祖父母（同居老親等）</option></select>
+<span>家族の金額の入れ方</span><select id="k"><option value="0">給与収入（年収・額面）</option><option value="1">合計所得金額</option></select>
+<span id="vl">家族の金額（円）</span><input id="v" inputmode="decimal" value="1500000">
+<span>あなたの所得税の税率<small>課税所得の一番上の税率</small></span><select id="t"><option value="5">5％（課税所得195万円以下）</option><option value="10" selected>10％（〜330万円）</option><option value="20">20％（〜695万円）</option><option value="23">23％（〜900万円）</option><option value="33">33％（〜1,800万円）</option><option value="40">40％（〜4,000万円）</option><option value="45">45％（4,000万円超）</option></select>
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small id="kind">所得税の控除額</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<p class="steps" id="s"></p>
+</div>
+<h2>2. 早見表（19〜22歳の子の給与収入→控除額）</h2>
+<div class="card tw"><table id="t2"></table></div>
+<h2>3. 年齢ごとの扶養控除</h2>
+<div class="card tw"><table id="t3"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>扶養控除の金額は？</dt><dd>控除対象扶養親族（その年12月31日で16歳以上）1人につき、一般38万円、19歳以上23歳未満の特定扶養親族63万円、70歳以上の老人扶養親族48万円（あなたか配偶者の親・祖父母で同居なら58万円）です（国税庁タックスアンサーNo.1180）。</dd><dt>子どもや親の年収いくらまで扶養に入れる？</dt><dd>令和8年分（2026年分）からは、扶養親族の合計所得金額が62万円以下、給与だけなら給与収入136万円以下です（令和8年12月1日施行・令和8年分から）。令和7年分は58万円以下（給与123万円以下）でした。</dd><dt>大学生の子がアルバイトで136万円を超えたら？</dt><dd>19歳以上23歳未満なら、合計所得金額123万円以下（給与だけなら197万円以下、令和7年分は188万円以下）まで「特定親族特別控除」を受けられます。所得62万円超85万円以下で63万円、そこから61・51・41・31・21・11・6・3万円と段階的に減ります（国税庁タックスアンサーNo.1177）。</dd><dt>15歳以下の子は？</dt><dd>その年12月31日で16歳未満の子（年少扶養親族）は、所得税の扶養控除の対象になりません。</dd><dt>住民税や社会保険の扶養は？</dt><dd>このページは所得税だけです。住民税の扶養控除・特定親族特別控除は別の金額です。健康保険の扶養（いわゆる130万円など）は税金とは別の決まりなので、勤め先や健康保険組合で確かめてください。</dd></dl>
+<p class="warn">計算のもと：国税庁タックスアンサーNo.1180「扶養控除」・No.1177「特定親族特別控除」（令和8年4月1日現在法令等、62万円の要件と62万円超の表は令和8年12月1日施行・令和8年分から）、「暮らしの税情報」令和8年度版。給与収入からの換算は、給与所得控除（2025年分は最低65万円、2026年分以後は最低74万円として）で計算した目安です。生計を一にしていること、青色・白色の事業専従者でないこと、ほかの人の扶養や配偶者控除に入っていないことなどの条件があります。2027年分以後に改正があれば国税庁の発表で確かめてください。控除を受けるには、年末調整の「扶養控除等申告書」「特定親族特別控除申告書」か確定申告書への記入が要ります。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/nenmatsu/?utm_source=fuyou&amp;utm_medium=site&amp;utm_campaign=nenmatsu">年末調整</a><a href="https://mirai-type-lab.github.io/haiguusha/?utm_source=fuyou&amp;utm_medium=site&amp;utm_campaign=haiguusha">配偶者控除</a><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=fuyou&amp;utm_medium=site&amp;utm_campaign=shutokuzei">所得税</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=fuyou&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=fuyou&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a><a href="https://mirai-type-lab.github.io/jidouteate/?utm_source=fuyou&amp;utm_medium=site&amp;utm_campaign=jidouteate">児童手当</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['y','b','d','k','v','t'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','fuyou_calc')}catch(e){}}}
+var cy=new Date().getFullYear(),ys='';for(var i=Math.min(cy-1,2025);i<=cy+1;i++)ys+='<option value="'+i+'"'+(i===cy?' selected':'')+'>'+i+'年分</option>';$('y').innerHTML=ys;
+var bs='';for(var i=cy+1;i>=cy-105;i--)bs+='<option value="'+i+'"'+(i===cy-20?' selected':'')+'>'+i+'年生まれ</option>';$('b').innerHTML=bs;
+function num(i){var s=String($(i).value).replace(/[,，、円]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});if(s==='')return 0;var x=parseFloat(s);return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function man(x){return (x/10000).toLocaleString('ja-JP')+'万円'}
+function rule(y){return y<=2025?{lo:580000,mn:650000,nm:'令和7年分'}:{lo:620000,mn:740000,nm:'令和8年分以後'}}
+function kk(s,mn){var k;if(s<=3600000)k=s*0.3+80000;else if(s<=6600000)k=s*0.2+440000;else if(s<=8500000)k=s*0.1+1100000;else k=1950000;k=Math.max(mn,k);return Math.min(s,Math.floor(k))}
+var TK=[[850000,63],[900000,61],[950000,51],[1000000,41],[1050000,31],[1100000,21],[1150000,11],[1200000,6],[1230000,3]];
+function ded(sp,age,dk,R){
+ if(age<0)return {v:0,c:'なし',why:'その年にはまだ生まれていません。'};
+ if(age<16)return {v:0,c:'なし',why:'その年12月31日で16歳未満（年少扶養親族）なので、所得税の扶養控除はありません。'};
+ var tok=age>=19&&age<=22;
+ if(sp<=R.lo){if(tok)return {v:630000,c:'扶養控除（特定扶養親族）'};if(age>=70)return dk?{v:580000,c:'扶養控除（同居老親等）'}:{v:480000,c:'扶養控除（老人扶養親族）'};return {v:380000,c:'扶養控除（一般）'}}
+ if(tok){for(var i=0;i<TK.length;i++)if(sp<=TK[i][0])return {v:TK[i][1]*10000,c:'特定親族特別控除'};return {v:0,c:'なし',why:'19〜22歳でも、合計所得金額が123万円を超えると特定親族特別控除は受けられません。'}}
+ return {v:0,c:'なし',why:'合計所得金額が'+man(R.lo)+'を超えるので扶養控除は受けられません（特定親族特別控除は19〜22歳だけ）。'}}
+function calc(){
+ var y=parseInt($('y').value,10),R=rule(y),age=y-parseInt($('b').value,10),dk=$('d').value==='1',kd=$('k').value==='1',t=parseFloat($('t').value),x=num('v'),w=[];
+ $('vl').textContent=kd?'家族の合計所得金額（円）':'家族の給与収入（円）';
+ if(!isFinite(x)||x<0||x>1e11){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='0以上の数字を入れてください';return}
+ var sp=kd?x:x-kk(x,R.mn);
+ var d=ded(sp,age,dk,R),red=Math.floor(d.v*t*1021/100000);
+ if(d.why)w.push(d.why);
+ if(y>=2027&&!kd)w.push(y+'年分は、令和8年分のしくみ（給与所得控除の最低74万円）で計算しています。改正があれば変わります。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ $('kind').textContent=d.c==='なし'?'所得税の控除額':'所得税の'+d.c;$('out').textContent=yen(d.v);
+ var z=[['12月31日の年齢',(age<0?'-':age+'歳')],['家族の合計所得金額',yen(sp)],['控除額',yen(d.v)],['所得税が減る目安',yen(red)]];
+ $('res').innerHTML=z.map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('s').textContent=(kd?'':'給与収入 '+yen(x)+'−給与所得控除 '+yen(x-sp)+'＝')+'合計所得 '+yen(sp)+'。'+R.nm+'は '+man(R.lo)+'以下なら扶養控除、19〜22歳は'+man(R.lo)+'超123万円以下で特定親族特別控除。控除額 '+yen(d.v)+'×'+t+'％×1.021≒'+yen(red)+'（所得税・復興特別所得税）。住民税は別の計算です。';
+ ev();
+ try{var q=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!==''&&v!=='0'&&!(k==='y'&&v==String(cy))&&!(k==='b'&&v==String(cy-20)))q.set(k,v)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+function tables(){
+ var y=parseInt($('y').value,10),R=rule(y),S=[1000000,1230000,1360000,1500000,1600000,1650000,1700000,1750000,1800000,1850000,1880000,1900000,1950000,1970000,2000000],h='<tr><th>子の給与収入</th><th>合計所得</th><th>控除</th><th>控除額</th></tr>';
+ S.forEach(function(s){var sp=s-kk(s,R.mn),d=ded(sp,20,false,R);h+='<tr><td>'+man(s)+'</td><td>'+man(sp)+'</td><td>'+(d.c==='なし'?'なし':d.c.indexOf('特別')>=0?'特定親族特別控除':'扶養控除')+'</td><td>'+man(d.v)+'</td></tr>'});$('t2').innerHTML=h;
+ var g='<tr><th>12月31日の年齢</th><th>区分</th><th>控除額</th></tr><tr><td>15歳以下</td><td>年少扶養親族</td><td>なし</td></tr><tr><td>16〜18歳</td><td>一般</td><td>38万円</td></tr><tr><td>19〜22歳</td><td>特定扶養親族</td><td>63万円</td></tr><tr><td>23〜69歳</td><td>一般</td><td>38万円</td></tr><tr><td>70歳以上</td><td>老人扶養親族</td><td>48万円</td></tr><tr><td>70歳以上</td><td>同居老親等</td><td>58万円</td></tr>';
+ g+='<tr><td colspan="3">'+y+'年分：16歳以上は'+(y-16)+'年以前の生まれ、19〜22歳は'+(y-22)+'〜'+(y-19)+'年生まれ、70歳以上は'+(y-70)+'年以前の生まれ。家族の合計所得金額 '+man(R.lo)+'以下が条件。</td></tr>';$('t3').innerHTML=g;
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k)){var x=q.get(k);if(k!=='v'&&!$(k).querySelector('option[value="'+x+'"]'))return;$(k).value=x}});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+$('y').addEventListener('change',tables);
+tables();calc();
+})();
+</script>
+</body>
+</html>
