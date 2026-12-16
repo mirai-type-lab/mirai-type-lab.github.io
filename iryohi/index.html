@@ -135,7 +135,7 @@ var $=function(i){return document.getElementById(i)};
 function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
 function yen(n){return Math.round(n).toLocaleString('ja-JP')}
 function kyuyoKojo(s,min){var k;if(s<=3600000)k=s*0.3+80000;else if(s<=6600000)k=s*0.2+440000;else if(s<=8500000)k=s*0.1+1100000;else k=1950000;k=Math.max(min,k);return Math.min(s,Math.floor(k))}
-function kisoI(g){if(g<=1320000)return 1040000;if(g<=3360000)return 880000;if(g<=4890000)return 680000;if(g<=6550000)return 670000;if(g<=23500000)return 620000;if(g<=24000000)return 480000;if(g<=24500000)return 320000;if(g<=25000000)return 160000;return 0}
+function kisoI(g){if(g<=4890000)return 1040000;if(g<=6550000)return 670000;if(g<=23500000)return 620000;if(g<=24000000)return 480000;if(g<=24500000)return 320000;if(g<=25000000)return 160000;return 0}
 function kisoJ(g){if(g<=24000000)return 430000;if(g<=24500000)return 290000;if(g<=25000000)return 150000;return 0}
 function zeiI(t){t=Math.floor(Math.max(0,t)/1000)*1000;var b=[[1950000,.05,0],[3300000,.10,97500],[6950000,.20,427500],[9000000,.23,636000],[18000000,.33,1536000],[40000000,.40,2796000],[1/0,.45,4796000]];for(var i=0;i<b.length;i++)if(t<=b[i][0])return Math.floor(Math.floor(t*b[i][1]-b[i][2])*1.021/100)*100;}
 function base(o){

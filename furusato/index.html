@@ -135,7 +135,7 @@ function yen(n){return Math.round(n).toLocaleString('ja-JP')}
 // 給与所得控除（min：所得税は令和8年分74万円、住民税は65万円）
 function kyuyoKojo(s,min){var k;if(s<=3600000)k=s*0.3+80000;else if(s<=6600000)k=s*0.2+440000;else if(s<=8500000)k=s*0.1+1100000;else k=1950000;k=Math.max(min,k);return Math.min(s,Math.floor(k))}
 // 所得税の基礎控除（令和8年分の改正後）
-function kisoI(g){if(g<=1320000)return 1040000;if(g<=3360000)return 880000;if(g<=4890000)return 680000;if(g<=6550000)return 670000;if(g<=23500000)return 620000;if(g<=24000000)return 480000;if(g<=24500000)return 320000;if(g<=25000000)return 160000;return 0}
+function kisoI(g){if(g<=4890000)return 1040000;if(g<=6550000)return 670000;if(g<=23500000)return 620000;if(g<=24000000)return 480000;if(g<=24500000)return 320000;if(g<=25000000)return 160000;return 0}
 function kisoJ(g){if(g<=24000000)return 430000;if(g<=24500000)return 290000;if(g<=25000000)return 150000;return 0}
 function rate(t){t=Math.floor(t/1000)*1000;if(t<=0)return 0;if(t<=1950000)return .05;if(t<=3300000)return .10;if(t<=6950000)return .20;if(t<=9000000)return .23;if(t<=18000000)return .33;if(t<=40000000)return .40;return .45}
 function calc(o){

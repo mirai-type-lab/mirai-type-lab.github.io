@@ -285,6 +285,7 @@ https://mirai-type-lab.github.io/kekkon/
 https://mirai-type-lab.github.io/kenpei/
 https://mirai-type-lab.github.io/kessho/
 https://mirai-type-lab.github.io/ketsueki/
+https://mirai-type-lab.github.io/kifukin/
 https://mirai-type-lab.github.io/kihaku/
 https://mirai-type-lab.github.io/kinri/
 https://mirai-type-lab.github.io/kitai/
@@ -411,4 +412,3 @@ https://mirai-type-lab.github.io/zasson/
 https://mirai-type-lab.github.io/zenka/
 https://mirai-type-lab.github.io/zettaichi/
 https://mirai-type-lab.github.io/zouyo/
-https://mirai-type-lab.github.io/kifukin/

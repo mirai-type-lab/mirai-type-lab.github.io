@@ -133,7 +133,7 @@ function half(x){var f=Math.floor(x),r=x-f;return r>0.5+1e-9?f+1:f} // 本人負
 function num(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
 function yen(n){return Math.round(n).toLocaleString('ja-JP')}
 function kyuyoKojo(s,min){var k;if(s<=3600000)k=s*0.3+80000;else if(s<=6600000)k=s*0.2+440000;else if(s<=8500000)k=s*0.1+1100000;else k=1950000;k=Math.max(min,k);return Math.min(s,Math.floor(k))}
-function kiso(g){if(g<=1320000)return 1040000;if(g<=3360000)return 880000;if(g<=4890000)return 680000;if(g<=6550000)return 670000;if(g<=23500000)return 620000;if(g<=24000000)return 480000;if(g<=24500000)return 320000;if(g<=25000000)return 160000;return 0}
+function kiso(g){if(g<=4890000)return 1040000;if(g<=6550000)return 670000;if(g<=23500000)return 620000;if(g<=24000000)return 480000;if(g<=24500000)return 320000;if(g<=25000000)return 160000;return 0}
 function shotoku(t){t=Math.floor(t/1000)*1000;if(t<=0)return 0;var x;if(t<=1950000)x=t*0.05;else if(t<=3300000)x=t*0.1-97500;else if(t<=6950000)x=t*0.2-427500;else if(t<=9000000)x=t*0.23-636000;else if(t<=18000000)x=t*0.33-1536000;else if(t<=40000000)x=t*0.4-2796000;else x=t*0.45-4796000;return Math.floor(x*1.021/100)*100}
 function calc(o){
   var rate=(o.myrate>0?o.myrate:o.kenrate)+(o.kaigo?KAIGO:0)+KODOMO;
