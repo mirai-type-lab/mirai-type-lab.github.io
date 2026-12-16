@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年金の所得の計算｜公的年金等控除と雑所得・確定申告不要の目安（65歳未満/以上）</title>
+<meta name="description" content="老齢年金・企業年金などの公的年金等の収入から、公的年金等控除額と雑所得の金額を計算。65歳未満・65歳以上、年金以外の所得1,000万円・2,000万円での違い、確定申告不要制度（年金400万円以下・ほかの所得20万円以下）の目安と早見表。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/nenkinshotoku/">
+<meta property="og:title" content="年金の所得の計算｜公的年金等控除はいくら？">
+<meta property="og:description" content="年金の収入と年齢から、公的年金等控除額・雑所得・確定申告不要の目安を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/nenkinshotoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "年金の所得の計算（公的年金等控除）", "url": "https://mirai-type-lab.github.io/nenkinshotoku/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "65歳以上で年金が年110万円以下なら？", "acceptedAnswer": {"@type": "Answer", "text": "年金以外の合計所得金額が1,000万円以下なら、公的年金等控除額が最低110万円なので、年金の雑所得は0円です（65歳未満は最低60万円）。"}}, {"@type": "Question", "name": "65歳以上かどうかはいつで決まる？", "acceptedAnswer": {"@type": "Answer", "text": "その年の12月31日の年齢で決まります。国税庁の案内では令和8年分は昭和37年1月1日以前に生まれた人が65歳以上です。"}}, {"@type": "Question", "name": "確定申告はしなくていい？", "acceptedAnswer": {"@type": "Answer", "text": "公的年金等の収入が400万円以下で、そのすべてが源泉徴収の対象であり、年金以外の所得が20万円以下なら、所得税の確定申告は不要です（確定申告不要制度、国税庁No.1600）。医療費控除などで税金が戻る時は申告できます。住民税の申告が要る場合があります。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>年金の所得の計算</h1>
+<p class="sub">公的年金等控除・雑所得・確定申告不要の目安（送信しません）</p>
+<h2>1. 年金の収入を入れる</h2>
+<div class="card"><div class="g">
+<span>何年分？<small>その年の12月31日の年齢で区分</small></span><select id="y"></select>
+<span>生まれた年（西暦）<small>65歳以上かどうかを自動で判定</small></span><input id="b" inputmode="numeric" value="1955">
+<span>公的年金等の収入（年額・円）<small>老齢基礎・厚生年金、企業年金、iDeCo年金など（税引き前）</small></span><input id="p" inputmode="decimal" value="2500000">
+<span>年金以外の所得（円）<small>給与所得・事業所得など。なければ0</small></span><input id="o" inputmode="decimal" value="0">
+</div>
+<p class="steps" id="age"></p>
+<p class="warn" id="w" hidden></p>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>年金の雑所得の金額</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<p class="steps" id="s"></p>
+</div>
+<h2>2. 早見表（年金以外の所得1,000万円以下）</h2>
+<div class="card tw"><table id="t2"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>65歳以上で年金が年110万円以下なら？</dt><dd>年金以外の合計所得金額が1,000万円以下なら、公的年金等控除額が最低110万円なので、年金の雑所得は0円です（65歳未満は最低60万円）。</dd><dt>65歳以上かどうかはいつで決まる？</dt><dd>その年の12月31日の年齢で決まります。国税庁の案内では令和8年分は昭和37年1月1日以前に生まれた人が65歳以上です（1月1日生まれの人は前の日の12月31日に年をとる扱いのため）。</dd><dt>確定申告はしなくていい？</dt><dd>公的年金等の収入が400万円以下で、そのすべてが源泉徴収の対象であり、年金以外の所得が20万円以下なら、所得税の確定申告は不要です（確定申告不要制度、国税庁No.1600）。医療費控除などで税金が戻る時は申告できます。住民税の申告が要る場合があります。</dd><dt>遺族年金・障害年金は？</dt><dd>遺族年金と障害年金は税金がかからないので、ここには入れません。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="steps">計算のしかた：公的年金等に係る雑所得の速算表（令和2年分以後、国税庁タックスアンサーNo.1600・「高齢者と税（年金と税）」令和8年度版で照合）。年金以外の合計所得金額が1,000万円以下の時、65歳未満は 130万円未満：収入−60万円、130万〜410万円未満：収入×75％−27.5万円、410万〜770万円未満：×85％−68.5万円、770万〜1,000万円未満：×95％−145.5万円、1,000万円以上：収入−195.5万円。65歳以上は 330万円未満：収入−110万円、330万円以上は65歳未満と同じ式。年金以外の所得が1,000万円超2,000万円以下なら控除が10万円、2,000万円超なら20万円少なくなります。所得税・住民税の額は、基礎控除や扶養・社会保険料などで人ごとに変わるのでここでは出していません。確かな額は税務署・年金事務所・市区町村に確かめてください。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=nenkinshotoku&amp;utm_medium=site&amp;utm_campaign=nenkin">年金</a><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=nenkinshotoku&amp;utm_medium=site&amp;utm_campaign=shutokuzei">所得税</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=nenkinshotoku&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/ideco/?utm_source=nenkinshotoku&amp;utm_medium=site&amp;utm_campaign=ideco">iDeCo</a><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=nenkinshotoku&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除</a><a href="https://mirai-type-lab.github.io/hokenryo/?utm_source=nenkinshotoku&amp;utm_medium=site&amp;utm_campaign=hokenryo">生命保険料控除</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['y','b','p','o'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','nenkinshotoku_calc')}catch(e){}}}
+function num(i){var s=String($(i).value).replace(/[,，、円]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});if(s==='')return 0;var x=parseFloat(s);return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+var Y0=new Date().getFullYear();for(var yy=Y0+1;yy>=Y0-4;yy--){var op=document.createElement('option');op.value=yy;op.textContent=yy+'年分（令和'+(yy-2018)+'年分）';if(yy===Y0)op.selected=true;$('y').appendChild(op)}
+// 雑所得（年金以外の所得 1,000万円以下の基準、adj=0/10万/20万）
+function zatsu(P,old,adj){var z;
+ if(old&&P<3300000)z=P-(1100000-adj);
+ else if(P<1300000)z=P-(600000-adj);
+ else if(P<4100000)z=Math.floor(P*0.75)-(275000-adj);
+ else if(P<7700000)z=Math.floor(P*0.85)-(685000-adj);
+ else if(P<10000000)z=Math.floor(P*0.95)-(1455000-adj);
+ else z=P-(1955000-adj);
+ return Math.max(0,z)}
+function calc(){
+ var y=parseInt($('y').value,10),b=num('b'),P=num('p'),O=num('o');
+ if(!isFinite(b)||b<1900||b>y||!isFinite(P)||P<0||P>1e11||!isFinite(O)||O<0||O>1e12){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='生まれた年と0以上の金額を入れてください';$('age').textContent='';return}
+ var old=(y-b)>=65; // 12月31日の年齢（1月1日生まれは前年生まれと同じ扱い→下で注記）
+ var by=y-65;
+ $('age').textContent=y+'年分は、'+(by+1)+'年1月1日以前に生まれた人が65歳以上です（'+by+'年以前の生まれは65歳以上、'+(by+1)+'年は1月1日生まれだけ65歳以上）。→ この計算は '+(old?'65歳以上':'65歳未満')+' で計算。';
+ var adj=O>20000000?200000:(O>10000000?100000:0);
+ var z=zatsu(P,old,adj),ko=P-z;
+ $('out').textContent=yen(z);
+ var fu=(P<=4000000&&O<=200000);
+ var w=[];if(b===by+1)w.push((by+1)+'年1月1日生まれの人は65歳以上です。その場合は生まれた年に'+by+'を入れると65歳以上で計算できます。');if(adj)w.push('年金以外の所得が'+(adj===100000?'1,000万円超2,000万円以下':'2,000万円超')+'なので、控除が'+(adj/10000)+'万円少なくなっています。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ var zz=[['公的年金等控除額',yen(ko)],['年金の雑所得',yen(z)],['年金以外の所得',yen(O)],['合計所得金額の目安',yen(z+O)],['確定申告不要制度',fu?'条件に当たる':'当たらない'],['年齢区分',old?'65歳以上':'65歳未満']];
+ $('res').innerHTML=zz.map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('s').textContent='年金収入'+yen(P)+'−公的年金等控除'+yen(ko)+'＝雑所得'+yen(z)+'。'+(fu?'年金400万円以下・ほかの所得20万円以下なので、年金がすべて源泉徴収の対象なら所得税の確定申告は不要です（医療費控除などで戻る時は申告できます）。':'確定申告不要制度の条件（年金400万円以下・ほかの所得20万円以下）に当たらないので、原則として確定申告が要ります。');
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!==''&&v!=='0')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+function tables(){
+ var S=[600000,1100000,1500000,2000000,2500000,3000000,3500000,4000000,5000000,8000000],h='<tr><th>年金収入</th><th>65歳未満 雑所得</th><th>65歳以上 雑所得</th></tr>';
+ S.forEach(function(s){h+='<tr><td>'+(s/10000)+'万円</td><td>'+zatsu(s,false,0).toLocaleString('ja-JP')+'</td><td>'+zatsu(s,true,0).toLocaleString('ja-JP')+'</td></tr>'});$('t2').innerHTML=h;
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k))$(k).value=q.get(k)});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+tables();calc();
+})();
+</script>
+</body>
+</html>
