@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寄附金控除の計算｜所得控除と税額控除どちらが得か（認定NPO・公益法人・政党、令和8年分対応）</title>
+<meta name="description" content="寄附をした時の寄附金控除を計算。特定寄附金（ふるさと納税など）の所得控除と、認定NPO法人・公益社団法人等（40％）・政党等（30％）の税額控除を比べ、所得税が減る額が一番多い組み合わせを表示。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kifukin/">
+<meta property="og:title" content="寄附金控除の計算（所得控除と税額控除の比較）">
+<meta property="og:description" content="寄附した額から、寄附金控除と税額控除で所得税がいくら減るかを計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kifukin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "寄附金控除の計算", "url": "https://mirai-type-lab.github.io/kifukin/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "寄附金控除（所得控除）はどう計算する？", "acceptedAnswer": {"@type": "Answer", "text": "特定寄附金の合計額と総所得金額等の40％の、低い方から2,000円を引いた額です（国税庁タックスアンサーNo.1150）。ふるさと納税も特定寄附金に入ります。"}}, {"@type": "Question", "name": "税額控除を選べる寄附は？", "acceptedAnswer": {"@type": "Answer", "text": "認定NPO法人等・一定の公益社団法人等（学校法人・社会福祉法人などで証明を受けた法人）への寄附と、政党・政治資金団体への寄附です。所得控除と税額控除のどちらか有利な方を、寄附先の区分ごとに選べます。"}}, {"@type": "Question", "name": "税額控除の額は？", "acceptedAnswer": {"@type": "Answer", "text": "認定NPO法人等・公益社団法人等は（寄附金−2,000円）×40％、政党等は（寄附金−2,000円）×30％で、100円未満は切り捨て。寄附金は総所得金額等の40％まで、控除額は所得税額の25％まで（認定NPOと公益社団等は合わせて25％、政党等は別に25％）です（No.1263・1266・1260）。"}}, {"@type": "Question", "name": "会社員でも申告が要る？", "acceptedAnswer": {"@type": "Answer", "text": "寄附金控除は年末調整では引けないので、確定申告が必要です。ふるさと納税だけで寄附先が5か所以内なら、ワンストップ特例も使えます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>寄附金控除の計算（所得控除と税額控除）</h1>
+<p class="sub">寄附した額を入れると、所得税が減る額が一番多い選び方（送信しません）</p>
+<h2>1. 入力</h2>
+<div class="card"><div class="g">
+<span>何年分？<small>寄附した年</small></span><select id="y"></select>
+<span>あなたの金額の入れ方</span><select id="k"><option value="0">給与収入（年収・額面）</option><option value="1">総所得金額等</option></select>
+<span id="vl">あなたの金額（円）</span><input id="v" inputmode="decimal" value="5000000">
+<span>あなたの所得税の税率<small>課税所得の一番上の税率</small></span><select id="t"><option value="5">5％（課税所得195万円以下）</option><option value="10" selected>10％（〜330万円）</option><option value="20">20％（〜695万円）</option><option value="23">23％（〜900万円）</option><option value="33">33％（〜1,800万円）</option><option value="40">40％（〜4,000万円）</option><option value="45">45％（4,000万円超）</option></select>
+<span>所得税額（円）<small>税額控除の上限（25％）に使う。源泉徴収票の「源泉徴収税額」が目安</small></span><input id="x" inputmode="decimal" value="150000">
+<span>特定寄附金（円）<small>国・自治体（ふるさと納税を含む）・指定寄附金など、所得控除だけの物</small></span><input id="a" inputmode="decimal" value="0">
+<span>認定NPO法人等への寄附（円）</span><input id="n" inputmode="decimal" value="30000">
+<span>公益社団法人等への寄附（円）<small>税額控除の証明がある学校法人・社会福祉法人なども</small></span><input id="p" inputmode="decimal" value="0">
+<span>政党・政治資金団体への寄附（円）</span><input id="s" inputmode="decimal" value="0">
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>所得税が減る額（一番多い選び方）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+</div>
+<h2>2. 選び方ごとの比較</h2>
+<div class="card tw"><table id="t2"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>寄附金控除（所得控除）はどう計算する？</dt><dd>特定寄附金の合計額と総所得金額等の40％の、低い方から2,000円を引いた額です（国税庁タックスアンサーNo.1150）。ふるさと納税も特定寄附金に入ります。</dd><dt>税額控除を選べる寄附は？</dt><dd>認定NPO法人等・一定の公益社団法人等（学校法人・社会福祉法人などで証明を受けた法人）への寄附と、政党・政治資金団体への寄附です。所得控除と税額控除のどちらか有利な方を、寄附先の区分ごとに選べます。</dd><dt>税額控除の額は？</dt><dd>認定NPO法人等・公益社団法人等は（寄附金−2,000円）×40％、政党等は（寄附金−2,000円）×30％で、100円未満は切り捨て。寄附金は総所得金額等の40％まで、控除額は所得税額の25％まで（認定NPOと公益社団等は合わせて25％、政党等は別に25％）です（No.1263・1266・1260）。</dd><dt>会社員でも申告が要る？</dt><dd>寄附金控除は年末調整では引けないので、確定申告が必要です。ふるさと納税だけで寄附先が5か所以内なら、ワンストップ特例も使えます。</dd></dl>
+<p class="warn">計算のもと：国税庁タックスアンサーNo.1150「寄附金控除」・No.1263「認定NPO法人に寄附をしたとき」・No.1266「公益社団法人等に寄附をしたとき」・No.1260「政党等寄附金特別控除制度」（いずれも令和8年4月1日現在法令等。政党等は令和11年12月31日までに支払った寄附が対象）。2,000円と総所得金額等の40％は、所得控除にした寄附から先に使い、残りを税額控除に回して計算しています。所得控除で減る税は「控除額×税率×1.021」、税額控除で減る税は「控除額×1.021」の目安です。給与収入からの換算は給与所得控除（2025年分は最低65万円、2026年分以後は最低74万円）で計算した目安です。寄附先が対象の法人か、住民税の寄附金税額控除（ふるさと納税・都道府県や市区町村が指定した寄附）は、国税庁・税務署・市区町村で確かめてください。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=kifukin&amp;utm_medium=site&amp;utm_campaign=shutokuzei">所得税</a><a href="https://mirai-type-lab.github.io/furusato/?utm_source=kifukin&amp;utm_medium=site&amp;utm_campaign=furusato">ふるさと納税</a><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=kifukin&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除</a><a href="https://mirai-type-lab.github.io/zasson/?utm_source=kifukin&amp;utm_medium=site&amp;utm_campaign=zasson">雑損控除</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=kifukin&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=kifukin&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['y','k','v','t','x','a','n','p','s'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kifukin_calc')}catch(e){}}}
+var cy=new Date().getFullYear(),ys='';for(var i=Math.min(cy-1,2025);i<=cy+1;i++)ys+='<option value="'+i+'"'+(i===cy?' selected':'')+'>'+i+'年分</option>';$('y').innerHTML=ys;
+function num(i){var s=String($(i).value).replace(/[,，、円]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});if(s==='')return 0;var x=parseFloat(s);return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function kk(s,mn){var k;if(s<=1900000)k=Math.max(mn,s*0.3+80000);else if(s<=3600000)k=s*0.3+80000;else if(s<=6600000)k=s*0.2+440000;else if(s<=8500000)k=s*0.1+1100000;else k=1950000;k=Math.max(mn,k);return Math.min(s,Math.floor(k))}
+var NM=['認定NPO','公益社団等','政党等'],RT=[40,40,30];
+function f100(x){return Math.floor(x/100)*100}
+function one(sp,tax,t,a,amt,mask){
+ var D=a,i;for(i=0;i<3;i++)if(!(mask&(1<<i)))D+=amt[i];
+ var cap=Math.floor(sp*0.4),ded=Math.max(0,Math.min(D,cap)-2000),capR=Math.max(0,cap-D),r2=Math.max(0,2000-D),cr=[0,0,0];
+ for(i=0;i<3;i++)if(mask&(1<<i)){var b=Math.min(amt[i],capR);capR-=b;var d=Math.min(b,r2);r2-=d;cr[i]=f100((b-d)*RT[i]/100)}
+ var lim=f100(tax*0.25),c1=cr[0]+cr[1];if(c1>lim){var o=c1-lim;if(cr[1]>=o)cr[1]-=o;else{cr[0]-=o-cr[1];cr[1]=0}}
+ cr[2]=Math.min(cr[2],lim);var ct=cr[0]+cr[1]+cr[2];ct=Math.min(ct,tax);
+ var red=Math.floor(ded*t*1021/100000)+Math.floor(ct*1021/1000);
+ return {mask:mask,ded:ded,cr:cr,ct:ct,red:red}}
+function lab(m,amt){var u=[];for(var i=0;i<3;i++)if(amt[i]>0)u.push(NM[i]+(m&(1<<i)?'＝税額控除':'＝所得控除'));return u.length?u.join('・'):'所得控除のみ'}
+function calc(){
+ var y=parseInt($('y').value,10),mn=y<=2025?650000:740000,kd=$('k').value==='1',v=num('v'),t=parseFloat($('t').value),tax=num('x'),a=num('a'),amt=[num('n'),num('p'),num('s')],w=[];
+ $('vl').textContent=kd?'あなたの総所得金額等（円）':'あなたの給与収入（円）';
+ if([v,tax,a].concat(amt).some(function(q){return !isFinite(q)||q<0||q>1e12})){$('out').textContent='-';$('res').innerHTML='';$('st').textContent='0以上の数字を入れてください';$('t2').innerHTML='';return}
+ var sp=kd?v:v-kk(v,mn),all=[],seen={};
+ for(var m=0;m<8;m++){var mm=0;for(var i=0;i<3;i++)if((m&(1<<i))&&amt[i]>0)mm|=(1<<i);if(seen[mm])continue;seen[mm]=1;all.push(one(sp,tax,t,a,amt,mm))}
+ all.sort(function(p,q){return q.red-p.red||p.mask-q.mask});var b=all[0];
+ var tot=a+amt[0]+amt[1]+amt[2];
+ if(tot>Math.floor(sp*0.4))w.push('寄附の合計が総所得金額等の40％（'+yen(Math.floor(sp*0.4))+'）を超えています。超えた分は控除になりません。');
+ if(amt[2]>0&&y>2029)w.push('政党等寄附金特別控除は令和11年（2029年）12月31日までに支払った寄附が対象です。');
+ if(b.ct>0&&b.ct>=f100(tax*0.25))w.push('税額控除が所得税額の25％（'+yen(f100(tax*0.25))+'）の上限に当たっています。');
+ if(y>=2027)w.push(y+'年分は令和8年分のしくみで計算しています。改正があれば変わります。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ $('out').textContent=yen(b.red);
+ var z=[['総所得金額等',yen(sp)],['寄附の合計',yen(tot)],['寄附金控除（所得控除）',yen(b.ded)],['税額控除の合計',yen(b.ct)],['所得控除で減る税',yen(Math.floor(b.ded*t*1021/100000))],['税額控除で減る税',yen(Math.floor(b.ct*1021/1000))]];
+ $('res').innerHTML=z.map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('st').textContent=(kd?'':'給与収入 '+yen(v)+'−給与所得控除 '+yen(v-sp)+'＝')+'総所得金額等 '+yen(sp)+'（40％は '+yen(Math.floor(sp*0.4))+'）。選び方：'+lab(b.mask,amt)+'。寄附金控除 '+yen(b.ded)+'×'+t+'％×1.021＋税額控除 '+yen(b.ct)+(b.ct?'（'+b.cr.map(function(c,i){return c?NM[i]+' '+yen(c):''}).filter(String).join('・')+'）':'')+'×1.021≒'+yen(b.red)+'。';
+ var rows='<tr><th>選び方</th><th>所得控除</th><th>税額控除</th><th>減る税</th></tr>';
+ all.forEach(function(r){rows+='<tr><td>'+lab(r.mask,amt)+(r===b?'（一番多い）':'')+'</td><td>'+yen(r.ded)+'</td><td>'+yen(r.ct)+'</td><td>'+yen(r.red)+'</td></tr>'});
+ $('t2').innerHTML=rows;
+ ev();
+ try{var q=new URLSearchParams();K.forEach(function(k){var x=$(k).value;if(x!==''&&x!=='0'&&!(k==='y'&&x==String(cy))&&!(k==='t'&&x==='10'))q.set(k,x)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k)){var x=q.get(k);if(/^(y|k|t)$/.test(k)&&!$(k).querySelector('option[value="'+x+'"]'))return;$(k).value=x}});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
