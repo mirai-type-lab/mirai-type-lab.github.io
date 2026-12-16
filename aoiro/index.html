@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青色申告特別控除の計算｜65万・55万・10万円、令和9年分からの75万円も</title>
+<meta name="description" content="帳簿のつけ方・e-Taxかどうか・不動産所得と事業所得から、青色申告特別控除が65万円・55万円・10万円のどれになるか、限度額を計算。令和9年分からの改正（75万円・紙は10万円など）の目安も。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/aoiro/">
+<meta property="og:title" content="青色申告特別控除の計算（65万・55万・10万円）">
+<meta property="og:description" content="帳簿とe-Taxの有無から、青色申告特別控除の額を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/aoiro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "青色申告特別控除の計算", "url": "https://mirai-type-lab.github.io/aoiro/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "青色申告特別控除はいくら？", "acceptedAnswer": {"@type": "Answer", "text": "令和8年分までは、正規の簿記（ふつうは複式簿記）で記帳し、貸借対照表と損益計算書を付けて期限内に申告すると55万円、さらにe-Taxで申告するか優良な電子帳簿で保存していると65万円、それ以外の青色申告は10万円です。不動産所得と事業所得の合計が控除額より少ない時は、その合計が限度です。"}}, {"@type": "Question", "name": "令和9年分から何が変わる？", "acceptedAnswer": {"@type": "Answer", "text": "令和8年度税制改正で、令和9年分（2028年に申告する分）から要件と額が変わる予定です。国税庁も令和9年分からの変更を案内しています。このページでは、e-Tax＋優良な電子帳簿などで75万円、e-Taxで65万円、紙の申告は10万円、簡易な記帳で前々年の収入が1,000万円を超える所得は控除なし、として目安を出しています。"}}, {"@type": "Question", "name": "控除はどの所得から引く？", "acceptedAnswer": {"@type": "Answer", "text": "不動産所得、事業所得（10万円の控除は山林所得も）の順に引きます。赤字の所得は0として限度を計算します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>青色申告特別控除の計算</h1>
+<p class="sub">帳簿と申告のしかたから、65万・55万・10万円のどれか（送信しません）</p>
+<h2>1. 入力</h2>
+<div class="card"><div class="g">
+<span>何年分の申告？<small>令和9年（2027年）分から要件と額が変わる予定</small></span><select id="y"></select>
+<span>帳簿のつけ方</span><select id="b"><option value="f">正規の簿記（複式簿記）</option><option value="k">簡易な記帳（簡易簿記）</option><option value="c">現金主義の特例</option></select>
+<span>貸借対照表・損益計算書を付けて、期限（3月15日）までに出す？<small>還付申告でも期限内が条件</small></span><select id="t"><option value="1">はい</option><option value="0">いいえ</option></select>
+<span>申告のしかた<small>e-Taxは書類をデータで送る（画像のみは不可）</small></span><select id="e"><option value="1">e-Tax</option><option value="0">紙で提出</option></select>
+<span>優良な電子帳簿で保存（届出済み）？<small>令和9年分からは「請求書データ等との自動連携」でも可（予定）</small></span><select id="d"><option value="0">いいえ</option><option value="1">はい</option></select>
+<span>不動産所得（控除前・円）<small>赤字なら0として限度を計算</small></span><input id="f" inputmode="decimal" value="0">
+<span>事業所得（控除前・円）</span><input id="j" inputmode="decimal" value="3000000">
+<span>山林所得（円）<small>10万円の控除のときだけ使う</small></span><input id="s" inputmode="decimal" value="0">
+<span>前々年の事業の収入（売上）が1,000万円を超えた？<small>令和9年分から、簡易な記帳の人だけ使う（予定）</small></span><select id="ju"><option value="0">いいえ</option><option value="1">はい</option></select>
+<span>前々年の不動産の収入が1,000万円を超えた？<small>同上</small></span><select id="fu"><option value="0">いいえ</option><option value="1">はい</option></select>
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small id="ol">青色申告特別控除</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+</div>
+<h2>2. どの条件で何円？</h2>
+<div class="card tw"><table id="t2"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>青色申告特別控除はいくら？</dt><dd>令和8年分までは、正規の簿記（ふつうは複式簿記）で記帳し、貸借対照表と損益計算書を付けて期限内に申告すると55万円、さらにe-Taxで申告するか優良な電子帳簿で保存していると65万円、それ以外の青色申告は10万円です。不動産所得と事業所得の合計が控除額より少ない時は、その合計が限度です。</dd><dt>令和9年分から何が変わる？</dt><dd>令和8年度税制改正で、令和9年分（2028年に申告する分）から要件と額が変わる予定です。国税庁も令和9年分からの変更を案内しています。このページでは、e-Tax＋優良な電子帳簿などで75万円、e-Taxで65万円、紙の申告は10万円、簡易な記帳で前々年の収入が1,000万円を超える所得は控除なし、として目安を出しています。</dd><dt>控除はどの所得から引く？</dt><dd>不動産所得、事業所得（10万円の控除は山林所得も）の順に引きます。赤字の所得は0として限度を計算します。</dd><dt>いくら税金が減る？</dt><dd>控除はその分だけ所得を減らします。所得税は税率（5〜45％）、住民税は10％、国民健康保険料にもかかわるので、10万円と65万円の差（55万円）は、ふつう数万円〜十数万円の差になります。所得税・住民税・国保のページで確かめられます。</dd></dl>
+<p class="warn">計算のもと：国税庁タックスアンサーNo.2072「青色申告特別控除」（令和8年4月1日現在法令等、2026年12月16日に本文と照合：55万円・65万円・10万円の要件、現金主義は55万円不可、限度は黒字の所得の合計、不動産所得→事業所得（→山林所得）の順に控除、令和9年分から適用要件と控除額が変更）。令和9年分以後の額（75万円・65万円・紙は10万円・簡易な記帳で前々年収入1,000万円超は0円）は、令和8年度税制改正の内容を解説したfreeeの記事（2026年7月1日更新）による目安で、国税庁の令和9年分の案内が出たら照合して直します。実際の申告は税務署・税理士にご確認ください。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=aoiro&amp;utm_medium=site&amp;utm_campaign=shutokuzei">所得税</a><a href="https://mirai-type-lab.github.io/kojinjigyozei/?utm_source=aoiro&amp;utm_medium=site&amp;utm_campaign=kojinjigyozei">個人事業税</a><a href="https://mirai-type-lab.github.io/yoteinouzei/?utm_source=aoiro&amp;utm_medium=site&amp;utm_campaign=yoteinouzei">予定納税</a><a href="https://mirai-type-lab.github.io/kokuho/?utm_source=aoiro&amp;utm_medium=site&amp;utm_campaign=kokuho">国民健康保険料</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=aoiro&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/ideco/?utm_source=aoiro&amp;utm_medium=site&amp;utm_campaign=ideco">iDeCo</a><a href="https://mirai-type-lab.github.io/furusato/?utm_source=aoiro&amp;utm_medium=site&amp;utm_campaign=furusato">ふるさと納税</a><a href="https://mirai-type-lab.github.io/?utm_source=aoiro&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['y','b','t','e','d','f','j','s','ju','fu'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','aoiro_calc')}catch(e){}}}
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+function num(i){var v=parseFloat(String($(i).value).replace(/[,，円\s]/g,''));return isFinite(v)?v:0}
+var now=new Date(),cy=now.getFullYear(),dy=now.getMonth()<3?cy-1:cy,ys='';
+for(var i=dy-1;i<=dy+1;i++)ys+='<option value="'+i+'"'+(i===dy?' selected':'')+'>'+i+'年分（令和'+(i-2018)+'年分）</option>';$('y').innerHTML=ys;
+function calc(){
+ var y=+$('y').value,b=$('b').value,t=$('t').value==='1',e=$('e').value==='1',d=$('d').value==='1',nw=y>=2027;
+ var F=Math.max(0,num('f')),J=Math.max(0,num('j')),S=Math.max(0,num('s')),w=[];
+ var full=(b==='f'&&t),max,kind,base;
+ if(!nw){
+  if(full){max=(e||d)?650000:550000;kind=(e||d)?'65万円':'55万円';base=[['不動産所得',F],['事業所得',J]]}
+  else{max=100000;kind='10万円';base=[['不動産所得',F],['事業所得',J],['山林所得',S]]}
+  if(b==='c')w.push('現金主義の特例を選んでいると55万円・65万円は受けられません。');
+ }else{
+  if(full&&e){max=d?750000:650000;kind=d?'75万円':'65万円';base=[['不動産所得',F],['事業所得',J]]}
+  else{max=100000;kind='10万円';base=[];
+   if(b!=='f'){if($('fu').value!=='1')base.push(['不動産所得',F]);else w.push('簡易な記帳で前々年の不動産の収入が1,000万円超のため、不動産所得からは引けない目安です（事業的規模の扱いは国税庁の案内で確認）。');
+    if($('ju').value!=='1')base.push(['事業所得',J]);else w.push('簡易な記帳で前々年の事業の収入が1,000万円超のため、事業所得からは引けない目安です。');}
+   else base=[['不動産所得',F],['事業所得',J]];
+   base.push(['山林所得',S]);
+   if(full&&!e)w.push('令和9年分からは、複式簿記でも紙の申告は10万円になる予定です（e-Taxなら65万円以上）。');}
+  w.push('令和9年分以後は改正の内容による目安です。');
+ }
+ var sum=base.reduce(function(a,x){return a+x[1]},0),k=Math.min(max,sum),rest=k,parts=[];
+ base.forEach(function(x){var u=Math.min(rest,x[1]);rest-=u;if(u>0)parts.push(x[0]+'から '+yen(u))});
+ $('out').textContent=yen(k);
+ $('res').innerHTML=[['区分',kind],['限度のもと（黒字の合計）',yen(sum)],['控除後の不動産＋事業所得',yen(Math.max(0,F+J+(base.some(function(x){return x[0]==='山林所得'})?S:0)-k))],['10万円との差',yen(Math.max(0,k-Math.min(100000,F+J+S)))]].map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('st').textContent='区分は'+kind+'。'+base.map(function(x){return x[0]+yen(x[1])}).join('＋')+'＝'+yen(sum)+'、'+yen(max)+'と比べて少ない方 '+yen(k)+'。'+(parts.length?'引く順：'+parts.join('、')+'。':'');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ var r=nw?[['複式簿記＋書類添付＋期限内＋e-Tax＋優良な電子帳簿（または請求書データ連携）','75万円'],['複式簿記＋書類添付＋期限内＋e-Tax','65万円'],['上の条件で紙の申告','10万円'],['簡易な記帳（前々年の収入1,000万円以下）','10万円'],['簡易な記帳（前々年の収入1,000万円超）','0円']]:[['複式簿記＋書類添付＋期限内＋（e-Taxまたは優良な電子帳簿）','65万円'],['複式簿記＋書類添付＋期限内（紙の申告）','55万円'],['それ以外の青色申告（簡易な記帳・期限後など）','10万円']];
+ $('t2').innerHTML='<tr><th>'+y+'年分の条件</th><th>控除</th></tr>'+r.map(function(q){return '<tr><td>'+q[0]+'</td><td>'+(q[1]===kind?'<b>'+q[1]+'</b>':q[1])+'</td></tr>'}).join('');
+ ev();
+ try{var q=new URLSearchParams();K.forEach(function(k){var x=$(k).value;if(x!==''&&!(k==='y'&&x==String(dy)))q.set(k,x)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k)){var x=q.get(k);if(k==='y'&&!$(k).querySelector('option[value="'+x+'"]'))return;$(k).value=x}});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
