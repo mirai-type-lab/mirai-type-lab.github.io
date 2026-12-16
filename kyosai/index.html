@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小規模企業共済の節税計算｜掛金で所得税・住民税はいくら減る？入れる人・解約の注意</title>
+<meta name="description" content="小規模企業共済の掛金（月1,000〜70,000円・500円単位）と課税される所得から、1年で減る所得税・住民税、続けた年数での掛金合計と共済金の目安、12か月・240か月の解約の注意、入れる人（従業員20人・5人以下）の確認。無料・保存なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kyosai/">
+<meta property="og:title" content="小規模企業共済の節税計算｜税金はいくら減る？">
+<meta property="og:description" content="掛金で減る所得税・住民税と、共済金・解約手当金の目安。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kyosai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "小規模企業共済の節税計算", "url": "https://mirai-type-lab.github.io/kyosai/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "小規模企業共済の掛金はいくらから？", "acceptedAnswer": {"@type": "Answer", "text": "月額1,000円から70,000円までの範囲で、500円単位で自由に決められます。あとから増額（最高7万円まで）・減額（最低1,000円まで）もできます。"}}, {"@type": "Question", "name": "掛金で税金はいくら減る？", "acceptedAnswer": {"@type": "Answer", "text": "掛金は全額が「小規模企業共済等掛金控除」として所得から引かれます。このページでは、課税される所得から1年の掛金を引く前と後で、所得税（復興特別所得税2.1％込み・100円未満切捨て）と住民税（所得割10％）の差を出しています。中小機構の節税額一覧表と同じ数字になることを確かめています。"}}, {"@type": "Question", "name": "だれが入れる？", "acceptedAnswer": {"@type": "Answer", "text": "常時使用する従業員が20人以下（商業〔卸売・小売〕とサービス業〔宿泊業・娯楽業を除く〕は5人以下）の個人事業主・会社等の役員、個人事業主の共同経営者（1人につき2人まで）などです。家族従業員やパート・アルバイトは従業員の数に入りません。"}}, {"@type": "Question", "name": "途中でやめると損？", "acceptedAnswer": {"@type": "Answer", "text": "掛金を納めた月数が12か月未満で解約すると、解約手当金は受け取れず掛け捨てになります。240か月（20年）未満の任意解約では、受け取る額が納めた掛金の合計を下回ります。"}}, {"@type": "Question", "name": "受け取るときの税金は？", "acceptedAnswer": {"@type": "Answer", "text": "廃業や65歳以上の退任などの共済金・準共済金を一括で受け取ると退職所得、分割なら公的年金等の雑所得の扱いです。65歳未満の任意解約の解約手当金は一時所得になります。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>小規模企業共済の節税計算</h1>
+<p class="sub">掛金で所得税・住民税はいくら減る？（送信しません）</p>
+
+<h2>1. 入れるかの確認</h2>
+<div class="card"><div class="g">
+<span>立場</span><select id="p">
+<option value="1" selected>個人事業主（フリーランス含む）</option>
+<option value="2">個人事業主の共同経営者</option>
+<option value="3">会社の役員</option>
+</select>
+<span>主な業種</span><select id="g">
+<option value="20" selected>建設・製造・運輸・不動産・農業・宿泊業・娯楽業など</option>
+<option value="5">卸売・小売、サービス業（宿泊・娯楽を除く）</option>
+</select>
+<span>常時使用する従業員（人）<small>家族従業員・パート・アルバイトは数えない</small></span><input id="n" value="0" inputmode="numeric">
+</div>
+<div class="steps" id="s0"></div></div>
+
+<h2>2. 掛金と税金</h2>
+<div class="card"><div class="g">
+<span>毎月の掛金（円）<small>1,000〜70,000円、500円単位</small></span><input id="m" value="30000" inputmode="numeric">
+<span>課税される所得（万円）<small>確定申告書の「課税される所得金額」（掛金を引く前）</small></span><input id="t" value="400" inputmode="decimal">
+<span>続ける年数</span><input id="y" value="20" inputmode="numeric">
+</div></div>
+
+<div class="card" style="margin-top:12px">
+<div class="big"><small>1年で減る税金（所得税＋住民税）</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<div class="steps" id="s"></div>
+</div>
+
+<h2>3. 共済金・解約手当金の目安</h2>
+<div class="card"><div class="tw"><table id="t3"></table></div><p class="steps" id="s3"></p></div>
+
+<h2>4. 早見表：1年で減る税金（所得税＋住民税）</h2>
+<div class="card"><div class="tw"><table id="t2"></table></div><p class="steps">課税される所得と毎月の掛金から出した、1年の節税額（円）。中小機構の「節税額一覧表」と同じ計算のしかたです。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>小規模企業共済の掛金はいくらから？</dt><dd>月額1,000円から70,000円までの範囲で、500円単位で自由に決められます。あとから増額（最高7万円まで）・減額（最低1,000円まで）もできます。</dd><dt>掛金で税金はいくら減る？</dt><dd>掛金は全額が「小規模企業共済等掛金控除」として所得から引かれます。このページでは、課税される所得から1年の掛金を引く前と後で、所得税（復興特別所得税2.1％込み・100円未満切捨て）と住民税（所得割10％）の差を出しています。中小機構の節税額一覧表と同じ数字になることを確かめています。</dd><dt>だれが入れる？</dt><dd>常時使用する従業員が20人以下（商業〔卸売・小売〕とサービス業〔宿泊業・娯楽業を除く〕は5人以下）の個人事業主・会社等の役員、個人事業主の共同経営者（1人につき2人まで）などです。家族従業員やパート・アルバイトは従業員の数に入りません。</dd><dt>途中でやめると損？</dt><dd>掛金を納めた月数が12か月未満で解約すると、解約手当金は受け取れず掛け捨てになります。240か月（20年）未満の任意解約では、受け取る額が納めた掛金の合計を下回ります。</dd><dt>受け取るときの税金は？</dt><dd>廃業や65歳以上の退任などの共済金・準共済金を一括で受け取ると退職所得、分割なら公的年金等の雑所得の扱いです。65歳未満の任意解約の解約手当金は一時所得になります。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="steps">出どころ：<a href="https://kyosai-web.smrj.go.jp/customer/skyosai/installment/" rel="noopener">中小機構「小規模企業共済の掛金」</a>・<a href="https://kyosai-web.smrj.go.jp/customer/skyosai/claim/index.html" rel="noopener">中小機構「共済金等の請求」</a>・<a href="https://kyosai-web.smrj.go.jp/skyosai/entry/index_02.html" rel="noopener">中小機構「加入資格」</a>。税率は今の所得税・住民税の率で、改正があれば変わります。くわしい条件・正確な額は中小機構や窓口の金融機関で確かめてください。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/ideco/?utm_source=kyosai&amp;utm_medium=site&amp;utm_campaign=ideco">iDeCoの節税計算</a><a href="https://mirai-type-lab.github.io/aoiro/?utm_source=kyosai&amp;utm_medium=site&amp;utm_campaign=aoiro">青色申告特別控除</a><a href="https://mirai-type-lab.github.io/kojinjigyozei/?utm_source=kyosai&amp;utm_medium=site&amp;utm_campaign=kojinjigyozei">個人事業税</a><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=kyosai&amp;utm_medium=site&amp;utm_campaign=shutokuzei">所得税</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=kyosai&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/yoteinouzei/?utm_source=kyosai&amp;utm_medium=site&amp;utm_campaign=yoteinouzei">予定納税</a><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=kyosai&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金の税金・手取り</a><a href="https://mirai-type-lab.github.io/kokuho/?utm_source=kyosai&amp;utm_medium=site&amp;utm_campaign=kokuho">国民健康保険料</a><a href="https://mirai-type-lab.github.io/furusato/?utm_source=kyosai&amp;utm_medium=site&amp;utm_campaign=furusato">ふるさと納税</a><a href="https://mirai-type-lab.github.io/news/?utm_source=kyosai&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['p','g','n','m','t','y'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kyosai_calc')}catch(e){}}}
+function num(i){var x=parseFloat(String($(i).value).replace(/[,，、]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}));return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function man(x){return (Math.round(x/1000)/10).toLocaleString('ja-JP')+'万円'}
+var B=[[1949000,.05,0],[3299000,.10,97500],[6949000,.20,427500],[8999000,.23,636000],[17999000,.33,1536000],[39999000,.40,2796000],[Infinity,.45,4796000]];
+function itax(T){T=Math.floor(Math.max(0,T)/1000)*1000;for(var j=0;j<B.length;j++)if(T<=B[j][0])return Math.floor((T*B[j][1]-B[j][2])*1.021/100)*100;}
+function rtax(T){return Math.floor(Math.max(0,T)/1000)*1000*0.10}
+function save(T,X){var x=Math.min(X,Math.max(0,T));return {i:itax(T)-itax(T-x),r:rtax(T)-rtax(T-x)}}
+function rate(T){T=Math.max(0,T);for(var j=0;j<B.length;j++)if(T<=B[j][0])return B[j][1]}
+/* 中小機構「共済金等の額」掛金月額1万円の例（基本共済金） */
+var EX=[[5,621400,614600,600000,480000],[10,1290600,1260800,1200000,1020000],[15,2011000,1940400,1800000,1665000],[20,2786400,2658800,2419500,2400000]];
+function calc(){
+ var p=$('p').value,lim=p==='3'?null:+$('g').value,N=num('n');
+ var s0;if(p==='3')s0='会社の役員は、主な業種の従業員の基準（20人以下／商業・サービス業は5人以下）を満たす会社の役員なら入れます。企業組合・協業組合・農事組合法人は20人以下、士業法人は5人以下です。';
+ else s0=(N>=0&&N<=lim?'この条件なら入れます（常時使用する従業員'+lim+'人以下）。':'従業員が'+lim+'人をこえるので、この条件では入れません。')+(p==='2'?' 共同経営者は個人事業主1人につき2人までです。':'')+' 従業員の数は入るときの条件で、入った後に増えても続けられます。';
+
+ $('s0').textContent=s0;
+ var M=num('m'),T=num('t')*1e4,Y=num('y');
+ if(!(M>=0)||!(T>=0)||!(Y>=0)){$('out').textContent='-';$('res').innerHTML='';$('s').textContent='数字を入れてください';return}
+ var X=M*12,sv=save(T,X),tot=sv.i+sv.r,mo=Math.round(Y*12);
+ var warn=[];if(M>70000)warn.push('掛金は月70,000円までです');if(M>0&&M<1000)warn.push('掛金は月1,000円からです');if(M%500)warn.push('掛金は500円単位です');if(X>T&&T>0)warn.push('掛金が課税所得より多いので、こえた分は節税になりません');
+ $('out').textContent=yen(tot);
+ var c=[['うち所得税',yen(sv.i)],['うち住民税',yen(sv.r)],['1年の掛金',yen(X)],['実質の負担（掛金−節税）',yen(X-tot)],[Y+'年の掛金合計',man(M*mo)],[Y+'年分の節税の合計',man(tot*Y)]];
+ $('res').innerHTML=c.map(function(z){return '<div>'+z[0]+'<b>'+z[1]+'</b></div>'}).join('');
+ $('s').textContent='所得税率 '+Math.round(rate(T)*100)+'％（＋復興税2.1％）＋住民税10％。課税所得 '+man(T)+'−掛金 '+yen(X)+'で、所得税 '+yen(itax(T))+'→'+yen(itax(T-Math.min(X,T)))+'、住民税（所得割）'+yen(rtax(T))+'→'+yen(rtax(T-Math.min(X,T)))+'。毎年同じ所得・同じ掛金が続くとしたときの目安です。'+(mo<12?' ※12か月未満でやめると解約手当金は受け取れません（掛け捨て）。':mo<240?' ※240か月（20年）未満で任意解約すると、受け取る額は掛金の合計を下回ります。':'')+(warn.length?' ※'+warn.join('。'):'');
+ var f=M/10000,h='<tr><th>納付年数</th><th>掛金合計</th><th>共済金A</th><th>共済金B</th><th>準共済金</th><th>解約手当金</th></tr>';
+ EX.forEach(function(e){h+='<tr'+(e[0]===Y?' style="font-weight:700"':'')+'><td>'+e[0]+'年</td><td>'+yen(M*12*e[0])+'</td><td>'+yen(e[1]*f)+'</td><td>'+yen(e[2]*f)+'</td><td>'+yen(e[3]*f)+'</td><td>'+yen(e[4]*f)+'</td></tr>'});
+ $('t3').innerHTML=h;
+ $('s3').textContent='中小機構の「掛金月額1万円」の例（基本共済金）を、月'+yen(M)+'に比例させた目安です。運用の成績による付加共済金があれば足されます。途中で掛金を変えた場合は500円ごとの区分で計算されるので、この表とはずれます。共済金A：廃業・死亡など、共済金B：65歳以上で180か月以上納めた老齢給付など、準共済金：法人成りで資格がなくなった時など。';
+ var Ts=[200,300,400,600,800,1000],Ms=[10000,20000,30000,50000,70000],h2='<tr><th>掛金/月</th>'+Ts.map(function(x){return '<th>'+x+'万</th>'}).join('')+'</tr>';
+ Ms.forEach(function(m){h2+='<tr><td>'+m.toLocaleString('ja-JP')+'</td>'+Ts.map(function(x){var s=save(x*1e4,m*12);return '<td>'+Math.round(s.i+s.r).toLocaleString('ja-JP')+'</td>'}).join('')+'</tr>'});$('t2').innerHTML=h2;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(q){var x=$(q).value;if(x!=='')u.set(q,x)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(x){if(q.has(x))$(x).value=q.get(x)});}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
