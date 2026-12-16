@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>障害者控除・ひとり親控除・寡婦控除・勤労学生控除の計算｜条件と金額・税金が減る目安（令和8年分対応）</title>
+<meta name="description" content="障害者控除（27万・40万・75万円）、ひとり親控除35万円、寡婦控除27万円、勤労学生控除27万円を受けられるか、合計でいくら控除され所得税がどれだけ減るかを計算。令和8年分（2026年分）の勤労学生89万円・子の所得62万円に対応、年を選ぶと自動で切替。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jinteki/">
+<meta property="og:title" content="障害者控除・ひとり親控除・寡婦控除・勤労学生控除の計算">
+<meta property="og:description" content="条件を選ぶと、受けられる控除の合計と所得税が減る目安を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jinteki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "障害者控除・ひとり親控除・寡婦控除・勤労学生控除の計算", "url": "https://mirai-type-lab.github.io/jinteki/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "障害者控除の金額は？", "acceptedAnswer": {"@type": "Answer", "text": "あなたや家族（同一生計配偶者・扶養親族）が障害者なら1人27万円、特別障害者は40万円、特別障害者で同居している人は75万円です（国税庁タックスアンサーNo.1160）。16歳未満の扶養親族も対象です。"}}, {"@type": "Question", "name": "ひとり親控除の条件と金額は？", "acceptedAnswer": {"@type": "Answer", "text": "婚姻していないか配偶者の生死が明らかでない人で、生計を一にする子（総所得金額等が令和8年分から62万円以下、令和7年分は58万円以下）がいて、あなたの合計所得金額が500万円以下なら35万円です（国税庁タックスアンサーNo.1171）。事実婚の相手がいる場合は受けられません。"}}, {"@type": "Question", "name": "寡婦控除の条件と金額は？", "acceptedAnswer": {"@type": "Answer", "text": "ひとり親に当たらない人で、夫と離婚して扶養親族がいる人、または夫と死別・夫の生死不明の人で、合計所得金額が500万円以下なら27万円です。事実婚の相手がいる場合は受けられません。"}}, {"@type": "Question", "name": "勤労学生控除はアルバイト年収いくらまで？", "acceptedAnswer": {"@type": "Answer", "text": "勤労学生控除は27万円です。合計所得金額が令和8年分（2026年分）から89万円以下（令和7年分は85万円以下）、勤労以外の所得が10万円以下が条件です（国税庁タックスアンサーNo.1175）。給与だけなら、令和8年分は給与収入163万円以下、令和7年分は150万円以下が目安です（給与所得控除の最低額で計算）。"}}, {"@type": "Question", "name": "住民税の控除額は？", "acceptedAnswer": {"@type": "Answer", "text": "住民税では、障害者26万円・特別障害者30万円・同居特別障害者53万円・寡婦26万円・ひとり親30万円・勤労学生26万円です（市区町村の令和8年度の控除一覧）。要件の金額は年によって変わるので、お住まいの市区町村で確かめてください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>障害者・ひとり親・寡婦・勤労学生控除の計算</h1>
+<p class="sub">条件を選ぶと、受けられる控除と所得税が減る目安（送信しません）</p>
+<h2>1. 入力</h2>
+<div class="card"><div class="g">
+<span>何年分？<small>2026年分から勤労学生89万円・子の所得62万円</small></span><select id="y"></select>
+<span>あなたの金額の入れ方</span><select id="k"><option value="0">給与収入（年収・額面）</option><option value="1">合計所得金額</option></select>
+<span id="vl">あなたの金額（円）</span><input id="v" inputmode="decimal" value="1200000">
+<span>あなたの状況<small>いま婚姻していない人だけ当てはまります</small></span><select id="f"><option value="0">当てはまらない（結婚している等）</option><option value="1">結婚していない・配偶者の生死不明で、生計を一にする子がいる</option><option value="2">夫と死別・夫の生死不明（子なし）</option><option value="3">夫と離婚し、扶養親族がいる（子なし）</option></select>
+<span>その子の総所得金額等（円）<small>子がいる時だけ。給与だけの子は給与−給与所得控除</small></span><input id="c" inputmode="decimal" value="0">
+<span>事実婚の相手<small>住民票の「夫（未届）」「妻（未届）」など</small></span><select id="j"><option value="0">いない</option><option value="1">いる</option></select>
+<span>あなたは勤労学生？<small>学校教育法の学校・認定された専修学校等</small></span><select id="g"><option value="0">いいえ</option><option value="1">はい</option></select>
+<span>勤労以外の所得（円）<small>勤労学生の時だけ。10万円以下が条件</small></span><input id="o" inputmode="decimal" value="0">
+<span>あなた自身の障害</span><select id="s"><option value="0">なし</option><option value="1">障害者</option><option value="2">特別障害者</option></select>
+<span>家族の障害者（人数）<small>同一生計配偶者・扶養親族</small></span><select id="n1"></select>
+<span>家族の特別障害者（同居でない）</span><select id="n2"></select>
+<span>家族の同居特別障害者</span><select id="n3"></select>
+<span>あなたの所得税の税率<small>課税所得の一番上の税率</small></span><select id="t"><option value="5">5％（課税所得195万円以下）</option><option value="10" selected>10％（〜330万円）</option><option value="20">20％（〜695万円）</option><option value="23">23％（〜900万円）</option><option value="33">33％（〜1,800万円）</option><option value="40">40％（〜4,000万円）</option><option value="45">45％（4,000万円超）</option></select>
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>所得税の控除の合計</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+</div>
+<h2>2. 控除の一覧（所得税・住民税）</h2>
+<div class="card tw"><table id="t2"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>障害者控除の金額は？</dt><dd>あなたや家族（同一生計配偶者・扶養親族）が障害者なら1人27万円、特別障害者は40万円、特別障害者で同居している人は75万円です（国税庁タックスアンサーNo.1160）。16歳未満の扶養親族も対象です。</dd><dt>ひとり親控除の条件と金額は？</dt><dd>婚姻していないか配偶者の生死が明らかでない人で、生計を一にする子（総所得金額等が令和8年分から62万円以下、令和7年分は58万円以下）がいて、あなたの合計所得金額が500万円以下なら35万円です（国税庁タックスアンサーNo.1171）。事実婚の相手がいる場合は受けられません。</dd><dt>寡婦控除の条件と金額は？</dt><dd>ひとり親に当たらない人で、夫と離婚して扶養親族がいる人、または夫と死別・夫の生死不明の人で、合計所得金額が500万円以下なら27万円です。事実婚の相手がいる場合は受けられません。</dd><dt>勤労学生控除はアルバイト年収いくらまで？</dt><dd>勤労学生控除は27万円です。合計所得金額が令和8年分（2026年分）から89万円以下（令和7年分は85万円以下）、勤労以外の所得が10万円以下が条件です（国税庁タックスアンサーNo.1175）。給与だけなら、令和8年分は給与収入163万円以下、令和7年分は150万円以下が目安です（給与所得控除の最低額で計算）。</dd><dt>住民税の控除額は？</dt><dd>住民税では、障害者26万円・特別障害者30万円・同居特別障害者53万円・寡婦26万円・ひとり親30万円・勤労学生26万円です（市区町村の令和8年度の控除一覧）。要件の金額は年によって変わるので、お住まいの市区町村で確かめてください。</dd></dl>
+<p class="warn">計算のもと：国税庁タックスアンサーNo.1160「障害者控除」・No.1171「ひとり親控除」・No.1175「勤労学生控除」（令和8年4月1日現在法令等。勤労学生の89万円・ひとり親の子の62万円は令和8年12月1日施行・令和8年分から）、寡婦控除と住民税の金額は市区町村の令和8年度 所得控除一覧で照合。給与収入からの換算は、給与所得控除（2025年分は最低65万円、2026年分以後は最低74万円として）で計算した目安です。障害者の範囲（手帳の等級など）、学校の種類などの細かい条件は国税庁のページで確かめてください。2027年分以後に改正があれば国税庁の発表で確かめてください。</p>
+<h2>ほかの計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/shutokuzei/?utm_source=jinteki&amp;utm_medium=site&amp;utm_campaign=shutokuzei">所得税</a><a href="https://mirai-type-lab.github.io/fuyou/?utm_source=jinteki&amp;utm_medium=site&amp;utm_campaign=fuyou">扶養控除</a><a href="https://mirai-type-lab.github.io/haiguusha/?utm_source=jinteki&amp;utm_medium=site&amp;utm_campaign=haiguusha">配偶者控除</a><a href="https://mirai-type-lab.github.io/nenmatsu/?utm_source=jinteki&amp;utm_medium=site&amp;utm_campaign=nenmatsu">年末調整</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=jinteki&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a><a href="https://mirai-type-lab.github.io/tedori/?utm_source=jinteki&amp;utm_medium=site&amp;utm_campaign=tedori">手取り</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['y','k','v','f','c','j','g','o','s','n1','n2','n3','t'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','jinteki_calc')}catch(e){}}}
+var cy=new Date().getFullYear(),ys='';for(var i=Math.min(cy-1,2025);i<=cy+1;i++)ys+='<option value="'+i+'"'+(i===cy?' selected':'')+'>'+i+'年分</option>';$('y').innerHTML=ys;
+var ns='';for(var i=0;i<=5;i++)ns+='<option value="'+i+'">'+i+'人</option>';['n1','n2','n3'].forEach(function(k){$(k).innerHTML=ns});
+function num(i){var s=String($(i).value).replace(/[,，、円]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});if(s==='')return 0;var x=parseFloat(s);return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function man(x){return (x/10000).toLocaleString('ja-JP')+'万円'}
+function rule(y){return y<=2025?{gk:850000,ch:580000,mn:650000,nm:'令和7年分'}:{gk:890000,ch:620000,mn:740000,nm:'令和8年分以後'}}
+function kk(s,mn){var k;if(s<=3600000)k=s*0.3+80000;else if(s<=6600000)k=s*0.2+440000;else if(s<=8500000)k=s*0.1+1100000;else k=1950000;k=Math.max(mn,k);return Math.min(s,Math.floor(k))}
+function calc(){
+ var y=parseInt($('y').value,10),R=rule(y),kd=$('k').value==='1',x=num('v'),c=num('c'),o=num('o'),f=$('f').value,jj=$('j').value==='1',t=parseFloat($('t').value),w=[],L=[];
+ $('vl').textContent=kd?'あなたの合計所得金額（円）':'あなたの給与収入（円）';
+ if(!isFinite(x)||x<0||x>1e11||!isFinite(c)||c<0||!isFinite(o)||o<0){$('out').textContent='-';$('res').innerHTML='';$('st').textContent='0以上の数字を入れてください';return}
+ var sp=kd?x:x-kk(x,R.mn),tot=0;
+ var s=$('s').value;if(s==='1'){tot+=270000;L.push('本人 障害者 27万円')}else if(s==='2'){tot+=400000;L.push('本人 特別障害者 40万円')}
+ var n1=+$('n1').value,n2=+$('n2').value,n3=+$('n3').value;
+ if(n1){tot+=270000*n1;L.push('家族 障害者 27万円×'+n1+'人')}if(n2){tot+=400000*n2;L.push('家族 特別障害者 40万円×'+n2+'人')}if(n3){tot+=750000*n3;L.push('家族 同居特別障害者 75万円×'+n3+'人')}
+ if(f!=='0'){
+  if(jj)w.push('事実婚の相手がいると、ひとり親控除・寡婦控除は受けられません。');
+  else if(sp>5000000)w.push('合計所得金額が500万円を超えるので、ひとり親控除・寡婦控除は受けられません。');
+  else if(f==='1'){if(c<=R.ch){tot+=350000;L.push('ひとり親控除 35万円')}else w.push('子の総所得金額等が'+man(R.ch)+'を超えるので、ひとり親控除の対象の子になりません（'+R.nm+'）。')}
+  else{tot+=270000;L.push('寡婦控除 27万円')}
+ }
+ if($('g').value==='1'){
+  if(sp>R.gk)w.push('合計所得金額が'+man(R.gk)+'を超えるので勤労学生控除は受けられません（'+R.nm+'。給与だけなら'+man(R.gk+R.mn)+'以下が目安）。');
+  else if(o>100000)w.push('勤労以外の所得が10万円を超えるので勤労学生控除は受けられません。');
+  else{tot+=270000;L.push('勤労学生控除 27万円')}
+ }
+ if(y>=2027)w.push(y+'年分は令和8年分のしくみで計算しています。改正があれば変わります。');
+ var red=Math.floor(tot*t*1021/100000);
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ $('out').textContent=yen(tot);
+ var z=[['あなたの合計所得金額',yen(sp)],['所得税が減る目安',yen(red)]];
+ $('res').innerHTML=z.map(function(q){return '<div>'+q[0]+'<b>'+q[1]+'</b></div>'}).join('');
+ $('st').textContent=(kd?'':'給与収入 '+yen(x)+'−給与所得控除 '+yen(x-sp)+'＝')+'合計所得 '+yen(sp)+'。'+(L.length?L.join('、'):'当てはまる控除なし')+'。合計 '+yen(tot)+'×'+t+'％×1.021≒'+yen(red)+'（所得税・復興特別所得税）。住民税は控除額が違います（下の表）。';
+ ev();
+ try{var q=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!==''&&v!=='0'&&!(k==='y'&&v==String(cy))&&!(k==='t'&&v==='10'))q.set(k,v)});history.replaceState(null,'','?'+q.toString())}catch(e){}
+}
+function tables(){
+ var y=parseInt($('y').value,10),R=rule(y);
+ $('t2').innerHTML='<tr><th>控除</th><th>所得税</th><th>住民税</th></tr><tr><td>障害者</td><td>27万円</td><td>26万円</td></tr><tr><td>特別障害者</td><td>40万円</td><td>30万円</td></tr><tr><td>同居特別障害者</td><td>75万円</td><td>53万円</td></tr><tr><td>ひとり親</td><td>35万円</td><td>30万円</td></tr><tr><td>寡婦</td><td>27万円</td><td>26万円</td></tr><tr><td>勤労学生</td><td>27万円</td><td>26万円</td></tr><tr><td colspan="3">'+y+'年分（所得税）の主な条件：ひとり親・寡婦はあなたの合計所得500万円以下、ひとり親の子は総所得金額等'+man(R.ch)+'以下、勤労学生は合計所得'+man(R.gk)+'以下（給与だけなら'+man(R.gk+R.mn)+'以下が目安）で勤労以外の所得10万円以下。</td></tr>';
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k)){var x=q.get(k);if(!/^(v|c|o)$/.test(k)&&!$(k).querySelector('option[value="'+x+'"]'))return;$(k).value=x}});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+$('y').addEventListener('change',tables);
+tables();calc();
+})();
+</script>
+</body>
+</html>
