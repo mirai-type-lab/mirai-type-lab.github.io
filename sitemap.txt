@@ -89,6 +89,7 @@ https://mirai-type-lab.github.io/news/c/kenkyu/
 https://mirai-type-lab.github.io/news/boj-mpm-1217/
 https://mirai-type-lab.github.io/news/tenki-1217/
 https://mirai-type-lab.github.io/news/shogai-hoshu-1217/
+https://mirai-type-lab.github.io/news/jiko-speaker-1217/
 https://mirai-type-lab.github.io/news/tenki-1216/
 https://mirai-type-lab.github.io/news/boeki-1216/
 https://mirai-type-lab.github.io/news/denwa-kani-1216/
