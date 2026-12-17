@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>障害基礎年金の計算｜令和8年度 1級 年1,059,125円・2級 年847,300円＋子の加算・納付要件</title>
+<meta name="description" content="障害等級（1級・2級）と子どもの人数から、障害基礎年金（令和8年4月分から 1級 年1,059,125円・2級 年847,300円、子の加算 2人目まで各243,800円・3人目から81,300円）の年額・月あたり・1回の振込と、保険料の納付要件（3分の2・直近1年の特例）を計算。支給日は自動で次の回へ。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shogai/">
+<meta property="og:title" content="障害基礎年金の計算（令和8年度 1級・2級＋子の加算）">
+<meta property="og:description" content="等級と子どもの人数から障害基礎年金の年額と1回の振込、納付要件の目安を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shogai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"障害基礎年金の計算","url":"https://mirai-type-lab.github.io/shogai/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"令和8年度の障害基礎年金の額は？","acceptedAnswer":{"@type":"Answer","text":"令和8年4月分から、1級は年1,059,125円、2級は年847,300円（昭和31年4月1日以前生まれは1級1,056,125円・2級844,900円）。子の加算は1人目・2人目が各243,800円、3人目以降は各81,300円です。"}},{"@type":"Question","name":"保険料の納付要件は？","acceptedAnswer":{"@type":"Answer","text":"初診日の前日に、初診日のある月の前々月までの被保険者期間のうち、納付済期間と免除期間をあわせて3分の2以上あること。または初診日が令和18年3月末日までで65歳未満なら、直近1年間に未納がないこと。20歳前に初診日がある場合は納付要件は問われません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>障害基礎年金の計算</h1>
+<p class="sub">国民年金の障害年金。1級・2級の年額と子の加算、受け取れるかの目安（送信しません）</p>
+<h2>1. 入力</h2>
+<div class="card"><div class="g">
+<span>障害等級<small>国民年金の障害等級。障害者手帳の級とは別です</small></span><select id="g"><option value="2">2級</option><option value="1">1級</option></select>
+<span>本人の生まれ</span><select id="b"><option value="n">昭和31年4月2日以後</option><option value="o">昭和31年4月1日以前</option></select>
+<span>加算の対象の子どもの人数<small>18歳になった年度の3月31日まで（障害等級1・2級なら20歳未満）で、生計を維持している子</small></span><select id="k"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+<span>一番下の子の生年月日<small>空でも計算します。加算が終わる時期の目安に使います</small></span><input id="d2" type="date">
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<h2>2. 結果</h2>
+<div class="card">
+<p class="big"><small id="lb">年額</small><b id="out">-</b></p>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+</div>
+<h2>3. 受け取れるかの確認（保険料の納付要件）</h2>
+<div class="card"><div class="g">
+<span>初診日のとき<small>障害の原因の病気・けがで初めて医師にかかった日</small></span><select id="r"><option value="1">国民年金・厚生年金に入っていた</option><option value="2">20歳前（年金に入る前）</option><option value="3">60〜64歳で日本に住み、年金に入っていなかった</option></select>
+<span>初診日</span><input id="dd" type="date">
+<span>初診日の年齢</span><input id="ag" inputmode="numeric" value="40">
+<span>年金に入っていた月数<small>初診日のある月の前々月まで。会社員・公務員の期間も含む</small></span><input id="m1" inputmode="numeric" value="240">
+<span>そのうち納めた・免除の月数<small>学生納付特例・納付猶予・第3号の期間も含む</small></span><input id="m2" inputmode="numeric" value="220">
+<span>直近1年間に未納がない<small>初診日のある月の前々月までの1年間</small></span><select id="y1"><option value="1">未納なし</option><option value="0">未納がある・わからない</option></select>
+</div>
+<p class="steps" id="st2"></p>
+</div>
+<h2>4. 早見表（令和8年4月分から・年額）</h2>
+<div class="card tw"><table id="t"></table>
+<p class="steps">【】内は本人が昭和31年4月1日以前生まれのとき。子の加算の額は生まれによらず同じです。</p></div>
+<h2>5. 支給日</h2>
+<div class="card"><table id="t2"></table>
+<p class="steps">年金は偶数月（2・4・6・8・10・12月）の15日に、前の2か月分が振り込まれます（土日なら前の平日）。日付は今日から自動で次の回へ進みます。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>令和8年度の額は？</dt><dd>令和8年4月分から、1級は年1,059,125円、2級は年847,300円です（昭和31年4月1日以前生まれは1級1,056,125円・2級844,900円）。1級は2級の1.25倍です。これに子の加算（1人目・2人目は各243,800円、3人目以降は各81,300円）が足されます。額は毎年4月に見直され、令和9年度の額が発表されたらこのページに足します。</dd>
+<dt>「子」とは？</dt><dd>18歳になった後の最初の3月31日までの子、または20歳未満で障害等級1級・2級の状態にある子です。子が対象から外れると、その子の分の加算がなくなります。</dd>
+<dt>受け取るための条件は？</dt><dd>①初診日が国民年金に入っている間（20歳前、または日本に住む60〜64歳で年金に入っていない間も含む）にあること、②障害認定日（原則、初診日から1年6か月）に障害等級1級・2級の状態であること、③保険料の納付要件を満たすこと、の3つです。20歳前に初診日がある場合は納付要件は問われませんが、本人の所得による支給の制限があります。</dd>
+<dt>障害者手帳の級と同じ？</dt><dd>違います。障害年金の等級は国民年金法の基準で決まり、身体障害者手帳などの級とは別に判定されます。</dd>
+<dt>厚生年金の分は？</dt><dd>初診日に会社員・公務員だった人は、障害厚生年金（報酬比例の額、3級もあり）も出ることがあります。このページでは障害基礎年金だけを計算しています。正確な額は年金事務所で確かめてください。</dd>
+</dl>
+<p class="steps">出どころ：日本年金機構「障害基礎年金の受給要件・請求時期・年金額」（2026年4月1日更新）・文京区「障害基礎年金」（令和8年4月からの額の表）（2026年12月17日に照合）。正式な額と受け取れるかは、年金事務所・市区町村の国民年金の窓口で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/izoku/?utm_source=shogai&amp;utm_medium=site&amp;utm_campaign=izoku">遺族基礎年金</a><a href="https://mirai-type-lab.github.io/jinteki/?utm_source=shogai&amp;utm_medium=site&amp;utm_campaign=jinteki">障害者控除など</a><a href="https://mirai-type-lab.github.io/kougaku/?utm_source=shogai&amp;utm_medium=site&amp;utm_campaign=kougaku">高額療養費</a><a href="https://mirai-type-lab.github.io/shobyo/?utm_source=shogai&amp;utm_medium=site&amp;utm_campaign=shobyo">傷病手当金</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=shogai&amp;utm_medium=site&amp;utm_campaign=nenkin">年金の繰上げ・繰下げ</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['g','b','k','d2','r','dd','ag','m1','m2','y1'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shogai_calc')}catch(e){}}}
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+function num(i){var v=parseFloat(String($(i).value).replace(/[,，円\s]/g,''));return isFinite(v)?v:0}
+var AMT=[{from:'2026-04',name:'令和8年4月分から',g1:1059125,g1o:1056125,g2:847300,g2o:844900,a12:243800,a3:81300}];
+function amtFor(d){var ym=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2);for(var i=AMT.length-1;i>=0;i--)if(ym>=AMT[i].from)return AMT[i];return AMT[0]}
+function kasan(n,A){var s=0;for(var i=1;i<=n;i++)s+=i<=2?A.a12:A.a3;return s}
+function base(g,b,A){return g==='1'?(b==='o'?A.g1o:A.g1):(b==='o'?A.g2o:A.g2)}
+function pd(s){if(!s)return null;var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function endOf(bd){var d=new Date(bd.getFullYear()+18,bd.getMonth(),bd.getDate()-1);var e=new Date(d.getFullYear(),2,31);if(d>e)e=new Date(d.getFullYear()+1,2,31);return e}
+function fd(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+'日月火水木金土'[d.getDay()]+'）'}
+function payday(y,m){var d=new Date(y,m,15);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()-1);return d}
+function calc(){
+ var now=new Date(),A=amtFor(now),g=$('g').value,b=$('b').value,n=+$('k').value,w=[];
+ var bs=base(g,b,A),ks=kasan(n,A),tot=bs+ks;
+ $('lb').textContent=g+'級の年額（'+A.name+'）';$('out').textContent=yen(tot);
+ var cells=[['月あたり',yen(tot/12)],['1回の振込（2か月分）',yen(tot/6)],['基本額（年）',yen(bs)],['子の加算（年）',yen(ks)]];
+ var d2=pd($('d2').value);
+ if(d2&&n>0){var e2=endOf(d2);cells.push(['子の加算が全部外れる目安',fd(e2)]);if(e2<now)w.push('一番下の子はもう18歳の年度末を過ぎています（障害等級1・2級の子なら20歳まで）。')}
+ $('res').innerHTML=cells.map(function(c){return '<div>'+c[0]+'<b>'+c[1]+'</b></div>'}).join('');
+ var kl=[];for(var i=1;i<=n;i++)kl.push(yen(i<=2?A.a12:A.a3));
+ $('st').textContent=g+'級の基本額'+yen(bs)+(g==='1'?'（2級の1.25倍）':'')+(kl.length?'＋子の加算 '+kl.join('＋'):'')+'＝年'+yen(tot)+'。偶数月に2か月分（'+yen(tot/6)+'）ずつ振り込まれます。';
+ if(now.getMonth()>=1&&now.getMonth()<=2&&A===AMT[AMT.length-1])w.push('4月分から新しい年度の額に変わります。発表されたら足します。');
+ if(now>=new Date(2027,3,1)&&A===AMT[AMT.length-1])w.push('令和9年4月分からの額がまだこのページに入っていません。令和8年度の額で表示しています。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ var rq=$('r').value,dd=pd($('dd').value)||now,ag=num('ag'),m1=Math.max(0,num('m1')),m2=Math.max(0,num('m2')),y1=$('y1').value==='1',msg;
+ if(rq==='2'){msg='初診日が20歳前のときは、保険料の納付要件は問われません。20歳になった日（または障害認定日）に1級・2級の状態なら対象です。ただし本人の所得による支給の制限があります。'}
+ else{var ok23=m1>0&&m2*3>=m1*2,tok=dd<=new Date(2036,2,31)&&ag<65&&y1;
+  msg='納めた・免除の月数 '+m2+'か月 ÷ 加入 '+m1+'か月 ＝ '+(m1>0?(m2/m1*100).toFixed(1):'0')+'%（3分の2＝66.7%以上が必要）→ '+(ok23?'満たす':'満たさない')+'。直近1年の特例（初診日が令和18年3月31日まで・65歳未満・未納なし）→ '+(tok?'満たす':'当てはまらない')+'。'+((ok23||tok)?'納付要件は満たす目安です。':'納付要件を満たさない可能性があります。年金事務所で確かめてください。')}
+ $('st2').textContent=msg;
+ var h='<tr><th>子の人数</th><th>1級</th><th>2級</th></tr>';
+ for(var j=0;j<=4;j++){var k2=kasan(j,A),bb=j===n;h+='<tr><td>'+(bb?'<b>'+j+'人</b>':j+'人')+'</td><td>'+yen(A.g1+k2)+'【'+yen(A.g1o+k2)+'】</td><td>'+yen(A.g2+k2)+'【'+yen(A.g2o+k2)+'】</td></tr>'}
+ $('t').innerHTML=h;
+ var rows='<tr><th>支給日</th><th>何月分</th><th>この条件の額</th></tr>',cnt=0,today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ for(var q=0;q<14&&cnt<6;q++){var mm=now.getMonth()+q,yy=now.getFullYear()+Math.floor(mm/12);mm=mm%12;if(mm%2===0)continue;var pdy=payday(yy,mm);if(pdy<today)continue;var a1=(mm+10)%12+1,a2=(mm+11)%12+1;rows+='<tr><td>'+fd(pdy)+'</td><td>'+a1+'・'+a2+'月分</td><td>'+yen(tot/6)+'</td></tr>';cnt++}
+ $('t2').innerHTML=rows;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!=='')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){if(u.has(k)){var v=u.get(k),el=$(k);if(el.tagName==='SELECT'&&!Array.prototype.some.call(el.options,function(o){return o.value===v}))return;el.value=v}});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
