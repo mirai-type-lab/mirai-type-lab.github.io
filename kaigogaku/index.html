@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高額介護サービス費の計算｜月の上限15,000円〜140,100円と戻ってくる額（世帯で合算）</title>
+<meta name="description" content="介護保険サービスの1か月の自己負担（1割〜3割の分）が上限を超えた時に戻る高額介護サービス費を計算。世帯の区分（生活保護・住民税非課税・課税所得380万円/690万円）で上限15,000円・24,600円・44,400円・93,000円・140,100円、世帯の合計と個人の上限の両方を当てはめます。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kaigogaku/">
+<meta property="og:title" content="高額介護サービス費の計算（世帯で合算・戻ってくる額）">
+<meta property="og:description" content="介護サービスの月の自己負担から、上限額と戻ってくる額を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kaigogaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"高額介護サービス費の計算","url":"https://mirai-type-lab.github.io/kaigogaku/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"高額介護サービス費の上限はいくら？","acceptedAnswer":{"@type":"Answer","text":"1か月の上限は、課税所得690万円以上の世帯140,100円、380万円以上690万円未満93,000円、380万円未満44,400円、住民税非課税の世帯24,600円（前年の公的年金等の収入とその他の合計所得の合計が82万6,500円以下の人などは個人15,000円）、生活保護を受けている人など15,000円です（令和8年8月分から）。"}},{"@type":"Question","name":"食費や居住費も対象？","acceptedAnswer":{"@type":"Answer","text":"対象外です。施設の食費・居住費、福祉用具購入費・住宅改修費、支給限度額を超えた分、介護保険サービス以外の自己負担は含まれません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>高額介護サービス費の計算</h1>
+<p class="sub">介護保険サービスの1か月の自己負担が上限を超えた分は、申請すると戻ってきます（送信しません）</p>
+<h2>1. 世帯の区分</h2>
+<div class="card"><div class="g">
+<span>世帯の区分<small>課税所得は、本人と同じ世帯の65歳以上の人のうち一番高い人で見ます</small></span><select id="kb">
+<option value="6">課税所得690万円以上</option>
+<option value="5">課税所得380万円以上690万円未満</option>
+<option value="4" selected>住民税課税・課税所得380万円未満</option>
+<option value="3">世帯全員が住民税非課税</option>
+<option value="1">生活保護を受けている など</option>
+</select>
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<h2>2. 世帯で介護サービスを使った人（1か月）</h2>
+<div class="card"><div class="g">
+<span>1人目の自己負担<small>1割〜3割の分だけ。食費・居住費などは入れない</small></span><input id="a1" inputmode="numeric" value="60000">
+<span>1人目は年金等が<small id="th1">非課税世帯の時だけ見ます</small></span><select id="p1"><option value="0">基準より多い</option><option value="1">基準以下・老齢福祉年金</option></select>
+<span>2人目の自己負担<small>いなければ0</small></span><input id="a2" inputmode="numeric" value="0">
+<span>2人目は年金等が</span><select id="p2"><option value="0">基準より多い</option><option value="1">基準以下・老齢福祉年金</option></select>
+<span>3人目の自己負担</span><input id="a3" inputmode="numeric" value="0">
+<span>3人目は年金等が</span><select id="p3"><option value="0">基準より多い</option><option value="1">基準以下・老齢福祉年金</option></select>
+</div>
+<p class="big"><small>戻ってくる額（1か月）</small><b id="out">-</b></p>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+</div>
+<h2>3. 上限額の表（1か月）</h2>
+<div class="card tw"><table id="t"></table>
+<p class="steps">「世帯」は同じ世帯で介護サービスを使った人全員の合計の上限、「個人」は使った本人の上限です。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>対象になる自己負担は？</dt><dd>介護保険サービスの1割〜3割の自己負担です。施設の食費・居住費（滞在費）、福祉用具購入費・住宅改修費、要介護度ごとの支給限度額を超えて全額自己負担になった分、介護保険サービス以外の自己負担は対象外です。</dd>
+<dt>課税所得はだれのもので見る？</dt><dd>本人か、同じ世帯の65歳以上の人のうち、一番高い人の課税所得で見ます。</dd>
+<dt>年金等の基準（82万6,500円）とは？</dt><dd>世帯全員が住民税非課税で、前年の公的年金等の収入とその他の合計所得の合計がこの額以下の人などは、個人の上限が15,000円になります（世帯の上限は24,600円のまま）。令和7年8月分から令和8年7月分までは80万9千円でした。この基準は年金額に合わせて変わることがあります。</dd>
+<dt>世帯で何人か使っている時は？</dt><dd>まず世帯の合計を世帯の上限まで抑え、各人の負担はその割合で分けます。個人の上限15,000円の人は、さらにそこまで抑えます。このページはその順に計算しています。市区町村の計算と端数がちがうことがあります。</dd>
+<dt>医療費と合わせて高い時は？</dt><dd>1年間の医療と介護の自己負担を合わせて上限を超えた時に戻る「高額医療・高額介護合算療養費」という別の決まりもあります。医療だけの上限は高額療養費のページで計算できます。</dd>
+<dt>どうやって受け取る？</dt><dd>対象になると、お住まいの市区町村から申請の案内が届くのが一般的です。申請の方法・期限は市区町村で確かめてください。</dd>
+</dl>
+<p class="steps">出どころ：新宿区「高額介護（介護予防）サービス費・高額介護予防サービス事業費の支給」（2026年8月3日更新）・大田区「高額介護サービス費の支給」（令和8年8月分からの表）・厚生労働省 介護サービス情報公表システム「サービスにかかる利用料」で照合（2026年12月18日）。年金等の基準の新しい額が発表されたら足します。正式な額は市区町村で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kougaku/?utm_source=kaigogaku&amp;utm_medium=site&amp;utm_campaign=kougaku">高額療養費</a><a href="https://mirai-type-lab.github.io/kaigokyu/?utm_source=kaigogaku&amp;utm_medium=site&amp;utm_campaign=kaigokyu">介護休業給付金</a><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=kaigogaku&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除</a><a href="https://mirai-type-lab.github.io/nenkinshotoku/?utm_source=kaigogaku&amp;utm_medium=site&amp;utm_campaign=nenkinshotoku">年金の税金</a><a href="https://mirai-type-lab.github.io/shogai/?utm_source=kaigogaku&amp;utm_medium=site&amp;utm_campaign=shogai">障害基礎年金</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['kb','a1','p1','a2','p2','a3','p3'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kaigogaku_calc')}catch(e){}}}
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+function num(i){var v=parseFloat(String($(i).value).replace(/[,，円\s]/g,''));return isFinite(v)&&v>0?v:0}
+var TH=[{from:'2025-08',v:809000,lab:'80万9千円'},{from:'2026-08',v:826500,lab:'82万6,500円'}];
+function thFor(d){var ym=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2);for(var i=TH.length-1;i>=0;i--)if(ym>=TH[i].from)return TH[i];return TH[0]}
+var CAP={6:140100,5:93000,4:44400,3:24600,1:15000};
+var NAME={6:'課税所得690万円以上',5:'課税所得380万円以上690万円未満',4:'住民税課税・課税所得380万円未満',3:'世帯全員が住民税非課税',1:'生活保護を受けている など'};
+function calc(){
+ var now=new Date(),T=thFor(now),w=[],kb=+$('kb').value,cap=CAP[kb];
+ $('th1').textContent='非課税世帯の時だけ見ます。基準は前年の公的年金等の収入＋その他の合計所得が'+T.lab+'以下';
+ var a=[num('a1'),num('a2'),num('a3')],p=[$('p1').value==='1',$('p2').value==='1',$('p3').value==='1'];
+ var tot=a[0]+a[1]+a[2],r=tot>cap?cap/tot:1,fin=[],s='';
+ if(kb===1){fin=a.map(function(x){return Math.min(x,15000)});s='生活保護などの人は、1人ごとに15,000円が上限です。'}
+ else{
+  fin=a.map(function(x,i){var v=x*r;if(kb===3&&p[i])v=Math.min(v,15000);return v});
+  s='世帯の合計 '+yen(tot)+'、世帯の上限 '+yen(cap)+'。';
+  if(tot>cap)s+='合計を上限まで抑え、各人の負担は合計の中の割合で分けます（×'+(Math.round(r*10000)/10000)+'）。';else s+='上限以下なので世帯の上限では戻りません。';
+  if(kb===3&&p.some(function(x,i){return x&&a[i]>0}))s+='年金等が基準以下の人は、さらに個人の上限15,000円まで抑えます。';
+ }
+ var fsum=fin.reduce(function(x,y){return x+y},0),back=Math.max(0,tot-fsum);
+ $('out').textContent=yen(back);
+ var cells=[['世帯の自己負担の合計',yen(tot)],['上限を当てはめた後',yen(fsum)]];
+ a.forEach(function(x,i){if(x>0)cells.push([(i+1)+'人目：負担→戻る',yen(fin[i])+'／'+yen(x-fin[i])])});
+ $('res').innerHTML=cells.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('');
+ $('st').textContent=s+'区分：'+NAME[kb]+'。食費・居住費などは対象外です。';
+ var last=TH[TH.length-1].from.split('-');if(now>=new Date(+last[0]+1,7,1))w.push('年金等の基準（'+T.lab+'）の新しい額がまだ入っていない可能性があります。市区町村の案内で確かめてください。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ var rows=[['課税所得690万円以上','140,100円（世帯）'],['課税所得380万円以上690万円未満','93,000円（世帯）'],['住民税課税・課税所得380万円未満','44,400円（世帯）'],['世帯全員が住民税非課税','24,600円（世帯）'],['　うち年金等が'+T.lab+'以下の人・老齢福祉年金を受けている人','24,600円（世帯）・15,000円（個人）'],['生活保護を受けている など','15,000円（個人）']];
+ var h='<tr><th>区分</th><th>上限（1か月）</th></tr>';rows.forEach(function(x){h+='<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'});$('t').innerHTML=h;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!=='')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){if(u.has(k)){var v=u.get(k),el=$(k);if(el.tagName==='SELECT'&&!Array.prototype.some.call(el.options,function(o){return o.value===v}))return;el.value=v}});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
