@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国民年金保険料の計算｜令和8年度 月17,920円・前納割引（早割・6か月・1年・2年）と付加保険料</title>
+<meta name="description" content="国民年金保険料（令和8年度 月額17,920円、令和9年度18,290円）を、毎月・早割・6か月前納・1年前納・2年前納（口座振替/現金・クレジットカード）で比べて計算。1回の額・1年あたり・割引額、付加保険料400円の前納額も。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kokunen/">
+<meta property="og:title" content="国民年金保険料の計算（令和8年度・前納割引）">
+<meta property="og:description" content="毎月・早割・6か月・1年・2年前納の金額と割引額をくらべる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kokunen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"国民年金保険料の計算","url":"https://mirai-type-lab.github.io/kokunen/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"令和8年度の国民年金保険料はいくら？","acceptedAnswer":{"@type":"Answer","text":"月額17,920円です（令和9年度は18,290円）。付加保険料は月400円です。"}},{"@type":"Question","name":"いちばん安くなる納め方は？","acceptedAnswer":{"@type":"Answer","text":"口座振替の2年前納です。令和8年度分からの2年前納は417,150円で、毎月納める434,520円より17,370円少なくなります。1年前納（口座振替）は210,530円で4,510円の割引です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 150px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>国民年金保険料の計算</h1>
+<p class="sub">毎月・早割・6か月・1年・2年前納の金額と割引をくらべる（送信しません）</p>
+<h2>1. 条件</h2>
+<div class="card"><div class="g">
+<span>年度<small>4月〜翌年3月。今の年度を自動で選びます</small></span><select id="y"></select>
+<span>納め方<small>口座振替は申込みが必要。2年前納は令和8年度・9年度の分</small></span><select id="m"></select>
+<span>付加保険料（月400円）<small>第1号被保険者が申し込むと納められます</small></span><select id="f"><option value="0">納めない</option><option value="1">納める</option></select>
+<span>何人分<small>夫婦2人分など</small></span><input id="n" inputmode="numeric" value="1">
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<h2>2. 結果</h2>
+<div class="card">
+<p class="big"><small id="lb">1回に納める額</small><b id="out">-</b></p>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+</div>
+<h2>3. 納め方の比較表（1人・定額保険料）</h2>
+<div class="card tw"><table id="t"></table></div>
+<h2>4. 付加保険料の前納額（1人）</h2>
+<div class="card tw"><table id="t2"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>令和8年度の国民年金保険料はいくら？</dt><dd>月額17,920円です。令和9年度は18,290円と示されています。</dd>
+<dt>いちばん安い納め方は？</dt><dd>口座振替の2年前納です。令和8年度分からの2年分は417,150円で、毎月納めた時の434,520円（17,920円×12＋18,290円×12）より17,370円少なくなります。現金・クレジットカードの2年前納は418,510円（16,010円の割引）です。</dd>
+<dt>早割とは？</dt><dd>口座振替で、その月の保険料をその月の末日に引き落とす方法です（通常は翌月末）。1か月17,860円で、毎月60円少なくなります。</dd>
+<dt>途中の月から前納できる？</dt><dd>任意の月から年度末（または翌年度末）までの前納は納付書で納められます。その額は日本年金機構の「前納金額一覧」で確かめてください。このページは4月から始まる前納の額です。</dd>
+<dt>保険料を納めるのが難しい時は？</dt><dd>所得が少ない時などは、免除・納付猶予・学生納付特例の申請ができます。お住まいの市区町村の国民年金の窓口や年金事務所に相談してください。</dd>
+</dl>
+<p class="steps">出どころ：日本年金機構「国民年金保険料」（2026年4月1日更新）・「国民年金保険料の前納」（2026年9月4日更新）・「国民年金保険料の『2年前納』制度」、広島市「令和8年度の国民年金保険料額」を2026年12月17日に照合。正式な額は日本年金機構・年金事務所で確かめてください。次の年度の前納額は発表されたら足します。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kokuho/?utm_source=kokunen&amp;utm_medium=site&amp;utm_campaign=kokuho">国民健康保険料</a><a href="https://mirai-type-lab.github.io/ideco/?utm_source=kokunen&amp;utm_medium=site&amp;utm_campaign=ideco">iDeCo</a><a href="https://mirai-type-lab.github.io/kyosai/?utm_source=kokunen&amp;utm_medium=site&amp;utm_campaign=kyosai">小規模企業共済</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=kokunen&amp;utm_medium=site&amp;utm_campaign=nenkin">年金の繰上げ・繰下げ</a><a href="https://mirai-type-lab.github.io/shiboichiji/?utm_source=kokunen&amp;utm_medium=site&amp;utm_campaign=shiboichiji">死亡一時金・寡婦年金</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+// 年度ごとの額（日本年金機構で照合した物だけ。前納額が未発表の年度は p:null）
+var Y=[
+ {fy:2026,lb:'令和8年度（2026年4月〜2027年3月）',mo:17920,p:{
+  hayawari:{a:17860,k:1,fa:400},
+  m6k:{a:106300,k:6,fa:2370},m6g:{a:106650,k:6,fa:2380},
+  y1k:{a:210530,k:12,fa:4700},y1g:{a:211220,k:12,fa:4710},
+  y2k:{a:417150,k:24,fa:9220,base:434520},y2g:{a:418510,k:24,fa:9250,base:434520}}},
+ {fy:2027,lb:'令和9年度（2027年4月〜2028年3月）',mo:18290,p:null}
+];
+var M=[['monthly','毎月（納付書・口座の翌月末）'],['hayawari','早割（口座・当月末）'],['m6k','6か月前納（口座振替）'],['m6g','6か月前納（現金・カード）'],['y1k','1年前納（口座振替）'],['y1g','1年前納（現金・カード）'],['y2k','2年前納（口座振替）'],['y2g','2年前納（現金・カード）']];
+var now=new Date(),cfy=now.getMonth()<3?now.getFullYear()-1:now.getFullYear();
+Y.forEach(function(o,i){var e=document.createElement('option');e.value=o.fy;e.textContent=o.lb;$('y').appendChild(e)});
+var dfy=Y.some(function(o){return o.fy===cfy})?cfy:Y[Y.length-1].fy;$('y').value=dfy;
+M.forEach(function(r){var e=document.createElement('option');e.value=r[0];e.textContent=r[1];$('m').appendChild(e)});$('m').value='y1k';
+var K=['y','m','f','n'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kokunen_calc')}catch(e){}}}
+function get(fy){for(var i=0;i<Y.length;i++)if(Y[i].fy===fy)return Y[i];return null}
+function calc(){
+ var o=get(+$('y').value),m=$('m').value,fu=$('f').value==='1',n=Math.max(1,Math.min(10,parseInt($('n').value,10)||1)),w=[],s=[];
+ if(cfy>Y[Y.length-1].fy)w.push('今の年度（'+cfy+'年度）の額がまだ入っていません。分かっている最後の年度で表示しています。');
+ var a,k,fa,base;
+ if(m==='monthly'||!o.p||!o.p[m]){
+  if(m!=='monthly')w.push(o.lb+'の前納額はまだ発表されていない（このページに入っていない）ため、毎月納める額で表示しています。発表されたら足します。');
+  a=o.mo;k=1;fa=400;base=o.mo;
+ }else{var r=o.p[m];a=r.a;k=r.k;fa=r.fa;base=r.base||o.mo*k}
+ var one=(a+(fu?fa:0))*n,full=(base+(fu?400*k:0))*n,disc=full-one;
+ $('lb').textContent='1回に納める額（'+n+'人分'+(fu?'・付加保険料こみ':'')+'）';
+ $('out').textContent=yen(one);
+ var per=(one/k)*12;
+ $('res').innerHTML='<div>何か月分<b>'+k+'か月</b></div><div>毎月納めた時との差<b>'+(disc>0?'−'+yen(disc):'0円')+'</b></div><div>1年あたり<b>'+yen(k===1?one*12:(k===24?one/2:per))+'</b></div><div>1か月あたり<b>'+yen(one/k)+'</b></div>';
+ s.push(o.lb+'の月額 '+yen(o.mo)+'。');
+ if(k>1||m==='hayawari')s.push('毎月納めると '+k+'か月で '+yen(base)+(k===24?'（令和8年度17,920円×12＋令和9年度18,290円×12）':'')+'、この納め方は '+yen(a)+'で '+yen(base-a)+'少なくなります。');
+ if(fu)s.push('付加保険料：'+(k>1?k+'か月分 '+yen(fa)+'（毎月なら '+yen(400*k)+'）':'月400円')+'。');
+ if(n>1)s.push('×'+n+'人分。');
+ if(m==='hayawari')s.push('1年続けると 60円×12＝720円少なくなります。');
+ if(m==='y2k'||m==='y2g')s.push('2年前納は令和8年4月〜令和10年3月分。'+(m==='y2k'?'口座振替の2年前納は辞退の申出がない限り、次回以降も2年分が振り替えられます。':'現金の2年前納は毎回の申出が必要です。'));
+ $('st').textContent=s.join('');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ var P=Y[0].p,h='<tr><th>納め方（令和8年度〜）</th><th>1回の額</th><th>割引</th></tr><tr><td>毎月</td><td>'+yen(Y[0].mo)+'</td><td>—</td></tr>';
+ M.slice(1).forEach(function(r){var v=P[r[0]],b=v.base||Y[0].mo*v.k,l=r[1];h+='<tr><td>'+(r[0]===m?'<b>'+l+'</b>':l)+'</td><td>'+yen(v.a)+'</td><td>'+yen(b-v.a)+'</td></tr>'});
+ $('t').innerHTML=h;
+ var h2='<tr><th>付加保険料</th><th>1回の額</th><th>割引</th></tr><tr><td>毎月・早割</td><td>400円</td><td>—</td></tr>';
+ M.slice(2).forEach(function(r){var v=P[r[0]];h2+='<tr><td>'+r[1]+'</td><td>'+yen(v.fa)+'</td><td>'+yen(400*v.k-v.fa)+'</td></tr>'});
+ $('t2').innerHTML=h2;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(q){var v=$(q).value;if(v!=='')u.set(q,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var u=new URLSearchParams(location.search);K.forEach(function(q){if(u.has(q)){var v=u.get(q),el=$(q);if(el.tagName==='SELECT'&&!Array.prototype.some.call(el.options,function(o){return o.value===v}))return;el.value=v}});}catch(e){}
+K.forEach(function(q){$(q).addEventListener('input',calc);$(q).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
