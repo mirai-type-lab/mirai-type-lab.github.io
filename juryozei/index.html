@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自動車重量税の計算｜車検で払う額を車両重量・年数（13年・18年）・エコカーから</title>
+<meta name="description" content="車検のときに払う自動車重量税を、乗用車の車両重量（0.5トンごと）・軽自動車、初度登録からの年数（13年経過・18年経過）、エコカー（本則税率・免税・減税）、車検の年数（1年・2年・3年）から計算。登録年月を入れると13年・18年を自動で判定します。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/juryozei/">
+<meta property="og:title" content="自動車重量税の計算">
+<meta property="og:description" content="車検で払う自動車重量税を、重量・年数・エコカーから計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/juryozei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"自動車重量税の計算","url":"https://mirai-type-lab.github.io/juryozei/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"車検の重量税はいくら？","acceptedAnswer":{"@type":"Answer","text":"自家用乗用車の2年車検では、車両重量0.5トンごとに、エコカー以外（13年未満）8,200円、13年経過11,400円、18年経過12,600円、エコカー（本則税率）5,000円です。1.5トンの車なら24,600円（13年未満）です。"}},{"@type":"Question","name":"軽自動車の重量税はいくら？","acceptedAnswer":{"@type":"Answer","text":"自家用の軽自動車は重さに関係なく、2年車検でエコカー以外（13年未満）6,600円、13年経過8,200円、18年経過8,800円、エコカー（本則税率）5,000円です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>自動車重量税の計算</h1>
+<p class="sub">車検のときに払う重量税を、重さ・年数・エコカーかどうかから計算します（送信しません）</p>
+<h2>1. 車</h2>
+<div class="card"><div class="g">
+<span>車の種類<small>自家用</small></span><select id="t"><option value="p" selected>乗用車（普通・小型）</option><option value="k">軽自動車</option></select>
+<span class="rp">車両重量（kg）<small>車検証の「車両重量」</small></span><input id="kg" class="rp" inputmode="numeric" value="1200">
+<span>車検の年数</span><select id="n"><option value="2" selected>2年（ふつうの継続車検）</option><option value="3">3年（新車の最初の車検）</option><option value="1">1年</option></select>
+</div></div>
+<h2>2. 税率の区分</h2>
+<div class="card"><div class="g">
+<span>エコカーかどうか</span><select id="e">
+<option value="x" selected>エコカー以外（ふつう）</option>
+<option value="h">エコカー（本則税率）</option>
+<option value="0">エコカー減税で免税</option>
+<option value="75">新車：エコカー減税 75%減</option>
+<option value="50">新車：エコカー減税 50%減</option>
+<option value="25">新車：エコカー減税 25%減</option>
+</select>
+<span>初度登録の年月<small>軽は「初度検査年月」。空なら下で選ぶ</small></span><input id="r" type="month">
+<span>車検を受ける年月<small>空なら今月</small></span><input id="c" type="month">
+<span>経過年数</span><select id="a"><option value="0" selected>13年未満</option><option value="13">13年経過</option><option value="18">18年経過</option></select>
+</div></div>
+<div class="big card" style="margin-top:12px"><small id="lab">重量税</small><b id="out">-</b></div>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+<p class="warn" id="w" hidden></p>
+<h2>2年車検の重量税（自家用乗用車）</h2>
+<div class="card tw"><table id="tb"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>重量税はいつ払う？</dt><dd>車検（新車の新規登録・継続検査）のときに、車検の有効期間の分をまとめて払います。毎年払う「自動車税（種別割）」とは別の税です。</dd>
+<dt>13年・18年はいつから数える？</dt><dd>車検証の初度登録年月（軽は初度検査年月）から数えます。乗用車は国土交通省の案内のとおり、初度登録から12年10か月以後の車検で13年経過、17年10か月以後で18年経過として計算しています。軽自動車は、13年（18年）後の年の12月以後の車検を経過扱いの目安にしています。</dd>
+<dt>エコカーは13年たっても高くならない？</dt><dd>エコカー減税の対象として本則税率が当てはまる車は、継続車検でも本則税率（2年で0.5トンごと5,000円）のままです。どの区分かは車検証や販売店・車検の見積もりで確かめてください。</dd>
+<dt>エコカー減税はいつまで？</dt><dd>令和8年度の改正で、2026年5月1日から2028年4月30日までの車検・新規登録が対象です。期限が延びたり条件が変わったりした時は、このページの区分を国土交通省の案内に合わせて直します。</dd>
+<dt>トラック（貨物車）は？</dt><dd>このページは自家用の乗用車と軽自動車だけです。貨物車は車両総重量で税率が変わるため、国土交通省の税額表で確かめてください。</dd>
+</dl>
+<p class="sub" style="margin-top:10px">税額：財務省「自動車重量税の概要」、国土交通省「令和8年度税制改正に伴う自動車重量税の税額の基本的な考え方」による。正確な額は車検の見積もり・国土交通省の税額照会で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/jidoushazei/?utm_source=juryozei&amp;utm_medium=site&amp;utm_campaign=jidoushazei">自動車税</a><a href="https://mirai-type-lab.github.io/ijihi/?utm_source=juryozei&amp;utm_medium=site&amp;utm_campaign=ijihi">車の維持費</a><a href="https://mirai-type-lab.github.io/nenpi/?utm_source=juryozei&amp;utm_medium=site&amp;utm_campaign=nenpi">燃費</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=juryozei&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['t','kg','n','e','r','c','a'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','juryozei_calc')}catch(e){}}}
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+// 1年あたりの税額（乗用車は0.5トンごと、軽は1台）。本則・13年未満・13年経過・18年経過
+var R={p:{h:2500,0:4100,13:5700,18:6300},k:{h:2500,0:3300,13:4100,18:4400}};
+// エコカー減税の期間（過ぎたら注意を出す。延長されたら足す）
+var ECO_END=new Date(2028,4,1);
+function ym(v){var m=/^(\d{4})-(\d{2})$/.exec(v||'');return m?{y:+m[1],m:+m[2]}:null}
+function age(t,r,c){
+ if(t==='p'){var d=(c.y-r.y)*12+(c.m-r.m);return d>=17*12+10?18:d>=12*12+10?13:0}
+ var y=c.y-r.y;function past(n){return y>n||(y===n&&c.m>=12)}return past(18)?18:past(13)?13:0}
+function calc(){
+ var t=$('t').value,n=+$('n').value,e=$('e').value,w=[],now=new Date();
+ document.querySelectorAll('.rp').forEach(function(x){x.style.display=t==='p'?'':'none'});
+ var u=1,kg=0;if(t==='p'){kg=parseFloat(String($('kg').value).replace(/[,，kg\s]/gi,''));if(!(kg>0)){kg=0;w.push('車両重量を入れてください。')}u=Math.max(1,Math.ceil(kg/500))}
+ var r=ym($('r').value),c=ym($('c').value)||{y:now.getFullYear(),m:now.getMonth()+1},a=$('a').value;
+ if(r){a=String(age(t,r,c));$('a').value=a;$('a').disabled=true}else $('a').disabled=false;
+ var per=R[t],y,base,lab;
+ if(e==='x'){y=per[a];lab={0:'エコカー以外・13年未満',13:'13年経過',18:'18年経過'}[a]}
+ else{y=per.h;lab='本則税率'}
+ base=y*u*n;var tax=base,s;
+ if(e==='0'){tax=0;lab='免税'}
+ else if(/^(75|50|25)$/.test(e)){tax=Math.floor(per.h*n*u*(100-e)/100/100)*100;lab='本則税率から'+e+'%減';if(n!==3)w.push('新車の減税はふつう3年（最初の車検）で使います。')}
+ if(e!=='x'&&a!=='0'&&e==='h')w.push('エコカー（本則税率）の車は13年・18年をすぎても本則税率のままとして計算しています。');
+ if(e!=='x'&&now>=ECO_END)w.push('エコカー減税の期間（2028年4月30日まで）を過ぎています。新しい制度を国土交通省の案内で確かめてください。');
+ if(t==='k'&&r)w.push('軽自動車の13年・18年の判定は目安です（年の12月以後を経過扱い）。');
+ $('lab').textContent=n+'年分の重量税（'+lab+'）';$('out').textContent=yen(tax);
+ $('res').innerHTML=[['1年あたり',yen(tax/n)],['1か月あたり',yen(tax/n/12)]].map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('');
+ if(t==='p')s='車両重量 '+kg.toLocaleString('ja-JP')+'kg → 0.5トンごとに数えて '+u+' 単位。';else s='軽自動車は重さに関係なく1台の額。';
+ s+=(e==='0'?'免税なので0円。':/^(75|50|25)$/.test(e)?'本則 '+yen(per.h*n)+'×'+u+'×'+(100-e)+'%（100円未満切り捨て）＝'+yen(tax)+'。':'1年 '+yen(y)+'×'+n+'年×'+u+'＝'+yen(tax)+'。');
+ if(r)s+='初度登録 '+r.y+'年'+r.m+'月・車検 '+c.y+'年'+c.m+'月 → '+(a==='0'?'13年未満':a+'年経過')+'。';
+ $('st').textContent=s;
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ var h='<tr><th>車両重量</th><th>エコカー</th><th>13年未満</th><th>13年経過</th><th>18年経過</th></tr>';
+ for(var i=1;i<=6;i++){var p=R.p;h+='<tr'+(t==='p'&&i===u?' style="background:#fff4e0"':'')+'><td>〜'+(i*0.5).toFixed(1)+'トン</td><td>'+yen(p.h*2*i)+'</td><td>'+yen(p[0]*2*i)+'</td><td>'+yen(p[13]*2*i)+'</td><td>'+yen(p[18]*2*i)+'</td></tr>'}
+ var k=R.k;h+='<tr'+(t==='k'?' style="background:#fff4e0"':'')+'><td>軽自動車</td><td>'+yen(k.h*2)+'</td><td>'+yen(k[0]*2)+'</td><td>'+yen(k[13]*2)+'</td><td>'+yen(k[18]*2)+'</td></tr>';
+ $('tb').innerHTML=h;
+ ev();
+ try{var q=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!=='')q.set(k,v)});history.replaceState(null,'','?'+q.toString())}catch(x){}
+}
+try{var q=new URLSearchParams(location.search);K.forEach(function(k){if(q.has(k)){var v=q.get(k),el=$(k);if(el.tagName==='SELECT'&&!Array.prototype.some.call(el.options,function(o){return o.value===v}))return;el.value=v}});}catch(x){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
