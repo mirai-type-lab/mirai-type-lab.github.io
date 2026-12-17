@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>収入印紙（印紙税）の金額計算｜領収書・契約書・請負・不動産売買の軽減措置つき</title>
+<meta name="description" content="文書の種類（領収書・不動産売買契約書・金銭消費貸借契約書・工事請負契約書など）と金額から、貼る収入印紙の金額を計算。不動産売買・建設工事の軽減措置（令和9年3月31日まで）、消費税を区分して書いたときの扱い、5万円未満の領収書は非課税などを国税庁の表で照合。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/inshizei/">
+<meta property="og:title" content="収入印紙（印紙税）の金額計算">
+<meta property="og:description" content="領収書・契約書の金額から貼る収入印紙の金額を計算。軽減措置・消費税の扱いつき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/inshizei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"収入印紙（印紙税）の金額計算","url":"https://mirai-type-lab.github.io/inshizei/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"領収書に収入印紙はいくらから必要？","acceptedAnswer":{"@type":"Answer","text":"売上代金の領収書（受取書）は、受け取った金額が5万円未満なら非課税です。5万円以上100万円以下は200円、100万円超200万円以下は400円、200万円超300万円以下は600円、300万円超500万円以下は1,000円です。営業に関しない受取書は非課税です。"}},{"@type":"Question","name":"消費税は金額に入れる？","acceptedAnswer":{"@type":"Answer","text":"不動産の譲渡等の契約書・請負の契約書・領収書で、消費税額等を区分して書いたとき、または税込と税抜の両方を書いたときは、消費税額等を記載金額に含めません。「税込」とだけ書いたときは税込の金額で判定します。免税事業者は区分して書いても含めます。"}},{"@type":"Question","name":"不動産売買・工事請負の軽減措置はいつまで？","acceptedAnswer":{"@type":"Answer","text":"不動産の譲渡に関する契約書（10万円超）と建設工事の請負に関する契約書（100万円超）は、平成26年4月1日から令和9年3月31日までに作成されたものの税額が軽くなります。例えば1,000万円超5,000万円以下は2万円が1万円になります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 190px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button{font-size:13px;padding:4px 8px;border:1px solid #ccc;border-radius:6px;background:#f3f6fb;font-family:inherit;margin-top:4px}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:28px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:17px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+tr.on td{background:#fff4c2;font-weight:700}
+@media(max-width:420px){.g{grid-template-columns:1fr 150px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>収入印紙（印紙税）の金額計算</h1>
+<p class="sub">領収書・契約書に貼る印紙はいくら？　国税庁の表で計算（送信しません）</p>
+<h2>1. 入力</h2>
+<div class="card"><div class="g">
+<span>文書の種類</span><select id="k">
+<option value="r">領収書・レシート（売上代金の受取書）</option>
+<option value="ro">領収書（売上代金以外：借入金・保険金・損害賠償金など）</option>
+<option value="f">不動産の売買契約書（不動産の譲渡）</option>
+<option value="c">工事請負契約書（建設工事の請負）</option>
+<option value="u">その他の請負契約書（デザイン・広告・修理・加工など）</option>
+<option value="l">金銭消費貸借契約書（お金の貸し借り）</option>
+<option value="t">土地の賃貸借契約書（権利金など）・運送契約書</option>
+</select>
+<span>書く金額<small>空なら「金額の記載のないもの」で計算</small></span><input id="a" inputmode="numeric" value="110000">
+<span>消費税の書き方<small>「うち消費税額等○円」や税抜・税込の両方を書くか</small></span><select id="tx"><option value="0">税込の金額だけ（「税込」とだけ書く）</option><option value="1">消費税額等を区分して書く</option></select>
+<span>うち消費税額等<small>区分して書くときの額</small><button type="button" id="b10">10%で入れる</button> <button type="button" id="b8">8%で入れる</button></span><input id="ct" inputmode="numeric" value="">
+<span>発行する人</span><select id="who"><option value="k">課税事業者（会社・ふつうの事業者）</option><option value="m">免税事業者</option><option value="n">営業に関しない（個人の私的な受け取り・公益法人・医師など）</option></select>
+<span>作る日<small>軽減措置の期間の判定に使います</small></span><input id="d" type="date">
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<h2>2. 結果</h2>
+<div class="card">
+<p class="big"><small id="lb">貼る収入印紙</small><b id="out">-</b></p>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+</div>
+<h2>3. この文書の税額表</h2>
+<div class="card tw"><table id="t"></table>
+<p class="steps" id="tn"></p></div>
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>領収書は5万円からですか？</dt><dd>売上代金の領収書は、記載された受取金額が5万円未満なら非課税、5万円以上100万円以下なら200円です。消費税額等を区分して書くと、税抜の金額で判定します（課税事業者の場合）。例えば税抜48,000円・消費税額等4,800円・合計52,800円なら、記載金額は48,000円で非課税です。</dd>
+<dt>「税込」と書くだけではだめ？</dt><dd>「請負金額1,100万円（税込）」や「消費税額等10パーセントを含む」だけでは消費税額等が明らかにならないため、1,100万円で判定します。「うち消費税額等100万円」や「税抜価格1,000万円」と書けば1,000万円で判定します。</dd>
+<dt>個人がフリマなどで書く領収書は？</dt><dd>営業に関しない受取書は非課税です。個人は商人として出すときだけが営業になります。医師・弁護士・公認会計士などや、自分で作った農産物などを売る農家・漁家も、一般に営業に当たりません。</dd>
+<dt>軽減措置が終わったら？</dt><dd>不動産売買・建設工事の軽減措置は令和9年3月31日までに作成された契約書が対象です。それより後の日付で作る文書は、このページでは本来の税額で計算します。延長が決まったらこのページに足します。</dd>
+<dt>電子契約・PDFの領収書は？</dt><dd>印紙税は紙の文書にかかる税です。電子メールで送るPDFや電子契約には、一般に収入印紙は要りません（紙に印刷して渡すと課税文書になることがあります）。</dd>
+<dt>印紙を貼り忘れたら？</dt><dd>本来の税額とその2倍（合計3倍）の過怠税がかかることがあります。自分から申し出たときは1.1倍です。くわしくは税務署で確かめてください。</dd>
+</dl>
+<p class="steps">出どころ：国税庁タックスアンサー No.7140・7141「印紙税額の一覧表」、No.7101・7102、No.7105「金銭又は有価証券の受取書、領収書」、No.7108「不動産の譲渡、建設工事の請負に関する契約書に係る印紙税の軽減措置」、No.7124「消費税額等が区分記載された契約書等の記載金額」、No.7125「営業に関しない受取書」（いずれも令和8年4月1日現在法令等、2026年12月17日に照合）。1つの文書が複数の号に当たるときの決め方など、細かい扱いは税務署で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/zeikomi/?utm_source=inshizei&amp;utm_medium=site&amp;utm_campaign=zeikomi">税込・税抜</a><a href="https://mirai-type-lab.github.io/gensen/?utm_source=inshizei&amp;utm_medium=site&amp;utm_campaign=gensen">源泉徴収</a><a href="https://mirai-type-lab.github.io/toroku/?utm_source=inshizei&amp;utm_medium=site&amp;utm_campaign=toroku">登録免許税</a><a href="https://mirai-type-lab.github.io/fudosanshutoku/?utm_source=inshizei&amp;utm_medium=site&amp;utm_campaign=fudosanshutoku">不動産取得税</a><a href="https://mirai-type-lab.github.io/kojinjigyozei/?utm_source=inshizei&amp;utm_medium=site&amp;utm_campaign=kojinjigyozei">個人事業税</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['k','a','tx','ct','who','d'];
+var INF=Infinity;
+var BIG=[[1e7,1e4],[5e7,2e4],[1e8,6e4],[5e8,1e5],[1e9,2e5],[5e9,4e5],[INF,6e5]];
+var BIGR=[[1e7,5e3],[5e7,1e4],[1e8,3e4],[5e8,6e4],[1e9,16e4],[5e9,32e4],[INF,48e4]];
+var T1=[[9999,0],[1e5,200],[5e5,400],[1e6,1000],[5e6,2000]].concat(BIG);
+var R1=[[9999,0],[1e5,200],[5e5,200],[1e6,500],[5e6,1000]].concat(BIGR);
+var T2=[[9999,0],[1e6,200],[2e6,400],[3e6,1000],[5e6,2000]].concat(BIG);
+var R2=[[9999,0],[1e6,200],[2e6,200],[3e6,500],[5e6,1000]].concat(BIGR);
+var T17=[[49999,0],[1e6,200],[2e6,400],[3e6,600],[5e6,1000],[1e7,2000],[2e7,4000],[3e7,6000],[5e7,1e4],[1e8,2e4],[2e8,4e4],[3e8,6e4],[5e8,1e5],[1e9,15e4],[INF,2e5]];
+var T17o=[[49999,0],[INF,200]];
+var RS=new Date(2014,3,1),RE=new Date(2027,2,31,23,59,59); /* 軽減措置 平成26年4月1日〜令和9年3月31日。延長が決まったら RE を変える */
+var NAME={r:'第17号の1文書（売上代金の受取書）',ro:'第17号の2文書（売上代金以外の受取書）',f:'第1号の1文書（不動産の譲渡に関する契約書）',c:'第2号文書（建設工事の請負に関する契約書）',u:'第2号文書（請負に関する契約書）',l:'第1号の3文書（消費貸借に関する契約書）',t:'第1号文書（土地の賃借権の設定・運送に関する契約書）'};
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+function man(v){if(v===INF)return '';if(v>=1e8)return (v/1e8)+'億円';if(v>=1e4)return (v/1e4).toLocaleString('ja-JP')+'万円';return v.toLocaleString('ja-JP')+'円'}
+function num(id){var s=($(id).value||'').replace(/[,，円\s]/g,'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)});if(s==='')return null;var v=Math.floor(+s);return isFinite(v)&&v>=0?v:null}
+function pd(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function table(k,red){if(k==='r')return T17;if(k==='ro')return T17o;if(k==='f')return red?R1:T1;if(k==='c')return red?R2:T2;if(k==='u')return T2;return T1}
+function lab(tb,i){var z=tb[0][1]===0;if(i===0&&z)return man(tb[0][0]+1)+'未満';var lo=i?tb[i-1][0]:0;if(tb[i][0]===INF)return man(lo)+'超';if(i===1&&z)return man(lo+1)+'以上〜'+man(tb[i][0])+'以下';return (i===0?'':man(lo)+'超〜')+man(tb[i][0])+'以下'}
+function look(tb,v){for(var i=0;i<tb.length;i++){if(v<=tb[i][0])return i}return tb.length-1}
+function tax(k,amount,opt){/* amount: 記載金額（null=記載なし） opt:{red:bool,notbiz:bool} */
+ if((k==='r'||k==='ro')&&opt.notbiz)return {tax:0,row:-1,why:'営業に関しない受取書は非課税'};
+ if(amount===null)return {tax:200,row:-1,why:'金額の記載のないもの'};
+ var tb=table(k,opt.red),i=look(tb,amount);return {tax:tb[i][1],row:i,why:''}}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','inshizei_calc')}catch(e){}}}
+function fill(r){var a=num('a');if(a===null)return;$('ct').value=Math.floor(a*r/(100+r));$('tx').value='1';calc()}
+$('b10').addEventListener('click',function(){fill(10)});$('b8').addEventListener('click',function(){fill(8)});
+function calc(){
+ var k=$('k').value,a=num('a'),tx=$('tx').value,ct=num('ct'),who=$('who').value,d=pd($('d').value)||new Date(),w=[];
+ var isRec=(k==='r'||k==='ro'),notbiz=who==='n'&&isRec;
+ if(who==='n'&&!isRec)w.push('「営業に関しない」で非課税になるのは領収書（受取書）だけです。契約書はこの選択にかかわらず計算します。');
+ var amt=a,ex=false;
+ if(a!==null&&tx==='1'&&ct!==null&&ct>0){if(who==='m'){w.push('免税事業者は、消費税額等を区分して書いても記載金額に含めます。')}else if(ct>=a){w.push('消費税額等が金額以上になっています。')}else{amt=a-ct;ex=true}}
+ var canRed=(k==='f'||k==='c'),inRed=canRed&&d>=RS&&d<=RE;
+ var r=tax(k,amt,{red:inRed,notbiz:notbiz}),base=canRed?tax(k,amt,{red:false,notbiz:false}):r;
+ $('lb').textContent='貼る収入印紙（'+NAME[k]+'）';$('out').textContent=r.tax?yen(r.tax):'非課税（0円）';
+ var cells=[['記載金額として見る額',amt===null?'記載なし':yen(amt)]];
+ if(canRed)cells.push([inRed?'軽減前の本来の税額':'軽減措置',inRed?yen(base.tax):'期間外']);
+ if(ex)cells.push(['金額から除く消費税額等',yen(ct)]);
+ cells.push(['貼り忘れたとき（過怠税の目安）',r.tax?yen(r.tax*3):'—']);
+ $('res').innerHTML=cells.map(function(c){return '<div>'+c[0]+'<b>'+c[1]+'</b></div>'}).join('');
+ var s;
+ if(r.row<0)s=r.why+'→ '+(r.tax?yen(r.tax):'非課税')+'。';
+ else{s='記載金額 '+yen(amt)+(ex?'（'+yen(a)+'−消費税額等 '+yen(ct)+'）':'')+' は「'+lab(table(k,inRed),r.row)+'」の段 → '+(r.tax?yen(r.tax):'非課税')+(inRed&&base.tax!==r.tax?'（軽減措置で本来の'+yen(base.tax)+'から'+yen(base.tax-r.tax)+'安い）':'')+'。'}
+ if(ex)s+='消費税額等を区分して書いているので、税抜の額で判定しました。';
+ else if(a!==null&&tx==='0'&&k!=='ro')s+='「税込」とだけ書くと税込の額で判定します。消費税額等を区分して書くと安くなることがあります。';
+ $('st').textContent=s;
+ if(canRed){if(d>RE)w.push('作る日が令和9年3月31日より後なので、軽減措置なしの本来の税額で計算しています。延長が決まったらこのページに足します。');else if(inRed)w.push('軽減措置は令和9年3月31日までに作る契約書が対象です。')}
+ if(k==='l'&&amt!==null)w.push('借入の申込書・借用証書も第1号の消費貸借に当たることがあります。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ var tb2=table(k,inRed),h='<tr><th>記載金額</th><th>印紙税額</th>'+(inRed?'<th>本来の額</th>':'')+'</tr>',btb=table(k,false);
+ for(var i=0;i<tb2.length;i++){h+='<tr'+(i===r.row?' class="on"':'')+'><td>'+lab(tb2,i)+'</td><td>'+(tb2[i][1]?yen(tb2[i][1]):'非課税')+'</td>'+(inRed?'<td>'+(btb[i][1]?yen(btb[i][1]):'非課税')+'</td>':'')+'</tr>'}
+ h+='<tr'+(r.row<0&&!notbiz?' class="on"':'')+'><td>金額の記載のないもの</td><td>200円</td>'+(inRed?'<td>200円</td>':'')+'</tr>';
+ $('t').innerHTML=h;
+ $('tn').textContent=(k==='r'||k==='ro')?'売上代金と売上代金以外を一緒に書いた受取書は、合計が5万円未満なら非課税です。営業に関しない受取書は非課税。':(inRed?'軽減措置（令和9年3月31日までに作成）の額。'+(k==='f'?'10万円以下は軽減の対象外です。':'100万円以下は軽減の対象外です。'):'1万円未満の非課税は、ほかの号にも当たり第1号・第2号に決まる文書には当てはまりません。');
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(x){var v=$(x).value;if(v!=='')u.set(x,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var u=new URLSearchParams(location.search);K.forEach(function(x){if(u.has(x)){var v=u.get(x),el=$(x);if(el.tagName==='SELECT'&&!el.querySelector('option[value="'+v+'"]'))return;el.value=v}});}catch(e){}
+K.forEach(function(x){$(x).addEventListener('input',calc);$(x).addEventListener('change',calc)});
+calc();
+window.__inshi={tax:tax};
+})();
+</script>
+</body>
+</html>
