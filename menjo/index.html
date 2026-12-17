@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国民年金保険料の免除・納付猶予の計算｜所得がいくらまでなら全額免除・一部免除？（令和8年度）</title>
+<meta name="description" content="国民年金保険料の全額免除・4分の3免除・半額免除・4分の1免除・納付猶予・学生納付特例に当てはまるかを、本人・配偶者・世帯主の前年所得と扶養親族等の数から計算。全額免除は(扶養親族等の数+1)×35万円+32万円以下。令和8年度の免除後の月額4,480円・8,960円・13,440円も表示。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/menjo/">
+<meta property="og:title" content="国民年金保険料の免除・納付猶予の計算">
+<meta property="og:description" content="前年所得から、国民年金保険料の全額免除・一部免除・納付猶予に当てはまるかを計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/menjo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"国民年金保険料の免除・納付猶予の計算","url":"https://mirai-type-lab.github.io/menjo/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"国民年金保険料が全額免除になる所得は？","acceptedAnswer":{"@type":"Answer","text":"本人・配偶者・世帯主それぞれの前年所得が、(扶養親族等の数+1)×35万円+32万円以下の時です。扶養する人がいない一人なら67万円以下です。"}},{"@type":"Question","name":"一部免除の基準は？","acceptedAnswer":{"@type":"Answer","text":"前年所得が、4分の3免除は88万円、半額免除は128万円、4分の1免除は168万円に、扶養親族等控除額と社会保険料控除額等を足した額以下の時です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+.ok{color:#0a7a3d;font-weight:700}.ng{color:#b3261e}
+label.ck{display:flex;gap:6px;align-items:center;font-size:14px;margin:6px 0}label.ck input{width:auto}
+.p h3{font-size:14px;margin:4px 0 6px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>国民年金保険料の免除・納付猶予の計算</h1>
+<p class="sub">前年の所得から、全額免除・一部免除・納付猶予・学生納付特例に当てはまりそうかを見ます（送信しません）</p>
+<h2>1. いつの保険料か</h2>
+<div class="card"><div class="g">
+<span>免除してほしい月<small>7月〜翌年6月がひとまとまり。その前の年の所得で決まります</small></span><input id="ym" type="month">
+<span>本人の年齢<small>納付猶予は50歳未満</small></span><select id="ag"><option value="1">20歳以上50歳未満</option><option value="2">50歳以上60歳未満</option></select>
+<span>本人は学生？<small>大学・短大・専門学校など</small></span><select id="st"><option value="0">学生ではない</option><option value="1">学生</option></select>
+</div><p class="steps" id="per"></p></div>
+<h2>2. 入れる金額の種類</h2>
+<div class="card"><div class="g">
+<span>金額の種類<small>源泉徴収票の「支払金額」なら給与収入。確定申告書の「合計所得金額」なら所得</small></span><select id="ty"><option value="s">給与収入（会社員・バイト）</option><option value="i">所得（合計所得金額）</option></select>
+</div></div>
+<h2>3. 本人・配偶者・世帯主の前年の所得</h2>
+<div class="card p" id="P"></div>
+<p class="warn" id="w" hidden></p>
+<h2>4. 結果</h2>
+<div class="card">
+<p class="big"><small>当てはまりそうな中でいちばん軽くなるもの</small><b id="out">-</b></p>
+<div class="tw"><table id="rt"></table></div>
+<p class="steps" id="sp"></p>
+</div>
+<h2>5. 全額免除・納付猶予の所得の上限（早見表）</h2>
+<div class="card tw"><table id="t"></table><p class="steps">(扶養親族等の数＋1)×35万円＋32万円。障害者・寡婦・ひとり親の人は135万円以下でも当てはまります。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>誰の所得を見る？</dt><dd>全額免除・一部免除は本人・配偶者・世帯主の3人とも、納付猶予は本人と配偶者、学生納付特例は学生本人だけです。全員が基準以下でないと当てはまりません。親が世帯主だと親の所得も見られるので、親と同じ世帯の人は納付猶予や学生納付特例のほうが通りやすいことがあります。</dd>
+<dt>扶養親族等控除額とは？</dt><dd>年末調整や確定申告で受けた配偶者控除・配偶者特別控除・扶養控除などの合計です。源泉徴収票の「控除対象扶養親族の数」や確定申告書の控除額で確かめられます。社会保険料控除額等は、社会保険料控除など年末調整・確定申告で受けた控除の額です（市区町村の案内では「各種控除額」）。くわしくは窓口で確かめてください。</dd>
+<dt>免除になった期間の年金は？</dt><dd>老齢基礎年金の額は、全額免除の月は2分の1、4分の3免除は8分の5、半額免除は8分の6、4分の1免除は8分の7として計算されます（平成21年4月分以降）。納付猶予と学生納付特例の月は、受け取るのに要る期間には数えますが、額には入りません。10年以内なら後から納めて（追納）満額に近づけられます。</dd>
+<dt>一部免除の残りを納めないと？</dt><dd>一部免除は、残りの保険料を納めて初めて免除の期間になります。納めないと未納と同じ扱いになります。</dd>
+<dt>どこで申請する？</dt><dd>住んでいる市区町村の国民年金の窓口か年金事務所、マイナポータルの電子申請でできます。2年1か月前の月の分までさかのぼって申請できます。失業した人は、離職票などを出すと本人の所得をないものとして審査する特例があります。</dd>
+</dl>
+<p class="steps">出どころ：日本年金機構「国民年金保険料の免除制度・納付猶予制度」（2026年11月5日更新、令和8年度の一部免除の月額4,480円・8,960円・13,440円）、文京区「国民年金保険料の免除・納付猶予」（障害者・寡婦・ひとり親は135万円以下）、神戸市「保険料の免除・納付猶予」（学生納付特例は半額免除と同じ基準、各種控除額は年末調整・確定申告の額）を2026年12月18日に照合。給与収入からの換算は給与所得控除（2024年分まで最低55万円・2025年分65万円・2026年分以後74万円）で計算した目安です。最後は審査で決まります。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kokunen/?utm_source=menjo&amp;utm_medium=site&amp;utm_campaign=kokunen">国民年金保険料（前納）</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=menjo&amp;utm_medium=site&amp;utm_campaign=nenkin">年金の計算</a><a href="https://mirai-type-lab.github.io/kokuho/?utm_source=menjo&amp;utm_medium=site&amp;utm_campaign=kokuho">国民健康保険料</a><a href="https://mirai-type-lab.github.io/shitsugyo/?utm_source=menjo&amp;utm_medium=site&amp;utm_campaign=shitsugyo">失業保険</a><a href="https://mirai-type-lab.github.io/shien/?utm_source=menjo&amp;utm_medium=site&amp;utm_campaign=shien">年金生活者支援給付金</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','menjo_calc')}catch(e){}}}
+var W=[['h','本人'],['s','配偶者'],['k','世帯主']];
+var F=[['x','前年の金額','給与収入か所得（上で選んだ方）'],['n','扶養親族等の数','控除対象の配偶者・扶養親族（16歳未満の子も含めて数える）'],['d','扶養親族等控除額の合計','配偶者控除・扶養控除などの合計（年末調整・確定申告の額）'],['c','社会保険料控除額等の合計','社会保険料控除など（年末調整・確定申告の額）'],['z','障害者・寡婦・ひとり親','']];
+var h='';W.forEach(function(p,i){
+ if(i===1)h+='<label class="ck"><input type="checkbox" id="us"> 配偶者がいる</label>';
+ if(i===2)h+='<label class="ck"><input type="checkbox" id="uk"> 世帯主は本人・配偶者以外（親など）</label>';
+ h+='<div id="b'+p[0]+'"'+(i?' hidden':'')+'><h3>'+p[1]+'</h3><div class="g">';
+ F.forEach(function(f){var id=p[0]+f[0];h+='<span>'+f[1]+(f[2]?'<small>'+f[2]+'</small>':'')+'</span>';
+  h+=f[0]==='z'?'<select id="'+id+'"><option value="0">当てはまらない</option><option value="1">当てはまる</option></select>':'<input id="'+id+'" inputmode="numeric" value="0">'});
+ h+='</div></div>'});
+$('P').innerHTML=h;$('hx').value='1000000';
+var K=['ym','ag','st','ty','us','uk'];W.forEach(function(p){F.forEach(function(f){K.push(p[0]+f[0])})});
+function num(i){var s=String($(i).value).replace(/[,，、円]/g,'').replace(/[０-９．]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});if(s==='')return 0;var x=parseFloat(s);return isFinite(x)?x:NaN}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function man(x){return (x/10000).toLocaleString('ja-JP')+'万円'}
+function mn(y){return y<=2024?550000:y===2025?650000:740000}
+function kk(s,m){var k;if(s<=3600000)k=s*0.3+80000;else if(s<=6600000)k=s*0.2+440000;else if(s<=8500000)k=s*0.1+1100000;else k=1950000;k=Math.max(m,k);return Math.min(s,Math.floor(k))}
+var now=new Date(),cur=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);
+/* 令和8年度の月額（日本年金機構）。令和9年度以降は発表を見て足す */
+var PR={2026:{f:17920,q3:4480,hf:8960,q1:13440}};
+function inc(y,v){return $('ty').value==='s'?Math.max(0,v-kk(v,mn(y))):v}
+function calc(){
+ var ym=$('ym').value||cur,w=[],Y=+ym.slice(0,4),M=+ym.slice(5),fy=M>=7?Y:Y-1,iy=fy-1;
+ $('bs').hidden=!$('us').checked;$('bk').hidden=!$('uk').checked;
+ var ay=M>=4?Y:Y-1;
+ $('per').textContent=fy+'年7月〜'+(fy+1)+'年6月の分は、'+iy+'年（1〜12月）の所得で審査します。'+($('st').value==='1'?'学生納付特例は'+ay+'年4月〜'+(ay+1)+'年3月がひとまとまりです。':'');
+ var ppl=W.filter(function(p,i){return i===0||(i===1&&$('us').checked)||(i===2&&$('uk').checked)}).map(function(p){
+  var x=num(p[0]+'x'),n=Math.max(0,Math.floor(num(p[0]+'n'))),d=num(p[0]+'d'),c=num(p[0]+'c'),z=$(p[0]+'z').value==='1';
+  var I=inc(iy,x),full=(n+1)*350000+320000;if(z)full=Math.max(full,1350000);
+  return {k:p[0],nm:p[1],I:I,x:x,full:full,q3:880000+d+c,hf:1280000+d+c,q1:1680000+d+c};
+ });
+ if(ppl.some(function(p){return isNaN(p.I)})){$('out').textContent='-';return}
+ function ok(key,who){return ppl.filter(function(p){return who.indexOf(p.k)>=0}).every(function(p){return p.I<=p[key]})}
+ var R=[['全額免除','full','hsk','0円',PR[2026].f],['4分の3免除','q3','hsk',yen(PR[2026].q3),PR[2026].f-PR[2026].q3],['半額免除','hf','hsk',yen(PR[2026].hf),PR[2026].f-PR[2026].hf],['4分の1免除','q1','hsk',yen(PR[2026].q1),PR[2026].f-PR[2026].q1]];
+ var rows=[],best=null,bi=null;
+ if($('st').value==='1'){var g=ok('hf','h');rows.push(['学生納付特例（本人だけ）',g,'0円（後から追納）']);if(g)best='学生納付特例';w.push('学生は全額免除・一部免除・納付猶予ではなく、学生納付特例を使います。')}
+ else{
+ R.forEach(function(r){var g=ok(r[1],r[2]);rows.push([r[0]+'（本人・配偶者・世帯主）',g,r[3]]);if(g&&!bi)bi=r});
+ if($('ag').value==='1'){var g2=ok('full','hs');rows.push(['納付猶予（本人・配偶者）',g2,'0円（後から追納）']);if(g2&&!bi)best='納付猶予（世帯主の所得は見ない）'}
+ if(bi)best=bi[0];}
+ $('out').textContent=best||'どれにも当てはまらない見込み';
+ var t='<tr><th>種類</th><th>判定</th><th>月額（令和8年度）</th></tr>';rows.forEach(function(r){t+='<tr><td>'+r[0]+'</td><td class="'+(r[1]?'ok':'ng')+'">'+(r[1]?'当てはまりそう':'超える')+'</td><td>'+r[2]+'</td></tr>'});$('rt').innerHTML=t;
+ var s=ppl.map(function(p){return p.nm+'：'+($('ty').value==='s'?'給与収入 '+yen(p.x)+'→':'')+'所得 '+yen(p.I)+'（全額 '+man(p.full)+'以下／4分の3 '+man(p.q3)+'／半額 '+man(p.hf)+'／4分の1 '+man(p.q1)+'以下）'}).join('。');
+ if(bi&&bi[1]!=='full')s+='。毎月の保険料が 17,920円 → '+bi[3]+' になり、1年で '+yen(bi[4]*12)+'軽くなります（令和8年度の額）';
+ if(bi&&bi[1]==='full')s+='。全額免除なら1年で '+yen(PR[2026].f*12)+'の保険料が0円になります（令和8年度の額）';
+ $('sp').textContent=s+'。';
+ if(fy>=2027)w.push('令和9年度（2027年4月）以降の一部免除の月額はまだこのページに入っていません。判定の式は同じです。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ var tb='<tr><th>扶養親族等の数</th><th>所得の上限</th><th>給与収入の目安</th></tr>';
+ for(var n=0;n<=4;n++){var L=(n+1)*350000+320000,m=mn(iy),s2=0;for(var v=0;v<=5000000;v+=1000){if(v-kk(v,m)<=L)s2=v;else break}tb+='<tr><td>'+n+'人</td><td>'+man(L)+'</td><td>'+man(Math.floor(s2/10000)*10000)+'くらいまで</td></tr>'}
+ $('t').innerHTML=tb;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var e=$(k),v=e.type==='checkbox'?(e.checked?'1':''):e.value;if(v!==''&&v!=='0')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){if(u.has(k)){var e=$(k);if(e.type==='checkbox')e.checked=u.get(k)==='1';else e.value=u.get(k)}})}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>

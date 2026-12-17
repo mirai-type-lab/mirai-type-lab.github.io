@@ -433,3 +433,4 @@ https://mirai-type-lab.github.io/tokuji/
 https://mirai-type-lab.github.io/shien/
 https://mirai-type-lab.github.io/juryozei/
 https://mirai-type-lab.github.io/jitan/
+https://mirai-type-lab.github.io/menjo/
