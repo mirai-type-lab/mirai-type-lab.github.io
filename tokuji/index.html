@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>特別児童扶養手当・障害児福祉手当・特別障害者手当の計算｜令和8年度 月額と次の支給月・所得制限</title>
+<meta name="description" content="特別児童扶養手当（1級58,450円・2級38,930円）、障害児福祉手当（16,560円）、特別障害者手当（30,450円）の月額・年額と次の支給月、所得制限限度額を計算（令和8年4月分から）。年度が替わると自動で切り替えます。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tokuji/">
+<meta property="og:title" content="特別児童扶養手当・障害児福祉手当・特別障害者手当の計算">
+<meta property="og:description" content="手当の月額・年額・次の支給月と所得制限を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tokuji/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"特別児童扶養手当・障害児福祉手当・特別障害者手当の計算","url":"https://mirai-type-lab.github.io/tokuji/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"特別児童扶養手当はいくら？","acceptedAnswer":{"@type":"Answer","text":"令和8年4月分から、対象の子ども1人につき1級は月58,450円、2級は月38,930円です（令和7年度は56,800円・37,830円）。"}},{"@type":"Question","name":"特別障害者手当・障害児福祉手当はいくら？","acceptedAnswer":{"@type":"Answer","text":"令和8年4月分から、特別障害者手当は月30,450円、障害児福祉手当は月16,560円です（令和7年度は29,590円・16,100円）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>特別児童扶養手当・障害児福祉手当・特別障害者手当の計算</h1>
+<p class="sub">障害のある子ども・人のための国の手当の月額、次の支給月、所得制限を確かめます（送信しません）</p>
+<h2>1. 手当と人数</h2>
+<div class="card"><div class="g">
+<span>手当<small>在宅で暮らしている人が対象（施設に入所中などは対象外）</small></span><select id="k">
+<option value="t" selected>特別児童扶養手当（20歳未満の子を育てる人）</option>
+<option value="j">障害児福祉手当（20歳未満の本人）</option>
+<option value="s">特別障害者手当（20歳以上の本人）</option>
+</select>
+<span id="l1">1級の子の人数</span><input id="n1" inputmode="numeric" value="1">
+<span id="l2">2級の子の人数</span><input id="n2" inputmode="numeric" value="0">
+</div>
+<p class="big"><small>1か月の手当（<span id="fy"></span>）</small><b id="out">-</b></p>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+<p class="warn" id="w" hidden></p>
+</div>
+<h2>2. 所得制限</h2>
+<div class="card"><div class="g">
+<span>扶養親族等の数</span><select id="f"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+<span>受け取る人の所得<small id="who">前年の所得額（給与ならおおむね給与所得）から決められた控除を引いた額</small></span><input id="i1" inputmode="numeric" value="3000000">
+<span>配偶者・同じ世帯の扶養義務者の所得<small>いちばん高い人</small></span><input id="i2" inputmode="numeric" value="0">
+</div>
+<p class="steps" id="st2"></p>
+<div class="tw"><table id="t"></table></div>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>特別児童扶養手当の対象は？</dt><dd>精神または身体に障害のある20歳未満の子どもを家庭で育てている父母などです。障害の程度で1級・2級に分かれ、子ども1人ごとに支給されます。子どもが施設に入所している時や、子どもが障害を理由とする年金を受けられる時は対象外です。</dd>
+<dt>障害児福祉手当・特別障害者手当の対象は？</dt><dd>日常生活で常時の介護が必要な重い障害のある在宅の人が対象で、20歳未満は障害児福祉手当、20歳以上は特別障害者手当です。特別障害者手当は、施設に入所している時や、病院などに3か月を超えて入院している時は対象外です。</dd>
+<dt>いつ振り込まれる？</dt><dd>特別児童扶養手当は原則として4月（12〜3月分）・8月（4〜7月分）・11月（8〜11月分）の年3回です。障害児福祉手当・特別障害者手当は原則として2月・5月・8月・11月に、それぞれ前月までの3か月分です。振込日は市区町村などで異なります。</dd>
+<dt>所得制限の「所得」とは？</dt><dd>住民税の課税対象になる前年の所得額から、決められた控除（障害者控除・医療費控除など）を引いた額で見ます。くわしい計算は都道府県・市区町村の案内で確かめてください。扶養親族等が6人以上の時の限度額も市区町村で確かめてください。</dd>
+<dt>手当の額は変わる？</dt><dd>物価に合わせて毎年4月分から改定されることがあります。このページは年度ごとの額を持っていて、4月になると自動で新しい年度の額に切り替えます。新しい年度の額が発表されたら足します。</dd>
+<dt>どこで申請する？</dt><dd>お住まいの市区町村の窓口です。認定請求をした月の翌月分から支給されます。</dd>
+</dl>
+<p class="steps">出どころ：厚生労働省「厚生労働省関係の主な制度変更（令和8年4月）について」・札幌市「経済的支援（手当）」（2026年4月1日更新）・静岡県「特別児童扶養手当・障害児福祉手当・特別障害者手当について」（所得制限限度額 令和7年8月以降適用）・埼玉県「特別児童扶養手当」で照合（2026年12月18日）。正式な額・支給日は市区町村で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/shogai/?utm_source=tokuji&amp;utm_medium=site&amp;utm_campaign=shogai">障害基礎年金</a><a href="https://mirai-type-lab.github.io/jidouteate/?utm_source=tokuji&amp;utm_medium=site&amp;utm_campaign=jidouteate">児童手当</a><a href="https://mirai-type-lab.github.io/kougaku/?utm_source=tokuji&amp;utm_medium=site&amp;utm_campaign=kougaku">高額療養費</a><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=tokuji&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除</a><a href="https://mirai-type-lab.github.io/fuyou/?utm_source=tokuji&amp;utm_medium=site&amp;utm_campaign=fuyou">扶養</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['k','n1','n2','f','i1','i2'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','tokuji_calc')}catch(e){}}}
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+function num(i){var v=parseFloat(String($(i).value).replace(/[,，円\s]/g,''));return isFinite(v)&&v>0?v:0}
+// 年度ごとの月額（4月分から）。新しい年度が発表されたら足す
+var FY=[{y:2025,lab:'令和7年度',t1:56800,t2:37830,j:16100,s:29590},{y:2026,lab:'令和8年度',t1:58450,t2:38930,j:16560,s:30450}];
+function fyOf(d){return d.getMonth()>=3?d.getFullYear():d.getFullYear()-1}
+function pick(d){var y=fyOf(d);for(var i=FY.length-1;i>=0;i--)if(y>=FY[i].y)return FY[i];return FY[0]}
+// 所得制限（令和7年8月以降適用）
+var LT=[4596000,4976000,5356000,5736000,6116000,6496000],LJ=[3661000,4041000,4421000,4801000,5181000,5561000],LF=[6287000,6536000,6749000,6962000,7175000,7388000];
+// 支給月：[支給月, 対象の月の始め, 終わり]（月は1〜12）
+var PT=[[4,12,3],[8,4,7],[11,8,11]],PJ=[[2,11,1],[5,2,4],[8,5,7],[11,8,10]];
+function nextPay(now,P){var y=now.getFullYear(),m=now.getMonth()+1;for(var k=0;k<2;k++){for(var i=0;i<P.length;i++){var py=y+k;if(py>y||P[i][0]>m)return{y:py,p:P[i]}}}return null}
+function calc(){
+ var now=new Date(),F=pick(now),k=$('k').value,w=[];
+ var isT=k==='t';$('n2').style.display=isT?'':'none';$('l2').style.display=isT?'':'none';
+ $('l1').textContent=isT?'1級の子の人数':'人数（同じ手当を受ける人）';
+ var n1=Math.floor(num('n1')),n2=isT?Math.floor(num('n2')):0,mon,s;
+ if(isT){mon=F.t1*n1+F.t2*n2;s='1級 '+yen(F.t1)+'×'+n1+'人＋2級 '+yen(F.t2)+'×'+n2+'人。'}
+ else{var a=k==='j'?F.j:F.s;mon=a*n1;s=(k==='j'?'障害児福祉手当 ':'特別障害者手当 ')+yen(a)+'×'+n1+'人。'}
+ $('fy').textContent=F.lab+'の額';$('out').textContent=yen(mon);
+ var P=isT?PT:PJ,np=nextPay(now,P),cells=[['1年分（12か月）',yen(mon*12)]];
+ if(np){var cnt=((np.p[2]-np.p[1]+12)%12)+1;
+  // 対象の月が年度をまたぐ時は前の年度の額が混ざるので、月ごとに足す
+  var tot=0,ey=np.p[2]<=np.p[0]?np.y:np.y-1;
+  for(var i=0;i<cnt;i++){var dd=new Date(ey,np.p[2]-1-i,1),G=pick(dd);
+   tot+=isT?G.t1*n1+G.t2*n2:(k==='j'?G.j:G.s)*n1}
+  cells.push(['次の支給：'+np.y+'年'+np.p[0]+'月（'+np.p[1]+'〜'+np.p[2]+'月分）',yen(tot)]);}
+ $('res').innerHTML=cells.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('');
+ $('st').textContent=s+'支給月は原則で、振込日は市区町村などで異なります。';
+ var last=FY[FY.length-1].y;if(fyOf(now)>last)w.push(F.lab+'の額で計算しています。令和'+(fyOf(now)-2018)+'年度の新しい額がまだ入っていません。市区町村の案内で確かめてください。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ // 所得制限
+ var f=+$('f').value,L1=isT?LT[f]:LJ[f],L2=LF[f],i1=num('i1'),i2=num('i2');
+ $('who').textContent=isT?'特別児童扶養手当を受け取る父母など。前年の所得額から決められた控除を引いた額':'手当を受ける本人。前年の所得額から決められた控除を引いた額';
+ var r=[];r.push(i1>L1?'受け取る人の所得が限度額 '+yen(L1)+' を超えているため、支給されない見込みです。':'受け取る人の所得は限度額 '+yen(L1)+' 以下です。');
+ r.push(i2>L2?'配偶者・扶養義務者の所得が限度額 '+yen(L2)+' を超えているため、支給されない見込みです。':'配偶者・扶養義務者の所得は限度額 '+yen(L2)+' 以下です。');
+ $('st2').textContent=r.join('');
+ var h='<tr><th>扶養親族等の数</th><th>受け取る人</th><th>配偶者・扶養義務者</th></tr>';
+ for(var j=0;j<6;j++)h+='<tr><td>'+j+'人</td><td>'+yen(isT?LT[j]:LJ[j])+'</td><td>'+yen(LF[j])+'</td></tr>';$('t').innerHTML=h;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!=='')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){if(u.has(k)){var v=u.get(k),el=$(k);if(el.tagName==='SELECT'&&!Array.prototype.some.call(el.options,function(o){return o.value===v}))return;el.value=v}});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
