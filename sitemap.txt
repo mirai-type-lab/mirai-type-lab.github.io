@@ -1,5 +1,4 @@
 https://mirai-type-lab.github.io/
-https://mirai-type-lab.github.io/aokippu/
 https://mirai-type-lab.github.io/shindan/love/
 https://mirai-type-lab.github.io/shindan/work/
 https://mirai-type-lab.github.io/shindan/money/
@@ -193,6 +192,7 @@ https://mirai-type-lab.github.io/news/npa-sms/
 https://mirai-type-lab.github.io/news/shurijo/
 https://mirai-type-lab.github.io/akari/
 https://mirai-type-lab.github.io/ami/
+https://mirai-type-lab.github.io/aokippu/
 https://mirai-type-lab.github.io/anbun/
 https://mirai-type-lab.github.io/anki/
 https://mirai-type-lab.github.io/aoiro/
