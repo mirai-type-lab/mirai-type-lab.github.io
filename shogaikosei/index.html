@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>障害厚生年金・障害手当金の計算｜1級×1.25・2級・3級 最低635,500円・配偶者加給243,800円</title>
+<meta name="description" content="平均標準報酬と加入月数（300月未満は300月みなし）から、障害厚生年金1級（×1.25）・2級・3級（最低保障635,500円）と配偶者の加給年金（243,800円）、障害基礎年金・子の加算を足した年額、障害手当金（一時金・報酬比例の2倍、最低1,271,000円）を計算。令和8年度の額。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shogaikosei/">
+<meta property="og:title" content="障害厚生年金・障害手当金の計算（1〜3級・加給年金・一時金）">
+<meta property="og:description" content="平均の給料と加入月数から、障害厚生年金1〜3級の年額と障害手当金を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shogaikosei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"障害厚生年金・障害手当金の計算","url":"https://mirai-type-lab.github.io/shogaikosei/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"障害厚生年金はいくら？","acceptedAnswer":{"@type":"Answer","text":"1級は報酬比例の年金額×1.25、2級は報酬比例の年金額、3級は報酬比例の年金額です。1・2級は65歳未満の配偶者がいれば配偶者の加給年金額（令和8年度243,800円）が足されます。厚生年金の加入期間が300月未満のときは300月とみなして計算します。"}},{"@type":"Question","name":"3級の最低保障額は？","acceptedAnswer":{"@type":"Answer","text":"令和8年度は635,500円（昭和31年4月1日以前生まれの方は633,700円）です。"}},{"@type":"Question","name":"障害手当金はいくら？","acceptedAnswer":{"@type":"Answer","text":"報酬比例の年金額の2倍の一時金で、令和8年度の最低保障額は1,271,000円（昭和31年4月1日以前生まれの方は1,267,400円）です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>障害厚生年金・障害手当金の計算</h1>
+<p class="sub">初診日に会社員・公務員（厚生年金）だった方の障害年金。1〜3級の年額と一時金の目安（送信しません）</p>
+<h2>1. 厚生年金の記録</h2>
+<div class="card"><div class="g">
+<span>計算のしかた</span><select id="md"><option value="c">平均の給料と月数から計算</option><option value="a">報酬比例の年金額がわかる</option></select>
+<span id="la">報酬比例の年金額<small>加入した月までの額（ねんきん定期便など）。円</small></span><input id="rp" inputmode="numeric" value="500000">
+<span id="lm">厚生年金の加入月数（合計）<small>300月未満は300月とみなします</small></span><input id="mm" inputmode="numeric" value="120">
+<span id="lc1">平成15年3月までの平均標準報酬月額<small>再評価した額。円</small></span><input id="a1" inputmode="numeric" value="0">
+<span id="lc2">平成15年3月までの加入月数</span><input id="n1" inputmode="numeric" value="0">
+<span id="lc3">平成15年4月からの平均標準報酬額<small>賞与を含む・再評価した額。円</small></span><input id="a2" inputmode="numeric" value="300000">
+<span id="lc4">平成15年4月からの加入月数</span><input id="n2" inputmode="numeric" value="120">
+</div></div>
+<h2>2. 障害の程度と家族</h2>
+<div class="card"><div class="g">
+<span>障害の等級<small>障害認定日（初診日から1年6か月など）の状態</small></span><select id="lv"><option value="1">1級</option><option value="2" selected>2級</option><option value="3">3級</option><option value="t">障害手当金（3級より軽い・5年以内に治った）</option></select>
+<span>生年月日<small>最低保障額・基礎年金の額が変わります</small></span><select id="bd"><option value="n">昭和31年4月2日以後</option><option value="o">昭和31年4月1日以前</option></select>
+<span>生計を維持している65歳未満の配偶者<small>1・2級の加給年金</small></span><select id="sp"><option value="0">いない</option><option value="1">いる</option></select>
+<span>対象の子の人数<small>18歳の年度末まで、または20歳未満で障害等級1・2級。障害基礎年金の子の加算</small></span><input id="ko" inputmode="numeric" value="0">
+<span>障害基礎年金も一緒に計算<small>初診日に国民年金にも入っていた会社員などは通常「する」</small></span><select id="kb"><option value="1">する</option><option value="0">しない</option></select>
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<h2>3. 結果</h2>
+<div class="card">
+<p class="big"><small id="lb">年額</small><b id="out">-</b></p>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+</div>
+<h2>4. 等級ごとの早見</h2>
+<div class="card"><div class="tw"><table id="t"></table></div><p class="steps">同じ記録・家族で等級だけを変えたときの目安です。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>障害厚生年金はいくら？</dt><dd>1級は報酬比例の年金額×1.25、2級は報酬比例の年金額、3級は報酬比例の年金額です。報酬比例の年金額は、平均標準報酬月額×7.125/1000×平成15年3月までの月数＋平均標準報酬額×5.481/1000×平成15年4月からの月数で、加入期間が300月未満なら300月とみなします。平成6年水準で計算した「従前額」のほうが多いときはその額になるため、実際の額はこのページより少し多いことがあります。</dd>
+<dt>配偶者の加給年金は？</dt><dd>1・2級の方に、生計を維持されている65歳未満の配偶者がいるとき足されます（令和8年度243,800円）。配偶者が加入20年以上の老齢厚生年金などを受け取れる間や、障害年金を受け取っている間は止まります。子の加算は障害厚生年金ではなく、障害基礎年金のほうにつきます。</dd>
+<dt>3級の最低保障額は？</dt><dd>3級には障害基礎年金がないため最低保障額があり、令和8年度は635,500円（昭和31年4月1日以前生まれの方は633,700円）です。</dd>
+<dt>障害手当金とは？</dt><dd>初診日から5年以内に病気やけがが治り（症状が固定し）、3級より軽い一定の障害が残ったときの一時金です。額は報酬比例の年金額の2倍で、令和8年度の最低保障額は1,271,000円（昭和31年4月1日以前生まれの方は1,267,400円）です。</dd>
+<dt>額は毎年変わる？</dt><dd>加給年金額・最低保障額・障害基礎年金の額は年度ごとに見直されます。このページは今の年度の額を自動で選び、新しい年度の額が発表されたら足します。</dd>
+</dl>
+<p class="steps">出どころ：日本年金機構「障害厚生年金の受給要件・請求時期・年金額」「令和8年4月分からの年金額等について」（どちらも2026年4月1日更新）、大田区「障害者のしおり 年金」（2026年、障害手当金の最低保障額）。2026年12月に照合。このページの額は目安です。正式な額と受け取れるかは、年金事務所で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/shogai/?utm_source=shogaikosei&amp;utm_medium=site&amp;utm_campaign=shogai">障害基礎年金</a><a href="https://mirai-type-lab.github.io/izokukosei/?utm_source=shogaikosei&amp;utm_medium=site&amp;utm_campaign=izokukosei">遺族厚生年金</a><a href="https://mirai-type-lab.github.io/kakyu/?utm_source=shogaikosei&amp;utm_medium=site&amp;utm_campaign=kakyu">加給年金</a><a href="https://mirai-type-lab.github.io/teate/?utm_source=shogaikosei&amp;utm_medium=site&amp;utm_campaign=teate">傷病手当金</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=shogaikosei&amp;utm_medium=site&amp;utm_campaign=nenkin">年金の繰上げ・繰下げ</a><a href="https://mirai-type-lab.github.io/tokuji/?utm_source=shogaikosei&amp;utm_medium=site&amp;utm_campaign=tokuji">特別児童扶養手当など</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['md','rp','mm','a1','n1','a2','n2','lv','bd','sp','ko','kb'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shogaikosei_calc')}catch(e){}}}
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+function num(i){var v=parseFloat(String($(i).value).replace(/[,，円\s]/g,''));return isFinite(v)&&v>0?v:0}
+/* 年度ごとの額。新しい年度の額は日本年金機構の発表後に足す。n=昭和31年4月2日以後生まれ、o=以前 */
+var Y=[{from:'2026-04',name:'令和8年度',kakyu:243800,min3:{n:635500,o:633700},minT:{n:1271000,o:1267400},k1:{n:1059125,o:1056125},k2:{n:847300,o:844900},ko12:243800,ko3:81300}];
+function yFor(d){var ym=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2),r=Y[0];for(var i=0;i<Y.length;i++)if(ym>=Y[i].from)r=Y[i];return r}
+function hoshu(a1,n1,a2,n2){var m=n1+n2,b=a1*7.125/1000*n1+a2*5.481/1000*n2;return {base:b,m:m,rp:(m>0&&m<300)?b*300/m:b}}
+function koKasan(Y,n){n=Math.floor(n);return n<=0?0:Y.ko12*Math.min(n,2)+Y.ko3*Math.max(0,n-2)}
+function amt(Y,rp,lv,bd,sp,ko,kb){
+ var r={kosei:0,kakyu:0,kiso:0,ko:0,once:0,min:false};
+ if(lv==='t'){r.once=Math.max(rp*2,Y.minT[bd]);r.min=rp*2<Y.minT[bd];return r}
+ if(lv==='3'){r.kosei=Math.max(rp,Y.min3[bd]);r.min=rp<Y.min3[bd];return r}
+ r.kosei=lv==='1'?rp*1.25:rp;if(sp)r.kakyu=Y.kakyu;
+ if(kb){r.kiso=lv==='1'?Y.k1[bd]:Y.k2[bd];r.ko=koKasan(Y,ko)}
+ return r}
+function tot(r){return r.kosei+r.kakyu+r.kiso+r.ko}
+function show(id,on){$(id).style.display=on?'':'none';$(id).nextElementSibling.style.display=on?'':'none'}
+function calc(){
+ var now=new Date(),C=yFor(now),md=$('md').value,w=[],rp,stp;
+ show('la',md==='a');show('lm',md==='a');['lc1','lc2','lc3','lc4'].forEach(function(i){show(i,md==='c')});
+ if(md==='a'){var b=num('rp'),m=num('mm');rp=(m>0&&m<300)?b*300/m:b;stp='報酬比例 '+yen(b)+(m>0&&m<300?'、加入'+m+'月を300月とみなして×300/'+m+'＝'+yen(rp):'')}
+ else{var h=hoshu(num('a1'),num('n1'),num('a2'),num('n2'));rp=h.rp;
+  stp='報酬比例＝'+yen(num('a1'))+'×7.125/1000×'+num('n1')+'月＋'+yen(num('a2'))+'×5.481/1000×'+num('n2')+'月＝'+yen(h.base)+(h.m>0&&h.m<300?'、加入'+h.m+'月を300月とみなして×300/'+h.m+'＝'+yen(rp):'')}
+ var lv=$('lv').value,bd=$('bd').value,sp=$('sp').value==='1',ko=num('ko'),kb=$('kb').value==='1',R=amt(C,rp,lv,bd,sp,ko,kb),cells=[];
+ if(lv==='t'){
+  $('lb').textContent='障害手当金（一時金・1回だけ）';$('out').textContent=yen(R.once);
+  cells.push(['報酬比例×2',yen(rp*2)],['最低保障額（'+C.name+'）',yen(C.minT[bd])]);
+  $('st').textContent=stp+'、×2＝'+yen(rp*2)+(R.min?'。最低保障額のほうが多いので'+yen(R.once)+'。':'。');
+  w.push('障害手当金は、初診日から5年以内に治った（症状が固定した）ときの一時金です。');
+ }else{
+  $('lb').textContent='年額（'+(lv==='3'?'障害厚生年金3級':lv+'級'+(kb?'・障害基礎年金を含む':''))+'）';$('out').textContent=yen(tot(R));
+  cells.push(['障害厚生年金',yen(R.kosei)]);
+  if(lv!=='3'){cells.push(['配偶者の加給年金',yen(R.kakyu)]);if(kb){cells.push(['障害基礎年金',yen(R.kiso)],['子の加算',yen(R.ko)])}}
+  cells.push(['月あたり',yen(tot(R)/12)],['1回の振込（2か月分）',yen(tot(R)/6)]);
+  $('st').textContent=stp+(lv==='1'?'、×1.25＝'+yen(R.kosei):lv==='3'&&R.min?'。3級の最低保障額のほうが多いので'+yen(R.kosei):'')+(R.kakyu?'、＋加給年金'+yen(R.kakyu):'')+(R.kiso?'、＋障害基礎年金'+yen(R.kiso):'')+(R.ko?'、＋子の加算'+yen(R.ko):'')+'＝年'+yen(tot(R))+'（'+C.name+'の額）。';
+  if(lv==='3')w.push('3級には障害基礎年金・加給年金はつきません。');
+  if(sp&&lv!=='3')w.push('配偶者が加入20年以上の老齢厚生年金や障害年金を受け取れる間は、加給年金は止まります。');
+ }
+ $('res').innerHTML=cells.map(function(c){return '<div>'+c[0]+'<b>'+c[1]+'</b></div>'}).join('');
+ if(now>=new Date(+C.from.slice(0,4)+1,3,1))w.push('新しい年度の額がまだ入っていません。'+C.name+'の額で表示しています。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ var t='<tr><th>等級</th><th>年額・一時金</th></tr>';
+ ['1','2','3','t'].forEach(function(l){var a=amt(C,rp,l,bd,sp,ko,kb);t+='<tr><td>'+(l==='t'?'障害手当金（一時金）':l+'級')+'</td><td>'+yen(l==='t'?a.once:tot(a))+'</td></tr>'});
+ $('t').innerHTML=t;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!=='')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){if(u.has(k)){var v=u.get(k),el=$(k);if(el.tagName==='SELECT'&&!el.querySelector('option[value="'+v+'"]'))return;el.value=v}});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+window.__sk={hoshu:hoshu,amt:amt,tot:tot,yFor:yFor};
+})();
+</script>
+</body>
+</html>
