@@ -88,6 +88,8 @@ https://mirai-type-lab.github.io/news/c/kagaku/
 https://mirai-type-lab.github.io/news/c/kenkyu/
 https://mirai-type-lab.github.io/news/tenki-1218/
 https://mirai-type-lab.github.io/news/boj-riage-1218/
+https://mirai-type-lab.github.io/news/yukyu-chosa-1218/
+https://mirai-type-lab.github.io/news/yakka-kaitei-1218/
 https://mirai-type-lab.github.io/news/boj-mpm-1217/
 https://mirai-type-lab.github.io/news/tenki-1217/
 https://mirai-type-lab.github.io/news/shogai-hoshu-1217/
@@ -230,7 +232,6 @@ https://mirai-type-lab.github.io/enshukaku/
 https://mirai-type-lab.github.io/entaizei/
 https://mirai-type-lab.github.io/enundou/
 https://mirai-type-lab.github.io/font/
-https://mirai-type-lab.github.io/fudosanshutoku/
 https://mirai-type-lab.github.io/fukusosu/
 https://mirai-type-lab.github.io/furiko/
 https://mirai-type-lab.github.io/furusato/
@@ -418,6 +419,7 @@ https://mirai-type-lab.github.io/tokuten/
 https://mirai-type-lab.github.io/torikuzushi/
 https://mirai-type-lab.github.io/toroku/
 https://mirai-type-lab.github.io/touka/
+https://mirai-type-lab.github.io/toyu/
 https://mirai-type-lab.github.io/tsuchi/
 https://mirai-type-lab.github.io/tsuki/
 https://mirai-type-lab.github.io/tsurukame/
