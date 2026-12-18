@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高額介護合算療養費の計算｜医療と介護の1年分を足して上限を超えた分（8月〜7月）</title>
+<meta name="description" content="同じ医療保険の世帯で8月〜翌7月の1年間に払った医療と介護の自己負担を足し、年齢・所得区分ごとの年間上限（212万円〜19万円）を超えた分＝戻る目安と、医療・介護それぞれの分を計算。今の計算期間は日付から自動。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kaigogassan/">
+<meta property="og:title" content="高額介護合算療養費の計算（医療＋介護の年間上限）">
+<meta property="og:description" content="医療と介護の1年分の自己負担から、上限を超えて戻る目安を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kaigogassan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"高額介護合算療養費の計算","url":"https://mirai-type-lab.github.io/kaigogassan/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"高額介護合算療養費とは？","acceptedAnswer":{"@type":"Answer","text":"同じ医療保険の世帯で、8月1日〜翌年7月31日の1年間に払った医療と介護の自己負担（高額療養費・高額介護サービス費で戻った分を除く）を足し、年間の上限額を超えた分が戻る制度です。医療と介護の両方に自己負担があることが条件です。"}},{"@type":"Question","name":"上限額はいくら？","acceptedAnswer":{"@type":"Answer","text":"70歳未満は所得区分アが212万円、イ141万円、ウ67万円、エ60万円、オ（住民税非課税）34万円。70歳以上は現役並みⅢ212万円、Ⅱ141万円、Ⅰ67万円、一般56万円、低所得Ⅱ31万円、低所得Ⅰ19万円（介護サービスを使う人が世帯に複数いるときは31万円）です。"}},{"@type":"Question","name":"70歳未満の医療費はすべて足せる？","acceptedAnswer":{"@type":"Answer","text":"69歳までの方は、医療機関ごと・外来と入院ごと・医科と歯科ごとに、1か月の自己負担が21,000円以上のものだけが合算の対象です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>高額介護合算療養費の計算</h1>
+<p class="sub">医療と介護の1年分（8月〜翌7月）を足して、上限を超えた分が戻る目安（送信しません）</p>
+<h2>1. 期間と世帯</h2>
+<div class="card"><div class="g">
+<span>計算する期間<small>毎年8月1日〜翌年7月31日</small></span><select id="pd"></select>
+<span>世帯の年齢<small>同じ医療保険に入っている人</small></span><select id="ag"><option value="u">70歳未満の人だけ</option><option value="o">70〜74歳</option><option value="k">75歳以上（後期高齢者医療）</option></select>
+<span>所得の区分<small>保険証・限度額認定証の区分</small></span><select id="kb"></select>
+<span id="lmul">介護サービスを使う人が世帯に2人以上<small>低所得Ⅰのとき上限31万円</small></span><select id="mul"><option value="0">いいえ</option><option value="1">はい</option></select>
+</div></div>
+<h2>2. 1年間の自己負担</h2>
+<div class="card"><div class="g">
+<span>医療の自己負担（年間）<small>高額療養費で戻った分を引いた額。円</small></span><input id="md" inputmode="numeric" value="400000">
+<span>介護の自己負担（年間）<small>高額介護サービス費で戻った分を引いた額。円</small></span><input id="cr" inputmode="numeric" value="300000">
+</div>
+<p class="warn" id="w70">69歳までの方の医療費は、医療機関ごと・外来と入院ごと・医科と歯科ごとに、1か月21,000円以上の自己負担だけを足します。</p>
+</div>
+<h2>3. 結果</h2>
+<div class="card">
+<div class="big"><small>戻る目安（年間）</small><b id="rb">—</b></div>
+<div class="res">
+<div>医療と介護の合計<b id="r1">—</b></div>
+<div>年間の上限<b id="r2">—</b></div>
+<div>医療の保険から<b id="r3">—</b></div>
+<div>介護の保険から<b id="r4">—</b></div>
+</div>
+<p class="steps" id="st"></p>
+<p class="warn">目安です。食事代・差額ベッド代・保険の効かない費用は入りません。実際の額と申請（多くは翌年の春ごろにお知らせ）は加入している医療保険・市区町村で確かめてください。</p>
+</div>
+<h2>年間の上限額（医療＋介護）</h2>
+<div class="card tw"><table>
+<tr><th>70歳未満</th><th>上限</th></tr>
+<tr><td>ア（年収約1,160万円〜）</td><td>212万円</td></tr>
+<tr><td>イ（約770〜1,160万円）</td><td>141万円</td></tr>
+<tr><td>ウ（約370〜770万円）</td><td>67万円</td></tr>
+<tr><td>エ（〜約370万円）</td><td>60万円</td></tr>
+<tr><td>オ（住民税非課税）</td><td>34万円</td></tr>
+<tr><th>70歳以上</th><th>上限</th></tr>
+<tr><td>現役並みⅢ（課税所得690万円〜）</td><td>212万円</td></tr>
+<tr><td>現役並みⅡ（380万円〜）</td><td>141万円</td></tr>
+<tr><td>現役並みⅠ（145万円〜）</td><td>67万円</td></tr>
+<tr><td>一般</td><td>56万円</td></tr>
+<tr><td>低所得Ⅱ（住民税非課税）</td><td>31万円</td></tr>
+<tr><td>低所得Ⅰ</td><td>19万円※</td></tr>
+</table>
+<p class="steps">※介護サービスを使う人が世帯に複数いるときは31万円。70〜74歳と75歳以上は同じ額です。70歳未満の区分の年収は目安（国保は所得、会社の保険は標準報酬月額で決まります）。港区（令和8年5月1日時点）・大田区（2026年7月31日更新）の公表で確かめました。高額療養費の月の上限は令和8年8月から変わりましたが、この合算の年間上限はどちらのページも同じ額のままです。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>高額介護合算療養費とは？</dt><dd>同じ医療保険の世帯で、8月1日〜翌年7月31日の1年間に払った医療と介護の自己負担（高額療養費・高額介護サービス費で戻った分を除く）を足し、年間の上限額を超えた分が戻る制度です。医療と介護の両方に自己負担があることが条件です。</dd><dt>上限額はいくら？</dt><dd>70歳未満は所得区分アが212万円、イ141万円、ウ67万円、エ60万円、オ（住民税非課税）34万円。70歳以上は現役並みⅢ212万円、Ⅱ141万円、Ⅰ67万円、一般56万円、低所得Ⅱ31万円、低所得Ⅰ19万円（介護サービスを使う人が世帯に複数いるときは31万円）です。</dd><dt>70歳未満の医療費はすべて足せる？</dt><dd>69歳までの方は、医療機関ごと・外来と入院ごと・医科と歯科ごとに、1か月の自己負担が21,000円以上のものだけが合算の対象です。</dd>
+<dt>どの期間で計算する？</dt><dd>8月1日〜翌年7月31日です。このページは今日の日付から今の期間を選び、7月31日を過ぎると自動で次の期間に変わります。前の期間も選べます。</dd>
+</dl>
+<h2>関連する計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/kougaku/?utm_source=kaigogassan&amp;utm_medium=site&amp;utm_campaign=kougaku">高額療養費</a><a href="https://mirai-type-lab.github.io/kaigogaku/?utm_source=kaigogassan&amp;utm_medium=site&amp;utm_campaign=kaigogaku">高額介護サービス費</a><a href="https://mirai-type-lab.github.io/futan/?utm_source=kaigogassan&amp;utm_medium=site&amp;utm_campaign=futan">75歳以上の窓口負担割合</a><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=kaigogassan&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除</a><a href="https://mirai-type-lab.github.io/kaigokyu/?utm_source=kaigogassan&amp;utm_medium=site&amp;utm_campaign=kaigokyu">介護休業給付金</a><a href="https://mirai-type-lab.github.io/kokuho/?utm_source=kaigogassan&amp;utm_medium=site&amp;utm_campaign=kokuho">国民健康保険料</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var LIM={u:[["a","ア",2120000],["i","イ",1410000],["w","ウ",670000],["e","エ",600000],["o","オ（住民税非課税）",340000]],o:[["3","現役並みⅢ",2120000],["2","現役並みⅡ",1410000],["1","現役並みⅠ",670000],["g","一般",560000],["l2","低所得Ⅱ",310000],["l1","低所得Ⅰ",190000]]};LIM.k=LIM.o.map(function(r){return r[0]=="g"?["g","一般（一般Ⅰ・Ⅱ）",560000]:r[0]=="l2"?["l2","区分Ⅱ（低所得Ⅱ）",310000]:r[0]=="l1"?["l1","区分Ⅰ（低所得Ⅰ）",190000]:r});
+function $(i){return document.getElementById(i)}
+function n(v){v=String(v).replace(/[,，円\s]/g,"").replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)});var x=parseInt(v,10);return isNaN(x)||x<0?0:x}
+function y(x){return Math.round(x).toLocaleString("ja-JP")+"円"}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','kaigogassan_calc')}catch(e){}}}
+(function(){var d=new Date(),s=d.getMonth()>=7?d.getFullYear():d.getFullYear()-1,p=$("pd");for(var k=0;k<2;k++){var a=s-k,o=document.createElement("option");o.value=a;o.textContent=a+"年8月〜"+(a+1)+"年7月"+(k==0?"（今の期間）":"（前の期間）");p.appendChild(o)}})();
+function fill(){var ag=$("ag").value,kb=$("kb"),cur=kb.value;kb.innerHTML="";LIM[ag].forEach(function(r){var o=document.createElement("option");o.value=r[0];o.textContent=r[1];kb.appendChild(o)});if(cur&&LIM[ag].some(function(r){return r[0]==cur}))kb.value=cur;else kb.value=ag=="u"?"e":"g"}
+function calc(){var ag=$("ag").value,kb=$("kb").value,r=LIM[ag].filter(function(x){return x[0]==kb})[0],lim=r[2];var low1=kb=="l1";$("mul").disabled=!low1;$("lmul").style.opacity=low1?1:.5;if(low1&&$("mul").value=="1")lim=310000;$("w70").style.display=ag=="u"?"block":"none";
+var m=n($("md").value),c=n($("cr").value),t=m+c,b=0,bm=0,bc=0,msg;
+if(m==0||c==0){msg="医療と介護の両方に自己負担があるときだけ合算できます。"}else{b=Math.max(0,t-lim);bm=Math.round(b*m/t);bc=b-bm;msg="合計 "+y(t)+" − 上限 "+y(lim)+" = "+y(b)+"。医療と介護の負担の割合で分けると、医療 "+y(m)+"÷"+y(t)+"、介護 "+y(c)+"÷"+y(t)+"。"+(b==0?"上限を超えていないので戻りません。":"")}
+$("rb").textContent=y(b);$("r1").textContent=y(t);$("r2").textContent=y(lim);$("r3").textContent=y(bm);$("r4").textContent=y(bc);$("st").textContent=$("pd").options[$("pd").selectedIndex].text.replace(/（.*）/,"")+"："+msg;
+try{var q=new URLSearchParams({a:ag,k:kb,m:m,c:c,x:$("mul").value});history.replaceState(null,"","?"+q.toString())}catch(e){}}
+(function(){try{var q=new URLSearchParams(location.search);if(q.get("a")&&LIM[q.get("a")])$("ag").value=q.get("a");fill();if(q.get("k"))$("kb").value=q.get("k");if(!$("kb").value)fill();if(q.get("m"))$("md").value=q.get("m");if(q.get("c"))$("cr").value=q.get("c");if(q.get("x"))$("mul").value=q.get("x")}catch(e){fill()}})();
+$("ag").addEventListener("change",function(){fill();calc();ev()});["kb","mul","pd","md","cr"].forEach(function(i){$(i).addEventListener("input",function(){calc();ev()});$(i).addEventListener("change",calc)});calc();
+</script>
+</body>
+</html>
