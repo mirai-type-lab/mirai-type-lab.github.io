@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灯油代の計算｜ストーブ・ファンヒーターの燃料消費量から1時間・1日・1か月の灯油代、18L缶が何日もつか</title>
+<meta name="description" content="石油ストーブ・石油ファンヒーター・灯油ボイラーの燃料消費量（L/時）と灯油の値段（18Lあたり・1Lあたり）から、1時間・1日・1か月の灯油代、18Lのポリタンク1缶が何日もつか、1か月に何缶いるか、タンク満タンで何時間つくかを計算。ファンヒーターの電気代やエアコンの電気代とも比べられます。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/toyu/">
+<meta property="og:title" content="灯油代の計算（1時間・1日・1か月、18L缶が何日もつか）">
+<meta property="og:description" content="燃料消費量と灯油の値段から、灯油代と18L缶のもちを計算。エアコンの電気代とも比べられます。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/toyu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"灯油代の計算","url":"https://mirai-type-lab.github.io/toyu/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"灯油代はどう計算する？","acceptedAnswer":{"@type":"Answer","text":"燃料消費量（L/時）×使う時間×灯油1Lの値段です。1Lの値段は、18Lの値段÷18で出します。"}},{"@type":"Question","name":"燃料消費量はどこに書いてある？","acceptedAnswer":{"@type":"Answer","text":"ストーブやファンヒーターの取扱説明書・カタログ・本体のラベルの「燃料消費量」（L/h）に、強（最大）と弱（最小）が書かれています。"}},{"@type":"Question","name":"18Lの灯油は何日もつ？","acceptedAnswer":{"@type":"Answer","text":"18÷（燃料消費量×1日に使う時間）日です。たとえば0.2L/時で1日8時間なら、1日1.6Lで約11日です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>灯油代の計算</h1>
+<p class="sub">石油ストーブ・石油ファンヒーター・灯油ボイラーの燃料消費量から、灯油代と18L缶のもちを計算します（送信しません）</p>
+<h2>1. 灯油の値段</h2>
+<div class="card"><div class="g">
+<span>値段の単位</span><select id="u"><option value="18">18Lあたり（ポリタンク1缶）</option><option value="1">1Lあたり</option></select>
+<span>灯油の値段（税込）<small>はじめの数字は例です。買ったお店・配達の値段を入れてください。円</small></span><input id="p" inputmode="decimal" value="2200">
+</div></div>
+<h2>2. 器具と使い方</h2>
+<div class="card"><div class="g">
+<span>燃料消費量（強・最大）<small>取扱説明書・本体ラベルの「燃料消費量」。L/時</small></span><input id="hi" inputmode="decimal" value="0.3">
+<span>燃料消費量（弱・最小）<small>L/時。わからなければ強と同じ数字に</small></span><input id="lo" inputmode="decimal" value="0.1">
+<span>強で燃えている時間の割合<small>部屋が暖まると弱になる時間が長くなります。%</small></span><input id="r" inputmode="decimal" value="50">
+<span>1日に使う時間<small>時間</small></span><input id="h" inputmode="decimal" value="8">
+<span>1か月に使う日数<small>日</small></span><input id="d" inputmode="numeric" value="30">
+<span>本体のタンク容量<small>L（満タンで何時間つくかに使う。0なら出さない）</small></span><input id="t" inputmode="decimal" value="5">
+<span>器具の消費電力（ファンヒーターの送風など）<small>燃焼している時の消費電力。W。ストーブなど電気を使わない物は0</small></span><input id="w" inputmode="decimal" value="0">
+<span>電気料金の単価<small>円/kWh。31円は全国家庭電気製品公正取引協議会の目安単価</small></span><input id="e" inputmode="decimal" value="31">
+</div></div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>1か月の灯油代（目安）</small><b id="out">-</b></div>
+<div class="res">
+<div>1時間あたり<b id="r1">-</b></div><div>1日あたり<b id="r2">-</b></div>
+<div>1日に使う灯油<b id="r3">-</b></div><div>18L缶1つで<b id="r4">-</b></div>
+<div>1か月に使う灯油<b id="r5">-</b></div><div>タンク満タンで<b id="r6">-</b></div>
+</div>
+<p class="steps" id="sp"></p>
+</div>
+<h2>3. エアコンと比べる（入れなくてもよい）</h2>
+<div class="card"><div class="g">
+<span>エアコンの暖房の消費電力（平均）<small>カタログの「期間消費電力量」÷使った時間、などで目安を。kW。0なら比べない</small></span><input id="ac" inputmode="decimal" value="0">
+</div>
+<p class="steps" id="cmp">エアコンの消費電力を入れると、同じ時間使った時の電気代と比べます。</p>
+<p class="warn">暖まり方は器具・部屋の広さ・断熱で違うので、同じ時間で同じ暖かさになるとは限りません。値段だけの比べです。</p>
+</div>
+<h2>早見表（1時間・1日あたりの灯油代）</h2>
+<div class="card tw"><table id="tb"></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>灯油代の計算のしかたは？</dt><dd>燃料消費量（L/時）×使う時間×灯油1Lの値段です。1Lの値段は18Lの値段÷18です。強と弱をくり返す器具は、強と弱の時間の割合で平均の消費量を出しています。</dd>
+<dt>燃料消費量はどこに書いてある？</dt><dd>取扱説明書・カタログ・本体のラベルに「燃料消費量（L/h）」として、強（最大）と弱（最小）が書かれています。</dd>
+<dt>18L缶は何日もつ？</dt><dd>18÷1日に使う灯油（L）です。0.2L/時で1日8時間なら1日1.6L、18Lで約11日です。</dd>
+<dt>灯油の値段はどこで調べる？</dt><dd>お近くのお店の値段がいちばん確かです。全国・地域の平均は、資源エネルギー庁の「石油製品価格調査」で毎週公表されています。</dd>
+<dt>給湯の灯油ボイラーにも使える？</dt><dd>使えます。燃料消費量と1日に燃えている時間を入れてください。お湯を使う量で燃える時間は変わるので、目安です。</dd>
+</dl>
+<p class="steps">このページは入れた数字だけで計算します。灯油の値段のはじめの数字は例で、実際の値段ではありません。電気料金31円/kWh（税込）は全国家庭電気製品公正取引協議会の目安単価です。全国・地域の灯油の平均価格は<a href="https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl007/">資源エネルギー庁 石油製品価格調査</a>で確かめられます。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/denkidai/?utm_source=toyu&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代</a><a href="https://mirai-type-lab.github.io/suido/?utm_source=toyu&amp;utm_medium=site&amp;utm_campaign=suido">水道代</a><a href="https://mirai-type-lab.github.io/shitsudo/?utm_source=toyu&amp;utm_medium=site&amp;utm_campaign=shitsudo">湿度</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=toyu&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var K=['u','p','hi','lo','r','h','d','t','w','e','ac'];
+function num(i){var v=String($(i).value).replace(/[,，円\s]/g,'').replace(/[０-９．]/g,function(c){return c==='．'?'.':String.fromCharCode(c.charCodeAt(0)-65248)});return v===''?0:Number(v)}
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+function yen1(v){return (Math.round(v*10)/10).toLocaleString('ja-JP')+'円'}
+function L(v){return (Math.round(v*100)/100).toLocaleString('ja-JP')+'L'}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','toyu_calc')}catch(e){}}}
+function calc(){
+ var p=num('p'),hi=num('hi'),lo=num('lo'),r=num('r'),h=num('h'),d=num('d'),t=num('t'),w=num('w'),e=num('e'),ac=num('ac');
+ var ids=['out','r1','r2','r3','r4','r5','r6'];
+ if([p,hi,lo,r,h,d,t,w,e,ac].some(function(x){return isNaN(x)||x<0})){ids.forEach(function(i){$(i).textContent='-'});$('sp').textContent='数字を入れてください。';return}
+ r=Math.min(r,100);
+ var per=$('u').value==='18'?p/18:p;
+ var avg=hi*r/100+lo*(1-r/100);
+ var lh=avg*per, el=w/1000*e, ph=lh+el;
+ var dayL=avg*h, day=ph*h, mon=day*d;
+ $('out').textContent=yen(mon);
+ $('r1').textContent=yen1(ph);$('r2').textContent=yen(day);
+ $('r3').textContent=L(dayL);
+ $('r4').textContent=dayL>0?(Math.round(18/dayL*10)/10)+'日':'-';
+ $('r5').textContent=L(dayL*d)+(dayL>0?'（約'+(Math.round(dayL*d/18*10)/10)+'缶）':'');
+ $('r6').textContent=(t>0&&avg>0)?(Math.round(t/avg*10)/10)+'時間':'-';
+ var s='1Lの値段 '+($('u').value==='18'?yen(p)+'÷18＝':'')+yen1(per)+'。平均の燃料消費量 '+hi+'L×'+r+'%＋'+lo+'L×'+(100-r)+'%＝'+(Math.round(avg*1000)/1000)+'L/時。灯油代 '+(Math.round(avg*1000)/1000)+'L×'+yen1(per)+'＝'+yen1(lh)+'/時';
+ if(w>0)s+='、電気代 '+w+'W÷1000×'+e+'円＝'+yen1(el)+'/時、合わせて '+yen1(ph)+'/時';
+ s+='。×'+h+'時間＝'+yen(day)+'/日、×'+d+'日＝'+yen(mon)+'。';
+ $('sp').textContent=s;
+ if(ac>0){var a=ac*e;$('cmp').textContent='エアコン '+ac+'kW×'+e+'円＝'+yen1(a)+'/時、1日'+h+'時間で'+yen(a*h)+'、1か月'+yen(a*h*d)+'。灯油の器具は'+yen1(ph)+'/時なので、'+(a<ph?'エアコンの方が1時間 '+yen1(ph-a)+' 安い':(a>ph?'灯油の方が1時間 '+yen1(a-ph)+' 安い':'同じ'))+'（値段だけの比べ）。'}
+ else $('cmp').textContent='エアコンの消費電力を入れると、同じ時間使った時の電気代と比べます。';
+ var rows='<tr><th>燃料消費量</th><th>1時間</th><th>1日'+h+'時間</th><th>18L缶が</th></tr>';
+ [0.1,0.15,0.2,0.25,0.3,0.4,0.5].forEach(function(c){rows+='<tr><td>'+c+'L/時</td><td>'+yen1(c*per)+'</td><td>'+yen(c*per*h)+'</td><td>'+(h>0?(Math.round(18/(c*h)*10)/10)+'日':'-')+'</td></tr>'});
+ $('tb').innerHTML=rows;
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){u.set(k,$(k).value)});history.replaceState(null,'','?'+u.toString())}catch(x){}
+}
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){if(u.has(k))$(k).value=u.get(k)})}catch(x){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
