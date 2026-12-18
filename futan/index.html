@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>後期高齢者医療の窓口負担割合の判定｜75歳以上は1割・2割・3割のどれ？（課税所得28万円・145万円、収入200万円・383万円）</title>
+<meta name="description" content="75歳以上（後期高齢者医療）の病院の窓口負担が1割・2割・3割のどれになりそうかを、世帯の被保険者の人数・住民税の課税所得・年金収入・その他の合計所得金額・収入額から判定。2割は課税所得28万円以上かつ年金収入＋その他の合計所得金額が200万円以上（2人以上は320万円以上）、3割は課税所得145万円以上（収入383万円未満・520万円未満なら外れる）。毎年8月1日に見直し。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/futan/">
+<meta property="og:title" content="後期高齢者医療の窓口負担割合の判定（1割・2割・3割）">
+<meta property="og:description" content="課税所得・年金収入から、75歳以上の窓口負担が1割・2割・3割のどれかを判定。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/futan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"後期高齢者医療の窓口負担割合の判定","url":"https://mirai-type-lab.github.io/futan/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"後期高齢者医療で2割負担になるのは？","acceptedAnswer":{"@type":"Answer","text":"同じ世帯の被保険者の中に住民税の課税所得が28万円以上145万円未満の人がいて、年金収入とその他の合計所得金額の合計が、被保険者1人の世帯で200万円以上、2人以上の世帯で合わせて320万円以上の時です。"}},{"@type":"Question","name":"3割負担になるのは？","acceptedAnswer":{"@type":"Answer","text":"同じ世帯の被保険者の中に住民税の課税所得が145万円以上の人がいる時です。ただし前年の収入が、被保険者1人なら383万円未満、2人以上なら合わせて520万円未満なら3割から外れ、2割か1割の判定になります。"}},{"@type":"Question","name":"負担割合はいつ変わる？","acceptedAnswer":{"@type":"Answer","text":"前年の所得をもとに、毎年8月1日に見直されます（8月1日から翌年7月31日まで）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+.ok{color:#0a7a3d;font-weight:700}.ng{color:#b3261e}
+label.ck{display:flex;gap:6px;align-items:center;font-size:14px;margin:6px 0}label.ck input{width:auto}
+.p h3{font-size:14px;margin:4px 0 6px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>後期高齢者医療の窓口負担割合の判定</h1>
+<p class="sub">75歳以上の人（後期高齢者医療の被保険者）の、病院・薬局の窓口負担が1割・2割・3割のどれになりそうかを見ます（送信しません）</p>
+<h2>1. 世帯のようす</h2>
+<div class="card"><div class="g">
+<span>同じ世帯の、後期高齢者医療の被保険者の人数<small>75歳以上の人など。世帯は住民票の世帯</small></span><select id="n"><option value="1">1人</option><option value="2">2人以上</option></select>
+<span>住民税が非課税の世帯<small>世帯の全員が住民税非課税なら1割</small></span><select id="hk"><option value="0">いいえ</option><option value="1">はい</option></select>
+</div></div>
+<h2>2. 前年の所得と収入（被保険者の分）</h2>
+<div class="card"><div class="g">
+<span>住民税の課税所得（被保険者の中で一番多い人）<small>住民税の決定通知書の「課税標準」。円</small></span><input id="ka" inputmode="numeric" value="1000000">
+<span>年金収入（被保険者の合計）<small>控除する前の年金の額。遺族年金・障害年金は入れない。円</small></span><input id="nk" inputmode="numeric" value="2000000">
+<span>その他の合計所得金額（被保険者の合計）<small>年金以外の、給与・事業などの収入から経費や給与所得控除を引いた後の額。円</small></span><input id="so" inputmode="numeric" value="0">
+<span>前年の収入額（被保険者の合計）<small>3割の判定だけに使う。年金・給与なども控除前の額。円</small></span><input id="sy" inputmode="numeric" value="2000000">
+<span>被保険者1人で、同じ世帯に70〜74歳の人がいる<small>ほかの医療保険に入っている70〜74歳の人</small></span><select id="s7"><option value="0">いない</option><option value="1">いる</option></select>
+<span>その70〜74歳の人の前年の収入額<small>円</small></span><input id="s7y" inputmode="numeric" value="0">
+<span>被保険者全員が昭和20年1月2日以降の生まれ<small>3割の判定にだけ使う</small></span><select id="s20"><option value="0">いいえ</option><option value="1">はい</option></select>
+<span>その人たちの「賦課のもととなる所得金額」の合計<small>保険料の通知の額。円</small></span><input id="fk" inputmode="numeric" value="0">
+</div></div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>窓口負担の割合（目安）</small><b id="out">-</b></div>
+<div class="res"><div>この割合の期間<b id="pd">-</b></div><div>判定に使う年<b id="yr">-</b></div></div>
+<p class="steps" id="sp"></p>
+<p class="warn" id="w" hidden></p>
+</div>
+<h2>判定のしかた（早見表）</h2>
+<div class="card tw"><table>
+<tr><th>割合</th><th>条件（同じ世帯の被保険者で見る）</th></tr>
+<tr><td>3割</td><td style="text-align:left">課税所得145万円以上の人がいる。ただし収入が1人で383万円未満・2人以上で合わせて520万円未満なら外れる</td></tr>
+<tr><td>2割</td><td style="text-align:left">課税所得28万円以上の人がいて、年金収入＋その他の合計所得金額が1人で200万円以上・2人以上で合わせて320万円以上</td></tr>
+<tr><td>1割</td><td style="text-align:left">上のどれにも当たらない（住民税非課税の世帯、課税所得がみんな28万円未満など）</td></tr>
+</table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>2割と1割の分かれ目は？</dt><dd>課税所得が28万円以上の人がいても、年金収入とその他の合計所得金額を足した額が200万円未満（被保険者2人以上なら合わせて320万円未満）なら1割です。</dd>
+<dt>3割の人が申請で2割や1割になることは？</dt><dd>課税所得145万円以上でも、前年の収入が被保険者1人で383万円未満、2人以上で合わせて520万円未満なら、2割か1割の判定に進みます（基準収入額適用）。1人で383万円以上でも、同じ世帯に別の医療保険の70〜74歳の人がいれば、その人と合わせて520万円未満で外れます。市区町村が収入をつかめる時は申請しなくてよく、1月2日以降に転入した人などは申請が要ります。</dd>
+<dt>いつ変わる？</dt><dd>前年の所得が決まった後、毎年8月1日に見直され、翌年の7月31日までその割合です。年の途中で世帯の人が変わった時なども変わることがあります。</dd>
+<dt>どこで確かめる？</dt><dd>本当の割合は、届いている資格確認書や資格情報のお知らせ、マイナポータルに書かれています。お住まいの市区町村の後期高齢者医療の窓口で確かめてください。</dd>
+</dl>
+<p class="steps">出どころ：板橋区「医療機関での自己負担割合（後期高齢者医療制度）」（課税所得28万円・145万円、年金収入に遺族年金・障害年金を含まない、その他の合計所得金額の意味、昭和20年1月2日以降生まれで賦課のもととなる所得金額の合計210万円以下なら1割か2割、毎年8月1日に見直し）、文京区「医療機関での自己負担割合」（2026年2月10日更新、200万円・320万円、383万円・520万円、70〜74歳の人と合わせる時、申請が要る場合）を2026年12月18日に照合。このページは目安で、決めるのはお住まいの後期高齢者医療広域連合・市区町村です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kougaku/?utm_source=futan&amp;utm_medium=site&amp;utm_campaign=kougaku">高額療養費</a><a href="https://mirai-type-lab.github.io/nenkinshotoku/?utm_source=futan&amp;utm_medium=site&amp;utm_campaign=nenkinshotoku">年金の所得</a><a href="https://mirai-type-lab.github.io/kaigogaku/?utm_source=futan&amp;utm_medium=site&amp;utm_campaign=kaigogaku">高額介護サービス費</a><a href="https://mirai-type-lab.github.io/iryohi/?utm_source=futan&amp;utm_medium=site&amp;utm_campaign=iryohi">医療費控除</a><a href="https://mirai-type-lab.github.io/jumin/?utm_source=futan&amp;utm_medium=site&amp;utm_campaign=jumin">住民税</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var K=['n','hk','ka','nk','so','sy','s7','s7y','s20','fk'];
+function num(i){var v=String($(i).value).replace(/[,，円\s]/g,'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)});return v===''?0:Number(v)}
+function man(v){return (v/10000).toLocaleString('ja-JP')+'万円'}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','futan_calc')}catch(e){}}}
+function calc(){
+ var two=$('n').value==='2',ka=num('ka'),nk=num('nk'),so=num('so'),sy=num('sy'),s7y=num('s7y'),fk=num('fk'),w=[],s=[];
+ if([ka,nk,so,sy,s7y,fk].some(isNaN)){$('out').textContent='-';return}
+ var d=new Date(),y=d.getFullYear(),st=(d.getMonth()+1>=8)?y:y-1;
+ $('pd').textContent=st+'/8/1〜'+(st+1)+'/7/31';$('yr').textContent=(st-1)+'年の所得';
+ $('s7y').disabled=$('s7').value!=='1'||two;$('s7').disabled=two;$('fk').disabled=$('s20').value!=='1';
+ var r;
+ function niwari(){
+  var L=two?3200000:2000000,t=nk+so;
+  if(ka<280000){s.push('課税所得 '+man(ka)+' は28万円未満');return '1割'}
+  s.push('課税所得 '+man(ka)+' は28万円以上。年金収入 '+man(nk)+'＋その他の合計所得金額 '+man(so)+'＝'+man(t)+(t>=L?' は ':' は ')+man(L)+(t>=L?'以上':'未満'));
+  return t>=L?'2割':'1割';
+ }
+ if($('hk').value==='1'){r='1割';s.push('住民税非課税の世帯なので1割')}
+ else if(ka>=1450000){
+  var out3=false;
+  s.push('課税所得 '+man(ka)+' は145万円以上');
+  if(!two){if(sy<3830000){out3=true;s.push('収入 '+man(sy)+' は383万円未満なので3割から外れる')}
+   else if($('s7').value==='1'&&sy+s7y<5200000){out3=true;s.push('収入 '+man(sy)+'＋70〜74歳の人 '+man(s7y)+'＝'+man(sy+s7y)+' は520万円未満なので3割から外れる')}
+   else s.push('収入 '+man(sy)+' は383万円以上'+($('s7').value==='1'?'（70〜74歳の人と合わせても520万円以上）':''));}
+  else{if(sy<5200000){out3=true;s.push('収入の合計 '+man(sy)+' は520万円未満なので3割から外れる')}else s.push('収入の合計 '+man(sy)+' は520万円以上')}
+  if(!out3&&$('s20').value==='1'&&fk<=2100000){out3=true;s.push('昭和20年1月2日以降生まれで、賦課のもととなる所得金額の合計 '+man(fk)+' は210万円以下なので3割から外れる')}
+  if(out3){r=niwari();w.push('3割から外れるには、市区町村が収入をつかめない時（1月2日以降の転入など）は申請（基準収入額適用申請）が要ります。')}else r='3割';
+ }
+ else r=niwari();
+ $('out').textContent=r;
+ $('sp').textContent=s.join('。')+'。→ '+r+'。';
+ w.push('この判定は目安です。本当の割合は資格確認書・資格情報のお知らせ・マイナポータルで確かめてください。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!==''&&v!=='0')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){if(u.has(k))$(k).value=u.get(k)})}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
