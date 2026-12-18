@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自立支援医療の自己負担上限額の判定｜精神通院・更生医療・育成医療の月の上限と所得区分</title>
+<meta name="description" content="世帯の住民税・本人の収入・「重度かつ継続」に当たるかから、自立支援医療（精神通院・更生医療・育成医療）の所得区分と月の自己負担上限額を判定。1割負担と上限の低い方、受給者証の更新の目安日も出します。入れた数字は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jiritsushien/">
+<meta property="og:title" content="自立支援医療の自己負担上限額の判定">
+<meta property="og:description" content="所得区分と月の上限額、更新の目安日がわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jiritsushien/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"自立支援医療の自己負担上限額の判定","url":"https://mirai-type-lab.github.io/jiritsushien/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"自立支援医療の自己負担はいくら？","acceptedAnswer":{"@type":"Answer","text":"原則は医療費の1割で、世帯の所得区分に応じた月の上限額があります。生活保護0円、市町村民税非課税で本人収入が基準以下なら2,500円、基準を超えると5,000円です。課税世帯は医療保険の自己負担限度額が上限ですが、「重度かつ継続」に当たると所得割3万3千円未満5,000円、23万5千円未満10,000円、23万5千円以上20,000円（経過的特例）です。"}},{"@type":"Question","name":"所得割23万5千円以上だと使えない？","acceptedAnswer":{"@type":"Answer","text":"原則は公費負担の対象外ですが、「重度かつ継続」に当たる人は経過的特例で月20,000円が上限になります。この特例は令和9年（2027年）3月31日までと東京都・厚生労働省が案内しています。"}},{"@type":"Question","name":"更新はいつ？","acceptedAnswer":{"@type":"Answer","text":"受給者証の有効期間は原則1年で、毎年更新の申請が要ります。受付が始まる時期は自治体で違うので、住んでいる市区町村の案内で確かめてください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>自立支援医療の自己負担上限額の判定</h1>
+<p class="sub">精神通院・更生医療・育成医療の所得区分と月の上限｜入れた数字は送信しません</p>
+<div class="card"><div class="g">
+<span>種類</span><select id="kind"><option value="seishin">精神通院医療</option><option value="kousei">更生医療（18歳以上）</option><option value="ikusei">育成医療（18歳未満）</option></select>
+<span>世帯の状況<small>「世帯」は同じ医療保険に入っている家族</small></span><select id="hh"><option value="hogo">生活保護を受けている</option><option value="hika" selected>市町村民税が非課税</option><option value="ka">市町村民税が課税</option></select>
+<span id="l_inc">本人の年の収入（円）<small>年金・手当を含む。育成医療は保護者</small></span><input id="inc" type="number" inputmode="numeric" value="800000">
+<span id="l_wari">世帯の市町村民税「所得割」の合計（円・年）<small>住民税の決定通知書の「所得割」</small></span><input id="wari" type="number" inputmode="numeric" value="50000">
+<span>「重度かつ継続」に当たる？<small>当たるかは主治医・自治体が決めます</small></span><select id="jk"><option value="0">当たらない／わからない</option><option value="1">当たると言われた</option></select>
+<span>この月の医療費（10割の額・円）<small>窓口で払う前の総額。わからなければ空でよい</small></span><input id="cost" type="number" inputmode="numeric" value="30000">
+<span>受給者証の有効期限<small>更新の目安日を出します（空でよい）</small></span><input id="exp" type="date">
+</div>
+<div class="big"><small>月の自己負担の上限</small><b id="cap">—</b></div>
+<div class="res">
+<div>所得区分<b id="kubun">—</b></div>
+<div>この月に払う額の目安<b id="pay">—</b></div>
+</div>
+<div class="steps" id="st"></div>
+<div class="warn" id="wn" style="display:none"></div>
+</div>
+<h2>上限額の表</h2>
+<div class="card tw"><table>
+<tr><th>所得区分</th><th>世帯の状況</th><th>上限（月）</th><th>重度かつ継続</th></tr>
+<tr><td>生活保護</td><td>生活保護</td><td>0円</td><td>0円</td></tr>
+<tr><td>低所得1</td><td>非課税・本人収入 <span class="th">—</span>以下</td><td>2,500円</td><td>2,500円</td></tr>
+<tr><td>低所得2</td><td>非課税・本人収入 <span class="th">—</span>超</td><td>5,000円</td><td>5,000円</td></tr>
+<tr><td>中間所得1</td><td>課税・所得割3万3千円未満</td><td>医療保険の限度額</td><td>5,000円</td></tr>
+<tr><td>中間所得2</td><td>課税・所得割3万3千〜23万5千円未満</td><td>医療保険の限度額</td><td>10,000円</td></tr>
+<tr><td>一定所得以上</td><td>課税・所得割23万5千円以上</td><td>対象外</td><td>20,000円※</td></tr>
+</table>
+<p style="font-size:12px;color:#666;margin-top:6px">育成医療は、中間所得1・2で「重度かつ継続」に当たらなくても上限5,000円・10,000円（経過措置）。※印と育成医療の経過措置は <span id="kd">令和9年3月31日</span> まで（東京都福祉局・厚生労働省の案内で照合）。低所得1の収入の基準は令和8年7月1日から82万6,500円（東京都福祉局の案内、それまでは80万9千円）。</p></div>
+<h2>しくみ</h2>
+<dl class="card faq">
+<dt>自立支援医療とは</dt><dd>心身の障害を軽くするための医療の自己負担を軽くする公費負担の制度。精神通院医療（通院での精神科の治療）、更生医療（18歳以上の身体障害者手帳を持つ人の手術など）、育成医療（18歳未満の身体の障害の治療）の3つ。</dd>
+<dt>負担のしくみ</dt><dd>原則は医療費の1割で、所得区分ごとの月の上限まで。上限は指定された病院・薬局・訪問看護などで払った額を合わせて数えます。</dd>
+<dt>「重度かつ継続」とは</dt><dd>病名や治療の内容によって、高い医療費が長く続く人に当たる区分。当たるかどうかはこのページでは判断できません。主治医の意見書をもとに自治体が決めます。</dd>
+<dt>更新</dt><dd>有効期間は原則1年で、毎年更新の申請が要ります。受付が始まる時期・必要な書類は自治体で違います。</dd>
+<dt>どこに申し込む？</dt><dd>住んでいる市区町村の障害福祉・保健の窓口。このページは目安で、決めるのは自治体です。</dd>
+</dl>
+<div class="links"><a href="../kougaku/">高額療養費の計算</a><a href="../iryohi/">医療費控除</a><a href="../futan/">医療費の窓口負担</a><a href="../shogai/">障害年金</a></div>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var KEND=new Date(2027,2,31,23,59,59);
+function $(i){return document.getElementById(i)}function n(v){v=parseFloat(v);return isFinite(v)&&v>0?v:0}function y(v){return Math.round(v).toLocaleString("ja-JP")+"円"}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','jiritsushien_calc')}catch(e){}}}
+var now=new Date(),TH=now>=new Date(2026,6,1)?826500:809000;
+Array.prototype.forEach.call(document.querySelectorAll(".th"),function(e){e.textContent=(TH/10000).toLocaleString()+"万円"});
+var kOK=now<=KEND;
+function calc(){var kind=$("kind").value,hh=$("hh").value,inc=n($("inc").value),wari=n($("wari").value),jk=$("jk").value=="1",cost=n($("cost").value);
+$("inc").parentNode;["l_inc","inc"].forEach(function(i){$(i).style.display=hh=="hika"?"":"none"});["l_wari","wari"].forEach(function(i){$(i).style.display=hh=="ka"?"":"none"});
+var k,cap=null,note="",w=[];
+if(hh=="hogo"){k="生活保護";cap=0}
+else if(hh=="hika"){if(inc<=TH){k="低所得1";cap=2500}else{k="低所得2";cap=5000}note="非課税世帯で本人の収入 "+y(inc)+(inc<=TH?" ≦ ":" ＞ ")+y(TH)}
+else{note="所得割 "+y(wari);
+ if(wari<33000){k="中間所得1";cap=jk?5000:(kind=="ikusei"&&kOK?5000:"hoken")}
+ else if(wari<235000){k="中間所得2";cap=jk?10000:(kind=="ikusei"&&kOK?10000:"hoken")}
+ else{k="一定所得以上";cap=jk&&kOK?20000:"gai"}
+ if(!jk&&kind=="ikusei"&&k!="一定所得以上")w.push("育成医療の経過措置（令和9年3月31日まで）で上限を出しています。");
+ if(jk&&k=="一定所得以上")w.push("一定所得以上の「重度かつ継続」は経過的特例（令和9年3月31日まで）です。");}
+if(!kOK&&hh=="ka")w.push("経過的特例・経過措置の期限（令和9年3月31日）を過ぎています。延長されたかどうかを自治体の案内で確かめてください。");
+$("kubun").textContent=k;
+var pay="—",capT;
+if(cap==="hoken"){capT="医療保険の限度額";w.push("この区分は、医療保険の自己負担限度額（高額療養費）が上限です。1割負担なので多くの月は限度額に届きません。");pay=cost?y(cost*0.1):"—"}
+else if(cap==="gai"){capT="対象外";w.push("公費負担の対象外です。ふつうの医療保険の負担（3割など）になります。");pay="—"}
+else{capT=y(cap);pay=cost?y(Math.min(cost*0.1,cap)):"—"}
+$("cap").textContent=capT;$("pay").textContent=pay;
+var s=(note?note+" → ":"")+k+"<br>";if(cost&&typeof cap=="number")s+="1割 "+y(cost*0.1)+" と上限 "+y(cap)+" の低い方 → "+pay;
+var ex=$("exp").value;if(ex){var d=new Date(ex+"T00:00:00");while(d<now)d.setFullYear(d.getFullYear()+1);s+="<br>次の有効期限 "+d.toLocaleDateString("ja-JP")+"／更新の申請はこの日より前に。受付が始まる時期は自治体の案内で確かめてください。"}
+$("st").innerHTML=s;var wn=$("wn");if(w.length){wn.style.display="";wn.textContent=w.join("／")}else wn.style.display="none"}
+["kind","hh","inc","wari","jk","cost","exp"].forEach(function(i){$(i).addEventListener("input",function(){calc();ev()});$(i).addEventListener("change",calc)});calc();
+</script>
+</body>
+</html>

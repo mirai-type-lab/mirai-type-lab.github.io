@@ -285,6 +285,7 @@ https://mirai-type-lab.github.io/jitan/
 https://mirai-type-lab.github.io/joken/
 https://mirai-type-lab.github.io/joto/
 https://mirai-type-lab.github.io/jukyokakuho/
+https://mirai-type-lab.github.io/jiritsushien/
 https://mirai-type-lab.github.io/jumin/
 https://mirai-type-lab.github.io/juryozei/
 https://mirai-type-lab.github.io/jutakukoujo/
