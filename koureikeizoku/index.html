@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高年齢雇用継続給付の計算｜60歳以後に給料が下がったときの給付金（支給率10％・15％）</title>
+<meta name="description" content="60歳到達時の賃金月額と60歳以後の各月の賃金から、賃金の低下率と高年齢雇用継続基本給付金の月額の目安を計算。2025年4月以後に60歳の人は10％、それより前は15％を自動で切りかえ。支給限度額は毎年8月の改定を日付で自動選択。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/koureikeizoku/">
+<meta property="og:title" content="高年齢雇用継続給付の計算（60歳以後の賃金低下）">
+<meta property="og:description" content="60歳のときと今の賃金から、給付金の月額の目安と65歳までの合計を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/koureikeizoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "高年齢雇用継続給付の計算", "url": "https://mirai-type-lab.github.io/koureikeizoku/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "高年齢雇用継続給付とは？", "acceptedAnswer": {"@type": "Answer", "text": "雇用保険に5年以上入っていた60〜64歳の人が、60歳のときより賃金が75％未満に下がったまま働き続けるとき、各月の賃金の一定割合が雇用保険から支給される制度です（高年齢雇用継続基本給付金）。65歳に達する月まで受けられます。"}}, {"@type": "Question", "name": "支給率は？", "acceptedAnswer": {"@type": "Answer", "text": "60歳に達した日（その時点で雇用保険の期間が5年に届いていなければ5年に届いた日）が2025年4月1日以後の人は、賃金の低下率64％以下で賃金の10％、64％超75％未満は10％から減っていき、75％以上は支給なし。2025年3月31日以前の人は61％以下で15％、61％超75％未満は15％から減っていきます。"}}, {"@type": "Question", "name": "上限・下限は？", "acceptedAnswer": {"@type": "Answer", "text": "令和8年8月1日以後の支給対象期間は、支給限度額397,369円（各月の賃金がこれ以上なら支給なし、賃金＋給付がこれを超えるときは超えた分を減額）、最低限度額2,562円（これ以下は支給なし）、60歳到達時等の賃金月額の上限522,000円・下限96,090円です。毎年8月1日に変わります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>高年齢雇用継続給付の計算</h1>
+<p class="sub">60歳以後に給料が下がったときの給付金（高年齢雇用継続基本給付金）の目安（送信しません）</p>
+<h2>1. 60歳のときと今の賃金</h2>
+<div class="card"><div class="g">
+<span>60歳到達時の賃金月額<small>60歳前6か月の賃金（賞与を除く）÷6</small></span><input id="ww" inputmode="numeric" value="400000">
+<span>今の月の賃金<small>その月に支払われた賃金（賞与を除く）</small></span><input id="w" inputmode="numeric" value="260000">
+<span>計算する月<small>限度額は毎年8月に変わります</small></span><input id="mo" type="month">
+</div></div>
+<h2>2. 支給率の区分と期間</h2>
+<div class="card"><div class="g">
+<span>生年月日<small>60歳・65歳に達する日を出します</small></span><input id="bd" type="date" value="1966-06-15">
+<span>60歳の時点で雇用保険の期間が5年以上<small>いいえなら5年に届いた日を下に</small></span><select id="g5"><option value="1">はい</option><option value="0">いいえ</option></select>
+<span id="l5">5年に届いた日</span><input id="d5" type="date">
+</div></div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>この月の給付金（目安）</small><b id="rb">0円</b></div>
+<div class="res"><div>賃金の低下率<b id="r1"></b></div><div>支給率<b id="r2"></b></div><div>65歳までの残り月数<b id="r3"></b></div><div>同じ賃金が続いたときの合計<b id="r4"></b></div></div>
+<p class="steps" id="st"></p>
+<p class="warn">64％超（15％の人は61％超）75％未満の帯は、国が示す「逓減」を直線で計算した目安です。実際の額はハローワークの決定で決まり、申請は原則2か月ごとに会社を通して行います。</p>
+</div>
+<h2>低下率ごとの支給率（早見表）</h2>
+<div class="card tw"><table id="tb"><tr><th>賃金の低下率</th><th>10％の人</th><th>15％の人</th></tr></table>
+<p class="steps" id="lm"></p></div>
+<h2>よくある質問</h2>
+<dl class="faq card"><dt>高年齢雇用継続給付とは？</dt><dd>雇用保険に5年以上入っていた60〜64歳の人が、60歳のときより賃金が75％未満に下がったまま働き続けるとき、各月の賃金の一定割合が雇用保険から支給される制度です（高年齢雇用継続基本給付金）。65歳に達する月まで受けられます。</dd><dt>支給率は？</dt><dd>60歳に達した日（その時点で雇用保険の期間が5年に届いていなければ5年に届いた日）が2025年4月1日以後の人は、賃金の低下率64％以下で賃金の10％、64％超75％未満は10％から減っていき、75％以上は支給なし。2025年3月31日以前の人は61％以下で15％、61％超75％未満は15％から減っていきます。</dd><dt>上限・下限は？</dt><dd>令和8年8月1日以後の支給対象期間は、支給限度額397,369円（各月の賃金がこれ以上なら支給なし、賃金＋給付がこれを超えるときは超えた分を減額）、最低限度額2,562円（これ以下は支給なし）、60歳到達時等の賃金月額の上限522,000円・下限96,090円です。毎年8月1日に変わります。</dd>
+<dt>年金と一緒にもらうと？</dt><dd>65歳前の特別支給の老齢厚生年金を受けている人は、この給付を受ける間、年金の一部が止まることがあります。止まる額は年金事務所で確かめてください。</dd>
+<dt>限度額が変わる日は？</dt><dd>毎年8月1日です。このページは計算する月から表を選び、新しい額が発表されたら足します。</dd>
+</dl>
+<p class="steps">出どころ：厚生労働省「令和7年4月1日から高年齢雇用継続給付の支給率を変更します」、同「高年齢雇用継続給付金（令和8年8月1日以後の支給対象期間から変更）」、東京労働局「令和7年8月1日から支給限度額が変更になります」。</p>
+<h2>関連する計算</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/taishoku/?utm_source=koureikeizoku&amp;utm_medium=site&amp;utm_campaign=taishoku">退職金の税金</a><a href="https://mirai-type-lab.github.io/koyohoken/?utm_source=koureikeizoku&amp;utm_medium=site&amp;utm_campaign=koyohoken">雇用保険</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=koureikeizoku&amp;utm_medium=site&amp;utm_campaign=nenkin">年金</a><a href="https://mirai-type-lab.github.io/kaigokyu/?utm_source=koureikeizoku&amp;utm_medium=site&amp;utm_campaign=kaigokyu">介護休業給付金</a><a href="https://mirai-type-lab.github.io/ninikeizoku/?utm_source=koureikeizoku&amp;utm_medium=site&amp;utm_campaign=ninikeizoku">退職後の健康保険</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var TB=[["2024-08",376750,2295,494700,86070,"令和6年8月〜"],["2025-08",386922,2411,508200,90420,"令和7年8月〜"],["2026-08",397369,2562,522000,96090,"令和8年8月〜"]];
+function $(i){return document.getElementById(i)}
+function n(v){v=String(v).replace(/[,，円\s]/g,"").replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)});var x=parseInt(v,10);return isNaN(x)||x<0?0:x}
+function y(x){return Math.round(x).toLocaleString("ja-JP")+"円"}
+function p(x){return (Math.round(x*1000)/10).toFixed(1)+"％"}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','koureikeizoku_calc')}catch(e){}}}
+function tab(m){var t=TB[0];TB.forEach(function(r){if(m>=r[0])t=r});return t}
+function rate(r,nw){var lo=nw?0.64:0.61,mx=nw?0.10:0.15;if(r<=lo)return mx;if(r>=0.75)return 0;return (0.75-r)*(lo*mx/(0.75-lo))/r}
+function ymd(d){return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日"}
+(function(){var d=new Date();$("mo").value=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)})();
+function calc(){var mo=$("mo").value||"2026-12",t=tab(mo),W0=n($("ww").value),w=n($("w").value);var W=Math.min(Math.max(W0,t[4]),t[3]);
+var g5=$("g5").value=="1";$("d5").disabled=g5;$("l5").style.opacity=g5?.5:1;
+var bd=$("bd").value?new Date($("bd").value+"T00:00:00"):null,d60=null,d65=null,q=null,left=0;
+if(bd){d60=new Date(bd.getFullYear()+60,bd.getMonth(),bd.getDate()-1);d65=new Date(bd.getFullYear()+65,bd.getMonth(),bd.getDate()-1);q=d60;if(!g5&&$("d5").value){var d5=new Date($("d5").value+"T00:00:00");if(d5>q)q=d5}
+var ms=mo.split("-"),cy=+ms[0],cm=+ms[1]-1;left=(d65.getFullYear()-cy)*12+(d65.getMonth()-cm)+1;if(left<0)left=0}
+var nw=q?q>=new Date(2025,3,1):true;var r=W>0?w/W:0,b=0,why="";
+if(W==0||w==0){why="賃金を入れてください。"}else if(w>=t[1]){why="その月の賃金が支給限度額 "+y(t[1])+" 以上なので支給されません。"}else if(r>=0.75){why="低下率が75％以上なので支給されません。"}else{b=w*rate(r,nw);if(w+b>t[1]){b=t[1]-w;why="賃金＋給付が支給限度額 "+y(t[1])+" を超えるので、"+y(b)+"に減らしました。"}b=Math.floor(b);if(b<=t[2]){why="最低限度額 "+y(t[2])+" 以下なので支給されません。";b=0}}
+var after60=bd&&q?(new Date(+mo.split("-")[0],+mo.split("-")[1]-1,1)<=d65):true;
+$("rb").textContent=y(b);$("r1").textContent=W?p(r):"−";$("r2").textContent=b&&w?p(b/w):"0％";$("r3").textContent=bd?left+"か月":"−";$("r4").textContent=bd?y(b*left):"−";
+$("st").textContent=t[5]+"の表："+(W0!=W?"60歳到達時の賃金月額は上限・下限で "+y(W)+" として計算。":"")+"低下率 "+y(w)+"÷"+y(W)+" = "+(W?p(r):"−")+"。"+(q?ymd(q)+"が基準の日なので"+(nw?"支給率10％の区分（2025年4月1日以後）":"支給率15％の区分（2025年3月31日以前）")+"。65歳に達する日は "+ymd(d65)+"（その月まで）。":"")+why+(after60?"":"この月は65歳に達した月より後なので対象外です。");
+if(!after60){$("rb").textContent="0円"}
+$("lm").textContent=t[5]+"：支給限度額 "+y(t[1])+"・最低限度額 "+y(t[2])+"・60歳到達時の賃金月額の上限 "+y(t[3])+"・下限 "+y(t[4])+"。"+(mo>="2027-08"?"令和9年8月からの額はまだ載せていないので、令和8年8月の表で計算しています。":"");
+try{var s=new URLSearchParams({ww:W0,w:w,b:$("bd").value,g:$("g5").value,d:$("d5").value});history.replaceState(null,"","?"+s.toString())}catch(e){}}
+(function(){var h="";[60,61,62,63,64,65,66,68,70,72,74,75].forEach(function(x){var r=x/100;h+="<tr><td>"+x+"％"+(x==75?"以上":"")+"</td><td>"+p(rate(r,true))+"</td><td>"+p(rate(r,false))+"</td></tr>"});$("tb").insertAdjacentHTML("beforeend",h)})();
+(function(){try{var s=new URLSearchParams(location.search);if(s.get("ww"))$("ww").value=s.get("ww");if(s.get("w"))$("w").value=s.get("w");if(s.get("b"))$("bd").value=s.get("b");if(s.get("g"))$("g5").value=s.get("g");if(s.get("d"))$("d5").value=s.get("d")}catch(e){}})();
+["ww","w","mo","bd","g5","d5"].forEach(function(i){$(i).addEventListener("input",function(){calc();ev()});$(i).addEventListener("change",calc)});calc();
+</script>
+</body>
+</html>
