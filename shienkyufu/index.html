@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年金生活者支援給付金の計算｜いくらもらえる？対象になる？（令和8年度 月5,620円・所得基準926,500円）</title>
+<meta name="description" content="年金生活者支援給付金（老齢・補足的老齢・障害・遺族）の月額と2か月分の振込額の目安を計算。老齢は5,620円×保険料納付済期間÷480月＋11,768円×免除期間÷480月（令和8年度）。前年の年金収入＋その他の所得が826,500円以下なら本来の額、926,500円以下なら補足的給付金。障害1級7,025円・2級5,620円、遺族5,620円。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shienkyufu/">
+<meta property="og:title" content="年金生活者支援給付金の計算（令和8年度）">
+<meta property="og:description" content="納めた月数・免除の月数・前年の年金収入から、年金生活者支援給付金の月額を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shienkyufu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"年金生活者支援給付金の計算","url":"https://mirai-type-lab.github.io/shienkyufu/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"老齢年金生活者支援給付金はいくら？","acceptedAnswer":{"@type":"Answer","text":"令和8年度は、5,620円×保険料納付済期間÷480月と、11,768円×保険料免除期間÷480月（4分の1免除は5,884円、昭和31年4月1日以前生まれは11,734円・5,867円）を足した額が月額です。40年すべて納めた人は月5,620円です。"}},{"@type":"Question","name":"所得の基準は？","acceptedAnswer":{"@type":"Answer","text":"65歳以上で老齢基礎年金を受けていて、世帯全員が市町村民税非課税、前年の公的年金等の収入金額とその他の所得の合計が926,500円以下（昭和31年4月1日以前生まれは924,100円以下）の人が対象です。826,500円（824,100円）を超える人は補足的老齢年金生活者支援給付金になります。"}},{"@type":"Question","name":"障害・遺族の給付金はいくら？","acceptedAnswer":{"@type":"Answer","text":"令和8年度は障害1級が月7,025円、障害2級と遺族が月5,620円です。前年の所得が4,918,000円以下（扶養親族の数に応じて増えます）の人が対象です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+.ok{color:#0a7a3d;font-weight:700}.ng{color:#b3261e}
+label.ck{display:flex;gap:6px;align-items:center;font-size:14px;margin:6px 0}label.ck input{width:auto}
+.p h3{font-size:14px;margin:4px 0 6px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>年金生活者支援給付金の計算</h1>
+<p class="sub">年金に上乗せされる「年金生活者支援給付金」が月いくら・2か月分でいくらになりそうか、対象になりそうかを見ます（送信しません）</p>
+<h2>1. どの給付金か</h2>
+<div class="card"><div class="g">
+<span>受けている年金<small>老齢基礎年金・障害基礎年金・遺族基礎年金</small></span><select id="k"><option value="r">老齢（65歳以上）</option><option value="s1">障害 1級</option><option value="s2">障害 2級</option><option value="i">遺族</option></select>
+<span>年度<small>4月分から新しい額。今の年度を自動で選びます</small></span><select id="y"></select>
+</div></div>
+<div id="rbox">
+<h2>2. 老齢の人</h2>
+<div class="card"><div class="g">
+<span>生まれ<small>免除の月の額と所得基準が少し違います</small></span><select id="b"><option value="0">昭和31年4月2日以後</option><option value="1">昭和31年4月1日以前</option><option value="2">昭和16年4月1日以前</option></select>
+<span>保険料を納めた月数<small>国民年金の納付済期間（厚生年金・共済の期間、第3号の期間を含む）。最大480</small></span><input id="p" inputmode="numeric" value="480">
+<span>全額・4分の3・半額免除の月数<small>学生納付特例・納付猶予の月は入れない（追納した月は納めた月へ）</small></span><input id="e1" inputmode="numeric" value="0">
+<span>4分の1免除の月数</span><input id="e2" inputmode="numeric" value="0">
+<span>前年の年金収入＋その他の所得<small>公的年金等の収入金額（障害・遺族年金は入れない）と、その他の所得の合計。円</small></span><input id="inc" inputmode="numeric" value="800000">
+<span>世帯全員が住民税（市町村民税）非課税</span><select id="hk"><option value="1">はい</option><option value="0">いいえ</option></select>
+</div></div>
+</div>
+<div id="obox" hidden>
+<h2>2. 障害・遺族の人</h2>
+<div class="card"><div class="g">
+<span>前年の所得<small>障害年金・遺族年金などの非課税収入は入れない。円</small></span><input id="sh" inputmode="numeric" value="0">
+<span id="nl">遺族基礎年金を受けている子の人数<small>子が受けている時。配偶者が受けている時は1</small></span><input id="n" inputmode="numeric" value="1">
+</div></div>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="big"><small>給付金の月額（目安）</small><b id="out">-</b></div>
+<div class="res"><div>2か月分（1回の振込）<b id="o2">-</b></div><div>1年分<b id="o12">-</b></div></div>
+<p class="steps" id="sp"></p>
+<p class="warn" id="w" hidden></p>
+</div>
+<h2>令和8年度の額（早見表）</h2>
+<div class="card tw"><table>
+<tr><th>種類</th><th>月額</th><th>条件のめやす</th></tr>
+<tr><td>老齢（40年納付）</td><td>5,620円</td><td style="text-align:left">65歳以上・世帯全員が非課税・年金収入＋その他の所得 826,500円以下</td></tr>
+<tr><td>補足的老齢</td><td>計算</td><td style="text-align:left">同じく 826,500円超 926,500円以下（収入が増えると少しずつ減る）</td></tr>
+<tr><td>障害1級</td><td>7,025円</td><td style="text-align:left">前年の所得 4,918,000円以下（扶養親族の数で増える）</td></tr>
+<tr><td>障害2級</td><td>5,620円</td><td style="text-align:left">同上</td></tr>
+<tr><td>遺族</td><td>5,620円</td><td style="text-align:left">同上。子2人以上が受ける時は人数で割った額</td></tr>
+</table></div>
+<p class="steps">昭和31年4月1日以前生まれは所得基準が 824,100円・924,100円。免除の月1か月あたりの単価は 11,768円÷480（4分の1免除は 5,884円÷480）、昭和31年4月1日以前生まれは 11,734円・5,867円。</p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>手続きは要る？</dt><dd>対象になりそうな人には日本年金機構から請求書（はがき）が届きます。年金を受け始める時は、年金の請求と一緒に給付金の請求をします。請求しないと受け取れないので、届いたら出してください。</dd>
+<dt>いつ振り込まれる？</dt><dd>年金と同じ日に、2か月分ずつ振り込まれます。たとえば令和8年4・5月分は6月15日の支払いでした。</dd>
+<dt>補足的老齢年金生活者支援給付金とは？</dt><dd>所得が826,500円を少し超えて本来の給付金を受けられない人と、受けられる人の間で、合計の所得が逆転しないように出る給付金です。5,620円×納付済期間÷480月×（926,500円−所得）÷100,000円で、免除の月の分はありません。</dd>
+<dt>本当の額はどこで分かる？</dt><dd>日本年金機構から届く「支給決定通知書」「改定通知書」に書かれています。このページは目安です。</dd>
+</dl>
+<p class="steps">出どころ：日本年金機構「令和8年4月分からの年金額等について」（基準額 月5,620円〔令和7年度5,450円〕・障害1級7,025円・2級5,620円・遺族5,620円）、厚生労働省「年金生活者支援給付金制度について」（計算式・免除の額11,768円/5,884円・11,734円/5,867円・所得基準926,500円/826,500円・障害遺族4,918,000円）、日本年金機構FAQ「給付金額の計算」（2026年12月7日更新、調整支給率・計算例 420月→4,918円、240月＋全額免除60月→4,281円）を2026年12月18日に照合。昭和16年4月1日以前生まれの人は480月の代わりに短い月数を使うため、このページでは計算しません。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nenkinshotoku/?utm_source=shienkyufu&amp;utm_medium=site&amp;utm_campaign=nenkinshotoku">年金の所得</a><a href="https://mirai-type-lab.github.io/menjo/?utm_source=shienkyufu&amp;utm_medium=site&amp;utm_campaign=menjo">国民年金の免除</a><a href="https://mirai-type-lab.github.io/kokunen/?utm_source=shienkyufu&amp;utm_medium=site&amp;utm_campaign=kokunen">国民年金保険料</a><a href="https://mirai-type-lab.github.io/shogai/?utm_source=shienkyufu&amp;utm_medium=site&amp;utm_campaign=shogai">障害基礎年金</a><a href="https://mirai-type-lab.github.io/izoku/?utm_source=shienkyufu&amp;utm_medium=site&amp;utm_campaign=izoku">遺族年金</a><a href="https://mirai-type-lab.github.io/futan/?utm_source=shienkyufu&amp;utm_medium=site&amp;utm_campaign=futan">後期高齢者の負担割合</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// 年度ごとの額（4月分から）。次の年度が発表されたらここに足す
+var Y={2026:{base:5620,s1:7025,ex:[11768,5884],exo:[11734,5867],lim:926500,limo:924100,low:826500,lowo:824100,sh:4918000}};
+var K=['k','y','b','p','e1','e2','inc','hk','sh','n'];
+function num(i){var v=String($(i).value).replace(/[,，円\s]/g,'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)});return v===''?0:Number(v)}
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+var d=new Date(),fy=(d.getMonth()+1>=4)?d.getFullYear():d.getFullYear()-1,ys=Object.keys(Y).map(Number).sort();
+ys.forEach(function(y){var o=document.createElement('option');o.value=y;o.textContent='令和'+(y-2018)+'年度（'+y+'年4月〜）';$('y').appendChild(o)});
+$('y').value=String(ys.indexOf(fy)>=0?fy:ys[ys.length-1]);
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shienkyufu_calc')}catch(e){}}}
+function calc(){
+ var k=$('k').value,y=Number($('y').value),T=Y[y],s=[],w=[],m=0,ok=true;
+ $('rbox').hidden=k!=='r';$('obox').hidden=k==='r';$('nl').style.display=$('n').style.display=(k==='i')?'':'none';
+ if(fy>ys[ys.length-1])w.push('令和'+(fy-2018)+'年度の額はまだこのページに入っていません。令和'+(y-2018)+'年度の額で表示しています（発表されたら足します）。');
+ if(k==='r'){
+  var b=$('b').value,old=b!=='0',p=num('p'),e1=num('e1'),e2=num('e2'),inc=num('inc');
+  if([p,e1,e2,inc].some(isNaN)||p<0||e1<0||e2<0){$('out').textContent='-';return}
+  if(p+e1+e2>480)w.push('納めた月と免除の月の合計は480月までです（多い分は数えません）。');
+  p=Math.min(p,480);e1=Math.min(e1,480-p);e2=Math.min(e2,480-p-e1);
+  var lim=old?T.limo:T.lim,low=old?T.lowo:T.low,ex=old?T.exo:T.ex;
+  if(b==='2'){w.push('昭和16年4月1日以前生まれの人は480月の代わりに生まれ年ごとの月数を使うため、このページでは計算できません。');$('out').textContent='-';$('o2').textContent=$('o12').textContent='-';$('sp').textContent='';$('w').hidden=false;$('w').textContent=w.join('');return}
+  if($('hk').value!=='1'){ok=false;s.push('世帯に住民税が課税されている人がいるので対象外')}
+  else if(inc>lim){ok=false;s.push('年金収入＋その他の所得 '+yen(inc)+' は '+yen(lim)+' を超えるので対象外')}
+  else if(inc<=low){
+   var a=Math.round(T.base*p/480),c1=Math.round(ex[0]*e1/480),c2=Math.round(ex[1]*e2/480);m=a+c1+c2;
+   s.push('所得 '+yen(inc)+' は '+yen(low)+' 以下なので老齢年金生活者支援給付金');
+   s.push('納付 '+T.base.toLocaleString()+'×'+p+'÷480＝'+yen(a));
+   if(e1)s.push('免除 '+ex[0].toLocaleString()+'×'+e1+'÷480＝'+yen(c1));
+   if(e2)s.push('4分の1免除 '+ex[1].toLocaleString()+'×'+e2+'÷480＝'+yen(c2));
+  }else{
+   var r=(lim-inc)/100000;m=Math.round(T.base*p/480*r);
+   s.push('所得 '+yen(inc)+' は '+yen(low)+' を超え '+yen(lim)+' 以下なので補足的老齢年金生活者支援給付金');
+   s.push('調整支給率 ('+lim.toLocaleString()+'−'+inc.toLocaleString()+')÷100,000＝'+r.toFixed(3));
+   s.push(T.base.toLocaleString()+'×'+p+'÷480×'+r.toFixed(3)+'＝'+yen(m)+'（免除の月の分はありません）');
+  }
+  w.push('65歳以上で老齢基礎年金を受けている人が対象です。');
+ }else{
+  var sh=num('sh'),n=Math.max(1,Math.floor(num('n')||1));
+  if(isNaN(sh)){$('out').textContent='-';return}
+  var full=k==='s1'?T.s1:T.base;
+  if(sh>T.sh){ok=false;s.push('前年の所得 '+yen(sh)+' は '+yen(T.sh)+' を超えるので対象外の見込み');w.push('扶養親族がいる時は基準が上がります。');}
+  else{m=(k==='i'&&n>1)?full/n:full;s.push((k==='s1'?'障害1級':k==='s2'?'障害2級':'遺族')+' 月'+yen(full)+((k==='i'&&n>1)?'÷子'+n+'人＝'+yen(m)+'（1人あたり）':''))}
+ }
+ if(ok){$('out').textContent=yen(m);$('o2').textContent=yen(m*2);$('o12').textContent=yen(m*12)}
+ else{$('out').textContent='対象外';$('o2').textContent=$('o12').textContent='0円'}
+ $('sp').textContent=s.join('。')+'。';
+ w.push('目安です。本当の額は日本年金機構の通知書で確かめてください。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(q){var v=$(q).value;if(v!==''&&v!=='0')u.set(q,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var u=new URLSearchParams(location.search);K.forEach(function(q){if(u.has(q))$(q).value=u.get(q)})}catch(e){}
+K.forEach(function(q){$(q).addEventListener('input',calc);$(q).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
