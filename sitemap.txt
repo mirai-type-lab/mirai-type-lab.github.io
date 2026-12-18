@@ -371,7 +371,6 @@ https://mirai-type-lab.github.io/sankansu/
 https://mirai-type-lab.github.io/seishiki/
 https://mirai-type-lab.github.io/seisu/
 https://mirai-type-lab.github.io/shiboichiji/
-https://mirai-type-lab.github.io/shien/
 https://mirai-type-lab.github.io/shigoto/
 https://mirai-type-lab.github.io/shiharai/
 https://mirai-type-lab.github.io/shinkei/
