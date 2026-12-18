@@ -266,7 +266,6 @@ https://mirai-type-lab.github.io/ijihi/
 https://mirai-type-lab.github.io/ikukyu/
 https://mirai-type-lab.github.io/inbunkai/
 https://mirai-type-lab.github.io/infure/
-https://mirai-type-lab.github.io/inshizei/
 https://mirai-type-lab.github.io/iryohi/
 https://mirai-type-lab.github.io/iryubun/
 https://mirai-type-lab.github.io/izoku/
