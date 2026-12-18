@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>遺族厚生年金の計算｜報酬比例部分の4分の3・中高齢寡婦加算 年635,500円・65歳からの併給</title>
+<meta name="description" content="亡くなった方の報酬比例部分（または平均標準報酬と加入月数）から、遺族厚生年金（4分の3・短期要件は300月みなし）の年額・月あたり・1回の振込、妻の年齢による中高齢寡婦加算（40〜65歳 年635,500円）や30歳未満で子のない妻の5年、65歳からの自分の老齢厚生年金との併給を計算。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/izokukosei/">
+<meta property="og:title" content="遺族厚生年金の計算（4分の3・中高齢寡婦加算・65歳からの併給）">
+<meta property="og:description" content="報酬比例部分から遺族厚生年金の年額と、中高齢寡婦加算・65歳からの受け取り方を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/izokukosei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"遺族厚生年金の計算","url":"https://mirai-type-lab.github.io/izokukosei/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"遺族厚生年金はいくら？","acceptedAnswer":{"@type":"Answer","text":"亡くなった方の老齢厚生年金の報酬比例部分の4分の3です。在職中に亡くなったときなど（短期要件）は、厚生年金の加入期間が300月未満でも300月とみなして計算します。"}},{"@type":"Question","name":"中高齢寡婦加算はいくら？","acceptedAnswer":{"@type":"Answer","text":"夫が亡くなったとき40歳以上65歳未満で、生計を同じくする子がいない妻などに、40歳から65歳になるまで年635,500円が加算されます（日本年金機構の案内、2026年11月12日更新）。"}},{"@type":"Question","name":"65歳から自分の老齢厚生年金と一緒に受け取れる？","acceptedAnswer":{"@type":"Answer","text":"自分の老齢厚生年金が全額出て、遺族厚生年金はその分を差し引いた額が出ます。配偶者が亡くなったときの遺族厚生年金は、報酬比例部分の4分の3と、報酬比例部分の2分の1＋自分の老齢厚生年金の2分の1の、多いほうです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>遺族厚生年金の計算</h1>
+<p class="sub">会社員・公務員だった方が亡くなったときの年金。年額と加算・65歳からの受け取り方（送信しません）</p>
+<h2>1. 亡くなった方の厚生年金</h2>
+<div class="card"><div class="g">
+<span>計算のしかた</span><select id="md"><option value="a">報酬比例部分の年額がわかる</option><option value="c">平均の給料と月数から計算</option></select>
+<span id="la">報酬比例部分（老齢厚生年金）の年額<small>ねんきん定期便・年金事務所の試算など。円</small></span><input id="rp" inputmode="numeric" value="800000">
+<span id="lc1">平成15年3月までの平均標準報酬月額<small>再評価した額。円</small></span><input id="a1" inputmode="numeric" value="300000">
+<span id="lc2">平成15年3月までの加入月数</span><input id="n1" inputmode="numeric" value="0">
+<span id="lc3">平成15年4月からの平均標準報酬額<small>賞与を含む・再評価した額。円</small></span><input id="a2" inputmode="numeric" value="350000">
+<span id="lc4">平成15年4月からの加入月数</span><input id="n2" inputmode="numeric" value="240">
+<span>亡くなった時の状況<small>短期要件＝在職中の死亡、在職中に初診の病気で5年以内の死亡、障害厚生年金1・2級を受けていた</small></span><select id="yk"><option value="s">短期要件（300月みなしあり）</option><option value="l">長期要件（加入期間などが25年以上）</option></select>
+<span>厚生年金の加入が20年以上<small>長期要件のとき、中高齢寡婦加算に必要</small></span><select id="y20"><option value="1">はい</option><option value="0">いいえ</option></select>
+</div></div>
+<h2>2. 受け取る人</h2>
+<div class="card"><div class="g">
+<span>受け取る人<small>亡くなった方に生計を維持されていた人で、順位の一番高い人</small></span><select id="p"><option value="w">妻</option><option value="h">夫</option><option value="c">子</option><option value="f">父母・祖父母</option><option value="g">孫</option></select>
+<span>亡くなった時の受け取る人の年齢</span><input id="ag" inputmode="numeric" value="45">
+<span>対象の子（18歳の年度末まで等）がいる<small>配偶者のとき</small></span><select id="kd"><option value="0">いない</option><option value="1">いる</option></select>
+<span>受け取る人が昭和31年4月1日以前生まれ<small>経過的寡婦加算の判定</small></span><select id="ob"><option value="0">いいえ</option><option value="1">はい</option></select>
+<span>受け取る人の老齢厚生年金（65歳から）<small>配偶者で65歳以上のとき。報酬比例部分の年額。円</small></span><input id="ow" inputmode="numeric" value="0">
+</div>
+<p class="warn" id="w" hidden></p>
+</div>
+<h2>3. 結果</h2>
+<div class="card">
+<p class="big"><small id="lb">遺族厚生年金の年額</small><b id="out">-</b></p>
+<div class="res" id="res"></div>
+<p class="steps" id="st"></p>
+</div>
+<h2>4. 65歳からの受け取り方（配偶者）</h2>
+<div class="card"><div class="tw"><table id="t"></table></div><p class="steps" id="st2"></p></div>
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>遺族厚生年金はいくら？</dt><dd>亡くなった方の老齢厚生年金の報酬比例部分の4分の3です。報酬比例部分は、平均標準報酬月額×7.125/1000×平成15年3月までの月数＋平均標準報酬額×5.481/1000×平成15年4月からの月数（昭和21年4月1日以前生まれの方は乗率が異なります）。平成6年水準で計算した「従前額」のほうが多いときはその額になるため、実際の額はこのページより少し多いことがあります。</dd>
+<dt>だれが受け取れる？</dt><dd>順位は ①子のある配偶者 ②子 ③子のない配偶者 ④父母 ⑤孫 ⑥祖父母で、一番高い順位の人が受け取ります。夫・父母・祖父母は亡くなった時55歳以上で、受け取りは60歳から（夫が遺族基礎年金も受け取るときは55歳から）。子のない30歳未満の妻は5年間だけです。</dd>
+<dt>中高齢寡婦加算とは？</dt><dd>夫が亡くなった時に40歳以上65歳未満で生計を同じくする子がいない妻、または子が18歳の年度末（障害のある子は20歳）を過ぎて遺族基礎年金が止まった妻に、40歳から65歳になるまで年635,500円が足されます。長期要件のときは夫の厚生年金の加入が20年以上必要です（例外あり）。額は年度ごとに見直され、新しい年度の額が発表されたらこのページに足します。</dd>
+<dt>経過的寡婦加算とは？</dt><dd>昭和31年4月1日以前生まれの妻が65歳になったとき（または65歳以上で受け取りはじめたとき）に、中高齢寡婦加算に代わって足される額です。生年月日ごとに額が決まっており（令和8年度は昭和30年4月2日〜31年4月1日生まれで21,147円など）、このページでは計算していません。</dd>
+<dt>法律の改正（令和10年）は？</dt><dd>令和7年の法律改正により、令和10年3月31日時点で遺族厚生年金を受け取る権利があり65歳未満の方（昭和38年4月2日以降生まれ）は、遺族厚生年金を請求していなければ老齢厚生年金の繰下げができる、などの扱いが案内されています。このほかの見直しの中身は、日本年金機構の案内で確かめてください。</dd>
+</dl>
+<p class="steps">出どころ：日本年金機構「遺族厚生年金（受給要件・対象者・年金額）」（2026年11月12日更新）・「報酬比例部分」（2026年4月1日更新）・「年金給付の経過措置一覧（令和8年度）」（2026年12月に照合）。このページの額は目安です。正式な額と受け取れるかは、年金事務所で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/izoku/?utm_source=izokukosei&amp;utm_medium=site&amp;utm_campaign=izoku">遺族基礎年金</a><a href="https://mirai-type-lab.github.io/shiboichiji/?utm_source=izokukosei&amp;utm_medium=site&amp;utm_campaign=shiboichiji">死亡一時金・寡婦年金</a><a href="https://mirai-type-lab.github.io/kakyu/?utm_source=izokukosei&amp;utm_medium=site&amp;utm_campaign=kakyu">加給年金</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=izokukosei&amp;utm_medium=site&amp;utm_campaign=nenkin">年金の繰上げ・繰下げ</a><a href="https://mirai-type-lab.github.io/souzoku/?utm_source=izokukosei&amp;utm_medium=site&amp;utm_campaign=souzoku">相続</a><a href="https://mirai-type-lab.github.io/jifu/?utm_source=izokukosei&amp;utm_medium=site&amp;utm_campaign=jifu">児童扶養手当</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K=['md','rp','a1','n1','a2','n2','yk','y20','p','ag','kd','ob','ow'];
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','izokukosei_calc')}catch(e){}}}
+function yen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+function num(i){var v=parseFloat(String($(i).value).replace(/[,，円\s]/g,''));return isFinite(v)&&v>0?v:0}
+/* 中高齢寡婦加算：年度ごと。新しい年度の額は発表後に足す */
+var CHU=[{from:'2026-04',name:'令和8年度',v:635500}];
+function chuFor(d){var ym=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2),r=CHU[0];for(var i=0;i<CHU.length;i++)if(ym>=CHU[i].from)r=CHU[i];return r}
+function hoshu(a1,n1,a2,n2,short){var m=n1+n2,b=a1*7.125/1000*n1+a2*5.481/1000*n2;if(short&&m>0&&m<300)b=b*300/m;return {rp:b,m:m}}
+function heikyu(rp,own){var A=rp*3/4,B=rp/2+own/2,iz=Math.max(A,B);return {A:A,B:B,iz:iz,pay:Math.max(0,iz-own),tot:Math.max(iz,own)}}
+function show(id,on){$(id).style.display=on?'':'none';$(id).nextElementSibling.style.display=on?'':'none'}
+function calc(){
+ var now=new Date(),C=chuFor(now),md=$('md').value,short=$('yk').value==='s',w=[],rp,stp;
+ show('la',md==='a');['lc1','lc2','lc3','lc4'].forEach(function(i){show(i,md==='c')});
+ if(md==='a'){rp=num('rp');stp='報酬比例部分 '+yen(rp)}
+ else{var h=hoshu(num('a1'),num('n1'),num('a2'),num('n2'),short);rp=h.rp;
+  stp='報酬比例部分＝'+yen(num('a1'))+'×7.125/1000×'+num('n1')+'月＋'+yen(num('a2'))+'×5.481/1000×'+num('n2')+'月'+(short&&h.m>0&&h.m<300?'、加入'+h.m+'月を300月とみなして×300/'+h.m:'')+'＝'+yen(rp);
+  if(!short&&h.m<300)w.push('長期要件では300月みなしはありません。');}
+ if(md==='a'&&short)w.push('ねんきん定期便の額は加入した月までの額です。加入が300月未満で短期要件なら、300月とみなすので実際はもっと多くなります。「平均の給料と月数から計算」で確かめられます。');
+ var iz=rp*3/4,p=$('p').value,ag=num('ag'),kd=$('kd').value==='1',ob=$('ob').value==='1',ow=num('ow'),cells=[],add=0,lab='遺族厚生年金の年額';
+ if(p==='w'){
+  if(!kd&&ag<30){w.push('子のない30歳未満の妻は、遺族厚生年金を5年間だけ受け取れます。');cells.push(['受け取れる期間','5年間'])}
+  var ok20=short||$('y20').value==='1';
+  if(!kd&&ag>=40&&ag<65){if(ok20){add=C.v;cells.push(['中高齢寡婦加算（'+C.name+'）',yen(C.v)]);cells.push(['加算がつく期間','65歳になるまで'])}else w.push('長期要件で夫の厚生年金の加入が20年未満なので、中高齢寡婦加算はつかない目安です（例外あり）。')}
+  if(kd)w.push('子のある妻は遺族基礎年金も受け取れます。子が18歳の年度末を過ぎて遺族基礎年金が止まったとき40歳以上65歳未満なら、そこから中高齢寡婦加算（'+yen(C.v)+'）がつきます。');
+  if(ob)w.push('昭和31年4月1日以前生まれなので、65歳から経過的寡婦加算（生年月日ごとの額）がつくことがあります。');
+ }else if(p==='h'||p==='f'){
+  if(ag<55)w.push('亡くなった時55歳未満の'+(p==='h'?'夫':'父母・祖父母')+'は、遺族厚生年金を受け取れません。');
+  else w.push('受け取りは60歳からです'+(p==='h'?'（遺族基礎年金も受け取る夫は55歳から）':'')+'。');
+ }else if(p==='c'){w.push('子は18歳の年度末まで（障害等級1・2級は20歳未満）。子が複数のときは人数で分けます。子のある配偶者が受け取る間は、子には出ません。');}
+ var tot=iz+add;
+ $('lb').textContent=lab+(add?'（中高齢寡婦加算を含む）':'');$('out').textContent=yen(tot);
+ cells.unshift(['遺族厚生年金（4分の3）',yen(iz)],['月あたり',yen(tot/12)],['1回の振込（2か月分）',yen(tot/6)]);
+ $('res').innerHTML=cells.map(function(c){return '<div>'+c[0]+'<b>'+c[1]+'</b></div>'}).join('');
+ $('st').textContent=stp+'、×3/4＝'+yen(iz)+(add?'、＋中高齢寡婦加算'+yen(add)+'＝年'+yen(tot):'')+'。';
+ if(now>=new Date(2027,3,1)&&C===CHU[CHU.length-1])w.push('新しい年度の中高齢寡婦加算の額がまだ入っていません。'+C.name+'の額で表示しています。');
+ $('w').hidden=!w.length;$('w').textContent=w.join('');
+ /* 65歳から */
+ var H=heikyu(rp,ow),r='<tr><th>くらべる額</th><th>年額</th></tr>';
+ r+='<tr><td>① 報酬比例部分の4分の3</td><td>'+yen(H.A)+'</td></tr><tr><td>② 報酬比例部分の2分の1＋自分の老齢厚生年金の2分の1</td><td>'+yen(H.B)+'</td></tr><tr><td>遺族厚生年金（①②の多いほう）</td><td>'+yen(H.iz)+'</td></tr><tr><td>自分の老齢厚生年金（先に全額）</td><td>'+yen(ow)+'</td></tr><tr><td>遺族厚生年金として出る差額</td><td>'+yen(H.pay)+'</td></tr><tr><td><b>厚生年金の合計</b></td><td><b>'+yen(H.tot)+'</b></td></tr>';
+ $('t').innerHTML=r;
+ $('st2').textContent='65歳からは自分の老齢厚生年金が全額出て、遺族厚生年金は「'+yen(H.iz)+'－自分の'+yen(ow)+'」の差額'+yen(H.pay)+'が出ます。このほか自分の老齢基礎年金'+(ob&&p==='w'?'と経過的寡婦加算':'')+'が出ます。'+(H.pay===0?'自分の老齢厚生年金のほうが多いので、遺族厚生年金は出ない目安です。':'');
+ ev();
+ try{var u=new URLSearchParams();K.forEach(function(k){var v=$(k).value;if(v!=='')u.set(k,v)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+try{var u=new URLSearchParams(location.search);K.forEach(function(k){if(u.has(k)){var v=u.get(k),el=$(k);if(el.tagName==='SELECT'&&!el.querySelector('option[value="'+v+'"]'))return;el.value=v}});}catch(e){}
+K.forEach(function(k){$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+window.__ik={hoshu:hoshu,heikyu:heikyu,chuFor:chuFor};
+})();
+</script>
+</body>
+</html>

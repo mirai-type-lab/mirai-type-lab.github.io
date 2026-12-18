@@ -270,6 +270,7 @@ https://mirai-type-lab.github.io/infure/
 https://mirai-type-lab.github.io/iryohi/
 https://mirai-type-lab.github.io/iryubun/
 https://mirai-type-lab.github.io/izoku/
+https://mirai-type-lab.github.io/izokukosei/
 https://mirai-type-lab.github.io/jari/
 https://mirai-type-lab.github.io/jidoushazei/
 https://mirai-type-lab.github.io/jidouteate/
