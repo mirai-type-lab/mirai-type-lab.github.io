@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>奨学金（日本学生支援機構）の返還額の計算｜月いくら・何年・利息・所得連動・繰上げ・減額返還</title>
+<meta name="description" content="日本学生支援機構の奨学金（第一種・第二種）の貸与月額と月数から、返還年数・回数、月の返還額、総返還額と利息の目安を計算。所得連動返還方式の月額、繰上げ返還で減る利息、減額返還で延びる期間も出します。入れた数字は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shogakukin/">
+<meta property="og:title" content="奨学金の返還額の計算（日本学生支援機構）">
+<meta property="og:description" content="月いくら・何年・利息がわかる。所得連動・繰上げ・減額返還も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shogakukin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"奨学金（日本学生支援機構）の返還額の計算","url":"https://mirai-type-lab.github.io/shogakukin/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"奨学金の返還は何年？","acceptedAnswer":{"@type":"Answer","text":"定額返還方式では、貸与総額を「奨学金返還年数算出表」の割賦金の基礎額で割った年数（小数点以下切り捨て）で返します。例えば貸与総額144万円なら基礎額11万円で13年（156回）、240万円なら16万円で15年（180回）、340万円を超えると20年です。"}},{"@type":"Question","name":"所得連動返還方式の月額は？","acceptedAnswer":{"@type":"Answer","text":"前年の課税対象所得（課税総所得金額）から子ども1人につき33万円を引いた額の9%を12で割った額（1円未満切り捨て）で、2,000円未満なら2,000円です。返還初年度は定額返還方式の割賦金の半額です。"}},{"@type":"Question","name":"返還はいつから？","acceptedAnswer":{"@type":"Answer","text":"貸与が終わった月の翌月から数えて7か月目の27日が月賦の初回です。3月に終わると10月27日からです。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>奨学金（日本学生支援機構）の返還額の計算</h1>
+<p class="sub">第一種・第二種の月の返還額・年数・利息｜入れた数字は送信しません</p>
+<div class="card"><div class="g">
+<span>奨学金の種類</span><select id="kind"><option value="2">第二種（利息つき）</option><option value="1">第一種（利息なし）</option></select>
+<span>貸与月額（円）</span><input id="mon" type="number" inputmode="numeric" value="50000">
+<span>貸与を受けた月数</span><input id="n" type="number" inputmode="numeric" value="48">
+<span>入学時の増額（円・第二種）<small>無ければ0</small></span><input id="add" type="number" inputmode="numeric" value="0">
+<span id="l_rate">利率（年・％）<small>返還誓約書・スカラネット・パーソナルの値。上限3%</small></span><input id="rate" type="number" inputmode="decimal" step="0.001" value="1.005">
+<span id="l_how">返還方式（第一種）</span><select id="how"><option value="tei">定額返還方式</option><option value="ren">所得連動返還方式</option></select>
+<span id="l_inc">前年の課税総所得金額（円）<small>源泉徴収票・住民税の通知の「課税される所得」</small></span><input id="inc" type="number" inputmode="numeric" value="2500000">
+<span id="l_kid">子どもの数（人）</span><input id="kid" type="number" inputmode="numeric" value="0">
+<span>貸与が終わる年月<small>返還の始まる日を出します</small></span><input id="end" type="month">
+</div>
+<div class="big"><small>月の返還額の目安</small><b id="pay">—</b></div>
+<div class="res">
+<div>返還年数・回数<b id="yrs">—</b></div>
+<div>貸与総額<b id="tot">—</b></div>
+<div>総返還額<b id="all">—</b></div>
+<div>うち利息<b id="int">—</b></div>
+</div>
+<div class="steps" id="st"></div>
+<div class="warn" id="wn" style="display:none"></div>
+</div>
+<h2 id="h_kuri">繰上げ返還・減額返還</h2>
+<div class="card" id="c_kuri"><div class="g">
+<span>何回目まで返したあとで</span><input id="kn" type="number" inputmode="numeric" value="60">
+<span>繰上げて返す額（円）<small>全額なら大きな数を</small></span><input id="ka" type="number" inputmode="numeric" value="300000">
+<span>減額返還の割合</span><select id="gf"><option value="2">2分の1</option><option value="3">3分の1</option></select>
+<span>減額返還を使う月数</span><input id="gm" type="number" inputmode="numeric" value="12">
+</div>
+<div class="res">
+<div>繰上げで減る利息<b id="kr">—</b></div>
+<div>繰上げで減る回数<b id="kc">—</b></div>
+<div>減額中の月の返還額<b id="gp">—</b></div>
+<div>延びる返還期間<b id="gx">—</b></div>
+</div>
+<div class="steps" id="st2"></div>
+</div>
+<h2>返還年数の表（奨学金返還年数算出表）</h2>
+<div class="card tw"><table id="tbl"><tr><th>貸与総額</th><th>割賦金の基礎額</th><th>例：総額の上限で</th></tr></table>
+<p style="font-size:12px;color:#666;margin-top:6px">返還年数＝貸与総額÷基礎額（小数点以下切り捨て）、月賦の回数はその12倍。340万円を超えると総額の20分の1が基礎額なので20年。日本学生支援機構「返還期間と割賦金」（2025/03/31更新）で照合。</p></div>
+<h2>しくみ</h2>
+<dl class="card faq">
+<dt>第一種と第二種</dt><dd>第一種は利息なし、第二種は利息つきで、利率は貸与が終わった時に決まります（固定または見直し、上限は年3%）。第二種は割賦方法に応じた回数で元利均等で返します。</dd>
+<dt>この計算の前提</dt><dd>第二種は、貸与終了の翌月から返還が始まるまでの6か月にも利息がつくものとして月の利率で元利均等に割りました。日本学生支援機構が示す返還例（240万円・1.005%・180回で14,434円）とは数円ずれることがあります。実際の額は返還誓約書・スカラネット・パーソナルで確かめてください。</dd>
+<dt>所得連動返還方式（第一種）</dt><dd>前年の課税対象所得（課税総所得金額）から子ども1人33万円を引き、9%をかけて12で割った額（1円未満切り捨て）。2,000円未満は2,000円。返還初年度（最初の9月まで）は定額返還方式の割賦金の半額で、難しければ申請で2,000円にできます。本人が扶養されている時は扶養者の所得と合わせて数えます。毎年10月に見直されます。</dd>
+<dt>繰上げ返還</dt><dd>残りの一部または全部を前もって返すと、第二種は返した分の先の利息がかからなくなります。この計算では繰上げた額で後ろの回から減らす形で回数と利息の目安を出しています。</dd>
+<dt>減額返還</dt><dd>返すのが難しい時に、月の額を2分の1または3分の1に減らして期間を延ばす制度。総額は変わらず、減らした分だけ返還期間が延びます。使える条件・期間の上限は日本学生支援機構の「返還が難しくなったとき」の案内で確かめてください。</dd>
+</dl>
+<div class="links"><a href="../loan/">ローンの返済計算</a><a href="../kuriage/">繰上げ返済の計算</a><a href="../tedori/">手取りの計算</a></div>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。日本学生支援機構の公式の計算ではありません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function v(i){var x=parseFloat($(i).value);return isFinite(x)?x:0}
+function y(x){return Math.round(x).toLocaleString()+"円"}
+var T=[[200000,30000],[400000,40000],[500000,50000],[600000,60000],[700000,70000],[900000,80000],[1100000,90000],[1300000,100000],[1500000,110000],[1700000,120000],[1900000,130000],[2100000,140000],[2300000,150000],[2500000,160000],[3400000,170000]];
+function base(t){for(var i=0;i<T.length;i++)if(t<=T[i][0])return T[i][1];return t/20}
+function years(t){return Math.max(1,Math.floor(t/base(t)+1e-9))}
+(function(){var tb=$("tbl"),lo=0;T.forEach(function(r){var tr=document.createElement("tr");tr.innerHTML="<td>"+(lo?(lo+1).toLocaleString()+"〜":"")+r[0].toLocaleString()+"円"+(lo?"":"以下")+"</td><td>"+r[1].toLocaleString()+"円</td><td>"+years(r[0])+"年（"+years(r[0])*12+"回）</td>";tb.appendChild(tr);lo=r[0]});var tr=document.createElement("tr");tr.innerHTML="<td>3,400,001円以上</td><td>総額の20分の1</td><td>20年（240回）</td>";tb.appendChild(tr)})();
+try{var q=new URLSearchParams(location.search);["kind","mon","n","add","rate","how","inc","kid","end","kn","ka","gf","gm"].forEach(function(k){if(q.has(k))$(k).value=q.get(k)})}catch(e){}
+function pmt(P,r,n){return r>0?P*r/(1-Math.pow(1+r,-n)):P/n}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shogakukin_calc')}catch(e){}}}
+function calc(){
+var k=$("kind").value,how=$("how").value,t=v("mon")*v("n")+(k=="2"?v("add"):0),w=[],s="";
+var two=k=="2";["l_rate","rate"].forEach(function(i){$(i).style.display=two?"":"none"});["l_how","how"].forEach(function(i){$(i).style.display=two?"none":""});
+var ren=!two&&how=="ren";["l_inc","inc","l_kid","kid"].forEach(function(i){$(i).style.display=ren?"":"none"});
+if(t<=0){["pay","yrs","tot","all","int"].forEach(function(i){$(i).textContent="—"});return}
+var Y=years(t),N=Y*12,a=Math.min(Math.max(v("rate"),0),3)/100,r=two?Math.pow(1+a,1/12)-1:0;
+if(two&&v("rate")>3)w.push("第二種の利率の上限は年3%なので3%で計算しました");
+var P=two?t*Math.pow(1+r,6):t,m=pmt(P,r,N);
+$("tot").textContent=y(t);$("yrs").textContent=Y+"年（"+N+"回）";
+s="貸与総額 "+t.toLocaleString()+"円 → 割賦金の基礎額 "+Math.round(base(t)).toLocaleString()+"円 → "+(t/base(t)).toFixed(2)+" → 切り捨て "+Y+"年・"+N+"回";
+if(two)s+="<br>返還開始までの6か月の利息を足して "+Math.round(P).toLocaleString()+"円を年"+(a*100).toFixed(3)+"%（月"+(r*100).toFixed(5)+"%）で元利均等";
+$("pay").textContent=y(m);$("all").textContent=y(m*N);$("int").textContent=two?y(m*N-t):"0円";
+if(ren){var rm=Math.floor(Math.max(v("inc")-330000*v("kid"),0)*0.09/12);var rr=Math.max(rm,2000);
+$("pay").textContent=y(rr)+"（2年目以降）";
+s+="<br>所得連動：("+v("inc").toLocaleString()+"−33万×"+v("kid")+")×9%÷12＝"+rm.toLocaleString()+"円"+(rm<2000?" → 最低2,000円":"")+"<br>返還初年度は定額の半額 "+y(Math.floor(m/2))+"（定額なら月"+y(m)+"）。所得で毎年変わるので回数は決まっていません";
+$("yrs").textContent="所得で変わる";$("all").textContent=y(t);}
+if($("end").value){var p=$("end").value.split("-"),d=new Date(+p[0],+p[1]-1+7,27);s+="<br>初回の振替日："+d.getFullYear()+"年"+(d.getMonth()+1)+"月27日（貸与終了の翌月から7か月目）"+(ren?"":"、最後は "+(function(){var e=new Date(d.getFullYear(),d.getMonth()+N-1,27);return e.getFullYear()+"年"+(e.getMonth()+1)+"月"})()+"ごろ")}
+$("st").innerHTML=s;var wn=$("wn");if(w.length){wn.style.display="";wn.textContent=w.join("／")}else wn.style.display="none";
+// 繰上げ
+var kn=Math.min(Math.max(Math.floor(v("kn")),0),N),ka=Math.max(v("ka"),0),s2="";
+if(ren){$("kr").textContent=$("kc").textContent="—";s2="所得連動返還方式は月額が毎年変わるため、繰上げの回数は出していません。"}else{
+var bal=P;for(var i=0;i<kn;i++)bal=bal*(1+r)-m;bal=Math.max(bal,0);var pay=Math.min(ka,bal),rest=bal-pay,cnt=0,paid=0;
+var guard=0;while(rest>0.5&&guard<1000){var pr=rest*(1+r);var x=Math.min(m,pr);paid+=x;rest=pr-x;cnt++;guard++}
+var before=m*(N-kn),after=pay+paid;$("kr").textContent=two?y(Math.max(before-after,0)):"0円（利息なし）";$("kc").textContent=(N-kn-cnt)+"回";
+s2=kn+"回返したあとの残り "+y(bal)+"、うち "+y(pay)+" を繰上げ → 残りは "+cnt+"回で完了（月額はそのまま）";}
+var f=+$("gf").value,gm=Math.max(Math.floor(v("gm")),0),base2=ren?Math.max(Math.floor(Math.max(v("inc")-330000*v("kid"),0)*0.09/12),2000):m;
+$("gp").textContent=y(base2/f);var ext=Math.round(gm*(1-1/f));$("gx").textContent=ext+"か月";
+s2+="<br>減額返還："+gm+"か月を"+f+"分の1で返すと、返さなかった分 "+y(base2*(1-1/f)*gm)+" の回数だけ後ろへ延びます（約"+ext+"か月）"+(two?"。延びた分の利息は細かな扱いが異なることがあります":"");
+$("st2").innerHTML=s2}
+["kind","mon","n","add","rate","how","inc","kid","end","kn","ka","gf","gm"].forEach(function(i){$(i).addEventListener("input",function(){calc();ev()});$(i).addEventListener("change",calc)});calc();
+</script>
+</body>
+</html>
