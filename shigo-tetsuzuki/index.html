@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亡くなった後の手続きの期限一覧｜死亡届・相続放棄・準確定申告・相続税・相続登記を日付で自動計算</title>
+<meta name="description" content="亡くなった日と知った日を入れると、死亡届（7日）・年金の停止・世帯主変更（14日）・相続放棄（3か月）・準確定申告（4か月）・相続税（10か月）・相続登記（3年）・葬祭費（2年）・遺族年金（5年）などの期限を、近い順に「あと何日」つきで表示。入れた日付は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shigo-tetsuzuki/">
+<meta property="og:title" content="亡くなった後の手続きの期限一覧">
+<meta property="og:description" content="亡くなった日を入れると、死亡届から相続登記まで、手続きの期限を近い順に日付つきで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shigo-tetsuzuki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"亡くなった後の手続きの期限一覧","url":"https://mirai-type-lab.github.io/shigo-tetsuzuki/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:24px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ok{font-size:14px;color:#0a5c2b;background:#e6f6ec;border-radius:8px;padding:8px 10px;margin-top:8px;text-align:center;font-weight:700}
+.ng{font-size:14px;color:#8a1f00;background:#fdeae4;border-radius:8px;padding:8px 10px;margin-top:8px;text-align:center;font-weight:700}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 130px}}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 4px;border-bottom:1px solid #e3e7ef;font-size:14px}
+.it b{font-size:14px}.it .dt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it .nt{grid-column:1/3;font-size:12px;color:#666;line-height:1.6}
+.it .nt a{color:#2a5bd7}
+.tag{display:inline-block;font-size:11px;border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px}
+.past{background:#fdeae4;color:#8a1f00}.soon{background:#fff4e0;color:#8a4b00}.far{background:#e6f6ec;color:#0a5c2b}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>亡くなった後の手続きの期限一覧</h1>
+<p class="sub">死亡届から相続登記まで、日付で自動計算｜入れた日付は送信しません</p>
+<div class="card"><div class="g">
+<span>亡くなった日</span><input id="dd" type="date">
+<span>亡くなったことを知った日<small>同じ日なら空欄でよい</small></span><input id="kd" type="date">
+<span>葬儀（葬祭）を行った日<small>空欄なら亡くなった日で計算</small></span><input id="fd" type="date">
+<span>亡くなった人が年金を受けていた</span><select id="nk"><option value="1">はい</option><option value="0">いいえ・わからない</option></select>
+<span>不動産（家・土地）がある</span><select id="fu"><option value="1">ある・わからない</option><option value="0">ない</option></select>
+</div>
+<div id="judge"></div>
+</div>
+<h2>期限の近い順</h2>
+<div class="card" id="list"></div>
+<p style="font-size:12px;color:#666;margin-top:8px">「知った日」から数える物と「亡くなった日」から数える物があります。期限の日が土曜・日曜・祝日のとき、税の申告（国税通則法第10条）と家庭裁判所への相続放棄は次の平日まで延びるとして計算しています。役所の届けは、お住まいの市区町村で確かめてください。</p>
+
+<h2>しくみ</h2>
+<div class="card faq"><dl>
+<dt>死亡届（7日以内）</dt><dd>亡くなったことを知った日から7日以内（国外で亡くなったときは3か月以内）に、亡くなった人の本籍地・届出人の住所地・亡くなった場所のいずれかの市区町村へ。知った日を1日目として数えます。ふつうは同時に火葬許可の申請もします。</dd>
+<dt>年金を止める届け</dt><dd>日本年金機構は「すみやかに」提出するよう案内しています（届け出の期限は厚生年金10日以内・国民年金14日以内とされています）。日本年金機構にマイナンバーが収録されている人は、原則として「年金受給権者死亡届」を省略できます。遅れると多く受け取りすぎた年金を後で返すことがあります。まだ受け取っていない分（未支給年金）は遺族が請求できます（5年）。</dd>
+<dt>14日以内の役所の届け</dt><dd>世帯主が亡くなり、残った世帯に15歳以上の人が2人以上いるときの世帯主変更届、国民健康保険・後期高齢者医療・介護保険の資格喪失の届けなど。保険証の返却も一緒に。会社の健康保険は会社が手続きします。</dd>
+<dt>相続放棄・限定承認（3か月）</dt><dd>自分が相続人になったことを知った時から3か月以内に、亡くなった人の最後の住所地の家庭裁判所へ申述します。借金のほうが多いかもしれないときは早めに。財産の調査が間に合わないときは、期間内に「期間の伸長」を申し立てられます。</dd>
+<dt>準確定申告（4か月）</dt><dd>知った日の翌日から4か月以内に、亡くなった人のその年の所得を相続人が申告します。くわしくは<a href="../jun-kakutei/">準確定申告の期限と納税額の分け方</a>。</dd>
+<dt>相続税の申告と納付（10か月）</dt><dd>知った日の翌日から10か月以内。遺産が基礎控除（3,000万円＋600万円×法定相続人の数）以下なら申告は要りません（配偶者の税額軽減・小規模宅地の特例を使うときは0円でも申告が要ります）。<a href="../souzokuzei/">相続税の計算</a>で目安を。</dd>
+<dt>相続登記（3年）</dt><dd>2024年4月1日から義務になりました。相続で不動産を取得したことを知った日から3年以内に申請します。正当な理由なく怠ると10万円以下の過料の対象です。2024年4月1日より前の相続で登記していない物は、2027年3月31日まで（知った日がそれより後なら、その日から3年）。</dd>
+<dt>葬祭費・埋葬料（2年）</dt><dd>国民健康保険・後期高齢者医療の葬祭費は葬儀を行った日の翌日から2年、会社の健康保険の埋葬料は亡くなった日の翌日から2年で時効です。金額は保険者ごとに違います。</dd>
+<dt>遺族年金（5年）</dt><dd>遺族年金は、受け取れる権利ができてから5年で時効になります（年金ごとに条件あり）。国民年金だけの人の遺族は、死亡一時金（2年）や寡婦年金が受け取れることがあります。</dd>
+<dt>このページで出さないもの</dt><dd>銀行口座・公共料金・携帯電話・クレジットカードなどの解約、遺言書の検認（期限なし・すみやかに）、生命保険金の請求（契約ごと）。役所・保険者によって違う所があるので、必ず案内を確かめてください。</dd>
+</dl>
+<p style="font-size:12px;color:#666;margin-top:8px">照合：法務省 <a href="https://www.moj.go.jp/MINJI/minji05_00599.html" rel="noopener">相続登記の申請義務化について</a>・裁判所 <a href="https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html" rel="noopener">相続の放棄の申述</a>・日本年金機構 <a href="https://www.nenkin.go.jp/service/jukyu/tetsuduki/kyotsu/jukyu/20140731-01.html" rel="noopener">年金を受けている方が亡くなったとき</a>・国税庁 <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm" rel="noopener">No.2022 準確定申告</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm" rel="noopener">No.4205 相続税の申告と納税</a>（2026年12月19日確認）。祝日は内閣府の決まり（春分・秋分は計算式）で自動計算。</p>
+</div>
+<div class="links"><a href="../jun-kakutei/">準確定申告</a><a href="../souzokuzei/">相続税の計算</a><a href="../souzoku/">法定相続分・遺留分</a><a href="../izoku/">遺族年金</a><a href="../shiboichiji/">死亡一時金・寡婦年金</a><a href="../tetsuzuki/">くらしの手続きカレンダー</a></div>
+<footer>運営：未来タイプ診断ラボ／入れた日付はこのページの中だけで計算し、送信・保存しません。目安であり、実際の期限は役所・家庭裁判所・税務署・法務局の案内に従ってください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function pd(s){if(!s)return null;var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+var W='日月火水木金土';
+function jp(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+W[d.getDay()]+'）'}
+function nthMon(y,m,n){var d=new Date(y,m,1),off=(8-d.getDay())%7;return 1+off+7*(n-1)}
+function shunbun(y){return Math.floor(20.8431+0.242194*(y-1980)-Math.floor((y-1980)/4))}
+function shubun(y){return Math.floor(23.2488+0.242194*(y-1980)-Math.floor((y-1980)/4))}
+var HC={};
+function hol(y){if(HC[y])return HC[y];var h={};function a(m,d){h[m+'-'+d]=1}
+a(1,1);a(1,nthMon(y,0,2));a(2,11);a(2,23);a(3,shunbun(y));a(4,29);a(5,3);a(5,4);a(5,5);a(7,nthMon(y,6,3));a(8,11);a(9,nthMon(y,8,3));a(9,shubun(y));a(10,nthMon(y,9,2));a(11,3);a(11,23);
+// 振替休日・国民の休日
+for(var t=new Date(y,0,1);t.getFullYear()==y;t.setDate(t.getDate()+1)){var k=(t.getMonth()+1)+'-'+t.getDate();
+if(h[k]&&t.getDay()==0){var u=new Date(t);do{u.setDate(u.getDate()+1)}while(h[(u.getMonth()+1)+'-'+u.getDate()]);h[(u.getMonth()+1)+'-'+u.getDate()]=2}}
+for(var t2=new Date(y,0,2);t2.getFullYear()==y;t2.setDate(t2.getDate()+1)){var p=new Date(t2);p.setDate(p.getDate()-1);var n=new Date(t2);n.setDate(n.getDate()+1);var k2=(t2.getMonth()+1)+'-'+t2.getDate();
+if(!h[k2]&&t2.getDay()!=0&&h[(p.getMonth()+1)+'-'+p.getDate()]&&h[(n.getMonth()+1)+'-'+n.getDate()])h[k2]=3}
+return HC[y]=h}
+function off(d){var m=d.getMonth()+1,dt=d.getDate();return d.getDay()==0||d.getDay()==6||(m==12&&dt>=29)||!!hol(d.getFullYear())[m+'-'+dt]}
+function addD(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function addM(d,n){var y=d.getFullYear(),m=d.getMonth()+n,day=d.getDate();var last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(day,last))}
+function shift(d){var x=new Date(d);while(off(x))x.setDate(x.getDate()+1);return x}
+var Q=new URLSearchParams(location.search);
+var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+$('dd').value=Q.get('d')||ymd(today);if(Q.has('k'))$('kd').value=Q.get('k');
+function calc(){
+var d=pd($('dd').value);if(!d){$('list').innerHTML='';return}
+var k=pd($('kd').value)||d;if(k<d)k=d;
+var f=pd($('fd').value)||d;if(f<d)f=d;
+var nk=$('nk').value=='1',fu=$('fu').value=='1';
+var A=[];
+function it(name,date,note,sh){var L=sh?shift(date):date;A.push({n:name,d:L,t:note+(sh&&L-date?'（'+jp(date)+'が休みのため次の平日）':'')})}
+it('死亡届・火葬許可の申請',addD(k,6),'知った日から7日以内（国外で亡くなったときは3か月）。市区町村へ。',false);
+if(nk){it('年金を止める届け（厚生年金）',addD(d,10),'すみやかに。日本年金機構にマイナンバーが収録されていれば原則不要。<a href="https://www.nenkin.go.jp/service/jukyu/tetsuduki/kyotsu/jukyu/20140731-01.html" rel="noopener">日本年金機構</a>',false);
+it('年金を止める届け（国民年金）',addD(d,14),'すみやかに。マイナンバー収録で原則不要。',false);}
+it('世帯主変更・国保／後期高齢／介護保険の資格喪失',addD(d,14),'14日以内。保険証の返却も。お住まいの市区町村で確認。',false);
+it('相続放棄・限定承認の申述',addM(k,3),'相続人になったことを知った時から3か月。家庭裁判所へ。間に合わないときは期間内に伸長の申立て。<a href="https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html" rel="noopener">裁判所</a>',true);
+it('準確定申告と納税',addM(k,4),'知った日の翌日から4か月。<a href="../jun-kakutei/">期限と分け方</a>',true);
+it('相続税の申告と納付',addM(k,10),'知った日の翌日から10か月。基礎控除以下なら申告不要の場合あり。<a href="../souzokuzei/">相続税の計算</a>',true);
+if(fu){var R=addM(k,36),old=new Date(2027,2,31);if(d<new Date(2024,3,1)&&R<old)R=old;
+it('相続登記の申請',R,'不動産の取得を知った日から3年（2024年4月から義務・過料10万円以下）。法務局へ。<a href="https://www.moj.go.jp/MINJI/minji05_00599.html" rel="noopener">法務省</a>',false);}
+it('葬祭費（国保・後期高齢）の請求',addM(addD(f,1),24),'葬儀を行った日の翌日から2年。会社の健康保険の埋葬料は亡くなった日の翌日から2年。',false);
+it('高額療養費の払い戻し（亡くなった月の診療分）',addM(new Date(d.getFullYear(),d.getMonth()+1,1),24),'診療を受けた月の翌月1日から2年。それより前の月の分は、その月ごとに2年。',false);
+it('死亡一時金の請求（国民年金）',addM(addD(d,1),24),'国民年金の保険料を36か月以上納めた人の遺族で、遺族基礎年金を受けられないとき。<a href="../shiboichiji/">死亡一時金の計算</a>',false);
+it('遺族年金・未支給年金の請求',addM(addD(d,1),60),'5年で時効。<a href="../izoku/">遺族年金の計算</a>',false);
+A.sort(function(a,b){return a.d-b.d});
+var h='',np=0;
+A.forEach(function(x){var df=Math.round((x.d-today)/864e5),tg;
+if(df<0){tg='<span class="tag past">'+(-df)+'日過ぎ</span>';np++}else if(df<=30)tg='<span class="tag soon">あと'+df+'日</span>';else tg='<span class="tag far">あと'+df+'日</span>';
+h+='<div class="it"><b>'+x.n+'</b><span class="dt">'+jp(x.d)+tg+'</span><span class="nt">'+x.t+'</span></div>'});
+$('list').innerHTML=h;
+$('judge').innerHTML=np?'<div class="warn">期限を過ぎた物が'+np+'つあります。過ぎていても受け付けてもらえる物が多いので、早めに窓口へ相談してください。</div>':'';
+}
+['dd','kd','fd','nk','fu'].forEach(function(i){$(i).oninput=calc;$(i).onchange=calc});
+calc();
+</script>
+</body>
+</html>
