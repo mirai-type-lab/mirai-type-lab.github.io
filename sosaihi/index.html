@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>葬祭費・埋葬料の判定｜いくら？誰が？請求の期限はいつ？</title>
+<meta name="description" content="亡くなった方が入っていた健康保険（国民健康保険・後期高齢者医療・協会けんぽ・健康保険組合）から、受け取れる給付の名前（葬祭費・埋葬料・埋葬費・家族埋葬料）、金額の目安、2年の請求期限を日付で表示。入れた内容は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/sosaihi/">
+<meta property="og:title" content="葬祭費・埋葬料の判定｜いくら・誰が・いつまで">
+<meta property="og:description" content="健康保険の種類と葬儀の日から、受け取れる給付・金額の目安・請求の期限がわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/sosaihi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"葬祭費・埋葬料の判定","url":"https://mirai-type-lab.github.io/sosaihi/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"協会けんぽの埋葬料はいくら？","acceptedAnswer":{"@type":"Answer","text":"被保険者が亡くなり、生計を維持されていた方が申請すると埋葬料50,000円です。申請できる方がいないときは、埋葬を行った方に50,000円の範囲内で実際にかかった費用（埋葬費）が出ます（協会けんぽ）。"}},{"@type":"Question","name":"国民健康保険の葬祭費はいくら？","acceptedAnswer":{"@type":"Answer","text":"市区町村ごとに違います。たとえば世田谷区・板橋区は7万円、横浜市・大阪市は5万円です（各市区の公式ページ）。"}},{"@type":"Question","name":"葬祭費・埋葬料の請求はいつまで？","acceptedAnswer":{"@type":"Answer","text":"2年で時効になります。国民健康保険・後期高齢者医療の葬祭費は葬祭を行った日の翌日から、協会けんぽの埋葬料は亡くなった日の翌日から、埋葬費は埋葬した日の翌日から数えます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+label.f{display:block;font-size:13px;margin-top:10px}
+select,input[type=number],input[type=date]{font-size:16px;padding:5px 6px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+label.ck{display:flex;gap:6px;align-items:flex-start;font-size:14px;margin:8px 0 4px}
+label.ck input{margin-top:6px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.note{font-size:12px;color:#666;margin-top:8px}
+.note a{color:#555}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ok{font-size:14px;background:#eef7ee;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left}th{background:#f3f6fb;font-weight:600}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>葬祭費・埋葬料の判定</h1>
+<p class="sub">いくら・誰が・いつまで｜入れた内容は送信しません</p>
+<div class="card">
+<label class="f">亡くなった方が入っていた健康保険
+<select id="k">
+<option value="kokuho">国民健康保険（市区町村の国保）</option>
+<option value="kouki">後期高齢者医療（だいたい75歳以上）</option>
+<option value="kyokai">協会けんぽ（会社の健康保険の本人）</option>
+<option value="kumiai">健康保険組合（会社の健康保険の本人）</option>
+<option value="fuyo">会社の健康保険の家族（被扶養者）</option>
+<option value="kyosai">共済組合（公務員・私学の先生など）</option>
+</select></label>
+<div id="bx-tai">
+<label class="ck"><input type="checkbox" id="tai"> 亡くなる前の3か月以内まで、会社の健康保険（協会けんぽ・健康保険組合・共済）に<b>本人として</b>入っていた（退職などで国保に移ってすぐ亡くなった）</label>
+</div>
+<div id="bx-who" class="hide">
+<label class="f">請求する人
+<select id="who">
+<option value="iji">亡くなった方に生計を維持されていた人（家族でなくてもよい）</option>
+<option value="mai">生計を維持されていた人はいない・埋葬をした人が請求する</option>
+</select></label>
+</div>
+<div id="bx-city">
+<label class="f">市区町村（葬祭費の額）
+<select id="c"></select></label>
+<label class="f hide" id="bx-own">自分の市区町村の葬祭費（円）<input id="own" type="number" min="0" step="1000" value="50000"></label>
+</div>
+<div id="bx-cost" class="hide">
+<label class="f">実際にかかった埋葬の費用（霊柩車・火葬料・霊前の供物など、円）<input id="cost" type="number" min="0" step="1000" value="300000"></label>
+</div>
+<label class="f">亡くなった日<input id="d" type="date"></label>
+<label class="f" id="lb-s">葬儀（告別式など）を行った日<input id="s" type="date"></label>
+<div class="res">
+<div>受け取れる給付<b id="r1" style="font-size:15px">—</b></div>
+<div>金額の目安<b id="r2">—</b></div>
+<div>請求の期限（時効）<b id="r3" style="font-size:15px">—</b></div>
+<div>期限まであと<b id="r4">—</b></div>
+</div>
+<div id="out"></div>
+<div id="w"></div>
+</div>
+
+<h2>健康保険ごとの給付</h2>
+<div class="tw"><table>
+<tr><th>入っていた保険</th><th>給付の名前</th><th>金額</th><th>受け取る人</th><th>期限の数え始め</th></tr>
+<tr><td>国民健康保険</td><td>葬祭費</td><td>市区町村ごと（例：5万円・7万円）</td><td>葬祭を行った人</td><td>葬祭の日の翌日</td></tr>
+<tr><td>後期高齢者医療</td><td>葬祭費</td><td>都道府県の広域連合・市区町村ごと</td><td>葬祭を行った人</td><td>葬祭の日の翌日</td></tr>
+<tr><td>協会けんぽ（本人）</td><td>埋葬料</td><td>50,000円</td><td>生計を維持されていた人</td><td>亡くなった日の翌日</td></tr>
+<tr><td>協会けんぽ（本人）</td><td>埋葬費</td><td>50,000円の範囲内の実費</td><td>埋葬を行った人（上の人がいない時）</td><td>埋葬した日の翌日</td></tr>
+<tr><td>協会けんぽ（家族）</td><td>家族埋葬料</td><td>50,000円</td><td>被保険者（本人）</td><td>亡くなった日の翌日</td></tr>
+</table></div>
+<p class="note">健康保険組合・共済組合も法律のしくみは同じで、組合によっては上乗せ（付加給付）があります。額と書類は加入していた組合に確かめてください。</p>
+
+<h2>しくみ</h2>
+<dl class="faq">
+<dt>葬祭費と埋葬料はどう違う？</dt><dd>国民健康保険・後期高齢者医療に入っていた方が亡くなると、葬祭（告別式など）を行った人に「葬祭費」が出ます。会社の健康保険（協会けんぽなど）の本人が亡くなると、生計を維持されていた人に「埋葬料」が出ます。どちらも1人の死亡につき1回です。</dd>
+<dt>会社を辞めてすぐ亡くなったときは？</dt><dd>会社の健康保険の本人だった方が、資格をなくしてから3か月以内に亡くなったときは、元の健康保険から埋葬料（埋葬費）が出ます（協会けんぽ）。この場合、国民健康保険からは葬祭費は出ません。両方はもらえないので、元の健康保険に請求します。家族（被扶養者）だった方には、資格をなくした後の家族埋葬料は出ません。</dd>
+<dt>生計を維持されていた人とは？</dt><dd>亡くなった方の収入で暮らしの全部または一部をまかなっていた人です。親族や遺族である必要はなく、同じ世帯かどうかも問われません（協会けんぽ）。</dd>
+<dt>請求の期限は？</dt><dd>2年で時効になります。数え始めは、葬祭費が葬祭を行った日の翌日、埋葬料と家族埋葬料が亡くなった日の翌日、埋葬費が埋葬した日の翌日です。</dd>
+<dt>どこで手続きする？</dt><dd>国民健康保険は亡くなった方が住んでいた市区町村の国保の窓口、後期高齢者医療は市区町村の後期高齢者医療の窓口、協会けんぽは加入していた支部（郵送）です。葬儀の領収書（宛名が請求する人のもの）や会葬礼状などが要ることが多いので捨てないでください。ほかの手続きの期限は「亡くなった後の手続きの期限一覧」で日付を出せます。</dd>
+</dl>
+<p class="note">出典：<a href="https://www.kyoukaikenpo.or.jp/benefit/burial_charges/index.html">協会けんぽ「埋葬料・埋葬費」</a>／<a href="https://www.kyoukaikenpo.or.jp/application_form/benefit/012/index.html">協会けんぽ「健康保険埋葬料（費）支給申請書」</a>／<a href="https://www.city.setagaya.lg.jp/02060/329.html">世田谷区「葬祭費の支給」</a>／<a href="https://www.city.itabashi.tokyo.jp/kenko/kokuho/kokuho/kyufu/1003148.html">板橋区「亡くなられたとき（葬祭費）」</a>／<a href="https://www.city.itabashi.tokyo.jp/kenko/kourei/kouki/shikyu/1003539.html">板橋区「葬祭費の支給（後期高齢者医療制度）」</a>／<a href="https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/kokuho/iryo/konnatoki/funeral.html">横浜市「葬祭費の支給」</a>／<a href="https://www.city.osaka.lg.jp/fukushi/page/0000369684.html">大阪市「葬祭費の支給」</a>（2026年12月20日に照合）</p>
+
+<p class="links"><a href="../shigo-tetsuzuki/?utm_source=sosaihi&amp;utm_medium=site&amp;utm_campaign=shigo-tetsuzuki">亡くなった後の手続きの期限</a><a href="../mishikyu/?utm_source=sosaihi&amp;utm_medium=site&amp;utm_campaign=mishikyu">未支給年金</a><a href="../izoku/?utm_source=sosaihi&amp;utm_medium=site&amp;utm_campaign=izoku">遺族年金</a><a href="../shiboichiji/?utm_source=sosaihi&amp;utm_medium=site&amp;utm_campaign=shiboichiji">死亡一時金・寡婦年金</a><a href="../?utm_source=sosaihi&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた内容はこのページの中だけで計算し、送信・保存しません。目安であり、実際の額・受け取れる人は加入していた健康保険・市区町村の案内に従ってください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+// 公式ページで照合した額（2026-12-20）。表に無い所は「自分で入れる」
+var C={kokuho:[['setagaya','東京都世田谷区',70000],['itabashi','東京都板橋区',70000],['yokohama','神奈川県横浜市',50000],['osaka','大阪府大阪市',50000]],kouki:[['itabashi-k','東京都板橋区',70000]]};
+var NM={kokuho:'国民健康保険',kouki:'後期高齢者医療'};
+function fmt(t){return t.getFullYear()+'年'+(t.getMonth()+1)+'月'+t.getDate()+'日'}
+function iso(t){return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+function lim(t){var x=new Date(t.getFullYear()+2,t.getMonth(),t.getDate());if(x.getMonth()!==t.getMonth())x.setDate(0);return x} // 翌日から2年＝2年後の同じ日
+var q=new URLSearchParams(location.search),now=new Date();now.setHours(0,0,0,0);
+function fillC(){var k=$('k').value,L=C[k]||[],old=$('c').value;
+$('c').innerHTML=L.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'（'+c[2].toLocaleString()+'円）</option>'}).join('')+'<option value="own">表に無い市区町村（自分で入れる）</option>';
+if(old&&[].some.call($('c').options,function(o){return o.value===old}))$('c').value=old}
+if(q.get('k'))$('k').value=q.get('k');
+$('d').value=q.get('d')||iso(now);$('s').value=q.get('s')||$('d').value;
+fillC();if(q.get('c'))$('c').value=q.get('c');if(q.get('own'))$('own').value=q.get('own');
+function calc(){
+var k=$('k').value,tai=$('tai').checked,who=$('who').value,w=[],out='';
+var kenpo=(k==='kyokai'||k==='kumiai'||k==='kyosai'),koku=(k==='kokuho'||k==='kouki');
+// 国保・後期でも、3か月以内に会社の健康保険の本人だったら元の健康保険から
+var moto=koku&&tai;
+$('bx-tai').className=koku?'':'hide';
+$('bx-who').className=(kenpo||moto)?'':'hide';
+$('bx-city').className=(koku&&!moto)?'':'hide';
+$('bx-own').className=(koku&&!moto&&$('c').value==='own')?'f':'f hide';
+var maisou=(kenpo||moto)&&who==='mai';
+$('bx-cost').className=maisou?'':'hide';
+$('lb-s').firstChild.textContent=maisou?'埋葬（火葬・納骨など）をした日':'葬儀（告別式など）を行った日';
+var d=new Date($('d').value),s=new Date($('s').value),name,amt,start,where;
+if(koku&&!moto){
+ name='葬祭費';var cv=$('c').value,a=null;(C[k]||[]).forEach(function(c){if(c[0]===cv)a=c[2]});if(cv==='own')a=Math.max(0,+$('own').value||0);
+ amt=a?a.toLocaleString()+'円':'—';start=s;where='亡くなった方が住んでいた市区町村の'+NM[k]+'の窓口';
+ out='<div class="ok">'+NM[k]+'から<b>葬祭費</b>が、<b>葬祭（告別式など）を行った人</b>に出ます。'+(cv==='own'?'額は市区町村の公式ページで確かめて入れてください。':'')+'</div>';
+}else if(k==='fuyo'){
+ name='家族埋葬料';amt='50,000円';start=d;where='加入している健康保険（協会けんぽの支部・健康保険組合など）';
+ out='<div class="ok">会社の健康保険から<b>家族埋葬料</b>が、<b>被保険者（本人）</b>に出ます。健康保険組合は上乗せがある場合があります。</div>';
+ w.push('被保険者が会社を辞めて資格をなくした後に家族が亡くなった場合、家族埋葬料は出ません。国民健康保険に入っていれば、そちらの葬祭費を確かめてください。');
+}else{
+ var org=moto?'元の会社の健康保険':(k==='kyosai'?'共済組合':k==='kumiai'?'健康保険組合':'協会けんぽ');
+ where=moto?'元の会社の健康保険（協会けんぽの支部・健康保険組合・共済組合）':org;
+ if(!maisou){name='埋葬料';amt='50,000円';start=d;out='<div class="ok">'+org+'から<b>埋葬料</b>が、<b>生計を維持されていた人</b>に出ます。'+(k!=='kyokai'?'組合によっては上乗せがあります。':'')+'</div>'}
+ else{name='埋葬費';var co=Math.max(0,+$('cost').value||0);amt=Math.min(co,50000).toLocaleString()+'円';start=s;out='<div class="ok">'+org+'から<b>埋葬費</b>が、<b>埋葬を行った人</b>に、50,000円の範囲内で実際にかかった費用だけ出ます（埋葬料を受け取れる人がいない時だけ）。</div>'}
+ if(moto){out+='<div class="warn">会社の健康保険の資格をなくしてから3か月以内に亡くなったので、元の健康保険から出ます。国民健康保険・後期高齢者医療の葬祭費は出ません（両方はもらえません）。</div>'}
+}
+out+='<p class="note">請求先：'+where+'</p>';
+$('r1').textContent=name;$('r2').textContent=amt;
+if(isNaN(start)){$('r3').textContent='—';$('r4').textContent='—'}
+else{var L=lim(start),dd=Math.round((L-now)/864e5);$('r3').textContent=fmt(L)+'ごろ';$('r4').textContent=dd>=0?(dd>=365?'約'+(dd/365).toFixed(1)+'年':dd+'日'):'過ぎています';if(dd<0)w.push('2年の時効を過ぎている可能性があります。請求先に確かめてください。')}
+if(!isNaN(d)&&!isNaN(s)&&s<d)w.push((maisou?'埋葬':'葬儀')+'の日が亡くなった日より前になっています。日付を確かめてください。');
+$('out').innerHTML=out;$('w').innerHTML=w.map(function(x){return '<div class="warn">'+x+'</div>'}).join('');
+if(typeof gtag==='function')gtag('event','sosaihi_calc',{kind:k});
+}
+$('k').onchange=function(){fillC();calc()};
+['tai','who','c','own','cost','d','s'].forEach(function(i){$(i).onchange=calc;$(i).oninput=calc});
+calc();
+</script>
+</body>
+</html>
