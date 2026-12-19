@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>未支給年金の計算｜いくら受け取れる？誰が受け取れる？請求の期限はいつ？</title>
+<meta name="description" content="年金を受けていた人が亡くなったとき、亡くなった月の分までで受け取っていない年金（未支給年金）の目安、受け取れる人の順位、5年の請求期限を日付で計算。入れた数字は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/mishikyu/">
+<meta property="og:title" content="未支給年金の計算｜いくら・誰が・いつまで">
+<meta property="og:description" content="亡くなった日と年金の年額から、受け取っていない年金の目安・受け取れる人・請求の期限がわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/mishikyu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"未支給年金の計算","url":"https://mirai-type-lab.github.io/mishikyu/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"未支給年金は誰が受け取れる？","acceptedAnswer":{"@type":"Answer","text":"亡くなった当時、その方と生計を同じくしていた（1）配偶者（2）子（3）父母（4）孫（5）祖父母（6）兄弟姉妹（7）それ以外の3親等内の親族で、受け取れる順位もこの順です（日本年金機構）。"}},{"@type":"Question","name":"未支給年金の請求はいつまで？","acceptedAnswer":{"@type":"Answer","text":"時効は5年で、受給権者の年金の支払日の翌月の初日から数えます（日本年金機構「年金の時効」）。"}},{"@type":"Question","name":"未支給年金に相続税はかかる？","acceptedAnswer":{"@type":"Answer","text":"相続税の対象にはならず、受け取った遺族の一時所得になります（国税庁）。その年の一時所得の合計が50万円以下なら確定申告は不要です（日本年金機構）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+label.f{display:block;font-size:13px;margin-top:10px}
+select,input[type=number],input[type=date]{font-size:16px;padding:5px 6px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+label.ck{display:flex;gap:6px;align-items:center;font-size:14px;margin:4px 0}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.note{font-size:12px;color:#666;margin-top:8px}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ok{font-size:14px;background:#eef7ee;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>未支給年金の計算</h1>
+<p class="sub">いくら・誰が・いつまで｜入れた数字は送信しません</p>
+<div class="card">
+<label class="f">亡くなった方が受けていた年金の年額（国民年金・厚生年金などの合計、円）<input id="y" type="number" min="0" step="1000" value="1800000"></label>
+<label class="f">亡くなった日<input id="d" type="date"></label>
+<label class="f">亡くなる前に最後に年金が振り込まれた月（偶数月の15日）<select id="p"></select></label>
+<p class="note">年金は偶数月の15日（土日・祝日なら前の平日）に、その前の2か月分が後払いで振り込まれます。たとえば12月15日の振込は10月・11月分です。</p>
+<div class="res">
+<div>受け取っていない年金の目安<b id="r1">—</b></div>
+<div>対象の月<b id="r2" style="font-size:15px">—</b></div>
+<div>請求の期限（時効）<b id="r3" style="font-size:15px">—</b></div>
+<div>期限まであと<b id="r4">—</b></div>
+</div>
+<div id="w"></div>
+<p class="note">年額÷12×月数の目安です。実際の額は1円未満の端数の扱いや、介護保険料などの天引きで変わります。亡くなった月より後の月の分が振り込まれていたら、その分は返すことになります。</p>
+</div>
+
+<h2>誰が受け取れる？</h2>
+<div class="card">
+<p style="font-size:13px">亡くなった当時、生計を同じくしていた（同居や仕送りなどで暮らしを支え合っていた）人にチェックしてください。</p>
+<div id="rel"></div>
+<div id="who"></div>
+</div>
+
+<h2>しくみ</h2>
+<dl class="faq">
+<dt>未支給年金とは？</dt><dd>年金は後払いなので、亡くなった方の、亡くなった月の分までで受け取っていない年金が残ります。これを、生計を同じくしていた遺族が自分の名前で請求して受け取れます。亡くなった日より後に振り込まれた年金のうち、亡くなった月の分までも未支給年金になります。</dd>
+<dt>受け取れる順位は？</dt><dd>（1）配偶者（2）子（3）父母（4）孫（5）祖父母（6）兄弟姉妹（7）それ以外の3親等内の親族の順です。先の順位の人がいると、後の順位の人は受け取れません。同じ順位の人が2人以上いるときは、1人が代表して請求します。配偶者には内縁の配偶者も含まれます（国税庁）。</dd>
+<dt>請求の期限は？</dt><dd>時効は5年で、受給権者の年金の支払日の翌月の初日から数えます。このページでは、受け取っていない月のうち一番早い支払日から期限を出しています。</dd>
+<dt>税金は？</dt><dd>未支給年金は遺族が自分の権利として受け取るもので、相続税の対象になりません。受け取った人の一時所得になります。その年の一時所得の合計が50万円以下なら確定申告は不要です。相続放棄をしても受け取れるかは、年金事務所で確かめてください。</dd>
+<dt>どこで手続きする？</dt><dd>「年金受給権者死亡届（報告書）兼 未支給年金・未支払給付金請求書」を年金事務所か街角の年金相談センターに出します。死亡届・年金停止などほかの手続きの期限は「亡くなった後の手続きの期限一覧」で日付を出せます。</dd>
+</dl>
+<p class="note">出典：<a href="https://www.nenkin.go.jp/service/jukyu/tetsuduki/kyotsu/jukyu/20140731-01.html">日本年金機構「年金を受けている方が亡くなったとき」</a>／<a href="https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/shikyu/20140421-01.html">日本年金機構「年金の時効」</a>／<a href="https://www.nenkin.go.jp/section/faq/jukyu/uketori/uketori/shiharaiduki/20140421-01.html">日本年金機構「年金はいつ支払われますか。」</a>／<a href="https://www.nta.go.jp/law/shitsugi/sozoku/02/09.htm">国税庁「未支給の国民年金に係る相続税の課税関係」</a>（2026年12月20日に照合）</p>
+
+<p class="links"><a href="../shigo-tetsuzuki/?utm_source=mishikyu&amp;utm_medium=site&amp;utm_campaign=shigo-tetsuzuki">亡くなった後の手続きの期限</a><a href="../izoku/?utm_source=mishikyu&amp;utm_medium=site&amp;utm_campaign=izoku">遺族年金</a><a href="../jun-kakutei/?utm_source=mishikyu&amp;utm_medium=site&amp;utm_campaign=jun-kakutei">準確定申告</a><a href="../nenkin/?utm_source=mishikyu&amp;utm_medium=site&amp;utm_campaign=nenkin">年金の計算</a><a href="../?utm_source=mishikyu&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。目安であり、実際の額・受け取れる人は日本年金機構・年金事務所の案内に従ってください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function ym(y,m){return y*12+m} // m:0-11
+function lab(n){return Math.floor(n/12)+'年'+(n%12+1)+'月'}
+function fmt(t){return t.getFullYear()+'年'+(t.getMonth()+1)+'月'+t.getDate()+'日'}
+var R=[['配偶者（内縁を含む）'],['子'],['父母'],['孫'],['祖父母'],['兄弟姉妹'],['それ以外の3親等内の親族（おじ・おば・おい・めい・配偶者の親など）']];
+$('rel').innerHTML=R.map(function(r,i){return '<label class="ck"><input type="checkbox" id="c'+i+'"> （'+(i+1)+'）'+r[0]+'</label>'}).join('');
+var q=new URLSearchParams(location.search),now=new Date();
+function iso(t){return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+$('d').value=q.get('d')||iso(now);if(q.get('y'))$('y').value=q.get('y');
+// 支払月の選択肢：亡くなった日から前の偶数月（15日が亡くなった日以前）を既定に、前後を並べる
+function fillP(){
+var d=new Date($('d').value);if(isNaN(d))return;
+var cur=ym(d.getFullYear(),d.getMonth());
+// 既定：亡くなった日までに15日を迎えた直近の偶数月（月の番号が偶数＝index奇数）
+var def=cur;if(d.getDate()<15)def--;while((def%12)%2!==1)def--;
+var old=$('p').dataset.k===$('d').value?$('p').value:null;
+var h='';for(var n=def;n>=def-24;n-=2){if((n%12)%2!==1)continue;h+='<option value="'+n+'">'+lab(n)+'15日（'+lab(n-2).replace(/^\d+年/,'')+'・'+lab(n-1).replace(/^\d+年/,'')+'分）</option>'}
+$('p').innerHTML=h;$('p').value=old||(q.get('p')&&!$('p').dataset.k?q.get('p'):String(def));if(!$('p').value)$('p').value=String(def);$('p').dataset.k=$('d').value;
+}
+function calc(){
+var d=new Date($('d').value),w=[];
+if(isNaN(d)){['r1','r2','r3','r4'].forEach(function(i){$(i).textContent='—'});return}
+var y=Math.max(0,+$('y').value||0),dm=ym(d.getFullYear(),d.getMonth()),p=+$('p').value;
+// 最後の支払(p月)で p-2, p-1 月分まで受け取り済み → 未支給は p月分〜亡くなった月分
+var n=dm-p+1;
+if(p>dm+1||n<0){w.push('選んだ振込の月が亡くなった日より後です。亡くなった後に振り込まれた分のうち、亡くなった月の分までは未支給年金として遺族が受け取れ、それより後の月の分は返すことになります。');n=Math.max(0,n)}
+if(n===0){$('r1').textContent='0円';$('r2').textContent='なし';}
+else{$('r1').textContent='約'+Math.round(y/12*n).toLocaleString()+'円';$('r2').textContent=(n>1?lab(p)+'〜':'')+lab(dm)+'分（'+n+'か月）'}
+// 一番早い未支給月の支払日：p月分は p+2 月15日（p は偶数月）
+var pay=p+2,lim=new Date(Math.floor((pay+1)/12)+5,(pay+1)%12,1);lim.setDate(lim.getDate()-1);
+if(n>0){$('r3').textContent=fmt(lim)+'ごろ';var dd=Math.ceil((lim-now)/864e5);$('r4').textContent=dd>=0?(dd>=365?'約'+(dd/365).toFixed(1)+'年':dd+'日'):'過ぎています';if(dd<0)w.push('一番早い月の分は時効の5年を過ぎている可能性があります。年金事務所に確かめてください。');}
+else{$('r3').textContent='—';$('r4').textContent='—'}
+if(y>0&&Math.round(y/12*n)>500000)w.push('受け取る額によっては、その年の一時所得が50万円を超えて確定申告が必要になる場合があります。');
+$('w').innerHTML=w.map(function(x){return '<div class="warn">'+x+'</div>'}).join('');
+var f=-1;for(var i=0;i<R.length;i++)if($('c'+i).checked){f=i;break}
+$('who').innerHTML=f<0?'<p class="note">チェックした人の中で一番上の順位の人が受け取ります。生計を同じくしていた人がだれもいなければ、未支給年金は受け取れません。</p>':'<div class="ok">受け取るのは<b>（'+(f+1)+'）'+R[f][0]+'</b>です。同じ順位の人が2人以上いるときは、1人が代表して請求します。'+(f>0?'それより上の順位の人がいないことが前提です。':'')+'</div>';
+if(typeof gtag==='function'&&n>0)gtag('event','mishikyu_calc');
+}
+fillP();
+$('d').onchange=function(){fillP();calc()};['y','p'].forEach(function(i){$(i).oninput=calc;$(i).onchange=calc});
+R.forEach(function(r,i){$('c'+i).onchange=calc});
+calc();
+</script>
+</body>
+</html>

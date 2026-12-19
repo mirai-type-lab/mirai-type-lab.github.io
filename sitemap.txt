@@ -465,3 +465,4 @@ https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/jun-kakutei/
 https://mirai-type-lab.github.io/shigo-tetsuzuki/
 https://mirai-type-lab.github.io/tsuinou/
+https://mirai-type-lab.github.io/mishikyu/
