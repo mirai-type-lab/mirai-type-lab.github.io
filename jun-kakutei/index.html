@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>準確定申告の期限と納税額の分け方｜亡くなった日から期限を自動計算</title>
+<meta name="description" content="亡くなった人の所得税の申告（準確定申告）の期限を、亡くなったことを知った日から自動で計算（翌日から4か月以内・土日祝なら翌日）。前年分も必要かの判定、所得税の目安から納める額・戻る額を相続人の相続分で分けた額まで。入れた数字は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jun-kakutei/">
+<meta property="og:title" content="準確定申告の期限と納税額の分け方">
+<meta property="og:description" content="亡くなった日を入れると準確定申告の期限がわかる。前年分の要否・相続人ごとの納付額・還付額も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jun-kakutei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"準確定申告の期限と納税額の分け方","url":"https://mirai-type-lab.github.io/jun-kakutei/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"準確定申告の期限はいつ？","acceptedAnswer":{"@type":"Answer","text":"相続の開始があったこと（亡くなったこと）を知った日の翌日から4か月以内です。期限の日が土曜・日曜・祝日などに当たるときは、その次の平日が期限になります。"}},{"@type":"Question","name":"1月〜3月15日に亡くなった場合、前年分はどうなる？","acceptedAnswer":{"@type":"Answer","text":"確定申告が必要な人が前年分を出さないまま亡くなった場合、前年分と本年分の両方を準確定申告します。期限はどちらも、亡くなったことを知った日の翌日から4か月以内です。"}},{"@type":"Question","name":"医療費控除はいつまでの分が入る？","acceptedAnswer":{"@type":"Answer","text":"亡くなった日までに本人が支払った医療費です。亡くなった後に相続人が支払った分は入りません。社会保険料・生命保険料なども亡くなった日までに支払った分です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:24px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ok{font-size:14px;color:#0a5c2b;background:#e6f6ec;border-radius:8px;padding:8px 10px;margin-top:8px;text-align:center;font-weight:700}
+.ng{font-size:14px;color:#8a1f00;background:#fdeae4;border-radius:8px;padding:8px 10px;margin-top:8px;text-align:center;font-weight:700}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>準確定申告の期限と納税額の分け方</h1>
+<p class="sub">亡くなった人の所得税の申告｜入れた数字は送信しません</p>
+<div class="card"><div class="g">
+<span>亡くなった日</span><input id="dd" type="date">
+<span>亡くなったことを知った日<small>同じ日なら空欄でよい</small></span><input id="kd" type="date">
+<span>前年分の確定申告<small>1月1日〜3月15日に亡くなったときだけ聞きます</small></span><select id="py"><option value="1">出していた／出す必要がない</option><option value="0">出す必要があったが、まだ出していない</option></select>
+</div>
+<div id="judge"></div>
+<div class="big"><small>準確定申告と納税の期限</small><b id="lim">—</b></div>
+<div class="res">
+<div>申告する年の分<b id="yr">—</b></div>
+<div>今日から期限まで<b id="left">—</b></div>
+</div>
+<div class="steps" id="st"></div>
+</div>
+
+<h2>納める額・戻る額を相続人で分ける</h2>
+<div class="card"><div class="g">
+<span>所得税の額（円）<small>申告書で出した、亡くなった年の1月1日〜亡くなった日の所得税（復興特別所得税を含む）</small></span><input id="tx" type="number" inputmode="numeric" value="200000">
+<span>源泉徴収された額（円）<small>給与・年金・報酬から引かれていた分</small></span><input id="gs" type="number" inputmode="numeric" value="150000">
+<span>予定納税で払った額（円）</span><input id="yt" type="number" inputmode="numeric" value="0">
+<span>配偶者</span><select id="s"><option value="1" selected>いる</option><option value="0">いない</option></select>
+<span>子の人数<small>子がいなければ親、親もいなければ兄弟姉妹</small></span><select id="c"></select>
+<span id="l_p">親の人数</span><select id="p"><option value="0">0人</option><option value="1">1人</option><option value="2" selected>2人</option></select>
+<span id="l_b">兄弟姉妹の人数</span><select id="b"></select>
+</div>
+<div id="j2"></div>
+<div class="tw" style="margin-top:10px"><table id="tb"></table></div>
+<div class="warn">分け方は法定相続分で計算しています。遺言で相続分が決まっているときはその割合（指定相続分）です。付表の「相続分」の欄に書く割合で、1円未満の端数の扱いは付表の書き方に従ってください。</div>
+</div>
+
+<h2>しくみ</h2>
+<div class="card faq"><dl>
+<dt>準確定申告とは</dt><dd>確定申告をしなければならない人（または還付を受けられる人）が亡くなったとき、相続人が代わりに、その年の1月1日から亡くなった日までの所得を申告して納税することです。</dd>
+<dt>期限</dt><dd>相続の開始があったことを知った日の翌日から4か月以内。たとえば5月10日に知ったなら9月10日まで。期限の日が土曜・日曜・祝日・12月29〜31日に当たるときは次の平日まで延びます（国税通則法第10条）。</dd>
+<dt>前年分も必要なとき</dt><dd>1月1日から確定申告の期限（原則3月15日）までの間に、前年分の確定申告書を出さないまま亡くなったときは、前年分も準確定申告します。期限は本年分と同じです。</dd>
+<dt>相続人が2人以上のとき</dt><dd>各相続人が連署して1枚で出すのが原則です（他の相続人の名前を書いて別々に出すこともでき、その場合は内容を他の相続人に知らせます）。「死亡した者の所得税及び復興特別所得税の確定申告書付表」を付け、亡くなった人の住所地の税務署に出します。</dd>
+<dt>控除の注意</dt><dd>医療費控除は亡くなった日までに本人が支払った医療費だけ。社会保険料・生命保険料・地震保険料も亡くなった日までの支払い分。配偶者控除・扶養控除は亡くなった日の状態で判定し、月割りにはしません。</dd>
+<dt>還付があるとき</dt><dd>源泉徴収や予定納税が多かったときは戻ってきます（還付金は相続財産になります）。代表者がまとめて受け取るときは、付表とは別に委任状が必要です。</dd>
+<dt>このページで計算しないもの</dt><dd>所得税の額そのもの（所得の計算・控除）。所得税の額は確定申告の計算で出してから入れてください。迷うときは税務署・税理士に確かめてください。</dd>
+</dl>
+<p style="font-size:12px;color:#666;margin-top:8px">照合：国税庁タックスアンサー <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm" rel="noopener">No.2022 納税者が死亡したときの確定申告（準確定申告）</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/jyunkaku/index.htm" rel="noopener">準確定申告のe-Tax対応</a>。祝日は国民の祝日に関する法律の決まりで計算しています（春分・秋分の日は計算式による予想で、正式には前年2月の官報で決まります）。</p>
+</div>
+<div class="links"><a href="../souzokuzei/">相続税の計算</a><a href="../souzoku/">法定相続分・遺留分</a><a href="../izoku/">遺族年金</a><a href="../tetsuzuki/">くらしの手続きカレンダー</a></div>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。目安であり、実際の期限・税額は税務署の案内に従ってください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function opt(id,max,def){var h='';for(var i=0;i<=max;i++)h+='<option value="'+i+'"'+(i==def?' selected':'')+'>'+i+'人</option>';$(id).innerHTML=h}
+opt('c',10,2);opt('b',10,0);
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function pd(s){if(!s)return null;var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+var W='日月火水木金土';
+function jp(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+W[d.getDay()]+'）'}
+function nthMon(y,m,n){var d=new Date(y,m,1),off=(8-d.getDay())%7;return 1+off+7*(n-1)}
+function shunbun(y){return Math.floor(20.8431+0.242194*(y-1980)-Math.floor((y-1980)/4))}
+function shubun(y){return Math.floor(23.2488+0.242194*(y-1980)-Math.floor((y-1980)/4))}
+var HC={};
+function hol(y){if(HC[y])return HC[y];var h={};function a(m,d){h[m+'-'+d]=1}
+a(1,1);a(1,nthMon(y,0,2));a(2,11);a(2,23);a(3,shunbun(y));a(4,29);a(5,3);a(5,4);a(5,5);a(7,nthMon(y,6,3));a(8,11);a(9,nthMon(y,8,3));a(9,shubun(y));a(10,nthMon(y,9,2));a(11,3);a(11,23);
+// 振替休日・国民の休日
+for(var t=new Date(y,0,1);t.getFullYear()==y;t.setDate(t.getDate()+1)){var k=(t.getMonth()+1)+'-'+t.getDate();
+if(h[k]&&t.getDay()==0){var u=new Date(t);do{u.setDate(u.getDate()+1)}while(h[(u.getMonth()+1)+'-'+u.getDate()]);h[(u.getMonth()+1)+'-'+u.getDate()]=2}}
+for(var t2=new Date(y,0,2);t2.getFullYear()==y;t2.setDate(t2.getDate()+1)){var p=new Date(t2);p.setDate(p.getDate()-1);var n=new Date(t2);n.setDate(n.getDate()+1);var k2=(t2.getMonth()+1)+'-'+t2.getDate();
+if(!h[k2]&&t2.getDay()!=0&&h[(p.getMonth()+1)+'-'+p.getDate()]&&h[(n.getMonth()+1)+'-'+n.getDate()])h[k2]=3}
+return HC[y]=h}
+function off(d){var m=d.getMonth()+1,dt=d.getDate();return d.getDay()==0||d.getDay()==6||(m==12&&dt>=29)||!!hol(d.getFullYear())[m+'-'+dt]}
+function add4(k){var y=k.getFullYear(),m=k.getMonth()+4,day=k.getDate();var last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(day,last))}
+var Q=new URLSearchParams(location.search);
+var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+$('dd').value=Q.get('d')||ymd(today);if(Q.has('k'))$('kd').value=Q.get('k');
+function calc(){
+var d=pd($('dd').value);if(!d){$('lim').textContent='—';return}
+var k=pd($('kd').value)||d;if(k<d){k=d}
+var early=(d.getMonth()<2)||(d.getMonth()==2&&d.getDate()<=15);
+$('py').parentNode&&($('py').style.display=$('py').previousElementSibling.style.display=early?'':'none');
+var prev=early&&$('py').value=='0';
+var raw=add4(k),L=new Date(raw),moved=false;while(off(L)){L.setDate(L.getDate()+1);moved=true}
+$('lim').textContent=jp(L);
+$('yr').textContent=prev?(d.getFullYear()-1)+'年分と'+d.getFullYear()+'年分':d.getFullYear()+'年分';
+var diff=Math.round((L-today)/864e5);
+$('left').textContent=diff>=0?'あと'+diff+'日':(-diff)+'日過ぎ';
+var j='';
+if(diff<0)j='<div class="ng">期限を過ぎています。納める税があるときは延滞税・無申告加算税がかかることがあるので、早めに税務署へ。</div>';
+else if(diff<=30)j='<div class="ng">期限まで1か月を切っています。</div>';
+if(prev)j+='<div class="warn">前年分（'+(d.getFullYear()-1)+'年分）も準確定申告が必要です。期限は同じ '+jp(L)+' です。</div>';
+$('judge').innerHTML=j;
+var st='対象の期間：'+d.getFullYear()+'年1月1日〜'+jp(d)+(prev?'（＋'+(d.getFullYear()-1)+'年1月1日〜12月31日）':'');
+st+='<br>知った日 '+jp(k)+' の翌日から4か月 → '+jp(raw);
+if(moved)st+='<br>'+jp(raw)+' は土日祝・年末のため、次の平日 '+jp(L)+' に延びます';
+$('st').innerHTML=st;
+// 分け方
+var tx=Math.max(0,Math.floor(+$('tx').value||0)),gs=Math.max(0,Math.floor(+$('gs').value||0)),yt=Math.max(0,Math.floor(+$('yt').value||0));
+var s=+$('s').value,c=+$('c').value,p=+$('p').value,b=+$('b').value;
+$('l_p').style.display=$('p').style.display=c>0?'none':'';
+$('l_b').style.display=$('b').style.display=(c>0||p>0)?'none':'';
+var grp,gn,ss;
+if(c>0){grp='子';gn=c;ss=s?1/2:0}else if(p>0){grp='親';gn=p;ss=s?2/3:0}else if(b>0){grp='兄弟姉妹';gn=b;ss=s?3/4:0}else{grp='';gn=0;ss=s?1:0}
+var bal=tx-gs-yt,nofu=bal>0?Math.floor(bal/100)*100:bal;
+if(s+gn==0){$('j2').innerHTML='<div class="warn">相続人の人数を入れてください。</div>';$('tb').innerHTML='';return}
+$('j2').innerHTML=bal>0?'<div class="ng">納める税金 '+nofu.toLocaleString()+'円（100円未満切り捨て）</div>':(bal<0?'<div class="ok">戻る税金（還付）'+(-bal).toLocaleString()+'円</div>':'<div class="ok">納める税金・戻る税金はありません</div>');
+var rows='<tr><th>人</th><th>相続分</th><th>'+(bal>=0?'納める額':'戻る額')+'</th></tr>',amt=Math.abs(nofu);
+function fr(n,dn){function g(a,b){return b?g(b,a%b):a}var q=g(n,dn);return (n/q)+'/'+(dn/q)}
+var den={1:2,0:1};
+if(s){var sn=ss==1?'1/1':(ss==1/2?'1/2':(ss>0.6&&ss<0.7?'2/3':'3/4'));rows+='<tr><td>配偶者</td><td>'+sn+'</td><td>'+Math.floor(amt*ss).toLocaleString()+'円</td></tr>'}
+var sd={'0.5':[1,2],'0.6666666666666666':[1,3],'0.75':[1,4],'0':[1,1]}[String(ss)]||[1,1];
+for(var i=0;i<gn;i++){rows+='<tr><td>'+grp+(gn>1?(i+1):'')+'</td><td>'+fr(sd[0],sd[1]*gn)+'</td><td>'+Math.floor(amt*(1-ss)/gn).toLocaleString()+'円</td></tr>'}
+$('tb').innerHTML=rows;
+}
+['dd','kd','py','tx','gs','yt','s','c','p','b'].forEach(function(i){$(i).oninput=calc;$(i).onchange=calc});
+calc();
+</script>
+</body>
+</html>
