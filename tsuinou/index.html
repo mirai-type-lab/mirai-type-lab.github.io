@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国民年金の追納額の計算｜追納しないと年金はいくら減る？何年で元が取れる？（令和8年度）</title>
+<meta name="description" content="学生納付特例・納付猶予・免除（全額・4分の3・半額・4分の1）の期間を年度ごとに入れると、日本年金機構の令和8年度の追納額の表で追納の総額、追納しない場合に老齢基礎年金が年いくら少なくなるか、何年で元が取れるかの目安を計算。入れた数字は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tsuinou/">
+<meta property="og:title" content="国民年金の追納額の計算｜追納しないと年金はいくら減る？">
+<meta property="og:description" content="学生納付特例・免除の期間を入れると、追納の総額・増える年金額・元が取れるまでの年数がわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tsuinou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"国民年金の追納額の計算","url":"https://mirai-type-lab.github.io/tsuinou/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"追納はいつまでできる？","acceptedAnswer":{"@type":"Answer","text":"追納が承認された月の前10年以内の免除等の期間について追納できます。老齢基礎年金を受け取れる方は追納できません。"}},{"@type":"Question","name":"追納すると保険料が高くなる？","acceptedAnswer":{"@type":"Answer","text":"免除・納付猶予の承認を受けた期間の翌年度から数えて3年度目以降に追納すると、当時の保険料額に経過期間に応じた加算額が上乗せされます（日本年金機構）。"}},{"@type":"Question","name":"学生納付特例の期間を追納しないとどうなる？","acceptedAnswer":{"@type":"Answer","text":"受給資格期間には数えられますが、追納しないと老齢基礎年金の額には反映されません。1年間分追納すると年金が年間で約2万円増えます（日本年金機構）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+select,input{font-size:16px;padding:5px 6px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.note{font-size:12px;color:#666;margin-top:8px}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+#in td:nth-child(2){width:46%}#in td:nth-child(3){width:70px}
+.dis{color:#bbb}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>国民年金の追納額の計算</h1>
+<p class="sub">学生納付特例・納付猶予・免除の期間｜入れた数字は送信しません</p>
+<div class="card">
+<p style="font-size:13px">免除などを受けた年度ごとに、種類と月数を入れてください（その年度の4月〜翌3月分）。<span id="fyl"></span></p>
+<div class="tw"><table id="in"></table></div>
+<div id="w"></div>
+<div class="res">
+<div>追納の総額<b id="r1">—</b></div>
+<div>追納しないと年金が少なくなる額<b id="r2">—</b>（年額）</div>
+<div>追納で増える年金<b id="r3">—</b>（年額・月あたり<span id="r3m">—</span>）</div>
+<div>元が取れるまで<b id="r4">—</b>（受け取り始めてから）</div>
+</div>
+<p class="note">年金額は令和8年度の老齢基礎年金の満額 年847,300円（昭和31年4月2日以後生まれ）をもとにした目安です。毎年度の改定で変わります。追納した保険料は社会保険料控除の対象になり、その年の所得税・住民税が少なくなります（この計算には入れていません）。</p>
+</div>
+
+<h2>令和8年度中に追納する場合の保険料（月額）</h2>
+<div class="card"><div class="tw"><table id="tb"></table></div>
+<p class="note">出典：日本年金機構「国民年金保険料の追納制度」の表（令和8年度中＝令和9年3月31日までに追納する場合）。※の年度は追納加算額がありません。それより前の年度は加算額が上乗せされた額です。新しい年度の表が出たら足します。</p></div>
+
+<h2>しくみ</h2>
+<dl class="faq">
+<dt>追納はいつまでできる？</dt><dd>追納が承認された月の前10年以内の免除等の期間です。10年を過ぎた月の分は追納できません。老齢基礎年金を受け取れる方は追納できません。</dd>
+<dt>なぜ年度によって額が違う？</dt><dd>免除・納付猶予の承認を受けた期間の翌年度から数えて3年度目以降に追納すると、当時の保険料額に経過期間に応じた加算額が上乗せされるためです。早く追納するほど加算がつきません。</dd>
+<dt>追納しないと年金はどれだけ減る？</dt><dd>老齢基礎年金は「満額×（納付月数＋全額免除の月数×8分の4＋4分の3免除×8分の5＋半額免除×8分の6＋4分の1免除×8分の7）÷480」で計算されます（平成21年4月分以降）。学生納付特例・納付猶予の月は、受給資格期間には数えられますが、追納しないと年金額には反映されません。日本年金機構によると、1年間分追納すると全額免除の期間なら年間で約1万円、納付猶予・学生納付特例の期間なら約2万円増えます。</dd>
+<dt>一部免除の期間は？</dt><dd>一部免除（4分の3・半額・4分の1）で、残りの納めるべき保険料を納めていない月は未納の扱いになり、追納できません。この計算は、残りを納めている前提です。</dd>
+<dt>どの順で追納する？</dt><dd>原則として古い月の分から追納します（学生納付特例の期間より前に免除・納付猶予の期間があるときは、どちらを先にするか選べます）。申し込みは年金事務所か、マイナポータルからの電子申請です。追納できる月数と金額は「ねんきんネット」で確かめられます。</dd>
+</dl>
+<p class="note">出典：<a href="https://www.nenkin.go.jp/service/kokunen/menjo/20150331.html">日本年金機構「国民年金保険料の追納制度」</a>／<a href="https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20150401-02.html">日本年金機構「老齢基礎年金の受給要件・支給開始時期・年金額」</a>／<a href="https://www.mhlw.go.jp/content/12600000/001672868.pdf">厚生労働省「令和8年度の年金額改定」</a></p>
+
+<p class="links"><a href="../menjo/?utm_source=tsuinou&amp;utm_medium=site&amp;utm_campaign=menjo">保険料の免除・納付猶予</a><a href="../kokunen/?utm_source=tsuinou&amp;utm_medium=site&amp;utm_campaign=kokunen">国民年金保険料（前納）</a><a href="../nenkin/?utm_source=tsuinou&amp;utm_medium=site&amp;utm_campaign=nenkin">年金の繰上げ・繰下げ</a><a href="../ideco/?utm_source=tsuinou&amp;utm_medium=site&amp;utm_campaign=ideco">iDeCo</a><a href="../?utm_source=tsuinou&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。目安であり、実際の追納額は日本年金機構・年金事務所の案内に従ってください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+// 年度ごとの追納額の表（追納する年度 → 免除等を受けた年度 → [全額・猶予・学生, 4分の3, 半額, 4分の1, 加算なし]）
+var T={2026:{2016:[16850,12630,8420,4210],2017:[17070,12800,8530,4260],2018:[16900,12670,8450,4220],2019:[16950,12720,8470,4240],2020:[17070,12800,8530,4260],2021:[17110,12830,8550,4270],2022:[16990,12740,8490,4250],2023:[16770,12580,8380,4190],2024:[16980,12730,8490,4240,1],2025:[17510,13130,8750,4380,1]}};
+var FULL=847300;
+// 種類：[名前, 表の列, 年金に入る割合（追納しない時）]
+var K=[['なし',-1,1],['学生納付特例',0,0],['納付猶予',0,0],['全額免除',0,4/8],['4分の3免除',1,5/8],['半額免除',2,6/8],['4分の1免除',3,7/8]];
+function wa(y){if(y>=2019)return '令和'+(y-2018===1?'元':y-2018);return '平成'+(y-1988)}
+var now=new Date(),fy=now.getMonth()>=3?now.getFullYear():now.getFullYear()-1;
+var ty=T[fy]?fy:Math.max.apply(null,Object.keys(T).map(Number)),tab=T[ty];
+var ys=Object.keys(tab).map(Number).sort();
+// 承認が今月なら、前10年以内＝この月から10年前の月以降
+var lim=new Date(now.getFullYear()-10,now.getMonth(),1);
+function opts(){return K.map(function(k,i){return '<option value="'+i+'">'+k[0]+'</option>'}).join('')}
+var h='<tr><th>免除等の年度</th><th>種類</th><th>月数</th></tr>';
+ys.forEach(function(y){var end=new Date(y+1,2,1),dis=end<lim;h+='<tr'+(dis?' class="dis"':'')+'><td>'+wa(y)+'年度<br><small>'+y+'年4月〜'+(y+1)+'年3月</small></td><td><select id="k'+y+'"'+(dis?' disabled':'')+'>'+opts()+'</select></td><td><input id="m'+y+'" type="number" min="0" max="12" value="0"'+(dis?' disabled':'')+'></td></tr>'});
+$('in').innerHTML=h;
+var t='<tr><th>免除等の年度</th><th>全額・猶予・学生</th><th>4分の3</th><th>半額</th><th>4分の1</th></tr>';
+ys.forEach(function(y){var r=tab[y];t+='<tr><td>'+wa(y)+'年度'+(r[4]?'※':'')+'</td><td>'+r[0].toLocaleString()+'</td><td>'+r[1].toLocaleString()+'</td><td>'+r[2].toLocaleString()+'</td><td>'+r[3].toLocaleString()+'</td></tr>'});
+$('tb').innerHTML=t;
+$('fyl').textContent='（'+wa(ty).replace('元','1')+'年度中に追納する場合の表で計算）';
+function calc(){
+var tot=0,loss=0,mon=0,w=[];
+if(ty!==fy)w.push('今の年度（'+fy+'年度）の追納額の表はまだこのページに入っていません。'+ty+'年度の表で計算しています。実際の額は日本年金機構の表で確かめてください。');
+var lm=lim.getFullYear()+'年'+(lim.getMonth()+1)+'月';
+ys.forEach(function(y){var s=$('k'+y),m=$('m'+y);if(s.disabled)return;var k=K[+s.value],n=Math.min(12,Math.max(0,Math.floor(+m.value||0)));if(k[1]<0||!n)return;
+var first=new Date(y,3,1);if(first<lim){var ok=(y+1-lim.getFullYear())*12+(2-lim.getMonth())+1;if(n>ok){w.push(wa(y)+'年度は、今月承認されるとすると'+lm+'分より前は10年を過ぎて追納できません（'+ok+'か月まで）。古い月から先に期限が来ます。');}}
+tot+=tab[y][k[1]]*n;loss+=FULL/480*(1-k[2])*n;mon+=n});
+$('w').innerHTML=w.map(function(x){return '<div class="warn">'+x+'</div>'}).join('');
+if(!mon){['r1','r2','r3','r4'].forEach(function(i){$(i).textContent='—'});$('r3m').textContent='—';return}
+var l=Math.round(loss);
+$('r1').textContent=tot.toLocaleString()+'円';
+$('r2').textContent=l.toLocaleString()+'円';
+$('r3').textContent=l.toLocaleString()+'円';
+$('r3m').textContent=Math.round(l/12).toLocaleString()+'円';
+$('r4').textContent='約'+(tot/loss).toFixed(1)+'年';
+}
+ys.forEach(function(y){['k','m'].forEach(function(p){$(p+y).oninput=calc;$(p+y).onchange=calc})});
+calc();
+</script>
+</body>
+</html>
