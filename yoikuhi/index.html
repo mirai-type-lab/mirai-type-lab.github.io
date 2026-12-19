@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>養育費・婚姻費用の目安の計算｜裁判所の標準算定方式（令和元年版）</title>
+<meta name="description" content="払う側と受け取る側の年収（給与・自営）と子の人数・生まれ年月から、裁判所の標準算定方式（令和元年版）の式で養育費の月額の目安と算定表の幅（2万円刻み）を計算。別居中の婚姻費用の目安、15歳での切りかえ、終わりまでの合計も。入れた数字は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/yoikuhi/">
+<meta property="og:title" content="養育費・婚姻費用の目安の計算">
+<meta property="og:description" content="標準算定方式の式で、養育費・婚姻費用の月額の目安と算定表の幅がわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/yoikuhi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"養育費・婚姻費用の目安の計算","url":"https://mirai-type-lab.github.io/yoikuhi/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"養育費はどう計算する？","acceptedAnswer":{"@type":"Answer","text":"家庭裁判所でよく使われる標準算定方式では、年収に基礎収入割合（給与は54〜38％、自営は61〜48％）をかけて基礎収入を出し、子の生活費指数（親100に対し0〜14歳62、15歳以上85）で子の生活費を出して、払う側と受け取る側の基礎収入の比で分けます。"}},{"@type":"Question","name":"算定表とは？","acceptedAnswer":{"@type":"Answer","text":"標準算定方式の結果を、年収の組み合わせごとに1〜2万円の幅で示した表です。令和元年12月23日に裁判所の司法研究の報告として公表された改定版が今使われています。"}},{"@type":"Question","name":"この額で決まる？","acceptedAnswer":{"@type":"Answer","text":"いいえ。目安です。実際の額は当事者の話し合いや、家庭裁判所の調停・審判で、個別の事情も見て決まります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+.kid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:420px){.g{grid-template-columns:1fr 140px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>養育費・婚姻費用の目安の計算</h1>
+<p class="sub">裁判所の標準算定方式（令和元年版）の式｜入れた数字は送信しません</p>
+<div class="card"><div class="g">
+<span>計算するもの</span><select id="mode"><option value="y">養育費（離婚後・子と離れて暮らす親が払う）</option><option value="k">婚姻費用（別居中の夫婦）</option></select>
+<span>払う側の年収（万円）<small>給与は源泉徴収票の「支払金額」、自営は確定申告の「課税される所得金額」</small></span><input id="ga" type="number" inputmode="decimal" value="500">
+<span>払う側の働き方</span><select id="gt"><option value="k">給与</option><option value="j">自営</option></select>
+<span>受け取る側の年収（万円）<small>子と暮らす側。児童手当・児童扶養手当は入れない</small></span><input id="ka" type="number" inputmode="decimal" value="0">
+<span>受け取る側の働き方</span><select id="kt"><option value="k">給与</option><option value="j">自営</option></select>
+<span id="l_n">子の人数<small>受け取る側と暮らす子</small></span><select id="n"><option value="0">0人（夫婦のみ）</option><option value="1" selected>1人</option><option value="2">2人</option><option value="3">3人</option></select>
+<span id="l_b">子の生まれた年・月<small>15歳になる月から自動で切りかえ</small></span><div id="kids"></div>
+<span id="l_e">支払いが終わる年齢<small>取り決めた年齢（よくあるのは20歳）</small></span><select id="end"><option value="18">18歳</option><option value="20" selected>20歳</option><option value="22">22歳（大学卒業のころ）</option></select>
+</div>
+<div class="big"><small id="bl">養育費（月額）の目安</small><b id="tsuki">—</b></div>
+<div class="res">
+<div>算定表の幅<b id="haba">—</b></div>
+<div id="l_tot">終わりまでの合計の目安<b id="tot">—</b></div>
+</div>
+<div class="steps" id="st"></div>
+<div class="warn" id="wn" style="display:none"></div>
+</div>
+<h2 id="h_sch">これからの月額の変わり方</h2>
+<div class="card tw"><table id="tb"></table></div>
+<h2>しくみ</h2>
+<dl class="card faq">
+<dt>基礎収入</dt><dd>年収 × 基礎収入割合。税金・社会保険料・仕事や住まいにかかるお金を除いた、生活に回せる分の目安です。給与：75万円まで54％・100万円まで50％・125万円まで46％・175万円まで44％・275万円まで43％・525万円まで42％・725万円まで41％・1,325万円まで40％・1,475万円まで39％・2,000万円まで38％。自営：66万円まで61％・82万円まで60％・98万円まで59％・256万円まで58％・349万円まで57％・392万円まで56％・496万円まで55％・563万円まで54％・784万円まで53％・942万円まで52％・1,046万円まで51％・1,179万円まで50％・1,482万円まで49％・1,567万円まで48％。</dd>
+<dt>養育費の式</dt><dd>子の生活費 ＝ 払う側の基礎収入 ×（子の指数の合計）÷（100 ＋ 子の指数の合計）。子の指数は0〜14歳が62、15歳以上が85（親は100）。養育費（年額）＝ 子の生活費 × 払う側の基礎収入 ÷（払う側＋受け取る側の基礎収入）。</dd>
+<dt>婚姻費用の式</dt><dd>受け取る側の世帯に回る分 ＝（両方の基礎収入の合計）×（100 ＋ 子の指数の合計）÷（200 ＋ 子の指数の合計）。婚姻費用（年額）＝ それ − 受け取る側の基礎収入。</dd>
+<dt>算定表</dt><dd>裁判所が令和元年12月23日に公表した「標準算定方式・算定表（令和元年版）」は、この方式の結果を年収の組み合わせごとに1〜2万円の幅で示した表です（養育費は表1〜9、婚姻費用は表10〜19）。このページは式で計算した額と、それが入る幅を表示します。境目の近くでは表と1つずれることがあるので、最後は裁判所の算定表で確かめてください。</dd>
+<dt>決まり方</dt><dd>このページは目安です。実際の額は話し合いや、家庭裁判所の調停・審判で、私立学校の学費・持病・住宅ローンなど個別の事情も見て決まります。取り決めたら公正証書などの書面に残すと安心です。</dd>
+<dt>相談先</dt><dd>家庭裁判所の家事手続案内（調停の申し立て方の案内）、法テラス（収入が一定以下なら無料の法律相談）、市区町村のひとり親の相談窓口、養育費等相談支援センター。</dd>
+</dl>
+<div class="links"><a href="../jidouteate/">児童手当</a><a href="../jifu/">児童扶養手当</a><a href="../tedori/">手取り</a><a href="../jumin/">住民税</a><a href="../shogakukin/">奨学金の返還</a></div>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var KR=[[75,.54],[100,.50],[125,.46],[175,.44],[275,.43],[525,.42],[725,.41],[1325,.40],[1475,.39],[2000,.38]];
+var JR=[[66,.61],[82,.60],[98,.59],[256,.58],[349,.57],[392,.56],[496,.55],[563,.54],[784,.53],[942,.52],[1046,.51],[1179,.50],[1482,.49],[1567,.48]];
+function $(i){return document.getElementById(i)}
+var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','yoikuhi_calc')}catch(e){}}}
+function rate(v,t){var R=t=='j'?JR:KR;for(var i=0;i<R.length;i++)if(v<=R[i][0])return R[i][1];return R[R.length-1][1]}
+function cap(t){return t=='j'?1567:2000}
+function kiso(v,t){var c=cap(t),x=Math.min(v,c);return x*rate(x,t)}
+function f1(x){return (Math.round(x*10)/10).toLocaleString('ja-JP')}
+function yen(man){return (Math.round(man*10000/1000)*1000).toLocaleString('ja-JP')+'円'}
+function band(m){if(m<1)return '0〜1万円';if(m<2)return '1〜2万円';var b=Math.floor(m/2)*2;return b+'〜'+(b+2)+'万円'}
+var now=new Date(),NY=now.getFullYear(),NM=now.getMonth()+1;
+function mkKids(){var n=+$('n').value,h='',old=[];for(var i=0;i<3;i++){var e=$('by'+i);old.push(e?[e.value,$('bm'+i).value]:null)}
+for(var i=0;i<n;i++){var y=old[i]?old[i][0]:(NY-5-i*3),m=old[i]?old[i][1]:4;h+='<div class="kid"><input id="by'+i+'" type="number" inputmode="numeric" value="'+y+'" aria-label="第'+(i+1)+'子 生まれた年"><select id="bm'+i+'" aria-label="生まれた月">';for(var k=1;k<=12;k++)h+='<option'+(k==m?' selected':'')+'>'+k+'</option>';h+='</select></div>'}
+$('kids').innerHTML=h||'<small style="color:#888">—</small>';[].forEach.call(document.querySelectorAll('#kids input,#kids select'),function(e){e.oninput=calc;e.onchange=calc})}
+function age(by,bm,y,m){return (y-by)-((m<bm)?1:0)}
+function calcAt(y,m,kids,endAge){var A=kiso(+$('ga').value||0,$('gt').value),B=kiso(+$('ka').value||0,$('kt').value),idx=0,act=0;
+kids.forEach(function(k){var a=age(k[0],k[1],y,m);if(a<0)return;if($('mode').value=='y'&&a>=endAge)return;idx+=a>=15?85:62;act++});
+var yr;if($('mode').value=='y'){if(!idx)return {m:0,idx:0,A:A,B:B,act:0};var c=A*idx/(100+idx);yr=(A+B)>0?c*A/(A+B):0;return {m:yr/12,idx:idx,A:A,B:B,c:c,act:act}}
+var w=(A+B)*(100+idx)/(200+idx);yr=Math.max(0,w-B);return {m:yr/12,idx:idx,A:A,B:B,w:w,act:act}}
+function calc(){ev();var mode=$('mode').value,n=+$('n').value,endAge=+$('end').value,kids=[];
+for(var i=0;i<n;i++)kids.push([+$('by'+i).value,+$('bm'+i).value]);
+$('l_e').style.display=$('end').style.display=mode=='y'?'':'none';
+$('bl').textContent=(mode=='y'?'養育費':'婚姻費用')+'（月額）の目安';
+var r=calcAt(NY,NM,kids,endAge),wn=[];
+var ga=+$('ga').value||0,ka=+$('ka').value||0;
+if(mode=='y'&&n==0){$('tsuki').textContent='—';$('haba').textContent='—';$('tot').textContent='—';$('st').innerHTML='養育費は子の人数を1人以上にしてください。';$('tb').innerHTML='';$('wn').style.display='none';return}
+$('tsuki').textContent=f1(r.m)+'万円（約'+yen(r.m)+'）';$('haba').textContent=band(r.m);
+var s='払う側の基礎収入 '+f1(Math.min(ga,cap($('gt').value)))+'万円×'+Math.round(rate(Math.min(ga,cap($('gt').value)),$('gt').value)*100)+'％＝'+f1(r.A)+'万円／受け取る側 '+f1(Math.min(ka,cap($('kt').value)))+'万円×'+Math.round(rate(Math.min(ka,cap($('kt').value)),$('kt').value)*100)+'％＝'+f1(r.B)+'万円<br>子の指数の合計 '+r.idx+'（今の年齢で）';
+if(mode=='y')s+='<br>子の生活費 '+f1(r.A)+'×'+r.idx+'÷'+(100+r.idx)+'＝'+f1(r.c)+'万円／年 → ×'+f1(r.A)+'÷'+f1(r.A+r.B)+'＝'+f1(r.m*12)+'万円／年 ÷12';
+else s+='<br>受け取る側の世帯の分 '+f1(r.A+r.B)+'×'+(100+r.idx)+'÷'+(200+r.idx)+'＝'+f1(r.w)+'万円 − '+f1(r.B)+'＝'+f1(r.m*12)+'万円／年 ÷12';
+$('st').innerHTML=s;
+if(ga>cap($('gt').value))wn.push('払う側の年収が算定表の上限（給与2,000万円・自営1,567万円）を超えています。上限で計算していますが、実際は個別に判断されます。');
+if(ka>cap($('kt').value))wn.push('受け取る側の年収が算定表の上限を超えています。');
+if(r.B>r.A)wn.push('受け取る側の年収の方が多い場合、算定表の幅とこの計算が合わないことがあります。裁判所の算定表で確かめてください。');
+kids.forEach(function(k,i){if(age(k[0],k[1],NY,NM)<0)wn.push('第'+(i+1)+'子はまだ生まれていない年月です。');});
+if(mode=='y'&&r.act==0)wn.push('今は支払いが終わる年齢を過ぎています。');
+$('wn').innerHTML=wn.join('<br>');$('wn').style.display=wn.length?'':'none';
+// これから
+var rows='<tr><th>時期</th><th>月額の目安</th><th>幅</th></tr>',tot=0,y=NY,m=NM,prev=null,start=null,cnt=0,lim=mode=='y'?12*40:0;
+if(mode=='y'){for(var t=0;t<lim;t++){var q=calcAt(y,m,kids,endAge),key=Math.round(q.m*1000);if(q.act==0&&t>0&&!kids.some(function(k){return age(k[0],k[1],y,m)<0}))break;tot+=q.m;
+if(prev===null||key!==prev[0]){if(prev)rows+='<tr><td>'+prev[1]+'〜</td><td>'+f1(prev[2])+'万円</td><td>'+band(prev[2])+'</td></tr>';prev=[key,y+'年'+m+'月',q.m]}
+m++;if(m>12){m=1;y++}}
+if(prev)rows+='<tr><td>'+prev[1]+'〜</td><td>'+f1(prev[2])+'万円</td><td>'+band(prev[2])+'</td></tr>';
+rows+='<tr><td>'+y+'年'+m+'月〜</td><td>0（支払いの終わり）</td><td>—</td></tr>';
+$('tot').textContent='約'+Math.round(tot).toLocaleString('ja-JP')+'万円';$('l_tot').firstChild.textContent='終わりまでの合計の目安';$('h_sch').style.display='';$('tb').innerHTML=rows;}
+else{$('tot').textContent=f1(r.m*12)+'万円';$('l_tot').firstChild.textContent='1年分の目安';$('h_sch').style.display='none';$('tb').innerHTML='';}
+}
+$('n').onchange=function(){mkKids();calc()};
+['mode','ga','gt','ka','kt','end'].forEach(function(i){$(i).oninput=calc;$(i).onchange=calc});
+mkKids();calc();
+</script>
+</body>
+</html>
