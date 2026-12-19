@@ -467,3 +467,4 @@ https://mirai-type-lab.github.io/shigo-tetsuzuki/
 https://mirai-type-lab.github.io/tsuinou/
 https://mirai-type-lab.github.io/mishikyu/
 https://mirai-type-lab.github.io/sosaihi/
+https://mirai-type-lab.github.io/nenkin-bi/

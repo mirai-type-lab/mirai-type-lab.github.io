@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年金の振込日カレンダー｜次の年金はいつ？あと何日？（毎年自動で更新）</title>
+<meta name="description" content="公的年金（国民年金・厚生年金）の振込日は偶数月の15日、土日・祝日なら直前の平日。次の振込日と「あと何日」、今年と来年の振込日の一覧を自動で表示します。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/nenkin-bi/">
+<meta property="og:title" content="年金の振込日カレンダー｜次はいつ？あと何日？">
+<meta property="og:description" content="偶数月15日・土日祝は前の平日。次の年金の振込日と今年・来年の一覧。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/nenkin-bi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"年金の振込日カレンダー","url":"https://mirai-type-lab.github.io/nenkin-bi/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"年金の振込日はいつ？","acceptedAnswer":{"@type":"Answer","text":"原則として偶数月（2・4・6・8・10・12月）の15日に、前の2か月分が振り込まれます（日本年金機構の年金振込通知書、札幌市「年金受給の概要」）。"}},{"@type":"Question","name":"15日が土日・祝日のときは？","acceptedAnswer":{"@type":"Answer","text":"その直前の金融機関の営業日（平日）に振り込まれます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+label.f{display:block;font-size:13px;margin-top:10px}
+select,input[type=number],input[type=date]{font-size:16px;padding:5px 6px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+label.ck{display:flex;gap:6px;align-items:center;font-size:14px;margin:4px 0}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.note{font-size:12px;color:#666;margin-top:8px}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ok{font-size:14px;background:#eef7ee;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<style>.big{font-size:30px;font-weight:700;text-align:center;margin:6px 0}.cnt{text-align:center;font-size:15px}tr.nx td{background:#eef7ee;font-weight:700}</style>
+</head>
+<body>
+<div class="wrap">
+<h1>年金の振込日カレンダー</h1>
+<p class="sub">国民年金・厚生年金｜毎年自動で次の年へ</p>
+<div class="card">
+<p class="note" style="text-align:center;margin-top:0">次の年金の振込日</p>
+<p class="big" id="nx">—</p>
+<p class="cnt" id="ct">—</p>
+<p class="cnt note" id="mo"></p>
+</div>
+<h2>振込日の一覧</h2>
+<div class="card tw"><table><thead><tr><th>振込日</th><th>曜日</th><th>何月分</th><th>メモ</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note">年金は原則<b>偶数月の15日</b>に、<b>前の2か月分</b>が振り込まれます。15日が土日・祝日のときは<b>直前の平日</b>です。祝日は法律の決まり（固定の日・ハッピーマンデー・振替休日・国民の休日・春分/秋分の日の計算式）から出しているので、年が変わっても自動で次の年が表示されます。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>何月分の年金が振り込まれる？</dt><dd>振込月の前の2か月分です。たとえば2月15日の振込は12月・1月分、12月15日の振込は10月・11月分です。</dd>
+<dt>振込日の何時に入る？</dt><dd>金融機関によって違います。振込日当日に口座へ入ります。</dd>
+<dt>受け取り始めの年の振込は？</dt><dd>年金は受け取る権利ができた月の翌月分からで、手続きの時期によっては最初の振込が上の表と違う月になることがあります。年金決定通知書・年金振込通知書で確かめてください。</dd>
+<dt>どこで確かめられる？</dt><dd>毎年6月ごろに届く「年金振込通知書」に、その年度の振込日と額が書かれています。</dd>
+</dl>
+<p class="links"><a href="../nenkin/?utm_source=nenkin-bi&amp;utm_medium=site&amp;utm_campaign=nenkin">年金の計算</a><a href="../mishikyu/?utm_source=nenkin-bi&amp;utm_medium=site&amp;utm_campaign=mishikyu">未支給年金</a><a href="../izoku/?utm_source=nenkin-bi&amp;utm_medium=site&amp;utm_campaign=izoku">遺族年金</a><a href="../nenkinshotoku/?utm_source=nenkin-bi&amp;utm_medium=site&amp;utm_campaign=nenkinshotoku">年金の税金</a><a href="../?utm_source=nenkin-bi&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<p class="note">出どころ：日本年金機構「年金振込通知書」（振込日は原則偶数月の15日、15日が土日・祝日のときはその直前の金融機関の営業日）、札幌市「年金受給の概要」、国立天文台 暦要項（令和9年 春分3月21日・秋分9月23日）。</p>
+<footer>運営：未来タイプ診断ラボ／このページは何も送信・保存しません。振込日は決まりから計算した目安で、実際の日付は年金振込通知書・日本年金機構の案内に従ってください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var W='日月火水木金土';
+function k(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function nth(y,m,n){var d=new Date(y,m,1),o=(8-d.getDay())%7;return new Date(y,m,1+o+(n-1)*7)}
+var HC={};
+function hol(y){if(HC[y])return HC[y];var h={},a=function(m,d,n){h[k(new Date(y,m-1,d))]=n};
+a(1,1,'元日');h[k(nth(y,0,2))]='成人の日';a(2,11,'建国記念の日');a(2,23,'天皇誕生日');
+a(3,Math.floor(20.8431+0.242194*(y-1980)-Math.floor((y-1980)/4)),'春分の日');a(4,29,'昭和の日');a(5,3,'憲法記念日');a(5,4,'みどりの日');a(5,5,'こどもの日');
+h[k(nth(y,6,3))]='海の日';a(8,11,'山の日');h[k(nth(y,8,3))]='敬老の日';a(9,Math.floor(23.2488+0.242194*(y-1980)-Math.floor((y-1980)/4)),'秋分の日');
+h[k(nth(y,9,2))]='スポーツの日';a(11,3,'文化の日');a(11,23,'勤労感謝の日');
+var ks=Object.keys(h);ks.forEach(function(s){var p=s.split('-'),d=new Date(+p[0],p[1]-1,+p[2]);if(d.getDay()===0){var e=new Date(d);do{e.setDate(e.getDate()+1)}while(h[k(e)]);h[k(e)]='振替休日'}});
+for(var d=new Date(y,0,2);d.getFullYear()===y;d.setDate(d.getDate()+1)){var b=new Date(d),f=new Date(d);b.setDate(b.getDate()-1);f.setDate(f.getDate()+1);if(!h[k(d)]&&d.getDay()!==0&&h[k(b)]&&h[k(f)])h[k(d)]='国民の休日'}
+return HC[y]=h}
+function isOff(d){var g=d.getDay(),m=d.getMonth(),dt=d.getDate();return g===0||g===6||!!hol(d.getFullYear())[k(d)]||(m===0&&dt<=3)||(m===11&&dt===31)}
+function pay(y,m){var d=new Date(y,m,15),n='';while(isOff(d)){if(!n)n='15日が'+(d.getDay()===0||d.getDay()===6?(d.getDay()===0?'日曜':'土曜'):hol(y)[k(d)])+'のため前の平日';d.setDate(d.getDate()-1)}return [d,n]}
+var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),Y=now.getFullYear(),rows=[],nx=null;
+for(var y=Y;y<=Y+1;y++)for(var m=1;m<12;m+=2){var r=pay(y,m);rows.push([r[0],r[1],m]);if(!nx&&r[0]>=t0)nx=rows[rows.length-1]}
+function lab(m){var a=(m+10)%12+1,b=(m+11)%12+1;return a+'月・'+b+'月分'}
+function fmt(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'}
+$('nx').textContent=fmt(nx[0])+'（'+W[nx[0].getDay()]+'）';
+var dd=Math.round((nx[0]-t0)/864e5);$('ct').innerHTML=dd===0?'<b>今日が振込日です</b>':'あと <b>'+dd+'日</b>';
+$('mo').textContent=lab(nx[2])+'が振り込まれます'+(nx[1]?'（'+nx[1]+'）':'');
+$('tb').innerHTML=rows.map(function(r){return '<tr'+(r===nx?' class="nx"':'')+'><td>'+fmt(r[0])+'</td><td>'+W[r[0].getDay()]+'</td><td>'+lab(r[2])+'</td><td>'+(r[1]||(r[0]<t0?'済み':''))+'</td></tr>'}).join('');
+if(typeof gtag==='function')gtag('event','nenkin_bi_view');
+</script>
+</body>
+</html>
