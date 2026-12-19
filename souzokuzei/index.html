@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>相続税の計算｜かかるか・いくらか・一人ずつの税額（配偶者の税額軽減・2割加算つき）</title>
+<meta name="description" content="遺産の総額・借金と葬式費用・生命保険金・相続人（配偶者・子・親・兄弟姉妹）を入れると、相続税がかかるか（基礎控除3,000万円＋600万円×法定相続人を超えるか）、相続税の総額、実際の分け方での一人ずつの税額を国税庁の速算表で計算。配偶者の税額軽減・兄弟姉妹の2割加算つき。入れた数字は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/souzokuzei/">
+<meta property="og:title" content="相続税の計算">
+<meta property="og:description" content="相続税がかかるか、総額と一人ずつの税額がわかる。配偶者の税額軽減・2割加算つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/souzokuzei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"相続税の計算","url":"https://mirai-type-lab.github.io/souzokuzei/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"相続税はいくらからかかる？","acceptedAnswer":{"@type":"Answer","text":"遺産（生命保険金の非課税分などを引き、借金・葬式費用を引いた額）が基礎控除「3,000万円＋600万円×法定相続人の数」を超えるとかかります。相続人が配偶者と子2人なら4,800万円です。"}},{"@type":"Question","name":"配偶者の税額軽減とは？","acceptedAnswer":{"@type":"Answer","text":"配偶者が実際に受け取った遺産が1億6千万円か法定相続分相当額のどちらか多い額までなら、配偶者に相続税はかかりません。使うには相続税の申告書の提出が必要です。"}},{"@type":"Question","name":"2割加算とは？","acceptedAnswer":{"@type":"Answer","text":"配偶者と一親等の血族（子・親、代襲相続人の孫）以外の人、たとえば兄弟姉妹やおい・めいが相続した場合、その人の相続税額に2割が足されます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:24px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ok{font-size:14px;color:#0a5c2b;background:#e6f6ec;border-radius:8px;padding:8px 10px;margin-top:8px;text-align:center;font-weight:700}
+.ng{font-size:14px;color:#8a1f00;background:#fdeae4;border-radius:8px;padding:8px 10px;margin-top:8px;text-align:center;font-weight:700}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+@media(max-width:420px){.g{grid-template-columns:1fr 130px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>相続税の計算</h1>
+<p class="sub">国税庁の速算表で計算｜入れた数字は送信しません</p>
+<div class="card"><div class="g">
+<span>遺産の総額（万円）<small>土地・建物・預貯金・株など。土地は路線価などで出した評価額</small></span><input id="a" type="number" inputmode="decimal" value="10000">
+<span>借金と葬式費用（万円）<small>亡くなった人の借金・未払いの税金・葬式費用</small></span><input id="d" type="number" inputmode="decimal" value="200">
+<span>生命保険金・死亡退職金（万円）<small>相続人が受け取った額の合計（それぞれ非課税枠あり）</small></span><input id="ins" type="number" inputmode="decimal" value="0">
+<span>配偶者</span><select id="s"><option value="1" selected>いる</option><option value="0">いない</option></select>
+<span>子の人数（実子）<small>先に亡くなった子の代わりの孫（代襲）も1人分として数える。相続放棄した人も数える</small></span><select id="c"></select>
+<span>養子の人数<small>税の人数に数えるのは実子ありで1人・なしで2人まで</small></span><select id="yo"></select>
+<span id="l_p">親の人数<small>子がいないときの相続人</small></span><select id="p"><option value="0">0人</option><option value="1">1人</option><option value="2" selected>2人</option></select>
+<span id="l_b">兄弟姉妹の人数<small>子も親もいないときの相続人（2割加算）</small></span><select id="b"></select>
+<span>配偶者が受け取る割合（％）<small>空欄なら法定相続分どおり。残りは他の相続人で等分</small></span><input id="r" type="number" inputmode="decimal" placeholder="法定相続分">
+</div>
+<div id="judge"></div>
+<div class="big"><small>相続税の総額（家族全体）</small><b id="tot">—</b></div>
+<div class="res">
+<div>法定相続人の数（税の数え方）<b id="n">—</b></div>
+<div>基礎控除<b id="bk">—</b></div>
+<div>課税価格の合計<b id="kk">—</b></div>
+<div>実際に納める合計<b id="pay">—</b></div>
+</div>
+<div class="tw" style="margin-top:10px"><table id="tb"></table></div>
+<div class="steps" id="st"></div>
+<div class="warn" id="wn" style="display:none"></div>
+</div>
+
+<h2>相続税の速算表</h2>
+<div class="card tw"><table>
+<tr><th>法定相続分に応ずる取得金額</th><th>税率</th><th>控除額</th></tr>
+<tr><td>1,000万円以下</td><td>10％</td><td>—</td></tr>
+<tr><td>1,000万円超〜3,000万円以下</td><td>15％</td><td>50万円</td></tr>
+<tr><td>3,000万円超〜5,000万円以下</td><td>20％</td><td>200万円</td></tr>
+<tr><td>5,000万円超〜1億円以下</td><td>30％</td><td>700万円</td></tr>
+<tr><td>1億円超〜2億円以下</td><td>40％</td><td>1,700万円</td></tr>
+<tr><td>2億円超〜3億円以下</td><td>45％</td><td>2,700万円</td></tr>
+<tr><td>3億円超〜6億円以下</td><td>50％</td><td>4,200万円</td></tr>
+<tr><td>6億円超</td><td>55％</td><td>7,200万円</td></tr>
+</table></div>
+
+<h2>しくみ</h2>
+<div class="card faq"><dl>
+<dt>1. 課税価格の合計を出す</dt><dd>遺産の総額＋生命保険金・死亡退職金の非課税枠（それぞれ500万円×法定相続人の数）を超えた分−借金と葬式費用。</dd>
+<dt>2. 基礎控除を引く</dt><dd>基礎控除は「3,000万円＋600万円×法定相続人の数」。課税価格の合計がこれ以下なら相続税はかからず、申告も原則いりません。</dd>
+<dt>3. 法定相続分で分けたことにして税率をかける</dt><dd>残り（課税遺産総額）を法定相続分で分け（千円未満切り捨て）、それぞれに速算表の税率をかけて足したものが「相続税の総額」です。</dd>
+<dt>4. 実際に受け取った割合で分ける</dt><dd>総額を、実際に受け取った課税価格の割合で各人に割りふります。兄弟姉妹・おい・めい、代襲でない孫などは2割加算。配偶者は1億6千万円か法定相続分のどちらか多い額までなら税額がかかりません（配偶者の税額軽減）。</dd>
+<dt>未成年者控除・障害者控除</dt><dd>18歳未満の相続人は「18歳になるまでの年数×10万円」、85歳未満の障害者は「85歳になるまでの年数×10万円（特別障害者は20万円）」をその人の税額から引けます（1年未満は切り上げ）。このページの表には入れていないので、表の税額から引いてください。</dd>
+<dt>申告と納付の期限</dt><dd>亡くなったことを知った日の翌日から10か月目の日まで。配偶者の税額軽減や小規模宅地等の特例を使うと税額が0円になっても申告が必要です。</dd>
+<dt>このページで計算しないもの</dt><dd>土地の評価（路線価・小規模宅地等の特例）、生前贈与の加算、相続時精算課税、相次相続控除など。土地は評価した額を入れてください。特例や細かい判断は税務署・税理士に確かめてください。</dd>
+</dl>
+<p style="font-size:12px;color:#666;margin-top:8px">照合：国税庁タックスアンサー <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm" rel="noopener">No.4152 相続税の計算</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm" rel="noopener">No.4155 相続税の税率</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4158.htm" rel="noopener">No.4158 配偶者の税額の軽減</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm" rel="noopener">No.4157 2割加算</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4108.htm" rel="noopener">No.4108 相続税がかからない財産</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm" rel="noopener">No.4205 申告と納税</a>。税率は法改正で変わることがあります。</p>
+</div>
+<div class="links"><a href="../souzoku/">法定相続分・遺留分</a><a href="../iryubun/">遺留分</a><a href="../zouyo/">贈与税</a><a href="../toroku/">登録免許税</a><a href="../izoku/">遺族年金</a></div>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。目安であり、実際の税額は申告内容で決まります。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function opt(id,max,def){var h='';for(var i=0;i<=max;i++)h+='<option value="'+i+'"'+(i==def?' selected':'')+'>'+i+'人</option>';$(id).innerHTML=h}
+opt('c',10,2);opt('yo',5,0);opt('b',10,0);
+var Q=new URLSearchParams(location.search);
+[['a','a'],['d','d'],['ins','i'],['s','s'],['c','c'],['yo','y'],['p','p'],['b','b'],['r','r']].forEach(function(k){if(Q.has(k[1]))$(k[0]).value=Q.get(k[1])});
+var BR=[[1000,.10,0],[3000,.15,50],[5000,.20,200],[10000,.30,700],[20000,.40,1700],[30000,.45,2700],[60000,.50,4200],[1/0,.55,7200]];
+function rate(x){for(var i=0;i<BR.length;i++)if(x<=BR[i][0])return BR[i]}
+function tax(x){if(x<=0)return 0;var b=rate(x);return x*b[1]-b[2]}
+function man(x){return (Math.round(x*10)/10).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円'}
+function calc(){
+var a=Math.max(0,+$('a').value||0),d=Math.max(0,+$('d').value||0),ins=Math.max(0,+$('ins').value||0);
+var s=+$('s').value,c=+$('c').value,yo=+$('yo').value,p=+$('p').value,b=+$('b').value;
+var yoN=Math.min(yo,c>0?1:2),kids=c+yoN,grp,gn,ss,label,add=false,wn=[];
+$('l_p').style.display=$('p').style.display=(c+yo>0)?'none':'';
+$('l_b').style.display=$('b').style.display=(c+yo>0||p>0)?'none':'';
+if(kids>0){grp='子';gn=kids;ss=s?1/2:0}
+else if(p>0){grp='親';gn=p;ss=s?2/3:0}
+else if(b>0){grp='兄弟姉妹';gn=b;ss=s?3/4:0;add=true}
+else{grp='';gn=0;ss=s?1:0}
+var N=s+gn;
+if(N==0){$('judge').innerHTML='<div class="warn">相続人がいない形です。人数を入れてください。</div>';['tot','n','bk','kk','pay'].forEach(function(i){$(i).textContent='—'});$('tb').innerHTML='';$('st').innerHTML='';$('wn').style.display='none';return}
+var hik=500*N,insT=Math.max(0,ins-hik),K=Math.max(0,a+insT-d),B=3000+600*N,R=Math.max(0,K-B);
+$('n').textContent=N+'人';$('bk').textContent=man(B);$('kk').textContent=man(K);
+var shG=gn?(1-ss)/gn:0;
+var sp=s?Math.floor(R*ss*10)/10:0,gp=gn?Math.floor(R*shG*10)/10:0;
+var T=s*tax(sp)+gn*tax(gp);T=Math.floor(T*100)/100;
+$('tot').textContent=R>0?man(T):'0円';
+if(R<=0){$('judge').innerHTML='<div class="ok">相続税はかかりません（基礎控除 '+man(B)+' 以下）</div>'}
+else{$('judge').innerHTML='<div class="ng">相続税がかかります（基礎控除を '+man(R)+' 超えています）→ 申告が必要</div>'}
+// 実際の分け方
+var rIn=$('r').value,rs=s?(rIn===''?ss:Math.min(100,Math.max(0,+rIn))/100):0;
+if(s&&gn==0)rs=1;
+var ro=gn?(1-rs)/gn:0,rows='<tr><th>人</th><th>受け取る課税価格</th><th>税額</th><th>納める額</th></tr>',pay=0;
+if(s){var kv=K*rs,base=K>0?T*rs:0,lim=Math.max(16000,K*ss),red=K>0?Math.min(base,T*Math.min(kv,lim)/K):0,pa=Math.max(0,base-red);pay+=pa;
+rows+='<tr><td>配偶者</td><td>'+man(kv)+'</td><td>'+man(base)+'</td><td>'+man(pa)+(red>0?'<br><small>軽減 −'+man(red)+'</small>':'')+'</td></tr>'}
+for(var i=0;i<gn;i++){var kv2=K*ro,base2=K>0?T*ro:0,pa2=add?base2*1.2:base2;pay+=pa2;
+rows+='<tr><td>'+grp+(gn>1?(i+1):'')+'</td><td>'+man(kv2)+'</td><td>'+man(base2)+'</td><td>'+man(pa2)+(add&&base2>0?'<br><small>2割加算</small>':'')+'</td></tr>'}
+$('tb').innerHTML=rows;$('pay').textContent=R>0?man(pay):'0円';
+var st='課税価格の合計 '+man(a)+(ins?'＋保険金の課税分 '+man(insT)+'（'+man(ins)+'−非課税 '+man(hik)+'）':'')+'−'+man(d)+'＝'+man(K);
+st+='<br>課税遺産総額 '+man(K)+'−基礎控除 '+man(B)+'＝'+man(R);
+if(R>0){if(s)st+='<br>配偶者の法定相続分 '+man(sp)+'×'+Math.round(rate(sp)[1]*100)+'％−'+rate(sp)[2]+'万円＝'+man(tax(sp));
+if(gn)st+='<br>'+grp+'1人の法定相続分 '+man(gp)+'×'+Math.round(rate(gp)[1]*100)+'％−'+rate(gp)[2]+'万円＝'+man(tax(gp))+(gn>1?'（×'+gn+'人）':'');
+st+='<br>相続税の総額 '+man(T)}
+$('st').innerHTML=st;
+if(yo>yoN)wn.push('養子のうち税の人数に数えるのは'+yoN+'人までです（実際の相続分とは別）。');
+if(add)wn.push('兄弟姉妹・おい・めいは税額に2割が加算されます。代襲でない孫（孫養子を含む）も2割加算です。');
+if(rIn!==''&&s&&rs>ss&&K*rs>16000)wn.push('配偶者の受け取りが1億6千万円と法定相続分の両方を超えた分には税がかかります。');
+if(s)wn.push('配偶者の税額軽減は、申告期限までに分けた遺産が対象で、申告書の提出が必要です。');
+wn.push('申告と納付の期限は、亡くなったことを知った日の翌日から10か月目の日です。');
+$('wn').innerHTML=wn.join('<br>');$('wn').style.display=wn.length?'':'none';
+}
+['a','d','ins','s','c','yo','p','b','r'].forEach(function(i){$(i).oninput=calc;$(i).onchange=calc});
+calc();
+</script>
+</body>
+</html>
