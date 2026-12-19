@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家庭の防災備蓄の量の計算｜水・食事・簡易トイレ何日分</title>
+<meta name="description" content="家族の人数と備える日数（3日・7日・自由）から、飲み水と調理用の水（1人1日3リットルの目安）、食事の回数、簡易トイレの回数（1人1日5回の目安）を計算。今ある量を入れると足りない分がわかり、賞味期限の近い順の一覧と、期限が過ぎた物の買い足し表も。入れた数字は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bichiku/">
+<meta property="og:title" content="家庭の防災備蓄の量の計算">
+<meta property="og:description" content="人数と日数から、水・食事・簡易トイレの必要な量と足りない分がわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bichiku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"家庭の防災備蓄の量の計算","url":"https://mirai-type-lab.github.io/bichiku/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"水は何リットル備えればいい？","acceptedAnswer":{"@type":"Answer","text":"農林水産省は、飲料用と調理用だけで1人1日3リットルの水が必要と言われており、最低3日分として1人9リットルとしています。首相官邸のページでは、大規模災害では1週間分の備蓄が望ましいとされています。トイレを流す等の生活用水は別に必要です。"}},{"@type":"Question","name":"簡易トイレは何回分？","acceptedAnswer":{"@type":"Answer","text":"成人の1日の排泄回数は平均5回といわれ、経済産業省は1週間分（1人35回分）を推奨しています（内閣府 防災の広報誌）。4人家族なら5×4×7＝140回分です。"}},{"@type":"Question","name":"何日分備えればいい？","acceptedAnswer":{"@type":"Answer","text":"最低3日分、できれば1週間分といわれています。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#222;color:#fff;font-family:inherit;cursor:pointer}
+button.s{background:#e3e7ef;color:#222;padding:4px 8px;font-size:12px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.faq dd a{color:#246}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.note{font-size:12px;color:#666;margin-top:8px}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;vertical-align:middle}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td input{width:80px;font-size:15px;padding:3px 5px}
+.short{color:#b00020;font-weight:700}.ok{color:#1b7a3a}
+.add{display:grid;grid-template-columns:2fr 1.3fr .7fr auto;gap:6px;margin-top:10px}
+.exp{color:#b00020}.soon{color:#8a4b00}
+@media(max-width:420px){.g{grid-template-columns:1fr 120px}.res{grid-template-columns:1fr 1fr}.add{grid-template-columns:1fr 1fr}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>家庭の防災備蓄の量の計算</h1>
+<p class="sub">水・食事・簡易トイレ 何日分？｜入れた数字は送信しません</p>
+<div class="card"><div class="g">
+<span>大人（中学生以上）</span><input id="a" type="number" inputmode="numeric" min="0" value="2">
+<span>子ども（小学生まで）</span><input id="c" type="number" inputmode="numeric" min="0" value="1">
+<span>乳幼児<small>ミルク・おむつの行が出ます</small></span><input id="i" type="number" inputmode="numeric" min="0" value="0">
+<span>ペット<small>フード・水は人と別に</small></span><select id="p"><option value="0">いない</option><option value="1">いる</option></select>
+<span>備える日数<small>最低3日、できれば7日</small></span><select id="dsel"><option value="3">3日</option><option value="7" selected>7日（1週間）</option><option value="x">自由に入れる</option></select>
+<span id="dxl" style="display:none">日数</span><input id="dx" type="number" inputmode="numeric" min="1" value="10" style="display:none">
+</div>
+<div class="res">
+<div>飲み水＋調理用の水<b id="rw">—</b></div>
+<div>食事の回数<b id="rf">—</b></div>
+<div>簡易トイレ<b id="rt">—</b></div>
+</div>
+<p class="note" id="rn"></p>
+</div>
+
+<h2>必要な量と、今ある量</h2>
+<div class="card tw"><table id="tb"></table>
+<p class="note">「1日あたり」は、水とトイレは公的な目安、それ以外は普段使っている量を入れてください（ふだんと同じ物を少し多めに買っておくのが、ローリングストックの考え方です）。2リットルのペットボトルなら、水の行には本数×2を入れます。</p>
+<div class="warn" id="wn" style="display:none"></div>
+</div>
+
+<h2>賞味期限の一覧と買い足し表</h2>
+<div class="card">
+<div class="add"><input id="en" placeholder="品名（例：水2L）"><input id="ed" type="date"><input id="eq" type="number" inputmode="numeric" min="1" value="1" aria-label="数"><button id="eb">足す</button></div>
+<div class="tw"><table id="el" style="margin-top:10px"></table></div>
+<h2 style="margin-top:16px">買い足し候補</h2>
+<div class="tw"><table id="bl"></table></div>
+<p class="note">期限が過ぎた物と、30日以内に切れる物がここに自動で回ります。食べて買い足したら「買い足した」を押すと、新しい期限を入れ直せます。この一覧はこの端末のブラウザにだけ残り、送信しません。</p>
+</div>
+
+<h2>しくみと出どころ</h2>
+<dl class="card faq">
+<dt>水：1人1日3リットル</dt><dd>農林水産省は「飲料用と調理用だけで一人当たり1日3リットルの水が必要」、最低3日分で1人9リットルとしています。湯せんや食器を洗う水、トイレを流す生活用水は別に必要です（<a href="https://www.maff.go.jp/j/zyukyu/foodstock/imadoki/imadoki02_10.html" rel="noopener">農林水産省</a>・<a href="https://www.kantei.go.jp/jp/headline/bousai/sonae.html" rel="noopener">首相官邸</a>）。このページは子どもも大人と同じ3リットルで数えています。</dd>
+<dt>簡易トイレ：1人1日5回</dt><dd>成人の1日の排泄回数は平均5回といわれ、経済産業省は1週間分（1人35回分）を勧めています（<a href="https://www.bousai.go.jp/kohou/kouhoubousai/r06/111/news_08.html" rel="noopener">内閣府 防災の広報誌</a>・<a href="https://www.pref.kanagawa.jp/docs/j8g/bousai/keitaitoirebitiku.html" rel="noopener">神奈川県</a>）。</dd>
+<dt>何日分</dt><dd>最低3日分、できれば1週間分といわれています。大規模な災害では1週間分の備蓄が望ましいとされています（首相官邸）。</dd>
+<dt>食事の回数</dt><dd>1日3食として、人数×日数×3で数えています。主食（ごはん・パン・めん）とおかずを組み合わせ、ふだん食べている物を多めに置いて、古い物から食べて買い足すと、期限切れを減らせます。乳幼児のミルク・離乳食、高齢の家族のやわらかい食事、アレルギー対応の食品などは、農林水産省の「要配慮者のための災害時に備えた食品ストックガイド」も参考にしてください。</dd>
+<dt>ペット</dt><dd>フードと水は人の分とは別に用意します（新宿区は5日分を目安に挙げています）。</dd>
+<dt>カセットボンベ</dt><dd>本数は使い方で大きく変わるので、ふだんの使い方で1日に何本使うかを入れてください。カセットボンベは製造から約7年が使用期限の目安とされています（新宿区）。</dd>
+</dl>
+<div class="links"><a href="../sonae/">家のそなえチェック</a><a href="../news/c/bousai/">防災のニュース</a><a href="../denkidai/">電気代の計算</a><a href="../chokin/">貯金の計算</a><a href="../calendar/">カレンダー</a></div>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信しません（賞味期限の一覧だけ、この端末のブラウザに残します）。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function n(v){v=parseFloat(v);return isFinite(v)&&v>0?v:0}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(v){return(Math.round(v*10)/10).toLocaleString('ja-JP')}
+var LS={get:function(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// URL ?a=&c=&i=&d=
+(function(){try{var q=new URLSearchParams(location.search);['a','c','i'].forEach(function(k){if(q.get(k)!==null)$(k).value=Math.max(0,parseInt(q.get(k))||0)});var d=q.get('d');if(d){d=parseInt(d)||7;if(d==3||d==7)$('dsel').value=String(d);else{$('dsel').value='x';$('dx').value=d}}}catch(e){}})();
+var have=LS.get('bichiku_have')||{},per=LS.get('bichiku_per')||{};
+function days(){return $('dsel').value=='x'?Math.max(1,Math.round(n($('dx').value))||1):parseInt($('dsel').value)}
+function calc(){
+var A=n($('a').value),C=n($('c').value),I=n($('i').value),P=$('p').value=='1',D=days(),ppl=A+C+I;
+$('dx').style.display=$('dxl').style.display=$('dsel').value=='x'?'':'none';
+var rows=[{k:'w',name:'飲み水＋調理用の水',unit:'リットル',per:3*ppl,fix:true,sub:'1人1日3L×'+ppl+'人'},
+{k:'f',name:'食事（主食＋おかず）',unit:'食',per:3*(A+C),fix:true,sub:'1日3食×'+(A+C)+'人'},
+{k:'t',name:'簡易トイレ',unit:'回分',per:5*ppl,fix:true,sub:'1人1日5回×'+ppl+'人'},
+{k:'g',name:'カセットボンベ',unit:'本',per:null}];
+if(I>0){rows.push({k:'m',name:'乳児用ミルク（液体・粉）',unit:'回分',per:null},{k:'o',name:'おむつ',unit:'枚',per:null},{k:'b',name:'離乳食・幼児食',unit:'食',per:null})}
+if(P){rows.push({k:'pf',name:'ペットのフード',unit:'食',per:null},{k:'pw',name:'ペットの水',unit:'リットル',per:null})}
+var h='<tr><th>品目</th><th>1日あたり</th><th>'+D+'日分</th><th>今ある量</th><th>足りない分</th></tr>',wn=[];
+rows.forEach(function(r){var pd=r.fix?r.per:n(per[r.k]),need=pd*D,hv=n(have[r.k]),lack=Math.max(0,need-hv);
+h+='<tr><td>'+r.name+(r.sub?'<br><small style="color:#888">'+r.sub+'</small>':'')+'</td><td>'+(r.fix?fmt(pd):'<input data-per="'+r.k+'" type="number" inputmode="decimal" min="0" value="'+(per[r.k]||'')+'" placeholder="ふだん">')+'</td><td>'+(need?fmt(need)+' '+r.unit:'—')+'</td><td><input data-have="'+r.k+'" type="number" inputmode="decimal" min="0" value="'+(have[r.k]||'')+'"></td><td>'+(need?(lack>0?'<span class="short">'+fmt(lack)+' '+r.unit+'</span>':'<span class="ok">足りている</span>'):'—')+'</td></tr>';
+if(r.k=='w'){$('rw').textContent=fmt(need)+'L';$('rn').textContent='2リットルのペットボトルなら約'+Math.ceil(need/2)+'本。トイレを流す・体をふく等の生活用水は別に必要です。'}
+if(r.k=='f')$('rf').textContent=fmt(need)+'食';
+if(r.k=='t')$('rt').textContent=fmt(need)+'回分';});
+if(I>0)$('rf').textContent+='＋乳幼児';
+if(D<3)wn.push('最低3日分、できれば1週間分が目安といわれています。');
+if(ppl==0)wn.push('人数を入れてください。');
+$('tb').innerHTML=h;$('wn').innerHTML=wn.join('<br>');$('wn').style.display=wn.length?'':'none';
+Array.prototype.forEach.call(document.querySelectorAll('[data-have]'),function(e){e.onchange=function(){have[e.getAttribute('data-have')]=e.value;LS.set('bichiku_have',have);setTimeout(calc,0)}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-per]'),function(e){e.onchange=function(){per[e.getAttribute('data-per')]=e.value;LS.set('bichiku_per',per);setTimeout(calc,0)}});
+try{var u=new URL(location.href);u.searchParams.set('a',A);u.searchParams.set('c',C);u.searchParams.set('i',I);u.searchParams.set('d',D);history.replaceState(null,'',u.pathname+'?'+u.searchParams.toString())}catch(e){}
+}
+['a','c','i','p','dsel','dx'].forEach(function(k){$(k).oninput=calc;$(k).onchange=calc});
+// 賞味期限
+var items=LS.get('bichiku_items')||[];
+function today(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function dd(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function left(s){return Math.round((dd(s)-today())/864e5)}
+function save(){LS.set('bichiku_items',items)}
+function list(){
+items.sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0});
+var h='<tr><th>品名</th><th>数</th><th>期限</th><th>あと</th><th></th></tr>',b='<tr><th>品名</th><th>数</th><th>理由</th><th></th></tr>',nb=0;
+items.forEach(function(it,ix){var L=left(it.d),cl=L<0?'exp':L<=30?'soon':'';
+h+='<tr><td>'+esc(it.n)+'</td><td>'+it.q+'</td><td>'+it.d.replace(/-/g,'/')+'</td><td class="'+cl+'">'+(L<0?'過ぎた':L+'日')+'</td><td><button class="s" data-del="'+ix+'">消す</button></td></tr>';
+if(L<=30){nb++;b+='<tr><td>'+esc(it.n)+'</td><td>'+it.q+'</td><td class="'+cl+'">'+(L<0?'期限が過ぎた':'あと'+L+'日')+'</td><td><button class="s" data-buy="'+ix+'">買い足した</button></td></tr>'}});
+$('el').innerHTML=items.length?h:'<tr><td>まだありません。上から品名と期限を足してください。</td></tr>';
+$('bl').innerHTML=nb?b:'<tr><td>今は買い足す物はありません。</td></tr>';
+Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(e){e.onclick=function(){items.splice(+e.getAttribute('data-del'),1);save();list()}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'),function(e){e.onclick=function(){var it=items[+e.getAttribute('data-buy')];var nd=prompt('新しく買った「'+it.n+'」の期限（例：2028-01-31）',it.d);if(nd&&/^\d{4}-\d{2}-\d{2}$/.test(nd)){it.d=nd;save();list()}}});
+}
+$('eb').onclick=function(){var nm=$('en').value.trim(),d=$('ed').value,q=Math.max(1,parseInt($('eq').value)||1);if(!nm||!d){alert('品名と期限を入れてください');return}items.push({n:nm.slice(0,40),d:d,q:q});save();$('en').value='';list()};
+calc();list();
+</script>
+</body>
+</html>
