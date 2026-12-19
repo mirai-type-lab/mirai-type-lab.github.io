@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>後期高齢者医療の保険料の計算｜年金・所得からいくら？軽減も</title>
+<meta name="description" content="後期高齢者医療（75歳以上など）の保険料の目安を、年金・給与・その他の所得から計算。均等割の7割・5割・2割軽減、会社の健康保険の被扶養者だった人の軽減、賦課限度額、75歳の誕生月からの月割りに対応。東京都は令和8・9年度の料率を内蔵、ほかの地域は料率を入れて計算。入れた内容は送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/koukihokenryo/">
+<meta property="og:title" content="後期高齢者医療の保険料の計算｜いくら・軽減・月割り">
+<meta property="og:description" content="年金と所得から、後期高齢者医療の保険料の年額・月額の目安がわかる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/koukihokenryo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"後期高齢者医療の保険料の計算","url":"https://mirai-type-lab.github.io/koukihokenryo/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"後期高齢者医療の保険料はどう決まる？","acceptedAnswer":{"@type":"Answer","text":"全員が同じ額の「均等割」と、前の年の所得から基礎控除43万円を引いた額に率をかける「所得割」の合計です。率は都道府県ごとの広域連合が2年ごとに決めます。"}},{"@type":"Question","name":"東京都の令和8年度の保険料率は？","acceptedAnswer":{"@type":"Answer","text":"医療分は均等割53,300円・所得割率9.88％・限度額85万円、子ども・子育て支援金分は均等割1,300円・所得割率0.26％・限度額2万1千円です（東京都・大田区・文京区の案内）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+label.f{display:block;font-size:13px;margin-top:10px}
+select,input[type=number],input[type=date]{font-size:16px;padding:5px 6px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+label.ck{display:flex;gap:6px;align-items:flex-start;font-size:14px;margin:8px 0 4px}
+label.ck input{margin-top:6px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.note{font-size:12px;color:#666;margin-top:8px}
+.note a{color:#555}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ok{font-size:14px;background:#eef7ee;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left}th{background:#f3f6fb;font-weight:600}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>後期高齢者医療の保険料の計算</h1>
+<p class="sub">年金・所得から年額と月額の目安｜入れた内容は送信しません</p>
+<div class="card">
+<label class="f">住んでいる都道府県（広域連合）
+<select id="pref"><option value="tokyo">東京都（料率を内蔵）</option><option value="other">ほかの道府県（料率を自分で入れる）</option></select></label>
+<div id="otherBox" class="hide">
+<p class="note">お住まいの広域連合のページ・保険料の通知にある料率を入れてください。</p>
+<label class="f">均等割額（年額・円）<input type="number" id="okin" value="50000" min="0"></label>
+<label class="f">所得割率（％）<input type="number" id="oritsu" value="9" step="0.01" min="0"></label>
+<label class="f">賦課限度額（円）<input type="number" id="ogen" value="850000" min="0"></label>
+</div>
+<p class="note" id="period"></p>
+<h2>本人の前の年の収入</h2>
+<label class="f">公的年金の収入（年額・円、遺族年金・障害年金は入れない）<input type="number" id="nen" value="1800000" min="0" step="10000"></label>
+<label class="f">給与の収入（年額・円）<input type="number" id="kyu" value="0" min="0" step="10000"></label>
+<label class="f">そのほかの所得（年額・円、事業・不動産などの「所得」）<input type="number" id="sono" value="0" min="0" step="10000"></label>
+<h2>世帯のこと（均等割の軽減の判定）</h2>
+<label class="f">同じ世帯で後期高齢者医療に入っている人の数（本人を入れて）<select id="hn"><option>1</option><option>2</option><option>3</option></select></label>
+<label class="f">世帯主・ほかの被保険者の所得の合計（本人以外・年金は65歳以上の特別控除15万円を引く前の「所得」・円）<input type="number" id="other" value="0" min="0" step="10000"></label>
+<label class="f">世帯で年金・給与の収入がある人の数（年金125万円超・給与55万円超の人。本人を入れて）<select id="ne"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+<label class="ck"><input type="checkbox" id="fuyo">75歳になる前日まで、会社の健康保険などの<b>被扶養者</b>だった（国民健康保険ではない）。加入から2年以内</label>
+<label class="f">75歳の誕生日（今年度に75歳になる人だけ。月割りに使う）<input type="date" id="bd"></label>
+</div>
+<div class="res">
+<div>年額の目安<b id="r1">—</b></div>
+<div>月あたり<b id="r2">—</b></div>
+<div>均等割（軽減後）<b id="r3">—</b></div>
+<div>所得割<b id="r4">—</b></div>
+</div>
+<div id="out"></div>
+<div id="w"></div>
+<h2>しくみ</h2>
+<div class="card"><dl class="faq">
+<dt>保険料＝均等割＋所得割</dt><dd>均等割は全員が同じ額。所得割は、前の年の所得の合計から基礎控除43万円（合計所得金額2,400万円以下の時）を引いた「賦課のもとになる所得金額」に所得割率をかけた額です。どちらも医療分と子ども・子育て支援金分があり、それぞれ限度額で頭打ちです。</dd>
+<dt>東京都の料率（令和8年度）</dt><dd>医療分：均等割53,300円・所得割率9.88％・限度額85万円。子ども・子育て支援金分：均等割1,300円・所得割率0.26％・限度額2万1千円。令和9年度の支援金分は国の指示で令和8年度中に計算し直されます。</dd>
+<dt>均等割の軽減（令和8年度）</dt><dd>世帯主と被保険者の所得の合計（65歳以上は年金所得からさらに15万円を引く）が、43万円＋10万円×（年金・給与の収入がある人の数−1）以下なら7割（東京都の医療分は7.2割）、そこに31万円×被保険者の数を足した額以下なら5割、57万円×被保険者の数を足した額以下なら2割軽減。</dd>
+<dt>被扶養者だった人</dt><dd>加入から2年間、均等割が5割軽減。所得割は当面かかりません。ほかの軽減と重なる時は大きいほうです。</dd>
+<dt>東京都独自の所得割の軽減</dt><dd>賦課のもとになる所得金額が15万円までなら5割、20万円までなら2.5割、所得割が軽くなります（このページでは医療分に当てています）。</dd>
+<dt>払い方</dt><dd>年金が年18万円以上などの条件にあえば年金から天引き（特別徴収、年6回：4・6・8・10・12・2月）。そうでなければ納付書や口座振替（普通徴収）で、回数は市区町村によって違います。75歳になった年は、最初しばらく普通徴収になるのがふつうです。</dd>
+</dl></div>
+<p class="note">出典：<a href="https://www.hokeniryo.metro.tokyo.lg.jp/kenkou/kokuho/kouki/sikumi.html" rel="noopener">東京都保健医療局「保険料の仕組み」</a>・<a href="https://www.city.ota.tokyo.jp/seikatsu/kokunen/kouki_k_iryou/hokenryou/koukihokenryo.html" rel="noopener">大田区「保険料の計算方法について」</a>・<a href="https://www.city.bunkyo.lg.jp/b021/p000509.html" rel="noopener">文京区「保険料の決め方」</a>。年金・給与の所得は所得税・住民税の計算（令和7年分以降の給与所得控除 最低65万円）で出しています。100円未満は切り捨て。実際の額は届いた通知で確かめてください。</p>
+<p class="links"><a href="../kokuho/?utm_source=koukihokenryo&amp;utm_medium=site&amp;utm_campaign=kokuho">国民健康保険料</a><a href="../kaigohoken/?utm_source=koukihokenryo&amp;utm_medium=site&amp;utm_campaign=kaigohoken">介護保険料</a><a href="../nenkinshotoku/?utm_source=koukihokenryo&amp;utm_medium=site&amp;utm_campaign=nenkinshotoku">年金の所得・税金</a><a href="../nenkin-bi/?utm_source=koukihokenryo&amp;utm_medium=site&amp;utm_campaign=nenkin-bi">年金の振込日</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた内容はこのページの中だけで計算し、送信・保存しません。目安であり、実際の額・受け取れる人はお住まいの市区町村・後期高齢者医療広域連合の通知に従ってください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<script>
+var $=function(i){return document.getElementById(i)};
+// 料率は2年ごと。期間を過ぎたら「次の料率を確認」と出す。
+var RATES=[{from:'2026-04-01',to:'2028-03-31',label:'令和8・9年度',tokyo:{ik:53300,ir:9.88,ig:850000,ck:1300,cr:0.26,cg:21000,k7:0.72},
+ gen:{b:430000,per:100000,h5:310000,h2:570000}}];
+var fmtY=function(n){return Math.round(n).toLocaleString('ja-JP')+'円'};
+function curRate(now){var t=now.toISOString().slice(0,10);for(var i=0;i<RATES.length;i++)if(t>=RATES[i].from&&t<=RATES[i].to)return RATES[i];return null}
+function nenShotoku(x){if(x<=1100000)return 0;if(x<3300000)return x-1100000;if(x<4100000)return x*0.75-275000;if(x<7700000)return x*0.85-685000;if(x<10000000)return x*0.95-1455000;return x-1955000}
+function kyuShotoku(x){if(x<=650000)return 0;if(x<1900000)return x-650000;if(x<3600000)return Math.floor(x*0.7)-80000;if(x<6600000)return Math.floor(x*0.8)-440000;if(x<8500000)return Math.floor(x*0.9)-1100000;return x-1950000}
+var f100=function(n){return Math.floor(n/100)*100};
+var num=function(i){var v=parseFloat($(i).value);return isNaN(v)||v<0?0:v};
+function calc(){
+ var now=new Date(),R=curRate(now),w=[],pref=$('pref').value;
+ $('otherBox').className=(pref==='other'||!R)?'':'hide';
+ if(R)$('period').textContent='使っている料率：'+R.label+'（'+R.from.slice(0,4)+'年4月〜'+R.to.slice(0,4)+'年3月）';
+ else{$('period').textContent='内蔵の料率の期間（'+RATES[RATES.length-1].label+'）が終わりました。次の料率を広域連合の案内で確かめて、下に入れてください。';}
+ var g=(R||RATES[RATES.length-1]).gen,T;
+ if(pref==='tokyo'&&R)T=R.tokyo;else T={ik:num('okin'),ir:num('oritsu'),ig:num('ogen'),ck:0,cr:0,cg:0,k7:0.7};
+ var ns=nenShotoku(num('nen')),ks=kyuShotoku(num('kyu')),so=num('sono');
+ var gokei=ns+ks+so,moto=Math.max(0,gokei-430000);
+ // 均等割の軽減判定（65歳以上の年金所得は15万円を引く）
+ var hantei=Math.max(0,ns-150000)+ks+so+num('other');
+ var hn=+$('hn').value,ne=+$('ne').value,base=g.b+g.per*Math.max(0,ne-1),kei=0,kname='なし';
+ if(hantei<=base){kei=7;kname='7割'}else if(hantei<=base+g.h5*hn){kei=5;kname='5割'}else if(hantei<=base+g.h2*hn){kei=2;kname='2割'}
+ var rI=kei===7?T.k7:kei/10,rC=kei/10,fuyo=$('fuyo').checked;
+ if(fuyo&&rI<0.5){rI=0.5;rC=Math.max(rC,0.5);kname='5割（被扶養者だった人）'}
+ var kinI=T.ik*(1-rI),kinC=T.ck*(1-rC);
+ var shoI=fuyo?0:moto*T.ir/100,shoC=fuyo?0:moto*T.cr/100;
+ if(pref==='tokyo'&&R&&!fuyo){if(moto<=150000)shoI*=0.5;else if(moto<=200000)shoI*=0.75}
+ var iryo=Math.min(f100(kinI+shoI),T.ig),kodomo=T.ck?Math.min(f100(kinC+shoC),T.cg):0,nen=iryo+kodomo;
+ if(T.ig&&kinI+shoI>T.ig)w.push('医療分が限度額（'+fmtY(T.ig)+'）で頭打ちになっています。');
+ // 月割り（今年度に75歳になる人）
+ var months=12,bd=$('bd').value;
+ if(bd){var b=new Date(bd+'T00:00:00'),fyS=now.getMonth()>=3?now.getFullYear():now.getFullYear()-1,y75=b.getFullYear()+75,m75=b.getMonth(); // 誕生日当日から加入
+  var s75=new Date(y75,m75,b.getDate()),fs=new Date(fyS,3,1),fe=new Date(fyS+1,2,31);
+  if(s75>=fs&&s75<=fe){months=(fyS+1-y75)*12+2-m75+1;w.push('75歳の誕生日の月から3月までの'+months+'か月分で計算しています（月割り）。')}
+  else if(s75>fe)w.push('まだ後期高齢者医療に入る年度ではありません（'+s75.getFullYear()+'年'+(s75.getMonth()+1)+'月から）。年額は入った後の1年分の目安です。');
+ }
+ var getsu=f100(nen*months/12);
+ $('r1').textContent=fmtY(getsu);$('r2').textContent=fmtY(getsu/months);
+ $('r3').textContent=fmtY(f100(kinI)+f100(kinC));$('r4').textContent=fmtY(f100(shoI)+f100(shoC));
+ $('out').innerHTML='<div class="ok">所得の合計 '+fmtY(gokei)+'（年金 '+fmtY(ns)+'・給与 '+fmtY(ks)+'・そのほか '+fmtY(so)+'）→ 賦課のもとになる所得金額 <b>'+fmtY(moto)+'</b>。均等割の軽減：<b>'+kname+'</b>（判定に使った世帯の所得 '+fmtY(hantei)+'）。'+(T.ck?'内訳：医療分 '+fmtY(iryo)+'＋子ども・子育て支援金分 '+fmtY(kodomo)+'（1年分）。':'')+'</div>'+(fuyo?'<div class="note">被扶養者だった人は所得割がかかりません（当面）。</div>':'');
+ $('w').innerHTML=w.map(function(x){return '<div class="warn">'+x+'</div>'}).join('');
+ try{var q=new URLSearchParams({p:pref,n:$('nen').value,k:$('kyu').value,s:$('sono').value,o:$('other').value,h:$('hn').value,e:$('ne').value});if(fuyo)q.set('f','1');history.replaceState(null,'','?'+q)}catch(e){}
+ if(typeof gtag==='function')gtag('event','koukihokenryo_calc',{pref:pref});
+}
+try{var P=new URLSearchParams(location.search),M={p:'pref',n:'nen',k:'kyu',s:'sono',o:'other',h:'hn',e:'ne'};for(var k in M)if(P.has(k))$(M[k]).value=P.get(k);if(P.get('f')==='1')$('fuyo').checked=true}catch(e){}
+['pref','okin','oritsu','ogen','nen','kyu','sono','hn','other','ne','fuyo','bd'].forEach(function(i){$(i).onchange=calc;$(i).oninput=calc});
+calc();
+</script>
+</body>
+</html>
