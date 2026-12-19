@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>マイナンバーカード・電子証明書・運転免許証の更新時期の計算｜いつから？あと何日？</title>
+<meta name="description" content="生年月日と発行日・有効期限から、マイナンバーカードと電子証明書の有効期限・更新できる日（3か月前から）、運転免許証の更新期間（誕生日の前後1か月）と高齢者講習・認知機能検査が要るかを計算します。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/koushin/">
+<meta property="og:title" content="マイナンバーカード・免許の更新時期の計算">
+<meta property="og:description" content="有効期限・更新できる期間・あと何日を日付から計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/koushin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"マイナンバーカード・電子証明書・運転免許証の更新時期の計算","url":"https://mirai-type-lab.github.io/koushin/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"マイナンバーカードの有効期限は？","acceptedAnswer":{"@type":"Answer","text":"カード発行時に18歳以上なら発行から10回目の誕生日まで、18歳未満なら5回目の誕生日までです（デジタル庁）。"}},{"@type":"Question","name":"電子証明書の有効期限は？","acceptedAnswer":{"@type":"Answer","text":"年齢に関わらず、電子証明書の発行から5回目の誕生日までです。更新は有効期限の3か月前から、市区町村の窓口でできます。"}},{"@type":"Question","name":"運転免許証の更新期間は？","acceptedAnswer":{"@type":"Answer","text":"誕生日の1か月前から誕生日の1か月後までの2か月間です。最後の日が土日・祝日・年末年始なら翌開庁日まで延びます（静岡県警察）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+label.f{display:block;font-size:13px;margin-top:10px}
+select,input[type=number],input[type=date]{font-size:16px;padding:5px 6px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+label.ck{display:flex;gap:6px;align-items:center;font-size:14px;margin:4px 0}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.note{font-size:12px;color:#666;margin-top:8px}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ok{font-size:14px;background:#eef7ee;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<style>.big{font-size:22px;font-weight:700;text-align:center;margin:4px 0}.ics{display:inline-block;margin-top:8px;padding:6px 10px;border-radius:6px;border:1px solid #222;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2>*{min-width:0}</style>
+</head>
+<body>
+<div class="wrap">
+<h1>更新時期の計算</h1>
+<p class="sub">マイナンバーカード・電子証明書・運転免許証｜日付から計算するので毎年そのまま使えます</p>
+<div class="card">
+<label class="f">生年月日<input type="date" id="bd"></label>
+</div>
+<h2>マイナンバーカード・電子証明書</h2>
+<div class="card">
+<div class="row2">
+<label class="f">カードの発行日<input type="date" id="cd"></label>
+<label class="f">電子証明書の発行日<input type="date" id="ed"></label>
+</div>
+<p class="note">発行日はカードを受け取った日が目安です（カードの表の有効期限が分かる人は、その日付と比べてください）。電子証明書を窓口で更新した人は、その日を入れてください。空なら発行日と同じにします。</p>
+<label class="ck"><input type="checkbox" id="old">20歳未満で、2022年3月31日以前に交付を申請した</label>
+<div id="mres"></div>
+</div>
+<h2>運転免許証</h2>
+<div class="card">
+<label class="f">免許証の有効期限（「○年○月○日まで有効」の日）<input type="date" id="le"></label>
+<label class="ck"><input type="checkbox" id="vio">75歳以上で、過去3年間に一定の違反がある</label>
+<div id="lres"></div>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>マイナンバーカードの有効期限は？</dt><dd>カード発行時に<b>18歳以上</b>なら発行から<b>10回目の誕生日</b>まで、<b>18歳未満</b>なら<b>5回目の誕生日</b>までです。2022年3月31日以前に申請した20歳未満の人も5回目の誕生日までです。</dd>
+<dt>電子証明書の有効期限は？</dt><dd>年齢に関わらず、電子証明書の発行から<b>5回目の誕生日</b>までです。カードより先に切れることが多いので注意してください。</dd>
+<dt>いつから更新できる？</dt><dd>カードも電子証明書も<b>有効期限の3か月前から</b>です。期限の2〜3か月前をめどに、J-LISから「有効期限通知書」が届きます。電子証明書の更新は市区町村の窓口で、手数料はかかりません（オンラインではできません）。</dd>
+<dt>電子証明書が切れたらマイナ保険証は？</dt><dd>オンラインの本人確認や電子申請は使えなくなります。保険証としては、有効期限の月の末日から3か月間は使えます（デジタル庁）。</dd>
+<dt>免許の更新期間は？</dt><dd>誕生日の<b>1か月前（前の月の同じ日）から1か月後まで</b>の2か月間です。最後の日が土日・祝日・年末年始なら翌開庁日まで延びます。</dd>
+<dt>高齢者講習・認知機能検査は？</dt><dd>更新期間が終わる日に<b>70歳以上</b>なら高齢者講習、<b>75歳以上</b>なら認知機能検査も要ります。75歳以上で一定の違反歴がある人は運転技能検査もあり、合格しないと更新できません。どれも満了日の6か月前から受けられ、警察から案内のはがきが届きます。</dd>
+</dl>
+<p class="links"><a href="../nenkin-bi/?utm_source=koushin&amp;utm_medium=site&amp;utm_campaign=nenkin-bi">年金の振込日</a><a href="../shigo-tetsuzuki/?utm_source=koushin&amp;utm_medium=site&amp;utm_campaign=shigo-tetsuzuki">手続きの期限</a><a href="../koukihokenryo/?utm_source=koushin&amp;utm_medium=site&amp;utm_campaign=koukihokenryo">後期高齢者の保険料</a><a href="../?utm_source=koushin&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<p class="note">出どころ：デジタル庁「マイナンバーカードおよび電子証明書の有効期限・更新」（2026年11月30日更新）、静岡県警察「運転免許証の更新」・長野県警察「運転免許証等の更新案内」、茨城県警察「高齢者講習等」、警察庁 令和8年版警察白書 第5章。</p>
+<footer>運営：未来タイプ診断ラボ／このページは何も送信・保存しません。計算は決まりから出した目安です。正しい期限はカード・免許証の表示、有効期限通知書、警察からのはがきで確かめてください。2月29日生まれの人は平年は2月28日として計算しています。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var W='日月火水木金土';
+function k(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function nth(y,m,n){var d=new Date(y,m,1),o=(8-d.getDay())%7;return new Date(y,m,1+o+(n-1)*7)}
+var HC={};
+function hol(y){if(HC[y])return HC[y];var h={},a=function(m,d,n){h[k(new Date(y,m-1,d))]=n};
+a(1,1,'元日');h[k(nth(y,0,2))]='成人の日';a(2,11,'建国記念の日');a(2,23,'天皇誕生日');
+a(3,Math.floor(20.8431+0.242194*(y-1980)-Math.floor((y-1980)/4)),'春分の日');a(4,29,'昭和の日');a(5,3,'憲法記念日');a(5,4,'みどりの日');a(5,5,'こどもの日');
+h[k(nth(y,6,3))]='海の日';a(8,11,'山の日');h[k(nth(y,8,3))]='敬老の日';a(9,Math.floor(23.2488+0.242194*(y-1980)-Math.floor((y-1980)/4)),'秋分の日');
+h[k(nth(y,9,2))]='スポーツの日';a(11,3,'文化の日');a(11,23,'勤労感謝の日');
+var ks=Object.keys(h);ks.forEach(function(s){var p=s.split('-'),d=new Date(+p[0],p[1]-1,+p[2]);if(d.getDay()===0){var e=new Date(d);do{e.setDate(e.getDate()+1)}while(h[k(e)]);h[k(e)]='振替休日'}});
+for(var d=new Date(y,0,2);d.getFullYear()===y;d.setDate(d.getDate()+1)){var b=new Date(d),f=new Date(d);b.setDate(b.getDate()-1);f.setDate(f.getDate()+1);if(!h[k(d)]&&d.getDay()!==0&&h[k(b)]&&h[k(f)])h[k(d)]='国民の休日'}
+return HC[y]=h}
+function isOff(d){var g=d.getDay(),m=d.getMonth(),dt=d.getDate();return g===0||g===6||!!hol(d.getFullYear())[k(d)]||(m===0&&dt<=3)||(m===11&&dt===31)}
+function isOff(d){var g=d.getDay(),m=d.getMonth(),dt=d.getDate();return g===0||g===6||!!hol(d.getFullYear())[k(d)]||(m===0&&dt<=3)||(m===11&&dt>=29)}
+function pd(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function bdy(b,y){var m=b.getMonth(),d=b.getDate();if(m===1&&d===29&&!(y%4===0&&(y%100!==0||y%400===0)))d=28;return new Date(y,m,d)}
+function addM(d,n){var r=new Date(d.getFullYear(),d.getMonth()+n,1),last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();r.setDate(Math.min(d.getDate(),last));return r}
+function age(b,d){var a=d.getFullYear()-b.getFullYear();if(d<bdy(b,d.getFullYear()))a--;return a}
+function nthB(b,from,n){var y=from.getFullYear(),c=bdy(b,y);if(c<=from)c=bdy(b,++y);return bdy(b,y+n-1)}
+function fmt(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+W[d.getDay()]+'）'}
+var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+function left(d){var n=Math.round((d-t0)/864e5);return n>0?'あと'+n+'日':n===0?'今日':Math.abs(n)+'日すぎています'}
+function ymd(d){return ''+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+var EV={};
+function ics(id){var e=EV[id];if(!e)return;var n=new Date(e[0]);n.setDate(n.getDate()+1);
+var s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//mirai-type-lab//koushin//JA\r\nBEGIN:VEVENT\r\nUID:'+id+ymd(e[0])+'@mirai-type-lab\r\nDTSTAMP:'+ymd(t0)+'T000000Z\r\nDTSTART;VALUE=DATE:'+ymd(e[0])+'\r\nDTEND;VALUE=DATE:'+ymd(n)+'\r\nSUMMARY:'+e[1]+'\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download=id+'.ics';document.body.appendChild(a);a.click();a.remove();if(typeof gtag==='function')gtag('event','koushin_ics')}
+function box(t,d,sub){return '<div><span>'+t+'</span><b>'+fmt(d)+'</b>'+(sub||left(d))+'</div>'}
+function calc(){var b=pd($('bd').value),c=pd($('cd').value),e=pd($('ed').value)||c,l=pd($('le').value);EV={};
+var q=new URLSearchParams();if($('bd').value)q.set('b',$('bd').value);if($('cd').value)q.set('c',$('cd').value);if($('ed').value)q.set('e',$('ed').value);if($('le').value)q.set('l',$('le').value);if($('old').checked)q.set('o','1');if($('vio').checked)q.set('v','1');
+history.replaceState(null,'',q.toString()?'?'+q:location.pathname);
+var h='';
+if(b&&c){var a=age(b,c),five=a<18||($('old').checked&&a<20),ce=nthB(b,c,five?5:10),ee=nthB(b,e,5),cs=addM(ce,-3),es=addM(ee,-3);
+EV.card=[cs,'マイナンバーカードの更新ができる（期限 '+fmt(ce)+'）'];EV.cert=[es,'電子証明書の更新ができる（期限 '+fmt(ee)+'）'];
+h+='<p class="note">カード発行時の年齢：'+a+'歳 → カードは発行から<b>'+(five?5:10)+'回目</b>の誕生日まで</p><div class="res">'+box('カードの有効期限',ce)+box('カードを更新できる日',cs,cs<=t0&&t0<=ce?'<span style="color:#1a7f37">今、更新できます</span>':left(cs))+box('電子証明書の有効期限',ee)+box('電子証明書を更新できる日',es,es<=t0&&t0<=ee?'<span style="color:#1a7f37">今、更新できます</span>':left(es))+'</div>';
+if(ee<ce)h+='<p class="warn">電子証明書はカードより先に切れます（'+fmt(ee)+'）。窓口で更新すると、新しい発行日から5回目の誕生日までになります。</p>';
+if(ee<t0||ce<t0)h+='<p class="warn">期限がすぎています。お住まいの市区町村の窓口に問い合わせてください。</p>';
+h+='<button class="ics" onclick="ics(\'cert\')">電子証明書の更新開始日をカレンダーへ</button> <button class="ics" onclick="ics(\'card\')">カードの更新開始日をカレンダーへ</button>';}
+else h='<p class="note">生年月日とカードの発行日を入れると計算します。</p>';
+$('mres').innerHTML=h;
+var g='';
+if(b&&l){var bd=bdy(b,l.getFullYear());if(bd>l)bd=bdy(b,l.getFullYear()-1);var st=addM(bd,-1),en=addM(bd,1),ext='';while(isOff(en)){en.setDate(en.getDate()+1);ext='（最後の日が休みのため延長）'}
+var ag=age(b,en);EV.lic=[st,'運転免許の更新期間スタート（'+fmt(en)+'まで）'];
+g='<div class="res">'+box('更新期間のはじめ',st,st<=t0&&t0<=en?'<span style="color:#1a7f37">今、更新期間です</span>':left(st))+box('更新期間の終わり'+ext,en)+'</div>';
+g+='<p class="note">更新期間が終わる日の年齢：'+ag+'歳</p>';
+if(ag>=75)g+='<p class="warn">75歳以上：<b>認知機能検査</b>と<b>高齢者講習</b>が要ります'+($('vio').checked?'。一定の違反歴があるので<b>運転技能検査</b>も要り、合格しないと更新できません':'')+'。満了日の6か月前（'+fmt(addM(en,-6))+'ごろ）から受けられます。はがきが届いたら早めに予約を。</p>';
+else if(ag>=70)g+='<p class="warn">70歳以上：<b>高齢者講習</b>が要ります。満了日の6か月前（'+fmt(addM(en,-6))+'ごろ）から受けられます。はがきが届いたら早めに予約を。</p>';
+if(en<t0)g+='<p class="warn">更新期間がすぎています。失効の手続きは都道府県警察の案内を確かめてください。</p>';
+if(Math.abs(addM(bd,1)-l)>3*864e5)g+='<p class="note">入れた有効期限が「誕生日の1か月後」と合いません。生年月日と有効期限をもう一度確かめてください（期間前に更新した人などは違うことがあります）。</p>';
+g+='<button class="ics" onclick="ics(\'lic\')">更新期間のはじめをカレンダーへ</button>';}
+else g='<p class="note">生年月日と免許証の有効期限を入れると計算します。</p>';
+$('lres').innerHTML=g;
+if((b&&c)||(b&&l)){if(typeof gtag==='function')gtag('event','koushin_calc')}}
+var P=new URLSearchParams(location.search);[['b','bd'],['c','cd'],['e','ed'],['l','le']].forEach(function(x){if(P.get(x[0]))$(x[1]).value=P.get(x[0])});$('old').checked=P.get('o')==='1';$('vio').checked=P.get('v')==='1';
+['bd','cd','ed','le','old','vio'].forEach(function(i){$(i).addEventListener('change',calc)});calc();
+</script>
+</body>
+</html>
