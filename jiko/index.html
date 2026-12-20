@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>消滅時効の計算｜貸したお金・代金・損害賠償は何年でいつ時効？</title>
+<meta name="description" content="貸したお金・売掛金・代金などの債権や、不法行為による損害賠償の消滅時効がいつ完成するかを、2020年4月1日施行の改正民法（知った時から5年・行使できる時から10年、不法行為は3年・20年、生命・身体は5年・20年）で計算。改正前の契約は旧法と表示。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jiko/">
+<meta property="og:title" content="消滅時効の計算｜いつ時効？（改正民法）">
+<meta property="og:description" content="債権の種類と日付を入れると、改正民法の5年・10年などで時効の完成日がわかります。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jiko/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"消滅時効の計算","url":"https://mirai-type-lab.github.io/jiko/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"貸したお金は何年で時効？","acceptedAnswer":{"@type":"Answer","text":"2020年4月1日以後に貸した（契約した）お金は、返してもらえることを知った時から5年、返してもらえる時（返済期限）から10年の、いずれか早いほうで時効が完成します。ふつうは返済期限を知っているので、返済期限から5年です。2020年3月31日以前の契約は改正前の民法が使われます。"}},{"@type":"Question","name":"時効の日が過ぎたら自動で払わなくてよくなる？","acceptedAnswer":{"@type":"Answer","text":"時効は、期間が過ぎたうえで「時効を援用する」と相手に伝えて初めて効果が出ます。また、期間の途中で借りた側が支払いや一部の返済で債務を認めた（承認）時や、裁判を起こされた時などは、時効が新たに進んだり完成が延びたりします。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 180px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 4px;font-size:15px}
+.big b{font-size:24px}
+.ok{color:#2b8a3e}.ng{color:#c92a2a}.mid{color:#b35c00}
+ul.ck{list-style:none;font-size:14px;margin-top:6px}ul.ck li{padding:5px 0;border-bottom:1px solid #eef}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th,td{border:1px solid #e3e7ef;padding:6px;text-align:left;vertical-align:top}
+th{background:#f0f3f9}
+ol.st{font-size:14px;margin-left:1.4em}ol.st li{margin:4px 0}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+@media(max-width:420px){.g{grid-template-columns:1fr}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>消滅時効の計算</h1>
+<p class="sub">貸したお金・代金・損害賠償は、いつ時効になる？（2020年4月1日施行の改正民法）</p>
+<div class="card">
+<div class="g">
+<span>権利の種類</span>
+<select id="t">
+<option value="ippan">お金を払ってもらう権利（貸したお金・売掛金・代金・報酬・家賃など）</option>
+<option value="seimei">契約違反でけがをした・亡くなった時の損害賠償（安全配慮義務など）</option>
+<option value="fuho">不法行為の損害賠償（物を壊された・お金をだまし取られた など）</option>
+<option value="fuhos">不法行為で人がけがをした・亡くなった時の損害賠償（交通事故のけがなど）</option>
+</select>
+<span id="gl">契約した日<small>お金を貸す・売る約束をした日（原因の契約の日）</small></span><input id="g" type="date">
+<span id="kl">権利を使える日<small>返済期限・支払期日。不法行為は、その行為の日</small></span><input id="k" type="date">
+<span id="sl">そのことを知った日<small>期限を知っていれば上と同じ日。不法行為は「損害と相手を知った日」</small></span><input id="s" type="date">
+</div>
+<p class="big" id="res"></p>
+<ul class="ck" id="ck"></ul>
+</div>
+
+<h2>改正民法の時効の期間</h2>
+<table>
+<tr><th>権利</th><th>知った時から</th><th>使える時（行為の時）から</th></tr>
+<tr><td>債権の原則</td><td>5年</td><td>10年</td></tr>
+<tr><td>人の生命・身体の侵害による損害賠償（契約違反）</td><td>5年</td><td>20年</td></tr>
+<tr><td>不法行為の損害賠償</td><td>3年（損害と加害者を知った時）</td><td>20年（不法行為の時）</td></tr>
+<tr><td>不法行為で人の生命・身体を侵害した損害賠償</td><td>5年</td><td>20年</td></tr>
+</table>
+<p class="note">いずれか早いほうが過ぎた時に時効が完成します。職業ごとの短い時効（飲食代1年・診療報酬3年など）と商事時効（5年）は廃止されました。不法行為の20年は、改正で「時効期間」と明記されました。</p>
+
+<h2>日の数え方</h2>
+<ol class="st">
+<li>初日は数えません（民法140条）。期間は、起算日から数えて年の応当日の前日で終わります。たとえば2021年4月10日に知った時の5年は、2026年4月10日の終わりまで。</li>
+<li>応当日が無い時（2月29日から数えて平年に当たる時）は、その月の末日で終わります。</li>
+<li>このページは、最後の日が土日祝日でも延ばしていません。</li>
+</ol>
+
+<h2>時効が進まなくなる・やり直しになる時</h2>
+<ul class="ck">
+<li><b>更新（はじめから数え直し）</b>：相手が債務を認めた（承認。一部の支払いや「待ってほしい」もふくむ）・判決などで権利が確定した・強制執行が終わった</li>
+<li><b>完成猶予（しばらく完成しない）</b>：裁判・支払督促・調停などを起こした、催告（内容証明などで請求）してから6か月、仮差押え・仮処分の終了から6か月、協議を行う旨を書面で合意した時（1年まで）、天災などで手続きができない時（障害がなくなってから3か月）</li>
+<li>期間が過ぎても、時効は「援用する」と相手に伝えないと効果が出ません</li>
+</ul>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>2020年3月31日以前の契約は？</dt><dd>改正前の民法が使われます。施行日以後に生じた債権でも、原因の契約が施行日前なら改正前の規定です（改正法附則10条）。改正前は、一般の債権10年・商事債権5年・職業別の短期時効（1〜3年）などがあり、このページでは計算しません。</dd>
+<dt>2020年3月31日以前の不法行為は？</dt><dd>経過措置が別に定められていて、このページでは計算しません。弁護士・司法書士、法テラスにご相談ください。</dd>
+<dt>給料・残業代・税金・年金は？</dt><dd>労働基準法や税・年金の法律で別の期間が定められていて、このページの対象外です。</dd>
+<dt>来年も使える？</dt><dd>日付で切り替わる表ではなく民法の決まりで計算するので、通年・毎年そのまま使えます。法律が改められた時はこのページを直します。</dd>
+</dl>
+<p class="note">出典：法務省「民法（債権関係）の改正に関する説明資料－重要な実質改正事項－」（消滅時効 p.1〜11）、改正民法166条・167条・724条・724条の2・147〜152条・161条、附則10条。このページは目安で、法律上の判断ではありません。個別の事情は弁護士・司法書士、法テラス（0570-078374）、消費生活センター（188）へ。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/chien/?utm_source=jiko&amp;utm_medium=site&amp;utm_campaign=chien">遅延損害金の計算</a><a href="https://mirai-type-lab.github.io/coolingoff/?utm_source=jiko&amp;utm_medium=site&amp;utm_campaign=coolingoff">クーリング・オフ期限</a><a href="https://mirai-type-lab.github.io/nissu/?utm_source=jiko&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/shiharai/?utm_source=jiko&amp;utm_medium=site&amp;utm_campaign=shiharai">支払日計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var Y={ippan:[5,10],seimei:[5,20],fuho:[3,20],fuhos:[5,20]};
+var SEKO='2020-04-01';
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function jp(s){var d=pd(s);return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+'日月火水木金土'[d.getDay()]+'）'}
+function pd(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function addY(s,n){var a=s.split('-'),y=+a[0]+n,m=+a[1],d=+a[2],last=new Date(y,m,0).getDate();if(d>last)d=last;return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2)}
+var today=ymd(new Date());
+var Q=new URLSearchParams(location.search);
+if(Q.get('t')in Y)$('t').value=Q.get('t');
+['g','k','s'].forEach(function(p){var v=Q.get(p);if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v))$(p).value=v});
+if(!$('k').value)$('k').value=today;if(!$('s').value)$('s').value=$('k').value;if(!$('g').value)$('g').value=$('k').value;
+function draw(){
+  var t=$('t').value,f=(t==='fuho'||t==='fuhos'),g=$('g').value,k=$('k').value,s=$('s').value,ck=[],r;
+  $('gl').style.display=$('g').style.display=f?'none':'';
+  if(f)g=k;
+  if(!g||!k||!s){$('res').textContent='日付を入れてください';$('ck').innerHTML='';return}
+  if(g<SEKO){
+    $('res').innerHTML=f?'2020年3月31日以前の不法行為は<b>経過措置が別</b>のため計算しません':'2020年3月31日以前の契約は<b>改正前の民法</b>が使われます';
+    $('ck').innerHTML='<li>改正前は一般の債権10年・商事債権5年・職業別の短い時効（1〜3年）などがありました。専門家にご確認ください</li>';return}
+  if(s<k&&!f){ck.push('<li class="mid">「知った日」が「使える日」より前です。知った時から5年は、使える日から数えています</li>');s=k}
+  if(f&&s<k){ck.push('<li class="mid">「知った日」が不法行為の日より前です。不法行為の日から数えています</li>');s=k}
+  var a=addY(s,Y[t][0]),b=addY(k,Y[t][1]),e=a<b?a:b;
+  var left=Math.round((pd(e)-pd(today))/864e5);
+  r='時効の完成 <b>'+jp(e)+'</b> の終わり<br>'+(left>=0?'あと <b>'+left+'日</b>':'<span class="ng">完成日を '+(-left)+'日 過ぎています</span>（援用すると効果が出ます）');
+  ck.push('<li>知った時から'+Y[t][0]+'年 → '+jp(a)+(e===a?' ← 早いほう':'')+'</li>');
+  ck.push('<li>'+(f?'不法行為の時':'使える時')+'から'+Y[t][1]+'年 → '+jp(b)+(e===b&&a!==b?' ← 早いほう':'')+'</li>');
+  ck.push('<li>途中で相手が債務を認めた・裁判を起こした・書面で協議の合意をした時などは、この日より後になります</li>');
+  $('res').innerHTML=r;$('ck').innerHTML=ck.join('');
+  try{history.replaceState(null,'','?t='+t+(f?'':'&g='+$('g').value)+'&k='+k+'&s='+$('s').value)}catch(x){}
+  if(typeof gtag==='function'&&draw.n&&!draw.sent){draw.sent=1;gtag('event','jiko_calc')}
+  draw.n=1;
+}
+['t','g','k','s'].forEach(function(p){$(p).addEventListener('input',draw);$(p).addEventListener('change',draw)});
+draw();
+</script>
+</body>
+</html>
