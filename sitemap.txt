@@ -480,3 +480,4 @@ https://mirai-type-lab.github.io/zettaichi/
 https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/jibaiseki/
 https://mirai-type-lab.github.io/sekki/
+https://mirai-type-lab.github.io/coolingoff/

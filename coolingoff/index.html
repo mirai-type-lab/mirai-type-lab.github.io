@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クーリング・オフ期限の計算｜訪問販売は8日・マルチは20日、いつまで？</title>
+<meta name="description" content="契約の種類と、申込書面・契約書面を受け取った日を入れると、クーリング・オフの最終日と残り日数を表示。訪問販売・電話勧誘販売・エステや学習塾など（特定継続的役務提供）・訪問購入は8日間、連鎖販売取引（マルチ）・業務提供誘引販売取引は20日間。はがき・メールでの通知の仕方も。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/coolingoff/">
+<meta property="og:title" content="クーリング・オフ期限の計算｜いつまでできる？">
+<meta property="og:description" content="契約の種類と書面を受け取った日から、クーリング・オフの最終日と残り日数がわかります。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/coolingoff/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"クーリング・オフ期限の計算","url":"https://mirai-type-lab.github.io/coolingoff/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"クーリング・オフは何日以内？","acceptedAnswer":{"@type":"Answer","text":"特定商取引法では、訪問販売・電話勧誘販売・特定継続的役務提供（エステ、美容医療、語学教室、家庭教師、学習塾、パソコン教室、結婚相手紹介サービス）・訪問購入は8日間、連鎖販売取引・業務提供誘引販売取引は20日間です。申込書面か契約書面のうち早く受け取ったほうの日から数えます。"}},{"@type":"Question","name":"ネット通販はクーリング・オフできる？","acceptedAnswer":{"@type":"Answer","text":"通信販売にはクーリング・オフの制度はありません。返品の特約があればそれに従い、特約の表示がなければ商品を受け取った日を含めて8日以内なら返品できます（送料は消費者の負担）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 180px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 4px;font-size:15px}
+.big b{font-size:24px}
+.ok{color:#2b8a3e}.ng{color:#c92a2a}.mid{color:#b35c00}
+ul.ck{list-style:none;font-size:14px;margin-top:6px}ul.ck li{padding:5px 0;border-bottom:1px solid #eef}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th,td{border:1px solid #e3e7ef;padding:6px;text-align:left;vertical-align:top}
+th{background:#f0f3f9}
+ol.st{font-size:14px;margin-left:1.4em}ol.st li{margin:4px 0}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+@media(max-width:420px){.g{grid-template-columns:1fr}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>クーリング・オフ期限の計算</h1>
+<p class="sub">契約の種類と書面を受け取った日から、クーリング・オフの最終日と残り日数がわかります（目安）</p>
+<div class="card">
+<div class="g">
+<span>契約の種類</span>
+<select id="t">
+<option value="houmon">訪問販売（キャッチセールス・アポイントメントセールスを含む）</option>
+<option value="denwa">電話勧誘販売</option>
+<option value="ekimu">エステ・美容医療・語学教室・家庭教師・学習塾・パソコン教室・結婚相手紹介（特定継続的役務提供）</option>
+<option value="kaitori">訪問購入（業者が家に来て買い取る）</option>
+<option value="rensa">連鎖販売取引（マルチ商法）</option>
+<option value="gyomu">業務提供誘引販売取引（内職商法・モニター商法）</option>
+<option value="tsuhan">通信販売（ネット通販・テレビ・カタログ）</option>
+</select>
+<span>書面を受け取った日<small>申込書面と契約書面のうち、早く受け取ったほう</small></span><input id="d" type="date">
+</div>
+<p class="big" id="res"></p>
+<ul class="ck" id="ck"></ul>
+</div>
+
+<h2>取引の種類と期間（特定商取引法）</h2>
+<table>
+<tr><th>取引</th><th>期間</th></tr>
+<tr><td>訪問販売／電話勧誘販売／特定継続的役務提供（エステ・美容医療・語学教室・家庭教師・学習塾・パソコン教室・結婚相手紹介サービス）／訪問購入</td><td>8日間</td></tr>
+<tr><td>連鎖販売取引／業務提供誘引販売取引</td><td>20日間</td></tr>
+<tr><td>通信販売</td><td>制度なし（返品特約による）</td></tr>
+</table>
+<p class="note">金融商品や宅地建物の契約などにも、別の法律でクーリング・オフできるものがあります。このページは特定商取引法の取引だけを計算します。</p>
+
+<h2>通知のしかた</h2>
+<ol class="st">
+<li>期間内に、<b>書面（はがき可）</b>か<b>電磁的記録</b>（メール、事業者サイトのクーリング・オフ用フォーム、USBメモリなど。2022年6月1日から）で通知します。</li>
+<li>書面には契約の日・商品名・契約金額・事業者名と、通知を発した日を書きます。</li>
+<li>はがきは「特定記録郵便」か「簡易書留」など、送った記録が残る方法で。両面のコピーと送った記録を保管します。メールやフォームは送った画面を保存します。</li>
+<li>クレジット契約をした時は、販売会社とクレジット会社の両方に同時に通知します。</li>
+</ol>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>期間を過ぎたらもう無理？</dt><dd>書面に必要なことが書かれていなかった時や、事業者に「クーリング・オフできない」と言われたり脅されたりして妨げられた時は、期間を過ぎてもクーリング・オフできる場合があります。消費生活センター（消費者ホットライン 188）に相談してください。</dd>
+<dt>ネット通販はクーリング・オフできる？</dt><dd>通信販売にはクーリング・オフの制度はありません。返品の特約があればそれに従い、特約の表示がなければ商品を受け取った日を含めて8日以内なら返品でき、返品の送料は消費者の負担です。</dd>
+<dt>来年も使える？</dt><dd>日付ではなく法律の決まりで数えるので、毎年そのまま使えます。決まりが変わった時はこのページを直します。</dd>
+</dl>
+<p class="note">出典：独立行政法人国民生活センター「クーリング・オフ」、熊本県消費生活課「クーリング・オフ」。期間は受け取った日を1日目として数えています。取引の条件によってはクーリング・オフできない場合があります。このページは目安で、正確な判断は消費生活センター（188）で確認してください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nissu/?utm_source=coolingoff&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/chien/?utm_source=coolingoff&amp;utm_medium=site&amp;utm_campaign=chien">遅延損害金の計算</a><a href="https://mirai-type-lab.github.io/ribo/?utm_source=coolingoff&amp;utm_medium=site&amp;utm_campaign=ribo">リボ払いの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var DAYS={houmon:8,denwa:8,ekimu:8,kaitori:8,rensa:20,gyomu:20,tsuhan:8};
+var W=['日','月','火','水','木','金','土'];
+function ymd(x){return x.getFullYear()+'年'+(x.getMonth()+1)+'月'+x.getDate()+'日（'+W[x.getDay()]+'）'}
+function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null}
+var Q=new URLSearchParams(location.search),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+$('d').value=Q.get('d')&&pd(Q.get('d'))?Q.get('d'):iso(today);
+if(Q.get('t')&&DAYS[Q.get('t')])$('t').value=Q.get('t');
+function draw(){
+  var t=$('t').value,n=DAYS[t],s=pd($('d').value),ck=[];
+  if(!s){$('res').textContent='日付を入れてください';$('ck').innerHTML='';return}
+  var e=new Date(s.getFullYear(),s.getMonth(),s.getDate()+n-1),left=Math.round((e-today)/864e5);
+  var head=t==='tsuhan'?'返品（特約がない時）の最終日':'クーリング・オフの最終日';
+  var r=head+'<br><b>'+ymd(e)+'</b><br>';
+  if(left>0)r+='<span class="ok">あと'+left+'日</span>（今日を除く）';
+  else if(left===0)r+='<span class="mid">今日が最終日です。今日中に通知を発してください</span>';
+  else r+='<span class="ng">'+(-left)+'日 過ぎています</span>';
+  $('res').innerHTML=r;
+  ck.push('<li>'+ymd(s)+' を1日目として '+n+'日間</li>');
+  if(t==='tsuhan'){ck.push('<li class="mid">通信販売にはクーリング・オフの制度はありません。返品特約があればそちらが優先です。日付は「商品を受け取った日」を入れてください。返品の送料は消費者の負担です。</li>')}
+  else{
+    ck.push('<li>期間内に書面（はがき可）かメールなどの電磁的記録で通知を発します</li>');
+    if(t==='kaitori')ck.push('<li>この期間は、買取業者への品物の引き渡しを断れます</li>');
+    if(left<0)ck.push('<li class="mid">書面の不備や、事業者の妨害があった時は期間後もできる場合があります。消費者ホットライン 188 へ</li>');
+  }
+  $('ck').innerHTML=ck.join('');
+  if(typeof gtag==='function'&&draw.n&&!draw.sent){draw.sent=1;gtag('event','coolingoff_calc')}
+  draw.n=1;
+}
+['t','d'].forEach(function(k){$(k).addEventListener('input',draw);$(k).addEventListener('change',draw)});
+draw();
+</script>
+</body>
+</html>
