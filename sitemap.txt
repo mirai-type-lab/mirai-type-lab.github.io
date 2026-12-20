@@ -99,6 +99,8 @@ https://mirai-type-lab.github.io/news/koureisha-koyou-1218/
 https://mirai-type-lab.github.io/news/kome-aitai-1218/
 https://mirai-type-lab.github.io/news/mynapoint-roei-1218/
 https://mirai-type-lab.github.io/news/shogai-koyou-1218/
+https://mirai-type-lab.github.io/news/missile-kunren-1218/
+https://mirai-type-lab.github.io/news/kougai-kujo-1218/
 https://mirai-type-lab.github.io/news/boj-mpm-1217/
 https://mirai-type-lab.github.io/news/tenki-1217/
 https://mirai-type-lab.github.io/news/shogai-hoshu-1217/
@@ -289,6 +291,7 @@ https://mirai-type-lab.github.io/jinteki/
 https://mirai-type-lab.github.io/jinzo/
 https://mirai-type-lab.github.io/jiritsushien/
 https://mirai-type-lab.github.io/jishin/
+https://mirai-type-lab.github.io/jishinhoken/
 https://mirai-type-lab.github.io/jitan/
 https://mirai-type-lab.github.io/joken/
 https://mirai-type-lab.github.io/joto/
@@ -296,6 +299,7 @@ https://mirai-type-lab.github.io/jukyokakuho/
 https://mirai-type-lab.github.io/jumin/
 https://mirai-type-lab.github.io/jun-kakutei/
 https://mirai-type-lab.github.io/juryozei/
+https://mirai-type-lab.github.io/jushinryo/
 https://mirai-type-lab.github.io/jutakukoujo/
 https://mirai-type-lab.github.io/kabegami/
 https://mirai-type-lab.github.io/kabuzei/
@@ -337,8 +341,10 @@ https://mirai-type-lab.github.io/kotaisu/
 https://mirai-type-lab.github.io/koteishisan/
 https://mirai-type-lab.github.io/kougaku/
 https://mirai-type-lab.github.io/kougousei/
+https://mirai-type-lab.github.io/koukihokenryo/
 https://mirai-type-lab.github.io/kounenrei/
 https://mirai-type-lab.github.io/koureikeizoku/
+https://mirai-type-lab.github.io/koushin/
 https://mirai-type-lab.github.io/koyohoken/
 https://mirai-type-lab.github.io/kukan/
 https://mirai-type-lab.github.io/kumo/
@@ -372,6 +378,7 @@ https://mirai-type-lab.github.io/onkai/
 https://mirai-type-lab.github.io/oto/
 https://mirai-type-lab.github.io/oyu/
 https://mirai-type-lab.github.io/pan/
+https://mirai-type-lab.github.io/passport/
 https://mirai-type-lab.github.io/penki/
 https://mirai-type-lab.github.io/petto/
 https://mirai-type-lab.github.io/ph/
@@ -471,4 +478,3 @@ https://mirai-type-lab.github.io/zasson/
 https://mirai-type-lab.github.io/zenka/
 https://mirai-type-lab.github.io/zettaichi/
 https://mirai-type-lab.github.io/zouyo/
-https://mirai-type-lab.github.io/jishinhoken/
