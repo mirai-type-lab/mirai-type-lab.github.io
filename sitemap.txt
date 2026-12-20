@@ -259,6 +259,7 @@ https://mirai-type-lab.github.io/fuusoku/
 https://mirai-type-lab.github.io/fuyou/
 https://mirai-type-lab.github.io/gamen/
 https://mirai-type-lab.github.io/gear/
+https://mirai-type-lab.github.io/genjo/
 https://mirai-type-lab.github.io/genshi/
 https://mirai-type-lab.github.io/goshin/
 https://mirai-type-lab.github.io/gpa/
