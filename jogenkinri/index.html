@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上限金利チェック｜その借金の金利は法律の上限を超えていない？（利息制限法・出資法）</title>
+<meta name="description" content="借りた額と年利を入れると、利息制限法の上限金利（10万円未満20％・10万円以上100万円未満18％・100万円以上15％）と出資法の上限20％を超えていないかを判定。手数料・保証料を含めた実質の年率の目安、上限との1年あたりの差、総量規制（年収の3分の1）もわかります。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jogenkinri/">
+<meta property="og:title" content="上限金利チェック｜利息制限法・出資法">
+<meta property="og:description" content="借りた額と年利で、法律の上限金利（15〜20％）を超えていないかがわかります。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jogenkinri/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"上限金利チェック","url":"https://mirai-type-lab.github.io/jogenkinri/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"お金を借りる時の金利の上限は？","acceptedAnswer":{"@type":"Answer","text":"利息制限法で、借りる額（元本）が10万円未満は年20％、10万円以上100万円未満は年18％、100万円以上は年15％が上限です。これを超えた部分の利息は無効です。また出資法の上限は年20％で、これを超える金利で貸すと刑事罰の対象です。"}},{"@type":"Question","name":"手数料や保証料も金利に入る？","acceptedAnswer":{"@type":"Answer","text":"貸金業者が受け取る元本以外のお金は、礼金・手数料・調査料など名前に関係なく、一部（公租公課、ATMの利用料など）を除いて利息とみなされます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 180px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 4px;font-size:15px}
+.big b{font-size:24px}
+.ok{color:#2b8a3e}.ng{color:#c92a2a}.mid{color:#b35c00}
+ul.ck{list-style:none;font-size:14px;margin-top:6px}ul.ck li{padding:5px 0;border-bottom:1px solid #eef}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th,td{border:1px solid #e3e7ef;padding:6px;text-align:left;vertical-align:top}
+th{background:#f0f3f9}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+@media(max-width:420px){.g{grid-template-columns:1fr}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>上限金利チェック</h1>
+<p class="sub">その借金の金利は、法律の上限（利息制限法・出資法）を超えていない？</p>
+<div class="card">
+<div class="g">
+<span>借りた額（元本）<small>円。契約書の貸付金額</small></span><input id="p" type="number" min="1" step="1000" inputmode="numeric" value="300000">
+<span>年利<small>％。契約書の「実質年率」「貸付利率」</small></span><input id="r" type="number" min="0" step="0.1" inputmode="decimal" value="18">
+<span>手数料・保証料など<small>円。利息とは別に払う物（無ければ0）</small></span><input id="f" type="number" min="0" step="100" inputmode="numeric" value="0">
+<span>借りる期間<small>か月。手数料を年率に直すのに使います</small></span><input id="m" type="number" min="1" step="1" inputmode="numeric" value="12">
+<span>年収（任意）<small>円。総量規制の目安を出します</small></span><input id="y" type="number" min="0" step="10000" inputmode="numeric" value="">
+<span>貸金業者からの借入残高（任意）<small>円。この借入れを含まない、ほかの残高</small></span><input id="z" type="number" min="0" step="10000" inputmode="numeric" value="">
+</div>
+<p class="big" id="res"></p>
+<ul class="ck" id="ck"></ul>
+</div>
+
+<h2>法律の上限金利</h2>
+<table>
+<tr><th>借りる額（元本）</th><th>利息制限法の上限（年）</th></tr>
+<tr><td>10万円未満</td><td>20％</td></tr>
+<tr><td>10万円以上100万円未満</td><td>18％</td></tr>
+<tr><td>100万円以上</td><td>15％</td></tr>
+</table>
+<p class="note">利息制限法の上限を超えた部分の利息は無効です（民事上）。出資法の上限は年20％で、これを超える金利での貸付けは刑事罰の対象です。2010年（平成22年）6月18日に出資法の上限が29.2％から20％に下がり、いわゆるグレーゾーン金利はなくなりました。</p>
+
+<h2>このページの計算</h2>
+<ul class="ck">
+<li>上限は、入れた「借りた額」の区分で判定します。</li>
+<li>手数料・保証料などは「みなし利息」として、借りる期間で割って年率に直し、年利に足しています（実質の年率の目安）。返し方（元利均等・一括など）で実際の実質年率は少し変わります。</li>
+<li>1年あたりの利息は「元本×年率」の目安です。返済が進むと元本が減るので、実際の利息は少なくなります。</li>
+<li>総量規制は、貸金業者からの借入残高の合計が年収の3分の1を超えると、新しく借りられなくなる決まりです。銀行のカードローンや住宅ローンなどは対象外です。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>手数料や保証料も金利に入る？</dt>
+<dd>貸金業者が受け取る元本以外のお金は、礼金・割引料・手数料・調査料など名前に関係なく、利息（保証料）とみなされます。ただし公租公課、ATMの利用料（1万円以下110円・1万円超220円まで）、本人の求めでカードを作り直す費用などは除かれます。</dd>
+<dt>上限を超える金利で借りていたら？</dt>
+<dd>利息制限法の上限を超えた部分の利息は払う義務がなく、払いすぎた分は元本に充てられたり返してもらえたりすることがあります。個別の事情で変わるので、お住まいの都道府県の貸金業の相談窓口、消費生活センター（局番なしの188）、法テラスなどに相談してください。</dd>
+<dt>年20％を超える金利の業者は？</dt>
+<dd>出資法違反で刑事罰の対象です。登録していない業者（ヤミ金融）の可能性があります。金融庁の「登録貸金業者情報検索サービス」で登録を確かめ、警察や相談窓口に相談してください。</dd>
+</dl>
+<p class="note">出どころ：金融庁「貸金業法のキホン」、大阪府「消費者金融の利用にあたって知っておくべきこと」、滋賀県の貸金業の案内（2026年12月に照合）。遅延損害金（返済が遅れた時の利率）には別の上限があり、このページでは判定しません。目安の計算です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/kinri/?utm_source=jogenkinri&amp;utm_medium=site&amp;utm_campaign=kinri">金利の換算・実質年率</a><a href="https://mirai-type-lab.github.io/ribo/?utm_source=jogenkinri&amp;utm_medium=site&amp;utm_campaign=ribo">リボ払いの計算</a><a href="https://mirai-type-lab.github.io/loan/?utm_source=jogenkinri&amp;utm_medium=site&amp;utm_campaign=loan">ローン返済計算</a><a href="https://mirai-type-lab.github.io/chien/?utm_source=jogenkinri&amp;utm_medium=site&amp;utm_campaign=chien">遅延損害金の計算</a><a href="https://mirai-type-lab.github.io/jiko/?utm_source=jogenkinri&amp;utm_medium=site&amp;utm_campaign=jiko">消滅時効の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=jogenkinri&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入れた数字はこのページの中だけで計算し、送信・保存しません。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function n(i){var v=parseFloat($(i).value);return isFinite(v)&&v>=0?v:0}
+function yen(x){return Math.round(x).toLocaleString('ja-JP')+'円'}
+function pc(x){return (Math.round(x*100)/100)+'％'}
+var Q=new URLSearchParams(location.search);
+['p','r','f','m','y','z'].forEach(function(k){var v=Q.get(k);if(v!==null&&/^\d+(\.\d+)?$/.test(v))$(k).value=v});
+function cap(p){return p<100000?20:p<1000000?18:15}
+function draw(){
+  var p=n('p'),r=n('r'),f=n('f'),m=n('m')||12,ck=[];
+  if(!p){$('res').textContent='借りた額を入れてください';$('ck').innerHTML='';return}
+  var c=cap(p),e=r+(f/p)/(m/12)*100;
+  var cls,msg;
+  if(e>20){cls='ng';msg='出資法の上限20％を超えています'}
+  else if(e>c){cls='ng';msg='利息制限法の上限'+c+'％を超えています'}
+  else{cls='ok';msg='上限'+c+'％の範囲内です'}
+  $('res').innerHTML='実質の年率の目安 <b>'+pc(e)+'</b><br><span class="'+cls+'">'+msg+'</span>';
+  ck.push('<li>この元本の上限（利息制限法）：<b>年'+c+'％</b>（'+(p<100000?'10万円未満':p<1000000?'10万円以上100万円未満':'100万円以上')+'）</li>');
+  if(f>0)ck.push('<li>手数料・保証料など '+yen(f)+' を年率にすると 約'+pc((f/p)/(m/12)*100)+'（みなし利息として足しています）</li>');
+  ck.push('<li>1年あたりの利息の目安：'+yen(p*e/100)+'（上限'+c+'％なら '+yen(p*c/100)+'）</li>');
+  if(e>c)ck.push('<li class="ng">上限を超える分は1年あたり 約'+yen(p*(e-c)/100)+'。この部分の利息は無効です。相談窓口（消費生活センター188・法テラスなど）に相談してください</li>');
+  if(e>20)ck.push('<li class="ng">年20％を超える貸付けは刑事罰の対象です。登録のない業者（ヤミ金融）かもしれません</li>');
+  var y=n('y'),z=n('z');
+  if(y>0){var lim=y/3,tot=z+p;
+    ck.push('<li>総量規制（貸金業者のみ）：年収の3分の1は '+yen(lim)+'、この借入れを含む残高は '+yen(tot)+(tot>lim?' → <span class="mid">超えています。新しい借入れは原則できません（銀行のローンなどは対象外）</span>':' → 範囲内です')+'</li>')}
+  $('res').className='big';$('ck').innerHTML=ck.join('');
+  try{var q=['p','r','f','m','y','z'].filter(function(k){return $(k).value!==''}).map(function(k){return k+'='+encodeURIComponent($(k).value)}).join('&');history.replaceState(null,'','?'+q)}catch(x){}
+  if(typeof gtag==='function'&&draw.n&&!draw.sent){draw.sent=1;gtag('event','jogenkinri_calc')}
+  draw.n=1;
+}
+['p','r','f','m','y','z'].forEach(function(k){$(k).addEventListener('input',draw)});
+draw();
+</script>
+</body>
+</html>
