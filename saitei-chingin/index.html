@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最低賃金チェック｜月給・日給を時給に直して都道府県の最低賃金と比べる</title>
+<meta name="description" content="都道府県を選び、月給・日給・時給と所定労働時間を入れるだけで、最低賃金を下回っていないかを確認。通勤手当・家族手当・残業代など最低賃金に入れない手当を除いて時給に換算。令和8年度の47都道府県の地域別最低賃金と発効日の一覧つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/saitei-chingin/">
+<meta property="og:title" content="最低賃金チェック｜月給・日給は最低賃金を下回っていない？">
+<meta property="og:description" content="月給・日給を時給に直して、都道府県の地域別最低賃金と比べます。47都道府県の一覧つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/saitei-chingin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"最低賃金チェック","url":"https://mirai-type-lab.github.io/saitei-chingin/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"月給の人はどうやって最低賃金と比べる？","acceptedAnswer":{"@type":"Answer","text":"月給から通勤手当・家族手当・精皆勤手当・残業代などを除いた額を、1か月の平均所定労働時間で割って時給に直し、地域別最低賃金（時間額）と比べます。"}},{"@type":"Question","name":"最低賃金はいつ変わる？","acceptedAnswer":{"@type":"Answer","text":"毎年、都道府県ごとに改定され、発効日も都道府県によって違います。令和8年度は2026年10月1日から12月2日にかけて発効しました。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.g .u{display:flex;gap:4px;align-items:center}
+.g .u em{font-style:normal;font-size:12px;color:#666;white-space:nowrap}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input.n{text-align:right}
+.hide{display:none!important}
+.big{text-align:center;margin:10px 0 4px;font-size:15px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.ok{color:#2b8a3e}.ng{color:#c92a2a}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+table.h tr.me td{background:#fff3bf}
+.tip{font-size:13px;margin:4px 0 0 1.2em}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>最低賃金チェック</h1>
+<p class="sub">月給・日給を時給に直して、働く場所の都道府県の地域別最低賃金と比べます（目安）<br>最低賃金は <span id="ver"></span></p>
+
+<div class="card">
+<div class="g">
+<span>働く場所（都道府県）<small>住所ではなく事業所のある所</small></span><select id="pref"></select>
+<span>給与の形</span><select id="kata"><option value="m">月給</option><option value="d">日給</option><option value="h">時給</option></select>
+<span id="lgaku">月給（額面）<small>基本給＋最低賃金に入る手当</small></span><div class="u"><input id="gaku" class="n" type="number" inputmode="numeric" min="0" value="200000"><em>円</em></div>
+<span class="rm rd">除く手当の合計<small>通勤・家族・精皆勤手当、残業・休日・深夜の割増分など（上の額に入れた分だけ）</small></span><div class="u rm rd"><input id="jogai" class="n" type="number" inputmode="numeric" min="0" value="0"><em>円</em></div>
+<span class="rm rd">1日の所定労働時間<small>休憩をのぞく</small></span><div class="u rm rd"><input id="hday" class="n" type="number" inputmode="decimal" min="0" step="0.25" value="8"><em>時間</em></div>
+<span class="rm">1年の所定労働日数<small>週5日・祝日休みで240〜250日ほど</small></span><div class="u rm"><input id="days" class="n" type="number" inputmode="numeric" min="0" value="245"><em>日</em></div>
+</div>
+<p class="note rm">1か月の平均所定労働時間＝1日の時間×1年の日数÷12 で計算します。就業規則や雇用契約書に「月平均所定労働時間」が書いてあれば、その時間になるよう日数を調整してください。</p>
+</div>
+
+<div class="card" style="margin-top:12px">
+<p class="big" id="hantei"></p>
+<div class="res">
+<div>あなたの時給（換算）<b id="mine">-</b></div>
+<div><span id="pn"></span>の最低賃金<b id="saitei">-</b></div>
+<div id="ldiff">差額（1時間）<b id="diff">-</b></div>
+<div id="lmon">1か月の差（目安）<b id="mon">-</b></div>
+</div>
+<p class="note" id="shiki"></p>
+</div>
+
+<h2>考え方</h2>
+<ul class="tip">
+<li>月給制：（月給－除く手当）÷ 1か月の平均所定労働時間 ≧ 最低賃金（時間額）</li>
+<li>日給制：（日給－除く手当）÷ 1日の所定労働時間 ≧ 最低賃金（時間額）</li>
+<li>最低賃金に入れないもの：臨時の賃金（結婚手当など）、1か月を超える期間ごとの賃金（賞与など）、時間外・休日・深夜の割増賃金、精皆勤手当・通勤手当・家族手当。</li>
+<li>基準になるのは、住んでいる所ではなく働いている事業所のある都道府県の最低賃金です。派遣は派遣先の都道府県です。</li>
+<li>特定の産業に決められた「特定（産業別）最低賃金」はこのページでは扱っていません。対象の産業では、地域別と特定のうち高い方が適用されます。</li>
+</ul>
+
+<h2>令和8年度 地域別最低賃金の一覧（時間額）</h2>
+<div class="card"><table class="h" id="ichiran"></table>
+<p class="note">全国加重平均は1,177円（前年度から56円引き上げ）。発効日より前の日付は前年度の額が適用されます。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>月給20万円は最低賃金を下回っている？</dt><dd>月平均所定労働時間が163時間（1日8時間×年245日）なら時給換算は約1,224円で、都道府県によって上回る所と下回る所があります。上で都道府県を選んで確かめてください。</dd>
+<dt>下回っていたらどうする？</dt><dd>最低賃金より低い賃金の約束は無効で、最低賃金と同じ額で約束したものとされます。まず勤め先に確認し、解決しない時は働く場所の都道府県労働局・労働基準監督署に相談できます。</dd>
+<dt>試用期間や見習いでも同じ？</dt><dd>原則として同じです。都道府県労働局長の許可を受けた場合だけ減額の特例があります。</dd>
+<dt>次の年度はいつ変わる？</dt><dd>毎年夏ごろに改定額が決まり、秋以降に都道府県ごとに発効します。このページは発効日をもとに今日の日付で自動的に切り替え、次の年度は厚生労働省の公表後に追加します。</dd>
+</dl>
+
+<p class="note">出典：厚生労働省「地域別最低賃金の全国一覧」「全ての都道府県で地域別最低賃金の改定額が答申されました（令和8年9月3日）」「最低賃金の対象となる賃金」。金額・発効日は公表資料をもとにした目安で、正式な判断は働く場所の都道府県労働局で確かめてください。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/tedori/?utm_source=saitei-chingin&amp;utm_medium=site&amp;utm_campaign=tedori">手取り計算</a><a href="https://mirai-type-lab.github.io/bonus/?utm_source=saitei-chingin&amp;utm_medium=site&amp;utm_campaign=bonus">ボーナス</a></p>
+
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+// 年度ごとの表 [都道府県, 時間額, 発効日]。次の年度は厚労省の公表後に先頭へ足す。
+var NENDO=[{name:'令和8年度',rows:[["北海道",1131,"2026-10-01"],["青森県",1090,"2026-10-29"],["岩手県",1090,"2026-12-01"],["宮城県",1098,"2026-10-01"],["秋田県",1090,"2026-10-14"],["山形県",1092,"2026-10-30"],["福島県",1094,"2026-10-16"],["茨城県",1136,"2026-10-18"],["栃木県",1125,"2026-10-01"],["群馬県",1120,"2026-10-03"],["埼玉県",1196,"2026-10-01"],["千葉県",1195,"2026-10-01"],["東京都",1280,"2026-10-01"],["神奈川県",1279,"2026-10-01"],["新潟県",1108,"2026-10-01"],["富山県",1119,"2026-10-01"],["石川県",1113,"2026-10-03"],["福井県",1112,"2026-10-04"],["山梨県",1113,"2026-11-01"],["長野県",1117,"2026-10-02"],["岐阜県",1121,"2026-10-01"],["静岡県",1154,"2026-10-15"],["愛知県",1195,"2026-10-01"],["三重県",1143,"2026-10-01"],["滋賀県",1136,"2026-10-03"],["京都府",1180,"2026-11-16"],["大阪府",1231,"2026-10-01"],["兵庫県",1172,"2026-10-01"],["奈良県",1107,"2026-10-04"],["和歌山県",1101,"2026-10-03"],["鳥取県",1090,"2026-10-03"],["島根県",1092,"2026-10-10"],["岡山県",1104,"2026-10-02"],["広島県",1141,"2026-10-11"],["山口県",1101,"2026-10-08"],["徳島県",1103,"2026-11-01"],["香川県",1092,"2026-10-01"],["愛媛県",1093,"2026-11-01"],["高知県",1086,"2026-10-29"],["福岡県",1114,"2026-10-04"],["佐賀県",1095,"2026-11-15"],["長崎県",1087,"2026-11-02"],["熊本県",1092,"2026-12-01"],["大分県",1096,"2026-11-01"],["宮崎県",1085,"2026-10-24"],["鹿児島県",1090,"2026-10-25"],["沖縄県",1086,"2026-12-02"]]}];
+function $(i){return document.getElementById(i)}
+function yen(n){return Math.round(n).toLocaleString('ja-JP')}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+// その都道府県で今日有効な額：発効日が今日以前の一番新しい年度
+function genzai(i){var t=today();for(var k=0;k<NENDO.length;k++){var r=NENDO[k].rows[i];if(r[2]<=t)return {nendo:NENDO[k].name,gaku:r[1],hi:r[2],mae:k>0?NENDO[k-1]:null}}return null}
+function hi(s){var p=s.split('-');return (+p[1])+'月'+(+p[2])+'日'}
+var P=NENDO[0].rows;
+function draw(){
+  var i=+$('pref').value,k=$('kata').value,g=+$('gaku').value||0,j=k==='h'?0:(+$('jogai').value||0),h=+$('hday').value||0,d=+$('days').value||0;
+  document.querySelectorAll('.rm').forEach(function(e){e.classList.toggle('hide',k!=='m'&&!(k==='d'&&e.classList.contains('rd')))});
+  $('lgaku').innerHTML=(k==='m'?'月給（額面）':k==='d'?'日給（額面）':'時給')+'<small>'+(k==='h'?'割増分を除いた基本の時給':'基本給＋最低賃金に入る手当')+'</small>';
+  var c=genzai(i),pn=P[i][0];$('pn').textContent=pn;
+  if(!c){$('hantei').textContent='この都道府県の今日の最低賃金はまだ収録していません';return}
+  var mh=h*d/12,mine=k==='h'?g:k==='d'?(h?(g-j)/h:0):(mh?(g-j)/mh:0);
+  $('mine').textContent=mine?yen(Math.floor(mine*100)/100)+'円':'-';
+  $('saitei').textContent=yen(c.gaku)+'円';
+  var df=mine-c.gaku;
+  $('diff').textContent=mine?(df>=0?'+':'－')+yen(Math.abs(df))+'円':'-';
+  var mon=k==='m'?df*mh:k==='d'?df*h*(d/12):null;
+  $('lmon').classList.toggle('hide',mon===null||k==='h');
+  if(mon!==null)$('mon').textContent=(mon>=0?'+':'－')+yen(Math.abs(mon))+'円';
+  $('hantei').innerHTML=!mine?'金額と時間を入れてください':df>=0?'<b class="ok">下回っていません</b><br>'+pn+'の最低賃金 '+yen(c.gaku)+'円以上です':'<b class="ng">下回っています</b><br>'+pn+'の最低賃金より1時間あたり '+yen(-df)+'円 低い計算です';
+  $('shiki').textContent=(k==='m'?'（'+yen(g)+'円－'+yen(j)+'円）÷ 月平均 '+(Math.round(mh*100)/100)+'時間':k==='d'?'（'+yen(g)+'円－'+yen(j)+'円）÷ '+h+'時間':'時給そのまま')+'。最低賃金は'+c.nendo+'（'+hi(c.hi)+'発効）。';
+  var t='<tr><th>都道府県</th><th class="r">時間額</th><th class="r">発効日</th></tr>';
+  P.forEach(function(r,n){t+='<tr'+(n===i?' class="me"':'')+'><td>'+r[0]+'</td><td class="r">'+yen(r[1])+'円</td><td class="r">'+r[2].slice(0,4)+'年'+hi(r[2])+'</td></tr>'});
+  $('ichiran').innerHTML=t;
+}
+$('ver').textContent=NENDO[0].name+'（都道府県ごとの発効日で自動切替）';
+$('pref').innerHTML=P.map(function(r,i){return '<option value="'+i+'"'+(r[0]==='東京都'?' selected':'')+'>'+r[0]+'</option>'}).join('');
+['pref','kata','gaku','jogai','hday','days'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+draw();
+</script>
+</body>
+</html>
