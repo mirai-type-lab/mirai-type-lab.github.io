@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>休憩時間・労働時間チェック｜6時間超は45分・8時間超は1時間、足りてる？</title>
+<meta name="description" content="出勤・退勤の時刻と休憩の長さを入れると、実際の労働時間、労働基準法で必要な休憩（6時間を超えると45分以上・8時間を超えると1時間以上）が足りているか、1日8時間を超えた時間外、深夜（22時〜5時）の時間を表示。1週間の合計で週40時間（特例44時間）もチェック。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kyukei/">
+<meta property="og:title" content="休憩時間・労働時間チェック｜6時間超45分・8時間超1時間">
+<meta property="og:description" content="シフトの時刻と休憩を入れるだけで、休憩が法律どおりか・時間外・深夜の時間がわかります。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kyukei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"休憩時間・労働時間チェック","url":"https://mirai-type-lab.github.io/kyukei/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"休憩は何分必要？","acceptedAnswer":{"@type":"Answer","text":"労働基準法第34条で、労働時間が6時間を超える場合は45分以上、8時間を超える場合は1時間以上の休憩を、労働時間の途中に与えることになっています。ちょうど6時間・ちょうど8時間は「超える」に当たりません。"}},{"@type":"Question","name":"8時間勤務で休憩45分、残業したら？","acceptedAnswer":{"@type":"Answer","text":"残業で労働時間が8時間を超えると、休憩は合計1時間以上が必要になります。45分しか取っていなければ、残業の前などに残り15分以上の休憩が必要です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 160px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.g .u{display:flex;gap:4px;align-items:center}
+.g .u em{font-style:normal;font-size:12px;color:#666;white-space:nowrap}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input.n{text-align:right}
+.big{text-align:center;margin:6px 0;font-size:15px}
+.big b{font-size:24px}
+.ok{color:#2b8a3e}.ng{color:#c92a2a}.mid{color:#b35c00}
+ul.ck{list-style:none;font-size:14px;margin-top:6px}ul.ck li{padding:5px 0;border-bottom:1px solid #eef}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:12px;text-align:center}
+.wk input{padding:6px 2px;text-align:center}
+.tip{font-size:13px;margin:4px 0 0 1.2em}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+label.cb{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:8px}
+label.cb input{width:auto;margin-top:6px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>休憩時間・労働時間チェック</h1>
+<p class="sub">シフトの時刻と休憩を入れると、休憩が労働基準法どおりか・時間外・深夜の時間がわかります（目安）</p>
+<h2>1日のチェック</h2>
+<div class="card">
+<div class="g">
+<span>出勤（始業）</span><input id="s" type="time" value="09:00">
+<span>退勤（終業）<small>出勤より前の時刻なら翌日として数えます</small></span><input id="e" type="time" value="18:00">
+<span>休憩の合計</span><div class="u"><input class="n" id="b" type="number" inputmode="numeric" min="0" value="60"><em>分</em></div>
+<span>うち22時〜5時の間に取った休憩</span><div class="u"><input class="n" id="bn" type="number" inputmode="numeric" min="0" value="0"><em>分</em></div>
+</div>
+</div>
+<div class="card" style="margin-top:12px">
+<p class="big" id="hantei"></p>
+<ul class="ck" id="ck"></ul>
+</div>
+<h2>1週間の合計（週40時間）</h2>
+<div class="card">
+<p style="font-size:13px">各曜日の労働時間（休憩を除く、時間）。上の1日の結果を入れる時は曜日を押してから「この日に入れる」。</p>
+<div class="wk" id="wk"></div>
+<p style="margin-top:8px"><button id="put" style="font-size:14px;padding:6px 12px;border-radius:6px;border:1px solid #888;background:#fff">上の1日の労働時間を <span id="pd">月</span> に入れる</button></p>
+<label class="cb"><input type="checkbox" id="tk">特例措置対象事業場（常時9人以下の商業・映画演劇業〔映画の製作を除く〕・保健衛生業・接客娯楽業）→週44時間</label>
+<p class="big" id="wkr" style="margin-top:8px"></p>
+<p class="note" id="wkn"></p>
+</div>
+<h2>休憩のきまり（労働基準法第34条）</h2>
+<ul class="tip">
+<li>労働時間が <b>6時間を超える</b> → 45分以上、<b>8時間を超える</b> → 1時間以上。ちょうど6時間・8時間は「超える」に当たりません。</li>
+<li>休憩は原則として ①労働時間の途中に ②一斉に ③自由に利用させる。始業前や終業後にまとめても休憩になりません。</li>
+<li>一斉に与えなくてよいのは、労使協定を結んだ場合と、運輸交通業・商業・金融広告業・映画演劇業・通信業・保健衛生業・接客娯楽業・官公署など。</li>
+<li>休日は毎週少なくとも1日、または4週間で4日以上（第35条）。</li>
+<li>2か所以上で働く時は労働時間を通算します（第38条）。副業先の時間も合わせて考えてください。</li>
+</ul>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>8時間ちょうど・休憩45分は違反？</dt><dd>労働時間が8時間ちょうどなら「8時間を超える」に当たらないので、45分以上で足ります。1分でも残業して8時間を超えると、1時間以上が必要になります。</dd>
+<dt>6時間ちょうどのアルバイトは休憩なし？</dt><dd>6時間ちょうどなら法律上の休憩の義務はありません。6時間を超えると45分以上です。会社の決まり（就業規則）でもっと長い休憩がある場合はそちらに従います。</dd>
+<dt>時間外・深夜の割増はいくら？</dt><dd>時間外（1日8時間・週40時間を超えた分）は25％以上、深夜（22時〜5時）は25％以上、法定休日は35％以上の割増です。金額は <a href="https://mirai-type-lab.github.io/zangyo/?utm_source=kyukei&amp;utm_medium=site&amp;utm_campaign=zangyo">残業代の計算</a> で出せます。</dd>
+<dt>来年も使える？</dt><dd>日付ではなく労働基準法の決まりで判定するので、毎年そのまま使えます。決まりが変わった時はこのページを直します。</dd>
+</dl>
+<p class="note">出典：厚生労働省 群馬労働局「労働時間・休憩・休日」、大阪労働局「その他の基礎知識〜休憩時間など〜」（特例措置対象事業場）、和歌山労働局の休憩の案内。変形労働時間制・フレックスタイム制・管理監督者などは判定の対象外です。このページは目安で、正確な判断は会社の就業規則や労働基準監督署・総合労働相談コーナーで確認してください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/zangyo/?utm_source=kyukei&amp;utm_medium=site&amp;utm_campaign=zangyo">残業代の計算</a><a href="https://mirai-type-lab.github.io/saburoku/?utm_source=kyukei&amp;utm_medium=site&amp;utm_campaign=saburoku">36協定の上限チェック</a><a href="https://mirai-type-lab.github.io/saitei-chingin/?utm_source=kyukei&amp;utm_medium=site&amp;utm_campaign=saitei-chingin">最低賃金チェック</a><a href="https://mirai-type-lab.github.io/jikan/?utm_source=kyukei&amp;utm_medium=site&amp;utm_campaign=jikan">時間計算</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function tm(x){if(!x)return null;var p=x.split(':');return +p[0]*60+ +p[1]}
+function hm(n){n=Math.max(0,Math.round(n));var h=Math.floor(n/60),m=n%60;return (h?h+'時間':'')+(m||!h?m+'分':'')}
+var Q=new URLSearchParams(location.search);
+['s','e','b','bn'].forEach(function(k){if(Q.get(k)!==null)$(k).value=Q.get(k)});
+var D=['月','火','水','木','金','土','日'],sel=0;
+$('wk').innerHTML=D.map(function(d,i){return '<label><span data-i="'+i+'" style="cursor:pointer;text-decoration:underline">'+d+'</span><input class="w" id="w'+i+'" type="number" inputmode="decimal" min="0" step="0.25"></label>'}).join('');
+document.querySelectorAll('#wk span').forEach(function(x){x.addEventListener('click',function(){sel=+x.dataset.i;$('pd').textContent=D[sel]})});
+var last=0;
+function night(a,z){var t=0;for(var m=a;m<z;m++){var r=m%1440;if(r>=1320||r<300)t++}return t}
+function draw(){
+  var s=tm($('s').value),e=tm($('e').value),b=+$('b').value||0,bn=+$('bn').value||0,ck=[];
+  if(s===null||e===null){$('hantei').textContent='時刻を入れてください';$('ck').innerHTML='';return}
+  if(e<=s)e+=1440;
+  var kou=e-s,w=kou-b;last=w;
+  if(w<0){$('hantei').innerHTML='<span class="ng">休憩が拘束時間より長くなっています</span>';$('ck').innerHTML='';return}
+  var need=w>480?60:(w>360?45:0),fs=need-b;
+  $('hantei').innerHTML=fs>0?'休憩が <b class="ng">'+fs+'分 足りません</b>':'休憩は <b class="ok">足りています</b>';
+  ck.push('<li>拘束時間（出勤〜退勤）：'+hm(kou)+'</li>');
+  ck.push('<li>労働時間（休憩を除く）：<b>'+hm(w)+'</b></li>');
+  ck.push('<li>必要な休憩：'+(need?need+'分以上（労働時間が'+(need==60?'8':'6')+'時間を超えるため）':'義務なし（6時間以下）')+'／取った休憩：'+b+'分</li>');
+  if(need==45&&w>420)ck.push('<li class="mid">あと'+hm(480-w)+'を超えて働くと8時間を超え、休憩は1時間以上が必要になります</li>');
+  var ov=w-480;
+  ck.push('<li>'+(ov>0?'<span class="mid">1日8時間を超えた時間外：'+hm(ov)+'</span>（36協定と25％以上の割増が必要）':'1日8時間以内です')+'</li>');
+  var nt=Math.max(0,night(s,e)-bn);
+  if(nt>0)ck.push('<li><span class="mid">深夜（22時〜5時）の労働：'+hm(nt)+'</span>（25％以上の割増）</li>');
+  $('ck').innerHTML=ck.join('');
+  if(typeof gtag==='function'&&!draw.sent&&Q.toString()===''&&draw.n){draw.sent=1;gtag('event','kyukei_calc')}
+  draw.n=1;
+}
+function week(){
+  var t=0,f=0;for(var i=0;i<7;i++){var x=parseFloat($('w'+i).value);if(x>0){t+=x;f++}}
+  var lim=$('tk').checked?44:40;
+  if(!f){$('wkr').textContent='曜日ごとの時間を入れてください';$('wkn').textContent='';return}
+  $('wkr').innerHTML='週の合計 <b>'+(Math.round(t*100)/100)+'時間</b>'+(t>lim?'：<span class="ng">週'+lim+'時間を '+(Math.round((t-lim)*100)/100)+'時間 超えています</span>':'：<span class="ok">週'+lim+'時間以内</span>');
+  $('wkn').textContent=(7-f===0?'休日が1日もありません。休日は毎週少なくとも1日、または4週間で4日以上が必要です（第35条）。':'')+'1日8時間を超えた分をすでに時間外として数えた場合、週の時間外ではその分を重ねて数えません。';
+}
+$('put').addEventListener('click',function(){$('w'+sel).value=Math.round(last/60*100)/100;sel=(sel+1)%7;$('pd').textContent=D[sel];week()});
+['s','e','b','bn'].forEach(function(k){$(k).addEventListener('input',draw)});
+document.querySelectorAll('.w,#tk').forEach(function(x){x.addEventListener('input',week);x.addEventListener('change',week)});
+draw();week();
+</script>
+</body>
+</html>
