@@ -48,7 +48,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:ta
 <div class="card">
 <label class="f">車種<select id="v"></select></label>
 <div class="row2">
-<label class="f">保険期間<select id="p"><option value="12">12か月</option><option value="24" selected>24か月（車検2年）</option><option value="25">25か月</option><option value="36">36か月</option><option value="37">37か月（新車の初回車検）</option></select></label>
+<label class="f">保険期間<select id="p"><option value="12">12か月</option><option value="24" selected>24か月（車検2年）</option><option value="25">25か月</option><option value="36">36か月</option><option value="37">37か月（新車の初回車検）</option><option value="48">48か月（バイク）</option><option value="60">60か月（バイク）</option></select></label>
 <label class="f">地域<select id="a"><option value="h" selected>離島・沖縄県以外</option><option value="r">離島（沖縄県以外）</option><option value="o">沖縄県（離島以外）</option><option value="or">沖縄県の離島</option></select></label>
 </div>
 <div id="out"></div>
@@ -67,7 +67,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:ta
 </div>
 <h2 id="th">保険料の表</h2>
 <div class="tw"><table id="tbl"></table></div>
-<p class="note">新車の初回車検（3年）は37か月、車検の時期のずれで25か月などで入ることがあります。25・37か月は自家用乗用・軽自動車・小型二輪の額を載せています（「—」の車種・13か月は未確認なので、保険会社・車検の見積もりで確かめてください）。離島・沖縄県は12か月の額だけ載せています。</p>
+<p class="note">新車の初回車検（3年）は37か月、車検の時期のずれで25か月などで入ることがあります。25・37か月は自家用乗用・軽自動車・小型二輪の額を、48・60か月は軽二輪（126〜250cc）・原付（125cc以下）の額を載せています（「—」の車種・13か月は未確認なので、保険会社・車検の見積もりで確かめてください）。離島・沖縄県は12か月の額だけ載せています。</p>
 <h2>よくある質問</h2>
 <dl class="faq">
 <dt>保険会社で保険料は違う？</dt><dd>自賠責保険は「自動車損害賠償保障法」で、車・バイク・原付のすべてに入ることが決められた保険です。損害保険料率算出機構の基準料率が使われ、<b>同じ条件ならどの保険会社でも保険料は同じ</b>です。</dd>
@@ -85,7 +85,7 @@ function $(i){return document.getElementById(i)}
 var V=[['jk','自家用乗用自動車（普通車・小型車）'],['kei','軽自動車（車検のある軽四輪など）'],['ko2','小型二輪（250ccをこえるバイク）'],['kei2','軽二輪（125ccをこえ250cc以下のバイク）'],['gen','原付（125cc以下）'],['tok','特定小型原付（電動キックボードなど）']];
 // 料率の表：from（保険始期）以降に使う。改定が発表されたら新しい表を足すだけ。null＝未確認。
 var RATES=[{from:'2026-11-01',label:'2026年11月1日以降に始まる契約',
- h:{jk:{12:12250,24:18560,25:19070,36:24690,37:25180},kei:{12:12300,24:18660,25:19170,36:24830,37:25330},ko2:{12:7730,24:9640,25:9800,36:11510,37:11660},kei2:{12:7800,24:9780,36:11700},gen:{12:7730,24:9630,36:11480},tok:{12:7430,24:9040,36:10610}},
+ h:{jk:{12:12250,24:18560,25:19070,36:24690,37:25180},kei:{12:12300,24:18660,25:19170,36:24830,37:25330},ko2:{12:7730,24:9640,25:9800,36:11510,37:11660},kei2:{12:7800,24:9780,36:11700,48:13560,60:15370},gen:{12:7730,24:9630,36:11480,48:13280,60:15030},tok:{12:7430,24:9040,36:10610}},
  r:{jk:{12:7030},kei:{12:6810},ko2:{12:6420},kei2:{12:6140},gen:{12:5970},tok:{12:5950}},
  o:{jk:{12:8220},kei:{12:8260},ko2:{12:5940},kei2:{12:5970},gen:{12:5970},tok:{12:5950}},
  or:{jk:{12:7030},kei:{},ko2:{12:5940},kei2:{12:5970},gen:{12:6010},tok:{12:5950}},
@@ -95,10 +95,10 @@ function today(){var d=new Date(),z=function(n){return(n<10?'0':'')+n};return d.
 function cur(){var t=today(),r=RATES[0];RATES.forEach(function(x){if(x.from<=t)r=x});return r}
 function y(n){return n.toLocaleString('ja-JP')+'円'}
 V.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];$('v').appendChild(o)});
-function table(){var R=cur(),h='<tr><th>車種（'+AN.h+'）</th><th>12か月</th><th>24か月</th><th>25か月</th><th>36か月</th><th>37か月</th></tr>';
-V.forEach(function(x){var t=R.h[x[0]];var g=function(m){return t[m]?y(t[m]):'—'};h+='<tr><td>'+x[1]+'</td><td>'+g(12)+'</td><td>'+g(24)+'</td><td>'+g(25)+'</td><td>'+g(36)+'</td><td>'+g(37)+'</td></tr>'});
-h+='<tr><th>12か月（離島・沖縄県）</th><th>離島</th><th>沖縄県</th><th>沖縄の離島</th><th></th><th></th></tr>';
-V.forEach(function(x){var k=x[0],f=function(a){var v=R[a][k]&&R[a][k][12];return v?y(v):'未確認'};h+='<tr><td>'+x[1]+'</td><td>'+f('r')+'</td><td>'+f('o')+'</td><td>'+f('or')+'</td><td></td><td></td></tr>'});
+function table(){var R=cur(),h='<tr><th>車種（'+AN.h+'）</th><th>12か月</th><th>24か月</th><th>25か月</th><th>36か月</th><th>37か月</th><th>48か月</th><th>60か月</th></tr>';
+V.forEach(function(x){var t=R.h[x[0]];var g=function(m){return t[m]?y(t[m]):'—'};h+='<tr><td>'+x[1]+'</td><td>'+g(12)+'</td><td>'+g(24)+'</td><td>'+g(25)+'</td><td>'+g(36)+'</td><td>'+g(37)+'</td><td>'+g(48)+'</td><td>'+g(60)+'</td></tr>'});
+h+='<tr><th>12か月（離島・沖縄県）</th><th>離島</th><th>沖縄県</th><th>沖縄の離島</th><th></th><th></th><th></th><th></th></tr>';
+V.forEach(function(x){var k=x[0],f=function(a){var v=R[a][k]&&R[a][k][12];return v?y(v):'未確認'};h+='<tr><td>'+x[1]+'</td><td>'+f('r')+'</td><td>'+f('o')+'</td><td>'+f('or')+'</td><td></td><td></td><td></td><td></td></tr>'});
 $('tbl').innerHTML=h;$('th').textContent='保険料の表（'+R.label+'）'}
 function calc(){var R=cur(),v=$('v').value,p=+$('p').value,a=$('a').value;
 var q=new URLSearchParams();q.set('v',v);q.set('p',p);q.set('a',a);history.replaceState(null,'',location.pathname+'?'+q);
