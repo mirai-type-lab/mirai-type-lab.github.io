@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自賠責保険料の計算｜車・軽・バイク・原付の12か月・24か月・36か月はいくら？</title>
+<meta name="description" content="自賠責保険の保険料を、車種（自家用乗用車・軽自動車・バイク・原付・特定小型原付）と期間（12・24・36か月）から調べます。2026年11月1日以降に始まる契約の基準料率（平均6.2％引上げ後）。保険会社による違いはありません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jibaiseki/">
+<meta property="og:title" content="自賠責保険料の計算">
+<meta property="og:description" content="車種×期間で自賠責保険料を調べる。2026年11月改定後の基準料率。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jibaiseki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"自賠責保険料の計算","url":"https://mirai-type-lab.github.io/jibaiseki/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"自賠責保険料は保険会社で違う？","acceptedAnswer":{"@type":"Answer","text":"自賠責保険は法律で入ることが決められた保険で、損害保険料率算出機構の基準料率が使われるため、同じ車種・期間・地域ならどの保険会社でも保険料は同じです。"}},{"@type":"Question","name":"普通車の車検で払う自賠責（24か月）はいくら？","acceptedAnswer":{"@type":"Answer","text":"2026年11月1日以降に始まる契約では、自家用乗用自動車の24か月（離島・沖縄県以外）は18,560円です（改定前より910円高い）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+label.f{display:block;font-size:13px;margin-top:10px}
+select{font-size:16px;padding:5px 6px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.note{font-size:12px;color:#666;margin-top:8px}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left;white-space:normal}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2>*{min-width:0}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>自賠責保険料の計算</h1>
+<p class="sub">車種×期間×地域｜料率が改定されたら表を足すだけで、始まる日に合わせて自動で切りかわります</p>
+<div class="card">
+<label class="f">車種<select id="v"></select></label>
+<div class="row2">
+<label class="f">保険期間<select id="p"><option value="12">12か月</option><option value="24" selected>24か月（車検2年）</option><option value="36">36か月</option></select></label>
+<label class="f">地域<select id="a"><option value="h" selected>離島・沖縄県以外</option><option value="r">離島（沖縄県以外）</option><option value="o">沖縄県（離島以外）</option><option value="or">沖縄県の離島</option></select></label>
+</div>
+<div id="out"></div>
+</div>
+<h2 id="th">保険料の表</h2>
+<div class="tw"><table id="tbl"></table></div>
+<p class="note">新車の初回車検（3年）は37か月、車検の時期のずれで25か月などで入ることがあります。13・25・37か月の額はこのページではまだ確かめられていないので、保険会社・車検の見積もりで確かめてください。離島・沖縄県は12か月の額だけ載せています。</p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>保険会社で保険料は違う？</dt><dd>自賠責保険は「自動車損害賠償保障法」で、車・バイク・原付のすべてに入ることが決められた保険です。損害保険料率算出機構の基準料率が使われ、<b>同じ条件ならどの保険会社でも保険料は同じ</b>です。</dd>
+<dt>2026年11月に何が変わった？</dt><dd>2026年11月1日以降に保険期間が始まる契約から、保険料が<b>平均6.2％引き上げ</b>られました。自家用乗用車の24か月は17,650円から18,560円（910円増）です。それより前に始まった契約は、途中で保険料は変わりません。</dd>
+<dt>入っていないとどうなる？</dt><dd>自賠責保険に入らずに運転すると、1年以下の拘禁刑または50万円以下の罰金になり、違反点数6点で免許停止になります。保険証明書を車に積んでいないだけでも30万円以下の罰金です。原付・バイクは満了日を過ぎていないか、ステッカーで確かめましょう。</dd>
+<dt>自賠責でどこまで払われる？</dt><dd>相手のけがや死亡（人身事故）だけが対象で、限度額は死亡3,000万円・けが120万円・後遺障害75万〜4,000万円です。相手の車や物の弁償、自分のけがは対象外なので、任意保険で備えます。</dd>
+<dt>車検の時に払うほかのお金は？</dt><dd>車検では自賠責のほかに自動車重量税と検査の手数料（印紙代）がかかります。重量税は下のリンクで計算できます。</dd>
+</dl>
+<p class="links"><a href="../juryozei/?utm_source=jibaiseki&amp;utm_medium=site&amp;utm_campaign=juryozei">自動車重量税</a><a href="../jidoushazei/?utm_source=jibaiseki&amp;utm_medium=site&amp;utm_campaign=jidoushazei">自動車税</a><a href="../ijihi/?utm_source=jibaiseki&amp;utm_medium=site&amp;utm_campaign=ijihi">車の維持費</a><a href="../nenpi/?utm_source=jibaiseki&amp;utm_medium=site&amp;utm_campaign=nenpi">燃費・ガソリン代</a><a href="../?utm_source=jibaiseki&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<p class="note">出どころ：損害保険料率算出機構「2026年4月30日 金融庁長官への届出のご案内」（基準料率の変更、2026年11月1日以降始期に適用、平均6.2％）・同「自賠責保険基準料率表」、金融庁 第153回自賠責保険審議会 資料1「自賠責保険基準料率改定の届出について」（2026年4月：12・24・36か月の表、離島・沖縄県の12か月の表）。罰則・限度額は国土交通省の自賠責保険の案内による。2026年12月時点で次の改定の発表は確認されていません。</p>
+<footer>運営：未来タイプ診断ラボ／このページは何も送信・保存しません。正しい額は保険会社・車検の見積もりで確かめてください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var V=[['jk','自家用乗用自動車（普通車・小型車）'],['kei','軽自動車（車検のある軽四輪など）'],['ko2','小型二輪（250ccをこえるバイク）'],['kei2','軽二輪（125ccをこえ250cc以下のバイク）'],['gen','原付（125cc以下）'],['tok','特定小型原付（電動キックボードなど）']];
+// 料率の表：from（保険始期）以降に使う。改定が発表されたら新しい表を足すだけ。null＝未確認。
+var RATES=[{from:'2026-11-01',label:'2026年11月1日以降に始まる契約',
+ h:{jk:{12:12250,24:18560,36:24690},kei:{12:12300,24:18660,36:24830},ko2:{12:7730,24:9640,36:11510},kei2:{12:7800,24:9780,36:11700},gen:{12:7730,24:9630,36:11480},tok:{12:7430,24:9040,36:10610}},
+ r:{jk:{12:7030},kei:{12:6810},ko2:{12:6420},kei2:{12:6140},gen:{12:5970},tok:{12:5950}},
+ o:{jk:{12:8220},kei:{12:8260},ko2:{12:5940},kei2:{12:5970},gen:{12:5970},tok:{12:5950}},
+ or:{jk:{12:7030},kei:{},ko2:{12:5940},kei2:{12:5970},gen:{12:6010},tok:{12:5950}},
+ prev:{jk:{24:17650}}}];
+var AN={h:'離島・沖縄県以外',r:'離島（沖縄県以外）',o:'沖縄県（離島以外）',or:'沖縄県の離島'};
+function today(){var d=new Date(),z=function(n){return(n<10?'0':'')+n};return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+function cur(){var t=today(),r=RATES[0];RATES.forEach(function(x){if(x.from<=t)r=x});return r}
+function y(n){return n.toLocaleString('ja-JP')+'円'}
+V.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];$('v').appendChild(o)});
+function table(){var R=cur(),h='<tr><th>車種（'+AN.h+'）</th><th>12か月</th><th>24か月</th><th>36か月</th></tr>';
+V.forEach(function(x){var t=R.h[x[0]];h+='<tr><td>'+x[1]+'</td><td>'+y(t[12])+'</td><td>'+y(t[24])+'</td><td>'+y(t[36])+'</td></tr>'});
+h+='<tr><th>12か月（離島・沖縄県）</th><th>離島</th><th>沖縄県</th><th>沖縄の離島</th></tr>';
+V.forEach(function(x){var k=x[0],f=function(a){var v=R[a][k]&&R[a][k][12];return v?y(v):'未確認'};h+='<tr><td>'+x[1]+'</td><td>'+f('r')+'</td><td>'+f('o')+'</td><td>'+f('or')+'</td></tr>'});
+$('tbl').innerHTML=h;$('th').textContent='保険料の表（'+R.label+'）'}
+function calc(){var R=cur(),v=$('v').value,p=+$('p').value,a=$('a').value;
+var q=new URLSearchParams();q.set('v',v);q.set('p',p);q.set('a',a);history.replaceState(null,'',location.pathname+'?'+q);
+var t=R[a][v]||{},val=t[p],h;
+if(!val){h='<p class="warn">'+AN[a]+'の'+p+'か月の額は、このページではまだ確かめられていません。'+(t[12]?'12か月は '+y(t[12])+' です。':'')+'保険会社で確かめてください。</p>'}
+else{h='<div class="res"><div><span>自賠責保険料（'+p+'か月）</span><b>'+y(val)+'</b></div><div><span>1か月あたり（目安）</span><b>'+y(Math.round(val/p))+'</b></div></div>';
+var pv=R.prev&&R.prev[v]&&R.prev[v][p];if(pv&&a==='h')h+='<p class="note">改定前は '+y(pv)+'（'+y(val-pv)+'増）。</p>';
+if(p===24&&(v==='jk'||v==='kei'))h+='<p class="note">車検（2年）では、これに自動車重量税と検査の手数料が足されます。</p>'}
+h+='<p class="note">'+AN[a]+'・'+R.label+'の基準料率。どの保険会社でも同じ額です。</p>';
+$('out').innerHTML=h;if(typeof gtag==='function')gtag('event','jibaiseki_calc')}
+var P=new URLSearchParams(location.search);['v','p','a'].forEach(function(i){if(P.get(i))$(i).value=P.get(i)});
+['v','p','a'].forEach(function(i){$(i).addEventListener('change',calc)});
+table();calc();
+</script>
+</body>
+</html>
