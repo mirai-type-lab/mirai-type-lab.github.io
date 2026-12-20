@@ -53,6 +53,18 @@ table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:ta
 </div>
 <div id="out"></div>
 </div>
+<h2 id="sk">車検の法定費用（自賠責＋重量税＋印紙代）</h2>
+<div class="card">
+<p class="note" id="skn" style="margin-top:0">上で「自家用乗用自動車」か「軽自動車」を選ぶと、車検で必ず払うお金の合計が出ます。</p>
+<div id="skf">
+<div class="row2">
+<label class="f" id="kgl">車両重量（kg）<input id="kg" inputmode="numeric" value="1200" style="font-size:16px;padding:5px 6px;border:1px solid #ccc;border-radius:6px;width:100%"></label>
+<label class="f">重量税の区分<select id="e"><option value="0" selected>エコカー以外・13年未満</option><option value="13">13年経過</option><option value="18">18年経過</option><option value="h">エコカー（本則税率）</option><option value="f">エコカー減税で免税</option></select></label>
+</div>
+<label class="f">車検の受け方<select id="k"><option value="oss" selected>整備工場・ディーラー（指定工場・電子申請）</option><option value="mado">整備工場（指定工場・窓口申請）</option><option value="user">自分で持ち込む（ユーザー車検・普通車）</option><option value="userk">自分で持ち込む（ユーザー車検・小型車）</option></select></label>
+<div id="sko"></div>
+</div>
+</div>
 <h2 id="th">保険料の表</h2>
 <div class="tw"><table id="tbl"></table></div>
 <p class="note">新車の初回車検（3年）は37か月、車検の時期のずれで25か月などで入ることがあります。25・37か月は自家用乗用・軽自動車・小型二輪の額を載せています（「—」の車種・13か月は未確認なので、保険会社・車検の見積もりで確かめてください）。離島・沖縄県は12か月の額だけ載せています。</p>
@@ -62,10 +74,10 @@ table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:ta
 <dt>2026年11月に何が変わった？</dt><dd>2026年11月1日以降に保険期間が始まる契約から、保険料が<b>平均6.2％引き上げ</b>られました。自家用乗用車の24か月は17,650円から18,560円（910円増）です。それより前に始まった契約は、途中で保険料は変わりません。</dd>
 <dt>入っていないとどうなる？</dt><dd>自賠責保険に入らずに運転すると、1年以下の拘禁刑または50万円以下の罰金になり、違反点数6点で免許停止になります。保険証明書を車に積んでいないだけでも30万円以下の罰金です。原付・バイクは満了日を過ぎていないか、ステッカーで確かめましょう。</dd>
 <dt>自賠責でどこまで払われる？</dt><dd>相手のけがや死亡（人身事故）だけが対象で、限度額は死亡3,000万円・けが120万円・後遺障害75万〜4,000万円です。相手の車や物の弁償、自分のけがは対象外なので、任意保険で備えます。</dd>
-<dt>車検の時に払うほかのお金は？</dt><dd>車検では自賠責のほかに自動車重量税と検査の手数料（印紙代）がかかります。重量税は下のリンクで計算できます。</dd>
+<dt>車検の時に払うほかのお金は？</dt><dd>車検では自賠責のほかに自動車重量税と検査の手数料（印紙代）がかかります。上の「車検の法定費用」で合計が出ます。印紙代は2026年4月1日に上がり、指定工場（電子申請）で1,850円・窓口申請で2,100円、ユーザー車検は普通車2,600円・小型車と軽2,500円です。重量税のくわしい計算（13年・18年の判定など）は下のリンクで。</dd>
 </dl>
 <p class="links"><a href="../juryozei/?utm_source=jibaiseki&amp;utm_medium=site&amp;utm_campaign=juryozei">自動車重量税</a><a href="../jidoushazei/?utm_source=jibaiseki&amp;utm_medium=site&amp;utm_campaign=jidoushazei">自動車税</a><a href="../ijihi/?utm_source=jibaiseki&amp;utm_medium=site&amp;utm_campaign=ijihi">車の維持費</a><a href="../nenpi/?utm_source=jibaiseki&amp;utm_medium=site&amp;utm_campaign=nenpi">燃費・ガソリン代</a><a href="../?utm_source=jibaiseki&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
-<p class="note">出どころ：損害保険料率算出機構「2026年4月30日 金融庁長官への届出のご案内」（基準料率の変更、2026年11月1日以降始期に適用、平均6.2％）・同「自賠責保険基準料率表」、金融庁 第153回自賠責保険審議会 資料1「自賠責保険基準料率改定の届出について」（2026年4月：12・24・36か月の表、離島・沖縄県の12か月の表）。罰則・限度額は国土交通省の自賠責保険の案内による。2026年12月時点で次の改定の発表は確認されていません。。25・37か月は JAF Mate「自賠責保険料が2026年11月から値上げ」（2026年7月2日）・マイナビニュース（2026年5月1日、四輪）の改定後の表で照合</p>
+<p class="note">出どころ：損害保険料率算出機構「2026年4月30日 金融庁長官への届出のご案内」（基準料率の変更、2026年11月1日以降始期に適用、平均6.2％）・同「自賠責保険基準料率表」、金融庁 第153回自賠責保険審議会 資料1「自賠責保険基準料率改定の届出について」（2026年4月：12・24・36か月の表、離島・沖縄県の12か月の表）。罰則・限度額は国土交通省の自賠責保険の案内による。2026年12月時点で次の改定の発表は確認されていません。検査手数料は国土交通省「自動車検査登録手数料の改定」資料（R8.4改定額）・ベストカーWeb（2026年5月15日）で照合。重量税は /juryozei/ と同じ表（財務省・国土交通省）。25・37か月は JAF Mate「自賠責保険料が2026年11月から値上げ」（2026年7月2日）・マイナビニュース（2026年5月1日、四輪）の改定後の表で照合</p>
 <footer>運営：未来タイプ診断ラボ／このページは何も送信・保存しません。正しい額は保険会社・車検の見積もりで確かめてください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
 </div>
 <script>
@@ -100,6 +112,25 @@ $('out').innerHTML=h;if(typeof gtag==='function')gtag('event','jibaiseki_calc')}
 var P=new URLSearchParams(location.search);['v','p','a'].forEach(function(i){if(P.get(i))$(i).value=P.get(i)});
 ['v','p','a'].forEach(function(i){$(i).addEventListener('change',calc)});
 table();calc();
+// 重量税（1年あたり。乗用は0.5トンごと、軽は1台）＝ /juryozei/ と同じ表
+var WT={jk:{h:2500,0:4100,13:5700,18:6300},kei:{h:2500,0:3300,13:4100,18:4400}};
+// 検査手数料（印紙・証紙代、継続検査）。from以降に使う。改定が発表されたら足す。
+var FEES=[{from:'2026-04-01',label:'2026年4月1日改定後',oss:1850,mado:2100,user:{jk:2600,kei:2500},userk:{jk:2500,kei:2500}}];
+function fee(){var t=today(),r=FEES[0];FEES.forEach(function(x){if(x.from<=t)r=x});return r}
+function sk(){var v=$('v').value,p=+$('p').value,a=$('a').value,ok=(v==='jk'||v==='kei');
+$('skf').style.display=ok?'':'none';$('skn').style.display=ok?'none':'';if(!ok)return;
+$('kgl').style.display=v==='jk'?'':'none';
+var ko=$('k').querySelector('option[value=userk]');ko.hidden=v!=='jk';if(v!=='jk'&&$('k').value==='userk')$('k').value='user';
+var n=p>=36?3:p>=24?2:1,R=cur(),jb=(R[a][v]||{})[p],e=$('e').value,u=1,kg=0;
+if(v==='jk'){kg=parseFloat(String($('kg').value).replace(/[,，kg\s]/gi,''));if(!(kg>0))kg=0;u=Math.max(1,Math.ceil(kg/500))}
+var w=e==='f'?0:(e==='h'?WT[v].h:WT[v][e])*n*u,F=fee(),k=$('k').value,f=(k==='oss'||k==='mado')?F[k]:F[k][v];
+var h='<div class="res"><div><span>自賠責（'+p+'か月）</span><b>'+(jb?y(jb):'未確認')+'</b></div><div><span>重量税（'+n+'年）</span><b>'+y(w)+'</b></div><div><span>印紙代（検査手数料）</span><b>'+y(f)+'</b></div><div><span>法定費用の合計</span><b>'+(jb?y(jb+w+f):'—')+'</b></div></div>';
+var s=v==='jk'?'車両重量 '+kg.toLocaleString('ja-JP')+'kg → 0.5トンごとに '+u+' 単位。':'軽自動車は重さに関係なく1台の額。';
+h+='<p class="note">'+s+'重量税は '+n+'年分（'+(p>=36?'新車の最初の車検は3年':'ふつうの継続車検は2年')+'）。印紙代は'+F.label+'の継続検査の額。整備・部品・代行の料金は別で、店ごとに違います。</p>';
+if(p===12)h+='<p class="warn">12か月は、車検が1年ごとの車などの場合です。乗用車・軽のふつうの車検は24か月で選んでください。</p>';
+$('sko').innerHTML=h}
+['v','p','a','kg','e','k'].forEach(function(i){$(i).addEventListener('input',sk);$(i).addEventListener('change',sk)});
+sk();
 </script>
 </body>
 </html>
