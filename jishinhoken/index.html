@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地震保険料の計算｜都道府県・構造・保険金額・割引・5年契約でいくら？</title>
+<meta name="description" content="地震保険料の年額の目安を、都道府県・建物の構造（イ構造・ロ構造）・建物と家財の保険金額・割引（免震・耐震等級・耐震診断・建築年）・保険期間（1〜5年）から計算します。基本料率は保険会社による違いがありません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jishinhoken/">
+<meta property="og:title" content="地震保険料の計算">
+<meta property="og:description" content="都道府県×構造×保険金額×割引×年数で地震保険料の目安を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jishinhoken/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"地震保険料の計算","url":"https://mirai-type-lab.github.io/jishinhoken/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"地震保険料は保険会社で違う？","acceptedAnswer":{"@type":"Answer","text":"地震保険は法律にもとづく制度で、損害保険料率算出機構の基準料率をもとにしており、同じ条件なら保険会社による保険料の違いはありません。"}},{"@type":"Question","name":"東京の木造住宅で地震保険料はいくら？","acceptedAnswer":{"@type":"Answer","text":"2022年10月1日以降に始まる契約の基本料率で、保険金額1,000万円・1年・割引なしの場合、東京都のロ構造（主に木造）は41,100円、イ構造（主に鉄骨・コンクリート）は27,500円です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+label.f{display:block;font-size:13px;margin-top:10px}
+select,input[type=number]{font-size:16px;padding:5px 6px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.note{font-size:12px;color:#666;margin-top:8px}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left;white-space:normal}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2>*{min-width:0}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>地震保険料の計算</h1>
+<p class="sub">都道府県×構造×保険金額×割引×年数｜料率が改定されたら表を足すだけで、始まる日に合わせて自動で切りかわります</p>
+<div class="card">
+<div class="row2">
+<label class="f">都道府県<select id="pref"></select></label>
+<label class="f">建物の構造<select id="st"><option value="i">イ構造（主に鉄骨・コンクリート）</option><option value="ro" selected>ロ構造（主に木造）</option></select></label>
+</div>
+<div class="row2">
+<label class="f">建物の地震保険金額（万円）<input type="number" id="b" min="0" max="5000" step="10" value="1000" inputmode="numeric"></label>
+<label class="f">家財の地震保険金額（万円）<input type="number" id="k" min="0" max="1000" step="10" value="500" inputmode="numeric"></label>
+</div>
+<div class="row2">
+<label class="f">割引<select id="d"><option value="0">なし</option><option value="0.5">免震建築物（50％）</option><option value="0.5a">耐震等級3（50％）</option><option value="0.3">耐震等級2（30％）</option><option value="0.1">耐震等級1（10％）</option><option value="0.1a">耐震診断（10％）</option><option value="0.1b">建築年（1981年6月1日以降の新築・10％）</option></select></label>
+<label class="f">保険期間<select id="y"><option value="1" selected>1年</option><option value="2">2年</option><option value="3">3年</option><option value="4">4年</option><option value="5">5年</option></select></label>
+</div>
+<div id="out"></div>
+</div>
+<h2>保険金額の決まり</h2>
+<p class="note" style="font-size:13px;color:#444">地震保険は火災保険とセットで入ります。保険金額は<b>火災保険の保険金額の30〜50％</b>の範囲で決め、上限は<b>建物5,000万円・家財1,000万円</b>です。</p>
+<div class="row2">
+<label class="f">火災保険の建物の保険金額（万円）<input type="number" id="fb" min="0" step="100" placeholder="例 2000" inputmode="numeric"></label>
+<label class="f">火災保険の家財の保険金額（万円）<input type="number" id="fk" min="0" step="100" placeholder="例 1000" inputmode="numeric"></label>
+</div>
+<div id="hani"></div>
+<h2 id="th">基本料率（保険金額1,000万円・1年・割引なし）</h2>
+<div class="tw"><table id="tbl"></table></div>
+<p class="note">割引は1つだけ使えます（免震・耐震等級・耐震診断・建築年は重ねて使えません）。2〜5年の契約は、1年分に長期係数（2年1.90・3年2.85・4年3.75・5年4.70）をかけた額をまとめて払います。</p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>保険会社で保険料は違う？</dt><dd>地震保険は「地震保険に関する法律」にもとづき国と保険会社が共同で運営する制度で、同じ条件なら<b>どの保険会社でも保険料は同じ</b>です。違うのはセットの火災保険の方です。</dd>
+<dt>イ構造・ロ構造はどう決まる？</dt><dd>おおむね、鉄骨・コンクリート造などはイ構造、木造はロ構造です。木造でも省令準耐火構造などで火災保険の構造が「T構造」ならイ構造になります。正しい区分は火災保険の証券や保険会社で確かめてください。</dd>
+<dt>5年契約は得？</dt><dd>5年分を一度に払うと係数4.70で、1年契約を5回より<b>約6％安く</b>なります。そのかわり一度に払う額は大きくなります。</dd>
+<dt>保険料は控除できる？</dt><dd>払った地震保険料は<b>地震保険料控除</b>の対象で、所得税は最高5万円、住民税は最高2.5万円が所得から差し引かれます。長期契約は、その年に払った額のうちその年分にあたる額が対象です。</dd>
+<dt>保険金はいくら出る？</dt><dd>損害の程度で「全損100％・大半損60％・小半損30％・一部損5％」の割合で、地震保険金額に対して支払われます（時価が限度）。建て直せる額全部が出るわけではありません。</dd>
+</dl>
+<p class="links"><a href="../hokenryo/?utm_source=jishinhoken&amp;utm_medium=site&amp;utm_campaign=hokenryo">生命保険料・地震保険料控除</a><a href="../koteishisan/?utm_source=jishinhoken&amp;utm_medium=site&amp;utm_campaign=koteishisan">固定資産税</a><a href="../jutakukoujo/?utm_source=jishinhoken&amp;utm_medium=site&amp;utm_campaign=jutakukoujo">住宅ローン控除</a><a href="../jishin/?utm_source=jishinhoken&amp;utm_medium=site&amp;utm_campaign=jishin">地震</a><a href="../?utm_source=jishinhoken&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<p class="note">出どころ：財務省「地震保険の基本料率（令和4年10月1日以降保険始期の地震保険契約）」、損害保険料率算出機構「地震保険基準料率表」（2021年6月10日届出：割引率・長期係数）、財務省 地震保険に関する勉強会資料（2026年1月28日）。2026年12月時点で次の改定の発表は確認されていません。</p>
+<footer>運営：未来タイプ診断ラボ／このページは何も送信・保存しません。計算は目安で、実際の保険料は端数の扱いなどで少し違うことがあります。正しい額は保険会社の見積もりで確かめてください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var PREFS='北海道,青森県,岩手県,宮城県,秋田県,山形県,福島県,茨城県,栃木県,群馬県,埼玉県,千葉県,東京都,神奈川県,新潟県,富山県,石川県,福井県,山梨県,長野県,岐阜県,静岡県,愛知県,三重県,滋賀県,京都府,大阪府,兵庫県,奈良県,和歌山県,鳥取県,島根県,岡山県,広島県,山口県,徳島県,香川県,愛媛県,高知県,福岡県,佐賀県,長崎県,熊本県,大分県,宮崎県,鹿児島県,沖縄県'.split(',');
+// 料率の表：from（保険始期）以降に使う。改定が発表されたら新しい表を足すだけ。
+var RATES=[{from:'2022-10-01',label:'2022年10月1日以降に始まる契約',
+ g:{A:[7300,11200],B:[11600,19500],C:[23000,41100],D:[26500,41100],E:[27500,41100]},
+ m:''}];
+// 47都道府県の順にグループ（A:7,300/11,200 B:11,600/19,500 C:茨城・徳島・高知 D:埼玉 E:千葉・東京・神奈川・静岡）
+RATES[0].m='AAABAABCAADEEEAAAABAAEBBAABAABAAAAACBBCAAAAABAB';
+var LONG={1:1,2:1.90,3:2.85,4:3.75,5:4.70};
+function today(){var d=new Date(),z=function(n){return(n<10?'0':'')+n};return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+function cur(){var t=today(),r=RATES[0];RATES.forEach(function(x){if(x.from<=t)r=x});return r}
+function y(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
+function rate(R,pi,st){return R.g[R.m.charAt(pi)][st==='i'?0:1]}
+PREFS.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=p;$('pref').appendChild(o)});$('pref').value=12;
+function table(){var R=cur(),h='<tr><th>都道府県</th><th>イ構造</th><th>ロ構造</th></tr>',seen={};
+var names={A:[],B:[],C:[],D:[],E:[]};PREFS.forEach(function(p,i){names[R.m.charAt(i)].push(p.replace(/[都府県]$/,''))});
+['E','D','C','B','A'].forEach(function(g){h+='<tr><td>'+(g==='A'?'上記以外（'+names.A.length+'道府県）':names[g].join('・'))+'</td><td>'+y(R.g[g][0])+'</td><td>'+y(R.g[g][1])+'</td></tr>'});
+$('tbl').innerHTML=h;$('th').textContent='基本料率（保険金額1,000万円・1年・割引なし／'+R.label+'）'}
+function calc(){var R=cur(),pi=+$('pref').value,st=$('st').value,b=Math.max(0,+$('b').value||0),k=Math.max(0,+$('k').value||0),dv=$('d').value,dis=parseFloat(dv),yr=+$('y').value;
+var q=new URLSearchParams();q.set('pref',pi);q.set('st',st);q.set('b',b);q.set('k',k);q.set('d',dv);q.set('y',yr);history.replaceState(null,'',location.pathname+'?'+q);
+var w='';if(b>5000)w+='建物の地震保険金額の上限は5,000万円です。';if(k>1000)w+='家財の地震保険金額の上限は1,000万円です。';
+b=Math.min(b,5000);k=Math.min(k,1000);
+var r=rate(R,pi,st),f=(1-dis),one=(b+k)/1000*r*f,ob=b/1000*r*f,ok=k/1000*r*f,tot=one*LONG[yr];
+var h='<div class="res"><div><span>1年あたり（目安）</span><b>'+y(tot/yr)+'</b></div><div><span>'+(yr>1?yr+'年分まとめて':'1年分')+'</span><b>'+y(tot)+'</b></div><div><span>うち建物（1年）</span><b>'+y(ob)+'</b></div><div><span>うち家財（1年）</span><b>'+y(ok)+'</b></div></div>';
+if(yr>1)h+='<p class="note">1年契約を'+yr+'回続けるより約'+y(one*yr-tot)+'安くなります。</p>';
+if(dis>0)h+='<p class="note">割引なしなら1年 '+y((b+k)/1000*r)+'。割引には住宅性能評価書・建築確認の書類などが要ります。</p>';
+h+='<p class="note">'+PREFS[pi]+'・'+(st==='i'?'イ構造':'ロ構造')+'の基本料率：1,000万円あたり年'+y(r)+'（'+R.label+'）</p>';
+if(w)h='<p class="warn">'+w+'上限で計算しました。</p>'+h;
+$('out').innerHTML=h;if(typeof gtag==='function')gtag('event','jishinhoken_calc')}
+function hani(){var fb=+$('fb').value||0,fk=+$('fk').value||0,h='';
+if(fb>0)h+='建物：'+Math.round(fb*.3).toLocaleString()+'〜'+Math.min(5000,Math.round(fb*.5)).toLocaleString()+'万円　';
+if(fk>0)h+='家財：'+Math.round(fk*.3).toLocaleString()+'〜'+Math.min(1000,Math.round(fk*.5)).toLocaleString()+'万円';
+$('hani').innerHTML=h?'<p class="note" style="font-size:14px;color:#222">地震保険金額にできる範囲 → '+h+'</p>':''}
+var P=new URLSearchParams(location.search);['pref','st','b','k','d','y'].forEach(function(i){if(P.get(i)!==null&&P.get(i)!=='')$(i).value=P.get(i)});
+['pref','st','b','k','d','y'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+['fb','fk'].forEach(function(i){$(i).addEventListener('input',hani)});
+table();calc();
+</script>
+</body>
+</html>
