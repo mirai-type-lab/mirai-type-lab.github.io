@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NHK受信料の計算｜2か月払・6か月・12か月前払でいくら違う？</title>
+<meta name="description" content="NHK受信料（地上契約・衛星契約）を、2か月払・6か月前払・12か月前払で比べて、1回の支払い・1年分・月あたりと、前払でいくら安くなるかを計算します。沖縄県の額、家族割引・事業所割引・免除の案内も。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/jushinryo/">
+<meta property="og:title" content="NHK受信料の計算">
+<meta property="og:description" content="2か月払・6か月・12か月前払の1年分と差を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/jushinryo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"NHK受信料の計算","url":"https://mirai-type-lab.github.io/jushinryo/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"NHK受信料はいくら？","acceptedAnswer":{"@type":"Answer","text":"2023年10月1日からの額で、地上契約は月額1,100円・6か月前払6,309円・12か月前払12,276円、衛星契約は月額1,950円・6か月前払11,186円・12か月前払21,765円です（沖縄県は別の額）。払い方（口座・クレジット・振込）による額の違いはなくなりました。"}},{"@type":"Question","name":"12か月前払でいくら安くなる？","acceptedAnswer":{"@type":"Answer","text":"2か月払を1年続けた場合と比べて、地上契約は924円、衛星契約は1,635円安くなります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+label.f{display:block;font-size:13px;margin-top:10px}
+select,input[type=number],input[type=date]{font-size:16px;padding:5px 6px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.note{font-size:12px;color:#666;margin-top:8px}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ok{font-size:14px;background:#eef7ee;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ng{font-size:14px;background:#fdecec;color:#8a1c1c;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+.ics{display:inline-block;margin-top:8px;padding:6px 10px;border-radius:6px;border:1px solid #222;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2>*{min-width:0}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>NHK受信料の計算</h1>
+<p class="sub">2か月払・6か月前払・12か月前払の比較｜額が変わったら表だけ差しかえて使えます</p>
+<div class="card">
+<div class="row2">
+<label class="f">契約の種類<select id="k"><option value="t">地上契約</option><option value="s">衛星契約</option></select></label>
+<label class="f">地域<select id="r"><option value="z">沖縄県以外</option><option value="o">沖縄県</option></select></label>
+</div>
+<div class="row2">
+<label class="f">払い方<select id="p"><option value="2">2か月払</option><option value="6">6か月前払</option><option value="12" selected>12か月前払</option></select></label>
+<label class="f">家族割引（半額）<select id="f"><option value="0">なし</option><option value="1">あり（目安）</option></select></label>
+</div>
+<div id="out"></div>
+</div>
+<h2>受信料の額（2023年10月1日から）</h2>
+<div class="tw"><table>
+<tr><th>契約</th><th>月額</th><th>2か月払</th><th>6か月前払</th><th>12か月前払</th></tr>
+<tr><td>地上契約</td><td>1,100円</td><td>2,200円</td><td>6,309円</td><td>12,276円</td></tr>
+<tr><td>衛星契約</td><td>1,950円</td><td>3,900円</td><td>11,186円</td><td>21,765円</td></tr>
+<tr><td>地上（沖縄県）</td><td>965円</td><td>1,930円</td><td>5,539円</td><td>10,778円</td></tr>
+<tr><td>衛星（沖縄県）</td><td>1,815円</td><td>3,630円</td><td>10,416円</td><td>20,267円</td></tr>
+</table></div>
+<p class="note">2023年10月の改定で、口座振替・クレジットカード・継続振込の払い方による額の違いはなくなりました。2か月払は月額の2か月分です。衛星を受信できる設備があれば衛星契約、なければ地上契約です。</p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>前払にするといくら得？</dt><dd>2か月払を1年続けた場合と比べ、12か月前払は<b>地上924円・衛星1,635円</b>安くなります。6か月前払は1年で地上582円・衛星1,028円安くなります。</dd>
+<dt>家族割引って？</dt><dd>同じ生計の家族が別の住まい（単身赴任・学生の一人暮らしなど）で受信契約をするとき、その契約が<b>半額</b>になる割引です。条件と申し込みはNHKで確かめてください。このページの家族割引は月額の半分で出した目安です。</dd>
+<dt>事業所割引って？</dt><dd>同じ事業所で2件以上の契約を同じ人がまとめて払うとき、<b>2件目からが半額</b>になる割引です（ホテル・会社など）。</dd>
+<dt>免除はある？</dt><dd>生活保護を受けている世帯や、障害のある方がいて住民税が非課税の世帯などは<b>全額免除</b>、視覚・聴覚障害のある方が世帯主の場合などは<b>半額免除</b>の制度があります。申請が必要で、くわしい条件はNHK・市区町村で確かめてください。</dd>
+<dt>スマホだけでも払う？</dt><dd>2025年10月から、テレビがなくてもNHKのネット配信（NHK ONE）の利用を始めると受信契約の対象になりました。額は地上契約と同じです。スマホやパソコンを持っているだけでは対象になりません。</dd>
+</dl>
+<p class="links"><a href="../denkidai/?utm_source=jushinryo&amp;utm_medium=site&amp;utm_campaign=denkidai">電気代</a><a href="../chintai/?utm_source=jushinryo&amp;utm_medium=site&amp;utm_campaign=chintai">家賃・初期費用</a><a href="../koukihokenryo/?utm_source=jushinryo&amp;utm_medium=site&amp;utm_campaign=koukihokenryo">後期高齢者医療の保険料</a><a href="../?utm_source=jushinryo&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<p class="note">出どころ：総務省「日本放送協会放送受信規約の変更の認可」新旧対照表（2023年10月1日施行）、参議院「立法と調査」No.489（2026年12月1日）「NHK受信料制度」。2026年12月時点で額の改定は確認されていません。</p>
+<footer>運営：未来タイプ診断ラボ／このページは何も送信・保存しません。計算は目安です。正しい額・割引・免除の条件はNHKで確かめてください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var T={tz:[1100,6309,12276],sz:[1950,11186,21765],to:[965,5539,10778],so:[1815,10416,20267]};
+function y(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
+function calc(){var a=T[$('k').value+$('r').value],p=+$('p').value,f=$('f').value==='1';
+var q=new URLSearchParams();q.set('k',$('k').value);q.set('r',$('r').value);q.set('p',p);if(f)q.set('f','1');history.replaceState(null,'',location.pathname+'?'+q);
+var once=p===2?a[0]*2:p===6?a[1]:a[2],year=once*12/p,base=a[0]*12,save=base-year;
+if(f){once=once/2;year=year/2;save=save/2}
+var h='<div class="res"><div><span>1回の支払い（'+(p===2?'2か月払':p+'か月前払')+'）</span><b>'+(f?'約':'')+y(once)+'</b></div><div><span>1年分</span><b>'+(f?'約':'')+y(year)+'</b></div><div><span>月あたり</span><b>'+(f?'約':'')+y(year/12)+'</b></div><div><span>2か月払より1年で</span><b>'+(save>0?(f?'約':'')+y(save)+'安い':'差なし')+'</b></div></div>';
+var rows='';[2,6,12].forEach(function(m){var o=m===2?a[0]*2:m===6?a[1]:a[2],yr=o*12/m;if(f){o/=2;yr/=2}rows+='<tr'+(m===p?' style="font-weight:700"':'')+'><td>'+(m===2?'2か月払':m+'か月前払')+'</td><td>'+y(o)+'</td><td>'+y(yr)+'</td><td>'+y(yr/12)+'</td></tr>'});
+h+='<div class="tw" style="margin-top:10px"><table><tr><th>払い方</th><th>1回</th><th>1年分</th><th>月あたり</th></tr>'+rows+'</table></div>';
+if(f)h+='<p class="note">家族割引は半額で出した目安です。前払の端数の扱いなど正しい額はNHKで確かめてください。</p>';
+$('out').innerHTML=h;if(typeof gtag==='function')gtag('event','jushinryo_calc')}
+var P=new URLSearchParams(location.search);['k','r','p','f'].forEach(function(i){if(P.get(i))$(i).value=P.get(i)});
+['k','r','p','f'].forEach(function(i){$(i).addEventListener('change',calc)});calc();
+</script>
+</body>
+</html>
