@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>パスポートの有効期限と切りかえ時期の計算｜残存期間は足りる？あと何日？</title>
+<meta name="description" content="パスポートの有効期限と旅行の日付から、あと何日・旅行先の入国時や帰国時に残りが何か月あるかを計算します。切りかえの目安（残り1年未満）、10年用・5年用のどちらが申請できるか、2026年7月からの手数料も。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/passport/">
+<meta property="og:title" content="パスポートの有効期限と切りかえ時期の計算">
+<meta property="og:description" content="残存期間・あと何日・切りかえの目安を日付から計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/passport/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"パスポートの有効期限と切りかえ時期の計算","url":"https://mirai-type-lab.github.io/passport/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"パスポートの手数料は？","acceptedAnswer":{"@type":"Answer","text":"2026年7月1日以降の申請分から、10年用（18歳以上）はオンライン申請8,900円・窓口9,300円、5年用（18歳未満）はオンライン申請4,400円・窓口4,800円です（政府広報オンライン・神奈川県）。"}},{"@type":"Question","name":"5年用と10年用はどちらを選べる？","acceptedAnswer":{"@type":"Answer","text":"2026年7月1日以降、18歳以上は10年用、18歳未満は5年用です。18歳以上の5年用は廃止されました。18歳の誕生日の前日から10年用を申請できます。"}},{"@type":"Question","name":"切りかえはいつごろ？","acceptedAnswer":{"@type":"Answer","text":"政府広報は、有効期間が1年未満であれば切替申請して旅行の準備をするよう案内しています。受け取りまでは通常約2週間です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+label.f{display:block;font-size:13px;margin-top:10px}
+select,input[type=number],input[type=date]{font-size:16px;padding:5px 6px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.note{font-size:12px;color:#666;margin-top:8px}
+.warn{font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ok{font-size:14px;background:#eef7ee;border-radius:8px;padding:8px 10px;margin-top:8px}
+.ng{font-size:14px;background:#fdecec;color:#8a1c1c;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+.ics{display:inline-block;margin-top:8px;padding:6px 10px;border-radius:6px;border:1px solid #222;background:#fff;font-size:13px;cursor:pointer;font-family:inherit}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2>*{min-width:0}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>パスポートの期限の計算</h1>
+<p class="sub">有効期限・残存期間・切りかえの目安｜日付から計算するので毎年そのまま使えます</p>
+<div class="card">
+<label class="f">パスポートの有効期限（「有効期間満了日」）<input type="date" id="ex"></label>
+<label class="f">生年月日（10年用・5年用のどちらになるかを出します・空でも可）<input type="date" id="bd"></label>
+<div id="pres"></div>
+</div>
+<h2>旅行に残りの期間は足りる？</h2>
+<div class="card">
+<div class="row2">
+<label class="f">行きの日（入国する日）<input type="date" id="dp"></label>
+<label class="f">帰りの日（出国する日）<input type="date" id="rt"></label>
+</div>
+<label class="f">行き先で求められる残りの期間（目安）
+<select id="rq">
+<option value="6e">入国する日に6か月以上</option>
+<option value="3x">出国する日に3か月以上</option>
+<option value="6x">出国する日に6か月以上</option>
+<option value="0x">滞在する間だけ有効ならよい</option>
+</select></label>
+<p class="note">決まりは国ごとに違い、変わることもあります。行き先の大使館・外務省の海外安全ホームページで必ず確かめてください。乗りつぎの国の決まりにも注意。</p>
+<div id="tres"></div>
+</div>
+<h2>手数料（2026年7月1日以降の申請）</h2>
+<div class="tw"><table>
+<tr><th>種類</th><th>オンライン申請</th><th>窓口申請</th></tr>
+<tr><td>10年用（18歳以上）</td><td>8,900円</td><td>9,300円</td></tr>
+<tr><td>5年用（18歳未満）</td><td>4,400円</td><td>4,800円</td></tr>
+</table></div>
+<p class="note">手数料は受け取るときに払います。2026年6月30日までに申請した人は前の手数料です（10年用16,300円など）。オンライン申請はクレジットカード払いができます。</p>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>切りかえはいつごろ？</dt><dd>政府広報は「有効期間を確認して、更新は早めに」、残りが<b>1年未満</b>なら切替申請して旅行の準備を、と案内しています。受け取りまでは<b>通常約2週間</b>です（2026年7月以降は申請が増え、もっとかかることがあると案内されています）。</dd>
+<dt>10年用と5年用は選べる？</dt><dd>2026年7月1日から、<b>18歳以上は10年用</b>、<b>18歳未満は5年用</b>です。18歳以上の5年用は廃止され、12歳未満の料金区分もなくなりました。<b>18歳の誕生日の前日</b>から10年用を申請できます。</dd>
+<dt>受け取りに期限はある？</dt><dd>発行から<b>6か月以内</b>に受け取らないと、そのパスポートは失効し受け取れなくなります。もう一度申請するときは追加の手数料がかかります。</dd>
+<dt>「残存期間」って？</dt><dd>パスポートの有効期限までに残っている期間です。入国する日や出国する日に「残り6か月以上」などを求める国があり、足りないと飛行機に乗れないこともあります。</dd>
+</dl>
+<p class="links"><a href="../koushin/?utm_source=passport&amp;utm_medium=site&amp;utm_campaign=koushin">マイナカード・免許の更新</a><a href="../jisa/?utm_source=passport&amp;utm_medium=site&amp;utm_campaign=jisa">時差</a><a href="../romaji/?utm_source=passport&amp;utm_medium=site&amp;utm_campaign=romaji">ローマ字</a><a href="../?utm_source=passport&amp;utm_medium=site&amp;utm_campaign=top">ほかの道具</a></p>
+<p class="note">出どころ：政府広報オンライン「パスポートの申請はオンラインで！2026年7月から手数料が引き下げに」、神奈川県「パスポートの申請手数料」（2026年7月21日更新）。</p>
+<footer>運営：未来タイプ診断ラボ／このページは何も送信・保存しません。計算は目安です。正しい期限はパスポートの表示で、入国の条件は行き先の大使館で確かめてください。<br><a href="../about/">運営者情報</a>・<a href="../contact/">お問い合わせ</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var W='日月火水木金土';
+function pd(s){if(!s)return null;var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function addM(d,n){var r=new Date(d.getFullYear(),d.getMonth()+n,1),last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();r.setDate(Math.min(d.getDate(),last));return r}
+function bdy(b,y){var m=b.getMonth(),d=b.getDate();if(m===1&&d===29&&!(y%4===0&&(y%100!==0||y%400===0)))d=28;return new Date(y,m,d)}
+function fmt(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+W[d.getDay()]+'）'}
+var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+function dd(a,b){return Math.round((b-a)/864e5)}
+function left(d){var n=dd(t0,d);return n>0?'あと'+n+'日':n===0?'今日':Math.abs(n)+'日すぎています'}
+function span(a,b){if(b<a)return '−'+span(b,a);var m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(addM(a,m)>b)m--;var r=dd(addM(a,m),b);return (m>=12?Math.floor(m/12)+'年':'')+(m%12)+'か月'+(r?r+'日':'')}
+function ymd(d){return ''+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+var EV={};
+function ics(id){var e=EV[id];if(!e)return;var n=new Date(e[0]);n.setDate(n.getDate()+1);
+var s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//mirai-type-lab//passport//JA\r\nBEGIN:VEVENT\r\nUID:'+id+ymd(e[0])+'@mirai-type-lab\r\nDTSTAMP:'+ymd(t0)+'T000000Z\r\nDTSTART;VALUE=DATE:'+ymd(e[0])+'\r\nDTEND;VALUE=DATE:'+ymd(n)+'\r\nSUMMARY:'+e[1]+'\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download=id+'.ics';document.body.appendChild(a);a.click();a.remove();if(typeof gtag==='function')gtag('event','passport_ics')}
+function box(t,d,sub){return '<div><span>'+t+'</span><b>'+fmt(d)+'</b>'+(sub||left(d))+'</div>'}
+function calc(){var x=pd($('ex').value),b=pd($('bd').value),dp=pd($('dp').value),rt=pd($('rt').value),rq=$('rq').value;EV={};
+var q=new URLSearchParams();[['x','ex'],['b','bd'],['d','dp'],['r','rt']].forEach(function(p){if($(p[1]).value)q.set(p[0],$(p[1]).value)});if(rq!=='6e')q.set('q',rq);
+history.replaceState(null,'',q.toString()?'?'+q:location.pathname);
+var h='';
+if(x){var one=addM(x,-12);EV.kirikae=[one,'パスポートの残りが1年を切る（期限 '+fmt(x)+'）'];
+h='<div class="res">'+box('有効期限',x,x<t0?'<span style="color:#b42318">期限がすぎています</span>':'残り '+span(t0,x))+box('残り1年を切る日（切りかえの目安）',one,one<=t0&&t0<=x?'<span style="color:#1a7f37">切りかえの目安の時期です</span>':left(one))+'</div>';
+if(x<t0)h+='<p class="ng">このパスポートは使えません。新しく申請してください（受け取りまで通常約2週間）。</p>';
+h+='<button class="ics" onclick="ics(\'kirikae\')">残り1年を切る日をカレンダーへ</button>'}
+else h='<p class="note">有効期限を入れると計算します。</p>';
+if(b){var b18=bdy(b,b.getFullYear()+18),from10=new Date(b18);from10.setDate(from10.getDate()-1);
+h+=(t0>=from10?'<p class="ok">今申請すると<b>10年用</b>です（18歳以上）。手数料はオンライン8,900円・窓口9,300円。</p>':'<p class="ok">今申請すると<b>5年用</b>です（18歳未満）。手数料はオンライン4,400円・窓口4,800円。'+fmt(from10)+'から10年用を申請できます。</p>')}
+$('pres').innerHTML=h;
+var g='';
+if(x&&(dp||rt)){var base=rq.charAt(1)==='e'?(dp||rt):(rt||dp),need=+rq.charAt(0),lab=rq.charAt(1)==='e'?'入国する日':'出国する日';
+var have=span(base,x),okd=addM(x,-need);
+g='<div class="res">'+box(lab+'の残り',base,'残り <b style="display:inline;font-size:16px">'+have+'</b>')+box(need?'この日までに'+(rq.charAt(1)==='e'?'入国':'出国')+'すれば足りる':'有効期限',need?okd:x,'')+'</div>';
+var ok=need?base<=okd:base<=x;if(rt&&rt>x)ok=false;
+g+=ok?'<p class="ok">選んだ目安（'+$('rq').options[$('rq').selectedIndex].text+'）には足りています。</p>':'<p class="ng">選んだ目安（'+$('rq').options[$('rq').selectedIndex].text+'）に足りません。出発までに切りかえを考えてください。</p>';
+if(dp){var app=new Date(dp);app.setDate(app.getDate()-21);g+='<p class="note">申請から受け取りまで通常約2週間。余裕をみて <b>'+fmt(app)+'</b> ごろまでに申請すると安心です（'+left(app)+'）。</p>'}
+if(dp&&rt&&rt<dp)g+='<p class="warn">帰りの日が行きの日より前になっています。</p>'}
+else g='<p class="note">有効期限と旅行の日付を入れると計算します。</p>';
+$('tres').innerHTML=g;
+if(x&&typeof gtag==='function')gtag('event','passport_calc')}
+var P=new URLSearchParams(location.search);[['x','ex'],['b','bd'],['d','dp'],['r','rt']].forEach(function(p){if(P.get(p[0]))$(p[1]).value=P.get(p[0])});if(P.get('q'))$('rq').value=P.get('q');
+['ex','bd','dp','rt','rq'].forEach(function(i){$(i).addEventListener('change',calc)});calc();
+</script>
+</body>
+</html>
