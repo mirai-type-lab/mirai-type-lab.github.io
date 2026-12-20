@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>36協定の残業上限チェック｜月45時間・年720時間・2〜6か月平均80時間を12か月で確認</title>
+<meta name="description" content="12か月分の時間外労働と休日労働の時間を入れるだけで、36協定の上限規制（原則 月45時間・年360時間、特別条項 年720時間・月100時間未満・2〜6か月平均80時間以内・45時間超は年6か月まで）を超えていないか確認。1年単位の変形労働時間制、自動車運転（年960時間）、災害復旧の建設にも対応。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/saburoku/">
+<meta property="og:title" content="36協定の残業上限チェック｜その残業、上限を超えていない？">
+<meta property="og:description" content="12か月の時間外・休日労働から、月100時間未満・2〜6か月平均80時間・年720時間などの上限を一度に確認します。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/saburoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"36協定の残業上限チェック","url":"https://mirai-type-lab.github.io/saburoku/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"残業の上限は何時間？","acceptedAnswer":{"@type":"Answer","text":"時間外労働（休日労働は含まない）の上限は原則として月45時間・年360時間です。臨時的な特別の事情があって特別条項を結んだ場合でも、時間外労働は年720時間以内、時間外労働と休日労働の合計は月100時間未満・2〜6か月平均80時間以内、月45時間を超えられるのは年6か月までです。"}},{"@type":"Question","name":"2〜6か月平均80時間とは？","acceptedAnswer":{"@type":"Answer","text":"時間外労働と休日労働の合計について、直前の2か月・3か月・4か月・5か月・6か月のどの平均をとっても1か月あたり80時間以内でなければならないという決まりです。特別条項の有無にかかわらず適用されます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 150px;gap:6px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+.g .u{display:flex;gap:4px;align-items:center}
+.g .u em{font-style:normal;font-size:12px;color:#666;white-space:nowrap}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+input.n{text-align:right}
+.hide{display:none!important}
+.big{text-align:center;margin:10px 0 4px;font-size:15px}
+.big b{font-size:30px;font-variant-numeric:tabular-nums}
+.ok{color:#2b8a3e}.ng{color:#c92a2a}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:20px;color:#222;font-variant-numeric:tabular-nums}
+table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
+table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
+table.h tr.me td{background:#fff3bf}
+.tip{font-size:13px;margin:4px 0 0 1.2em}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.mt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.mt th,.mt td{border-bottom:1px solid #e3e7ef;padding:3px 2px;text-align:center}
+.mt input{width:100%;padding:4px;font-size:16px;text-align:right}
+.mt tr.bad td{background:#ffe3e3}.mt tr.over td{background:#fff3bf}
+ul.ck{list-style:none;font-size:14px;margin-top:6px}ul.ck li{padding:4px 0;border-bottom:1px solid #eef}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>36協定の残業上限チェック</h1>
+<p class="sub">12か月分の時間外労働と休日労働の時間を入れて、労働基準法の上限規制を超えていないか確かめます（目安）</p>
+
+<div class="card">
+<div class="g">
+<span>働き方・業務</span><select id="gyo"><option value="ip">一般（ほとんどの会社）</option><option value="hk">1年単位の変形労働時間制（対象期間3か月超）</option><option value="un">自動車運転の業務（ドライバー）</option><option value="sa">建設：災害時の復旧・復興の事業</option><option value="ken">新技術・新商品等の研究開発業務</option><option value="ishi">医業に従事する医師</option></select>
+<span>特別条項<small>36協定に「臨時的な特別の事情」の定めがあるか</small></span><select id="tok"><option value="1">あり</option><option value="0">なし</option></select>
+<span>協定期間の始まりの月<small>36協定の「起算日」の月</small></span><select id="kisan"></select>
+</div>
+</div>
+
+<h2>12か月の時間（時間）</h2>
+<div class="card">
+<table class="mt" id="mt"></table>
+<p class="note">時間外労働＝1日8時間・1週40時間（法定労働時間）を超えた時間。休日労働＝法定休日（週1日）に働いた時間。会社の所定時間を超えただけの時間や、法定休日でない休み（土曜など）の労働は扱いが違うので、勤怠の「法定時間外」「法定休日」の欄の数字を入れてください。わからない月は空欄で大丈夫です。</p>
+</div>
+
+<div class="card" style="margin-top:12px">
+<p class="big" id="hantei"></p>
+<div class="res">
+<div>時間外の年間合計<b id="nen">-</b></div>
+<div id="lsix">45時間超の月数<b id="six">-</b></div>
+<div>時間外＋休日 最大の月<b id="mx">-</b></div>
+<div>2〜6か月平均の最大<b id="av">-</b></div>
+</div>
+<ul class="ck" id="ck"></ul>
+<p class="note">表の赤い行は月100時間以上か、その月で終わる2〜6か月平均が80時間を超えた月、黄色の行は原則の月45時間（変形は42時間）を超えた月です。</p>
+</div>
+
+<h2>上限のきまり</h2>
+<ul class="tip">
+<li>原則：時間外労働（休日労働は含まない）は月45時間・年360時間まで。対象期間が3か月を超える1年単位の変形労働時間制では月42時間・年320時間まで。</li>
+<li>特別条項があっても：時間外労働は年720時間以内、月45時間（42時間）を超えられるのは年6か月まで。</li>
+<li>特別条項の有無にかかわらず、1年を通して常に：時間外労働＋休日労働は月100時間未満、2〜6か月平均80時間以内。</li>
+<li>自動車運転の業務（2024年4月から）：特別条項の年間上限は960時間。月100時間未満・2〜6か月平均80時間・年6か月までの規制は適用されず、別に「改善基準告示」を守る必要があります。</li>
+<li>建設業の災害時の復旧・復興の事業：月100時間未満・2〜6か月平均80時間以内の規制だけが適用されません。それ以外の建設の事業はすべて適用されます。</li>
+<li>新技術・新商品等の研究開発業務：上限規制の適用が除外。ただし1週40時間を超えた時間が月100時間を超えた人には医師の面接指導が義務です。</li>
+<li>医師（2024年4月から）：時間外・休日労働の年間上限は水準により960時間〜最大1,860時間で、しくみが違うためこのページでは判定しません。</li>
+<li>違反すると、6か月以下の拘禁刑または30万円以下の罰金の対象になりえます。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>2〜6か月平均80時間はどう計算する？</dt><dd>ある月を最後にして、直前の2か月・3か月・4か月・5か月・6か月の「時間外＋休日労働」の平均をそれぞれ出し、全部が80時間以内かを見ます。協定期間の切れ目をまたいでも続けて計算します（このページは入力した12か月の中だけで計算します）。</dd>
+<dt>休日労働は年720時間に入る？</dt><dd>入りません。年720時間・月45時間は時間外労働だけ、月100時間未満と2〜6か月平均80時間は休日労働も足した時間で見ます。</dd>
+<dt>上限を超えていそうな時は？</dt><dd>まず勤怠の記録と36協定の内容を確かめ、勤め先に相談してください。解決しない時は労働基準監督署や「労働条件相談ほっとライン」に相談できます。管理監督者など、労働時間の規制が当てはまらない立場の人もいます。</dd>
+<dt>来年も使える？</dt><dd>日付に左右されない法律の決まりで判定するので、毎年そのまま使えます。協定期間の始まりの月を選べば、どの月からの1年でも確かめられます。</dd>
+</dl>
+
+<p class="note">出典：厚生労働省「時間外労働の上限規制 わかりやすい解説」、厚生労働省「建設業・ドライバー・医師等の時間外労働の上限規制」。このページは目安で、正確な判断は36協定・就業規則と労働基準監督署の案内によります。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/zangyo/?utm_source=saburoku&amp;utm_medium=site&amp;utm_campaign=zangyo">残業代の計算</a><a href="https://mirai-type-lab.github.io/saitei-chingin/?utm_source=saburoku&amp;utm_medium=site&amp;utm_campaign=saitei-chingin">最低賃金チェック</a><a href="https://mirai-type-lab.github.io/yukyu/?utm_source=saburoku&amp;utm_medium=site&amp;utm_campaign=yukyu">有給休暇</a></p>
+
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function f1(n){return (Math.round(n*10)/10).toLocaleString('ja-JP')}
+var Q=new URLSearchParams(location.search);
+var OT=(Q.get('ot')||'').split(','),HD=(Q.get('hd')||'').split(',');
+var now=new Date();
+$('kisan').innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<option value="'+m+'">'+m+'月</option>'}).join('');
+$('kisan').value=Q.get('k')||'4';
+if(Q.get('g'))$('gyo').value=Q.get('g');if(Q.get('t'))$('tok').value=Q.get('t');
+function table(){
+  var k=+$('kisan').value,t='<tr><th>月</th><th>時間外</th><th>休日労働</th><th>合計</th></tr>';
+  for(var i=0;i<12;i++){var m=(k-1+i)%12+1;
+    t+='<tr id="r'+i+'"><td>'+m+'月</td><td><input class="ot" type="number" inputmode="decimal" min="0" step="0.5" value="'+(OT[i]||'')+'"></td><td><input class="hd" type="number" inputmode="decimal" min="0" step="0.5" value="'+(HD[i]||'')+'"></td><td id="s'+i+'">-</td></tr>'}
+  $('mt').innerHTML=t;
+  document.querySelectorAll('#mt input').forEach(function(e){e.addEventListener('input',draw)});
+}
+function draw(){
+  var g=$('gyo').value,tok=$('tok').value==='1',k=+$('kisan').value;
+  var ot=[].map.call(document.querySelectorAll('.ot'),function(e){return e.value===''?null:+e.value});
+  var hd=[].map.call(document.querySelectorAll('.hd'),function(e){return e.value===''?0:+e.value});
+  var mlim=g==='hk'?42:45,ylim=g==='hk'?320:360,tlim=g==='un'?960:720;
+  var use100=!(g==='un'||g==='sa'||g==='ken'||g==='ishi'),use6=!(g==='un'||g==='ken'||g==='ishi');
+  var nen=0,cnt=0,mx=0,mxi=-1,avmax=0,avs='',ck=[],bad=[];
+  var tot=ot.map(function(v,i){return v===null?null:v+hd[i]});
+  for(var i=0;i<12;i++){var row=$('r'+i);row.className='';
+    if(ot[i]===null){$('s'+i).textContent='-';continue}
+    nen+=ot[i];$('s'+i).textContent=f1(tot[i]);
+    if(ot[i]>mlim){cnt++;row.className='over'}
+    if(tot[i]>mx){mx=tot[i];mxi=i}
+    if(use100&&tot[i]>=100)row.className='bad';
+    for(var n=2;n<=6;n++){if(i-n+1<0)break;var s=0,ok=true;for(var j=i-n+1;j<=i;j++){if(tot[j]===null){ok=false;break}s+=tot[j]}
+      if(!ok)break;var a=s/n;if(a>avmax){avmax=a;avs=n+'か月（'+((k-1+i-n+1)%12+1)+'〜'+((k-1+i)%12+1)+'月）'}
+      if(use100&&a>80)row.className='bad'}
+  }
+  var filled=ot.filter(function(v){return v!==null}).length;
+  $('nen').textContent=f1(nen)+'時間';$('six').textContent=cnt+'か月';$('mx').textContent=mxi<0?'-':f1(mx)+'時間';$('av').textContent=avs?f1(avmax)+'時間':'-';
+  function add(ok,txt){ck.push('<li>'+(ok?'<span class="ok">✓</span> ':'<span class="ng">✕</span> ')+txt+'</li>');if(!ok)bad.push(1)}
+  if(g==='ishi'){$('hantei').innerHTML='医師は年960時間〜最大1,860時間など別の水準があり、このページでは判定しません';$('ck').innerHTML='';return}
+  if(g==='ken'){$('hantei').innerHTML='研究開発業務は上限規制の適用が除外されています';$('ck').innerHTML='<li>1週40時間を超えた時間が月100時間を超えた月があれば、医師の面接指導が義務です'+(mx>100?'（入力では最大 '+f1(mx)+'時間の月があります。休日労働の数え方で変わるので勤怠で確かめてください）':'')+'</li>';return}
+  if(!filled){$('hantei').textContent='時間外労働の時間を入れてください';$('ck').innerHTML='';return}
+  if(!tok){
+    add(cnt===0,'毎月の時間外が'+mlim+'時間以内（超えた月 '+cnt+'か月）');
+    add(nen<=ylim,'年間の時間外が'+ylim+'時間以内（'+f1(nen)+'時間）');
+  }else{
+    add(nen<=tlim,'年間の時間外が'+tlim+'時間以内（'+f1(nen)+'時間）');
+    if(use6)add(cnt<=6,mlim+'時間を超えた月が年6か月まで（'+cnt+'か月）');
+  }
+  if(use100){
+    add(mx<100,'時間外＋休日労働が毎月100時間未満（最大 '+f1(mx)+'時間）');
+    add(avmax<=80,'時間外＋休日労働の2〜6か月平均が80時間以内（最大 '+(avs?f1(avmax)+'時間・'+avs:'-')+'）');
+  }
+  if(g==='un')ck.push('<li>ドライバーは別に「改善基準告示」（拘束時間など）も守る必要があります</li>');
+  if(g==='sa')ck.push('<li>災害復旧・復興の事業では月100時間未満・2〜6か月平均80時間の規制は適用されません</li>');
+  $('ck').innerHTML=ck.join('');
+  $('hantei').innerHTML=bad.length?'<b class="ng">上限を超えている所があります</b><br>✕の項目を確かめてください':'<b class="ok">入力の範囲では上限内です</b>'+(filled<12?'<br>（'+filled+'か月分で判定）':'');
+  try{var p='?g='+g+'&t='+(tok?1:0)+'&k='+k+'&ot='+ot.map(function(v){return v===null?'':v}).join(',')+'&hd='+[].map.call(document.querySelectorAll('.hd'),function(e){return e.value}).join(',');history.replaceState(null,'',p)}catch(e){}
+  if(typeof gtag==='function'&&!draw.sent){draw.sent=1;gtag('event','saburoku_calc')}
+}
+$('gyo').addEventListener('change',draw);$('tok').addEventListener('change',draw);
+$('kisan').addEventListener('change',function(){OT=[].map.call(document.querySelectorAll('.ot'),function(e){return e.value});HD=[].map.call(document.querySelectorAll('.hd'),function(e){return e.value});table();draw()});
+table();draw();
+</script>
+</body>
+</html>
