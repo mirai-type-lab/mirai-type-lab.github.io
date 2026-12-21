@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サブスク合計計算｜月額・年額の合計と年払いにした時の差</title>
+<meta name="description" content="動画・音楽・アプリ・クラウドなど、使っているサブスク（定額サービス）の料金を入れると、1か月・1年・10年の合計、1日あたり、年払いに変えた時にいくら変わるかを一覧にします。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/sabusuku/">
+<meta property="og:title" content="サブスク合計計算｜毎月いくら？1年・10年でいくら？">
+<meta property="og:description" content="使っているサブスクを入れるだけで、月・年・10年の合計と年払いとの差がわかります。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/sabusuku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"サブスク合計計算","url":"https://mirai-type-lab.github.io/sabusuku/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"月額と年額はどうやってそろえる？","acceptedAnswer":{"@type":"Answer","text":"月払いは12倍して1年分、年払いは12で割って1か月分にしています。週払いは52倍して1年分です。"}},{"@type":"Question","name":"年払いにするといくら変わる？","acceptedAnswer":{"@type":"Answer","text":"月額×12と、そのサービスの年払いの料金の差です。年払いの料金はサービスごとに違うので、料金ページで確かめた金額を入れてください。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"サブスク合計計算","item":"https://mirai-type-lab.github.io/sabusuku/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f8fa;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e5ea;border-radius:12px;padding:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.big{text-align:center;font-size:15px}.big b{font-size:22px}
+table.m{width:100%;border-collapse:collapse;font-size:13px}.m td,.m th{border-bottom:1px solid #eee;padding:7px 4px;text-align:left;vertical-align:top}.m th{white-space:nowrap}
+.m tr.done td,.m tr.done th{color:#aaa}.m tr.next{background:#fff8e1}
+.m .rest{white-space:nowrap;text-align:right;font-weight:700}
+.m small{color:#777;display:block}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+select{max-width:100%}.f label{max-width:100%}.m td{word-break:break-all}
+
+.row{display:grid;grid-template-columns:1fr 92px 74px 28px;gap:6px;align-items:center;margin-top:6px}
+.row input,.row select{width:100%;font-size:15px;padding:5px 6px}
+.row .x{border:none;background:none;font-size:18px;color:#999}
+.yr{grid-column:1/4;font-size:12px;color:#666;display:flex;gap:6px;align-items:center}
+.yr input{width:110px}
+.btn{font-size:14px;padding:6px 12px;border:1px solid #ccc;border-radius:6px;background:#fff}
+.chips button{font-size:12px;padding:4px 8px;margin:4px 4px 0 0;border:1px solid #ddd;border-radius:14px;background:#fff}
+.m td.r{text-align:right;white-space:nowrap}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>サブスク合計計算</h1>
+<p class="sub">毎月いくら？1年・10年でいくら？年払いにすると？</p>
+<div class="card">
+<div class="row" style="font-size:12px;color:#777"><span>サービス名</span><span>料金（円）</span><span>払い方</span><span></span></div>
+<div id="list"></div>
+<p style="margin-top:10px"><button class="btn" id="add">＋ 1行ふやす</button></p>
+<p class="chips note">よくある種類（名前だけ入ります。料金はご自分の明細で）：<br><span id="chips"></span></p>
+</div>
+<div class="card" style="margin-top:10px" id="res" hidden><div id="out"></div></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>月額と年額はどうやってそろえる？</dt><dd>月払いは<b>12倍</b>して1年分、年払いは<b>12で割って</b>1か月分にしています。週払いは<b>52倍</b>して1年分（1か月分はその12分の1）です。</dd>
+<dt>年払いにするといくら変わる？</dt><dd>月払いの行に「年払いだと」の金額を入れると、<b>月額×12 − 年払いの料金</b>を出します。年払いの料金や割引はサービスごとに違い、変わることもあるので、各サービスの料金ページで確かめた金額を入れてください。年払いは途中でやめても返金されないことが多いので、1年使い続けるかも考えて選びましょう。</dd>
+<dt>見直しのコツは？</dt><dd>クレジットカードやスマホ決済の明細、アプリストアの「サブスクリプション」画面で、毎月引き落とされている物を一度ぜんぶ書き出すのが近道です。無料体験のあと自動で有料になる物は、体験の終わる日を控えておくと安心です。</dd>
+</dl>
+<p class="note">金額は入れた数字だけで計算します（税込で入れてください）。入れた内容はこのページのアドレス（URL）にだけ残り、どこにも送りません。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/tanka/?utm_source=sabusuku&amp;utm_medium=site&amp;utm_campaign=tanka">単価くらべ</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=sabusuku&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘</a><a href="https://mirai-type-lab.github.io/tsushin/?utm_source=sabusuku&amp;utm_medium=site&amp;utm_campaign=tsushin">通信費</a><a href="https://mirai-type-lab.github.io/chokin/?utm_source=sabusuku&amp;utm_medium=site&amp;utm_campaign=chokin">貯金計算</a><a href="https://mirai-type-lab.github.io/hiwari/?utm_source=sabusuku&amp;utm_medium=site&amp;utm_campaign=hiwari">日割り計算</a><a href="https://mirai-type-lab.github.io/news/?utm_source=sabusuku&amp;utm_medium=site&amp;utm_campaign=news">ネタぴよ（ニュース）</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var CH=['動画配信','音楽配信','電子書籍・マンガ','ゲーム','クラウド保存','ニュース・新聞','通販の会員','フード・宅配','ジム・習いごと','オフィス・仕事アプリ'];
+var rows=[];
+function yen(n){return Math.round(n).toLocaleString()+'円'}
+function draw(){$('list').innerHTML=rows.map(function(r,i){return '<div class="row"><input data-i="'+i+'" data-f="n" value="'+esc(r.n)+'" placeholder="例：動画配信" maxlength="30"><input data-i="'+i+'" data-f="p" type="number" min="0" step="1" inputmode="numeric" value="'+(r.p||'')+'" placeholder="0"><select data-i="'+i+'" data-f="c"><option value="m"'+(r.c=='m'?' selected':'')+'>毎月</option><option value="y"'+(r.c=='y'?' selected':'')+'>毎年</option><option value="w"'+(r.c=='w'?' selected':'')+'>毎週</option></select><button class="x" data-del="'+i+'" aria-label="消す">×</button>'+(r.c=='m'?'<label class="yr">年払いだと<input data-i="'+i+'" data-f="a" type="number" min="0" step="1" inputmode="numeric" value="'+(r.a||'')+'" placeholder="任意">円/年</label>':'')+'</div>'}).join('');
+ [].forEach.call($('list').querySelectorAll('[data-f]'),function(e){e.oninput=e.onchange=function(){var r=rows[+e.dataset.i],f=e.dataset.f;r[f]=f=='n'||f=='c'?e.value:Math.max(0,+e.value||0);if(f=='c')draw();calc()}});
+ [].forEach.call($('list').querySelectorAll('[data-del]'),function(e){e.onclick=function(){rows.splice(+e.dataset.del,1);if(!rows.length)rows.push({n:'',p:0,c:'m',a:0});draw();calc()}})}
+function yr(r){return r.c=='y'?r.p:r.c=='w'?r.p*52:r.p*12}
+function calc(){
+ try{var q=rows.filter(function(r){return r.n||r.p}).map(function(r){return [r.n.replace(/[~|]/g,''),r.p,r.c,r.a||0].join('~')}).join('|');history.replaceState(null,'',location.pathname+(q?'?s='+encodeURIComponent(q):''))}catch(x){}
+ var L=rows.filter(function(r){return r.p>0});if(!L.length){$('res').hidden=true;return}
+ var Y=0,save=0;L.forEach(function(r){Y+=yr(r);if(r.c=='m'&&r.a>0)save+=r.p*12-r.a});
+ var o='<p class="big">サブスクの合計は<br><b>1か月 '+yen(Y/12)+'</b><br><b>1年 '+yen(Y)+'</b></p>';
+ o+='<p class="note" style="text-align:center">1日あたり '+yen(Y/365)+'／5年で '+yen(Y*5)+'／10年で '+yen(Y*10)+'（今の料金のまま続けた場合）</p>';
+ if(save)o+='<p class="big" style="margin-top:8px">'+(save>0?'年払いにできる物を全部年払いにすると<br><b>1年で '+yen(save)+' 安く</b>':'入れた年払いの料金だと<br><b>1年で '+yen(-save)+' 高く</b>')+'なります</p>';
+ var S=L.slice().sort(function(a,b){return yr(b)-yr(a)});
+ o+='<table class="m" style="margin-top:8px"><tr><th>サービス</th><th class="r">月あたり</th><th class="r">年あたり</th><th class="r">割合</th></tr>'+S.map(function(r){var y=yr(r);return '<tr><td>'+esc(r.n||'（名前なし）')+(r.c=='m'&&r.a>0?'<small>年払いとの差 '+(r.p*12-r.a>=0?'−':'＋')+yen(Math.abs(r.p*12-r.a))+'/年</small>':'')+'</td><td class="r">'+yen(y/12)+'</td><td class="r">'+yen(y)+'</td><td class="r">'+Math.round(y/Y*100)+'%</td></tr>'}).join('')+'</table>';
+ $('out').innerHTML=o;$('res').hidden=false;if(typeof gtag==='function')gtag('event','sabusuku_calc')}
+$('add').onclick=function(){rows.push({n:'',p:0,c:'m',a:0});draw()};
+$('chips').innerHTML=CH.map(function(c){return '<button data-c="'+c+'">'+c+'</button>'}).join('');
+[].forEach.call($('chips').querySelectorAll('button'),function(b){b.onclick=function(){var e=rows.filter(function(r){return !r.n&&!r.p})[0];if(e)e.n=b.dataset.c;else rows.push({n:b.dataset.c,p:0,c:'m',a:0});draw();calc()}});
+(function(){var s=new URLSearchParams(location.search).get('s');if(s)s.split('|').slice(0,50).forEach(function(t){var a=t.split('~');rows.push({n:(a[0]||'').slice(0,30),p:Math.max(0,+a[1]||0),c:/^[myw]$/.test(a[2])?a[2]:'m',a:Math.max(0,+a[3]||0)})});if(!rows.length)rows=[{n:'',p:0,c:'m',a:0},{n:'',p:0,c:'m',a:0},{n:'',p:0,c:'m',a:0}];draw();calc()})();
+</script>
+</body>
+</html>
