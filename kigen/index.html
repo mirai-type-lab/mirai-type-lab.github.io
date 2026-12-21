@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>期限の計算｜「○日以内」「○か月以内」はいつまで？初日不算入・休日なら翌日</title>
+<meta name="description" content="出来事の日と期間（○日・○週・○か月・○年）から、民法の数え方（初日不算入・応当日の前日）で期限の日と曜日、あと何日がわかります。末日が土日祝・年末年始なら翌日にずらす計算にも対応。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kigen/">
+<meta property="og:title" content="期限の計算｜「○日以内」「○か月以内」はいつまで？">
+<meta property="og:description" content="初日不算入・応当日の前日・休日なら翌日の決まりで、期限の日とあと何日がすぐわかります。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kigen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"期限の計算","url":"https://mirai-type-lab.github.io/kigen/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"「10日以内」は出来事の日を1日目に数える？","acceptedAnswer":{"@type":"Answer","text":"民法の原則では、日・週・月・年で決めた期間は初日を数えません（初日不算入）。たとえば4月1日に知って「10日以内」なら、4月2日から数えて4月11日が期限です。ただし法律や契約で初日を含めると決めているもの（クーリング・オフなど）はそれに従います。"}},{"@type":"Question","name":"「1か月以内」はいつまで？","acceptedAnswer":{"@type":"Answer","text":"月や年で決めた期間は暦に従い、数え始めの日（起算日）に応当する日の前日に終わります。応当する日がない月（1月31日起算の2月など）は、その月の末日に終わります。"}},{"@type":"Question","name":"期限が土日や祝日のときは？","acceptedAnswer":{"@type":"Answer","text":"民法では、末日が日曜・祝日などの休日で、その日に取引をしない慣習がある場合に限り翌日に終わります。税金の申告や特許の手続きなど法律に特例があるものは、土曜日や12月29日〜1月3日も含めて翌日にずれます。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"期限の計算","item":"https://mirai-type-lab.github.io/kigen/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f8fa;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e5ea;border-radius:12px;padding:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.big{text-align:center;font-size:15px}.big b{font-size:22px}
+table.m{width:100%;border-collapse:collapse;font-size:13px}.m td,.m th{border-bottom:1px solid #eee;padding:7px 4px;text-align:left;vertical-align:top}.m th{white-space:nowrap}
+.m tr.done td,.m tr.done th{color:#aaa}.m tr.next{background:#fff8e1}
+.m .rest{white-space:nowrap;text-align:right;font-weight:700}
+.m small{color:#777;display:block}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+select{max-width:100%}.f label{max-width:100%}.m td{word-break:break-all}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>期限の計算</h1>
+<p class="sub">「○日以内」「○か月以内」は何日まで？民法の数え方で期限の日とあと何日がわかります</p>
+<div class="card">
+<div class="f"><label>出来事の日（知った日・受け取った日など） <input type="date" id="e" min="1950-01-01" max="2099-12-31"></label></div>
+<div class="f" style="margin-top:8px"><label>期間 <input type="number" id="n" value="3" min="1" max="999" style="width:5em"></label><select id="u"><option value="d">日</option><option value="w">週間</option><option value="m" selected>か月</option><option value="y">年</option></select><span>以内</span></div>
+<div class="f" style="margin-top:8px"><label>初日（出来事の日） <select id="s">
+<option value="0">数えない（民法の原則・初日不算入）</option>
+<option value="1">数える（初日を含むと決まっているもの・午前0時から始まるもの）</option>
+</select></label></div>
+<div class="f" style="margin-top:8px"><label>末日が休みの日なら <select id="h">
+<option value="none">ずらさない（休みの日でもその日まで）</option>
+<option value="minpo">日曜・祝日なら翌日へ（民法142条の目安）</option>
+<option value="gyosei">土日祝・12月29日〜1月3日なら翌日へ（税金・特許など役所への手続きの特例）</option>
+</select></label></div>
+<p class="note">どれを選ぶかは、その期限を決めている法律・契約・案内の文で決まります。「○日以内（○日を含む）」とあれば初日を数えます。</p>
+</div>
+<div class="card" style="margin-top:10px" id="res" hidden><div id="out"></div></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>「10日以内」は出来事の日を1日目に数える？</dt><dd>民法の原則では、日・週・月・年で決めた期間は<b>初日を数えません</b>（初日不算入・民法140条）。4月1日に知って「10日以内」なら、4月2日から数えて<b>4月11日</b>が期限です。ただし、その日の午前0時から始まる期間や、法律・契約で初日を含めると決めているもの（クーリング・オフなど）は初日も数えます。</dd>
+<dt>「1か月以内」「3か月以内」はいつまで？</dt><dd>週・月・年で決めた期間は<b>暦に従い</b>、数え始めの日（起算日）に<b>応当する日の前日</b>に終わります（民法143条）。4月1日に知って「1か月以内」なら起算日は4月2日、応当日は5月2日なので期限は<b>5月1日</b>です。最後の月に応当する日がないとき（起算日が1月31日で「1か月」など）は、<b>その月の末日</b>に終わります。</dd>
+<dt>期限が土日や祝日のときは？</dt><dd>民法142条では、末日が日曜・祝日などの休日で、<b>その日に取引をしない慣習がある場合に限り</b>翌日に終わります。休みの日なら必ずずれる、という決まりではありません。一方、税金（国税通則法10条2項）や特許（特許法3条）など法律に特例があるものは、<b>土曜日や12月29日〜1月3日</b>も含めて翌日にずれます。</dd>
+<dt>時効にも使える？</dt><dd>数え方（初日不算入・暦に従う）は同じですが、時効や裁判の期間には別の決まりや例外があります。大事な期限は、手続きの窓口・弁護士・司法書士などに必ず確かめてください。</dd>
+</dl>
+<p class="note">出どころ：民法140条〜143条（期間の計算）、国税庁「国税通則法基本通達 第10条関係（期間の計算及び期限の特例）」（土曜日・12月29日〜12月31日・1月2日・3日の扱い）、特許庁「審判便覧 期間の計算」（初日不算入・暦に従う・応当日がないときはその月の末日・末日が行政機関の休日なら翌日）。祝日は祝日法の決まりで計算しています（将来の年は春分・秋分の計算値です）。このページは目安です。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nissu/?utm_source=kigen&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/coolingoff/?utm_source=kigen&amp;utm_medium=site&amp;utm_campaign=coolingoff">クーリング・オフ</a><a href="https://mirai-type-lab.github.io/shigo-tetsuzuki/?utm_source=kigen&amp;utm_medium=site&amp;utm_campaign=shigo-tetsuzuki">亡くなった後の手続き</a><a href="https://mirai-type-lab.github.io/jiko/?utm_source=kigen&amp;utm_medium=site&amp;utm_campaign=jiko">時効の計算</a><a href="https://mirai-type-lab.github.io/wareki/?utm_source=kigen&amp;utm_medium=site&amp;utm_campaign=wareki">和暦の変換</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var DAY=864e5,WK="日月火水木金土";
+function $(i){return document.getElementById(i)}
+function D(y,m,d){return new Date(Date.UTC(y,m-1,d))}
+function key(t){return t.toISOString().slice(0,10)}
+function nthMon(y,m,n){var f=D(y,m,1).getUTCDay();return 1+((8-f)%7)+(n-1)*7}
+function eq(y,b){return Math.floor(b+0.242194*(y-1980)-Math.floor((y-1980)/4))}
+var HC={};
+function hols(y){
+ if(HC[y])return HC[y];var h={};function a(m,d,n){h[key(D(y,m,d))]=n}
+ if(y<1949)return HC[y]=h;
+ a(1,1,"元日");if(y>=2000)a(1,nthMon(y,1,2),"成人の日");else a(1,15,"成人の日");if(y>=1967)a(2,11,"建国記念の日");
+ if(y>=2020)a(2,23,"天皇誕生日");else if(y>=1989&&y<=2018)a(12,23,"天皇誕生日");else if(y<1989)a(4,29,"天皇誕生日");
+ a(3,eq(y,20.8431),"春分の日");if(y>=2007)a(4,29,"昭和の日");else if(y>=1989)a(4,29,"みどりの日");a(5,3,"憲法記念日");if(y>=2007)a(5,4,"みどりの日");a(5,5,"こどもの日");
+ if(y==2020){a(7,23,"海の日");a(7,24,"スポーツの日");a(8,10,"山の日")}
+ else if(y==2021){a(7,22,"海の日");a(7,23,"スポーツの日");a(8,8,"山の日")}
+ else{if(y>=2003)a(7,nthMon(y,7,3),"海の日");else if(y>=1996)a(7,20,"海の日");if(y>=2016)a(8,11,"山の日");if(y>=2000)a(10,nthMon(y,10,2),y>=2020?"スポーツの日":"体育の日");else if(y>=1966)a(10,10,"体育の日")}
+ if(y>=2003)a(9,nthMon(y,9,3),"敬老の日");else if(y>=1966)a(9,15,"敬老の日");a(9,eq(y,23.2488),"秋分の日");a(11,3,"文化の日");a(11,23,"勤労感謝の日");
+ if(y==2019){a(4,30,"国民の休日");a(5,1,"天皇の即位の日");a(5,2,"国民の休日");a(10,22,"即位礼正殿の儀の行われる日")}
+ for(var t=D(y,1,2).getTime();t<D(y,12,31).getTime();t+=DAY){var k=key(new Date(t));if(!h[k]&&new Date(t).getUTCDay()!=0&&h[key(new Date(t-DAY))]&&h[key(new Date(t+DAY))]&&h[key(new Date(t-DAY))]!="振替休日")h[k]="国民の休日"}
+ Object.keys(h).sort().forEach(function(k){var t=new Date(k+"T00:00:00Z");if(t.getUTCDay()==0){var n=t.getTime()+DAY;while(h[key(new Date(n))])n+=DAY;h[key(new Date(n))]="振替休日"}});
+ return HC[y]=h}
+function hol(t){return hols(t.getUTCFullYear())[key(t)]}
+function off(t){var w=t.getUTCDay();return w==0||w==6||!!hol(t)}
+function fd(t){var h=hol(t);return t.getUTCFullYear()+'年'+(t.getUTCMonth()+1)+'月'+t.getUTCDate()+'日（'+WK[t.getUTCDay()]+(h?'・'+h:'')+'）'}
+var now=new Date(Date.now()+9*3600e3),TD=D(now.getUTCFullYear(),now.getUTCMonth()+1,now.getUTCDate());
+function plus(t,n){return new Date(t.getTime()+n*DAY)}
+function addM(t,n){var y=t.getUTCFullYear(),m=t.getUTCMonth()+n,d=t.getUTCDate(),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(d,last)))}
+function P(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?D(+m[1],+m[2],+m[3]):null}
+function bd(b,n){return addM(b,12*n)}            /* n歳の誕生日（2/29生まれは2/28）*/
+function reach(b,n){var y=b.getUTCFullYear()+n,m=b.getUTCMonth(),d=b.getUTCDate();return plus(D(y,m+1,1),d-2)} /* 誕生日の前日（2/29生まれは2/28）*/
+function eom(t){return new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0))}
+function firstOn(t,m,d){var x=D(t.getUTCFullYear(),m,d);return x<t?D(t.getUTCFullYear()+1,m,d):x}
+function plusM(t,n){var y=t.getUTCFullYear(),m=t.getUTCMonth()+n,d=t.getUTCDate(),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return d>last?null:new Date(Date.UTC(y,m,d))}
+function endOf(t,n,u){ /* t=起算日 */
+ if(u=='d')return plus(t,n-1);if(u=='w')return plus(t,7*n-1);
+ var k=u=='y'?12*n:n,a=plusM(t,k);if(a)return plus(a,-1);return new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+k+1,0))}
+function gyo(t){var m=t.getUTCMonth()+1,d=t.getUTCDate();return off(t)||(m==12&&d>=29)||(m==1&&d<=3)}
+function minp(t){return t.getUTCDay()==0||!!hol(t)}
+var UN={d:'日',w:'週間',m:'か月',y:'年'};
+function run(){var e=P($('e').value),n=Math.floor(+$('n').value),u=$('u').value,s=$('s').value,h=$('h').value;
+ try{var q=new URLSearchParams();if($('e').value)q.set('e',$('e').value);q.set('n',n||'');q.set('u',u);q.set('s',s);q.set('h',h);history.replaceState(null,'',location.pathname+'?'+q)}catch(x){}
+ if(!e||!(n>=1)||n>999){$('res').hidden=true;return}
+ var st=s=='1'?e:plus(e,1),X=endOf(st,n,u),Y=X,sk=[];
+ if(h!='none'){var f=h=='gyosei'?gyo:minp;while(f(Y)){sk.push(Y);Y=plus(Y,1)}}
+ var d=Math.round((Y-TD)/DAY),o='<p class="big">'+n+UN[u]+'以内の期限<br>'+fd(Y)+'<br><b>'+(d>0?'あと'+d+'日':d==0?'今日まで':(-d)+'日前に過ぎています')+'</b></p>';
+ o+='<table class="m" style="margin-top:8px">';
+ o+='<tr><th>出来事の日</th><td>'+fd(e)+'</td></tr>';
+ o+='<tr><th>起算日（1日目）</th><td>'+fd(st)+'<small>'+(s=='1'?'初日を数える':'初日不算入なので翌日から')+'</small></td></tr>';
+ o+='<tr><th>期間の末日</th><td>'+fd(X)+'<small>'+(u=='m'||u=='y'?'暦に従い、起算日に応当する日の前日（応当日がない月はその月の末日）':'起算日から数えて'+(u=='w'?7*n:n)+'日目')+'</small></td></tr>';
+ if(sk.length)o+='<tr><th>休みでずれた日</th><td>'+sk.map(fd).join('<br>')+'<small>翌日以降の最初の'+(h=='gyosei'?'平日（土日祝・年末年始以外）':'日曜・祝日でない日')+'が期限</small></td></tr>';
+ if(Y>TD&&e<=TD){var x=Math.round((TD-st)/DAY)+1;if(x>=1)o+='<tr><th>今日は</th><td>'+x+'日目</td></tr>'}
+ o+='</table>';
+ if(h=='minpo')o+='<p class="note">民法142条で翌日にずれるのは、その休日に取引をしない慣習がある場合に限られます。</p>';
+ $('out').innerHTML=o;$('res').hidden=false;if(typeof gtag==='function')gtag('event','kigen_calc')}
+(function(){var q=new URLSearchParams(location.search);if(q.get('e'))$('e').value=q.get('e');else $('e').value=key(TD);if(q.get('n'))$('n').value=q.get('n');['u','s','h'].forEach(function(i){var v=q.get(i);if(v&&$(i).querySelector('option[value="'+v+'"]'))$(i).value=v});['e','n','u','s','h'].forEach(function(i){$(i).oninput=run;$(i).onchange=run});run()})();
+</script>
+</body>
+</html>
