@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小銭の重さ・枚数計算｜硬貨の重さから枚数と金額・貯金箱の合計</title>
+<meta name="description" content="1円・5円・10円・50円・100円・500円玉の枚数から合計金額と重さを計算。1種類の硬貨の重さをはかれば枚数と金額の目安も出ます。硬貨の重さ・大きさの一覧と、1回に使える枚数（20枚まで）の決まりつき。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kozeni/">
+<meta property="og:title" content="小銭の重さ・枚数計算（硬貨の重さ→枚数と金額）">
+<meta property="og:description" content="貯金箱の小銭はいくら？重さから枚数と金額の目安を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kozeni/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"小銭の重さ・枚数計算","url":"https://mirai-type-lab.github.io/kozeni/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"1円玉・500円玉の重さは？","acceptedAnswer":{"@type":"Answer","text":"財務省の通常貨幣一覧では、1円玉1.00g、5円玉3.75g、10円玉4.50g、50円玉4.00g、100円玉4.80g、500円玉（令和3年からのバイカラー・クラッド貨）7.10gです。平成12〜令和3年の500円玉は7.00g、昭和57〜平成11年の500円玉は7.20gです。"}},
+{"@type":"Question","name":"硬貨は1回に何枚まで使える？","acceptedAnswer":{"@type":"Answer","text":"「通貨の単位及び貨幣の発行等に関する法律」第7条で、硬貨は額面の20倍まで法貨として通用するとされています。同じ種類の硬貨は20枚までで、それを超えるとお店は受け取りを断れます（受け取ってもかまいません）。"}},
+{"@type":"Question","name":"重さから枚数を出すときの注意は？","acceptedAnswer":{"@type":"Answer","text":"使われた硬貨はすり減ったり汚れたりして、決まった重さから少しずれます。容器の重さを引き、1種類ずつはかると目安になります。いろいろな種類がまざったままでは枚数は決まりません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0}
+.row{display:grid;grid-template-columns:5.5em 1fr 6.5em;gap:8px;align-items:center;margin:6px 0}
+.row input{width:100%;text-align:right}
+.row .s{font-size:12px;color:#666;text-align:right;font-variant-numeric:tabular-nums}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.res b{font-size:22px}
+.warn{font-size:12px;color:#b3261e;margin-top:6px}
+.note{font-size:12px;color:#666;margin-top:8px}
+.f2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.f2 label{font-size:13px;display:flex;flex-direction:column;gap:2px;flex:1 1 140px}
+.f2 input,.f2 select{width:100%}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 6px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>小銭の重さ・枚数計算</h1>
+<p class="sub">硬貨の枚数 → 合計金額と重さ／重さ → 枚数と金額の目安（送信しません）</p>
+
+<h2>1. 枚数から合計金額と重さ</h2>
+<div class="card">
+<div id="rows"></div>
+<div class="res" id="r1"></div>
+<div id="w1" class="warn"></div>
+</div>
+
+<h2>2. 重さから枚数と金額の目安（1種類ずつ）</h2>
+<div class="card">
+<div class="f2">
+<label>硬貨の種類<select id="k"></select></label>
+<label>はかった重さ（g）<input id="g" type="number" inputmode="decimal" min="0" step="0.1" value="355"></label>
+<label>容器の重さ（g・引く）<input id="c" type="number" inputmode="decimal" min="0" step="0.1" value="0"></label>
+</div>
+<div class="res" id="r2"></div>
+<p class="note">使われた硬貨はすり減り・よごれで少し重さがずれます。枚数は目安で、±の幅も出しています。種類がまざったままでは枚数は決まりません。</p>
+</div>
+
+<h2>3. 硬貨の重さと大きさ</h2>
+<div class="card tw">
+<table>
+<thead><tr><th>硬貨</th><th>重さ</th><th>直径</th><th>発行</th><th>1万円分の重さ</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<p class="note">古い500円玉（今は作っていないが使える）：平成12〜令和3年のニッケル黄銅貨 7.00g・26.5mm、昭和57〜平成11年の白銅貨 7.20g・26.5mm。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>硬貨は1回に何枚まで使える？</dt><dd>「通貨の単位及び貨幣の発行等に関する法律」第7条で、硬貨は額面の20倍まで法貨として通用するとされています。同じ種類の硬貨は1回に20枚までで、超えるとお店は受け取りを断れます（受け取るのは自由）。上の1の表で21枚以上の種類には印を出します。</dd>
+<dt>貯金箱の小銭をいくらか知るには？</dt><dd>種類ごとに分けて、容器の重さを引いてはかり、2に入れると枚数と金額の目安が出ます。たとえば100円玉だけで480gなら約100枚・約1万円です。</dd>
+<dt>銀行に小銭を入れるときは？</dt><dd>多くの銀行で、窓口やATMでの硬貨の入金・両替に枚数に応じた手数料がかかります。金額や枚数の区切りは銀行ごとに違うので、使う銀行のページで確かめてください。</dd>
+</dl>
+<p class="note">出どころ：<a href="https://www.mof.go.jp/policy/currency/coin/general_coin/list.htm" rel="noopener">財務省「通常貨幣一覧」</a>（重さ・直径・発行年、2026年12月21日に確認）、通貨の単位及び貨幣の発行等に関する法律 第7条。</p>
+<h2>あわせて使う</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/chokin/?utm_source=kozeni&amp;utm_medium=site&amp;utm_campaign=chokin">貯金の計算</a><a href="https://mirai-type-lab.github.io/warikan/?utm_source=kozeni&amp;utm_medium=site&amp;utm_campaign=warikan">割り勘計算</a><a href="https://mirai-type-lab.github.io/shitsuryo/?utm_source=kozeni&amp;utm_medium=site&amp;utm_campaign=shitsuryo">重さの計算</a><a href="https://mirai-type-lab.github.io/?utm_source=kozeni&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+// 財務省「通常貨幣一覧」：重さg・直径mm（2026-12-21確認）
+var C=[
+{v:500,n:'500円玉（令和3年〜）',g:7.10,d:26.5,y:'令和3年〜'},
+{v:100,n:'100円玉',g:4.80,d:22.6,y:'昭和42年〜'},
+{v:50,n:'50円玉',g:4.00,d:21.0,y:'昭和42年〜'},
+{v:10,n:'10円玉',g:4.50,d:23.5,y:'昭和34年〜'},
+{v:5,n:'5円玉',g:3.75,d:22.0,y:'昭和34年〜'},
+{v:1,n:'1円玉',g:1.00,d:20.0,y:'昭和30年〜'},
+{v:500,n:'500円玉（平成12〜令和3年）',g:7.00,d:26.5,y:'平成12〜令和3年',old:1},
+{v:500,n:'500円玉（昭和57〜平成11年）',g:7.20,d:26.5,y:'昭和57〜平成11年',old:1}
+];
+function $(i){return document.getElementById(i)}
+function f(x,dg){return x.toLocaleString('ja-JP',{maximumFractionDigits:dg||0,minimumFractionDigits:dg||0})}
+function wt(g){return g>=1000?f(g/1000,2)+'kg':f(g,1)+'g'}
+var Q={};try{location.search.slice(1).split('&').forEach(function(p){var a=p.split('=');if(a[0])Q[a[0]]=decodeURIComponent(a[1]||'')})}catch(e){}
+var rows=$('rows'),h='';
+C.forEach(function(c,i){if(c.old)return;h+='<div class="row"><span>'+c.n.replace('（令和3年〜）','')+'</span><input id="n'+i+'" type="number" inputmode="numeric" min="0" step="1" value="'+(Q['n'+c.v]||'')+'" placeholder="0" aria-label="'+c.n+'の枚数"><span class="s" id="s'+i+'"></span></div>'});
+rows.innerHTML=h;
+var sel=$('k');C.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c.n+' '+f(c.g,2)+'g';sel.appendChild(o)});
+sel.value=Q.k&&C[+Q.k]?Q.k:'5';if(Q.g)$('g').value=Q.g;
+var tb='';C.forEach(function(c){if(c.old)return;tb+='<tr><td>'+c.n+'</td><td>'+f(c.g,2)+'g</td><td>'+f(c.d,1)+'mm</td><td>'+c.y+'</td><td>'+wt(10000/c.v*c.g)+'</td></tr>'});
+$('tb').innerHTML=tb;
+var sent=0;function ev(){if(!sent&&typeof gtag==='function'){gtag('event','kozeni_calc');sent=1}}
+function calc1(){var sum=0,g=0,cnt=0,over=[];
+C.forEach(function(c,i){if(c.old)return;var n=Math.max(0,Math.floor(+$('n'+i).value||0));sum+=n*c.v;g+=n*c.g;cnt+=n;$('s'+i).textContent=n?f(n*c.v)+'円/'+wt(n*c.g):'';if(n>20)over.push(c.n.replace('（令和3年〜）',''))});
+$('r1').innerHTML='合計 <b>'+f(sum)+'円</b>（'+f(cnt)+'枚・重さ '+wt(g)+'）';
+$('w1').textContent=over.length?over.join('・')+'が21枚以上：1回の支払いでは同じ種類20枚までが法律上の決まりです（お店が受け取れば使えます）。':'';}
+function calc2(){var c=C[+sel.value],w=(+$('g').value||0)-(+$('c').value||0);
+if(w<=0){$('r2').textContent='重さを入れてください（容器の重さより大きく）。';return}
+var n=w/c.g,lo=Math.floor(w/(c.g*1.02)),hi=Math.ceil(w/(c.g*0.98));
+$('r2').innerHTML='約 <b>'+f(Math.round(n))+'枚</b>・約 <b>'+f(Math.round(n)*c.v)+'円</b><br><span class="note">計算：'+f(w,1)+'g ÷ '+f(c.g,2)+'g = '+f(n,1)+'枚（重さが±2%ずれていれば '+f(lo)+'〜'+f(hi)+'枚）</span>';}
+document.addEventListener('input',function(){calc1();calc2();ev()});
+sel.addEventListener('change',function(){calc2();ev()});
+calc1();calc2();
+})();
+</script>
+</body>
+</html>
