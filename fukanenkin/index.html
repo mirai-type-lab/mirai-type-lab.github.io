@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>付加年金の計算｜月400円でいくら増える？何年で元が取れる？</title>
+<meta name="description" content="国民年金の付加保険料（月400円）を何か月納めると付加年金が年いくらになるか、何年で元が取れるか、繰上げ・繰下げした時の額、生年月日から60歳まであと何か月納められるかを計算。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/fukanenkin/">
+<meta property="og:title" content="付加年金の計算｜月400円でいくら増える？">
+<meta property="og:description" content="付加保険料の合計・付加年金の年額・元が取れる年数を計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/fukanenkin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "付加年金の計算", "url": "https://mirai-type-lab.github.io/fukanenkin/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "付加年金とは？", "acceptedAnswer": {"@type": "Answer", "text": "国民年金の第1号被保険者などが、ふつうの国民年金保険料に月400円の付加保険料を足して納めると、老齢基礎年金に付加年金が上乗せされる制度です。"}}, {"@type": "Question", "name": "付加年金はいくらもらえる？", "acceptedAnswer": {"@type": "Answer", "text": "年額は「200円×付加保険料を納めた月数」です。例えば40年（480月）納めると年96,000円です（日本年金機構）。"}}, {"@type": "Question", "name": "何年で元が取れる？", "acceptedAnswer": {"@type": "Answer", "text": "納める額は400円×月数、もらう額は1年で200円×月数なので、2年受け取ると納めた額と同じになり、それより長く受け取ると納めた額より多くなります（繰上げ・繰下げをしない場合）。"}}, {"@type": "Question", "name": "誰が納められる？", "acceptedAnswer": {"@type": "Answer", "text": "国民年金の第1号被保険者と、65歳未満の任意加入被保険者です。保険料の免除（全額・一部）・納付猶予・学生納付特例を受けている人と、国民年金基金の加入員は納められません（産前産後・育児期間の免除は納められます）。"}}, {"@type": "Question", "name": "いつから・どこで申し込む？", "acceptedAnswer": {"@type": "Answer", "text": "市区町村の役所（役場）か年金事務所に申し出ます。申し出た月の分から納められ、それより前にさかのぼっては納められません。"}}, {"@type": "Question", "name": "納め忘れたら？", "acceptedAnswer": {"@type": "Answer", "text": "納付期限は対象月の翌月末日です。日本年金機構の案内では、期限を過ぎても期限から2年間は納められます。"}}, {"@type": "Question", "name": "繰上げ・繰下げをすると？", "acceptedAnswer": {"@type": "Answer", "text": "老齢基礎年金を繰上げ・繰下げすると、付加年金も一緒に繰上げ・繰下げになり、同じ率で減ったり増えたりします。"}}, {"@type": "Question", "name": "iDeCoと一緒にできる？", "acceptedAnswer": {"@type": "Answer", "text": "同時に加入できますが、掛金の上限があり、併用できない場合があります。上限は加入した金融機関などに確かめてください。"}}, {"@type": "Question", "name": "入れた数字は保存される？", "acceptedAnswer": {"@type": "Answer", "text": "計算はこのページの中だけで行い、送ったり保存したりはしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>付加年金の計算</h1>
+<p class="sub">国民年金に月400円足すと、年金はいくら増える？（送信しません）</p>
+
+<h2>1. 納める月数</h2>
+<div class="card"><div class="g">
+<span>生年月日<small>入れると、今月から60歳になる前の月まで納めた場合の月数を自動で入れます</small></span><input id="b" type="date">
+<span>これから納める月数<small>付加保険料を納める予定の月数（最大480）</small></span><input id="m" inputmode="numeric" value="120">
+<span>もう納めた月数<small>今までに付加保険料を納めた月数。無ければ0</small></span><input id="p" inputmode="numeric" value="0">
+<span>受け取りはじめる年齢<small>65歳がふつう。60〜64歳は繰上げ、66〜75歳は繰下げ</small></span><select id="a"></select>
+<span>受け取る年数の目安<small>合計を出すのに使う</small></span><input id="y" inputmode="numeric" value="20">
+</div><p class="steps" id="bm" hidden></p></div>
+
+<h2>2. 結果</h2>
+<div class="card" id="out"></div>
+
+<h2>しくみ</h2>
+<div class="card" style="font-size:13px">
+<p>・付加保険料は<b>月400円</b>。ふつうの国民年金保険料に足して納めます。</p>
+<p>・付加年金は<b>年額＝200円×納めた月数</b>。老齢基礎年金に上乗せされ、65歳から受け取ると<b>2年で元が取れます</b>。</p>
+<p>・繰上げ（60〜64歳から）・繰下げ（66〜75歳から）をすると、老齢基礎年金と同じ率で減る・増えます。このページは昭和37年4月2日以後に生まれた人の率（繰上げ1か月0.4％減・繰下げ1か月0.7％増、75歳まで）で計算します。</p>
+<p>・納められるのは国民年金の第1号被保険者と65歳未満の任意加入の人。免除・納付猶予・学生納付特例の人、国民年金基金の加入員は納められません。</p>
+<p>・申し出た月の分から始まり、さかのぼっては納められません。年額は目安で、実際の額は日本年金機構の決定によります。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq"><dt>付加年金とは？</dt><dd>国民年金の第1号被保険者などが、ふつうの国民年金保険料に月400円の付加保険料を足して納めると、老齢基礎年金に付加年金が上乗せされる制度です。</dd><dt>付加年金はいくらもらえる？</dt><dd>年額は「200円×付加保険料を納めた月数」です。例えば40年（480月）納めると年96,000円です（日本年金機構）。</dd><dt>何年で元が取れる？</dt><dd>納める額は400円×月数、もらう額は1年で200円×月数なので、2年受け取ると納めた額と同じになり、それより長く受け取ると納めた額より多くなります（繰上げ・繰下げをしない場合）。</dd><dt>誰が納められる？</dt><dd>国民年金の第1号被保険者と、65歳未満の任意加入被保険者です。保険料の免除（全額・一部）・納付猶予・学生納付特例を受けている人と、国民年金基金の加入員は納められません（産前産後・育児期間の免除は納められます）。</dd><dt>いつから・どこで申し込む？</dt><dd>市区町村の役所（役場）か年金事務所に申し出ます。申し出た月の分から納められ、それより前にさかのぼっては納められません。</dd><dt>納め忘れたら？</dt><dd>納付期限は対象月の翌月末日です。日本年金機構の案内では、期限を過ぎても期限から2年間は納められます。</dd><dt>繰上げ・繰下げをすると？</dt><dd>老齢基礎年金を繰上げ・繰下げすると、付加年金も一緒に繰上げ・繰下げになり、同じ率で減ったり増えたりします。</dd><dt>iDeCoと一緒にできる？</dt><dd>同時に加入できますが、掛金の上限があり、併用できない場合があります。上限は加入した金融機関などに確かめてください。</dd><dt>入れた数字は保存される？</dt><dd>計算はこのページの中だけで行い、送ったり保存したりはしません。</dd></dl>
+<p class="note" style="font-size:12px;color:#666;margin-top:10px">出どころ：<a href="https://www.nenkin.go.jp/service/kokunen/hokenryo/fukanofu.html" rel="noopener">日本年金機構「付加保険料の納付」</a>、<a href="https://www.city.hiroshima.lg.jp/site/kokuminnenkin/3049.html" rel="noopener">広島市「付加年金」</a>。</p>
+
+<h2>あわせて使う</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/kokunen/?utm_source=fukanenkin&amp;utm_medium=site&amp;utm_campaign=kokunen">国民年金の保険料</a><a href="https://mirai-type-lab.github.io/nenkin/?utm_source=fukanenkin&amp;utm_medium=site&amp;utm_campaign=nenkin">年金の繰上げ・繰下げ</a><a href="https://mirai-type-lab.github.io/ideco/?utm_source=fukanenkin&amp;utm_medium=site&amp;utm_campaign=ideco">iDeCoの節税</a><a href="https://mirai-type-lab.github.io/tsuinou/?utm_source=fukanenkin&amp;utm_medium=site&amp;utm_campaign=tsuinou">国民年金の追納額</a><a href="https://mirai-type-lab.github.io/menjo/?utm_source=fukanenkin&amp;utm_medium=site&amp;utm_campaign=menjo">保険料の免除・納付猶予</a></p>
+
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function yen(n){return Math.round(n).toLocaleString()+'円'}
+function num(e,mx){var v=Math.floor(+String($(e).value).replace(/[^0-9.]/g,''));return isNaN(v)?0:Math.max(0,Math.min(mx,v))}
+(function(){var s='';for(var i=60;i<=75;i++)s+='<option value="'+i+'"'+(i==65?' selected':'')+'>'+i+'歳'+(i<65?'（繰上げ）':i>65?'（繰下げ）':'')+'</option>';$('a').innerHTML=s})();
+function fromBirth(){var v=$('b').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){$('bm').hidden=true;return}
+ var p=v.split('-').map(Number);var r=new Date(p[0]+60,p[1]-1,p[2]-1);/* 60歳に達する日＝誕生日の前日 */
+ var now=new Date();var n=(r.getFullYear()-now.getFullYear())*12+(r.getMonth()-now.getMonth());/* 今月〜到達月の前月 */
+ n=Math.max(0,Math.min(480,n));$('m').value=n;
+ var lm=new Date(r.getFullYear(),r.getMonth()-1,1);
+ $('bm').innerHTML='60歳に達する日：'+r.getFullYear()+'年'+(r.getMonth()+1)+'月'+r.getDate()+'日 → 国民年金を納めるのは'+lm.getFullYear()+'年'+(lm.getMonth()+1)+'月分まで。今月から申し出ると最大<b>'+n+'か月</b>（任意加入で65歳まで延ばせる場合もあります）';$('bm').hidden=false}
+function calc(){
+ var m=num('m',480),p=num('p',480),N=Math.min(480,m+p),a=+$('a').value,y=num('y',60);
+ var mo=(a-65)*12,rate=mo<0?mo*0.004:Math.min(mo*0.007,0.84);
+ var pay=400*m,payAll=400*N,base=200*N,ann=Math.floor(base*(1+rate)),total=ann*y;
+ var be=ann>0?payAll/ann:0;
+ var o='<p class="big"><small>付加年金（年額）</small><b>'+yen(ann)+'</b></p>';
+ o+='<div class="res"><div>これから納める付加保険料<b>'+yen(pay)+'</b></div><div>納める合計（今までの分も）<b>'+yen(payAll)+'</b></div>';
+ o+='<div>元が取れるまで<b>'+(ann?(Math.round(be*10)/10)+'年':'—')+'</b></div><div>'+y+'年受け取った合計<b>'+yen(total)+'</b></div>';
+ o+='<div>'+a+'歳から'+y+'年＝'+(a+y)+'歳まで<b>'+(total-payAll>=0?'＋':'−')+yen(Math.abs(total-payAll))+'</b></div><div>1か月あたり<b>'+yen(ann/12)+'</b></div></div>';
+ o+='<p class="steps">年額：200円×'+N+'月＝'+yen(base)+(rate?(' → '+(rate<0?'繰上げ':'繰下げ')+' '+Math.abs(mo)+'か月で'+(rate<0?'':'＋')+(Math.round(rate*1000)/10)+'％ → '+yen(ann)+'（円未満切り捨ての目安）'):'')+'<br>納める額：400円×'+N+'月＝'+yen(payAll)+'<br>元が取れる年数：'+yen(payAll)+'÷'+yen(ann)+'＝約'+(Math.round(be*10)/10)+'年 → '+(a+Math.ceil(be))+'歳ごろ</p>';
+ if(m+p>480)o+='<p class="steps">月数は合計480か月（40年）までで計算しています。</p>';
+ $('out').innerHTML=o;
+ try{var q='?m='+m+'&p='+p+'&a='+a+'&y='+y;history.replaceState(null,'',location.pathname+q)}catch(x){}
+ if(typeof gtag==='function')gtag('event','fukanenkin_calc')}
+(function(){var s=new URLSearchParams(location.search);['m','p','y'].forEach(function(k){if(s.get(k)!==null)$(k).value=s.get(k)});var a=+s.get('a');if(a>=60&&a<=75)$('a').value=a;})();
+$('b').onchange=function(){fromBirth();calc()};['m','p','a','y'].forEach(function(k){$(k).oninput=$(k).onchange=calc});
+calc();
+</script>
+</body>
+</html>
