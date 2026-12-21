@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>点字変換｜ひらがな・カタカナ・数字を点字（6点）に・点の番号つき</title>
+<meta name="description" content="ひらがな・カタカナ・数字を入れると、日本の点字（6点）の形と点の番号（1〜6）を1マスずつ表示。濁音・半濁音・拗音・促音・長音・数符に対応。点字の文字（Unicode）をコピーもできます。五十音の点字一覧つき。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/tenji/">
+<meta property="og:title" content="点字変換（ひらがな→点字・点の番号つき）">
+<meta property="og:description" content="名前や言葉を点字にすると？1マスずつ点の番号つきで表示。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/tenji/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"点字変換","url":"https://mirai-type-lab.github.io/tenji/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"点字の点の番号はどう数える？","acceptedAnswer":{"@type":"Answer","text":"1マスは縦3つ・横2列の6つの点です。読む側から見て左の列の上から1・2・3、右の列の上から4・5・6と数えます。"}},
+{"@type":"Question","name":"濁音（が・ざ など）の点字は？","acceptedAnswer":{"@type":"Answer","text":"濁音符（5の点）を前のマスに書き、その後に清音（か・さ など）を書いて2マスで表します。半濁音（ぱ など）は6の点を前に書きます。"}},
+{"@type":"Question","name":"きゃ・しゅ などの拗音は？","acceptedAnswer":{"@type":"Answer","text":"拗音符（4の点）を前に書き、その後に か・す などを書きます。「きゃ」は4の点＋「か」です。ぎゃは4と5、ぴゃは4と6の点を前に書きます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+textarea,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+textarea{height:70px;resize:vertical}
+label.ck{font-size:13px;display:inline-flex;gap:4px;align-items:center;margin:6px 12px 0 0}
+label.ck input{width:auto}
+.cells{display:flex;flex-wrap:wrap;gap:10px 6px;margin-top:12px}
+.cell{display:flex;flex-direction:column;align-items:center;min-width:44px}
+.cell .k{font-size:12px;color:#555;min-height:18px}
+.cell .n{font-size:11px;color:#777;font-variant-numeric:tabular-nums}
+.cell.sp{min-width:22px}
+.dots{display:grid;grid-template-columns:repeat(2,14px);grid-template-rows:repeat(3,14px);grid-auto-flow:column;gap:3px;padding:5px;border:1px solid #e3e7ef;border-radius:6px;background:#fff}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid #d5dbe6}
+.dots i.on{background:#222;border-color:#222}
+.cell.mark .dots{background:#fff7e6}
+.uni{font-size:30px;letter-spacing:.08em;background:#f3f6fb;border-radius:8px;padding:6px 10px;margin-top:12px;overflow-wrap:anywhere;line-height:1.4}
+.btn{display:inline-block;margin-top:8px;padding:7px 12px;border-radius:6px;background:#222;color:#fff;border:0;font-size:13px;font-family:inherit;cursor:pointer}
+.warn{font-size:12px;color:#b3261e;margin-top:6px}
+.note{font-size:12px;color:#666;margin-top:8px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:12px;margin:0 auto}
+td{padding:3px 1px;text-align:center;vertical-align:top;font-size:11px}
+td .dots{grid-template-columns:repeat(2,9px);grid-template-rows:repeat(3,9px);gap:2px;padding:3px;margin:0 auto}
+td .dots i{width:9px;height:9px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>点字変換</h1>
+<p class="sub">ひらがな・カタカナ・数字 → 点字（6点）と点の番号（送信しません）</p>
+
+<h2>1. 言葉を入れる</h2>
+<div class="card">
+<textarea id="t" aria-label="点字にする言葉">みらい きって ぎゅうにゅう 2026</textarea>
+<label class="ck"><input type="checkbox" id="mir">裏から見た形（点字を打つ向き）</label>
+<div id="w" class="warn"></div>
+<div id="cells" class="cells" aria-live="polite"></div>
+<div id="uni" class="uni" aria-label="点字の文字"></div>
+<button class="btn" id="cp" type="button">点字の文字をコピー</button> <button class="btn" id="sh" type="button">このページのURLをコピー</button>
+<p class="note">黒い点が出ている点、オレンジのマスは記号（濁音符・拗音符・数符など）。下の数字は点の番号です。漢字・アルファベット・記号は点字にしていません（ひらがなで入れてください）。数字のすぐ後に続くかなの前に入れる「つなぎ符」は入れていないので、数字の後はスペースを入れてください。</p>
+</div>
+
+<h2>2. 点の番号のしくみ</h2>
+<div class="card" style="font-size:13px">
+<p>1マスは縦3つ×横2列の6つの点。読む側から見て<b>左の列の上から1・2・3、右の列の上から4・5・6</b>。</p>
+<p>母音（あ1・い12・う14・え124・お24）に子音の点を足して作ります：か行＋6、さ行＋5・6、た行＋3・5、な行＋3、は行＋3・6、ま行＋3・5・6、ら行＋5。</p>
+<p>濁音は5の点、半濁音は6の点を<b>前のマス</b>に。拗音（きゃ など）は4の点を前に、拗濁音は4・5、拗半濁音は4・6。促音（っ）は2、長音（ー）は2・5。数字は数符（3・4・5・6）を前に書きます。</p>
+<p>点字を書く（打つ）ときは、紙の裏から打つので左右が反対になります。上の「裏から見た形」で確かめられます。</p>
+</div>
+
+<h2>3. 五十音の点字一覧</h2>
+<div class="card tw"><table id="tbl"></table></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>このページの通りに書けば正式な点字になりますか？</dt>
+<dd>このページは入れた文字を1文字ずつ点にする学習用の道具です。実際の点字には、発音どおりに書く決まり（たとえば助詞の書き方や長くのばす音の書き方）や、言葉の区切りで1マスあける「分かち書き」などの決まりがあります。名札・案内などで正式な点字が必要なときは、点字図書館や点訳ボランティアに確かめてください。</dd>
+<dt>アルファベットや記号は？</dt>
+<dd>英字は外字符を前に書くなど別の決まりがあるため、このページでは扱っていません。</dd>
+<dt>入れた言葉は保存されますか？</dt>
+<dd>送信も保存もしません。URLのコピーを押したときだけ、言葉がURLに入ります。</dd>
+</dl>
+<p class="note">出どころ：<a href="https://www.pref.osaka.lg.jp/o180090/chikikyoiku/dokusyojyoho/tenjinosikumi.html" rel="noopener">大阪府「点字のしくみ」</a>と同ページの拗音・拗濁音・促音と長音の資料（PDF）、<a href="https://www.asahi-net.or.jp/~ax2s-KMTN/ref/braille_jsyll.html" rel="noopener">CyberLibrarian「点字表」</a>（数符・数字）（2026年12月21日に確認）。</p>
+<h2>あわせて使う</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/morse/?utm_source=tenji&amp;utm_medium=site&amp;utm_campaign=morse">モールス信号変換</a><a href="https://mirai-type-lab.github.io/romaji/?utm_source=tenji&amp;utm_medium=site&amp;utm_campaign=romaji">ローマ字変換</a><a href="https://mirai-type-lab.github.io/mojisu/?utm_source=tenji&amp;utm_medium=site&amp;utm_campaign=mojisu">文字数カウント</a><a href="https://mirai-type-lab.github.io/?utm_source=tenji&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var V={'あ':'1','い':'12','う':'14','え':'124','お':'24'};
+var ROWS={'':'あいうえお','6':'かきくけこ','56':'さしすせそ','35':'たちつてと','3':'なにぬねの','36':'はひふへほ','356':'まみむめも','5':'らりるれろ'};
+var B={};
+var vs=['1','12','14','124','24'];
+function add(a,b){var s={};(a+b).split('').forEach(function(c){s[c]=1});return Object.keys(s).sort().join('')}
+for(var r in ROWS){ROWS[r].split('').forEach(function(ch,i){B[ch]=add(vs[i],r)})}
+B['や']='34';B['ゆ']='346';B['よ']='345';B['わ']='3';B['を']='35';B['ん']='356';B['っ']='2';B['ー']='25';
+var DAK={'が':'か','ぎ':'き','ぐ':'く','げ':'け','ご':'こ','ざ':'さ','じ':'し','ず':'す','ぜ':'せ','ぞ':'そ','だ':'た','ぢ':'ち','づ':'つ','で':'て','ど':'と','ば':'は','び':'ひ','ぶ':'ふ','べ':'へ','ぼ':'ほ','ゔ':'う'};
+var HAN={'ぱ':'は','ぴ':'ひ','ぷ':'ふ','ぺ':'へ','ぽ':'ほ'};
+var YO={'ゃ':['あ','か'],'ゅ':['う','く'],'ょ':['お','こ']};
+// 拗音：き＋ゃ→4＋か の形（子音の行の あ・う・お 段）
+var ROWOF={};for(var r2 in ROWS){ROWS[r2].split('').forEach(function(ch){ROWOF[ch]=ROWS[r2]})}
+var IDX={'ゃ':0,'ゅ':2,'ょ':4};
+var SMALL={'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','ゎ':'わ'};
+var DIG={'1':'1','2':'12','3':'14','4':'145','5':'15','6':'124','7':'1245','8':'125','9':'24','0':'245'};
+function kata2hira(s){return s.replace(/[\u30a1-\u30f6]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60)})}
+function z2h(s){return s.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[　]/g,' ')}
+function conv(text){
+  var s=kata2hira(z2h(text)),out=[],skip=[],num=false;
+  for(var i=0;i<s.length;i++){
+    var c=s[i],nx=s[i+1];
+    if(/[0-9]/.test(c)){if(!num){out.push({k:'数符',d:'3456',m:1});num=true}out.push({k:c,d:DIG[c]});continue}
+    if(c===','&&num&&/[0-9]/.test(nx||'')){continue}
+    num=false;
+    if(c===' '||c==='\n'){out.push({sp:1});continue}
+    if(nx&&YO[nx]){
+      var base=c,pre='4',lab=c+nx;
+      if(DAK[c]){base=DAK[c];pre='45'}else if(HAN[c]){base=HAN[c];pre='46'}
+      var row=ROWOF[base];
+      if(row&&row!=='あいうえお'&&row!=='わ'){out.push({k:pre==='4'?'拗音符':pre==='45'?'拗濁音符':'拗半濁音符',d:pre,m:1});out.push({k:lab,d:B[row[IDX[nx]]]});i++;continue}
+    }
+    if(B[c]){out.push({k:c,d:B[c]});continue}
+    if(DAK[c]){out.push({k:'濁音符',d:'5',m:1});out.push({k:c,d:B[DAK[c]]});continue}
+    if(HAN[c]){out.push({k:'半濁音符',d:'6',m:1});out.push({k:c,d:B[HAN[c]]});continue}
+    if(YO[c]||SMALL[c]){skip.push(c);continue}
+    skip.push(c);
+  }
+  return {cells:out,skip:skip};
+}
+function mirror(d){var m={'1':'4','2':'5','3':'6','4':'1','5':'2','6':'3'};return d.split('').map(function(x){return m[x]}).sort().join('')}
+function dotsHtml(d){var h='<span class="dots" aria-hidden="true">';for(var j=1;j<=6;j++)h+='<i'+(d.indexOf(String(j))>=0?' class="on"':'')+'></i>';return h+'</span>'}
+function uni(d){var v=0;d.split('').forEach(function(x){v|=1<<(+x-1)});return String.fromCharCode(0x2800+v)}
+var sent=0;function ev(){if(!sent&&typeof gtag==='function'){gtag('event','tenji_calc');sent=1}}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){
+  var r=conv($('t').value),mir=$('mir').checked,h='',u='';
+  r.cells.forEach(function(c){
+    if(c.sp){h+='<span class="cell sp"><span class="k"></span><span class="dots" style="visibility:hidden"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>';u+='\u2800';return}
+    var d=mir?mirror(c.d):c.d;
+    h+='<span class="cell'+(c.m?' mark':'')+'"><span class="k">'+esc(c.k)+'</span>'+dotsHtml(d)+'<span class="n">'+d+'</span></span>';
+    u+=uni(c.d);
+  });
+  $('cells').innerHTML=h;$('uni').textContent=u;
+  var sk=r.skip.filter(function(x,i,a){return a.indexOf(x)===i});
+  $('w').textContent=sk.length?'点字にしなかった文字：'+sk.join(' ').slice(0,80):'';
+  if(r.cells.length)ev();
+}
+function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){})}
+$('t').addEventListener('input',render);$('mir').addEventListener('change',render);
+$('cp').addEventListener('click',function(){copy($('uni').textContent);this.textContent='コピーしました'});
+$('sh').addEventListener('click',function(){copy(location.origin+location.pathname+'?s='+encodeURIComponent($('t').value));this.textContent='コピーしました'});
+try{var q=new URLSearchParams(location.search).get('s');if(q)$('t').value=q.slice(0,300)}catch(e){}
+render();
+// 一覧
+var cols=['わ','ら','や','ま','は','な','た','さ','か','あ'],rows=['あ','い','う','え','お'];
+var G={'あ':'あいうえお','か':'かきくけこ','さ':'さしすせそ','た':'たちつてと','な':'なにぬねの','は':'はひふへほ','ま':'まみむめも','や':'や ゆ よ','ら':'らりるれろ','わ':'わ   を'};
+var th='';
+for(var ri=0;ri<5;ri++){th+='<tr>';for(var ci=cols.length-1;ci>=0;ci--){var ch=G[cols[ci]][ri];th+=(ch&&ch!==' ')?'<td>'+ch+dotsHtml(B[ch])+'</td>':'<td></td>'}th+='</tr>'}
+th+='<tr><td>ん'+dotsHtml(B['ん'])+'</td><td>っ'+dotsHtml(B['っ'])+'</td><td>ー'+dotsHtml(B['ー'])+'</td><td>濁'+dotsHtml('5')+'</td><td>半濁'+dotsHtml('6')+'</td><td>拗'+dotsHtml('4')+'</td><td>数符'+dotsHtml('3456')+'</td></tr>';
+$('tbl').innerHTML=th;
+window.__conv=conv;
+})();
+</script>
+</body>
+</html>
