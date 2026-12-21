@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法要の日程計算｜命日から初七日・四十九日・百か日・一周忌・三回忌〜五十回忌の日と曜日・前の土日</title>
+<meta name="description" content="亡くなった日（命日）を入れるだけで、初七日・二七日〜四十九日（七七日）・百か日と、一周忌・三回忌・七回忌・十三回忌〜五十回忌の日付・曜日・あと何日を一覧にします。平日なら前の土日祝の候補つき。今年は何回忌かの早見表も。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/houyou/">
+<meta property="og:title" content="法要の日程計算｜四十九日・一周忌・三回忌はいつ？">
+<meta property="og:description" content="命日から、四十九日・百か日・一周忌・三回忌などの日付と曜日、前の土日の候補がすぐわかります。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/houyou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"法要の日程計算（四十九日・一周忌・三回忌）","url":"https://mirai-type-lab.github.io/houyou/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"四十九日はどう数える？","acceptedAnswer":{"@type":"Answer","text":"亡くなった日を1日目として数え、49日目が四十九日（七七日）です。亡くなった日の48日後の日になります。初七日は7日目、百か日は100日目です。地域や宗派によって数え方がちがうことがあるので、お寺にも確かめてください。"}},{"@type":"Question","name":"三回忌は亡くなって何年後？","acceptedAnswer":{"@type":"Answer","text":"一周忌は満1年、三回忌は満2年、七回忌は満6年の命日です。○回忌は「○から1を引いた年数」が過ぎた年の命日に行います。"}},{"@type":"Question","name":"法要の日が平日のときは？","acceptedAnswer":{"@type":"Answer","text":"当日を過ぎないように、前の土日や祝日に繰り上げて行うのが一般的です。このページでは、法要の日より前の7日以内の土日祝を候補として出します。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"法要の日程計算","item":"https://mirai-type-lab.github.io/houyou/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f8fa;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e5ea;border-radius:12px;padding:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.big{text-align:center;font-size:15px}.big b{font-size:22px}
+table.m{width:100%;border-collapse:collapse;font-size:13px}.m td,.m th{border-bottom:1px solid #eee;padding:7px 4px;text-align:left;vertical-align:top}.m th{white-space:nowrap}
+.m tr.done td,.m tr.done th{color:#aaa}.m tr.next{background:#fff8e1}
+.m .rest{white-space:nowrap;text-align:right;font-weight:700}
+.m small{color:#777;display:block}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>法要の日程計算</h1>
+<p class="sub">命日から、四十九日・百か日・一周忌・三回忌などの日付と曜日がわかります</p>
+<div class="card">
+<div class="f"><label>亡くなった日（命日） <input type="date" id="d"></label></div>
+<p class="note">亡くなった日を1日目として数えます（四十九日＝49日目＝亡くなった日の48日後）。</p>
+</div>
+<div class="card" style="margin-top:10px" id="res" hidden>
+<p class="big" id="tn"></p>
+</div>
+<h2>忌日法要（亡くなってから100日まで）</h2>
+<div class="card"><table class="m"><tbody id="ki"><tr><td>命日を入れてください。</td></tr></tbody></table></div>
+<h2>年忌法要（一周忌〜五十回忌）</h2>
+<div class="card"><table class="m"><tbody id="nen"><tr><td>命日を入れてください。</td></tr></tbody></table>
+<p class="note">平日の法要は、当日を過ぎないように前の土日祝に繰り上げるのが一般的です。「前の土日祝」は法要の日より前の7日以内の候補です。年忌そのものの日付は変わりません。</p></div>
+<h2 id="hy">今年は何回忌？ 早見表</h2>
+<div class="card"><div class="f" style="margin-bottom:8px"><label>年 <select id="yy"></select></label></div>
+<table class="m"><tbody id="hayami"></tbody></table></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>四十九日はどう数える？</dt><dd>亡くなった日を1日目として数え、49日目が四十九日（七七日・忌明け）です。亡くなった日の48日後の日です。初七日は7日目で、いまは葬儀の日に繰り上げて行うことが多いです。</dd>
+<dt>三回忌は亡くなって何年後？</dt><dd>一周忌は満1年、三回忌は満2年、七回忌は満6年の命日です。○回忌は（○−1）年後の命日です。</dd>
+<dt>どこまで行う？</dt><dd>一般に三十三回忌や五十回忌で区切りとすることが多いですが、宗派・地域・家によってちがいます。三十七回忌などを行う所もあります。</dd>
+<dt>2月29日に亡くなったときは？</dt><dd>2月29日のない年は2月28日としています（3月1日とする考え方もあります）。</dd>
+<dt>地域や宗派で日がちがう？</dt><dd>関西などで前日から数える所や、浄土真宗のように考え方がちがう宗派もあります。日取りはお寺と相談して決めてください。このページは一般的な数え方の目安です。</dd>
+</dl>
+<p class="note">参考：<a href="https://bestcalendar.jp/tools/hoyo">ベストカレンダー 法要日程計算</a>・<a href="https://allabout.co.jp/gm/gc/71872/">All About 法事・法要の手順</a> の数え方（亡くなった日が1日目、○回忌は満○−1年）に合わせています。祝日は今の祝日法で計算しています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/shigo-tetsuzuki/?utm_source=houyou&amp;utm_medium=site&amp;utm_campaign=shigo-tetsuzuki">亡くなった後の手続き</a><a href="https://mirai-type-lab.github.io/sosaihi/?utm_source=houyou&amp;utm_medium=site&amp;utm_campaign=sosaihi">葬祭費</a><a href="https://mirai-type-lab.github.io/souzokuzei/?utm_source=houyou&amp;utm_medium=site&amp;utm_campaign=souzokuzei">相続税の計算</a><a href="https://mirai-type-lab.github.io/rokuyo/?utm_source=houyou&amp;utm_medium=site&amp;utm_campaign=rokuyo">六曜カレンダー（友引さがし）</a><a href="https://mirai-type-lab.github.io/wareki/?utm_source=houyou&amp;utm_medium=site&amp;utm_campaign=wareki">和暦・西暦</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var DAY=864e5,WK="日月火水木金土";
+function $(i){return document.getElementById(i)}
+function D(y,m,d){return new Date(Date.UTC(y,m-1,d))}
+function key(t){return t.toISOString().slice(0,10)}
+function nthMon(y,m,n){var f=D(y,m,1).getUTCDay();return 1+((8-f)%7)+(n-1)*7}
+function eq(y,b){return Math.floor(b+0.242194*(y-1980)-Math.floor((y-1980)/4))}
+var HC={};
+function hols(y){
+ if(HC[y])return HC[y];var h={};function a(m,d,n){h[key(D(y,m,d))]=n}
+ if(y<1949)return HC[y]=h;
+ a(1,1,"元日");if(y>=2000)a(1,nthMon(y,1,2),"成人の日");else a(1,15,"成人の日");if(y>=1967)a(2,11,"建国記念の日");
+ if(y>=2020)a(2,23,"天皇誕生日");else if(y>=1989&&y<=2018)a(12,23,"天皇誕生日");else if(y<1989)a(4,29,"天皇誕生日");
+ a(3,eq(y,20.8431),"春分の日");if(y>=2007)a(4,29,"昭和の日");else if(y>=1989)a(4,29,"みどりの日");a(5,3,"憲法記念日");if(y>=2007)a(5,4,"みどりの日");a(5,5,"こどもの日");
+ if(y==2020){a(7,23,"海の日");a(7,24,"スポーツの日");a(8,10,"山の日")}
+ else if(y==2021){a(7,22,"海の日");a(7,23,"スポーツの日");a(8,8,"山の日")}
+ else{if(y>=2003)a(7,nthMon(y,7,3),"海の日");else if(y>=1996)a(7,20,"海の日");if(y>=2016)a(8,11,"山の日");if(y>=2000)a(10,nthMon(y,10,2),y>=2020?"スポーツの日":"体育の日");else if(y>=1966)a(10,10,"体育の日")}
+ if(y>=2003)a(9,nthMon(y,9,3),"敬老の日");else if(y>=1966)a(9,15,"敬老の日");a(9,eq(y,23.2488),"秋分の日");a(11,3,"文化の日");a(11,23,"勤労感謝の日");
+ if(y==2019){a(4,30,"国民の休日");a(5,1,"天皇の即位の日");a(5,2,"国民の休日");a(10,22,"即位礼正殿の儀の行われる日")}
+ for(var t=D(y,1,2).getTime();t<D(y,12,31).getTime();t+=DAY){var k=key(new Date(t));if(!h[k]&&new Date(t).getUTCDay()!=0&&h[key(new Date(t-DAY))]&&h[key(new Date(t+DAY))]&&h[key(new Date(t-DAY))]!="振替休日")h[k]="国民の休日"}
+ Object.keys(h).sort().forEach(function(k){var t=new Date(k+"T00:00:00Z");if(t.getUTCDay()==0){var n=t.getTime()+DAY;while(h[key(new Date(n))])n+=DAY;h[key(new Date(n))]="振替休日"}});
+ return HC[y]=h}
+function hol(t){return hols(t.getUTCFullYear())[key(t)]}
+function off(t){var w=t.getUTCDay();return w==0||w==6||!!hol(t)}
+function fd(t){var h=hol(t);return t.getUTCFullYear()+'年'+(t.getUTCMonth()+1)+'月'+t.getUTCDate()+'日（'+WK[t.getUTCDay()]+(h?'・'+h:'')+'）'}
+function md(t){return (t.getUTCMonth()+1)+'/'+t.getUTCDate()+'（'+WK[t.getUTCDay()]+(hol(t)?'祝':'')+'）'}
+var now=new Date(Date.now()+9*3600e3),TD=D(now.getUTCFullYear(),now.getUTCMonth()+1,now.getUTCDate());
+function plus(t,n){return new Date(t.getTime()+n*DAY)}
+function yearAfter(t,n){var y=t.getUTCFullYear()+n,m=t.getUTCMonth(),d=t.getUTCDate(),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(d,last)))}
+function cand(t){if(off(t))return '当日が'+(t.getUTCDay()==0?'日曜':t.getUTCDay()==6?'土曜':'祝日');var r=[];for(var i=1;i<=7;i++){var x=plus(t,-i);if(off(x))r.push(md(x))}return r.length?'前の土日祝：'+r.join('・'):''}
+function rest(t){var n=Math.round((t-TD)/DAY);return n==0?'今日':n>0?'あと'+n+'日':'済'}
+var KI=[[7,'初七日（しょなのか）','葬儀の日に繰り上げて行うことが多い'],[14,'二七日（ふたなのか）',''],[21,'三七日（みなのか）',''],[28,'四七日（よなのか）',''],[35,'五七日（いつなのか）','三十五日。この日を忌明けとする所もある'],[42,'六七日（むなのか）',''],[49,'四十九日（七七日・なななのか）','忌明け。納骨をこの日に合わせる家も多い'],[100,'百か日（卒哭忌）','']];
+var NEN=[[1,'一周忌'],[3,'三回忌'],[7,'七回忌'],[13,'十三回忌'],[17,'十七回忌'],[23,'二十三回忌'],[27,'二十七回忌'],[33,'三十三回忌'],[50,'五十回忌']];
+function rows(list,fn){var out='',nx=false;list.forEach(function(r){var t=fn(r),p=t<TD,cls=p?'done':(!nx?(nx=true,'next'):'');out+='<tr class="'+cls+'"><th>'+r[1]+'</th><td>'+fd(t)+'<small>'+(r[2]?r[2]+'　':'')+(p?'':cand(t))+'</small></td><td class="rest">'+rest(t)+'</td></tr>'});return out}
+function run(){var v=$('d').value,m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');
+ try{history.replaceState(null,'',location.pathname+(m?'?d='+v:''))}catch(e){}
+ if(!m){$('res').hidden=true;return}
+ var b=D(+m[1],+m[2],+m[3]);if(b>TD){$('res').hidden=false;$('tn').textContent='今日より後の日付です。';return}
+ var n=Math.round((TD-b)/DAY)+1;$('res').hidden=false;
+ $('tn').innerHTML='今日 '+fd(TD)+' は<br>亡くなった日から数えて <b>'+n+'日目</b>';
+ $('ki').innerHTML=rows(KI,function(r){return plus(b,r[0]-1)});
+ $('nen').innerHTML=rows(NEN,function(r){return yearAfter(b,r[0]==1?1:r[0]-1)}).replace(/<th>一周忌/,'<th>一周忌<small>満1年</small>');
+ if(typeof gtag==='function')gtag('event','houyou_calc');
+}
+function hayami(){var y=+$('yy').value,o='<tr><th>回忌</th><td>亡くなった年</td></tr>';NEN.forEach(function(r){var dy=y-(r[0]==1?1:r[0]-1);o+='<tr><th>'+r[1]+'</th><td>'+dy+'年（'+wa(dy)+'）に亡くなった方</td></tr>'});$('hayami').innerHTML=o}
+function wa(y){return y>=2019?'令和'+(y==2019?'元':y-2018)+'年':y>=1989?'平成'+(y==1989?'元':y-1988)+'年':'昭和'+(y-1925)+'年'}
+(function(){var cy=TD.getUTCFullYear(),s='';for(var y=cy-1;y<=cy+3;y++)s+='<option'+(y==cy?' selected':'')+'>'+y+'</option>';$('yy').innerHTML=s;hayami();$('yy').onchange=hayami;
+ var q=new URLSearchParams(location.search).get('d');if(q)$('d').value=q;$('d').oninput=run;$('d').onchange=run;run()})();
+</script>
+</body>
+</html>
