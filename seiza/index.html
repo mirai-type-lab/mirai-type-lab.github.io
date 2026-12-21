@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星座の計算｜誕生日から12星座・生まれた曜日・境目の日の正確な日時</title>
+<meta name="description" content="生年月日から12星座（太陽星座）を計算。境目の日に生まれた人も、その年に太陽が星座の境（黄経30度ごと）を通った日時で判定します。生まれた曜日・干支・次の誕生日まであと何日・その年の12星座の期間の一覧つき。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/seiza/">
+<meta property="og:title" content="星座の計算（誕生日→12星座・境目の日も正確に）">
+<meta property="og:description" content="境目の日生まれでも大丈夫。生まれた年の正確な切りかわり日時で12星座を判定。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/seiza/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"星座の計算","url":"https://mirai-type-lab.github.io/seiza/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"星座の境目の日がサイトによって違うのはなぜ？","acceptedAnswer":{"@type":"Answer","text":"占いで使う12星座（太陽星座）は、太陽が通り道（黄道）の上を春分点から30度進むごとに切りかわります。太陽がその位置を通る日時は年によって1日ほど前後するため、日付だけの早見表では境目の日がずれます。このページは生まれた年の切りかわり日時（日本時間）で判定します。"}},
+{"@type":"Question","name":"境目の日に生まれたときは？","acceptedAnswer":{"@type":"Answer","text":"切りかわりの時刻より前に生まれていれば前の星座、後なら次の星座です。生まれた時刻を入れると判定できます。時刻が分からない場合は両方の可能性を表示します。"}},
+{"@type":"Question","name":"夜空に見える星座と同じ？","acceptedAnswer":{"@type":"Answer","text":"ちがいます。占いの12星座は黄道を30度ずつに区切った区分で、実際の星座の位置とは地球の歳差運動のためおよそ1つ分ずれています。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.res b{font-size:22px}
+.big{font-size:40px;line-height:1.2}
+.warn{font-size:13px;color:#b3261e;margin-top:6px}
+.note{font-size:12px;color:#666;margin-top:8px}
+.f2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.f2 label{font-size:13px;display:flex;flex-direction:column;gap:2px;flex:1 1 160px}
+.f2 input,.f2 select{width:100%}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 6px;text-align:left;white-space:nowrap}
+tr.on td{background:#fff6d6;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>星座の計算</h1>
+<p class="sub">誕生日 → 12星座（境目の日も生まれた年の日時で判定）・生まれた曜日・干支（送信しません）</p>
+
+<h2>1. 誕生日から星座</h2>
+<div class="card">
+<div class="f2">
+<label>生年月日<input id="b" type="date" min="1900-01-01" max="2100-12-31" value="2000-01-01"></label>
+<label>生まれた時刻（わかれば・日本時間）<input id="t" type="time"></label>
+</div>
+<div class="res" id="r1"></div>
+<div id="w1" class="warn"></div>
+<p class="note">?b=YYYY-MM-DD&amp;t=HH:MM をつけたURLで、この結果をそのまま開けます。</p>
+</div>
+
+<h2>2. <span id="yy"></span>年の12星座の期間</h2>
+<div class="card tw">
+<table>
+<thead><tr><th>星座</th><th>はじまり（日本時間）</th><th>おわり</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<p class="note">太陽の黄経が0度（春分）から30度ごとに次の星座へ。時刻は天文の近似式で計算した目安で、国立天文台 暦要項の時刻との差は最大10分ほどです。</p>
+</div>
+
+<h2>3. ふつうの早見表（日付だけ）</h2>
+<div class="card tw">
+<table>
+<thead><tr><th>星座</th><th>読み</th><th>だいたいの期間</th></tr></thead>
+<tbody id="tb2"></tbody>
+</table>
+<p class="note">境目の前後1日は年によって変わります。境目の日に生まれた人は1で確かめてください。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>星座の境目の日がサイトによって違うのはなぜ？</dt><dd>12星座（太陽星座）は、太陽が通り道（黄道）の上を春分点から30度進むごとに切りかわります。太陽がその位置を通る日時は年によって1日ほど前後するので、日付だけの早見表は境目がずれます。このページは生まれた年の切りかわり日時で判定します。</dd>
+<dt>境目の日に生まれたときは？</dt><dd>切りかわりの時刻より前なら前の星座、後なら次の星座です。時刻がわからない場合は「どちらの可能性もある」と表示します。母子手帳などに生まれた時刻が書いてあります。</dd>
+<dt>夜空に見える星座と同じ？</dt><dd>ちがいます。占いの12星座は黄道を30度ずつに分けた区分で、実際の星座の位置とは歳差運動のためおよそ1つ分ずれています。</dd>
+<dt>春分・夏至などとの関係は？</dt><dd>牡羊座のはじまり＝春分、蟹座＝夏至、天秤座＝秋分、山羊座＝冬至で、ほかの星座のはじまりも二十四節気の「中気」（穀雨・小満など）と同じ時刻です。</dd>
+</dl>
+<p class="note">出どころ：太陽星座の区分は<a href="https://en.wikipedia.org/wiki/Sun_sign_astrology" rel="noopener">Sun sign astrology（Wikipedia）</a>。計算した2026・2027年の切りかわり時刻は、国立天文台 暦要項の中気の時刻と照合しました（2026年12月22日）。</p>
+<h2>あわせて使う</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/sekki/?utm_source=seiza&amp;utm_medium=site&amp;utm_campaign=sekki">二十四節気カレンダー</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=seiza&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢早見表・干支</a><a href="https://mirai-type-lab.github.io/kinenbi/?utm_source=seiza&amp;utm_medium=site&amp;utm_campaign=kinenbi">記念日カウント</a><a href="https://mirai-type-lab.github.io/ketsueki/?utm_source=seiza&amp;utm_medium=site&amp;utm_campaign=ketsueki">血液型</a><a href="https://mirai-type-lab.github.io/?utm_source=seiza&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var Z=[['牡羊座','おひつじ座','♈','3/21〜4/19'],['牡牛座','おうし座','♉','4/20〜5/20'],['双子座','ふたご座','♊','5/21〜6/21'],['蟹座','かに座','♋','6/22〜7/22'],['獅子座','しし座','♌','7/23〜8/22'],['乙女座','おとめ座','♍','8/23〜9/22'],['天秤座','てんびん座','♎','9/23〜10/23'],['蠍座','さそり座','♏','10/24〜11/22'],['射手座','いて座','♐','11/23〜12/21'],['山羊座','やぎ座','♑','12/22〜1/19'],['水瓶座','みずがめ座','♒','1/20〜2/18'],['魚座','うお座','♓','2/19〜3/20']];
+var R=Math.PI/180;
+// 太陽の視黄経（Meeus 低精度式）。ms=UTCのミリ秒
+function lon(ms){var T=(ms/864e5+2440587.5-2451545)/36525,M=(357.52911+35999.05029*T-0.0001537*T*T)*R,L=280.46646+36000.76983*T+0.0003032*T*T,
+C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M),O=(125.04-1934.136*T)*R;
+var l=(L+C-0.00569-0.00478*Math.sin(O))%360;return l<0?l+360:l}
+function sign(ms){return Math.floor(lon(ms)/30)%12}
+// 黄経 deg を通る時刻（ms）を ms0 付近で探す
+function cross(deg,ms0){var a=ms0-20*864e5,b=ms0+20*864e5;function d(m){var x=lon(m)-deg;x=((x+540)%360)-180;return x}
+for(var i=0;i<60;i++){var m=(a+b)/2;if(d(m)<0)a=m;else b=m}return (a+b)/2}
+var J=9*36e5;function jst(y,mo,d,h,mi){return Date.UTC(y,mo-1,d,h||0,mi||0)-J}
+function p2(n){return(n<10?'0':'')+n}
+var WD='日月火水木金土';
+function fmt(ms,t){var x=new Date(ms+J);return (x.getUTCMonth()+1)+'/'+x.getUTCDate()+'（'+WD[x.getUTCDay()]+'）'+(t?' '+p2(x.getUTCHours())+':'+p2(x.getUTCMinutes()):'')}
+// 年の各星座のはじまり（その年の1/1以降の境目）
+function bounds(y){var out=[];for(var k=0;k<12;k++){var deg=k*30,guess=jst(y,3,20)+k*30.44*864e5;if(guess>=jst(y+1,1,1))guess-=365.2422*864e5;if(guess<jst(y,1,1)-5*864e5)guess+=365.2422*864e5;out.push({k:k,ms:cross(deg,guess)})}
+out.sort(function(a,b){return a.ms-b.ms});return out}
+var KAN='甲乙丙丁戊己庚辛壬癸',SHI='子丑寅卯辰巳午未申酉戌亥',ANI='ねずみ・うし・とら・うさぎ・たつ・へび・うま・ひつじ・さる・とり・いぬ・いのしし'.split('・');
+function $(i){return document.getElementById(i)}
+var Q={};try{location.search.slice(1).split('&').forEach(function(p){var a=p.split('=');if(a[0])Q[a[0]]=decodeURIComponent(a[1]||'')})}catch(e){}
+if(/^\d{4}-\d\d-\d\d$/.test(Q.b||''))$('b').value=Q.b;if(/^\d\d:\d\d$/.test(Q.t||''))$('t').value=Q.t;
+var tb2='';Z.forEach(function(z){tb2+='<tr><td>'+z[2]+' '+z[0]+'</td><td>'+z[1]+'</td><td>'+z[3]+'</td></tr>'});$('tb2').innerHTML=tb2;
+var sent=0;function ev(){if(!sent&&typeof gtag==='function'){gtag('event','seiza_calc');sent=1}}
+function calc(){var v=$('b').value,m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v);if(!m){$('r1').textContent='生年月日を入れてください。';return}
+var y=+m[1],mo=+m[2],d=+m[3];if(y<1900||y>2100){$('r1').textContent='1900〜2100年で入れてください。';return}
+var tv=$('t').value,s0=sign(jst(y,mo,d,0,0)),s1=sign(jst(y,mo,d,23,59)+59999),w1='',s;
+if(tv){var hm=tv.split(':');s=sign(jst(y,mo,d,+hm[0],+hm[1]))}else s=s0;
+if(s0!==s1){var c=cross(s1*30,jst(y,mo,d,12));w1='この日は境目の日：'+fmt(c,1)+'（日本時間）に'+Z[s0][0]+'から'+Z[s1][0]+'に切りかわりました。'+(tv?(Math.abs(jst(y,mo,d,+tv.split(':')[0],+tv.split(':')[1])-c)<20*6e4?'入れた時刻は切りかわりの前後20分以内で、計算の誤差（最大10分ほど）を考えるとどちらとも言えません。':'入れた時刻で判定しています。'):'生まれた時刻を入れると決まります（それまでは'+Z[s0][0]+'・それ以後は'+Z[s1][0]+'）。')}
+var z=Z[s],wd=WD[new Date(Date.UTC(y,mo-1,d)).getUTCDay()],e=((y-4)%60+60)%60;
+var now=new Date(Date.now()+J),ty=now.getUTCFullYear(),today=Date.UTC(ty,now.getUTCMonth(),now.getUTCDate()),nb=Date.UTC(ty,mo-1,d);if(mo===2&&d===29&&new Date(nb).getUTCMonth()!==1)nb=Date.UTC(ty,2,1);
+if(nb<today){nb=Date.UTC(ty+1,mo-1,d);if(mo===2&&d===29&&new Date(nb).getUTCMonth()!==1)nb=Date.UTC(ty+1,2,1)}
+var left=Math.round((nb-today)/864e5);
+$('r1').innerHTML='<span class="big">'+z[2]+'</span> <b>'+z[0]+'</b>（'+z[1]+'）'+(!tv&&s0!==s1?' または '+Z[s1][0]:'')+'<br>生まれた曜日：<b>'+wd+'曜日</b>　干支：'+KAN[e%10]+SHI[e%12]+'（'+ANI[e%12]+'年・1月1日で区切った場合）<br>次の誕生日まで：'+(left===0?'<b>今日が誕生日です</b>':'あと '+left+'日');
+$('w1').textContent=w1;
+var bm=jst(y,mo,d,tv?+tv.split(':')[0]:0,tv?+tv.split(':')[1]:0);
+$('yy').textContent=y;var B=bounds(y),h='';B.forEach(function(o,i){var nx=i<11?B[i+1].ms:null;h+='<tr'+(o.k===s&&bm>=o.ms?' class="on"':'')+'><td>'+Z[o.k][2]+' '+Z[o.k][0]+'</td><td>'+fmt(o.ms,1)+'</td><td>'+(nx?fmt(nx-60000,1):'翌年へ続く')+'</td></tr>'});
+var first=bm<B[0].ms;
+$('tb').innerHTML='<tr'+(first?' class="on"':'')+'><td>'+Z[(B[0].k+11)%12][2]+' '+Z[(B[0].k+11)%12][0]+'</td><td>前の年から</td><td>'+fmt(B[0].ms-60000,1)+'</td></tr>'+h;}
+document.addEventListener('input',function(){calc();ev()});
+calc();
+})();
+</script>
+</body>
+</html>
