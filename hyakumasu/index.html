@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100マス計算｜たし算・ひき算・かけ算をその場で解く・タイム計測・印刷</title>
+<meta name="description" content="100マス計算（たし算・ひき算・かけ算）を毎回ちがう数字で作って、その場で解けます。始めるとタイムを計り、終わると正解数と自己ベストを表示。25マス・50マスも、印刷用の問題と答えも作れます。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hyakumasu/">
+<meta property="og:title" content="100マス計算（たし算・ひき算・かけ算）">
+<meta property="og:description" content="毎回ちがう数字の100マス計算をその場で解いてタイム計測。印刷用の問題と答えも。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hyakumasu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"100マス計算","url":"https://mirai-type-lab.github.io/hyakumasu/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"100マス計算のやり方は？","acceptedAnswer":{"@type":"Answer","text":"いちばん上の行の数と、左の列の数を計算して、交わるマスに答えを書きます。たし算なら上と左をたし、ひき算なら左から上をひき、かけ算なら上と左をかけます。"}},
+{"@type":"Question","name":"ひき算の数字はどうなっている？","acceptedAnswer":{"@type":"Answer","text":"このページのひき算は、左の列が10〜19、上の行が0〜9です。答えは1〜19になり、くり下がりの練習になります。"}},
+{"@type":"Question","name":"印刷できる？","acceptedAnswer":{"@type":"Answer","text":"「印刷する（問題）」で答えの入っていない用紙を、「印刷する（答えつき）」で答え合わせ用の用紙を印刷できます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{font-size:13px}
+.btn{font-size:14px;padding:6px 14px;border-radius:8px;border:0;background:#222;color:#fff;cursor:pointer}
+.btn.w{background:#fff;color:#222;border:1px solid #ccc}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;font-size:14px}
+.bar b{font-size:20px;font-variant-numeric:tabular-nums}
+.gw{overflow-x:auto}
+table.g{border-collapse:collapse;margin:0 auto;font-variant-numeric:tabular-nums}
+table.g th,table.g td{border:1px solid #9aa4b5;width:30px;height:30px;text-align:center;font-size:15px;padding:0}
+table.g th{background:#eef2f8;font-weight:700}
+table.g th.op{background:#222;color:#fff}
+table.g input{width:100%;height:30px;border:0;text-align:center;font-size:16px;font-family:inherit;background:transparent;padding:0}
+table.g input:focus{outline:2px solid #3b6fd8;background:#f0f5ff}
+td.ok{background:#e6f6ea}td.ng{background:#fde8e8}
+td.ng span{display:block;font-size:10px;color:#c33;line-height:1}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.note{font-size:12px;color:#666;margin-top:8px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+#pr{display:none}
+@media (max-width:420px){table.g th,table.g td{width:27px;height:28px;font-size:14px}table.g input{height:28px}}
+@media print{body{background:#fff;padding:0}.wrap>*:not(#pr){display:none!important}footer{display:none}#pr{display:block}#pr table.g th,#pr table.g td{width:44px;height:44px;font-size:20px}#pr h3{font-size:16px;margin-bottom:8px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>100マス計算</h1>
+<p class="sub">毎回ちがう数字で作ります。答えはこのページの中だけで扱い、送信しません</p>
+
+<div class="card">
+<div class="row">
+<label>計算 <select id="op"><option value="add">たし算（＋）</option><option value="sub">ひき算（−）</option><option value="mul">かけ算（×）</option></select></label>
+<label>マスの数 <select id="n"><option value="10">100マス（10×10）</option><option value="5x10">50マス（5×10）</option><option value="5">25マス（5×5）</option></select></label>
+<button class="btn" id="mk">新しい問題</button>
+</div>
+<div class="bar"><span>タイム <b id="tm">0:00.0</b></span><span id="cnt">0 / 100</span></div>
+<div class="gw"><table class="g" id="g"></table></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="fin">答え合わせ</button><button class="btn w" id="p1">印刷する（問題）</button><button class="btn w" id="p2">印刷する（答えつき）</button></div>
+<div class="res" id="res">最初のマスに数字を入れるとタイムが始まります。入れると次のマスへ自動で進みます（横に進んで、行の終わりで次の行へ）。</div>
+<p class="note">自己ベストはこの端末のブラウザにだけ残ります（全問正解の時のタイム）。</p>
+</div>
+
+<h2>やり方</h2>
+<div class="card" style="font-size:14px">
+<p>左上の記号の計算を、<b>上の行の数</b>と<b>左の列の数</b>で行い、交わるマスに答えを入れます。</p>
+<p>たし算：左＋上／ひき算：左−上（左は10〜19、上は0〜9）／かけ算：左×上（九九の範囲、0〜9）</p>
+<p class="note">毎日同じマスの数・同じ計算でタイムを比べると、のびがわかりやすくなります。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>100マス計算のやり方は？</dt><dd>上の行の数と左の列の数を計算して、交わるマスに答えを書きます。順番は左上から横へ進めるのが一般的です。</dd>
+<dt>ひき算の数字はどうなっている？</dt><dd>左の列が10〜19、上の行が0〜9のならびかえです。答えは1〜19になり、くり下がりの練習になります。</dd>
+<dt>同じ問題をもう一度やりたい</dt><dd>答え合わせのあとに出る「同じ問題をもう一度」を押すか、ページのURL（?p=… がつきます）をブックマークすると同じ数字で開けます。</dd>
+<dt>印刷できる？</dt><dd>「印刷する（問題）」で答えの入っていない用紙、「印刷する（答えつき）」で答え合わせ用の用紙を印刷できます。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/tokeizan/?utm_source=hyakumasu&amp;utm_medium=site&amp;utm_campaign=tokeizan">時計の計算</a><a href="https://mirai-type-lab.github.io/tsurukame/?utm_source=hyakumasu&amp;utm_medium=site&amp;utm_campaign=tsurukame">つるかめ算</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=hyakumasu&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a><a href="https://mirai-type-lab.github.io/baisu/?utm_source=hyakumasu&amp;utm_medium=site&amp;utm_campaign=baisu">倍数・約数</a><a href="https://mirai-type-lab.github.io/typing/?utm_source=hyakumasu&amp;utm_medium=site&amp;utm_campaign=typing">タイピング練習</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=hyakumasu&amp;utm_medium=site&amp;utm_campaign=timer">タイマー</a></p>
+
+<div id="pr"></div>
+</div>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+<script>
+(function(){
+var SYM={add:'＋',sub:'−',mul:'×'};
+var opS=document.getElementById('op'),nS=document.getElementById('n'),G=document.getElementById('g'),tmE=document.getElementById('tm'),cntE=document.getElementById('cnt'),res=document.getElementById('res'),PR=document.getElementById('pr');
+var st={op:'add',r:[],c:[]},t0=0,tick=null,done=false,ins=[];
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function dims(v){return v==='10'?[10,10]:v==='5x10'?[5,10]:[5,5]}
+function ans(r,c){return st.op==='add'?r+c:st.op==='sub'?r-c:r*c}
+function gen(){var d=dims(nS.value),base=[0,1,2,3,4,5,6,7,8,9];st.op=opS.value;
+st.c=shuf(base.slice()).slice(0,d[1]);
+st.r=shuf(base.slice()).slice(0,d[0]).map(function(x){return st.op==='sub'?x+10:x});}
+function code(){return st.op+'.'+st.r.join('')+'.'+st.c.join('')}
+function fromCode(p){var m=/^(add|sub|mul)\.(\d{5,10})\.(\d{5,10})$/.exec(p||'');if(!m)return false;
+var r=m[2].split('').map(Number),c=m[3].split('').map(Number);if(!(r.length===c.length||(r.length===5&&c.length===10)))return false;
+st.op=m[1];st.r=r.map(function(x){return m[1]==='sub'?x+10:x});st.c=c;opS.value=m[1];nS.value=r.length===10?'10':c.length===10?'5x10':'5';return true}
+function fmt(ms){var s=ms/1000,m=Math.floor(s/60);s=s-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)}
+function stop(){if(tick){clearInterval(tick);tick=null}}
+function draw(){stop();t0=0;done=false;tmE.textContent='0:00.0';
+var h='<tr><th class="op">'+SYM[st.op]+'</th>'+st.c.map(function(c){return'<th>'+c+'</th>'}).join('')+'</tr>';
+st.r.forEach(function(r,i){h+='<tr><th>'+r+'</th>'+st.c.map(function(c,j){return'<td><input inputmode="numeric" maxlength="2" autocomplete="off" aria-label="'+r+SYM[st.op]+c+'" data-i="'+i+'" data-j="'+j+'"></td>'}).join('')+'</tr>'});
+G.innerHTML=h;ins=[].slice.call(G.querySelectorAll('input'));count();
+res.textContent='最初のマスに数字を入れるとタイムが始まります。入れると次のマスへ自動で進みます（横に進んで、行の終わりで次の行へ）。';
+try{history.replaceState(null,'','?p='+code())}catch(e){}}
+function count(){var k=ins.filter(function(x){return x.value!==''}).length;cntE.textContent=k+' / '+ins.length;return k}
+G.addEventListener('input',function(e){var x=e.target;if(x.tagName!=='INPUT'||done)return;
+x.value=x.value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/\D/g,'');
+if(!t0&&x.value!==''){t0=Date.now();tick=setInterval(function(){tmE.textContent=fmt(Date.now()-t0)},100);if(window.gtag)gtag('event','hyakumasu_start',{op:st.op,n:ins.length})}
+var a=ans(st.r[+x.dataset.i],st.c[+x.dataset.j]),need=String(a).length;
+var full=x.value.length>=need;if(full){var k=ins.indexOf(x);if(k<ins.length-1)ins[k+1].focus();}
+if(count()===ins.length&&full)check();});
+G.addEventListener('keydown',function(e){var x=e.target;if(x.tagName!=='INPUT')return;var k=ins.indexOf(x),w=st.c.length;
+if(e.key==='Enter'||e.key==='ArrowRight'&&x.selectionStart===x.value.length){if(k<ins.length-1){ins[k+1].focus();e.preventDefault()}}
+else if(e.key==='ArrowLeft'&&x.selectionStart===0){if(k>0){ins[k-1].focus();e.preventDefault()}}
+else if(e.key==='ArrowDown'){if(k+w<ins.length){ins[k+w].focus();e.preventDefault()}}
+else if(e.key==='ArrowUp'){if(k-w>=0){ins[k-w].focus();e.preventDefault()}}
+else if(e.key==='Backspace'&&x.value===''&&k>0){ins[k-1].focus();e.preventDefault()}});
+function check(){if(done)return;done=true;stop();var ms=t0?Date.now()-t0:0,ok=0,blank=0;
+ins.forEach(function(x){var a=ans(st.r[+x.dataset.i],st.c[+x.dataset.j]),td=x.parentNode;
+if(x.value===''){blank++;td.className='ng';td.innerHTML='<span>'+a+'</span>';}
+else if(+x.value===a){ok++;td.className='ok';td.textContent=x.value;}
+else{td.className='ng';td.innerHTML=x.value+'<span>'+a+'</span>';}});
+var key='hm_best_'+st.op+'_'+ins.length,best=null;
+try{best=+localStorage.getItem(key)||null}catch(e){}
+if(ok===ins.length&&ms>0&&(!best||ms<best)){try{localStorage.setItem(key,ms)}catch(e){}}
+var msg='<b>'+ok+' / '+ins.length+' 問 正解</b>'+(ms?'　タイム '+fmt(ms):'')+(blank?'（空いていたマス '+blank+'）':'')+'<br>';
+if(ok===ins.length&&ms>0)msg+=(best&&ms>=best)?'自己ベストは '+fmt(best)+'。':(best?'自己ベスト更新！（前は '+fmt(best)+'）':'全問正解！このタイムを自己ベストとして残しました。');
+else if(best)msg+='自己ベスト（全問正解の時）は '+fmt(best)+'。';
+msg+='<div class="row" style="margin-top:8px"><button class="btn" id="again">同じ問題をもう一度</button><button class="btn w" id="nx">新しい問題</button></div>';
+res.innerHTML=msg;document.getElementById('again').onclick=function(){draw();ins[0].focus()};document.getElementById('nx').onclick=function(){gen();draw();ins[0].focus()};
+if(window.gtag)gtag('event','hyakumasu_done',{op:st.op,n:ins.length,ok:ok,sec:Math.round(ms/1000)});}
+document.getElementById('fin').onclick=check;
+document.getElementById('mk').onclick=function(){gen();draw()};
+opS.onchange=nS.onchange=function(){gen();draw()};
+function printSheet(withAns){var h='<h3>100マス計算（'+{add:'たし算',sub:'ひき算',mul:'かけ算'}[st.op]+'）　名前：　　　　　　　日付：　　／　　　タイム：　　分　　秒</h3><table class="g"><tr><th class="op">'+SYM[st.op]+'</th>'+st.c.map(function(c){return'<th>'+c+'</th>'}).join('')+'</tr>';
+st.r.forEach(function(r){h+='<tr><th>'+r+'</th>'+st.c.map(function(c){return'<td>'+(withAns?ans(r,c):'')+'</td>'}).join('')+'</tr>'});
+PR.innerHTML=h+'</table>';window.print();if(window.gtag)gtag('event','hyakumasu_print',{ans:withAns?1:0})}
+document.getElementById('p1').onclick=function(){printSheet(false)};
+document.getElementById('p2').onclick=function(){printSheet(true)};
+var p=null;try{p=new URLSearchParams(location.search).get('p')}catch(e){}
+var o=null;try{o=new URLSearchParams(location.search).get('op')}catch(e){}
+if(!fromCode(p)){if(o&&SYM[o])opS.value=o;gen()}
+draw();
+})();
+</script>
+</body>
+</html>
