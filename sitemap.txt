@@ -286,6 +286,7 @@ https://mirai-type-lab.github.io/hokenryo/
 https://mirai-type-lab.github.io/hosu/
 https://mirai-type-lab.github.io/houyou/
 https://mirai-type-lab.github.io/hyakumasu/
+https://mirai-type-lab.github.io/sudoku/
 https://mirai-type-lab.github.io/hyohon/
 https://mirai-type-lab.github.io/hyoko/
 https://mirai-type-lab.github.io/ichiji/
