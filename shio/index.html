@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食塩相当量の計算｜ナトリウム(mg)⇔塩分(g)と1日の合計</title>
+<meta name="description" content="栄養成分表示のナトリウム（mg）を食塩相当量（g）に換算（ナトリウム×2.54÷1000）。逆の計算、食べた量に合わせた計算、1日に食べた物の合計と目標量（成人男性7.5g未満・女性6.5g未満）とのくらべもできます。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shio/">
+<meta property="og:title" content="食塩相当量の計算（ナトリウム⇔塩分）">
+<meta property="og:description" content="ナトリウム（mg）から食塩相当量（g）へ。1日の合計も。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"食塩相当量の計算","url":"https://mirai-type-lab.github.io/shio/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"ナトリウムから食塩相当量はどう計算する？","acceptedAnswer":{"@type":"Answer","text":"食塩相当量（g）＝ナトリウム（mg）×2.54÷1000 です。たとえばナトリウム1,000mgは食塩相当量2.54gです。"}},
+{"@type":"Question","name":"食塩相当量からナトリウムは？","acceptedAnswer":{"@type":"Answer","text":"ナトリウム（mg）＝食塩相当量（g）×1000÷2.54 です。食塩相当量1gはナトリウム約394mgです。"}},
+{"@type":"Question","name":"1日の食塩の目標量は？","acceptedAnswer":{"@type":"Answer","text":"日本人の食事摂取基準（2025年版）では、成人の目標量は男性7.5g未満、女性6.5g未満です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
+.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
+.big{text-align:center;margin:10px 0 6px}
+.big small{display:block;color:#666;font-size:12px}
+.big b{font-size:26px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
+.res b{display:block;font-size:18px;color:#222;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right}th{background:#f3f6fb;font-weight:600}td:first-child,th:first-child{text-align:left}
+td.best{font-weight:700;color:#0a6b3d}
+td.neg{color:#b3261e}
+</style>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>食塩相当量の計算</h1>
+<p class="sub">ナトリウム（mg）⇔食塩相当量（g）と1日の合計（送信しません）</p>
+
+<h2>1. ナトリウム ⇔ 食塩相当量</h2>
+<div class="card"><div class="g">
+<span>ナトリウム（mg）<small>栄養成分表示の数字</small></span><input id="na" type="number" inputmode="decimal" min="0" step="any" value="1000">
+<span>食塩相当量（g）<small>どちらかを入れると、もう一方が出ます</small></span><input id="sa" type="number" inputmode="decimal" min="0" step="any">
+</div>
+<p class="steps" id="st1"></p></div>
+
+<h2>2. 食べた量に合わせる</h2>
+<div class="card"><div class="g">
+<span>表示の基準量（g・mL）<small>「100gあたり」なら100、「1食あたり」なら空欄</small></span><input id="base" type="number" inputmode="decimal" min="0" step="any" value="100">
+<span>表示の食塩相当量（g）<small>ナトリウム表示なら1で換算した値を入れる</small></span><input id="bs" type="number" inputmode="decimal" min="0" step="any" value="1.2">
+<span>食べた量（g・mL／空欄なら1食分）</span><input id="eat" type="number" inputmode="decimal" min="0" step="any" value="250">
+</div>
+<p class="big"><small>食べた分の食塩相当量</small><b id="o2">-</b></p></div>
+
+<h2>3. 1日の合計</h2>
+<div class="card"><div class="g">
+<span>目標量を見る人</span><select id="sx"><option value="7.5">成人男性（7.5g未満）</option><option value="6.5">成人女性（6.5g未満）</option></select>
+</div>
+<div id="rows"></div>
+<p style="margin-top:8px"><a href="#" id="add">＋ 行を足す</a></p>
+<div id="out"></div></div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ナトリウムの量＝塩の量ではないの？</dt><dd>ちがいます。食塩はナトリウムと塩素からできているので、ナトリウムの量に2.54をかけると食塩の量（食塩相当量）になります。ナトリウム1,000mgは食塩相当量2.54gです。</dd>
+<dt>表示の「食塩相当量 0g」は本当に0？</dt><dd>栄養成分表示では、100g（100mL）あたりの量が決められた基準値より少なければ「0」と表示できます。少しは入っていることがあります。</dd>
+<dt>目標量は？</dt><dd>日本人の食事摂取基準（2025年版）では、成人は男性7.5g未満・女性6.5g未満です。病気で食事の指示を受けている人は、医師・管理栄養士の指示に従ってください。</dd>
+</dl>
+<p class="note" style="font-size:12px;color:#666;margin-top:10px">出どころ：<a href="https://www.pref.osaka.lg.jp/shokuhin/prcessed_food/nutritional_value.html" rel="noopener">大阪府「栄養成分表示について」</a>（計算式・0と表示できる場合）、<a href="https://www.city.yokohama.lg.jp/kenko-iryo-fukushi/kenko-iryo/shoku/yokohamaWEB/hyouji/shimin2.html" rel="noopener">横浜市「栄養成分表示」</a>、<a href="https://www.maff.go.jp/j/syokuiku/minna_navi/topics/topics5_04.html" rel="noopener">農林水産省「みんなの食育」</a>（目標量）（2026年12月21日に確認）。このページは計算の道具で、病気の診断や治療の代わりにはなりません。</p>
+<h2>あわせて使う</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/bmi/?utm_source=shio&amp;utm_medium=site&amp;utm_campaign=bmi">BMI計算</a><a href="https://mirai-type-lab.github.io/undouryo/?utm_source=shio&amp;utm_medium=site&amp;utm_campaign=undouryo">運動量の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=shio&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function f(x){return Math.round(x*100)/100}
+function num(e){var v=parseFloat(e.value);return isNaN(v)?null:v}
+var sent=0;function ev(){if(!sent&&typeof gtag==='function'){gtag('event','shio_calc');sent=1}}
+function c1(from){var n=num($('na')),s=num($('sa'));
+ if(from=='na'){if(n==null){$('sa').value='';$('st1').textContent='';return}s=n*2.54/1000;$('sa').value=f(s);$('st1').textContent=n.toLocaleString()+'mg × 2.54 ÷ 1000 = '+f(s)+'g'}
+ else{if(s==null){$('na').value='';$('st1').textContent='';return}n=s*1000/2.54;$('na').value=Math.round(n);$('st1').textContent=s+'g × 1000 ÷ 2.54 = 約'+Math.round(n).toLocaleString()+'mg'}ev()}
+function c2(){var b=num($('base')),s=num($('bs')),e=num($('eat'));if(s==null){$('o2').textContent='-';return}
+ var r=(b&&e!=null)?s*e/b:s;$('o2').textContent=f(r)+'g';ev()}
+function addRow(n,v){var d=document.createElement('div');d.className='g r';d.style.marginTop='6px';d.innerHTML='<input type="text" placeholder="食べた物" value="'+(n||'').replace(/"/g,'')+'"><input type="number" inputmode="decimal" min="0" step="any" placeholder="食塩相当量 g" value="'+(v==null?'':v)+'">';$('rows').appendChild(d);d.querySelectorAll('input').forEach(function(i){i.oninput=c3})}
+function c3(){var t=0,q=[];document.querySelectorAll('#rows .r').forEach(function(r){var i=r.querySelectorAll('input'),v=parseFloat(i[1].value);if(!isNaN(v)){t+=v;q.push(encodeURIComponent(i[0].value)+':'+v)}});
+ var L=parseFloat($('sx').value),o='<p class="big"><small>1日の合計</small><b>'+f(t)+'g</b></p><p class="steps">目標量 '+L+'g未満まで：'+(t<L?'あと'+f(L-t)+'g':'<span style="color:#b3261e">'+f(t-L)+'g 多い</span>')+'（ナトリウムにすると約'+Math.round(t*1000/2.54).toLocaleString()+'mg）</p>';
+ $('out').innerHTML=o;try{history.replaceState(null,'',location.pathname+'?x='+$('sx').value+'&d='+q.join(','))}catch(x){}ev()}
+$('na').oninput=function(){c1('na')};$('sa').oninput=function(){c1('sa')};
+['base','bs','eat'].forEach(function(k){$(k).oninput=c2});$('sx').onchange=c3;
+$('add').onclick=function(e){e.preventDefault();addRow('',null)};
+(function(){var p=new URLSearchParams(location.search),n=0;if(p.get('x')=='6.5')$('sx').value='6.5';
+ (p.get('d')||'').split(',').forEach(function(x){var m=x.split(':');var v=parseFloat(m[1]);if(m.length==2&&!isNaN(v)){try{addRow(decodeURIComponent(m[0]),v)}catch(e){addRow('',v)}n++}});
+ if(!n){addRow('朝ごはん',null);addRow('昼ごはん',null);addRow('夜ごはん',null)}})();
+sent=1;c1('na');c2();c3();sent=0;
+</script>
+</body>
+</html>
