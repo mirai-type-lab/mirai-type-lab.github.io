@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>記念日カウント｜付き合って何日目？100日・1000日・1万日の記念日はいつ</title>
+<meta name="description" content="付き合った日・結婚した日・生まれた日などから、今日で何日目か、100日・500日・1000日・1万日などの記念日がいつで何曜日か、あと何日かを一覧にします。その日を1日目にする数え方・0日目にする数え方の両方に対応。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kinenbi/">
+<meta property="og:title" content="記念日カウント｜付き合って何日目？100日・1000日の記念日はいつ">
+<meta property="og:description" content="今日で何日目か、次の100日・1000日・1万日の記念日とあと何日がすぐわかります。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kinenbi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"記念日カウント","url":"https://mirai-type-lab.github.io/kinenbi/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"付き合った日は1日目？0日目？","acceptedAnswer":{"@type":"Answer","text":"決まりはなく、2通りの数え方があります。付き合った日を1日目に数えると100日目は99日後、0日目に数える（経過日数）と100日目は100日後です。このページではどちらも選べます。"}},{"@type":"Question","name":"生まれてから1万日はいつ？","acceptedAnswer":{"@type":"Answer","text":"1万日はおよそ27歳4か月ごろです。生まれた日を0日目に数えると誕生日の10000日後、1日目に数えると9999日後になります。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"記念日カウント","item":"https://mirai-type-lab.github.io/kinenbi/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f8fa;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e5ea;border-radius:12px;padding:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.big{text-align:center;font-size:15px}.big b{font-size:22px}
+table.m{width:100%;border-collapse:collapse;font-size:13px}.m td,.m th{border-bottom:1px solid #eee;padding:7px 4px;text-align:left;vertical-align:top}.m th{white-space:nowrap}
+.m tr.done td,.m tr.done th{color:#aaa}.m tr.next{background:#fff8e1}
+.m .rest{white-space:nowrap;text-align:right;font-weight:700}
+.m small{color:#777;display:block}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+select{max-width:100%}.f label{max-width:100%}.m td{word-break:break-all}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>記念日カウント</h1>
+<p class="sub">今日で何日目？100日・1000日・1万日の記念日はいつ？を一覧に</p>
+<div class="card">
+<div class="f"><label>はじまりの日 <input type="date" id="d" min="1900-01-01" max="2099-12-31"></label></div>
+<div class="f" style="margin-top:8px"><label>なんの日 <select id="k">
+<option value="tsukiai">付き合った日</option>
+<option value="kekkon">結婚した日・入籍した日</option>
+<option value="umare">生まれた日</option>
+<option value="nyusha">入社した日・始めた日</option>
+<option value="other">その他の日</option>
+</select></label></div>
+<div class="f" style="margin-top:8px"><label>数え方 <select id="c">
+<option value="1">その日を1日目に数える</option>
+<option value="0">その日を0日目に数える（経過日数）</option>
+</select></label></div>
+<p class="note">1日目に数えると「100日目」は99日後、0日目に数えると100日後です。どちらが正しいという決まりはありません。</p>
+</div>
+<div class="card" style="margin-top:10px" id="res" hidden><div id="out"></div></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>付き合った日は1日目？0日目？</dt><dd>決まりはなく、2通りあります。付き合った日を<b>1日目</b>に数えると100日目は<b>99日後</b>、<b>0日目</b>（経過日数）に数えると<b>100日後</b>です。たとえば4月1日に付き合ったなら、1日目に数えて100日目は7月9日、0日目に数えると7月10日です。二人で決めた数え方を選んでください。</dd>
+<dt>「○か月記念日」や「○周年」は？</dt><dd>月や年の記念日は、はじまりの日と同じ日付の日です。31日に始まって、その月に31日がないときは、このページではその月の末日にしています。2月29日に始まった年記念日は、うるう年でない年は2月28日にしています。</dd>
+<dt>生まれてから1万日はいつ？</dt><dd>1万日はおよそ<b>27歳4か月</b>ごろです。生まれた日を0日目に数えると誕生日の10000日後、1日目に数えると9999日後になります。2万日はおよそ54歳9か月、3万日はおよそ82歳1か月です。</dd>
+</dl>
+<p class="note">日付はグレゴリオ暦（今のカレンダー）で、日本時間の今日を基準に計算しています。入力した日はこのページの中だけで使い、どこにも送りません。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nissu/?utm_source=kinenbi&amp;utm_medium=site&amp;utm_campaign=nissu">日数計算</a><a href="https://mirai-type-lab.github.io/kekkon/?utm_source=kinenbi&amp;utm_medium=site&amp;utm_campaign=kekkon">結婚記念日</a><a href="https://mirai-type-lab.github.io/seigo/?utm_source=kinenbi&amp;utm_medium=site&amp;utm_campaign=seigo">生後日数</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=kinenbi&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢早見表</a><a href="https://mirai-type-lab.github.io/rokuyo/?utm_source=kinenbi&amp;utm_medium=site&amp;utm_campaign=rokuyo">六曜カレンダー</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var DAY=864e5,WK="日月火水木金土";
+function $(i){return document.getElementById(i)}
+function D(y,m,d){return new Date(Date.UTC(y,m-1,d))}
+function key(t){return t.toISOString().slice(0,10)}
+function fd(t){return t.getUTCFullYear()+'年'+(t.getUTCMonth()+1)+'月'+t.getUTCDate()+'日（'+WK[t.getUTCDay()]+'）'}
+function plus(t,n){return new Date(t.getTime()+n*DAY)}
+function addM(t,n){var y=t.getUTCFullYear(),m=t.getUTCMonth()+n,d=t.getUTCDate(),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(d,last)))}
+function P(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?D(+m[1],+m[2],+m[3]):null}
+var now=new Date(Date.now()+9*3600e3),TD=D(now.getUTCFullYear(),now.getUTCMonth()+1,now.getUTCDate());
+var DAYS=[100,200,300,365,400,500,600,700,777,800,900,1000,1111,1234,1500,2000,2222,2500,3000,3333,4000,4444,5000,5555,6000,6666,7000,7777,8000,8888,9000,9999,10000,11111,12345,15000,20000,22222,25000,30000,33333];
+var NM={tsukiai:'付き合って',kekkon:'結婚して',umare:'生まれて',nyusha:'始めて',other:''};
+function ymd(a,b){var m=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth();if(addM(a,m)>b)m--;var r=Math.round((b-addM(a,m))/DAY);return Math.floor(m/12)+'年'+(m%12)+'か月'+r+'日'}
+var showAll=false;
+function run(){var d=P($('d').value),k=$('k').value,c=+$('c').value;
+ try{var q=new URLSearchParams();if($('d').value)q.set('d',$('d').value);q.set('k',k);q.set('c',c);history.replaceState(null,'',location.pathname+'?'+q)}catch(x){}
+ if(!d){$('res').hidden=true;return}
+ var el=Math.round((TD-d)/DAY),L=[],o='';
+ if(el>=0){var nth=el+c;o+='<p class="big">'+(NM[k]||'はじまりの日から')+'今日は<br><b>'+nth.toLocaleString()+'日目</b></p>';
+  o+='<p class="note" style="text-align:center">'+(c?'その日を1日目':'その日を0日目')+'として数えています／'+ymd(d,TD)+'（'+Math.floor(el/7)+'週と'+(el%7)+'日）</p>'}
+ else o+='<p class="big">はじまりの日まで<br><b>あと'+(-el)+'日</b></p>';
+ DAYS.forEach(function(n){L.push({t:plus(d,n-c),l:n.toLocaleString()+'日目'})});
+ for(var m=1;m<12;m++)L.push({t:addM(d,m),l:m+'か月'+(k=='umare'?'（生後）':'記念日')});
+ for(var y=1;y<=100;y++)if(y<=10||y%5==0)L.push({t:addM(d,12*y),l:(k=='umare'?y+'歳の誕生日':y+'周年')});
+ L=L.filter(function(x){return x.t.getUTCFullYear()<=2150}).sort(function(a,b){return a.t-b.t||(a.l<b.l?-1:1)});
+ var nx=-1;L.forEach(function(x,i){if(nx<0&&x.t>=TD)nx=i});
+ var rows=L.map(function(x,i){var r=Math.round((x.t-TD)/DAY),cls=r<0?'done':(i==nx?'next':'');return {i:i,r:r,h:'<tr class="'+cls+'"><th>'+x.l+'</th><td>'+fd(x.t)+'</td><td class="rest">'+(r>0?'あと'+r.toLocaleString()+'日':r==0?'今日':'済')+'</td></tr>'}});
+ var st=nx<0?rows.length:nx,vis=showAll?rows:rows.slice(Math.max(0,st-3),st+15);
+ if(nx>=0){var x=L[nx],r=Math.round((x.t-TD)/DAY);o+='<p class="big" style="margin-top:10px">次の記念日は <b>'+x.l+'</b><br>'+fd(x.t)+'（'+(r?'あと'+r+'日':'今日')+'）</p>'}
+ o+='<table class="m" style="margin-top:8px">'+vis.map(function(x){return x.h}).join('')+'</table>';
+ o+='<p style="text-align:center;margin-top:8px"><button id="all" style="font-size:14px;padding:6px 12px;border:1px solid #ccc;border-radius:6px;background:#fff">'+(showAll?'近くの記念日だけにする':'すべての記念日を見る')+'</button></p>';
+ $('out').innerHTML=o;$('res').hidden=false;$('all').onclick=function(){showAll=!showAll;run()};if(typeof gtag==='function')gtag('event','kinenbi_calc')}
+(function(){var q=new URLSearchParams(location.search);if(q.get('d'))$('d').value=q.get('d');else $('d').value=key(plus(TD,-30));['k','c'].forEach(function(i){var v=q.get(i);if(v&&$(i).querySelector('option[value="'+v+'"]'))$(i).value=v});['d','k','c'].forEach(function(i){$(i).oninput=run;$(i).onchange=run});run()})();
+</script>
+</body>
+</html>
