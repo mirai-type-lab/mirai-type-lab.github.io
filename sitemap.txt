@@ -493,3 +493,4 @@ https://mirai-type-lab.github.io/jiko/
 https://mirai-type-lab.github.io/jogenkinri/
 https://mirai-type-lab.github.io/rokuyo/
 https://mirai-type-lab.github.io/seigo/
+https://mirai-type-lab.github.io/shubango/

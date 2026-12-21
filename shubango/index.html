@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>週番号の計算｜今日は第何週・ISO週・年の何日目・第2水曜日がわかる</title>
+<meta name="description" content="今日がISO週番号（月曜始まり・国際規格ISO 8601／JIS X 0301）で第何週か、年の何日目（通日）、月の第何週、週番号から日付の範囲、年の週番号一覧、毎月の「第2水曜日」などの日付をすぐ計算。日付から毎回計算するので年が変わっても自動。無料・登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shubango/">
+<meta property="og:title" content="週番号の計算｜今日は第何週？">
+<meta property="og:description" content="ISO週番号・年の何日目・月の第何週・毎月の第n曜日がすぐわかります。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shubango/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"週番号の計算","url":"https://mirai-type-lab.github.io/shubango/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ISO週番号の第1週はいつ？","acceptedAnswer":{"@type":"Answer","text":"月曜日から始まる週のうち、その年の最初の木曜日をふくむ週（＝1月4日をふくむ週）が第1週です。そのため12月29日〜31日が次の年の第1週になったり、1月1日〜3日が前の年の第52週・第53週になったりします。"}},{"@type":"Question","name":"第53週がある年は？","acceptedAnswer":{"@type":"Answer","text":"1月1日が木曜日の年と、うるう年で1月1日が水曜日の年は53週あります。それ以外は52週です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0}
+input[type=number]{width:90px}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.wk{text-align:center;font-size:44px;font-weight:700;letter-spacing:.04em;margin:2px 0}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+table.m{width:100%;border-collapse:collapse;font-size:14px}.m td,.m th{border-bottom:1px solid #eef;padding:6px 4px;text-align:left;vertical-align:top}.m th{font-weight:600;color:#555;width:42%}
+table.y{width:100%;border-collapse:collapse;font-size:13px}.y td,.y th{border-bottom:1px solid #eef;padding:4px;text-align:left}.y tr.now{background:#fff8e1;font-weight:700}
+.res{font-size:15px;margin-top:6px}
+.scroll{max-height:420px;overflow:auto}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>週番号の計算</h1>
+<p class="sub">今日は第何週？ ISO週番号・年の何日目・月の第何週・毎月の第n曜日がわかります</p>
+<div class="card">
+<p class="f">日付 <input type="date" id="d"> <a href="#" id="tdy" style="font-size:13px">今日にもどす</a></p>
+<p style="text-align:center;font-size:14px;color:#555" id="dl"></p>
+<p class="wk" id="wk"></p>
+<p style="text-align:center;font-size:13px;color:#555" id="wkr"></p>
+<table class="m" style="margin-top:10px">
+<tr><th>年の何日目（通日）</th><td id="t1"></td></tr>
+<tr><th>年の第何週（日曜始まり・1月1日の週が第1週）</th><td id="t2"></td></tr>
+<tr><th>月の第何週（カレンダーの何行目）</th><td id="t3"></td></tr>
+<tr><th>その月の第何○曜日</th><td id="t4"></td></tr>
+<tr><th>年度（4月始まり）の何日目・第何週</th><td id="t5"></td></tr>
+</table>
+</div>
+<h2>週番号から日付の範囲</h2>
+<div class="card">
+<p class="f"><input type="number" id="wy" min="1900" max="2100">年の 第<input type="number" id="ww" min="1" max="53">週（ISO）</p>
+<p class="res" id="wres"></p>
+</div>
+<h2>毎月の「第n○曜日」</h2>
+<div class="card">
+<p class="f"><input type="number" id="ny" min="1900" max="2100">年 第<select id="nn"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="9">最後の</option></select><select id="nw"><option value="0">日曜日</option><option value="1">月曜日</option><option value="2">火曜日</option><option value="3" selected>水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option><option value="6">土曜日</option></select></p>
+<table class="y" id="nres"></table>
+<p class="note">ゴミの日・定例会議・病院の休診日・PTAなど「第2・第4水曜日」の予定を、1年分まとめて確かめられます。第5がない月は「なし」と出ます。</p>
+</div>
+<h2>年の週番号一覧（ISO）</h2>
+<div class="card">
+<p class="f"><input type="number" id="ly" min="1900" max="2100">年 <span id="lyn" style="font-size:13px;color:#555"></span></p>
+<div class="scroll"><table class="y" id="lres"></table></div>
+</div>
+<h2>年の何日目から日付</h2>
+<div class="card">
+<p class="f"><input type="number" id="ty" min="1900" max="2100">年の <input type="number" id="tn" min="1" max="366">日目</p>
+<p class="res" id="tres"></p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ISO週番号の第1週はいつ？</dt><dd>週は月曜日から日曜日まで。その年の最初の木曜日をふくむ週（＝1月4日をふくむ週）が第1週です。国際規格ISO 8601と、それにそった日本の規格JIS X 0301の決め方です。手帳・欧州の会社・Excelの ISOWEEKNUM 関数などがこの数え方です。</dd>
+<dt>年末・年始の週番号がずれるのはなぜ？</dt><dd>週の途中で年が変わるため、12月29日〜31日が次の年の第1週になったり、1月1日〜3日が前の年の第52週・第53週になったりします。上の表示の「◯年の第◯週」の年は、カレンダーの年と違うことがあります。</dd>
+<dt>第53週がある年は？</dt><dd>1月1日が木曜日の年と、うるう年で1月1日が水曜日の年は53週あります。それ以外は52週です。</dd>
+<dt>日曜始まりの「第何週」とどう違う？</dt><dd>Excelの WEEKNUM 関数（初期設定）などは、1月1日をふくむ週を第1週とし、日曜日で週が変わります。日本の壁かけカレンダーの行の数え方に近いです。2つの数え方は、同じ日でも1つ違うことがよくあります。</dd>
+<dt>来年も使える？</dt><dd>入れた日付から毎回計算するので、年が変わっても自動で次の年になります。1900年〜2100年に対応しています。</dd>
+</dl>
+<p class="note">決め方：ISO 8601／JIS X 0301（日付及び時刻の表記）の暦週。曜日は日本時間（この端末の時計）で計算しています。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/nissu/?utm_source=shubango&amp;utm_medium=site&amp;utm_campaign=nissu">日数の計算</a><a href="https://mirai-type-lab.github.io/calendar/?utm_source=shubango&amp;utm_medium=site&amp;utm_campaign=calendar">祝日入りカレンダー</a><a href="https://mirai-type-lab.github.io/rokuyo/?utm_source=shubango&amp;utm_medium=site&amp;utm_campaign=rokuyo">六曜カレンダー</a><a href="https://mirai-type-lab.github.io/wareki/?utm_source=shubango&amp;utm_medium=site&amp;utm_campaign=wareki">和暦・西暦</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+var W='日月火水木金土';
+function U(y,m,d){return new Date(Date.UTC(y,m-1,d))}
+function dnum(t){return Math.floor(t.getTime()/864e5)}
+function fromN(n){return new Date(n*864e5)}
+function fmt(t,yr){return (yr?t.getUTCFullYear()+'年':'')+(t.getUTCMonth()+1)+'月'+t.getUTCDate()+'日（'+W[t.getUTCDay()]+'）'}
+function iso(t){var wd=(t.getUTCDay()+6)%7,th=dnum(t)-wd+3,ty=fromN(th).getUTCFullYear(),w=Math.floor((th-dnum(U(ty,1,1)))/7)+1;return{y:ty,w:w,mon:dnum(t)-wd}}
+function weeksIn(y){return iso(U(y,12,28)).w}
+function isoMon(y,w){var j4=U(y,1,4);return dnum(j4)-(j4.getUTCDay()+6)%7+(w-1)*7}
+function nth(y,m,n,wd){if(n==9){var l=U(y,m+1,0);return dnum(l)-((l.getUTCDay()-wd+7)%7)}var f=U(y,m,1),d=1+(wd-f.getUTCDay()+7)%7+(n-1)*7;if(d>new Date(Date.UTC(y,m,0)).getUTCDate())return null;return dnum(U(y,m,d))}
+var now=new Date(),TODAY=U(now.getFullYear(),now.getMonth()+1,now.getDate()),cur=TODAY,Q=new URLSearchParams(location.search);
+var qm=/^(\d{4})-(\d{2})-(\d{2})$/.exec(Q.get('d')||'');if(qm&&+qm[1]>=1900&&+qm[1]<=2100)cur=U(+qm[1],+qm[2],+qm[3]);
+function iy(v){v=Math.round(+v);return v>=1900&&v<=2100?v:null}
+function show(){var t=cur,y=t.getUTCFullYear(),m=t.getUTCMonth()+1,d=t.getUTCDate(),I=iso(t),n=dnum(t);
+ $('d').value=t.toISOString().slice(0,10);
+ $('dl').textContent=(n==dnum(TODAY)?'今日 ':'')+fmt(t,1);
+ $('wk').textContent='第'+I.w+'週';
+ $('wkr').textContent=I.y+'年のISO週番号（'+I.y+'-W'+('0'+I.w).slice(-2)+'-'+((t.getUTCDay()+6)%7+1)+'）／この週は '+fmt(fromN(I.mon),I.y!=y)+'〜'+fmt(fromN(I.mon+6),fromN(I.mon+6).getUTCFullYear()!=y)+'／'+I.y+'年は全'+weeksIn(I.y)+'週';
+ var j1=dnum(U(y,1,1)),yl=dnum(U(y+1,1,1))-j1,doy=n-j1+1;
+ $('t1').textContent=doy+'日目（あと'+(yl-doy)+'日で年末、'+y+'年は'+yl+'日）';
+ $('t2').textContent='第'+(Math.floor((doy-1+U(y,1,1).getUTCDay())/7)+1)+'週';
+ var f=U(y,m,1).getUTCDay(),fm=(f+6)%7;
+ $('t3').textContent='日曜始まりで第'+(Math.floor((d-1+f)/7)+1)+'週・月曜始まりで第'+(Math.floor((d-1+fm)/7)+1)+'週';
+ var k=Math.ceil(d/7),last=d+7>new Date(Date.UTC(y,m,0)).getUTCDate();
+ $('t4').textContent='第'+k+W[t.getUTCDay()]+'曜日'+(last?'（その月の最後の'+W[t.getUTCDay()]+'曜日）':'');
+ var fy=m>=4?y:y-1,a1=U(fy,4,1),fd=n-dnum(a1)+1;
+ $('t5').textContent=fy+'年度の'+fd+'日目・第'+(Math.floor((fd-1+a1.getUTCDay())/7)+1)+'週（日曜始まり）';
+ try{history.replaceState(null,'',location.pathname+(n==dnum(TODAY)?'':'?d='+$('d').value))}catch(e){}}
+$('d').addEventListener('input',function(){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(this.value);if(m&&+m[1]>=1900&&+m[1]<=2100){cur=U(+m[1],+m[2],+m[3]);show()}});
+$('tdy').onclick=function(e){e.preventDefault();cur=TODAY;show()};
+function wr(){var y=iy($('wy').value),w=Math.round(+$('ww').value);if(!y){$('wres').textContent='1900〜2100年で入れてください';return}var mx=weeksIn(y);
+ if(!(w>=1&&w<=mx)){$('wres').textContent=y+'年は第1週〜第'+mx+'週です';return}var s=isoMon(y,w);
+ $('wres').innerHTML='<b>'+fmt(fromN(s),1)+' 〜 '+fmt(fromN(s+6),1)+'</b>'}
+['wy','ww'].forEach(function(i){$(i).addEventListener('input',wr)});
+function nr(){var y=iy($('ny').value),n=+$('nn').value,wd=+$('nw').value,h='';if(!y){$('nres').innerHTML='<tr><td>1900〜2100年で入れてください</td></tr>';return}
+ for(var m=1;m<=12;m++){var x=nth(y,m,n,wd),tt=x==null?null:fromN(x);h+='<tr'+(x==dnum(TODAY)?' class="now"':'')+'><td>'+m+'月</td><td>'+(x==null?'なし':fmt(tt))+'</td><td style="color:#888">'+(x==null?'':x<dnum(TODAY)?'すぎた':x==dnum(TODAY)?'今日':'あと'+(x-dnum(TODAY))+'日')+'</td></tr>'}
+ $('nres').innerHTML=h}
+['ny','nn','nw'].forEach(function(i){$(i).addEventListener('input',nr);$(i).addEventListener('change',nr)});
+function lr(){var y=iy($('ly').value);if(!y){$('lres').innerHTML='';$('lyn').textContent='1900〜2100年で入れてください';return}var mx=weeksIn(y),ti=iso(TODAY),h='<tr><th>週</th><th>月曜日</th><th>日曜日</th></tr>';
+ $('lyn').textContent='全'+mx+'週';
+ for(var w=1;w<=mx;w++){var s=isoMon(y,w),a=fromN(s),b=fromN(s+6);h+='<tr'+(ti.y==y&&ti.w==w?' class="now"':'')+'><td>第'+w+'週</td><td>'+fmt(a,a.getUTCFullYear()!=y)+'</td><td>'+fmt(b,b.getUTCFullYear()!=y)+'</td></tr>'}
+ $('lres').innerHTML=h}
+$('ly').addEventListener('input',lr);
+function tr(){var y=iy($('ty').value),n=Math.round(+$('tn').value);if(!y){$('tres').textContent='1900〜2100年で入れてください';return}var yl=dnum(U(y+1,1,1))-dnum(U(y,1,1));
+ if(!(n>=1&&n<=yl)){$('tres').textContent=y+'年は1〜'+yl+'日目です';return}$('tres').innerHTML='<b>'+fmt(fromN(dnum(U(y,1,1))+n-1),1)+'</b>'}
+['ty','tn'].forEach(function(i){$(i).addEventListener('input',tr)});
+var TI=iso(TODAY),TY=TODAY.getUTCFullYear();
+$('wy').value=TI.y;$('ww').value=TI.w;$('ny').value=TODAY.getUTCMonth()==11?TY+1:TY;$('ly').value=TI.y;$('ty').value=TY;$('tn').value=dnum(TODAY)-dnum(U(TY,1,1))+1;
+show();wr();nr();lr();tr();
+if(typeof gtag==='function')gtag('event','shubango_view');
+</script>
+</body>
+</html>
