@@ -507,3 +507,4 @@ https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/seiza/
 https://mirai-type-lab.github.io/kitte/
 https://mirai-type-lab.github.io/shinpaku/
+https://mirai-type-lab.github.io/girisha/
