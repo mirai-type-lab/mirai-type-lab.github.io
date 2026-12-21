@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>切手の組み合わせ計算｜手持ちの切手で110円・85円にする・84円・63円切手に足す額</title>
+<meta name="description" content="送る料金（110円・85円・140円など）を、手持ちの切手でちょうどにする組み合わせを計算。84円・63円などの古い切手に何円の切手を足せばいいか、いちばん少ない枚数で出します。いま売っている普通切手の額面一覧つき。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kitte/">
+<meta property="og:title" content="切手の組み合わせ計算（手持ちの切手で料金ちょうどに）">
+<meta property="og:description" content="84円切手で110円の手紙を出すには？足す切手をいちばん少ない枚数で計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kitte/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"切手の組み合わせ計算","url":"https://mirai-type-lab.github.io/kitte/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"84円切手で110円の手紙を出すには？","acceptedAnswer":{"@type":"Answer","text":"110円−84円＝26円が足りないので、26円の普通切手を1枚足してはります。26円切手が無ければ20円＋5円＋1円など、合計26円になるように足します。"}},
+{"@type":"Question","name":"63円切手ではがきを出すには？","acceptedAnswer":{"@type":"Answer","text":"はがきは85円なので、85円−63円＝22円の切手（22円普通切手）を1枚足してはります。"}},
+{"@type":"Question","name":"切手は何枚はってもいい？","acceptedAnswer":{"@type":"Answer","text":"合計が料金に足りていれば、何枚はってもかまいません。足りないと受け取る人が不足分を払うか、差し出した人に返ってくることがあります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0}
+.f2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.f2 label{font-size:13px;display:flex;flex-direction:column;gap:2px;flex:1 1 140px}
+.f2 input,.f2 select{width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin-top:8px}
+.st{display:flex;align-items:center;gap:4px;font-size:13px;border:1px solid #e3e7ef;border-radius:8px;padding:4px 6px}
+.st span{flex:0 0 3.4em;text-align:right;font-variant-numeric:tabular-nums}
+.st input{width:100%;text-align:right;padding:4px 6px}
+.st.old{background:#fff8ec}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.res b{font-size:20px}
+.res .k{display:inline-block;border:1px solid #c9d3e6;background:#fff;border-radius:4px;padding:0 6px;margin:2px;font-size:14px}
+.warn{font-size:12px;color:#b3261e;margin-top:6px}
+.note{font-size:12px;color:#666;margin-top:8px}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center;margin-top:10px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 6px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>切手の組み合わせ計算</h1>
+<p class="sub">手持ちの切手で料金ちょうどに／古い切手に足す額をいちばん少ない枚数で（送信しません）</p>
+
+<h2>1. 送る料金</h2>
+<div class="card">
+<div class="f2">
+<label>よく使う料金<select id="p">
+<option value="110">定形郵便（50gまで）110円</option>
+<option value="85">はがき・ミニレター 85円</option>
+<option value="170">往復はがき 170円</option>
+<option value="140">定形外 規格内 50gまで 140円</option>
+<option value="180">定形外 規格内 100gまで 180円</option>
+<option value="270">定形外 規格内 150gまで 270円</option>
+<option value="320">定形外 規格内 250gまで 320円</option>
+<option value="410">定形郵便＋速達（250gまで）410円</option>
+<option value="">金額を自分で入れる</option>
+</select></label>
+<label>料金（円）<input id="t" type="number" inputmode="numeric" min="1" step="1" value="110"></label>
+</div>
+<p class="note">大きさ・重さから料金を出すときは <a href="https://mirai-type-lab.github.io/yubin/?utm_source=kitte&amp;utm_medium=site&amp;utm_campaign=yubin">郵便料金の計算</a> へ。</p>
+</div>
+
+<h2>2. 手持ちの切手の枚数</h2>
+<div class="card">
+<p class="note" style="margin-top:0">持っている切手の枚数を入れてください（0や空らんは持っていない）。<span style="background:#fff8ec;padding:0 4px">色つき</span>は昔の料金の切手です。</p>
+<div class="grid" id="g"></div>
+<div class="f2" style="margin-top:10px">
+<label>ほかの額面（例：80:2, 62:1 ＝ 80円2枚・62円1枚）<input id="x" type="text" placeholder="80:2, 62:1"></label>
+</div>
+<label class="chk"><input id="buy" type="checkbox" checked>足りない分は、いま郵便局で売っている切手を買って足す</label>
+<div class="res" id="r"></div>
+<div id="w" class="warn"></div>
+</div>
+
+<h2>3. 古い切手に足す額の早見表</h2>
+<div class="card tw">
+<table>
+<thead><tr><th>手持ちの切手</th><th>はがき 85円</th><th>定形 110円</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<p class="note">足す切手は、いま売っている普通切手の中からいちばん少ない枚数（同じ枚数なら大きい額面から）で選んでいます。</p>
+</div>
+
+<h2>4. いま売っている普通切手の額面</h2>
+<div class="card">
+<p id="cur" style="font-size:14px"></p>
+<p class="note">慶事用（85円・110円）・弔事用（85円）もあります。シール式・のり式など形は額面ごとに違います。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>84円切手で110円の手紙を出すには？</dt><dd>110−84＝26円が足りないので、26円切手を1枚足します。26円切手が無ければ、20円＋5円＋1円のように合計26円になればかまいません。</dd>
+<dt>63円切手ではがきを出すには？</dt><dd>85−63＝22円なので、22円切手を1枚足します。</dd>
+<dt>切手は何枚はってもいい？</dt><dd>合計が料金に足りていれば大丈夫です。足りないと受け取る人が不足分を払うか、返ってくることがあります。はる場所が足りないときは封筒の表の左上から並べます。</dd>
+<dt>使わない切手はお金に戻せる？</dt><dd>日本郵便は現金での払い戻しはしていません。よごれ・やぶれの無い切手は、郵便局で所定の手数料をはらって別の切手やはがきと交換できます（手数料は日本郵便のページで確かめてください）。</dd>
+<dt>ちょうどにできないときは？</dt><dd>手持ちだけでちょうどにならないときは、料金をこえる中でいちばん少ない額（はりすぎをいちばん少なく）を出します。はりすぎた分は戻りません。</dd>
+</dl>
+<p class="note">出どころ：<a href="https://www.post.japanpost.jp/kitte/" rel="noopener">日本郵便「切手」</a>・<a href="https://www.shop.post.japanpost.jp/shop/c/c3025_ssp/" rel="noopener">郵便局のネットショップ「普通切手」</a>（販売中の額面、2026年12月22日に確認）、<a href="https://www.post.japanpost.jp/question/2.html" rel="noopener">日本郵便「いらなくなった切手やはがきは返金してもらえますか？」</a>。料金の一覧は <a href="https://mirai-type-lab.github.io/yubin/?utm_source=kitte&amp;utm_medium=site&amp;utm_campaign=yubin">郵便料金の計算</a> と同じです。</p>
+<h2>あわせて使う</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/yubin/?utm_source=kitte&amp;utm_medium=site&amp;utm_campaign=yubin">郵便料金の計算</a><a href="https://mirai-type-lab.github.io/kozeni/?utm_source=kitte&amp;utm_medium=site&amp;utm_campaign=kozeni">小銭の重さ・枚数計算</a><a href="https://mirai-type-lab.github.io/kami/?utm_source=kitte&amp;utm_medium=site&amp;utm_campaign=kami">紙の重さの計算</a><a href="https://mirai-type-lab.github.io/?utm_source=kitte&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+// 日本郵便「切手」・郵便局のネットショップ「普通切手」で販売中の額面（2026-12-22確認）
+var CUR=[1,2,5,10,16,20,22,26,30,40,50,85,100,110,120,140,180,270,300,350,500];
+// 昔の料金の切手（手持ちに多いもの）
+var OLD=[62,63,82,84];
+var ALL=CUR.concat(OLD).sort(function(a,b){return a-b});
+function $(i){return document.getElementById(i)}
+function f(n){return Number(n).toLocaleString('ja-JP')}
+var Q={};try{location.search.slice(1).split('&').forEach(function(p){var a=p.split('=');if(a[0])Q[a[0]]=decodeURIComponent(a[1]||'')})}catch(e){}
+var h='';ALL.forEach(function(v){var o=OLD.indexOf(v)>=0;h+='<label class="st'+(o?' old':'')+'"><span>'+v+'円</span><input id="n'+v+'" type="number" inputmode="numeric" min="0" step="1" placeholder="0" value="'+(Q['n'+v]||'')+'" aria-label="'+v+'円切手の枚数"></label>'});
+$('g').innerHTML=h;
+if(Q.t){$('t').value=Q.t;$('p').value=''}
+$('cur').textContent=CUR.map(function(v){return v+'円'}).join('・');
+
+// 無制限の額面で ちょうどamt を最少枚数で（同数なら大きい額面優先）
+function minUnb(amt,dens){var INF=1e9,dp=[0],from=[0];for(var a=1;a<=amt;a++){dp[a]=INF;from[a]=0;for(var i=dens.length-1;i>=0;i--){var d=dens[i];if(d<=a&&dp[a-d]+1<dp[a]){dp[a]=dp[a-d]+1;from[a]=d}}}
+ if(dp[amt]>=INF)return null;var r=[],a2=amt;while(a2>0){r.push(from[a2]);a2-=from[a2]}return r}
+// 枚数制限ありで、合計s→最少枚数と組み合わせ
+function boundedPath(items,cap){var INF=1e9,dp=new Array(cap+1),path=new Array(cap+1);for(var s=0;s<=cap;s++){dp[s]=INF;path[s]=null}dp[0]=0;path[0]=[];
+ items.forEach(function(d){for(var s=cap;s>=d;s--){if(dp[s-d]+1<dp[s]){dp[s]=dp[s-d]+1;path[s]=path[s-d].concat([d])}}});
+ return {dp:dp,path:path}}
+function cnt(arr){var m={};arr.forEach(function(d){m[d]=(m[d]||0)+1});return Object.keys(m).map(Number).sort(function(a,b){return b-a}).map(function(d){return '<span class="k">'+d+'円×'+m[d]+'</span>'}).join('')}
+function have(){var items=[];ALL.forEach(function(v){var n=Math.min(200,Math.max(0,Math.floor(+$('n'+v).value||0)));for(var i=0;i<n;i++)items.push(v)});
+ var bad=[];($('x').value||'').split(/[,、，\s]+/).forEach(function(p){if(!p)return;var m=p.match(/^(\d+)(?:[:：×x*](\d+))?$/);if(!m){bad.push(p);return}var v=+m[1],n=m[2]===undefined?1:Math.min(200,+m[2]);if(v<1||v>5000){bad.push(p);return}for(var i=0;i<n;i++)items.push(v)});
+ items.sort(function(a,b){return b-a});return {items:items,bad:bad}}
+var sent=0;function ev(){if(!sent&&typeof gtag==='function'){gtag('event','kitte_calc');sent=1}}
+function calc(){var T=Math.floor(+$('t').value||0),H=have(),items=H.items,out='',w='';
+ if(H.bad.length)w='読めなかった入力：'+H.bad.join('・')+'（「額面:枚数」で入れてください）';
+ if(T<1||T>20000){$('r').innerHTML='料金を1〜20,000円で入れてください。';$('w').textContent=w;return}
+ var tot=items.reduce(function(a,b){return a+b},0);
+ if(!items.length){var c=minUnb(T,CUR);out='手持ちの切手が入っていません。いま売っている切手なら <b>'+c.length+'枚</b>：'+cnt(c);$('r').innerHTML=out;$('w').textContent=w;return}
+ var cap=Math.min(tot,T+600),B=boundedPath(items,cap);
+ if(B.dp[T]<1e9){out='手持ちだけで <b>ちょうど'+f(T)+'円</b>（'+B.dp[T]+'枚）：'+cnt(B.path[T]);}
+ else{
+  // 手持ちの一部＋買い足し
+  var best=null;
+  if($('buy').checked){for(var s=Math.min(T,cap);s>=0;s--){if(B.dp[s]>=1e9)continue;var add=T-s;var c2=add?minUnb(add,CUR):[];if(!c2)continue;var sc=B.dp[s]+c2.length;
+    // 手持ちを多く使う方を優先（買う額が少ない）
+    if(best===null||add<best.add||(add===best.add&&sc<best.sc)){best={s:s,add:add,own:B.path[s],buy:c2,sc:sc}}
+    break}}
+  var over=null;for(var s2=T+1;s2<=cap;s2++){if(B.dp[s2]<1e9){over={s:s2,p:B.path[s2]};break}}
+  if(best&&best.s>0){out='手持ちの切手 '+f(best.s)+'円分 '+cnt(best.own)+'<br>＋ 買って足す <b>'+f(best.add)+'円</b>（'+best.buy.length+'枚）：'+cnt(best.buy)+'<br>＝ ちょうど'+f(T)+'円（合計'+best.sc+'枚）';}
+  else if(best){out='手持ちの切手は使えません。買うなら '+cnt(best.buy);}
+  if(over)out+=(out?'<br><br>':'')+'手持ちだけで出すなら：'+f(over.s)+'円分 '+cnt(over.p)+'（<b>'+f(over.s-T)+'円のはりすぎ</b>・はりすぎた分は戻りません）';
+  if(!out)out='手持ちの切手の合計（'+f(tot)+'円）では足りません。「買って足す」にチェックを入れると、足す切手を出します。';
+ }
+ $('r').innerHTML=out;$('w').textContent=w;
+ try{var u=new URLSearchParams();u.set('t',T);ALL.forEach(function(v){var n=+$('n'+v).value||0;if(n>0)u.set('n'+v,n)});history.replaceState(null,'','?'+u.toString())}catch(e){}
+}
+function table(){var t='';[84,82,63,62,50,30,10].forEach(function(o){t+='<tr><td>'+o+'円切手</td>'+[85,110].map(function(T){if(o>=T)return '<td>-</td>';var c=minUnb(T-o,CUR);return '<td>+'+(T-o)+'円（'+c.map(function(d){return d+'円'}).join('＋')+'）</td>'}).join('')+'</tr>'});
+ t+='<tr><td>85円切手（はがき用）</td><td>-</td><td>+25円（'+minUnb(25,CUR).map(function(d){return d+'円'}).join('＋')+'）</td></tr>';
+ $('tb').innerHTML=t}
+$('p').addEventListener('change',function(){if(this.value)$('t').value=this.value;calc();ev()});
+$('t').addEventListener('input',function(){$('p').value=['110','85','170','140','180','270','320','410'].indexOf(this.value)>=0?this.value:''});
+document.addEventListener('input',function(){calc();ev()});
+$('buy').addEventListener('change',function(){calc();ev()});
+table();calc();
+})();
+</script>
+</body>
+</html>
