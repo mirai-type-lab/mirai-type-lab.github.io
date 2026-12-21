@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>目標心拍数の計算（カルボーネン法）｜年齢と安静時心拍数から運動の心拍数の目安</title>
+<meta name="description" content="年齢と安静時心拍数から、ウォーキングやジョギングの目標心拍数をカルボーネン法で計算。運動強度40〜80％の早見表、運動中の心拍数から運動強度（％）を出す逆算つき。最大心拍数は220−年齢、高齢の方向けの207−0.7×年齢も選べます。送信しません。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shinpaku/">
+<meta property="og:title" content="目標心拍数の計算（カルボーネン法）">
+<meta property="og:description" content="年齢と安静時心拍数から、運動の心拍数の目安を計算。強度別の早見表と逆算つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shinpaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"目標心拍数の計算（カルボーネン法）","url":"https://mirai-type-lab.github.io/shinpaku/","applicationCategory":"HealthApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"カルボーネン法の式は？","acceptedAnswer":{"@type":"Answer","text":"目標心拍数＝（最大心拍数−安静時心拍数）×運動強度（％）＋安静時心拍数。最大心拍数はふつう220−年齢で出します。"}},
+{"@type":"Question","name":"50歳・安静時60拍で運動強度50％なら？","acceptedAnswer":{"@type":"Answer","text":"最大心拍数は220−50＝170。（170−60）×0.5＋60＝115で、1分に115拍ほどが目安です。"}},
+{"@type":"Question","name":"安静時心拍数はどう測る？","acceptedAnswer":{"@type":"Answer","text":"朝起きてすぐ、横になったか座ったまま落ち着いた状態で、手首などの脈を15秒数えて4倍します。何日か測って平均すると安定します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0}
+.f2{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.f2 label{font-size:13px;display:flex;flex-direction:column;gap:2px;flex:1 1 140px}
+.f2 input,.f2 select{width:100%}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.res b{font-size:20px}
+.warn{font-size:12px;color:#b3261e;margin-top:6px}
+.note{font-size:12px;color:#666;margin-top:8px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 6px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.on td{background:#fff8ec;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>目標心拍数の計算（カルボーネン法）</h1>
+<p class="sub">年齢と安静時心拍数から、運動の心拍数の目安を出します（送信しません）</p>
+
+<div class="card">
+<div class="f2">
+<label>年齢<input id="age" type="number" inputmode="numeric" min="10" max="100" value="50"></label>
+<label>安静時心拍数（拍/分）<input id="rest" type="number" inputmode="numeric" min="30" max="120" value="60"></label>
+<label>運動強度（％）<input id="pct" type="number" inputmode="numeric" min="10" max="100" step="5" value="50"></label>
+</div>
+<div class="f2" style="margin-top:8px">
+<label>最大心拍数の出し方<select id="fm"><option value="a">220−年齢（ふつう）</option><option value="b">207−0.7×年齢（高齢の方向け）</option><option value="c">自分で入れる</option></select></label>
+<label>最大心拍数（自分で入れる時）<input id="mx" type="number" inputmode="numeric" min="100" max="230" placeholder="例 170"></label>
+</div>
+<div class="res" id="out"></div>
+<div class="warn" id="warn"></div>
+</div>
+
+<h2>運動強度ごとの早見表</h2>
+<div class="card tw"><table><thead><tr><th>運動強度</th><th>目標心拍数（拍/分）</th><th>15秒で数えると</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note">40〜60％ほどが「息がはずむ」「にこにこペース（話しながらできる）」くらいの目安です。15秒の数は運動直後に測る時に使います（止まると脈はすぐ下がります）。</p></div>
+
+<h2>運動中の心拍数から、運動強度を出す</h2>
+<div class="card">
+<div class="f2"><label>運動中・直後の心拍数（拍/分）<input id="hr" type="number" inputmode="numeric" min="40" max="230" value="120"></label></div>
+<div class="res" id="out2"></div>
+</div>
+
+<h2>計算のしかた</h2>
+<div class="card">
+<p style="font-size:14px">目標心拍数 ＝（最大心拍数 − 安静時心拍数）× 運動強度（％）＋ 安静時心拍数<br>最大心拍数 ＝ 220 − 年齢（高齢の方には 207 −（年齢×0.7）の式もあります）<br>運動強度（％）＝（運動時心拍数 − 安静時心拍数）÷（最大心拍数 − 安静時心拍数）× 100</p>
+<p class="note">例：50歳・安静時60拍・運動強度50％ → （170−60）×0.5＋60 ＝ 115拍/分。式は<a href="https://www.tyojyu.or.jp/net/kenkou-tyoju/shintai-training/undou-kyoudo.html" rel="noopener">健康長寿ネット「運動強度とは」</a>・<a href="https://www.tyojyu.or.jp/net/kenkou-tyoju/undou-kiso/shinpaku.html" rel="noopener">「心拍数と運動強度」</a>（公益財団法人長寿科学振興財団）によります（2026年12月22日確認）。</p>
+<p class="warn">最大心拍数の式は多くの人の平均から出した目安で、人によって10拍以上ずれることがあります。持病がある方・心拍数に影響する薬を飲んでいる方は、運動を始める前に主治医に相談してください。運動中に胸の痛み・めまい・強い息切れがあれば、すぐにやめてください。</p>
+</div>
+
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>安静時心拍数はどう測る？</dt><dd>朝起きてすぐ、横になったか座ったまま落ち着いた状態で、手首（親指側）や首の脈を15秒数えて4倍します。何日か測って平均すると安定します。大人ではおよそ60〜100拍ほどです。</dd>
+<dt>脂肪を燃やすにはどのくらい？</dt><dd>きつすぎない中くらいの強さ（少し汗ばみ、話しながら続けられるくらい）が向いているとされます。上の表の40〜60％あたりを目安に、長く続けられるペースを選びましょう。</dd>
+<dt>スマートウォッチの心拍ゾーンと違うのは？</dt><dd>機器によって、最大心拍数の％で区切るもの・安静時心拍数を使う（この計算と同じ）ものがあり、同じ「ゾーン2」でも数字が変わります。どの式かは機器の説明で確かめてください。</dd>
+<dt>?で始まるURLで開ける？</dt><dd>?a=50&amp;r=60&amp;p=50 のように、年齢・安静時心拍数・運動強度を入れて開けます。</dd>
+</dl>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/pace/?utm_source=shinpaku&amp;utm_medium=site&amp;utm_campaign=pace">ランニングのペース計算</a><a href="https://mirai-type-lab.github.io/bmi/?utm_source=shinpaku&amp;utm_medium=site&amp;utm_campaign=bmi">BMIの計算</a><a href="https://mirai-type-lab.github.io/shio/?utm_source=shinpaku&amp;utm_medium=site&amp;utm_campaign=shio">食塩相当量の計算</a><a href="https://mirai-type-lab.github.io/nenrei/?utm_source=shinpaku&amp;utm_medium=site&amp;utm_campaign=nenrei">年齢早見表</a><a href="https://mirai-type-lab.github.io/?utm_source=shinpaku&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var q=new URLSearchParams(location.search);
+if(q.get('a'))$('age').value=q.get('a');
+if(q.get('r'))$('rest').value=q.get('r');
+if(q.get('p'))$('pct').value=q.get('p');
+var sent=0;function ev(){if(!sent&&typeof gtag==='function'){gtag('event','shinpaku_calc');sent=1}}
+function num(i){var v=parseFloat($(i).value);return isFinite(v)?v:NaN}
+function maxHR(age){var f=$('fm').value;if(f==='b')return 207-0.7*age;if(f==='c')return num('mx');return 220-age}
+function calc(){
+ var age=num('age'),rest=num('rest'),pct=num('pct'),w=[];
+ var mx=maxHR(age);
+ if(!(age>0)||!(rest>0)||!(mx>0)){$('out').textContent='年齢・安静時心拍数を入れてください。';$('tb').innerHTML='';$('out2').textContent='';return}
+ if(rest>=mx){$('out').textContent='安静時心拍数が最大心拍数以上になっています。数字を確かめてください。';$('tb').innerHTML='';$('out2').textContent='';return}
+ if(rest<40||rest>100)w.push('安静時心拍数が40〜100拍の外です。測り直すか、気になる時は医師に相談してください。');
+ if(pct>80)w.push('80％をこえる強さは「きつい」運動です。持病のある方は避けてください。');
+ var t=Math.round((mx-rest)*pct/100+rest);
+ $('out').innerHTML='最大心拍数 <b>'+Math.round(mx)+'</b> 拍/分<br>運動強度 '+pct+'％ の目標心拍数 <b>'+t+'</b> 拍/分（15秒で約'+Math.round(t/4)+'拍）';
+ $('warn').textContent=w.join(' ');
+ var h='';for(var p=40;p<=80;p+=10){var v=Math.round((mx-rest)*p/100+rest);h+='<tr'+(p===Math.round(pct)?' class="on"':'')+'><td>'+p+'％'+(p<=60?'（中くらい）':'（きつめ）')+'</td><td>'+v+'</td><td>'+Math.round(v/4)+'</td></tr>'}
+ $('tb').innerHTML=h;
+ var hr=num('hr');
+ if(hr>0){var r=Math.round((hr-rest)/(mx-rest)*100);$('out2').innerHTML='運動強度 およそ <b>'+r+'</b> ％'+(r<0?'（安静時より低い数字です）':r>100?'（最大心拍数の目安をこえています）':'')}
+ ev();
+}
+['age','rest','pct','fm','mx','hr'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+calc();
+})();
+</script>
+</body>
+</html>
