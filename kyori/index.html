@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2地点の距離と方位の計算｜緯度経度から直線距離・方角（16方位）を計算</title>
+<meta name="description" content="2つの地点の緯度・経度を入れると、地球の丸みを考えた直線距離（km）と、出発点から見た方位角・16方位を計算。Googleマップの「35.68, 139.76」の形をそのまま貼れます。度分秒も可。主な都市の例つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kyori/">
+<meta property="og:title" content="2地点の距離と方位の計算（緯度経度）">
+<meta property="og:description" content="緯度経度から直線距離と方角を計算。Googleマップの座標をそのまま貼れます。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kyori/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"2地点の距離と方位の計算","url":"https://mirai-type-lab.github.io/kyori/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"この距離は道のりですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。地球の表面にそった2地点の最短の線（測地線）の長さです。道路や線路の道のりはこれより長くなります。"}},
+{"@type":"Question","name":"どうやって計算している？","acceptedAnswer":{"@type":"Answer","text":"地球を回転楕円体（GRS80、日本の測量の基準）とみなし、Vincenty の式で距離と方位角を求めています。比べのため、地球を半径6371kmの球とした式の値も出します。"}},
+{"@type":"Question","name":"Googleマップの座標はどう調べる？","acceptedAnswer":{"@type":"Answer","text":"地図の上の場所を長押し（パソコンは右クリック）すると「35.68123, 139.76712」の形の数字が出ます。それをそのまま貼ってください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0;width:100%}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px}
+.note{font-size:12px;color:#666;margin-top:8px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{border-bottom:1px solid #e3e7ef;padding:6px 6px;text-align:left;vertical-align:top}
+td.g{font-family:"Times New Roman","Noto Serif",serif;font-size:22px;white-space:nowrap}
+td.g button{font:inherit;background:#f3f6fb;border:1px solid #dde3ee;border-radius:6px;padding:0 8px;margin:0 2px 2px 0;cursor:pointer;min-width:38px}
+td.r b{font-size:14px}
+td.u{font-size:12px;color:#444}
+tr.hide{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;font-size:13px;padding:6px 14px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.qz{text-align:center}
+.qz .big{font-family:"Times New Roman","Noto Serif",serif;font-size:64px;line-height:1.2}
+.qz .ch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.qz .ch button{font-size:15px;padding:8px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;flex:1 1 120px}
+.qz .ch button.ok{background:#e6f4ea;border-color:#34a853}
+.qz .ch button.ng{background:#fdecea;border-color:#d93025}
+.qz .nx{margin-top:10px;font-size:14px;padding:6px 16px;border-radius:8px;border:0;background:#222;color:#fff;cursor:pointer}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.out{{font-size:15px;line-height:2}}.out span{{display:inline-block;background:#fff;border:1px solid #dde3ee;border-radius:6px;padding:0 8px;margin:0 4px 4px 0}}.btn{{font-size:14px;padding:6px 14px;border-radius:8px;border:0;background:#222;color:#fff;cursor:pointer;margin-top:8px}}textarea{{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;width:100%}}.row2{display:flex;gap:8px;flex-wrap:wrap}.row2 label{flex:1 1 260px;font-size:13px}.ex button{font-size:13px;padding:4px 10px;margin:4px 4px 0 0;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer}.big{font-size:24px;font-weight:700}.comp{display:block;margin:8px auto 0}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>2地点の距離と方位の計算</h1>
+<p class="sub">緯度・経度から、直線距離と方角を計算します。入力はこのページの中だけで扱い、送信しません</p>
+
+<div class="card">
+<div class="row2">
+<label>出発点（緯度, 経度）<input id="a" placeholder="例 35.681236, 139.767125" inputmode="text"></label>
+<label>到着点（緯度, 経度）<input id="b" placeholder="例 34.702485, 135.495951" inputmode="text"></label>
+</div>
+<div class="ex" style="margin-top:6px;font-size:12px">例：<button data-a="35.681236,139.767125" data-b="34.702485,135.495951">東京駅→大阪駅</button><button data-a="43.068661,141.350755" data-b="26.206064,127.646505">札幌駅→那覇空港付近</button><button data-a="35.549393,139.779839" data-b="51.470020,-0.454295">羽田空港→ロンドン・ヒースロー</button><button data-a="35.710063,139.810700" data-b="35.658581,139.745433">東京スカイツリー→東京タワー</button></div>
+<div class="res" id="out">ここに結果が出ます</div>
+<svg class="comp" id="comp" width="160" height="160" viewBox="-80 -80 160 160" aria-label="方位の図"></svg>
+<p class="note">書き方：「35.681236, 139.767125」（緯度, 経度の順）。南緯・西経はマイナス（例 -33.86, 151.21）か S・W をつけます。度分秒「35°40'52"N 139°46'2"E」も読めます。</p>
+</div>
+
+<h2>16方位と方位角</h2>
+<div class="card tw"><table><tbody id="tb"></tbody></table>
+<p class="note">方位角は真北を0°として時計回りに測った角度です。地図の北（真北）と方位磁石の北（磁北）は、日本ではおよそ7〜9°ずれています（磁北は西寄り）。</p></div>
+
+<h2>よくある質問</h2>
+<dl class="faq card">
+<dt>この距離は道のり？</dt><dd>いいえ。地球の表面にそった2地点を結ぶ最短の線（測地線）の長さです。道路・線路の道のりはふつうこれより長くなります。高さ（標高）の差も入れていません。</dd>
+<dt>どうやって計算している？</dt><dd>地球を回転楕円体 GRS80（日本の測量の基準）とみなし、Vincenty の式で距離と方位角を求めています。くらべのため、地球を半径6,371kmの球とした式（ハーバーサイン）の値も出します。遠い2点ほど差が大きくなります（最大で0.5％ほど）。</dd>
+<dt>「出発点から見た方位」と「到着点での向き」がちがうのはなぜ？</dt><dd>地球は丸いので、最短の線をまっすぐ進んでも、北からはかった向きは進むうちに変わります。遠い2点ほど差が大きくなります。</dd>
+<dt>Googleマップの座標はどう調べる？</dt><dd>地図の場所を長押し（パソコンは右クリック）すると「35.68123, 139.76712」のような数字が出ます。そのまま貼ってください。</dd>
+<dt>?で始まるURLで開ける？</dt><dd>?a=35.681236,139.767125&amp;b=34.702485,135.495951 のように開けます。</dd>
+</dl>
+<p class="note">計算の確かめ：GeographicLib の例（ニューヨークJFK空港 40.6N 73.8W → ロンドン・ヒースロー 51.6N 0.5W：5,551.76km・出発の方位51.20°・到着の向き107.82°）と一致することを確かめています。</p>
+
+<p class="links"><a href="https://mirai-type-lab.github.io/hinode/?utm_source=kyori&amp;utm_medium=site&amp;utm_campaign=hinode">日の出・日の入り</a><a href="https://mirai-type-lab.github.io/hayasa/?utm_source=kyori&amp;utm_medium=site&amp;utm_campaign=hayasa">速さ・時間・距離</a><a href="https://mirai-type-lab.github.io/shukushaku/?utm_source=kyori&amp;utm_medium=site&amp;utm_campaign=shukushaku">縮尺の計算</a><a href="https://mirai-type-lab.github.io/jisa/?utm_source=kyori&amp;utm_medium=site&amp;utm_campaign=jisa">時差計算</a><a href="https://mirai-type-lab.github.io/?utm_source=kyori&amp;utm_medium=site&amp;utm_campaign=top">ほかの計算・診断</a></p>
+</div>
+<div class="toast" id="toast"></div>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+<script>
+(function(){
+var D16=['北','北北東','北東','東北東','東','東南東','南東','南南東','南','南南西','南西','西南西','西','西北西','北西','北北西'];
+function dir(z){return D16[Math.round(((z%360)+360)%360/22.5)%16]}
+function z2(s){return s.replace(/[０-９．，－：]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[−ー―‐]/g,'-').replace(/、/g,',').replace(/[″”]/g,'"').replace(/[′’]/g,"'").replace(/度/g,'°').replace(/分/g,"'").replace(/秒/g,'"')}
+function one(t){t=t.trim();var neg=/^-/.test(t)||/[SWＳＷ南西]/i.test(t);var n=t.match(/\d+(?:\.\d+)?/g);if(!n)return NaN;var v=+n[0]+(n[1]?n[1]/60:0)+(n[2]?n[2]/3600:0);return neg?-v:v}
+function parse(s){s=z2(s||'').trim();if(!s)return null;var p;
+if(/[NSEWnsew北南東西]/.test(s)){p=s.match(/[^NSEWnsew北南東西]*[NSEWnsew北南東西]/g);if(!p||p.length<2)return null;
+var la=null,lo=null;p.forEach(function(x){var v=one(x.replace(/[NSEWnsew北南東西]/,function(c){return /[SWsw南西]/.test(c)?'S':''}));if(/[NSns北南]/.test(x))la=v;else lo=v});if(la===null||lo===null)return null;p=[la,lo]}
+else{p=s.split(/\s*,\s*|\s+/).filter(Boolean);if(p.length!==2)return null;p=[one(p[0]),one(p[1])]}
+if(!isFinite(p[0])||!isFinite(p[1])||Math.abs(p[0])>90||Math.abs(p[1])>180)return null;return p}
+var R=Math.PI/180;
+function vin(f1,l1,f2,l2){var a=6378137,f=1/298.257222101,b=a*(1-f);var L=(l2-l1)*R,U1=Math.atan((1-f)*Math.tan(f1*R)),U2=Math.atan((1-f)*Math.tan(f2*R));
+var sU1=Math.sin(U1),cU1=Math.cos(U1),sU2=Math.sin(U2),cU2=Math.cos(U2),lam=L,it=0,sl,cl,ss,cs,sig,sa,c2a,c2m,C,lp;
+do{sl=Math.sin(lam);cl=Math.cos(lam);ss=Math.sqrt(Math.pow(cU2*sl,2)+Math.pow(cU1*sU2-sU1*cU2*cl,2));if(ss===0)return{s:0,a1:0,a2:0};
+cs=sU1*sU2+cU1*cU2*cl;sig=Math.atan2(ss,cs);sa=cU1*cU2*sl/ss;c2a=1-sa*sa;c2m=c2a?cs-2*sU1*sU2/c2a:0;C=f/16*c2a*(4+f*(4-3*c2a));lp=lam;
+lam=L+(1-C)*f*sa*(sig+C*ss*(c2m+C*cs*(-1+2*c2m*c2m)))}while(Math.abs(lam-lp)>1e-12&&++it<200);
+if(it>=200)return null;
+var u2=c2a*(a*a-b*b)/(b*b),A=1+u2/16384*(4096+u2*(-768+u2*(320-175*u2))),B=u2/1024*(256+u2*(-128+u2*(74-47*u2)));
+var ds=B*ss*(c2m+B/4*(cs*(-1+2*c2m*c2m)-B/6*c2m*(-3+4*ss*ss)*(-3+4*c2m*c2m)));
+var s=b*A*(sig-ds),a1=Math.atan2(cU2*sl,cU1*sU2-sU1*cU2*cl)/R,a2=Math.atan2(cU1*sl,-sU1*cU2+cU1*sU2*cl)/R;
+return{s:s,a1:(a1+360)%360,a2:(a2+360)%360}}
+function hav(f1,l1,f2,l2){var d=Math.pow(Math.sin((f2-f1)*R/2),2)+Math.cos(f1*R)*Math.cos(f2*R)*Math.pow(Math.sin((l2-l1)*R/2),2);return 2*6371008.8*Math.asin(Math.min(1,Math.sqrt(d)))}
+function km(m){return m>=100000?(m/1000).toLocaleString('ja-JP',{maximumFractionDigits:1})+' km':m>=1000?(m/1000).toLocaleString('ja-JP',{maximumFractionDigits:3})+' km':Math.round(m).toLocaleString('ja-JP')+' m'}
+var $=function(i){return document.getElementById(i)};
+function comp(z){var s='<circle r="70" fill="#fff" stroke="#dde3ee"/>';['北','東','南','西'].forEach(function(t,i){var x=Math.sin(i*Math.PI/2)*58,y=-Math.cos(i*Math.PI/2)*58;s+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="13" fill="'+(i?'#666':'#d93025')+'">'+t+'</text>'});
+if(z!==null){var x=Math.sin(z*R)*44,y=-Math.cos(z*R)*44;s+='<line x1="0" y1="0" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5" fill="#222"/>'}
+s+='<circle r="3" fill="#222"/>';$('comp').innerHTML=s}
+function run(){var A=parse($('a').value),B=parse($('b').value),o=$('out');
+if(!$('a').value.trim()||!$('b').value.trim()){o.textContent='ここに結果が出ます';comp(null);return}
+if(!A||!B){o.textContent='緯度・経度を「35.68, 139.76」の形で入れてください（緯度は−90〜90、経度は−180〜180）';comp(null);return}
+var v=vin(A[0],A[1],B[0],B[1]),h=hav(A[0],A[1],B[0],B[1]);
+if(!v){o.innerHTML='ほぼ地球の反対側どうしのため、楕円体の式が収束しませんでした。球として計算した距離：<b>'+km(h)+'</b>';comp(null);return}
+if(v.s===0){o.textContent='同じ地点です（距離0）';comp(null);return}
+o.innerHTML='直線距離（測地線）<div class="big">'+km(v.s)+'</div>出発点から見た方角：<b>'+dir(v.a1)+'</b>（方位角 '+v.a1.toFixed(2)+'°）<br>到着点での進む向き：'+dir(v.a2)+'（'+v.a2.toFixed(2)+'°）<br><span style="font-size:13px;color:#555">球（半径6,371km）として計算すると '+km(h)+'（差 '+((h-v.s)/v.s*100).toFixed(2)+'％）</span>';
+comp(v.a1);if(window.gtag&&!run.s){run.s=1;gtag('event','kyori_calc')}}
+var tb='';D16.forEach(function(d,i){var c=i*22.5;tb+='<tr><td><b>'+d+'</b></td><td>'+c.toFixed(1)+'°</td><td>'+((c-11.25+360)%360).toFixed(2)+'°〜'+(c+11.25).toFixed(2)+'°</td></tr>'});$('tb').innerHTML='<tr><th>16方位</th><th>中心</th><th>この方位になる範囲</th></tr>'+tb;
+$('a').addEventListener('input',run);$('b').addEventListener('input',run);
+document.querySelectorAll('.ex button').forEach(function(b){b.addEventListener('click',function(){$('a').value=b.dataset.a.replace(',',', ');$('b').value=b.dataset.b.replace(',',', ');run()})});
+var q=new URLSearchParams(location.search);if(q.get('a'))$('a').value=q.get('a');if(q.get('b'))$('b').value=q.get('b');run();
+})();
+</script>
+</body>
+</html>
