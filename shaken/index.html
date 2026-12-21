@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>車検の期限と受けられる期間の計算｜満了日の2か月前から？あと何日？次の車検はいつ？</title>
+<meta name="description" content="車検証の有効期間満了日を入れると、早めに受けても満了日が変わらない期間（満了日の2か月前から・2025年4月から）、あと何日、受けた後の次の満了日がわかります。新車の登録日から車検の予定表（自家用乗用車は初回3年・以後2年など）も。無料・登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shaken/">
+<meta property="og:title" content="車検の期限と受けられる期間の計算｜2か月前から受けられる">
+<meta property="og:description" content="満了日から、車検を受けられる期間・あと何日・次の満了日がすぐわかります。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shaken/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"車検の期限と受けられる期間の計算","url":"https://mirai-type-lab.github.io/shaken/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"車検はいつから受けられる？","acceptedAnswer":{"@type":"Answer","text":"2025年（令和7年）4月1日から、有効期間満了日の2か月前から満了日までの間に受ければ、残りの有効期間が失われなくなりました（それまでは1か月前から）。この期間に受けると、次の満了日は今の満了日から数えて決まります。"}},{"@type":"Question","name":"車検の有効期間は何年？","acceptedAnswer":{"@type":"Answer","text":"国土交通省の資料では、自家用乗用車と二輪車は2年（初回3年）、車両総重量8t未満のトラックは1年（初回2年）、8t以上のトラックとバス・タクシーは1年、軽トラックは2年、レンタカー（乗用車）は1年（初回2年）です。"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"未来タイプ診断ラボ","item":"https://mirai-type-lab.github.io/"},{"@type":"ListItem","position":2,"name":"車検の期限と受けられる期間","item":"https://mirai-type-lab.github.io/shaken/"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f8fa;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e5ea;border-radius:12px;padding:14px}
+select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;min-width:0}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.big{text-align:center;font-size:15px}.big b{font-size:22px}
+table.m{width:100%;border-collapse:collapse;font-size:13px}.m td,.m th{border-bottom:1px solid #eee;padding:7px 4px;text-align:left;vertical-align:top}.m th{white-space:nowrap}
+.m tr.done td,.m tr.done th{color:#aaa}.m tr.next{background:#fff8e1}
+.m .rest{white-space:nowrap;text-align:right;font-weight:700}
+.m small{color:#777;display:block}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+select{max-width:100%}.f label{max-width:100%}.m td{word-break:break-all}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>車検の期限と受けられる期間</h1>
+<p class="sub">満了日から「いつから受けられるか」「あと何日か」「次の満了日」がわかります</p>
+<div class="card">
+<div class="f"><label>車の種類 <select id="k">
+<option value="3-2">自家用乗用車（2年・初回3年）</option>
+<option value="3-2b">二輪車（2年・初回3年）</option>
+<option value="2-2">軽トラック（2年）</option>
+<option value="2-1">トラック 車両総重量8t未満（1年・初回2年）</option>
+<option value="1-1">トラック 8t以上（1年）</option>
+<option value="1-1b">バス・タクシー（1年）</option>
+<option value="2-1b">レンタカー 乗用車（1年・初回2年）</option>
+</select></label></div>
+<div class="f" style="margin-top:8px"><label>車検証の有効期間満了日 <input type="date" id="e"></label></div>
+<p class="note">車検証（電子車検証は「自動車検査証記録事項」や車検証閲覧アプリ、フロントガラスの検査標章）に書いてある満了日を入れます。</p>
+</div>
+<div class="card" style="margin-top:10px" id="res" hidden><div id="out"></div></div>
+<h2>新車の登録日から車検の予定表（目安）</h2>
+<div class="card">
+<div class="f"><label>初めて登録した日（新車の登録日） <input type="date" id="r"></label></div>
+<p class="note">上で選んだ車の種類の年数で、登録日から初回、そのあと毎回の満了日の目安を出します（満了日は登録日の○年後の前日として計算）。中古で買った車などは、上の欄に車検証の満了日を入れてください。</p>
+<table class="m" style="margin-top:8px"><tbody id="sch"><tr><td>登録日を入れてください。</td></tr></tbody></table>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>車検はいつから受けられる？</dt><dd>2025年（令和7年）4月1日から、<b>有効期間満了日の2か月前から満了日まで</b>に受ければ、残りの有効期間が失われなくなりました（それまでは1か月前から）。この期間に受けると、次の満了日は今の満了日に有効期間（自家用乗用車なら2年）を足した日になります。</dd>
+<dt>2か月前より早く受けると？</dt><dd>受けることはできますが、残りの有効期間がなくなり、次の満了日は車検を受けた日から数えることになります。そのぶん損になるので、ふつうは2か月前からの期間に受けます。</dd>
+<dt>「2か月前」は何日から？</dt><dd>このページでは満了日の2か月前の同じ日（その日がない月は月末）から表示しています。1日ちがいの扱いが気になるときは、翌日以降に受けるか、整備工場・運輸支局（軽自動車は軽自動車検査協会）に確かめてください。</dd>
+<dt>満了日を過ぎたら？</dt><dd>車検が切れた車は公道を走れません（自賠責保険も切れていることが多い）。仮ナンバー（臨時運行許可）をとるか、積載車で運ぶ必要があります。</dd>
+<dt>満了日が土日・祝日のときは？</dt><dd>運輸支局は土日祝が休みです。満了日が休みの日なら、その前の平日までに受けるつもりで予約しましょう（民間の指定工場は土日も受けられる所があります）。</dd>
+</dl>
+<p class="note">出どころ：国土交通省「車検の受検可能期間を拡大します」（令和6年6月25日・令和7年4月1日施行）、国土交通省 九州運輸局の資料「自動車検査証の有効期間」（令和7年4月1日現在）の表の年数に合わせています。特殊な車（大型特殊・キャンピング車など）や、ほかの決まりがある車は車検証と運輸支局で確かめてください。</p>
+<p class="links"><a href="https://mirai-type-lab.github.io/juryozei/?utm_source=shaken&amp;utm_medium=site&amp;utm_campaign=juryozei">自動車重量税</a><a href="https://mirai-type-lab.github.io/jibaiseki/?utm_source=shaken&amp;utm_medium=site&amp;utm_campaign=jibaiseki">自賠責保険料</a><a href="https://mirai-type-lab.github.io/jidoushazei/?utm_source=shaken&amp;utm_medium=site&amp;utm_campaign=jidoushazei">自動車税</a><a href="https://mirai-type-lab.github.io/ijihi/?utm_source=shaken&amp;utm_medium=site&amp;utm_campaign=ijihi">車の維持費</a><a href="https://mirai-type-lab.github.io/koushin/?utm_source=shaken&amp;utm_medium=site&amp;utm_campaign=koushin">免許証の更新時期</a></p>
+<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+var DAY=864e5,WK="日月火水木金土";
+function $(i){return document.getElementById(i)}
+function D(y,m,d){return new Date(Date.UTC(y,m-1,d))}
+function key(t){return t.toISOString().slice(0,10)}
+function nthMon(y,m,n){var f=D(y,m,1).getUTCDay();return 1+((8-f)%7)+(n-1)*7}
+function eq(y,b){return Math.floor(b+0.242194*(y-1980)-Math.floor((y-1980)/4))}
+var HC={};
+function hols(y){
+ if(HC[y])return HC[y];var h={};function a(m,d,n){h[key(D(y,m,d))]=n}
+ if(y<1949)return HC[y]=h;
+ a(1,1,"元日");if(y>=2000)a(1,nthMon(y,1,2),"成人の日");else a(1,15,"成人の日");if(y>=1967)a(2,11,"建国記念の日");
+ if(y>=2020)a(2,23,"天皇誕生日");else if(y>=1989&&y<=2018)a(12,23,"天皇誕生日");else if(y<1989)a(4,29,"天皇誕生日");
+ a(3,eq(y,20.8431),"春分の日");if(y>=2007)a(4,29,"昭和の日");else if(y>=1989)a(4,29,"みどりの日");a(5,3,"憲法記念日");if(y>=2007)a(5,4,"みどりの日");a(5,5,"こどもの日");
+ if(y==2020){a(7,23,"海の日");a(7,24,"スポーツの日");a(8,10,"山の日")}
+ else if(y==2021){a(7,22,"海の日");a(7,23,"スポーツの日");a(8,8,"山の日")}
+ else{if(y>=2003)a(7,nthMon(y,7,3),"海の日");else if(y>=1996)a(7,20,"海の日");if(y>=2016)a(8,11,"山の日");if(y>=2000)a(10,nthMon(y,10,2),y>=2020?"スポーツの日":"体育の日");else if(y>=1966)a(10,10,"体育の日")}
+ if(y>=2003)a(9,nthMon(y,9,3),"敬老の日");else if(y>=1966)a(9,15,"敬老の日");a(9,eq(y,23.2488),"秋分の日");a(11,3,"文化の日");a(11,23,"勤労感謝の日");
+ if(y==2019){a(4,30,"国民の休日");a(5,1,"天皇の即位の日");a(5,2,"国民の休日");a(10,22,"即位礼正殿の儀の行われる日")}
+ for(var t=D(y,1,2).getTime();t<D(y,12,31).getTime();t+=DAY){var k=key(new Date(t));if(!h[k]&&new Date(t).getUTCDay()!=0&&h[key(new Date(t-DAY))]&&h[key(new Date(t+DAY))]&&h[key(new Date(t-DAY))]!="振替休日")h[k]="国民の休日"}
+ Object.keys(h).sort().forEach(function(k){var t=new Date(k+"T00:00:00Z");if(t.getUTCDay()==0){var n=t.getTime()+DAY;while(h[key(new Date(n))])n+=DAY;h[key(new Date(n))]="振替休日"}});
+ return HC[y]=h}
+function hol(t){return hols(t.getUTCFullYear())[key(t)]}
+function off(t){var w=t.getUTCDay();return w==0||w==6||!!hol(t)}
+function fd(t){var h=hol(t);return t.getUTCFullYear()+'年'+(t.getUTCMonth()+1)+'月'+t.getUTCDate()+'日（'+WK[t.getUTCDay()]+(h?'・'+h:'')+'）'}
+var now=new Date(Date.now()+9*3600e3),TD=D(now.getUTCFullYear(),now.getUTCMonth()+1,now.getUTCDate());
+function plus(t,n){return new Date(t.getTime()+n*DAY)}
+function addM(t,n){var y=t.getUTCFullYear(),m=t.getUTCMonth()+n,d=t.getUTCDate(),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(d,last)))}
+function P(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?D(+m[1],+m[2],+m[3]):null}
+function per(){var v=$('k').value;return {f:+v[0],n:+v[2]}}
+function lastWork(t){while(off(t))t=plus(t,-1);return t}
+function run(){var e=P($('e').value),r=$('r').value;
+ try{var q=new URLSearchParams();q.set('k',$('k').value);if($('e').value)q.set('e',$('e').value);if(r)q.set('r',r);history.replaceState(null,'',location.pathname+'?'+q)}catch(x){}
+ var p=per();
+ if(e){var s=addM(e,-2),n=Math.round((e-TD)/DAY),ns=Math.round((s-TD)/DAY),nx=addM(e,12*p.n),o='';
+  if(n<0)o='<p class="big">満了日を <b>'+(-n)+'日</b> 過ぎています</p><p class="note">車検が切れた車は公道を走れません。仮ナンバー（臨時運行許可）か積載車で運んで受けてください。</p>';
+  else{o='<p class="big">満了日 '+fd(e)+' まで<br><b>あと'+n+'日</b></p>';
+   o+='<table class="m" style="margin-top:8px"><tr><th>受けられる期間</th><td>'+fd(s)+' 〜 '+fd(e)+'<small>この間に受ければ満了日が変わりません（2025年4月から2か月前に）</small></td><td class="rest">'+(ns>0?'あと'+ns+'日で開始':'受けられます')+'</td></tr>';
+   if(off(e))o+='<tr><th>満了日は休み</th><td>運輸支局で受けるなら直前の平日 '+fd(lastWork(e))+' まで<small>民間の指定工場は土日も受けられる所があります</small></td><td></td></tr>';
+   o+='<tr><th>受けた後の次の満了日</th><td>'+fd(nx)+'<small>この期間に受けた場合（有効期間'+p.n+'年）</small></td><td></td></tr></table>';}
+  $('out').innerHTML=o;$('res').hidden=false;if(typeof gtag==='function')gtag('event','shaken_calc')}else $('res').hidden=true;
+ var R=P(r);if(R){var out='',x=plus(addM(R,12*p.f),-1),i=1,nxt=false;while(i<=8&&x.getUTCFullYear()<=R.getUTCFullYear()+25){var past=x<TD,cls=past?'done':(!nxt?(nxt=true,'next'):'');out+='<tr class="'+cls+'"><th>'+(i==1?'初回':i+'回目')+'</th><td>満了日 '+fd(x)+'<small>受けられる期間 '+fd(addM(x,-2))+'〜</small></td><td class="rest">'+(past?'済':'あと'+Math.round((x-TD)/DAY)+'日')+'</td></tr>';x=addM(x,12*p.n);i++}$('sch').innerHTML=out}
+}
+(function(){var q=new URLSearchParams(location.search);if(q.get('k')&&$('k').querySelector('option[value="'+q.get('k')+'"]'))$('k').value=q.get('k');if(q.get('e'))$('e').value=q.get('e');if(q.get('r'))$('r').value=q.get('r');['k','e','r'].forEach(function(i){$(i).oninput=run;$(i).onchange=run});run()})();
+</script>
+</body>
+</html>

@@ -495,3 +495,4 @@ https://mirai-type-lab.github.io/rokuyo/
 https://mirai-type-lab.github.io/seigo/
 https://mirai-type-lab.github.io/shubango/
 https://mirai-type-lab.github.io/houyou/
+https://mirai-type-lab.github.io/shaken/
