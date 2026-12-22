@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ペグソリティア 無料｜ヒントつき・イギリス盤／フランス盤／三角盤</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のペグソリティア（ひとり遊びのジャンプゲーム）。イギリス盤33穴・フランス盤37穴・三角盤15穴。タップで飛びこえ、1手もどす、1本にできる次の一手を計算するヒント。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/peg/">
+<meta property="og:title" content="ペグソリティア（ヒントつき）">
+<meta property="og:description" content="登録なし。タップで飛びこえて、最後の1本を目指すひとり遊び。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/peg/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ペグソリティア","url":"https://mirai-type-lab.github.io/peg/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"必ず1本にできますか？","acceptedAnswer":{"@type":"Answer","text":"このページの3つの盤は、最初の空き穴の位置から1本にできることを確かめてあります。途中で手を誤ると1本にできなくなることがあり、ヒントでその時点から1本にできるか調べられます。"}},{"@type":"Question","name":"ヒントはどう決めていますか？","acceptedAnswer":{"@type":"Answer","text":"その盤面から最後の1本まで行ける手順をブラウザの中で計算し、その最初の一手を見せます。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。盤ごとの最少残り本数はこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+#bd{position:relative;width:100%;max-width:440px;margin:8px auto 0;aspect-ratio:1/1;background:#7a4b26;background:radial-gradient(circle at 40% 35%,#a8703f,#6e4220);border-radius:50%;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#bd.tri{border-radius:14px;aspect-ratio:1/0.9}
+.h{position:absolute;width:11%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:#4a2a12;box-shadow:inset 0 2px 4px rgba(0,0,0,.6);cursor:pointer;border:0;padding:0}
+#bd.tri .h{width:15%}
+.h.p::after{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9cc3ff 30%,#2a5bd7 75%);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.h.sel::after{background:radial-gradient(circle at 35% 30%,#fff,#ffe08a 30%,#e0a000 75%)}
+.h.tg{box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 0 0 3px #ffd54f}
+.h.hf::after{animation:hb .5s 3}.h.ht{box-shadow:0 0 0 3px #7CFC00}
+@keyframes hb{50%{transform:scale(1.25)}}
+.stat{display:flex;justify-content:center;gap:14px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ペグソリティア</h1>
+<p class="sub">登録なし・ペグをタップして、となりのペグを飛びこえて取る。最後の1本を目指すひとり遊び</p>
+<div class="card">
+<div class="tabs" style="grid-template-columns:repeat(3,1fr)"><button data-b="en" class="on">イギリス盤（33穴）</button><button data-b="fr">フランス盤（37穴）</button><button data-b="tri">三角盤（15穴）</button></div>
+<div class="stat"><span>残り <b id="lf">0</b> 本</span><span>手数 <b id="mv">0</b></span><span>この盤の最少 <b id="bs">-</b></span><span>1本達成 <b id="wn">0</b> 回</span></div>
+<div id="bd"></div>
+<p id="msg">青いペグをタップ→光った穴をタップで飛びこえます</p>
+<div class="btns" style="justify-content:center"><button id="hn">ヒント</button><button id="ud" class="s">1手もどす</button><button id="rs" class="s">最初から</button></div>
+<p class="note">飛びこえ先が1か所だけなら、タップだけで動きます。最少残り本数と1本達成の回数は、このブラウザの中にだけ保存します。キー：Z＝1手もどす、H＝ヒント、R＝最初から。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① はじめは1か所だけ穴が空いていて、ほかの穴には全部ペグが立っています。</p>
+<p>② ペグは、となりのペグを1本飛びこえて、そのすぐ先の空き穴へ移れます。飛びこえられたペグは取りのぞきます。イギリス盤・フランス盤はたて・よこ、三角盤はたて・よこ・ななめの6方向に飛べます。</p>
+<p>③ 飛べる手がなくなったら終わり。残りが1本ならクリア、イギリス盤で最後の1本が真ん中に残れば「パーフェクト」です。</p>
+<p>④ 最初の空き穴は、イギリス盤は真ん中、フランス盤は左のはしの真ん中、三角盤はてっぺんです（どれも1本にできる位置）。</p>
+</div>
+<h2>うまくなるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>はしに1本だけ取り残さない</b>：角や出っぱりのペグは、あとから飛ばすのがむずかしくなります。出っぱり（腕）の部分を先にまとめて片づけましょう。</p>
+<p>・<b>3本1組で消す</b>：となり合う3本と空き穴の形を作ると、2手で2本を消して元の形にもどせます（「パッケージ」とよばれる考え方）。</p>
+<p>・<b>まよったらヒント</b>：ヒントは、今の盤面から1本まで行けるかを計算して、行けるなら次の一手を光らせます。もう行けない時は、そう表示するので1手もどして考え直せます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>必ず1本にできますか？</dt><dd>このページの3つの盤は、最初の空き穴の位置から1本にできることを確かめてあります。途中で手を誤ると1本にできなくなることがあり、ヒントでその時点から1本にできるか調べられます。</dd>
+<dt>ヒントが「計算しきれませんでした」と出るのは？</dt><dd>盤面によっては計算に時間がかかるため、3秒で打ち切っています。その時は、ペグが孤立しにくい手を「目安」として光らせます（1本まで行けるとは限りません）。「もう1本にはできません」と出た時は、その盤面からはどう動かしても2本以上残ります。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。盤ごとの最少残り本数と1本達成の回数は、このブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/lightsout/?utm_source=peg&amp;utm_medium=site&amp;utm_campaign=lightsout">ライツアウト</a><a href="https://mirai-type-lab.github.io/hanoi/?utm_source=peg&amp;utm_medium=site&amp;utm_campaign=hanoi">ハノイの塔</a><a href="https://mirai-type-lab.github.io/oekaki/?utm_source=peg&amp;utm_medium=site&amp;utm_campaign=oekaki">お絵かきロジック</a><a href="https://mirai-type-lab.github.io/freecell/?utm_source=peg&amp;utm_medium=site&amp;utm_campaign=freecell">フリーセル</a><a href="https://mirai-type-lab.github.io/solitaire/?utm_source=peg&amp;utm_medium=site&amp;utm_campaign=solitaire">ソリティア</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=peg&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/?utm_source=peg&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var P=[];for(var i=0;i<40;i++)P.push(Math.pow(2,i));
+var START={en:[3,3],fr:[2,0],tri:[0,0]};
+function mk(type){var cells=[];
+ if(type=='tri'){for(var r=0;r<5;r++)for(var c=0;c<=r;c++)cells.push([r,c]);}
+ else{for(var r=0;r<7;r++)for(var c=0;c<7;c++){var a=(r>=2&&r<=4)||(c>=2&&c<=4);var f=type=='fr'&&r>=1&&r<=5&&c>=1&&c<=5;if(a||f)cells.push([r,c]);}}
+ var idx={};cells.forEach(function(p,i){idx[p[0]+','+p[1]]=i});
+ var dirs=type=='tri'?[[0,1],[0,-1],[1,0],[-1,0],[1,1],[-1,-1]]:[[0,1],[0,-1],[1,0],[-1,0]];
+ var moves=[];cells.forEach(function(p,i){dirs.forEach(function(d){var m=idx[(p[0]+d[0])+','+(p[1]+d[1])],t=idx[(p[0]+2*d[0])+','+(p[1]+2*d[1])];if(m!=null&&t!=null)moves.push([i,m,t])})});
+ var cls=cells.map(function(p){return type=='tri'?[(p[0]+p[1])%3]:[(p[0]+p[1])%3,(p[0]-p[1]+30)%3]});
+ return {type:type,cells:cells,idx:idx,moves:moves,cls:cls,dead:new Set()};}
+var BS={en:mk('en'),fr:mk('fr'),tri:mk('tri')};
+function has(s,i){return Math.floor(s/P[i])%2==1}
+function feasible(B,s){for(var d=0;d<B.cls[0].length;d++){var c=[0,0,0];for(var i=0;i<B.cells.length;i++)if(has(s,i))c[B.cls[i][d]]++;if(c[0]%2==c[1]%2&&c[1]%2==c[2]%2)return false}return true}
+function count(B,s){var n=0;for(var i=0;i<B.cells.length;i++)if(has(s,i))n++;return n}
+function legal(B,s){return B.moves.filter(function(m){return has(s,m[0])&&has(s,m[1])&&!has(s,m[2])})}
+function solve(B,s,ms){var dl=Date.now()+ms,dead=B.dead;
+ function rec(s,left){if(left==1)return [];if(dead.has(s))return null;if(!feasible(B,s)){dead.add(s);return null}if(Date.now()>dl)throw 'to';
+  for(var k=0;k<B.moves.length;k++){var m=B.moves[k];if(has(s,m[0])&&has(s,m[1])&&!has(s,m[2])){var r=rec(s-P[m[0]]-P[m[1]]+P[m[2]],left-1);if(r){r.unshift(m);return r}}}
+  dead.add(s);return null}
+ return rec(s,count(B,s))}
+var B,S,hist,sel=-1,mv=0,over=false,rec0=load();
+function load(){try{return JSON.parse(localStorage.getItem('peg_rec')||'{}')||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem('peg_rec',JSON.stringify(rec0))}catch(e){}}
+function msg(t){$('msg').textContent=t}
+function start(type){B=BS[type];var full=0;B.cells.forEach(function(_,i){full+=P[i]});S=full-P[B.idx[START[type].join(',')]];hist=[];sel=-1;mv=0;over=false;
+ document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.b==type)});
+ $('bd').className=type=='tri'?'tri':'';msg('青いペグをタップ→光った穴をタップで飛びこえます');draw();
+ try{gtag('event','peg_start',{board:type})}catch(e){}}
+function pos(p){if(B.type=='tri')return [(p[1]-p[0]/2+2+0.5)/5*100,(p[0]+0.5)/5*100];return [(p[1]+0.5)/7*100,(p[0]+0.5)/7*100]}
+function draw(hl){var bd=$('bd');bd.innerHTML='';var tg=sel>=0?legal(B,S).filter(function(m){return m[0]==sel}).map(function(m){return m[2]}):[];
+ B.cells.forEach(function(p,i){var e=document.createElement('button');e.className='h'+(has(S,i)?' p':'')+(i==sel?' sel':'')+(tg.indexOf(i)>=0?' tg':'')+(hl&&hl[0]==i?' hf':'')+(hl&&hl[2]==i?' ht':'');var q=pos(p);e.style.left=q[0]+'%';e.style.top=q[1]+'%';e.setAttribute('aria-label',(p[0]+1)+'行'+(p[1]+1)+'列'+(has(S,i)?' ペグ':' 空き'));e.onclick=function(){tap(i)};bd.appendChild(e)});
+ $('lf').textContent=count(B,S);$('mv').textContent=mv;var r=rec0[B.type]||{};$('bs').textContent=r.best||'-';$('wn').textContent=r.win||0}
+function tap(i){if(over&&!legal(B,S).length)return;
+ if(has(S,i)){var ms=legal(B,S).filter(function(m){return m[0]==i});if(!ms.length){sel=-1;draw();msg('このペグは今は飛べません');return}
+  if(ms.length==1&&sel!=i){doMove(ms[0]);return}sel=i;draw();msg('光った穴をタップ（飛べる先が'+ms.length+'か所）');return}
+ if(sel>=0){var m=legal(B,S).filter(function(m){return m[0]==sel&&m[2]==i})[0];if(m){doMove(m);return}}
+ var to=legal(B,S).filter(function(m){return m[2]==i});if(to.length==1){doMove(to[0]);return}
+ sel=-1;draw();msg(to.length>1?'この穴へは'+to.length+'本が飛べます。先に動かすペグをタップ':'飛びこえるペグをタップしてください')}
+function doMove(m){hist.push(S);S=S-P[m[0]]-P[m[1]]+P[m[2]];mv++;sel=-1;draw();check()}
+function check(){var n=count(B,S);if(legal(B,S).length){msg('');return}over=true;var r=rec0[B.type]||{};if(!r.best||n<r.best)r.best=n;if(n==1)r.win=(r.win||0)+1;rec0[B.type]=r;save();draw();
+ if(n==1){var c=B.cells[[].concat(B.cells.map(function(_,i){return i})).filter(function(i){return has(S,i)})[0]];var perfect=B.type=='en'&&c[0]==3&&c[1]==3;msg(perfect?'パーフェクト！最後の1本が真ん中に残りました（'+mv+'手）':'クリア！残り1本（'+mv+'手）');try{gtag('event','peg_clear',{board:B.type,perfect:perfect?1:0})}catch(e){}}
+ else msg('飛べる手がなくなりました。残り'+n+'本（1手もどす・最初からでもう一度）')}
+function lonely(s){var n=0;for(var i=0;i<B.cells.length;i++){if(!has(s,i))continue;var ok=false;for(var k=0;k<B.moves.length;k++){var m=B.moves[k];if((m[0]==i||m[2]==i)&&has(s,m[1])){ok=true;break}}if(!ok)n++}return n}
+function guess(){var best=null,bv=-1e9;legal(B,S).forEach(function(m){var ns=S-P[m[0]]-P[m[1]]+P[m[2]];var v=-10*lonely(ns)+legal(B,ns).length+(feasible(B,ns)?0:-100);if(v>bv){bv=v;best=m}});return best}
+function undo(){if(!hist.length)return;S=hist.pop();mv--;sel=-1;over=false;draw();msg('1手もどしました')}
+function hint(){if(!legal(B,S).length){msg('もう飛べる手がありません');return}if(count(B,S)==1)return;
+ if(!feasible(B,S)){msg('この盤面からは、もう1本にはできません（1手もどしてみましょう）');return}
+ msg('計算中…');setTimeout(function(){var r;try{r=solve(B,S,3000)}catch(e){var g=guess();sel=-1;draw(g);msg('1本まで行けるかは3秒で計算しきれませんでした。まとまりを保てる手を光らせています（目安）');return}
+  if(!r){msg('この盤面からは、もう1本にはできません（1手もどしてみましょう）');return}
+  sel=-1;draw(r[0]);msg('光ったペグを、緑の穴へ飛ばすと1本まで行けます（あと'+r.length+'手）')},30)}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){start(b.dataset.b)}});
+$('ud').onclick=undo;$('hn').onclick=hint;$('rs').onclick=function(){start(B.type)};
+document.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(k=='z')undo();else if(k=='h')hint();else if(k=='r')start(B.type)});
+window.__peg={st:function(){return {B:B,S:S}},legal:legal,doMove:doMove,solve:solve,count:count,start:start,feasible:feasible};
+var q=(location.search.match(/[?&]b=(en|fr|tri)/)||[])[1];start(q||'en');
+})();
+</script>
+</body>
+</html>
