@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ライツアウト 無料｜ブラウザで遊べるパズル・3×3〜7×7・解き方も計算</title>
+<meta name="description" content="ブラウザですぐ遊べるライツアウト。押したマスと上下左右の明かりが反転し、全部消したらクリア。3×3〜7×7、必ず解ける問題・最少手数の表示・ヒント・1手もどす。盤面を入れると最少の押し方を計算します。自己ベストはブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/lightsout/">
+<meta property="og:title" content="ライツアウト（明かりを全部消すパズル）">
+<meta property="og:description" content="登録なし。押すと上下左右も反転。全部消せたらクリア。盤面を入れると解き方も計算。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/lightsout/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ライツアウト", "url": "https://mirai-type-lab.github.io/lightsout/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ライツアウトのルールは？", "acceptedAnswer": {"@type": "Answer", "text": "マスを押すと、そのマスと上下左右のマスの明かりが反転します。全部の明かりを消したらクリアです。"}}, {"@type": "Question", "name": "押す順番は関係ありますか？", "acceptedAnswer": {"@type": "Answer", "text": "関係ありません。同じマスを2回押すと元にもどるので、どのマスを押すか（1回か0回か）だけで結果が決まります。"}}, {"@type": "Question", "name": "必ず解けますか？", "acceptedAnswer": {"@type": "Answer", "text": "このページの問題は、全部消えた状態から押して作っているので必ず解けます。ただし4×4や5×5では、自分で並べると消せない並びもあります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.bd{display:grid;gap:6px;max-width:420px;margin:10px auto;touch-action:manipulation}
+.bd .c{aspect-ratio:1;border:2px solid #cdd5e3;border-radius:8px;background:#2b2f3a;cursor:pointer;padding:0;transition:background .12s}
+.bd .c.on{background:#ffd54a;border-color:#e0a800;box-shadow:0 0 10px rgba(255,200,0,.6)}
+.bd .c.hint{outline:4px solid #2a5bd7;outline-offset:1px}
+.bd .c.sol{background-image:radial-gradient(circle,#d1281d 0 22%,transparent 24%)}
+.stat{display:flex;justify-content:center;gap:16px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+#sz{grid-template-columns:repeat(5,1fr)}
+.btns button:disabled{opacity:.4;cursor:default}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ライツアウト</h1>
+<p class="sub">登録なし・スマホでタップ。押したマスと上下左右の明かりが入れかわる。全部消したらクリア</p>
+<div class="tabs" id="md"><button data-m="1" class="on">あそぶ</button><button data-m="2">盤面を入れて解き方を見る</button></div>
+<div class="tabs" id="sz"><button data-n="3">3×3</button><button data-n="4">4×4</button><button data-n="5" class="on">5×5</button><button data-n="6">6×6</button><button data-n="7">7×7</button></div>
+<div class="card" id="m1">
+<div class="stat"><span>手数 <b id="mv">0</b></span><span>のこりの明かり <b id="lt">0</b></span><span>あと最少 <b id="mn">—</b>手</span></div>
+<div class="bd" id="bd"></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="ud" class="s">1手もどす</button><button id="hn" class="s">ヒント</button><button id="rs" class="s">最初からやり直す</button><button id="nw">新しい問題</button></div>
+<p class="note">問題は全部消えた状態から押して作っているので、必ず解けます。「あと最少」は今の盤面から全部消すのに要る最少の手数です。自己ベスト（大きさごと、最少手数との差が小さい記録）：<b id="best">—</b>。記録はこのブラウザの中にだけ保存します。</p>
+</div>
+<div class="card hide" id="m2">
+<p class="note" style="margin:0 0 4px">手もとのゲームやアプリの盤面と同じように、光っているマスをタップして入れてください。「解き方を計算」で、押す場所に赤い印が付きます。</p>
+<div class="bd" id="eb"></div>
+<div class="btns" style="justify-content:center"><button id="sv">解き方を計算</button><button id="ei" class="s">全部反転</button><button id="ec" class="s">全部消す</button></div>
+<div class="res" id="er" style="font-size:14px"></div>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① マスを押すと、<b>そのマスと上下左右のマス</b>の明かりが入れかわります（ついていれば消え、消えていればつく）。</p>
+<p>② 全部の明かりを消したらクリア。少ない手数で消すほど上手です。</p>
+</div>
+<h2>解くコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>押す順番は関係ない</b>：同じマスを2回押すと元にもどるので、「どのマスを押すか」だけで結果が決まります。</p>
+<p>・<b>上から追いかける</b>：1段目で光っているマスの<b>すぐ下</b>を押すと、1段目が消えます。これを2段目、3段目…と最後の段までくり返すと、明かりは一番下の段だけに集まります。</p>
+<p>・<b>最後の段が残ったら</b>：残った形に合わせて1段目の押す場所を決め、もう一度上から追いかけます。わからない時は「ヒント」か「解き方を見る」を使ってください。</p>
+</div>
+<h2>解けない並びがあるの？</h2>
+<div class="card" style="font-size:14px">
+<p>3×3・6×6・7×7は、どんな並びでも必ず消せます。4×4と5×5には、どう押しても全部は消せない並びがあります（たとえば5×5で角の1マスだけ光っている形）。このページの「あそぶ」の問題は必ず解けるように作っています。「解き方を見る」では、消せない並びのときはそう表示します。</p>
+<p>計算は、各マスを「押す・押さない」の0と1で表し、明かりが全部消える組み合わせを連立方程式（2で割ったあまりの計算）で求め、その中で押す数が一番少ないものを選んでいます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>押す順番は関係ありますか？</dt><dd>関係ありません。押すマスの組み合わせだけで結果が決まります。</dd>
+<dt>必ず解けますか？</dt><dd>「あそぶ」の問題は必ず解けます。自分で並べた盤面は、4×4・5×5だと消せないこともあります。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。自己ベストはこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hitblow/?utm_source=lightsout&amp;utm_medium=site&amp;utm_campaign=hitblow">ヒットアンドブロー</a><a href="https://mirai-type-lab.github.io/slide/?utm_source=lightsout&amp;utm_medium=site&amp;utm_campaign=slide">15パズル</a><a href="https://mirai-type-lab.github.io/hanoi/?utm_source=lightsout&amp;utm_medium=site&amp;utm_campaign=hanoi">ハノイの塔</a><a href="https://mirai-type-lab.github.io/2048/?utm_source=lightsout&amp;utm_medium=site&amp;utm_campaign=2048">2048</a><a href="https://mirai-type-lab.github.io/mine/?utm_source=lightsout&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=lightsout&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/reversi/?utm_source=lightsout&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/?utm_source=lightsout&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
