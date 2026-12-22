@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2048｜無料・登録なし・スマホでスワイプ（1手もどす・自己ベスト・4×4/5×5/6×6）</title>
+<meta name="description" content="ブラウザですぐ遊べる2048パズル。スマホはスワイプ、パソコンは矢印キー・WASD。同じ数字をまとめて2048を目指す。1手もどす、途中から再開、4×4・5×5・6×6、自己ベストはブラウザ内だけ。送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/2048/">
+<meta property="og:title" content="2048（スワイプで遊べる数字パズル）">
+<meta property="og:description" content="登録なし・スマホでスワイプ。1手もどす・途中から再開・自己ベスト。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/2048/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "2048", "url": "https://mirai-type-lab.github.io/2048/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "遊び方は？", "acceptedAnswer": {"@type": "Answer", "text": "上下左右にスワイプ（パソコンは矢印キー）すると、全部のタイルがその向きに動きます。同じ数字のタイルがぶつかると1枚にまとまり、数字が2倍になります。2048のタイルを作れば達成です。"}}, {"@type": "Question", "name": "一手もどせますか？", "acceptedAnswer": {"@type": "Answer", "text": "「1手もどす」ボタンで直前の1手だけもどせます。続けて2回はもどせません。"}}, {"@type": "Question", "name": "スコアの計算は？", "acceptedAnswer": {"@type": "Answer", "text": "タイルがまとまるたびに、できたタイルの数字が足されます。2と2で4ができれば4点です。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。自己ベストと途中のゲームはお使いのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs{grid-template-columns:repeat(3,1fr)}
+.sc{display:flex;gap:6px;margin-bottom:10px}.sc div{flex:1;background:#1f2a44;color:#fff;border-radius:8px;text-align:center;padding:4px;font-size:11px}.sc b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+#b{position:relative;margin:0 auto;background:#bbada0;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none;width:100%;max-width:440px;aspect-ratio:1}
+#b .c,#b .t{position:absolute;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-variant-numeric:tabular-nums}
+#b .c{background:rgba(238,228,218,.35)}
+#b .t{transition:left .1s,top .1s;color:#776e65}
+#b .t.nw{animation:ap .15s}#b .t.mg{animation:pp .15s}
+@keyframes ap{from{transform:scale(0)}to{transform:scale(1)}}@keyframes pp{50%{transform:scale(1.15)}}
+#ov{position:absolute;inset:0;background:rgba(247,249,253,.8);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700;text-align:center}
+#ov button{font-size:15px;padding:8px 14px;border-radius:8px;border:none;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>2048</h1>
+<p class="sub">登録なし・スマホはスワイプ、パソコンは矢印キー。同じ数字をまとめて2048へ</p>
+<div class="tabs"><button data-n="4" class="on">4×4（ふつう）</button><button data-n="5">5×5</button><button data-n="6">6×6</button></div>
+<div class="card">
+<div class="sc"><div>スコア<b id="s">0</b></div><div>自己ベスト<b id="bs">0</b></div><div>最大タイル<b id="mx">2</b></div></div>
+<div id="b"></div>
+<div class="btns" style="justify-content:center"><button id="ud" class="s">↶ 1手もどす</button><button id="nw">新しいゲーム</button></div>
+<p class="note">スマホ：盤の上で上下左右にスワイプ。パソコン：矢印キーか W・A・S・D、U で1手もどす、N で新しいゲーム。途中のゲームはブラウザに残るので、閉じても続きから遊べます。</p>
+</div>
+<h2>遊び方</h2>
+<div class="card" style="font-size:14px">
+<p>① スワイプした向きに、全部のタイルがはしまで動きます。</p>
+<p>② 同じ数字のタイルがぶつかると1枚にまとまり、数字が2倍になります（1回の動きで1枚は1度だけまとまります）。</p>
+<p>③ 動くたびに、空いたマスに新しいタイル（ほとんどは2、ときどき4）が1枚出ます。</p>
+<p>④ 2048のタイルができたら達成。そのまま続けて4096以上も目指せます。どこにも動けなくなったら終わりです。</p>
+</div>
+<h2>コツ</h2>
+<div class="card" style="font-size:14px">
+<p>・いちばん大きいタイルを、どれか1つの角に置いたままにする。</p>
+<p>・使う向きを3つにしぼる（たとえば左・下・右だけ）と、角のタイルが動きにくくなります。</p>
+<p>・角のとなりの列を、大きい順に並べるようにすると、まとめやすくなります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>5×5・6×6は何がちがう？</dt><dd>マスが多いので動ける余地が増え、2048まで行きやすくなります。自己ベストは大きさごとに別に記録します。</dd>
+<dt>1手もどすは何回でも使える？</dt><dd>直前の1手だけです。続けて2回はもどせません。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。スコア・自己ベスト・途中のゲームはこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/mine/?utm_source=2048&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=2048&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/kioku/?utm_source=2048&amp;utm_medium=site&amp;utm_campaign=kioku">記憶力テスト</a><a href="https://mirai-type-lab.github.io/hannou/?utm_source=2048&amp;utm_medium=site&amp;utm_campaign=hannou">反応速度テスト</a><a href="https://mirai-type-lab.github.io/?utm_source=2048&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
+var N=4,g,score,prev=null,won,over,best,els={},seq=0,B=$('b');
+var COL={2:['#eee4da','#776e65'],4:['#ede0c8','#776e65'],8:['#f2b179','#fff'],16:['#f59563','#fff'],32:['#f67c5f','#fff'],64:['#f65e3b','#fff'],128:['#edcf72','#fff'],256:['#edcc61','#fff'],512:['#edc850','#fff'],1024:['#edc53f','#fff'],2048:['#edc22e','#fff']};
+function geo(){var W=B.clientWidth,gap=W*0.025,c=(W-gap*(N+1))/N;return {gap:gap,c:c}}
+function pos(el,r,k){var q=geo();el.style.left=(q.gap+k*(q.c+q.gap))+'px';el.style.top=(q.gap+r*(q.c+q.gap))+'px';el.style.width=el.style.height=q.c+'px'}
+function empty(){var e=[];for(var r=0;r<N;r++)for(var k=0;k<N;k++)if(!g[r][k])e.push([r,k]);return e}
+function add(){var e=empty();if(!e.length)return;var p=e[Math.floor(Math.random()*e.length)];g[p[0]][p[1]]={v:Math.random()<0.9?2:4,id:++seq,nw:1}}
+function save(){ls('g2048_'+N,JSON.stringify({g:g.map(function(r){return r.map(function(t){return t?t.v:0})}),s:score,w:won}))}
+function load(){try{var d=JSON.parse(ls('g2048_'+N));if(!d||d.g.length!==N)return false;g=d.g.map(function(r){return r.map(function(v){return v?{v:v,id:++seq}:null})});score=d.s;won=d.w;return true}catch(e){return false}}
+function init(fresh){B.innerHTML='';els={};for(var r=0;r<N;r++)for(var k=0;k<N;k++){var c=document.createElement('div');c.className='c';B.appendChild(c);pos(c,r,k)}
+ prev=null;over=false;best=+ls('g2048_best_'+N)||0;
+ if(fresh||!load()){g=[];for(r=0;r<N;r++){g.push([]);for(k=0;k<N;k++)g[r].push(null)}score=0;won=false;add();add();if(fresh)ev('g2048_start',{size:N})}
+ render();save()}
+function render(){var q=geo(),seen={},mx=0;
+ for(var r=0;r<N;r++)for(var k=0;k<N;k++){var t=g[r][k];if(!t)continue;seen[t.id]=1;mx=Math.max(mx,t.v);var el=els[t.id];
+  if(!el){el=document.createElement('div');el.className='t'+(t.nw?' nw':'');B.appendChild(el);els[t.id]=el}
+  else if(t.mg){el.classList.remove('mg');void el.offsetWidth;el.classList.add('mg')}
+  var cl=COL[t.v]||['#3c3a32','#fff'];el.style.background=cl[0];el.style.color=cl[1];el.textContent=t.v;
+  var d=String(t.v).length;el.style.fontSize=(q.c*(d<3?.45:d<4?.38:d<5?.3:.24))+'px';pos(el,r,k);t.nw=0;t.mg=0}
+ for(var id in els)if(!seen[id]){(function(e){setTimeout(function(){e.remove()},110)})(els[id]);delete els[id]}
+ if(score>best){best=score;ls('g2048_best_'+N,best)}
+ $('s').textContent=score;$('bs').textContent=best;$('mx').textContent=mx;$('ud').disabled=!prev}
+function canMove(){if(empty().length)return true;for(var r=0;r<N;r++)for(var k=0;k<N;k++){var v=g[r][k].v;if(k+1<N&&g[r][k+1].v===v)return true;if(r+1<N&&g[r+1][k].v===v)return true}return false}
+function snap(){return {g:g.map(function(r){return r.map(function(t){return t?{v:t.v,id:t.id}:null})}),s:score,w:won}}
+function move(dir){ /* 0上 1右 2下 3左 */
+ if(over)return;var before=snap(),moved=false,gain=0;
+ for(var i=0;i<N;i++){var line=[];for(var j=0;j<N;j++){var rc=cell(dir,i,j);line.push(g[rc[0]][rc[1]])}
+  var tiles=line.filter(Boolean),out=[];
+  for(var a=0;a<tiles.length;a++){if(a+1<tiles.length&&tiles[a].v===tiles[a+1].v){var v=tiles[a].v*2;out.push({v:v,id:tiles[a].id,mg:1});gain+=v;a++}else out.push(tiles[a])}
+  for(j=0;j<N;j++){var t=out[j]||null,rc2=cell(dir,i,j);if((line[j]&&line[j].id)!==(t&&t.id)||(t&&t.mg))moved=true;g[rc2[0]][rc2[1]]=t}}
+ if(!moved)return;prev=before;score+=gain;add();render();
+ var mx=+$('mx').textContent;
+ if(!won&&mx>=2048){won=true;showOv('🎉 2048達成！','続ける',function(){hideOv()});ev('g2048_win',{size:N,score:score})}
+ else if(!canMove()){over=true;showOv('もう動けません<br><span style="font-size:15px">スコア '+score+'</span>','もう一度',function(){init(true)});ev('g2048_over',{size:N,score:score,max:mx})}
+ save()}
+function cell(dir,i,j){return dir===0?[j,i]:dir===2?[N-1-j,i]:dir===3?[i,j]:[i,N-1-j]}
+function showOv(t,b,f){hideOv();var o=document.createElement('div');o.id='ov';o.innerHTML='<div>'+t+'</div>';var bt=document.createElement('button');bt.textContent=b;bt.onclick=f;o.appendChild(bt);
+ if(over&&prev){var u=document.createElement('button');u.textContent='↶ 1手もどす';u.style.background='#777';u.onclick=undo;o.appendChild(u)}B.appendChild(o)}
+function hideOv(){var o=$('ov');if(o)o.remove()}
+function undo(){if(!prev)return;hideOv();g=prev.g;score=prev.s;won=prev.w;prev=null;over=false;
+ for(var id in els)els[id].remove();els={};render();save()}
+$('ud').onclick=undo;$('nw').onclick=function(){hideOv();init(true)};
+document.addEventListener('keydown',function(e){var m={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3,w:0,d:1,s:2,a:3,W:0,D:1,S:2,A:3};
+ if(e.key in m){e.preventDefault();move(m[e.key])}else if(e.key==='u'||e.key==='U')undo();else if(e.key==='n'||e.key==='N'){hideOv();init(true)}});
+var sx=null,sy=null;
+B.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY});
+B.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+ if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:3);else move(dy>0?2:0)});
+B.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+window.addEventListener('resize',function(){var cs=B.querySelectorAll('.c'),i=0;for(var r=0;r<N;r++)for(var k=0;k<N;k++)pos(cs[i++],r,k);render()});
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');N=+b.dataset.n;hideOv();init(false)}});
+window.__t={get:function(){return g.map(function(r){return r.map(function(t){return t?t.v:0})})},set:function(a){g=a.map(function(r){return r.map(function(v){return v?{v:v,id:++seq}:null})});for(var id in els)els[id].remove();els={};render()},move:move,score:function(){return score}};
+init(false);
+})();
+</script>
+</body>
+</html>
