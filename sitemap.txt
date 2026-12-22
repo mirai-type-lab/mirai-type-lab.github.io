@@ -525,3 +525,6 @@ https://mirai-type-lab.github.io/2048/
 https://mirai-type-lab.github.io/slide/
 https://mirai-type-lab.github.io/reversi/
 https://mirai-type-lab.github.io/hanoi/
+https://mirai-type-lab.github.io/gomoku/
+https://mirai-type-lab.github.io/hannou/
+https://mirai-type-lab.github.io/jikou/
