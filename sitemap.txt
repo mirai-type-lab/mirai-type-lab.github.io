@@ -528,3 +528,4 @@ https://mirai-type-lab.github.io/hanoi/
 https://mirai-type-lab.github.io/gomoku/
 https://mirai-type-lab.github.io/hannou/
 https://mirai-type-lab.github.io/jikou/
+https://mirai-type-lab.github.io/yonmoku/
