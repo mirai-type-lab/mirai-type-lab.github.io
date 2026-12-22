@@ -538,3 +538,4 @@ https://mirai-type-lab.github.io/solitaire/
 https://mirai-type-lab.github.io/oekaki/
 https://mirai-type-lab.github.io/freecell/
 https://mirai-type-lab.github.io/peg/
+https://mirai-type-lab.github.io/dots/

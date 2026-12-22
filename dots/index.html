@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ドット＆ボックス 無料｜コンピュータ対戦・ふたりで対戦（点と線の陣取りゲーム）</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のドット＆ボックス（点と線の陣取りゲーム）。3×3・4×4・5×5・6×6マス、コンピュータ対戦（強さ3段階）と、1台でふたり対戦。登録なし、記録はブラウザ内だけ。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/dots/">
+<meta property="og:title" content="ドット＆ボックス（コンピュータ対戦・ふたりで対戦）">
+<meta property="og:description" content="登録なし。点と点を線でつないで、四角を多く囲んだ方が勝ち。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/dots/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ドット＆ボックス","url":"https://mirai-type-lab.github.io/dots/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"四角を囲んだらどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"囲んだ四角は自分の色になり、もう1本続けて線を引けます。"}},{"@type":"Question","name":"コンピュータの強さのちがいは？","acceptedAnswer":{"@type":"Answer","text":"よわいは取れる四角を半分ほど見のがします。ふつうは取れる四角は必ず取り、相手に取らせる線をなるべく避けます。つよいは、それに加えて終盤に相手へわたす四角がいちばん少ない線を選び、長いつながりでは最後の2つをわざと残す手も使います。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。強さと大きさごとの勝ち・負け・引き分けは、このブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+#bd{width:100%;max-width:460px;margin:8px auto 0;display:block;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#bd .hit{stroke:transparent;stroke-width:22;cursor:pointer;stroke-linecap:round}
+#bd .ln{stroke:#e3e7ef;stroke-width:6;stroke-linecap:round;pointer-events:none}
+#bd .hit:hover+.ln{stroke:#b9c6e0}
+#bd .ln.a{stroke:#2a5bd7}#bd .ln.b{stroke:#e0663a}
+#bd .ln.last{stroke-width:9}
+#bd .bx.a{fill:#2a5bd7;opacity:.22}#bd .bx.b{fill:#e0663a;opacity:.22}
+#bd .dt{fill:#333;pointer-events:none}
+#bd .lb{font-size:22px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#bd .lb.a{fill:#2a5bd7}#bd .lb.b{fill:#e0663a}
+.stat{display:flex;justify-content:center;gap:18px;font-size:14px;flex-wrap:wrap;margin-top:6px}
+.stat b{font-size:20px;font-variant-numeric:tabular-nums}
+.ca{color:#2a5bd7}.cb{color:#e0663a}
+.turn{outline:2px solid currentColor;border-radius:6px;padding:0 6px}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ドット＆ボックス</h1>
+<p class="sub">登録なし・点と点を線でつないで、四角を多く囲んだ方が勝ち。コンピュータ対戦と、1台でふたり対戦</p>
+<div class="card">
+<div class="row"><span class="k">あいて</span><select id="md"><option value="1">コンピュータ（よわい）</option><option value="2" selected>コンピュータ（ふつう）</option><option value="3">コンピュータ（つよい）</option><option value="0">ふたりで（1台を交代で）</option></select></div>
+<div class="row"><span class="k">大きさ</span><select id="sz"><option value="3">3×3マス</option><option value="4" selected>4×4マス</option><option value="5">5×5マス</option><option value="6">6×6マス</option></select></div>
+<div class="row"><span class="k">先手</span><select id="fs"><option value="a" selected>あなた（青）</option><option value="b">あいて（オレンジ）</option></select></div>
+<div class="stat"><span id="pa" class="ca"><span id="na">あなた</span> <b id="sa">0</b></span><span id="pb" class="cb"><span id="nb">コンピュータ</span> <b id="sb">0</b></span></div>
+<svg id="bd" viewBox="0 0 100 100"></svg>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="ng">新しいゲーム</button><button id="ud" class="s">1手もどす</button></div>
+<p class="st" id="rc"></p>
+<p class="note">点と点のあいだをタップすると線が引けます（太い線が直前の1本）。「1手もどす」はコンピュータ対戦では自分の手までもどします。勝ち・負け・引き分けは強さと大きさごとに、このブラウザの中にだけ保存します。キー：N＝新しいゲーム、Z＝1手もどす。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① ふたりが交代で、となり合う2つの点のあいだに線を1本ずつ引きます（たて・よこだけ）。</p>
+<p>② 線を引いて四角の4辺がそろったら、その四角は引いた人のものになり、<b>もう1本続けて</b>引けます（続けて囲めば何個でも）。</p>
+<p>③ 全部の線が引き終わった時に、囲んだ四角の多い方が勝ち。同じ数なら引き分けです。</p>
+</div>
+<h2>勝つコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>3本目の線を引かない</b>：四角の3辺目を引くと、相手に4辺目を引かれて取られます。序盤から中盤は、どの四角にも3辺目を作らない線を選びます。</p>
+<p>・<b>つながり（チェーン）を数える</b>：終盤は、どこに引いても相手に四角をわたすことになります。続けて取られる四角のつながりのうち、<b>いちばん短いものから</b>わたしましょう。</p>
+<p>・<b>最後の2つをわざと残す</b>：長いつながりを取る時、最後の2つを取らずに真ん中の線を引いて相手にわたすと、次の長いつながりを自分が受け取れます（「ダブルクロス」とよばれる手）。コンピュータ（つよい）はこの手を使います。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>四角を囲んだのに、もう一度自分の番になるのは？</dt><dd>ドット＆ボックスでは、四角を囲んだ人はもう1本引くきまりです。何個続けて囲んでも、そのたびに続けて引けます。</dd>
+<dt>コンピュータの強さのちがいは？</dt><dd>よわいは取れる四角を半分ほど見のがします。ふつうは取れる四角は必ず取り、相手に取らせる線をなるべく避けます。つよいは、それに加えて終盤に相手へわたす四角がいちばん少ない線を選び、長いつながりでは最後の2つをわざと残す手も使います。</dd>
+<dt>何マスがおすすめ？</dt><dd>はじめは3×3か4×4で、すぐ終わる大きさから。慣れたら5×5・6×6にすると、終盤のつながりの読み合いがおもしろくなります。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。強さと大きさごとの勝ち・負け・引き分けは、このブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/reversi/?utm_source=dots&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/gomoku/?utm_source=dots&amp;utm_medium=site&amp;utm_campaign=gomoku">五目ならべ</a><a href="https://mirai-type-lab.github.io/yonmoku/?utm_source=dots&amp;utm_medium=site&amp;utm_campaign=yonmoku">四目ならべ</a><a href="https://mirai-type-lab.github.io/peg/?utm_source=dots&amp;utm_medium=site&amp;utm_campaign=peg">ペグソリティア</a><a href="https://mirai-type-lab.github.io/oekaki/?utm_source=dots&amp;utm_medium=site&amp;utm_campaign=oekaki">お絵かきロジック</a><a href="https://mirai-type-lab.github.io/?utm_source=dots&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var N,E,BX,EB,line,own,turn,sc,hist,mode,busy,last,done,first,KEY='dots_rec_v1',rec={};
+try{rec=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}}
+// edges: horizontal (r,c) r0..N c0..N-1 ; vertical (r,c) r0..N-1 c0..N
+function build(n){N=n;E=[];BX=[];
+ for(var r=0;r<=N;r++)for(var c=0;c<N;c++)E.push({h:1,r:r,c:c});
+ for(var r=0;r<N;r++)for(var c=0;c<=N;c++)E.push({h:0,r:r,c:c});
+ var H=function(r,c){return r*N+c},V=function(r,c){return (N+1)*N+r*(N+1)+c};
+ EB=E.map(function(){return []});
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++){var b=[H(r,c),H(r+1,c),V(r,c),V(r,c+1)];BX.push(b);b.forEach(function(e){EB[e].push(BX.length-1)})}}
+function sides(L,b){var n=0;BX[b].forEach(function(e){if(L[e])n++});return n}
+// apply edge: returns number of boxes completed
+function apply(L,O,e,p){L[e]=p;var k=0;EB[e].forEach(function(b){if(sides(L,b)==4){if(O)O[b]=p;k++}});return k}
+function free(L){var a=[];for(var i=0;i<E.length;i++)if(!L[i])a.push(i);return a}
+function completes(L,e){for(var j=0;j<EB[e].length;j++)if(sides(L,EB[e][j])==3)return true;return false}
+function safe(L,e){for(var j=0;j<EB[e].length;j++)if(sides(L,EB[e][j])>=2)return false;return true}
+// boxes the opponent gets by greedily taking after edge e
+function giveaway(L,e){var T=L.slice();T[e]=9;var n=0,go=true;while(go){go=false;var f=free(T);for(var i=0;i<f.length;i++){if(completes(T,f[i])){n+=apply(T,null,f[i],9);go=true;break}}}return n}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function cpuMove(){var L=line,f=free(L),lv=mode;
+ var cap=f.filter(function(e){return completes(L,e)});
+ var sf=f.filter(function(e){return safe(L,e)&&!completes(L,e)});
+ if(lv==1){if(cap.length&&Math.random()<.5)return pick(cap);return pick(f)}
+ if(lv==3&&cap.length&&!sf.length){var dc=doubleCross(L,cap);if(dc!=null)return dc}
+ if(cap.length)return pick(cap);
+ if(sf.length)return pick(sf);
+ if(lv==2)return pick(f);
+ var best=[],bv=1e9;f.forEach(function(e){var g=giveaway(L,e);if(g<bv){bv=g;best=[e]}else if(g==bv)best.push(e)});return pick(best)}
+// strong: double-cross. When exactly 2 boxes remain to take in this run and the rest is long chains, hand the 2 back
+function greedy(L){var T=L.slice(),n=0,go=true;while(go){go=false;var f=free(T);for(var i=0;i<f.length;i++)if(completes(T,f[i])){n+=apply(T,null,f[i],9);go=true;break}}return {T:T,n:n}}
+function doubleCross(L,cap){if(cap.length!=1)return null;var G=greedy(L);if(G.n!=2)return null;var f2=free(G.T);if(!f2.length)return null;
+ var mg=1e9;f2.forEach(function(e){var g=giveaway(G.T,e);if(g<mg)mg=g});if(mg<3)return null;
+ var s=cap[0],X=EB[s].filter(function(b){return sides(L,b)==3});if(X.length!=1)return null;var Y=EB[s].filter(function(b){return b!=X[0]});if(Y.length!=1||sides(L,Y[0])!=2)return null;
+ var fs=BX[Y[0]].filter(function(e){return !L[e]&&e!=s});if(fs.length!=1)return null;var f=fs[0];if(completes(L,f))return null;
+ return f}
+function draw(){var S=100,p=8,g=(S-2*p)/N,h='';
+ BX.forEach(function(b,i){var r=Math.floor(i/N),c=i%N;if(own[i]){h+='<rect class="bx '+own[i]+'" x="'+(p+c*g)+'" y="'+(p+r*g)+'" width="'+g+'" height="'+g+'"/><text class="lb '+own[i]+'" x="'+(p+c*g+g/2)+'" y="'+(p+r*g+g/2)+'" style="font-size:'+(g*.45)+'px">'+(own[i]=='a'?'青':'橙')+'</text>'}});
+ E.forEach(function(e,i){var x1=p+e.c*g,y1=p+e.r*g,x2=e.h?x1+g:x1,y2=e.h?y1:y1+g;var a='x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"';
+  h+='<line class="hit" data-e="'+i+'" '+a+' style="stroke-width:'+(g*.45)+'"/><line class="ln'+(line[i]?' '+line[i]:'')+(i===last?' last':'')+'" '+a+' style="stroke-width:'+(g*(i===last?.1:.07))+'"/>'});
+ for(var r=0;r<=N;r++)for(var c=0;c<=N;c++)h+='<circle class="dt" cx="'+(p+c*g)+'" cy="'+(p+r*g)+'" r="'+(g*.07)+'"/>';
+ $('bd').innerHTML=h;$('sa').textContent=sc.a;$('sb').textContent=sc.b;
+ $('pa').className='ca'+(!done&&turn=='a'?' turn':'');$('pb').className='cb'+(!done&&turn=='b'?' turn':'');
+ var k=mode+'_'+N,r0=rec[k]||{w:0,l:0,d:0};$('rc').textContent=mode?('この強さ・大きさの成績：'+r0.w+'勝 '+r0.l+'敗 '+r0.d+'分'):'ふたりで対戦（成績は記録しません）'}
+function msg(t){$('msg').textContent=t}
+function who(p){return p=='a'?(mode?'あなた':'青'):(mode?'コンピュータ':'オレンジ')}
+function start(){mode=+$('md').value;build(+$('sz').value);line=E.map(function(){return 0});own=BX.map(function(){return 0});sc={a:0,b:0};hist=[];last=-1;done=false;busy=false;first=$('fs').value;turn=first;
+ $('na').textContent=mode?'あなた':'青';$('nb').textContent=mode?'コンピュータ':'オレンジ';
+ draw();try{gtag('event','dots_start',{level:mode,size:N})}catch(e){}next()}
+function play(e){if(done||line[e])return;hist.push({line:line.slice(),own:own.slice(),sc:{a:sc.a,b:sc.b},turn:turn,last:last});
+ var k=apply(line,own,e,turn);sc[turn]+=k;last=e;
+ if(!k)turn=turn=='a'?'b':'a';
+ if(!free(line).length){done=true;draw();finish();return}
+ draw();next()}
+function next(){if(done)return;if(mode&&turn=='b'){busy=true;msg('コンピュータが考えています…');setTimeout(function(){busy=false;if(done||turn!='b')return;play(cpuMove())},420)}
+ else msg(mode?'あなたの番です（青）':(who(turn)+'の番です'))}
+function finish(){var t;if(sc.a==sc.b)t='引き分け（'+sc.a+'対'+sc.b+'）';else{var w=sc.a>sc.b?'a':'b';t=mode?(w=='a'?'あなたの勝ち！':'コンピュータの勝ち'):(who(w)+'の勝ち！');t+='（'+sc.a+'対'+sc.b+'）'}
+ msg(t);if(mode){var k=mode+'_'+N,r0=rec[k]||{w:0,l:0,d:0};if(sc.a>sc.b)r0.w++;else if(sc.a<sc.b)r0.l++;else r0.d++;rec[k]=r0;save();draw()}
+ try{gtag('event','dots_end',{level:mode,size:N,result:sc.a>sc.b?'win':sc.a<sc.b?'lose':'draw'})}catch(e){}}
+function undo(){if(busy||!hist.length)return;var h;
+ if(mode){do{h=hist.pop()}while(hist.length&&h.turn!='a');if(h.turn!='a')return restore(h,true)}else h=hist.pop();
+ restore(h)}
+function restore(h){line=h.line;own=h.own;sc=h.sc;turn=h.turn;last=h.last;done=false;draw();next()}
+$('bd').addEventListener('click',function(ev){var t=ev.target;if(!t.dataset||t.dataset.e==null)return;if(busy||(mode&&turn=='b'))return;play(+t.dataset.e)});
+$('ng').onclick=start;$('ud').onclick=undo;['md','sz','fs'].forEach(function(i){$(i).onchange=start});
+document.addEventListener('keydown',function(e){if(e.target.tagName=='SELECT')return;var k=e.key.toLowerCase();if(k=='n')start();else if(k=='z')undo()});
+window.__dots={st:function(){return {line:line,own:own,sc:sc,turn:turn,done:done,N:N}},play:play,cpu:function(lv){var m=mode;if(lv)mode=lv;var r=cpuMove();mode=m;return r},start:start,free:function(){return free(line)}};
+start();
+})();
+</script>
+</body>
+</html>
