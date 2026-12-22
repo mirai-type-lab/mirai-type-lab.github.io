@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ハノイの塔｜無料・登録なし・スマホOK（3〜10枚・最短手数・自動で解く）</title>
+<meta name="description" content="ブラウザですぐ遊べるハノイの塔。円盤を左の棒から右の棒へ、小さい円盤の上に大きい円盤を置かずに全部うつす。3〜10枚、最短手数（2のn乗−1）との比較、1手もどす、自動で解く手本、自己ベストはブラウザ内だけ。送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hanoi/">
+<meta property="og:title" content="ハノイの塔">
+<meta property="og:description" content="登録なし・スマホでタップ。3〜10枚、最短手数との比較、自動で解く手本つき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hanoi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ハノイの塔", "url": "https://mirai-type-lab.github.io/hanoi/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "最短で何手？", "acceptedAnswer": {"@type": "Answer", "text": "円盤がn枚なら最短は2のn乗−1手です。3枚で7手、4枚で15手、5枚で31手、10枚で1023手です。"}}, {"@type": "Question", "name": "ルールは？", "acceptedAnswer": {"@type": "Answer", "text": "円盤は1回に1枚だけ、いちばん上のものを動かせます。小さい円盤の上に大きい円盤は置けません。全部を右の棒へうつせば完成です。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。自己ベストはお使いのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs{grid-template-columns:repeat(4,1fr)}
+.sc{display:flex;gap:6px;margin-bottom:10px}.sc div{flex:1;background:#1f2a44;color:#fff;border-radius:8px;text-align:center;padding:4px;font-size:11px}.sc b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+#b{position:relative;display:flex;gap:4px;background:#e8edf6;border-radius:10px;padding:8px 4px 0;height:260px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.peg{flex:1;position:relative;cursor:pointer;border-radius:8px;display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:10px}
+.peg::before{content:"";position:absolute;left:50%;bottom:10px;width:8px;margin-left:-4px;top:16px;background:#8a96ad;border-radius:4px}
+.peg::after{content:"";position:absolute;left:4%;right:4%;bottom:2px;height:8px;background:#5d6a84;border-radius:4px}
+.peg.sel{background:#d6e1f7}.peg.to{background:#eaf7ea}
+.disk{position:relative;z-index:1;height:20px;border-radius:10px;margin-top:2px;box-shadow:0 2px 0 rgba(0,0,0,.18);transition:transform .12s}
+.disk.up{transform:translateY(-14px)}
+.lab{text-align:center;font-size:12px;color:#555;display:flex;gap:4px;margin-top:4px}.lab span{flex:1}
+#ov{position:absolute;inset:0;background:rgba(247,249,253,.88);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700;text-align:center;z-index:5}
+#ov button{font-size:15px;padding:8px 14px;border-radius:8px;border:none;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ハノイの塔</h1>
+<p class="sub">登録なし・スマホはタップ、パソコンは 1・2・3 キー。円盤を全部、右の棒へうつそう</p>
+<div class="tabs" id="tabs"></div>
+<div class="card">
+<div class="sc"><div>手数<b id="mv">0</b></div><div>最短<b id="mn">7</b></div><div>タイム<b id="tm">0.0</b></div><div>自己ベスト<b id="bs" style="font-size:13px;line-height:30px">—</b></div></div>
+<div id="b"></div>
+<div class="lab"><span>A（スタート）</span><span>B</span><span>C（ゴール）</span></div>
+<div class="btns" style="justify-content:center"><button id="nw">はじめから</button><button id="ud" class="s">1手もどす</button><button id="au" class="s">自動で解く（手本）</button></div>
+<p class="note">動かしたい円盤がある棒を押し、次に置きたい棒を押します。パソコンは 1・2・3 キーで棒をえらび、U で1手もどす、N ではじめから。タイムは最初の1手から計ります。自動で解いた回は記録に残しません。</p>
+</div>
+<h2>遊び方</h2>
+<div class="card" style="font-size:14px">
+<p>① 円盤は1回に1枚、いちばん上のものだけ動かせます。</p>
+<p>② 小さい円盤の上に大きい円盤は置けません。</p>
+<p>③ 左の棒（A）の円盤を全部、右の棒（C）へ同じ形で積めば完成です。</p>
+</div>
+<h2>最短手数の表</h2>
+<div class="card tw"><table><tr><th>枚数</th><th>最短手数（2<sup>n</sup>−1）</th><th>1秒に1手で</th></tr><tbody id="tb"></tbody></table>
+<p class="note">n枚をうつすには「上のn−1枚をBへ→いちばん大きい1枚をCへ→n−1枚をCへ」となるので、手数は前の枚数の2倍＋1になります。</p></div>
+<h2>解き方のコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・いちばん小さい円盤は、1手おきに動かします。枚数が奇数なら A→C→B→A…、偶数なら A→B→C→A… の向きに回ります。</p>
+<p>・小さい円盤を動かさない番は、小さい円盤のない2本の間で、動かせる方へ1枚動かします（動かせる動きは1通りだけ）。</p>
+<p>・これをくり返すだけで、最短手数で解けます。わからなくなったら「自動で解く」で手本を見られます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>途中で手数が最短をこえたら？</dt><dd>そのまま続けても完成できます。最短で解くには「はじめから」でやり直してください。完成時に最短との差を表示します。</dd>
+<dt>自動で解くとどうなる？</dt><dd>今の並びから、最短の手順でゴールまで動かして見せます（はじめの並びからなら最短手数どおり）。止めたい時はもう一度ボタンを押します。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。自己ベスト（枚数ごとのタイムと手数）はこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/slide/?utm_source=hanoi&amp;utm_medium=site&amp;utm_campaign=slide">15パズル</a><a href="https://mirai-type-lab.github.io/2048/?utm_source=hanoi&amp;utm_medium=site&amp;utm_campaign=2048">2048</a><a href="https://mirai-type-lab.github.io/mine/?utm_source=hanoi&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/reversi/?utm_source=hanoi&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/gomoku/?utm_source=hanoi&amp;utm_medium=site&amp;utm_campaign=gomoku">五目並べ</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=hanoi&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/kioku/?utm_source=hanoi&amp;utm_medium=site&amp;utm_campaign=kioku">記憶力テスト</a><a href="https://mirai-type-lab.github.io/?utm_source=hanoi&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
+var B=$('b'),N=3,P=[[],[],[]],hist=[],sel=-1,t0=0,tmr=null,done=false,auto=null,usedAuto=false;
+var COL=['#e74c3c','#e67e22','#f1c40f','#2ecc71','#1abc9c','#3498db','#2a5bd7','#9b59b6','#e84393','#795548'];
+for(var n=3;n<=10;n++){var bt=document.createElement('button');bt.textContent=n+'枚';bt.dataset.n=n;if(n===3)bt.className='on';$('tabs').appendChild(bt)}
+var tb='';for(n=1;n<=10;n++){var m=Math.pow(2,n)-1;tb+='<tr><td>'+n+'枚</td><td>'+m.toLocaleString()+'手</td><td>'+(m<60?m+'秒':m<3600?Math.floor(m/60)+'分'+(m%60)+'秒':'')+'</td></tr>'}
+tb+='<tr><td>64枚</td><td>18,446,744,073,709,551,615手</td><td>約5,800億年</td></tr>';$('tb').innerHTML=tb;
+function fmt(ms){return (ms/1000).toFixed(1)}
+function best(){var s=ls('hanoi_best_'+N);try{return s?JSON.parse(s):null}catch(e){return null}}
+function showBest(){var b=best();$('bs').textContent=b?fmt(b.t)+'秒/'+b.m+'手':'—'}
+function stopAuto(){if(auto){clearInterval(auto);auto=null;$('au').textContent='自動で解く（手本）'}}
+function init(){stopAuto();P=[[],[],[]];for(var i=N;i>=1;i--)P[0].push(i);hist=[];sel=-1;t0=0;clearInterval(tmr);done=false;usedAuto=false;
+ $('mv').textContent=0;$('tm').textContent='0.0';$('mn').textContent=Math.pow(2,N)-1;var o=$('ov');if(o)o.remove();showBest();render()}
+function render(){var W=B.clientWidth/3-10,h=Math.min(20,Math.floor(200/N));var s='';
+ for(var p=0;p<3;p++){s+='<div class="peg'+(sel===p?' sel':'')+(sel>=0&&sel!==p&&canMove(sel,p)?' to':'')+'" data-p="'+p+'">';
+  for(var k=0;k<P[p].length;k++){var d=P[p][k],w=Math.max(16,W*(0.25+0.75*d/N));s+='<div class="disk'+(sel===p&&k===P[p].length-1?' up':'')+'" style="width:'+w+'px;height:'+h+'px;background:'+COL[(d-1)%10]+'"></div>'}
+  s+='</div>'}
+ var o=$('ov');B.innerHTML=s;if(o)B.appendChild(o);
+ B.querySelectorAll('.peg').forEach(function(e){e.onclick=function(){pick(+e.dataset.p)}})}
+function canMove(f,t){if(!P[f].length)return false;var d=P[f][P[f].length-1];return !P[t].length||P[t][P[t].length-1]>d}
+function move(f,t){if(!canMove(f,t))return false;
+ if(!t0){t0=Date.now();tmr=setInterval(function(){$('tm').textContent=fmt(Date.now()-t0)},100)}
+ P[t].push(P[f].pop());hist.push([f,t]);$('mv').textContent=hist.length;if(P[2].length===N)win();return true}
+function pick(p){if(done||auto)return;if(sel<0){if(P[p].length)sel=p}else if(sel===p)sel=-1;else{if(move(sel,p))sel=-1;else if(P[p].length)sel=p}render()}
+function undo(){if(done||auto||!hist.length)return;var m=hist.pop();P[m[0]].push(P[m[1]].pop());sel=-1;$('mv').textContent=hist.length;render()}
+function win(){done=true;clearInterval(tmr);var t=Date.now()-t0,mv=hist.length,mn=Math.pow(2,N)-1;$('tm').textContent=fmt(t);var b=best(),nb=false;
+ if(!usedAuto){nb=!b||mv<b.m||(mv===b.m&&t<b.t);if(nb)ls('hanoi_best_'+N,JSON.stringify({t:t,m:mv}));showBest()}
+ var o=document.createElement('div');o.id='ov';o.innerHTML='<div>'+(usedAuto?'手本の完成':'🎉 完成！')+'<br><span style="font-size:15px">'+mv+'手（最短'+mn+'手'+(mv===mn?'・最短で達成':'・あと'+(mv-mn)+'手')+'）・'+fmt(t)+'秒'+(nb?'<br>自己ベスト':'')+'</span></div>';
+ var bt=document.createElement('button');bt.textContent=N<10?'次は'+(N+1)+'枚':'もう一度';bt.onclick=function(){if(N<10)setN(N+1);else init()};o.appendChild(bt);
+ var b2=document.createElement('button');b2.textContent='同じ枚数でもう一度';b2.style.background='#fff';b2.style.color='#2a5bd7';b2.style.border='1px solid #2a5bd7';b2.onclick=init;o.appendChild(b2);B.appendChild(o);
+ if(!usedAuto)ev('hanoi_clear',{disks:N,moves:mv,ms:t,optimal:mv===mn})}
+// 今の並びからの最短手順（各円盤を大きい順に目標へ）
+function plan(){var pos=[];for(var p=0;p<3;p++)P[p].forEach(function(d){pos[d]=p});var out=[];
+ function go(d,t){if(d<1)return;if(pos[d]===t){go(d-1,t);return}var o=3-pos[d]-t;go(d-1,o);out.push([pos[d],t]);pos[d]=t;go(d-1,t)}
+ go(N,2);return out}
+function toggleAuto(){if(done)return;if(auto){stopAuto();return}sel=-1;usedAuto=true;var q=plan(),i=0,sp=Math.max(60,Math.min(400,12000/Math.max(1,q.length)));
+ $('au').textContent='止める';auto=setInterval(function(){if(i>=q.length){stopAuto();return}var m=q[i++];move(m[0],m[1]);render();if(done)stopAuto()},sp);ev('hanoi_auto',{disks:N})}
+function setN(n){N=n;document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',+x.dataset.n===N)});init();ev('hanoi_size',{disks:N})}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){setN(+b.dataset.n)}});
+$('nw').onclick=init;$('ud').onclick=undo;$('au').onclick=toggleAuto;
+document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key>='1'&&e.key<='3'){pick(+e.key-1);e.preventDefault()}else if(e.key==='u'||e.key==='U')undo();else if(e.key==='n'||e.key==='N')init()});
+window.addEventListener('resize',render);
+window.__t={state:function(){return JSON.parse(JSON.stringify(P))},pick:pick,undo:undo,plan:plan,done:function(){return done},moves:function(){return hist.length},setN:setN};
+init();
+})();
+</script>
+</body>
+</html>
