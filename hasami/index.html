@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>はさみ将棋 無料でコンピュータ対戦｜登録なし・スマホOK・強さ3段階</title>
+<meta name="description" content="ブラウザですぐ遊べるはさみ将棋（9×9・歩とと9枚ずつ）。コンピュータ対戦（よわい・ふつう・つよい）と1台でふたり対戦、5枚差・3枚差・全部取ったら勝ちを選べる、すみの取り方つき、動かせる所の表示、1手もどす。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hasami/">
+<meta property="og:title" content="はさみ将棋（コンピュータ対戦）">
+<meta property="og:description" content="登録なし・スマホでタップ。強さ3段階、ふたり対戦、1手もどせる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hasami/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"はさみ将棋","url":"https://mirai-type-lab.github.io/hasami/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"自分から相手のこまの間に入ったら取られますか？","acceptedAnswer":{"@type":"Answer","text":"取られません。はさんで取れるのは、こまを動かした側だけです。自分から相手2枚の間に入るのは安全です。"}},{"@type":"Question","name":"すみのこまはどうやって取りますか？","acceptedAnswer":{"@type":"Answer","text":"すみ（4か所）にいる相手のこまは、そのたてとよこのとなり2マスを自分のこまでふさぐと取れます。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。勝ち・負け・引き分けは、このブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+#bd{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);gap:0;background:#e9c27a;border:3px solid #7a4c1e;border-radius:6px;margin:10px auto 0;max-width:460px;aspect-ratio:1/1;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#bd .c{position:relative;min-width:0;min-height:0;overflow:hidden;border:1px solid #a87a3a;display:flex;align-items:center;justify-content:center;cursor:default}
+#bd .c.ok{cursor:pointer}
+#bd .c.ls{background:#f8e3a6}
+#bd .c.sel{background:#ffe680}
+#bd .c.dst::after{content:"";width:28%;height:28%;border-radius:50%;background:rgba(42,91,215,.55)}
+#bd .c.dst{cursor:pointer}
+#bd .c.cap{background:#f4b2a8}
+#bd .pc{width:82%;height:86%;background:#fbe7b5;clip-path:polygon(50% 0,88% 18%,100% 100%,0 100%,12% 18%);display:flex;align-items:flex-end;justify-content:center;font-weight:700;font-size:min(5.2vw,26px);line-height:1.25;padding-bottom:4%;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+#bd .pc.a{color:#1d3f9a}
+#bd .pc.b{color:#b0271f;transform:rotate(180deg)}
+#bd .c.mv .pc{box-shadow:none;outline:none;filter:drop-shadow(0 0 3px #ffd84a) drop-shadow(0 0 2px #ffd84a)}
+.stat{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:8px;font-size:13px;margin-top:6px}
+.stat>span{white-space:nowrap}.stat b{font-size:20px;font-variant-numeric:tabular-nums}
+.turn{outline:2px solid currentColor;border-radius:6px;padding:0 6px}
+.ca{color:#1d3f9a}.cb2{color:#b0271f}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>はさみ将棋</h1>
+<p class="sub">登録なし・将棋盤と歩だけで遊べる、たて・よこにはさんで取るゲーム。コンピュータ対戦と、1台でふたり対戦</p>
+<div class="card">
+<div class="row"><span class="k">あいて</span><select id="md"><option value="1">コンピュータ（よわい）</option><option value="2" selected>コンピュータ（ふつう）</option><option value="3">コンピュータ（つよい）</option><option value="0">ふたりで（1台を交代で）</option></select></div>
+<div class="row"><span class="k">先手</span><select id="fs"><option value="1" selected>あなた（歩・手前）</option><option value="2">あいて（と・奥）</option></select></div>
+<div class="row"><span class="k">勝ち</span><select id="wn"><option value="5" selected>5枚差をつけたら勝ち</option><option value="3">3枚差をつけたら勝ち</option><option value="9">相手を全部取ったら勝ち</option></select></div>
+<div class="stat"><span id="pa" class="ca"><span id="na">あなた（歩）</span> 取った <b id="ca">0</b></span><span id="pb" class="cb2"><span id="nb2">あいて（と）</span> 取った <b id="cb">0</b></span></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="ng">新しいゲーム</button><button id="ud" class="s">1手もどす</button></div>
+<p class="st" id="rc"></p>
+<p class="note">手前の「歩」があなたのこまです。動かしたいこまをタップすると、行ける所に青い点が出ます。点をタップすると動きます（別のこまをタップすると選び直し）。少し明るいマスは直前に動いたこま、赤いマスは直前に取られた場所です。300手で決着がつかない時は、取った数の多いほうの勝ち（同じなら引き分け）。勝ち・負け・引き分けは強さと勝ちの決め方ごとに、このブラウザの中にだけ保存します。キー：N＝新しいゲーム、Z＝1手もどす、Esc＝選ぶのをやめる。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 9×9の盤で、手前の1列に「歩」9枚、奥の1列に「と」9枚をならべて始めます。交代で1枚ずつ動かします。</p>
+<p>② こまは<b>たて・よこに何マスでも</b>まっすぐ動けます（将棋の飛車と同じ）。ななめには動けず、ほかのこまを飛びこえることもできません。</p>
+<p>③ 動かしたこまと、もう1枚の自分のこまで、相手のこまを<b>たてかよこにはさむと取れます</b>。間に相手のこまが2枚以上ならんでいても、ぜんぶまとめて取れます。</p>
+<p>④ <b>すみ</b>にいる相手のこまは、そのたてとよこのとなりを自分のこま2枚でふさぐと取れます。</p>
+<p>⑤ 自分から相手のこま2枚の間に入っても取られません（取れるのは動かした側だけ）。</p>
+<p>⑥ えらんだ枚数の差をつけるか、相手を全部取るか、相手が動けなくなったら勝ちです。</p>
+</div>
+<h2>勝つコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>こまを1枚だけ前に出しすぎない</b>：ひとりで出たこまは、左右・前後からはさまれやすくなります。</p>
+<p>・<b>動かす前に、動かした後のまわりを見る</b>：動いたこまのとなりに相手がいて、反対側が空いていると、次にはさまれます。</p>
+<p>・<b>2枚をならべて壁にする</b>：となり合ったこまは、はさむのに相手のこまが2枚分必要になり、取られにくくなります。</p>
+<p>・<b>すみと端に気をつける</b>：すみのこまは2枚でふさがれるだけで取られます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>自分から相手のこまの間に入ったら取られますか？</dt><dd>取られません。はさんで取れるのは、こまを動かした側だけです。</dd>
+<dt>すみのこまはどうやって取りますか？</dt><dd>すみ（4か所）にいる相手のこまは、そのたてとよこのとなり2マスを自分のこまでふさぐと取れます。端に何枚もならんだこまを囲んで取る遊び方もありますが、このページでは使いません。</dd>
+<dt>何枚差で勝ちですか？</dt><dd>遊ぶ人どうしで決めることが多く、このページでは「5枚差」「3枚差」「全部取る」から選べます。</dd>
+<dt>コンピュータの強さのちがいは？</dt><dd>よわいは取れる時に取るほかは、ほぼでたらめに動かします。ふつうは自分の手と相手の返しの2手先まで、つよいは時間の許すかぎり3〜4手先まで読んで、取られにくく取りやすい手を選びます。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。勝ち・負け・引き分けは、このブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/reversi/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/gomoku/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=gomoku">五目ならべ</a><a href="https://mirai-type-lab.github.io/checkers/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=checkers">チェッカー</a><a href="https://mirai-type-lab.github.io/mancala/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=mancala">マンカラ</a><a href="https://mirai-type-lab.github.io/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var DIRS=[[1,0],[-1,0],[0,1],[0,-1]],CORN={0:[1,9],8:[7,17],72:[63,73],80:[71,79]},LIMIT=300;
+var KEY='hasami_rec_v1',rec={};
+try{rec=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}}
+// b: 81 cells, 0 empty / 1 あなた(歩, 手前) / 2 あいて(と, 奥)
+function init(){var b=[];for(var i=0;i<81;i++)b.push(i<9?2:i>=72?1:0);return b}
+function moves(b,p){var o=[];for(var i=0;i<81;i++){if(b[i]!==p)continue;var r=i/9|0,c=i%9;
+  for(var d=0;d<4;d++){var rr=r+DIRS[d][0],cc=c+DIRS[d][1];while(rr>=0&&rr<9&&cc>=0&&cc<9&&b[rr*9+cc]===0){o.push([i,rr*9+cc]);rr+=DIRS[d][0];cc+=DIRS[d][1]}}}
+  return o}
+function caps(b,j,p){var o=3-p,r=j/9|0,c=j%9,res=[];
+  for(var d=0;d<4;d++){var l=[],rr=r+DIRS[d][0],cc=c+DIRS[d][1];
+    while(rr>=0&&rr<9&&cc>=0&&cc<9&&b[rr*9+cc]===o){l.push(rr*9+cc);rr+=DIRS[d][0];cc+=DIRS[d][1]}
+    if(l.length&&rr>=0&&rr<9&&cc>=0&&cc<9&&b[rr*9+cc]===p)res=res.concat(l)}
+  for(var k in CORN){k=+k;if(b[k]!==o||res.indexOf(k)>=0)continue;var n=CORN[k];
+    if((n[0]===j||n[1]===j)&&b[n[0]]===p&&b[n[1]]===p)res.push(k)}
+  return res}
+function play(b,m,p){var x=b.slice();x[m[1]]=p;x[m[0]]=0;var cs=caps(x,m[1],p);for(var i=0;i<cs.length;i++)x[cs[i]]=0;return{b:x,c:cs}}
+function count(b,p){var n=0;for(var i=0;i<81;i++)if(b[i]===p)n++;return n}
+// winner after a move: returns 1/2 or 0
+function judge(b,toMove,need){var a=count(b,1),c=count(b,2);
+  if(need>=9){if(c===0)return 1;if(a===0)return 2}else{if(a-c>=need)return 1;if(c-a>=need)return 2;if(c===0)return 1;if(a===0)return 2}
+  if(!moves(b,toMove).length)return 3-toMove;return 0}
+// ---- AI ----
+var nodes,deadline,stop;
+function danger(b,p){// own pieces that the opponent can capture next move (rough): count
+  var o=3-p,ms=moves(b,o),best=0;for(var i=0;i<ms.length;i++){var x=b.slice();x[ms[i][1]]=o;x[ms[i][0]]=0;var n=caps(x,ms[i][1],o).length;if(n>best)best=n}return best}
+function evalB(b,p){var o=3-p,v=(count(b,p)-count(b,o))*100;
+  for(var i=0;i<81;i++){if(!b[i])continue;var r=i/9|0,c=i%9,s=(b[i]===p?1:-1),adj=0;
+    for(var d=0;d<4;d++){var rr=r+DIRS[d][0],cc=c+DIRS[d][1];if(rr>=0&&rr<9&&cc>=0&&cc<9&&b[rr*9+cc]===b[i])adj++}
+    v+=s*adj*3;if(CORN[i])v-=s*8}
+  return v}
+function search(b,p,me,depth,al,be,need){nodes++;if((nodes&1023)===0&&Date.now()>deadline)stop=true;
+  var w=judge(b,p,need);if(w)return w===me?100000+depth:-100000-depth;
+  if(depth===0)return evalB(b,me)-(p!==me?0:0);
+  var ms=moves(b,p),sc=[],i;
+  for(i=0;i<ms.length;i++){var r=play(b,ms[i],p);sc.push({b:r.b,k:r.c.length})}
+  sc.sort(function(x,y){return y.k-x.k});
+  if(p===me){var v=-1e9;for(i=0;i<sc.length;i++){var t=search(sc[i].b,3-p,me,depth-1,al,be,need);if(t>v)v=t;if(v>al)al=v;if(al>=be||stop)break}return v}
+  else{var v2=1e9;for(i=0;i<sc.length;i++){var t2=search(sc[i].b,3-p,me,depth-1,al,be,need);if(t2<v2)v2=t2;if(v2<be)be=v2;if(al>=be||stop)break}return v2}}
+function think(b,p,lv,need){var ms=moves(b,p);if(!ms.length)return null;
+  if(lv===1){var cp=ms.filter(function(m){return play(b,m,p).c.length>0});
+    if(cp.length&&Math.random()<0.8)return cp[Math.floor(Math.random()*cp.length)];
+    var safe=ms.filter(function(m){return danger(play(b,m,p).b,p)===0});
+    var pool=(safe.length&&Math.random()<0.4)?safe:ms;return pool[Math.floor(Math.random()*pool.length)]}
+  nodes=0;stop=false;deadline=Date.now()+(lv===2?900:1800);
+  var maxD=lv===2?2:4,best=ms[0],cand=ms.map(function(m){return{m:m,r:play(b,m,p),s:0}});
+  for(var d=lv===2?2:2;d<=maxD;d++){var al=-1e9,bm=null,bs=-1e9,list=[];
+    for(var i=0;i<cand.length;i++){var s=search(cand[i].r.b,3-p,p,d-1,al,1e9,need)+Math.random()*2;if(stop&&d>2)break;cand[i].s=s;if(s>bs){bs=s;bm=cand[i].m}if(s>al)al=s}
+    if(stop&&d>2)break;best=bm||best;cand.sort(function(x,y){return y.s-x.s});if(bs>50000)break}
+  return best}
+if(typeof module!=='undefined'){module.exports={init:init,moves:moves,caps:caps,play:play,judge:judge,think:think,count:count};return}
+// ---- UI ----
+var b,turn,mode,need,first,hist,busy,done,sel,last,lastCap,ply,tmr;
+function rk(){return 'm'+mode+'_w'+need}
+function names(){$('na').textContent=mode?'あなた（歩）':'手前（歩）';$('nb2').textContent=mode?'あいて（と）':'奥（と）'}
+function msg(t){$('msg').textContent=t}
+function showRec(){if(!mode){$('rc').textContent='';return}var r=rec[rk()]||{w:0,l:0,d:0};$('rc').textContent='この強さ・勝ちの決め方の記録：'+r.w+'勝 '+r.l+'敗 '+r.d+'分'}
+function render(){var bd=$('bd'),ms=(!done&&!busy&&(mode===0||turn===1))?moves(b,turn):[],from={},dst={};
+  for(var i=0;i<ms.length;i++){from[ms[i][0]]=1;if(sel===ms[i][0])dst[ms[i][1]]=1}
+  var h='';for(i=0;i<81;i++){var cl='c';if(from[i])cl+=' ok';if(dst[i])cl+=' dst';if(sel===i)cl+=' sel';else if(last&&last[1]===i)cl+=' ls mv';else if(last&&last[0]===i)cl+=' ls';if(lastCap.indexOf(i)>=0&&!b[i])cl+=' cap';
+    h+='<div class="'+cl+'" data-i="'+i+'">'+(b[i]===1?'<span class="pc a">歩</span>':b[i]===2?'<span class="pc b">と</span>':'')+'</div>'}
+  bd.innerHTML=h;$('ca').textContent=9-count(b,2);$('cb').textContent=9-count(b,1);
+  $('pa').className='ca'+(turn===1&&!done?' turn':'');$('pb').className='cb2'+(turn===2&&!done?' turn':'')}
+function finish(w,why){done=true;var t;
+  if(mode){var r=rec[rk()]||{w:0,l:0,d:0};if(w===1){r.w++;t='あなたの勝ち！'}else if(w===2){r.l++;t='コンピュータの勝ち'}else{r.d++;t='引き分け'}rec[rk()]=r;save()}
+  else t=w===1?'手前（歩）の勝ち！':w===2?'奥（と）の勝ち！':'引き分け';
+  msg(t+(why?'（'+why+'）':''));showRec();try{gtag('event','hasami_end',{mode:mode,need:need,winner:w})}catch(e){}}
+function after(){var w=judge(b,turn,need);
+  if(w){var why=!moves(b,turn).length&&count(b,1)&&count(b,2)?'動けるこまがなくなった':'';finish(w,why);render();return}
+  if(ply>=LIMIT){var a=count(b,1),c=count(b,2);finish(a>c?1:c>a?2:0,LIMIT+'手で取った数の判定');render();return}
+  render();
+  if(mode&&turn===2){busy=true;msg('コンピュータが考えています…');render();tmr=setTimeout(function(){var m=think(b,2,mode,need);busy=false;if(m)doMove(m)},60)}
+  else msg(mode?'あなたの番です（歩）':(turn===1?'手前（歩）の番':'奥（と）の番'))}
+function doMove(m){hist.push({b:b.slice(),turn:turn,last:last,lastCap:lastCap,ply:ply});var r=play(b,m,turn);b=r.b;last=m;lastCap=r.c;sel=null;turn=3-turn;ply++;after()}
+function newGame(){clearTimeout(tmr);mode=+$('md').value;need=+$('wn').value;first=+$('fs').value;b=init();turn=first;hist=[];busy=false;done=false;sel=null;last=null;lastCap=[];ply=0;names();showRec();after();try{gtag('event','hasami_start',{mode:mode,need:need})}catch(e){}}
+function undo(){if(busy||!hist.length)return;clearTimeout(tmr);var h=hist.pop();
+  if(mode&&h.turn===2&&hist.length)h=hist.pop();
+  if(mode&&h.turn===2){hist.push(h);return}
+  b=h.b;turn=h.turn;last=h.last;lastCap=h.lastCap;ply=h.ply;done=false;sel=null;after()}
+$('bd').addEventListener('click',function(e){var t=e.target.closest('.c');if(!t||done||busy)return;if(mode&&turn!==1)return;var i=+t.getAttribute('data-i');
+  if(b[i]===turn){sel=(sel===i)?null:i;render();return}
+  if(sel!==null&&b[i]===0){var ms=moves(b,turn);for(var k=0;k<ms.length;k++)if(ms[k][0]===sel&&ms[k][1]===i){doMove(ms[k]);return}}
+  sel=null;render()});
+$('ng').onclick=newGame;$('ud').onclick=undo;
+['md','fs','wn'].forEach(function(id){$(id).onchange=newGame});
+document.addEventListener('keydown',function(e){if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;var k=e.key.toLowerCase();if(k==='n')newGame();else if(k==='z')undo();else if(k==='escape'){sel=null;render()}});
+newGame();
+})();
+</script>
+</body>
+</html>
