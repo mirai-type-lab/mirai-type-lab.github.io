@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スネークゲーム 無料｜ブラウザで遊べるヘビゲーム・スマホはスワイプ</title>
+<meta name="description" content="ブラウザですぐ遊べるスネークゲーム（ヘビゲーム）。エサを食べるとヘビがのび、壁や自分の体にぶつかったら終わり。速さ3段階・盤の広さ3種類・壁を通りぬけるモード。スマホはスワイプかボタン、PCは矢印キー・WASD。自己ベストはブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/snake/">
+<meta property="og:title" content="スネークゲーム（ヘビゲーム）">
+<meta property="og:description" content="登録なし。エサを食べてヘビをのばそう。スワイプ・矢印キーで遊べる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/snake/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "スネークゲーム", "url": "https://mirai-type-lab.github.io/snake/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "スネークゲームのルールは？", "acceptedAnswer": {"@type": "Answer", "text": "ヘビを上下左右に動かしてエサを食べます。食べるたびに1マスのびて1点。壁や自分の体にぶつかったら終わりです。"}}, {"@type": "Question", "name": "スマホでも遊べますか？", "acceptedAnswer": {"@type": "Answer", "text": "遊べます。盤の上をスワイプするか、下の矢印ボタンで向きを変えます。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。自己ベストはこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+#cv{display:block;width:100%;max-width:440px;margin:10px auto;border-radius:10px;background:#1f2430;touch-action:none}
+.stat{display:flex;justify-content:center;gap:16px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:4px 0 0;min-height:1.8em}
+.t3{grid-template-columns:repeat(3,1fr)}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center;margin:8px auto;touch-action:manipulation}
+.pad button{font-size:22px;border:1px solid #cdd5e3;border-radius:10px;background:#f3f6fb;cursor:pointer}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+label.ck{font-size:14px;display:flex;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>スネークゲーム</h1>
+<p class="sub">登録なし・スマホはスワイプ、PCは矢印キー。エサを食べてヘビをのばそう</p>
+<div class="card">
+<div class="row"><span class="k">速さ</span></div>
+<div class="tabs t3" id="sp"><button data-v="0">ゆっくり</button><button data-v="1" class="on">ふつう</button><button data-v="2">はやい</button></div>
+<div class="row"><span class="k">盤の広さ</span></div>
+<div class="tabs t3" id="sz"><button data-v="12">せまい 12</button><button data-v="16" class="on">ふつう 16</button><button data-v="22">ひろい 22</button></div>
+<label class="ck"><input type="checkbox" id="wr"> 壁を通りぬける（反対側から出てくる）</label>
+<div class="stat"><span>点数 <b id="sc">0</b></span><span>長さ <b id="ln">3</b></span><span>自己ベスト <b id="bs">0</b></span></div>
+<canvas id="cv" width="440" height="440"></canvas>
+<p id="msg">「スタート」かスペースキーで始まります</p>
+<div class="btns" style="justify-content:center"><button id="go">スタート</button><button id="ps" class="s">一時停止</button></div>
+<div class="pad"><button class="u" data-d="0" aria-label="上">▲</button><button class="l" data-d="3" aria-label="左">◀</button><button class="d" data-d="2" aria-label="下">▼</button><button class="r" data-d="1" aria-label="右">▶</button></div>
+<p class="note">自己ベストは「速さ×広さ×壁の通りぬけ」ごとに、このブラウザの中だけに保存します。キー：矢印・WASDで向き、スペースでスタート／一時停止。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① ヘビは止まらずに進み続けます。上下左右に向きを変えて、赤いエサを食べましょう。</p>
+<p>② エサを1つ食べると1マスのびて1点。エサは空いている場所にまた出てきます。</p>
+<p>③ 壁（通りぬけなしの時）か、自分の体にぶつかったら終わり。真うしろには曲がれません。</p>
+</div>
+<h2>長く生きるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>壁ぞいを回る</b>：体が長くなったら、盤の外側をぐるっと回るように動くと、自分の体で行き止まりを作りにくくなります。</p>
+<p>・<b>しっぽを追いかける</b>：迷ったら自分のしっぽの方へ。しっぽは進むと空くので、そこが一番安全な逃げ道です。</p>
+<p>・<b>すき間に入らない</b>：体で囲まれた狭い場所にエサがあっても、出口が無いなら後回しにしましょう。</p>
+<p>・<b>連打しすぎない</b>：短い間に2回押した向きは順番に使うので、Uターンは「右→下」のように2回で入れられます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>スマホでも遊べますか？</dt><dd>遊べます。盤の上をスワイプするか、下の矢印ボタンを使ってください。</dd>
+<dt>速くなりますか？</dt><dd>5点ごとに少しずつ速くなります（上限あり）。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。自己ベストはこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/2048/?utm_source=snake&amp;utm_medium=site&amp;utm_campaign=2048">2048</a><a href="https://mirai-type-lab.github.io/mine/?utm_source=snake&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/hannou/?utm_source=snake&amp;utm_medium=site&amp;utm_campaign=hannou">反応速度テスト</a><a href="https://mirai-type-lab.github.io/shinkeisuijaku/?utm_source=snake&amp;utm_medium=site&amp;utm_campaign=shinkeisuijaku">神経衰弱</a><a href="https://mirai-type-lab.github.io/lightsout/?utm_source=snake&amp;utm_medium=site&amp;utm_campaign=lightsout">ライツアウト</a><a href="https://mirai-type-lab.github.io/?utm_source=snake&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$('cv'),cx=cv.getContext('2d');
+var SP=1,N=16,WR=false,snake,dir,q,food,score,timer=null,state='idle',started=false;
+var DX=[0,1,0,-1],DY=[-1,0,1,0],BASE=[200,140,95];
+function key(){return 'snake_best_'+SP+'_'+N+'_'+(WR?1:0)}
+function best(){try{return +localStorage.getItem(key())||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem(key(),v)}catch(e){}}
+function tabs(id,f){var b=$(id).querySelectorAll('button');b.forEach(function(x){x.onclick=function(){if(state==='run')return;b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');f(+x.dataset.v);reset()}})}
+tabs('sp',function(v){SP=v});tabs('sz',function(v){N=v});
+$('wr').onchange=function(){if(state==='run'){this.checked=WR;return}WR=this.checked;reset()};
+function place(){var free=[],occ={};snake.forEach(function(p){occ[p[0]+','+p[1]]=1});for(var y=0;y<N;y++)for(var x=0;x<N;x++)if(!occ[x+','+y])free.push([x,y]);food=free.length?free[Math.floor(Math.random()*free.length)]:null}
+function reset(){stop();var m=Math.floor(N/2);snake=[[m,m],[m-1,m],[m-2,m]];dir=1;q=[];score=0;place();state='idle';started=false;$('msg').textContent='「スタート」かスペースキーで始まります';$('go').textContent='スタート';$('ps').textContent='一時停止';ui();draw()}
+function ui(){$('sc').textContent=score;$('ln').textContent=snake.length;$('bs').textContent=best()}
+function interval(){return Math.max(BASE[SP]*0.55,BASE[SP]-Math.floor(score/5)*BASE[SP]*0.05)}
+function stop(){if(timer){clearTimeout(timer);timer=null}}
+function loop(){timer=setTimeout(function(){step();if(state==='run')loop()},interval())}
+function start(){if(state==='over')reset();if(state==='run')return;state='run';if(!started){started=true;try{gtag('event','snake_start',{sp:SP,n:N,wrap:WR?1:0})}catch(e){}}$('msg').textContent='';$('ps').textContent='一時停止';loop()}
+function pause(){if(state==='run'){state='pause';stop();$('msg').textContent='一時停止中（スペースで再開）';$('ps').textContent='再開'}else if(state==='pause'){start()}}
+function turn(d){var last=q.length?q[q.length-1]:dir;if(d===last||(d+2)%4===last)return;if(q.length<3)q.push(d);if(state==='idle')start()}
+function step(){if(q.length)dir=q.shift();var h=snake[0],nx=h[0]+DX[dir],ny=h[1]+DY[dir];
+ if(WR){nx=(nx+N)%N;ny=(ny+N)%N}else if(nx<0||ny<0||nx>=N||ny>=N)return over();
+ var eat=food&&nx===food[0]&&ny===food[1];
+ var body=eat?snake:snake.slice(0,-1);
+ for(var i=0;i<body.length;i++)if(body[i][0]===nx&&body[i][1]===ny)return over();
+ snake.unshift([nx,ny]);if(eat){score++;place();if(!food){draw();return over(true)}}else snake.pop();ui();draw()}
+function over(win){state='over';stop();var b=best(),nb=score>b;if(nb)setBest(score);ui();
+ $('msg').textContent=(win?'盤がうまりました！ ':'ゲームオーバー　')+score+'点'+(nb?'（自己ベスト更新！）':'')+'　もう一度は「スタート」';$('go').textContent='もう一度';draw(true);
+ try{gtag('event','snake_end',{sp:SP,n:N,wrap:WR?1:0,score:score})}catch(e){}}
+function draw(dead){var W=cv.width,c=W/N;cx.fillStyle='#1f2430';cx.fillRect(0,0,W,W);
+ cx.fillStyle='#262c3a';for(var y=0;y<N;y++)for(var x=0;x<N;x++)if((x+y)%2)cx.fillRect(x*c,y*c,c,c);
+ if(!WR){cx.strokeStyle='#e07a5f';cx.lineWidth=3;cx.strokeRect(1.5,1.5,W-3,W-3)}
+ if(food){cx.fillStyle='#ff4d4d';cx.beginPath();cx.arc(food[0]*c+c/2,food[1]*c+c/2,c*0.38,0,7);cx.fill()}
+ for(var i=snake.length-1;i>=0;i--){var p=snake[i];cx.fillStyle=i===0?(dead?'#999':'#7be07b'):(dead?'#666':'#3fbf5f');var g=Math.max(1,c*0.08);cx.fillRect(p[0]*c+g,p[1]*c+g,c-2*g,c-2*g)}
+ var h=snake[0];cx.fillStyle='#111';var ex=h[0]*c+c/2+DX[dir]*c*0.18,ey=h[1]*c+c/2+DY[dir]*c*0.18,o=c*0.16;
+ cx.beginPath();cx.arc(ex+DY[dir]*o,ey-DX[dir]*o,c*0.08,0,7);cx.arc(ex-DY[dir]*o,ey+DX[dir]*o,c*0.08,0,7);cx.fill()}
+document.addEventListener('keydown',function(e){var m={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3,w:0,d:1,s:2,a:3,W:0,D:1,S:2,A:3};
+ if(e.target.tagName==='INPUT')return;
+ if(e.key in m){e.preventDefault();turn(m[e.key])}else if(e.key===' '){e.preventDefault();if(state==='run'||state==='pause')pause();else start()}});
+var sx=null,sy=null;
+cv.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;e.preventDefault()},{passive:false});
+cv.addEventListener('touchmove',function(e){if(sx===null)return;var t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>24){turn(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));sx=t.clientX;sy=t.clientY}e.preventDefault()},{passive:false});
+cv.addEventListener('touchend',function(){sx=null});
+document.querySelectorAll('.pad button').forEach(function(b){b.addEventListener('click',function(){turn(+b.dataset.d)})});
+$('go').onclick=start;$('ps').onclick=pause;
+window.__snake={get:function(){return{snake:snake,dir:dir,score:score,state:state,food:food}},step:step,turn:turn,setFood:function(x,y){food=[x,y];draw()},stop:stop};
+reset();
+})();
+</script>
+</body>
+</html>
