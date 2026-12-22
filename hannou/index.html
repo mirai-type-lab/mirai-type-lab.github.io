@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反応速度テスト｜反射神経をミリ秒で測る・5回の平均・自己ベスト</title>
+<meta name="description" content="画面が緑に変わったらタップするだけの反応速度テスト（反射神経チェック）。5回・10回の平均と最速、ばらつき、フライング回数、自己ベストを表示。スマホ・PC対応、スペースキーでもOK。送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hannou/">
+<meta property="og:title" content="反応速度テスト（反射神経をミリ秒で）">
+<meta property="og:description" content="緑になったらタップ。5回の平均と自己ベスト。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hannou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "反応速度テスト（反射神経チェック）", "url": "https://mirai-type-lab.github.io/hannou/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どうやって測るの？", "acceptedAnswer": {"@type": "Answer", "text": "画面が赤から緑に変わった瞬間にタップ（またはスペースキー）します。緑になってから押すまでの時間をミリ秒（1000分の1秒）で表示します。緑になるまでの待ち時間は毎回ランダムです。"}}, {"@type": "Question", "name": "結果が端末によって違うのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "画面の表示の遅れ（リフレッシュレート）や、タッチパネル・マウス・キーボードの反応の遅れも時間に含まれるためです。くらべる時は同じ端末・同じ押し方で測ってください。"}}, {"@type": "Question", "name": "フライングはどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "緑になる前に押すとフライングとして記録されず、その回をやり直します。フライングの回数は結果に表示します。"}}, {"@type": "Question", "name": "記録はどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。自己ベストはお使いのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+#pad{user-select:none;-webkit-user-select:none;touch-action:manipulation;border-radius:12px;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:700;cursor:pointer;background:#2a5bd7;font-size:20px;padding:12px}
+#pad.wait{background:#c0392b}#pad.go{background:#1e9e4a}#pad.early{background:#e67e22}
+#pad small{font-size:13px;font-weight:400;opacity:.9;margin-top:6px}
+#pad .ms{font-size:44px;font-variant-numeric:tabular-nums}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>反応速度テスト</h1>
+<p class="sub">赤 → 緑に変わったらすぐタップ（スペースキーでもOK）</p>
+<div class="card">
+<div class="row"><span class="k">回数</span><select id="n"><option value="5" selected>5回</option><option value="10">10回</option><option value="3">3回</option></select></div>
+<div id="pad" tabindex="0"><div>タップしてスタート</div><small>緑になった瞬間に押してください</small></div>
+<div class="res" id="res"><p>まだ記録はありません。</p></div>
+<div class="tw"><table id="tb" class="hide"><thead><tr><th>回</th><th>反応時間</th></tr></thead><tbody></tbody></table></div>
+<div class="btns"><button class="s" id="reset">最初から</button><button class="s" id="clr">自己ベストを消す</button></div>
+</div>
+<h2>測り方のコツ</h2>
+<ul class="note" style="padding-left:1.2em;font-size:13px;color:#444">
+<li>くらべる時は同じ端末・同じ指（同じキー）で。画面やタッチパネルの遅れも時間に入ります。</li>
+<li>緑になるまでの待ち時間は1.5〜4.5秒のランダム。先読みして押すとフライングになります。</li>
+<li>1回目は慣れていないことが多いので、平均は5回以上で見るのがおすすめです。</li>
+<li>運転や機械の操作に向いているかの判断や、体の状態の診断には使えません。遊び・目安としてお使いください。</li>
+</ul>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>結果が端末によって違うのはなぜ？</dt><dd>画面の表示の遅れ（リフレッシュレート）や、タッチ・マウス・キーボードの反応の遅れも時間に含まれるためです。</dd>
+<dt>フライングはどうなる？</dt><dd>緑になる前に押すとその回は記録せずにやり直します。フライングの回数は結果に出ます。</dd>
+<dt>「ばらつき」とは？</dt><dd>各回の反応時間の標準偏差です。小さいほど毎回同じ速さで押せています。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。自己ベストはこのブラウザの中だけに保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/typing/?utm_source=hannou&amp;utm_medium=site&amp;utm_campaign=typing">タイピング練習</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=hannou&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/hyakumasu/?utm_source=hannou&amp;utm_medium=site&amp;utm_campaign=hyakumasu">100マス計算</a><a href="https://mirai-type-lab.github.io/timer/?utm_source=hannou&amp;utm_medium=site&amp;utm_campaign=timer">ストップウォッチ</a><a href="https://mirai-type-lab.github.io/?utm_source=hannou&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var pad=document.getElementById('pad'),res=document.getElementById('res'),tb=document.getElementById('tb'),nSel=document.getElementById('n');
+var state='idle',timer=null,t0=0,times=[],early=0;
+function best(){try{var v=parseFloat(localStorage.getItem('hannou_best_'+nSel.value));return isNaN(v)?null:v}catch(e){return null}}
+function setBest(v){try{localStorage.setItem('hannou_best_'+nSel.value,String(v))}catch(e){}}
+function show(h,c){pad.className=c||'';pad.innerHTML=h}
+function now(){return performance.now()}
+function arm(){state='wait';show('<div>待って…</div><small>緑になったら押す</small>','wait');
+ timer=setTimeout(function(){state='go';t0=now();show('<div class="ms">押して！</div>','go')},1500+Math.random()*3000)}
+function stats(){var n=times.length;if(!n)return null;var s=0,m=Infinity;times.forEach(function(x){s+=x;if(x<m)m=x});var a=s/n,v=0;times.forEach(function(x){v+=(x-a)*(x-a)});return {avg:a,min:m,sd:Math.sqrt(v/n),n:n}}
+function render(){var st=stats(),b=best();var tbody=tb.querySelector('tbody');tbody.innerHTML='';
+ times.forEach(function(x,i){var tr=document.createElement('tr');tr.innerHTML='<td>'+(i+1)+'回目</td><td>'+Math.round(x)+' ms</td>';tbody.appendChild(tr)});
+ tb.className=times.length?'':'hide';
+ var h='';if(st){h+='<div class="big">平均 '+Math.round(st.avg)+' ms</div><p>最速 '+Math.round(st.min)+' ms ／ ばらつき ±'+Math.round(st.sd)+' ms ／ '+st.n+'/'+nSel.value+'回 ／ フライング '+early+'回</p>'}else h+='<p>まだ記録はありません。</p>';
+ h+='<p>自己ベスト（'+nSel.value+'回の平均で更新）：'+(b?Math.round(b)+' ms':'まだなし')+'</p>';res.innerHTML=h}
+function hit(){
+ if(state==='idle'||state==='done'){if(state==='done'){times=[];early=0}arm();render();return}
+ if(state==='wait'){clearTimeout(timer);early++;state='early';show('<div>フライング！</div><small>タップしてこの回をやり直し</small>','early');render();return}
+ if(state==='early'||state==='shown'){arm();return}
+ if(state==='go'){var t=now()-t0;times.push(t);var total=+nSel.value;
+  if(times.length>=total){state='done';var st=stats(),b=best(),nb=(b===null||st.avg<b);if(nb)setBest(st.avg);
+   show('<div class="ms">'+Math.round(st.avg)+' ms</div><small>平均（'+total+'回）'+(nb?'　自己ベスト更新！':'')+'<br>タップでもう一度</small>','')}
+  else{state='shown';show('<div class="ms">'+Math.round(t)+' ms</div><small>'+times.length+'/'+total+'回　タップで次へ</small>','')}
+  render()}
+}
+pad.addEventListener('pointerdown',function(e){e.preventDefault();hit()});
+document.addEventListener('keydown',function(e){if(e.code==='Space'||e.key==='Enter'){if(e.target.tagName==='SELECT'||e.target.tagName==='BUTTON')return;e.preventDefault();if(!e.repeat)hit()}});
+function reset(){clearTimeout(timer);state='idle';times=[];early=0;show('<div>タップしてスタート</div><small>緑になった瞬間に押してください</small>','');render()}
+document.getElementById('reset').onclick=reset;nSel.onchange=reset;
+document.getElementById('clr').onclick=function(){try{localStorage.removeItem('hannou_best_'+nSel.value)}catch(e){}render()};
+render();
+})();
+</script>
+</body>
+</html>
