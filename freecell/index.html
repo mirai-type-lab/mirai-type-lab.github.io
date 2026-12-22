@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>フリーセル 無料｜ゲーム番号つき・スマホはタップで移動・1手もどす</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のフリーセル。1〜32000のゲーム番号で同じ配りをもう一度・友だちと同じ問題、カードをタップすると置ける所へ自動で動く、まとめて移動、1手もどす・ヒント・安全な札は自動で組札へ。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/freecell/">
+<meta property="og:title" content="フリーセル（ゲーム番号つき）">
+<meta property="og:description" content="登録なし。タップで動かせるフリーセル。番号で同じ配りを遊べます。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/freecell/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"フリーセル","url":"https://mirai-type-lab.github.io/freecell/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"必ず解けますか？","acceptedAnswer":{"@type":"Answer","text":"フリーセルはほとんどの配りが解けます。ゲーム番号1〜32000では、11982番が解けない配りとして知られています。"}},{"@type":"Question","name":"何枚まとめて動かせますか？","acceptedAnswer":{"@type":"Answer","text":"（空いているフリーセルの数＋1）×2の（空いている列の数）乗まで。空いた列へ動かす時は、その列を数に入れません。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。勝ち数・最速タイムはこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+#bd{overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:8px;margin-top:8px}
+.top,.tab{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.tab{margin-top:10px;min-height:300px}
+.pile{position:relative;aspect-ratio:5/7;border-radius:6px;border:1px dashed rgba(255,255,255,.35)}
+.col{position:relative}
+.c{position:absolute;left:0;width:100%;aspect-ratio:5/7;border-radius:6px;background:#fff;border:1px solid #9aa;box-shadow:0 1px 2px rgba(0,0,0,.25);font-weight:700;font-size:clamp(9px,3vw,16px);line-height:1.05;padding:2px 3px;cursor:pointer;overflow:hidden}
+.c .s2{position:absolute;right:3px;bottom:1px;font-size:clamp(13px,5vw,26px)}
+.c.r{color:#c62828}.c.k{color:#1b1f2a}
+.c.b{background:repeating-linear-gradient(45deg,#2a5bd7 0 4px,#4a78e6 4px 8px);border-color:#fff;cursor:default}
+.c.sel{outline:3px solid #ffd54f;outline-offset:-1px}
+.c.ng{animation:ng .25s}
+@keyframes ng{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.pile .lb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font-size:clamp(14px,5vw,26px)}
+.stat{display:flex;justify-content:center;gap:14px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+</style>
+<style>.c{padding:1px 2px}.top .gap{display:none}#gn{width:6.5em}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>フリーセル</h1>
+<p class="sub">登録なし・カードをタップすると置ける所へ自動で動きます。ゲーム番号で同じ配りをもう一度</p>
+<div class="card">
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="32000" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で配る</button></span></div>
+<div class="stat"><span>手数 <b id="mv">0</b></span><span>タイム <b id="tm">0:00</b></span><span>勝ち <b id="wn">0</b>／<b id="pl">0</b></span><span>最速 <b id="bs">-</b></span></div>
+<div id="bd"><div class="top" id="top"></div><div class="tab" id="tab"></div></div>
+<p id="msg">カードをタップ：置ける所へ動きます。2回目のタップで別の置き場所へ</p>
+<div class="btns" style="justify-content:center"><button id="nw">新しいゲーム</button><button id="ud" class="s">1手もどす</button><button id="hn" class="s">ヒント</button><button id="rs" class="s">最初から</button></div>
+<p class="row" style="justify-content:center;font-size:13px"><label><input type="checkbox" id="ap" checked> もう使わない札は自動で組札へ</label></p>
+<p class="note">左上4つがフリーセル（1枚ずつ置ける空き場所）、右上4つが組札です。勝ち数・最速タイムはこのブラウザの中だけに保存します。キー：Z＝1手もどす、H＝ヒント、N＝新しいゲーム。<span id="share"></span></p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 52枚が最初から全部表で8列に配られます。目標は、右上の4つの組札にAから順にKまで積むことです。</p>
+<p>② 列には、数が1つ小さく、色（赤・黒）がちがうカードを重ねられます。空いた列にはどのカードでも置けます。</p>
+<p>③ 左上のフリーセルには、どのカードでも1枚ずつ置けます（4か所）。</p>
+<p>④ 動かせるのは本来1枚ずつですが、フリーセルと空き列を使って運べる枚数までは、つながった列をまとめて動かせます：（空いているフリーセル＋1）×2<sup>空き列の数</sup>枚。空いた列へ動かす時は、その列は数に入れません。</p>
+</div>
+<h2>うまくなるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>フリーセルは最後の手段</b>：埋まるほどまとめて動かせる枚数が減ります。2つ以上埋めたら、空ける手を先に考えましょう。</p>
+<p>・<b>空き列はフリーセル2つ分以上の値うち</b>：早めに1列空けると、ぐっと楽になります。短い列から片づけるのが近道です。</p>
+<p>・<b>Aと2の上にあるカードを先にどかす</b>：埋まっているAを掘り出す順番を最初に考えます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>必ず解けますか？</dt><dd>フリーセルはほとんどの配りが解けます。ゲーム番号1〜32000では、11982番が解けない配りとして知られています。</dd>
+<dt>ゲーム番号とは？</dt><dd>番号ごとに配り方が決まっていて、同じ番号なら何度でも・だれでも同じ配りになります（昔からあるフリーセルの番号の決め方と同じ並びです）。ページのアドレスの最後に ?g=番号 を付けて送れば、友だちと同じ問題で勝負できます。</dd>
+<dt>何枚まとめて動かせますか？</dt><dd>（空いているフリーセルの数＋1）×2の（空いている列の数）乗まで。空いた列へ動かす時は、その列を数に入れません。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。勝ち数・最速タイムはこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/solitaire/?utm_source=freecell&amp;utm_medium=site&amp;utm_campaign=solitaire">ソリティア</a><a href="https://mirai-type-lab.github.io/shinkeisuijaku/?utm_source=freecell&amp;utm_medium=site&amp;utm_campaign=shinkeisuijaku">神経衰弱</a><a href="https://mirai-type-lab.github.io/mahjong/?utm_source=freecell&amp;utm_medium=site&amp;utm_campaign=mahjong">麻雀</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=freecell&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/2048/?utm_source=freecell&amp;utm_medium=site&amp;utm_campaign=2048">2048</a><a href="https://mirai-type-lab.github.io/mine/?utm_source=freecell&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/?utm_source=freecell&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var SU=['♣','♦','♥','♠'],RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+var $=function(i){return document.getElementById(i)};
+var S,hist,game=1,t0=0,tick=null,done=false,lastTap=null,counted=false;
+function red(c){return c.s==1||c.s==2}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rec(){var r;try{r=JSON.parse(ls('fc_rec')||'null')}catch(e){}return r||{w:0,p:0,b:0}}
+function saveRec(r){ls('fc_rec',JSON.stringify(r))}
+// 昔からあるフリーセルの番号の決め方（線形合同法）
+function msDeal(n){
+  var seed=n,deck=[],i;for(i=0;i<52;i++)deck.push(i);
+  function rnd(){seed=(seed*214013+2531011)%2147483648;return Math.floor(seed/65536)}
+  var tb=[[],[],[],[],[],[],[],[]],left=52,k=0;
+  while(left>0){var j=rnd()%left;var c=deck[j];deck[j]=deck[left-1];left--;tb[k%8].push({r:Math.floor(c/4)+1,s:c%4});k++}
+  return tb;
+}
+function deal(n){
+  game=n;S={fc:[null,null,null,null],fd:[0,0,0,0],tb:msDeal(n),mv:0,el:0};
+  hist=[];done=false;lastTap=null;counted=false;if(tick){clearInterval(tick);tick=null}
+  $('gn').value=n;
+  try{history.replaceState(null,'','?g='+n)}catch(e){}
+  $('share').textContent=' この配りのアドレス：…/freecell/?g='+n;
+  render();msg('ゲーム '+n+'。カードをタップ：置ける所へ動きます');
+  try{gtag('event','freecell_start',{game:n})}catch(e){}
+}
+function startClock(){if(!counted){counted=true;var r=rec();r.p++;saveRec(r)}
+  if(!tick&&!done){t0=Date.now()-S.el*1000;tick=setInterval(function(){S.el=Math.floor((Date.now()-t0)/1000);$('tm').textContent=fmt(S.el)},500)}}
+function fmt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function snap(){return JSON.stringify({fc:S.fc,fd:S.fd,tb:S.tb,mv:S.mv})}
+function push(){hist.push(snap());if(hist.length>800)hist.shift()}
+function msg(t){$('msg').textContent=t}
+function emptyFc(){var n=0;for(var i=0;i<4;i++)if(!S.fc[i])n++;return n}
+function emptyTb(ex){var n=0;for(var i=0;i<8;i++)if(!S.tb[i].length&&i!==ex)n++;return n}
+function maxMove(toEmpty,dstI){return (emptyFc()+1)*Math.pow(2,emptyTb(toEmpty?dstI:-1)-(0))}
+function seqOk(p,j){for(var k=j;k<p.length-1;k++){if(red(p[k])==red(p[k+1])||p[k].r!=p[k+1].r+1)return false}return true}
+function pick(src){if(src.k=='fc')return [S.fc[src.i]];return S.tb[src.i].slice(src.j)}
+function fdOk(c){return S.fd[c.s]==c.r-1}
+function targets(src){
+  var cards=pick(src),c=cards[0],out=[];
+  if(src.k=='tb'&&!seqOk(S.tb[src.i],src.j))return [];
+  if(cards.length==1&&fdOk(c))out.push({k:'fd',i:c.s});
+  var ne=[],em=[];
+  for(var t=0;t<8;t++){if(src.k=='tb'&&src.i==t)continue;var p=S.tb[t];
+    if(!p.length){if(src.k=='tb'&&src.j==0)continue;if(cards.length<=maxMove(true,t))em.push({k:'tb',i:t})}
+    else{var top=p[p.length-1];if(red(top)!=red(c)&&top.r==c.r+1&&cards.length<=maxMove(false,t))ne.push({k:'tb',i:t})}}
+  var fcs=[];if(cards.length==1&&src.k!='fc'){for(var f=0;f<4;f++)if(!S.fc[f]){fcs.push({k:'fc',i:f});break}}
+  return out.concat(ne,fcs,em);
+}
+function doMove(src,dst){
+  var cards;if(src.k=='fc'){cards=[S.fc[src.i]];S.fc[src.i]=null}else cards=S.tb[src.i].splice(src.j);
+  if(dst.k=='fd')S.fd[dst.i]=cards[0].r;else if(dst.k=='fc')S.fc[dst.i]=cards[0];else S.tb[dst.i]=S.tb[dst.i].concat(cards);
+}
+function move(src,dst){push();doMove(src,dst);S.mv++;startClock();if($('ap').checked)autoSafe();check();render()}
+// もう使わない札：赤なら黒の組札が両方 r-1 以上（黒も同様）。A・2はいつでも
+function safe(c){if(!fdOk(c))return false;if(c.r<=2)return true;
+  var o=red(c)?[0,3]:[1,2];return S.fd[o[0]]>=c.r-1&&S.fd[o[1]]>=c.r-1}
+function autoSafe(){var moved=true;while(moved){moved=false;
+  for(var f=0;f<4;f++){var c=S.fc[f];if(c&&safe(c)){doMove({k:'fc',i:f},{k:'fd',i:c.s});moved=true}}
+  for(var t=0;t<8;t++){var p=S.tb[t];if(p.length){var c2=p[p.length-1];if(safe(c2)){doMove({k:'tb',i:t,j:p.length-1},{k:'fd',i:c2.s});moved=true}}}}}
+function check(){
+  if(S.fd.every(function(v){return v==13})){done=true;if(tick){clearInterval(tick);tick=null}
+    var r=rec();r.w++;if(!r.b||S.el<r.b)r.b=S.el;saveRec(r);msg('クリア！ ゲーム'+game+'を'+S.mv+'手・'+fmt(S.el)+'で。「新しいゲーム」でもう一度');
+    try{gtag('event','freecell_clear',{game:game,moves:S.mv})}catch(e){}}
+}
+function undo(){if(!hist.length)return;var h=JSON.parse(hist.pop());S.fc=h.fc;S.fd=h.fd;S.tb=h.tb;S.mv=h.mv+1;lastTap=null;done=false;render();msg('1手もどしました')}
+function restart(){if(!hist.length)return;var h=JSON.parse(hist[0]);push();S.fc=h.fc;S.fd=h.fd;S.tb=h.tb;S.mv++;lastTap=null;render();msg('最初の配りにもどしました（1手もどすで取り消せます）')}
+function hint(){
+  var best=null,bs=0,srcs=[];
+  for(var f=0;f<4;f++)if(S.fc[f])srcs.push({k:'fc',i:f});
+  for(var t=0;t<8;t++){var p=S.tb[t];for(var j=0;j<p.length;j++)if(seqOk(p,j))srcs.push({k:'tb',i:t,j:j})}
+  srcs.forEach(function(s){targets(s).forEach(function(d){
+    var sc=0,cards=pick(s);
+    if(d.k=='fd')sc=10;
+    else if(d.k=='tb'&&S.tb[d.i].length){sc=4;if(s.k=='fc')sc=7;if(s.k=='tb'&&s.j==0)sc+=4;
+      if(s.k=='tb'&&s.j>0){var under=S.tb[s.i][s.j-1];if(red(under)!=red(cards[0])&&under.r==cards[0].r+1)sc=0}}
+    else if(d.k=='tb'){sc=(s.k=='tb'&&s.j>0)?2:0}
+    else if(d.k=='fc'){sc=(s.k=='tb'&&S.tb[s.i].length<=2)?2:1}
+    if(sc>bs){bs=sc;best={s:s,d:d}}
+  })});
+  render();
+  if(!best){msg('動かせる手がありません。「1手もどす」か「新しいゲーム」へ');return}
+  var el=document.querySelector('[data-src=\''+JSON.stringify(best.s)+'\']');if(el)el.classList.add('sel');
+  var where=best.d.k=='fd'?'組札へ':best.d.k=='fc'?'フリーセルへ':(S.tb[best.d.i].length?(best.d.i+1)+'列目へ':'空いた列へ');
+  msg('ヒント：光っているカード'+(pick(best.s).length>1?'から下（'+pick(best.s).length+'枚）':'')+'を'+where+(bs<=2?'（決め手のない手です）':''));
+}
+function cardEl(c,top){var e=document.createElement('div');e.style.top=top;e.className='c '+(red(c)?'r':'k');e.innerHTML=RK[c.r]+SU[c.s]+'<span class="s2">'+SU[c.s]+'</span>';return e}
+function bind(e,s){e.setAttribute('data-src',JSON.stringify(s));e.onclick=function(){tap(s,e)}}
+function render(){
+  var tp=$('top');tp.innerHTML='';
+  for(var f=0;f<4;f++){var p=document.createElement('div');p.className='pile';var c=S.fc[f];
+    if(c){var e=cardEl(c,'0');bind(e,{k:'fc',i:f});p.appendChild(e)}else p.innerHTML='<div class="lb" style="font-size:11px">空き</div>';tp.appendChild(p)}
+  for(var g=0;g<4;g++){var q=document.createElement('div');q.className='pile';
+    if(S.fd[g]){var e2=cardEl({r:S.fd[g],s:g},'0');e2.style.cursor='default';q.appendChild(e2)}else q.innerHTML='<div class="lb">'+SU[g]+'</div>';tp.appendChild(q)}
+  var tb=$('tab');tb.innerHTML='';var maxH=0;
+  var w=tb.clientWidth?(tb.clientWidth-21)/8:40,ch=w*1.4;
+  var longest=Math.max.apply(null,S.tb.map(function(p){return p.length}));
+  var step=Math.max(14,Math.min(ch*0.32,(Math.max(ch*4,420)-ch)/Math.max(1,longest-1)));
+  for(var t=0;t<8;t++){var col=document.createElement('div');col.className='col';var pp=S.tb[t],y=0;
+    var sp=document.createElement('div');sp.className='pile';sp.setAttribute('data-col',t);col.appendChild(sp);
+    for(var j=0;j<pp.length;j++){var e3=cardEl(pp[j],y+'px');bind(e3,{k:'tb',i:t,j:j});col.appendChild(e3);y+=step}
+    var h=y-step+ch;if(h>maxH)maxH=h;tb.appendChild(col)}
+  tb.style.minHeight=Math.max(maxH,ch*3)+'px';
+  $('mv').textContent=S.mv;$('tm').textContent=fmt(S.el);
+  var r=rec();$('wn').textContent=r.w;$('pl').textContent=r.p;$('bs').textContent=r.b?fmt(r.b):'-';
+}
+function keyOf(d,n){if(d.k=='tb')return JSON.stringify({k:'tb',i:d.i,j:S.tb[d.i].length-n});return JSON.stringify({k:d.k,i:d.i})}
+var tap=function(src,el){
+  if(done)return;
+  var key=JSON.stringify(src);
+  if(lastTap&&lastTap.dstKey==key&&Date.now()-lastTap.t<4000&&lastTap.total>1){
+    var n=(lastTap.n+1)%lastTap.total;var h=JSON.parse(hist.pop());S.fc=h.fc;S.fd=h.fd;S.tb=h.tb;S.mv=h.mv;
+    var o=JSON.parse(lastTap.srcKey);var ts=targets(o);var d=ts[n%ts.length];var cnt=pick(o).length;move(o,d);
+    lastTap={srcKey:lastTap.srcKey,n:n,total:ts.length,t:Date.now(),dstKey:keyOf(d,cnt)};
+    if(!done)msg('もう一度タップすると別の置き場所へ（'+(n+1)+'／'+ts.length+'）');return;
+  }
+  var cards=pick(src);
+  if(src.k=='tb'&&!seqOk(S.tb[src.i],src.j)){ng(el,'つながっていない列はまとめて動かせません');return}
+  var ts2=targets(src);
+  if(!ts2.length){ng(el,cards.length>1?'今は'+cards.length+'枚まとめては動かせません（空きが足りない）':'このカードは今は動かせません');return}
+  var cnt2=cards.length;move(src,ts2[0]);
+  lastTap={srcKey:key,n:0,total:ts2.length,t:Date.now(),dstKey:keyOf(ts2[0],cnt2)};
+  if(!done)msg(ts2.length>1?'もう一度タップすると別の置き場所へ（1／'+ts2.length+'）':'');
+};
+function ng(el,t){el.classList.add('ng');setTimeout(function(){el.classList.remove('ng')},260);msg(t);lastTap=null}
+function newGame(){deal(1+Math.floor(Math.random()*32000))}
+$('nw').onclick=newGame;$('ud').onclick=undo;$('hn').onclick=hint;$('rs').onclick=restart;
+$('go').onclick=function(){var n=parseInt($('gn').value,10);if(!(n>=1&&n<=32000)){msg('ゲーム番号は1〜32000で入れてください');return}deal(n)};
+$('ap').onchange=function(){if($('ap').checked){autoSafe();check();render()}};
+document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT')return;var k=e.key.toLowerCase();if(k=='z')undo();else if(k=='h')hint();else if(k=='n')newGame()});
+window.addEventListener('resize',function(){render()});
+window.__fc={S:function(){return S},targets:targets,move:move,deal:deal,pick:pick};
+var q=parseInt((location.search.match(/[?&]g=(\d+)/)||[])[1],10);
+if(q>=1&&q<=32000)deal(q);else newGame();
+})();
+</script>
+</body>
+</html>
