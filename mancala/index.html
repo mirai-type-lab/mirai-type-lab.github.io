@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>マンカラ（カラハ）無料でコンピュータ対戦｜登録なし・スマホOK・強さ3段階</title>
+<meta name="description" content="ブラウザですぐ遊べるマンカラ（カラハ・6つの穴に4こずつ）。コンピュータ対戦（よわい・ふつう・つよい）と1台でふたり対戦、石の数3〜6こ、自分のゴールで終わるともう1回、横取りルール、1手もどす。成績はブラウザ内だけ・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/mancala/">
+<meta property="og:title" content="マンカラ（コンピュータ対戦）">
+<meta property="og:description" content="登録なし・スマホでタップ。強さ3段階、ふたり対戦、1手もどせる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/mancala/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"マンカラ（カラハ）","url":"https://mirai-type-lab.github.io/mancala/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"自分のゴールで最後の石が止まるとどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"もう1回続けて自分の番になります。"}},{"@type":"Question","name":"横取りとは何ですか？","acceptedAnswer":{"@type":"Answer","text":"最後の石が自分の側の空っぽの穴に入り、向かいの相手の穴に石がある時、その石と最後の1こをまとめて自分のゴールに入れられます。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。強さごとの勝ち・負け・引き分けは、このブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+#bd{display:grid;grid-template-columns:1.4fr repeat(6,1fr) 1.4fr;grid-template-rows:1fr 1fr;gap:5px;background:#8a5a2b;border-radius:18px;padding:8px;margin:10px 0 4px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.15)}
+#bd .p{aspect-ratio:1;border-radius:50%;background:#5e3a17;box-shadow:inset 0 3px 6px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe9b8;font-weight:700;font-size:min(4.6vw,22px);position:relative;user-select:none;cursor:default}
+#bd .p small{font-size:9px;font-weight:400;opacity:.7;line-height:1}
+#bd .p.ok{cursor:pointer;box-shadow:inset 0 3px 6px rgba(0,0,0,.45),0 0 0 3px #ffd84a}
+#bd .p.ls{background:#7a4c1e}
+#bd .s{grid-row:1/3;border-radius:40px;background:#5e3a17;box-shadow:inset 0 3px 8px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe9b8;font-weight:700;font-size:min(6vw,28px)}
+#bd .s small{font-size:9px;font-weight:400;white-space:nowrap}
+#bd .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;max-width:80%;margin-top:2px}
+#bd .dots span{width:5px;height:5px;border-radius:50%;background:#ffd84a}
+.stat{display:flex;justify-content:center;gap:18px;font-size:14px;flex-wrap:wrap;margin-top:6px}
+.stat b{font-size:20px;font-variant-numeric:tabular-nums}
+.turn{outline:2px solid currentColor;border-radius:6px;padding:0 6px}
+.ca{color:#2a5bd7}.cb2{color:#c8352e}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>マンカラ</h1>
+<p class="sub">登録なし・穴の石をひとつずつまいて、自分のゴールにたくさん集める世界で古い遊び（カラハ式・6つの穴）。コンピュータ対戦と、1台でふたり対戦</p>
+<div class="card">
+<div class="row"><span class="k">あいて</span><select id="md"><option value="1">コンピュータ（よわい）</option><option value="2" selected>コンピュータ（ふつう）</option><option value="3">コンピュータ（つよい）</option><option value="0">ふたりで（1台を交代で）</option></select></div>
+<div class="row"><span class="k">先手</span><select id="fs"><option value="0" selected>あなた（青・手前）</option><option value="1">あいて（赤・奥）</option></select></div>
+<div class="row"><span class="k">石の数</span><select id="sn"><option>3</option><option selected>4</option><option>5</option><option>6</option></select><span style="font-size:12px;color:#666">こ（1つの穴に）</span></div>
+<div class="stat"><span id="pa" class="ca"><span id="na">あなた（青）</span> <b id="ca">0</b></span><span id="pb" class="cb2"><span id="nb2">コンピュータ（赤）</span> <b id="cb">0</b></span></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="ng">新しいゲーム</button><button id="ud" class="s">1手もどす</button></div>
+<p class="st" id="rc"></p>
+<p class="note">手前の列（青）があなたの穴、右はしの大きな穴があなたのゴールです。黄色のわくの穴をタップすると、石を1こずつ反時計回り（右→奥の列を左へ）にまきます。相手のゴールには入れません。少し明るい穴は、直前にまいた穴です。勝ち・負け・引き分けは強さと石の数ごとに、このブラウザの中にだけ保存します。キー：1〜6＝穴をえらぶ（左から）、N＝新しいゲーム、Z＝1手もどす。</p>
+</div>
+<h2>ルール（カラハ式）</h2>
+<div class="card" style="font-size:14px">
+<p>① 自分の側に穴が6つ、右はしに自分のゴールがあります。はじめは各穴に石が4こ（3〜6こにも変えられます）。</p>
+<p>② 自分の穴を1つえらび、中の石を全部取って、となりから<b>1こずつ反時計回りに</b>入れていきます。自分のゴールには入れ、<b>相手のゴールはとばします</b>。</p>
+<p>③ 最後の1こが<b>自分のゴールに入ったら、もう1回</b>続けて打てます。</p>
+<p>④ 最後の1こが<b>自分の側の空っぽの穴</b>に入り、向かいの相手の穴に石があれば、<b>向かいの石と最後の1こをまとめて自分のゴールへ</b>（横取り）。</p>
+<p>⑤ どちらかの6つの穴が全部空になったら終わり。残っている側の石は、その側のゴールに入れます。ゴールの石が多いほうの勝ちです。</p>
+</div>
+<h2>勝つコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>ゴールにぴったり止まる穴から先に打つ</b>：ゴールに近い穴ほど、少ない石でぴったり止まれます。もう1回打てる手を続けてつなげましょう。</p>
+<p>・<b>空っぽの穴を作って横取りをねらう</b>：向かいに石がたくさんある空き穴は大きなチャンスです。</p>
+<p>・<b>相手の横取りに気をつける</b>：相手側の空き穴の向かいに石をためると、まとめて取られます。</p>
+<p>・<b>終わり近くは石の数を数える</b>：自分の側に石を残して終われば、その石は全部自分のゴールに入ります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>マンカラとカラハのちがいは？</dt><dd>マンカラは、穴に石をまいて遊ぶゲームのなかま全体の呼び名です。このページはその中でいちばん広く遊ばれている「カラハ」式（6つの穴・ゴールあり・もう1回・横取り）で遊べます。</dd>
+<dt>石が多くて相手のゴールまで回った時は？</dt><dd>相手のゴールはとばして、そのまま相手の穴・自分の穴へ入れ続けます。</dd>
+<dt>横取りは、向かいの穴が空っぽでもできますか？</dt><dd>このページでは、向かいに石がある時だけ横取りします。向かいが空なら最後の1こはそのまま穴に残ります。</dd>
+<dt>コンピュータの強さのちがいは？</dt><dd>よわいは1手先だけを見て、ときどきわざと別の手を選びます。ふつうは5手先、つよいは6手先から時間の許すかぎり深く（ふつう8〜12手先）読んで（もう1回の手も続けて読みます）、ゴールの石の差がいちばん大きくなる手を選びます。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。勝ち・負け・引き分けは、このブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/reversi/?utm_source=mancala&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/checkers/?utm_source=mancala&amp;utm_medium=site&amp;utm_campaign=checkers">チェッカー</a><a href="https://mirai-type-lab.github.io/dots/?utm_source=mancala&amp;utm_medium=site&amp;utm_campaign=dots">ドット＆ボックス</a><a href="https://mirai-type-lab.github.io/yonmoku/?utm_source=mancala&amp;utm_medium=site&amp;utm_campaign=yonmoku">四目ならべ</a><a href="https://mirai-type-lab.github.io/?utm_source=mancala&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// b[0..5] A pits (left->right), b[6] A store, b[7..12] B pits (right->left from A's view), b[13] B store
+var gid=0,b,turn,mode,hist,busy,done,last,KEY='mancala_rec_v1',rec={};
+try{rec=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}}
+function legal(x,t){var o=[],s=t?7:0;for(var i=s;i<s+6;i++)if(x[i]>0)o.push(i);return o}
+// returns {b, t(next turn), over, lastPit, sown[]}
+function sow(x,t,i){x=x.slice();var n=x[i],k=i,sown=[];x[i]=0;var skip=t?6:13,own=t?13:6;
+ while(n>0){k=(k+1)%14;if(k==skip)continue;x[k]++;n--;sown.push(k)}
+ var nt=1-t;if(k==own)nt=t;
+ else{var mine=t?(k>=7&&k<=12):(k>=0&&k<=5);if(mine&&x[k]==1&&x[12-k]>0){x[own]+=x[12-k]+1;x[k]=0;x[12-k]=0}}
+ var ea=0,eb=0;for(var j=0;j<6;j++){ea+=x[j];eb+=x[7+j]}var over=false;
+ if(ea==0||eb==0){x[6]+=ea;x[13]+=eb;for(j=0;j<6;j++){x[j]=0;x[7+j]=0}over=true}
+ return {b:x,t:nt,over:over,last:k,sown:sown}}
+// negamax from perspective of side t
+function search(x,t,dep,al,be){var ms=legal(x,t);
+ if(!ms.length||dep<=0){var v=x[t?13:6]-x[t?6:13];if(!ms.length)v*=100;return v}
+ // order: extra turns first
+ var res=ms.map(function(m){return sow(x,t,m)});
+ var ord=res.map(function(r,i){return i}).sort(function(p,q){return (res[q].t==t)-(res[p].t==t)});
+ for(var ii=0;ii<ord.length;ii++){var r=res[ord[ii]],v;
+  if(r.over){v=(r.b[t?13:6]-r.b[t?6:13])*100}
+  else if(r.t==t)v=search(r.b,t,dep,al,be);  // extra turn: same depth budget
+  else v=-search(r.b,1-t,dep-1,-be,-al);
+  if(v>al)al=v;if(al>=be)break}
+ return al}
+function cpuMove(t){var ms=legal(b,t);if(!ms.length)return null;if(ms.length==1)return ms[0];
+ function score(dep){return ms.map(function(m){var r=sow(b,t,m),v;
+  if(r.over)v=(r.b[t?13:6]-r.b[t?6:13])*100;else if(r.t==t)v=search(r.b,t,dep,-1e9,1e9);else v=-search(r.b,1-t,dep-1,-1e9,1e9);
+  return {m:m,v:v+Math.random()*(mode==1?3:.2)}})}
+ var sc;
+ if(mode==3){var t0=Date.now(),dep=6,dt=0;do{var a=Date.now();sc=score(dep);dt=Date.now()-a;dep++}while(dep<=16&&Date.now()-t0+dt*6<700)}
+ else sc=score(mode==1?1:5);
+ sc.sort(function(p,q){return q.v-p.v});
+ if(mode==1&&sc.length>1&&Math.random()<.3)return sc[1].m;
+ return sc[0].m}
+function dots(n){if(n>24)return '';var h='<div class="dots">';for(var i=0;i<n;i++)h+='<span></span>';return h+'</div>'}
+function draw(){var ok={},ls={};
+ if(!done&&!busy&&(!mode||turn==0))legal(b,turn).forEach(function(i){ok[i]=1});
+ if(last)last.forEach(function(i){ls[i]=1});
+ var h='<div class="s" style="grid-column:1">'+b[13]+'<small>'+(mode?'あいて':'赤')+'</small></div>';
+ for(var c=0;c<6;c++){var i=12-c;h+='<div class="p'+(ok[i]?' ok':'')+(ls[i]?' ls':'')+'" data-i="'+i+'" style="grid-row:1;grid-column:'+(c+2)+'">'+b[i]+dots(b[i])+'</div>'}
+ h+='<div class="s" style="grid-column:8">'+b[6]+'<small>'+(mode?'あなた':'青')+'</small></div>';
+ for(c=0;c<6;c++){h+='<div class="p'+(ok[c]?' ok':'')+(ls[c]?' ls':'')+'" data-i="'+c+'" style="grid-row:2;grid-column:'+(c+2)+'">'+b[c]+dots(b[c])+'</div>'}
+ $('bd').innerHTML=h;$('ca').textContent=b[6];$('cb').textContent=b[13];
+ $('pa').className='ca'+(!done&&turn==0?' turn':'');$('pb').className='cb2'+(!done&&turn==1?' turn':'');
+ var key=mode+'_'+$('sn').value,r0=rec[key]||{w:0,l:0,d:0};$('rc').textContent=mode?('この強さ・石'+$('sn').value+'この成績：'+r0.w+'勝 '+r0.l+'敗 '+r0.d+'分'):'ふたりで対戦（成績は記録しません）'}
+function msg(t){$('msg').textContent=t}
+function nm(t){return t==0?(mode?'あなた（青）':'青'):(mode?'コンピュータ（赤）':'赤')}
+function start(){gid++;mode=+$('md').value;var n=+$('sn').value;b=[];for(var i=0;i<14;i++)b.push(i==6||i==13?0:n);
+ hist=[];busy=false;done=false;last=null;turn=+$('fs').value;$('na').textContent=nm(0);$('nb2').textContent=nm(1);
+ try{gtag('event','mancala_start',{level:mode,seeds:n})}catch(e){}next('')}
+function next(pre){draw();
+ if(mode&&turn==1){busy=true;msg((pre?pre+'　':'')+'コンピュータが考えています…');draw();var g=gid;setTimeout(function(){if(g!=gid||done||turn!=1)return;var m=cpuMove(1);busy=false;if(m!=null)play(m)},600)}
+ else msg((pre?pre+'　':'')+(mode?'あなたの番です':nm(turn)+'の番です'))}
+function play(i){hist.push({b:b.slice(),turn:turn,last:last});var t=turn,r=sow(b,t,i),pre='';
+ var cap=!r.over&&r.t!=t&&r.b[t?13:6]-b[t?13:6]>r.sown.filter(function(k){return k==(t?13:6)}).length;
+ b=r.b;last=r.sown;
+ if(r.over){done=true;draw();finish();return}
+ if(r.t==t)pre=nm(t)+'はゴールでぴったり→もう1回';else if(cap)pre=nm(t)+'が横取り！';
+ turn=r.t;next(pre)}
+function finish(){var w=b[6]>b[13]?0:b[13]>b[6]?1:-1;
+ msg('終わり：'+b[6]+' 対 '+b[13]+'　'+(w<0?'引き分け':mode?(w==0?'あなたの勝ち！':'コンピュータの勝ち'):nm(w)+'の勝ち！'));
+ if(mode){var key=mode+'_'+$('sn').value,r0=rec[key]||{w:0,l:0,d:0};if(w==0)r0.w++;else if(w==1)r0.l++;else r0.d++;rec[key]=r0;save();draw()}
+ try{gtag('event','mancala_end',{level:mode,result:w==0?'win':w==1?'lose':'draw'})}catch(e){}}
+function tap(i){if(done||busy||(mode&&turn==1))return;if(legal(b,turn).indexOf(i)<0)return;play(i)}
+function undo(){if(busy||!hist.length)return;gid++;var h;
+ if(mode){do{h=hist.pop()}while(hist.length&&h.turn!=0);}else h=hist.pop();
+ b=h.b;turn=h.turn;last=h.last;done=false;next('')}
+$('bd').addEventListener('click',function(ev){var t=ev.target.closest('[data-i]');if(!t)return;tap(+t.dataset.i)});
+$('ng').onclick=start;$('ud').onclick=undo;['md','fs','sn'].forEach(function(i){$(i).onchange=start});
+document.addEventListener('keydown',function(e){if(e.target.tagName=='SELECT')return;var k=e.key.toLowerCase();if(k=='n')start();else if(k=='z')undo();else if(k>='1'&&k<='6'){var i=+k-1;tap(turn==0||!mode?(turn==0?i:12-i):i)}});
+window.__mc={st:function(){return {b:b,turn:turn,done:done}},sow:sow,legal:legal,tap:tap,cpu:function(lv,t,x){var m0=mode,b0=b;mode=lv;if(x)b=x;var r=cpuMove(t);mode=m0;b=b0;return r},start:start};
+start();
+})();
+</script>
+</body>
+</html>

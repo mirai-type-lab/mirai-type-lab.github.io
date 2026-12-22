@@ -540,3 +540,4 @@ https://mirai-type-lab.github.io/freecell/
 https://mirai-type-lab.github.io/peg/
 https://mirai-type-lab.github.io/dots/
 https://mirai-type-lab.github.io/checkers/
+https://mirai-type-lab.github.io/mancala/
