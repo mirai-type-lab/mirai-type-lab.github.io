@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>記憶力テスト｜数字の記憶・順番の記憶で何けた覚えられるか・自己ベスト</title>
+<meta name="description" content="数字を見て覚えて入力する「数字の記憶」と、光ったマスを同じ順にタップする「順番の記憶」の2つの記憶力テスト。1けたずつ増えて、何けた（何個）まで覚えられたかと自己ベストを表示。スマホ・PC対応、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kioku/">
+<meta property="og:title" content="記憶力テスト（数字の記憶・順番の記憶）">
+<meta property="og:description" content="何けたまで覚えられる？1けたずつ増える記憶力テスト。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kioku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "記憶力テスト（数字の記憶・順番の記憶）", "url": "https://mirai-type-lab.github.io/kioku/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どうやって遊ぶの？", "acceptedAnswer": {"@type": "Answer", "text": "「数字の記憶」は表示された数字を覚え、消えたら同じ数字を入力します。「順番の記憶」は光ったマスを同じ順にタップします。正解すると1けた（1個）ずつ増え、まちがえるとそこで終わりです。"}}, {"@type": "Question", "name": "結果は何を表していますか？", "acceptedAnswer": {"@type": "Answer", "text": "まちがえずに答えられた一番長いけた数（個数）です。遊び・目安としてお使いください。病気の診断や能力の判定には使えません。"}}, {"@type": "Question", "name": "記録はどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。自己ベストはお使いのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.disp{border-radius:12px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#1f2a44;color:#fff;padding:12px;font-weight:700;user-select:none;-webkit-user-select:none}
+.disp .num{font-size:40px;letter-spacing:.12em;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.disp small{font-size:13px;font-weight:400;opacity:.85;margin-top:6px}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7;width:0}
+#ans{width:100%;font-size:24px;letter-spacing:.1em;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:8px auto;touch-action:manipulation}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.grid button{aspect-ratio:1;border:0;border-radius:10px;background:#d7deeb;cursor:pointer;transition:background .08s}
+.grid button.lit{background:#f5b301}.grid button.ok{background:#1e9e4a}.grid button.ng{background:#c0392b}
+.grid.lock button{cursor:default}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>記憶力テスト</h1>
+<p class="sub">何けた覚えられる？ 正解するたびに1つずつ増えます</p>
+<div class="tabs"><button id="t1" class="on">数字の記憶</button><button id="t2">順番の記憶</button></div>
+
+<div class="card" id="m1">
+<div class="row"><span class="k">見せる時間</span><select id="spd"><option value="1000">1けた1.0秒（ふつう）</option><option value="700">1けた0.7秒（はやい）</option><option value="1500">1けた1.5秒（ゆっくり）</option></select></div>
+<div class="row"><span class="k">はじめのけた</span><select id="st"><option value="3">3けた</option><option value="4" selected>4けた</option><option value="5">5けた</option><option value="6">6けた</option></select></div>
+<div class="disp" id="d1"><div>「スタート」を押してください</div><small>数字が出たら覚えて、消えたら入力</small></div>
+<div class="bar"><i id="bar"></i></div>
+<div id="inp" class="hide" style="margin-top:10px"><input id="ans" inputmode="numeric" autocomplete="off" placeholder="覚えた数字"><div class="btns"><button id="ok1">答える</button></div></div>
+<div class="btns"><button id="go1">スタート</button><button class="s" id="clr1">自己ベストを消す</button></div>
+<div class="res" id="r1"></div>
+</div>
+
+<div class="card hide" id="m2">
+<div class="row"><span class="k">マスの数</span><select id="gs"><option value="3">3×3（9マス）</option><option value="4">4×4（16マス）</option></select></div>
+<div class="row"><span class="k">光る速さ</span><select id="sp2"><option value="600">ふつう</option><option value="400">はやい</option><option value="850">ゆっくり</option></select></div>
+<p class="st" id="msg2">「スタート」を押すとマスが順に光ります。同じ順にタップしてください。</p>
+<div class="grid lock" id="grid"></div>
+<div class="btns"><button id="go2">スタート</button><button class="s" id="clr2">自己ベストを消す</button></div>
+<div class="res" id="r2"></div>
+</div>
+
+<h2>遊び方</h2>
+<ul class="note" style="padding-left:1.2em;font-size:13px;color:#444">
+<li><b>数字の記憶</b>：数字がしばらく表示されて消えます。消えたら同じ数字を入力。正解で1けた増え、まちがえたらそこで終わり。結果は「まちがえずに答えられた一番長いけた数」です。</li>
+<li><b>順番の記憶</b>：マスが1つずつ光ります。光り終わったら同じ順にタップ。正解で1個増えます（光る並びは毎回作り直し）。</li>
+<li>数字は毎回ランダムに作ります。同じ数字が続いたり、並びに意味がありそうに見えても偶然です。</li>
+<li>遊び・脳トレの目安です。病気（もの忘れなど）の診断や、能力の判定には使えません。気になる時は医療機関へ。</li>
+</ul>
+<h2>覚えるコツ</h2>
+<ul class="note" style="padding-left:1.2em;font-size:13px;color:#444">
+<li>3〜4けたずつ区切って覚える（電話番号の「090-1234-5678」のように）。</li>
+<li>声に出さずに頭の中で何度もくり返す。</li>
+<li>順番の記憶は、マスの位置を「左上→まん中→右下」のように形や道すじで覚える。</li>
+</ul>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>何けたくらい覚えられるのがふつう？</dt><dd>人や条件（見せる時間・数字の並び・その日の調子）でかなり変わるので、このページでは平均の数字は出していません。自分の自己ベストとくらべて楽しんでください。</dd>
+<dt>スマホで数字キーボードが出ない</dt><dd>入力欄をタップすると数字のキーボードが出ます。PCでは数字を打ってEnterで答えられます。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。自己ベストはこのブラウザの中だけに保存します（見せる時間・マスの数ごと）。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hannou/?utm_source=kioku&amp;utm_medium=site&amp;utm_campaign=hannou">反応速度テスト</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=kioku&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/hyakumasu/?utm_source=kioku&amp;utm_medium=site&amp;utm_campaign=hyakumasu">100マス計算</a><a href="https://mirai-type-lab.github.io/typing/?utm_source=kioku&amp;utm_medium=site&amp;utm_campaign=typing">タイピング練習</a><a href="https://mirai-type-lab.github.io/?utm_source=kioku&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function lsGet(k){try{var v=parseInt(localStorage.getItem(k),10);return isNaN(v)?null:v}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
+$('t1').onclick=function(){$('t1').className='on';$('t2').className='';$('m1').className='card';$('m2').className='card hide'};
+$('t2').onclick=function(){$('t2').className='on';$('t1').className='';$('m2').className='card';$('m1').className='card hide'};
+/* 数字の記憶 */
+var len=4,cur='',best1=0,tm=null,ra=null,busy=false;
+function k1(){return 'kioku_num_'+$('spd').value}
+function r1(extra){var b=lsGet(k1());$('r1').innerHTML=(extra||'')+'<p>自己ベスト（'+$('spd').selectedOptions[0].text+'）：'+(b?b+'けた':'まだなし')+'</p>'}
+function randDigits(n){var s='';for(var i=0;i<n;i++){var d=Math.floor(Math.random()*10);if(i===0&&n>1&&d===0)d=1+Math.floor(Math.random()*9);s+=d}return s}
+function showNum(){busy=true;cur=randDigits(len);$('inp').className='hide';$('ans').value='';
+ $('d1').innerHTML='<div class="num">'+cur+'</div><small>'+len+'けた　覚えて！</small>';
+ var ms=len*(+$('spd').value),t0=performance.now();var bar=$('bar');
+ cancelAnimationFrame(ra);(function step(){var p=Math.min(1,(performance.now()-t0)/ms);bar.style.width=(100-p*100)+'%';if(p<1)ra=requestAnimationFrame(step)})();
+ clearTimeout(tm);tm=setTimeout(function(){$('d1').innerHTML='<div>？</div><small>'+len+'けたの数字を入力</small>';$('inp').className='';$('ans').focus();busy=false},ms)}
+function start1(){len=+$('st').value;best1=0;$('go1').textContent='最初から';ev('kioku_start',{mode:'num'});r1();showNum()}
+function answer(){if(busy||$('inp').className==='hide')return;var a=$('ans').value.replace(/[^0-9０-９]/g,'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)});
+ if(a===cur){best1=len;len++;$('d1').innerHTML='<div>正解！</div><small>次は'+len+'けた</small>';$('inp').className='hide';busy=true;setTimeout(showNum,900)}
+ else{$('inp').className='hide';var b=lsGet(k1()),nb=best1>0&&(b===null||best1>b);if(nb)lsSet(k1(),best1);
+  $('d1').innerHTML='<div>結果：'+(best1?best1+'けた':'0けた')+(nb?'　自己ベスト更新！':'')+'</div><small>正しくは '+cur+'（あなたの答え '+(a||'なし')+'）</small>';
+  ev('kioku_done',{mode:'num',score:best1});r1('<div class="big">'+best1+'けた</div><p>まちがえずに答えられた一番長いけた数</p>')}}
+$('go1').onclick=start1;$('ok1').onclick=answer;
+$('ans').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();answer()}});
+$('spd').onchange=function(){r1()};
+$('clr1').onclick=function(){lsDel(k1());r1()};
+r1();
+/* 順番の記憶 */
+var seq=[],pos=0,lock=true,best2=0,timers=[];
+function k2(){return 'kioku_seq_'+$('gs').value+'_'+$('sp2').value}
+function r2(extra){var b=lsGet(k2());$('r2').innerHTML=(extra||'')+'<p>自己ベスト（'+$('gs').selectedOptions[0].text+'・'+$('sp2').selectedOptions[0].text+'）：'+(b?b+'個':'まだなし')+'</p>'}
+function build(){var g=$('grid'),n=+$('gs').value;g.innerHTML='';g.className='grid lock'+(n===4?' g4':'');
+ for(var i=0;i<n*n;i++){var b=document.createElement('button');b.setAttribute('aria-label','マス'+(i+1));b.dataset.i=i;b.addEventListener('pointerdown',tap);g.appendChild(b)}}
+function cells(){return $('grid').querySelectorAll('button')}
+function clearT(){timers.forEach(clearTimeout);timers=[]}
+function flash(i,cls,ms){var c=cells()[i];c.classList.add(cls);timers.push(setTimeout(function(){c.classList.remove(cls)},ms))}
+function play(){lock=true;$('grid').classList.add('lock');pos=0;var sp=+$('sp2').value;$('msg2').textContent=seq.length+'個　よく見て…';
+ seq.forEach(function(x,k){timers.push(setTimeout(function(){flash(x,'lit',sp*0.7)},500+k*sp))});
+ timers.push(setTimeout(function(){lock=false;$('grid').classList.remove('lock');$('msg2').textContent='同じ順にタップ（'+seq.length+'個）'},500+seq.length*sp))}
+function addOne(){var n=+$('gs').value,x;do{x=Math.floor(Math.random()*n*n)}while(seq.length&&x===seq[seq.length-1]);seq.push(x)}
+function start2(){clearT();build();seq=[];best2=0;addOne();addOne();addOne();$('go2').textContent='最初から';ev('kioku_start',{mode:'seq'});r2();play()}
+function tap(e){e.preventDefault();if(lock)return;var i=+this.dataset.i;
+ if(i===seq[pos]){flash(i,'ok',200);pos++;if(pos===seq.length){best2=seq.length;lock=true;$('msg2').textContent='正解！ 次は'+(seq.length+1)+'個';addOne();timers.push(setTimeout(play,900))}}
+ else{lock=true;$('grid').classList.add('lock');flash(i,'ng',600);var c=seq[pos];timers.push(setTimeout(function(){flash(c,'ok',700)},150));
+  var b=lsGet(k2()),nb=best2>0&&(b===null||best2>b);if(nb)lsSet(k2(),best2);
+  $('msg2').textContent='結果：'+best2+'個'+(nb?'　自己ベスト更新！':'')+'（緑が正しいマス）';ev('kioku_done',{mode:'seq',score:best2});
+  r2('<div class="big">'+best2+'個</div><p>まちがえずにタップできた一番長い順番</p>')}}
+$('go2').onclick=start2;$('gs').onchange=function(){clearT();build();r2()};$('sp2').onchange=function(){r2()};
+$('clr2').onclick=function(){lsDel(k2());r2()};
+build();r2();
+})();
+</script>
+</body>
+</html>
