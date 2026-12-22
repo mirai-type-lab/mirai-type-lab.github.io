@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15パズル（スライドパズル）｜無料・登録なし・スマホOK（3×3/4×4/5×5・手数とタイム）</title>
+<meta name="description" content="ブラウザですぐ遊べる15パズル（スライドパズル）。タイルを押して空きマスへすべらせ、1から順に並べる。8パズル3×3・15パズル4×4・24パズル5×5、必ず解ける並び、手数・タイム・自己ベストはブラウザ内だけ。送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/slide/">
+<meta property="og:title" content="15パズル（スライドパズル）">
+<meta property="og:description" content="登録なし・スマホでタップ。3×3/4×4/5×5、必ず解ける並び、手数とタイムの自己ベスト。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/slide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "15パズル（スライドパズル）", "url": "https://mirai-type-lab.github.io/slide/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "遊び方は？", "acceptedAnswer": {"@type": "Answer", "text": "空いたマスのとなりのタイルを押すと、そのタイルが空きマスへすべります。同じ列・同じ行のタイルを押すと、まとめてすべります。1から順に左上から並べば完成です。"}}, {"@type": "Question", "name": "必ず解けますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。並べかえは、解ける並びだけになるように確かめてから出しています。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。自己ベストはお使いのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs{grid-template-columns:repeat(3,1fr)}
+.sc{display:flex;gap:6px;margin-bottom:10px}.sc div{flex:1;background:#1f2a44;color:#fff;border-radius:8px;text-align:center;padding:4px;font-size:11px}.sc b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+#b{position:relative;margin:0 auto;background:#c9d3e6;border-radius:10px;touch-action:manipulation;user-select:none;-webkit-user-select:none;width:100%;max-width:440px;aspect-ratio:1}
+#b .t{position:absolute;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-variant-numeric:tabular-nums;background:#fff;color:#1f2a44;box-shadow:0 2px 0 #9aa8c4;cursor:pointer;transition:left .08s,top .08s}
+#b .t.ok{background:#e4edff;color:#2a5bd7}
+#ov{position:absolute;inset:0;background:rgba(247,249,253,.85);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700;text-align:center}
+#ov button{font-size:15px;padding:8px 14px;border-radius:8px;border:none;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>15パズル（スライドパズル）</h1>
+<p class="sub">登録なし・スマホはタップ、パソコンは矢印キー。1から順に並べよう</p>
+<div class="tabs"><button data-n="3">3×3（8パズル）</button><button data-n="4" class="on">4×4（15パズル）</button><button data-n="5">5×5（24パズル）</button></div>
+<div class="card">
+<div class="sc"><div>手数<b id="mv">0</b></div><div>タイム<b id="tm">0.0</b></div><div>自己ベスト<b id="bs" style="font-size:14px;line-height:30px">—</b></div></div>
+<div id="b"></div>
+<div class="btns" style="justify-content:center"><button id="nw">混ぜて新しく</button><button id="pv" class="s">完成図を見る</button></div>
+<p class="note">空きマスと同じ行・同じ列のタイルを押すと、まとめてすべります。パソコンは矢印キー（押した向きにタイルが動く）、N で新しく。タイムは最初の1手から計ります。</p>
+</div>
+<h2>遊び方</h2>
+<div class="card" style="font-size:14px">
+<p>① 空きマスのとなりのタイルを押すと、空きマスへすべります。</p>
+<p>② 左上から 1, 2, 3 … と順に並び、右下が空きマスになれば完成です。正しい場所にあるタイルは青くなります。</p>
+<p>③ 混ぜた並びは、必ず解ける並びだけを出しています（半分の並びは、どう動かしても解けないため）。</p>
+</div>
+<h2>解き方のコツ（4×4）</h2>
+<div class="card" style="font-size:14px">
+<p>・まず一番上の行（1〜4）をそろえる。3と4は、4を先に3の場所へ入れ、3をその下に置いてから回しこむと入ります。</p>
+<p>・次に2行目（5〜8）を同じやり方でそろえる。そろえた行はもう動かさない。</p>
+<p>・残り2行は、左の列から「9と13」「10と14」の縦2枚ずつをそろえ、最後に3枚（11・12・15）を回して完成。</p>
+<p>・5×5も同じで、上の行と左の列を1本ずつそろえると3×3が残ります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>14と15が入れかわったまま解けない？</dt><dd>2枚だけが入れかわった並びは、ルールの上で解けません。このページではその並びは出ないので、どこかに手順の見落としがあります。行を1つもどってやり直してみてください。</dd>
+<dt>手数はどう数える？</dt><dd>タイル1枚が1マス動くごとに1手です。まとめて3枚すべらせたら3手です。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。自己ベスト（大きさごとのタイムと手数）はこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/2048/?utm_source=slide&amp;utm_medium=site&amp;utm_campaign=2048">2048</a><a href="https://mirai-type-lab.github.io/mine/?utm_source=slide&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=slide&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/kioku/?utm_source=slide&amp;utm_medium=site&amp;utm_campaign=kioku">記憶力テスト</a><a href="https://mirai-type-lab.github.io/hannou/?utm_source=slide&amp;utm_medium=site&amp;utm_campaign=hannou">反応速度テスト</a><a href="https://mirai-type-lab.github.io/?utm_source=slide&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
+var B=$('b'),N=4,a=[],moves=0,t0=0,tmr=null,done=false,els=[],peek=false;
+function solvable(p,n){var inv=0,z=0;for(var i=0;i<p.length;i++){if(!p[i]){z=i;continue}for(var j=i+1;j<p.length;j++)if(p[j]&&p[j]<p[i])inv++}
+ if(n%2)return inv%2===0;var rowFromBottom=n-Math.floor(z/n);return (inv+rowFromBottom)%2===1}
+function solved(p){for(var i=0;i<p.length-1;i++)if(p[i]!==i+1)return false;return p[p.length-1]===0}
+function shuffle(){var L=N*N;do{a=[];for(var i=0;i<L;i++)a.push(i);for(i=L-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}}while(!solvable(a,N)||solved(a))}
+function fmt(ms){return (ms/1000).toFixed(1)}
+function best(){var s=ls('slide_best_'+N);try{return s?JSON.parse(s):null}catch(e){return null}}
+function showBest(){var b=best();$('bs').textContent=b?fmt(b.t)+'秒/'+b.m+'手':'—'}
+function init(){B.innerHTML='';els=[];done=false;moves=0;t0=0;clearInterval(tmr);$('mv').textContent='0';$('tm').textContent='0.0';shuffle();
+ for(var v=1;v<N*N;v++){var d=document.createElement('div');d.className='t';d.textContent=v;d.dataset.v=v;d.onclick=onTap;B.appendChild(d);els[v]=d}
+ showBest();render()}
+function render(){var W=B.clientWidth,g=W*0.02,s=(W-g*(N+1))/N;
+ for(var i=0;i<a.length;i++){var v=peek?(i<a.length-1?i+1:0):a[i];if(!v)continue;var d=els[v],r=Math.floor(i/N),c=i%N;
+  d.style.width=d.style.height=s+'px';d.style.left=(g+c*(s+g))+'px';d.style.top=(g+r*(s+g))+'px';d.style.fontSize=(s*0.42)+'px';d.classList.toggle('ok',a[i]===i+1)}}
+function tapIndex(i){if(done||peek)return;var z=a.indexOf(0),zr=Math.floor(z/N),zc=z%N,r=Math.floor(i/N),c=i%N,step;
+ if(r===zr&&c!==zc)step=c<zc?-1:1;else if(c===zc&&r!==zr)step=r<zr?-N:N;else return;
+ if(!t0){t0=Date.now();tmr=setInterval(function(){$('tm').textContent=fmt(Date.now()-t0)},100)}
+ while(z!==i){var nx=z+step;a[z]=a[nx];a[nx]=0;z=nx;moves++}
+ $('mv').textContent=moves;render();
+ if(solved(a))win()}
+function onTap(e){var v=+e.currentTarget.dataset.v;tapIndex(a.indexOf(v))}
+function win(){done=true;clearInterval(tmr);var t=Date.now()-t0;$('tm').textContent=fmt(t);var b=best(),nb=!b||t<b.t;
+ if(nb)ls('slide_best_'+N,JSON.stringify({t:t,m:moves}));showBest();
+ var o=document.createElement('div');o.id='ov';o.innerHTML='<div>🎉 完成！<br><span style="font-size:15px">'+fmt(t)+'秒・'+moves+'手'+(nb?'（自己ベスト）':'')+'</span></div>';
+ var bt=document.createElement('button');bt.textContent='もう一度';bt.onclick=init;o.appendChild(bt);B.appendChild(o);ev('slide_clear',{size:N,ms:t,moves:moves})}
+$('nw').onclick=init;
+function setPeek(p){peek=p;render()}
+$('pv').addEventListener('pointerdown',function(){setPeek(true)});['pointerup','pointerleave','pointercancel'].forEach(function(n){$('pv').addEventListener(n,function(){if(peek)setPeek(false)})});
+document.addEventListener('keydown',function(e){var z=a.indexOf(0),zr=Math.floor(z/N),zc=z%N,t=-1;
+ if(e.key==='ArrowUp'&&zr<N-1)t=z+N;else if(e.key==='ArrowDown'&&zr>0)t=z-N;else if(e.key==='ArrowLeft'&&zc<N-1)t=z+1;else if(e.key==='ArrowRight'&&zc>0)t=z-1;
+ else if(e.key==='n'||e.key==='N'){init();return}else return;e.preventDefault();if(t>=0)tapIndex(t)});
+window.addEventListener('resize',render);
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');N=+b.dataset.n;init();ev('slide_size',{size:N})}});
+window.__t={get:function(){return a.slice()},set:function(p){a=p.slice();render()},tap:tapIndex,solvable:solvable,solved:function(){return solved(a)},done:function(){return done}};
+init();
+})();
+</script>
+</body>
+</html>

@@ -522,3 +522,4 @@ https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/kioku/
 https://mirai-type-lab.github.io/mine/
 https://mirai-type-lab.github.io/2048/
+https://mirai-type-lab.github.io/slide/
