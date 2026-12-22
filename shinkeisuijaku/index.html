@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神経衰弱 無料｜ブラウザで遊べるカードめくりゲーム・ひとりで・コンピュータ対戦</title>
+<meta name="description" content="ブラウザですぐ遊べる神経衰弱（カードめくり・記憶ゲーム）。6・8・12・18ペアから選べて、ひとりでタイムと手数に挑戦、またはコンピュータと対戦（強さ3段階）。自己ベストと勝敗はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shinkeisuijaku/">
+<meta property="og:title" content="神経衰弱（カードめくり記憶ゲーム）">
+<meta property="og:description" content="登録なし。同じ絵の2枚をそろえる。ひとりでタイム挑戦か、コンピュータと対戦。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shinkeisuijaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "神経衰弱", "url": "https://mirai-type-lab.github.io/shinkeisuijaku/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "神経衰弱のルールは？", "acceptedAnswer": {"@type": "Answer", "text": "裏向きに並べたカードを1回に2枚めくり、同じ絵ならそのカードを取ります。ちがう絵なら裏にもどします。全部取り終わるまで続けます。"}}, {"@type": "Question", "name": "コンピュータ対戦で、そろえたらもう1回めくれますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。そろえた人は続けてもう1回めくれます。はずれたら相手の番です。取った組数が多い方の勝ちです。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。自己ベストと勝敗はこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.bd{display:grid;gap:6px;max-width:520px;margin:10px auto;touch-action:manipulation}
+.bd .c{aspect-ratio:3/4;border:2px solid #2a5bd7;border-radius:8px;cursor:pointer;padding:0;font-size:clamp(20px,7vw,34px);line-height:1;background:repeating-linear-gradient(45deg,#2a5bd7 0 6px,#3d6de0 6px 12px);color:transparent;transition:transform .15s;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.bd .c.up{background:#fff;color:#222;border-color:#cdd5e3}
+.bd .c.got{background:#eef7ee;border-color:#9fd19f;color:#222;opacity:.55;cursor:default}
+.bd .c.got.p2{background:#fdeeee;border-color:#e3a4a4}
+.stat{display:flex;justify-content:center;gap:16px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+.stat .turn{outline:2px solid #2a5bd7;border-radius:6px;padding:0 6px}
+.stat.hide,.tabs.hide{display:none}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+#sz{grid-template-columns:repeat(4,1fr)}#lv{grid-template-columns:repeat(3,1fr)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>神経衰弱</h1>
+<p class="sub">登録なし・スマホでタップ。2枚めくって同じ絵ならゲット。ひとりでタイム挑戦か、コンピュータと対戦</p>
+<div class="tabs" id="md"><button data-m="solo" class="on">ひとりで</button><button data-m="cpu">コンピュータと対戦</button></div>
+<div class="tabs" id="sz"><button data-n="6">6組</button><button data-n="8" class="on">8組</button><button data-n="12">12組</button><button data-n="18">18組</button></div>
+<div class="tabs hide" id="lv"><button data-l="0">よわい</button><button data-l="1" class="on">ふつう</button><button data-l="2">つよい</button></div>
+<div class="card">
+<div class="stat" id="st1"><span>めくった回数 <b id="mv">0</b></span><span>そろった <b id="pr">0</b>/<b id="tt">8</b></span><span>タイム <b id="tm">0.0</b>秒</span></div>
+<div class="stat hide" id="st2"><span id="ty">あなた <b id="s1">0</b>組</span><span id="tc">コンピュータ <b id="s2">0</b>組</span><span>のこり <b id="rm">8</b>組</span></div>
+<div class="bd" id="bd"></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="nw">新しくくばる</button></div>
+<p class="note" id="bestline">自己ベスト（組数ごと、めくった回数が少ない順・同じならタイム）：<b id="best">—</b></p>
+<p class="note hide" id="recline">この強さでの成績：<b id="rec">—</b></p>
+<p class="note">記録はこのブラウザの中にだけ保存し、送信はしません。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 裏向きのカードを<b>1回に2枚</b>めくります。</p>
+<p>② <b>同じ絵</b>ならその2枚を取ります。ちがう絵なら、少し見せてから裏にもどします。</p>
+<p>③ 全部取ったら終わり。ひとりでは<b>めくった回数（2枚で1回）とタイム</b>を、対戦では<b>取った組数</b>をきそいます。</p>
+<p>④ 対戦では、そろえた人は<b>続けてもう1回</b>。はずれたら相手の番です。</p>
+</div>
+<h2>コンピュータの強さ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>よわい</b>：見たカードを少ししか覚えていません。</p>
+<p>・<b>ふつう</b>：見たカードを半分ちょっと覚えています。</p>
+<p>・<b>つよい</b>：一度見たカードは全部覚えています。最後まで気をぬかずに。</p>
+<p class="note">コンピュータは、あなたがめくったカードも同じように見て覚えます。裏の絵をこっそり見ることはありません。</p>
+</div>
+<h2>上手になるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>めくる場所を決めておく</b>：左上から順に、まだ見ていないカードをめくると、どこを見たか覚えやすくなります。</p>
+<p>・<b>1枚目は知らないカード</b>：1枚目にまだ見ていないカードをめくり、前に見た絵と同じなら2枚目でそれを取ります。</p>
+<p>・<b>声に出す・場所に名前をつける</b>：「ねこは3段目の右」のように言葉にすると覚えやすくなります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>どの大きさがいいですか？</dt><dd>はじめは6組か8組、なれたら12組・18組がおすすめです。18組はトランプの半分くらい（36枚）です。</dd>
+<dt>対戦で同点のときは？</dt><dd>引き分けになります（偶数の組数で同じ数ずつ取ったとき）。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。自己ベストと勝敗はこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/kioku/?utm_source=shinkeisuijaku&amp;utm_medium=site&amp;utm_campaign=kioku">記憶力テスト</a><a href="https://mirai-type-lab.github.io/lightsout/?utm_source=shinkeisuijaku&amp;utm_medium=site&amp;utm_campaign=lightsout">ライツアウト</a><a href="https://mirai-type-lab.github.io/hitblow/?utm_source=shinkeisuijaku&amp;utm_medium=site&amp;utm_campaign=hitblow">ヒットアンドブロー</a><a href="https://mirai-type-lab.github.io/reversi/?utm_source=shinkeisuijaku&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/mine/?utm_source=shinkeisuijaku&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/2048/?utm_source=shinkeisuijaku&amp;utm_medium=site&amp;utm_campaign=2048">2048</a><a href="https://mirai-type-lab.github.io/?utm_source=shinkeisuijaku&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var SYM=['🍎','🍌','🍇','🍓','🍒','🍑','🍋','🍉','🥕','🌽','🐶','🐱','🐰','🐻','🐼','🐸','🐧','🐟','⭐','🌙','🌸','🍀','⚽','🎈','🚗','✈️','🎵','🔔','☂️','🍄'];
+var ST={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var COLS={6:4,8:4,12:6,18:6};var REM=[0.3,0.6,1];
+var mode='solo',N=8,LV=1,cards,up,lock,moves,got,t0,tim,turn,score,mem,over;
+var bd=document.getElementById('bd'),$=function(i){return document.getElementById(i)};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function deal(){
+ clearInterval(tim);tim=null;t0=0;
+ var s=shuffle(SYM.slice()).slice(0,N);cards=[];s.forEach(function(x){cards.push({s:x,g:0},{s:x,g:0})});shuffle(cards);
+ up=[];lock=false;moves=0;got=0;turn=1;score=[0,0,0];mem={};over=false;
+ bd.style.gridTemplateColumns='repeat('+COLS[N]+',1fr)';bd.innerHTML='';
+ cards.forEach(function(c,i){var b=document.createElement('button');b.className='c';b.textContent=c.s;b.setAttribute('aria-label','カード'+(i+1));b.onclick=function(){if(mode==='cpu'&&turn!==1)return;flip(i)};bd.appendChild(b)});
+ $('msg').textContent=mode==='cpu'?'あなたの番です':'';
+ $('st1').classList.toggle('hide',mode!=='solo');$('st2').classList.toggle('hide',mode!=='cpu');
+ $('bestline').classList.toggle('hide',mode!=='solo');$('recline').classList.toggle('hide',mode!=='cpu');
+ $('lv').classList.toggle('hide',mode!=='cpu');
+ $('tm').textContent='0.0';showBest();upd();
+}
+function el(i){return bd.children[i]}
+function see(i){if(Math.random()<REM[LV])mem[i]=cards[i].s}
+function flip(i){
+ var c=cards[i];if(lock||over||c.g||up.indexOf(i)>=0)return;
+ if(mode==='solo'&&!tim){t0=Date.now();tim=setInterval(function(){$('tm').textContent=((Date.now()-t0)/1000).toFixed(1)},100);try{gtag('event','shinkei_start',{pairs:N,mode:mode})}catch(e){}}
+ if(mode==='cpu'&&got===0&&up.length===0&&moves===0){try{gtag('event','shinkei_start',{pairs:N,mode:mode,lv:LV})}catch(e){}}
+ up.push(i);el(i).classList.add('up');see(i);
+ if(up.length<2)return;
+ moves++;var a=up[0],b=up[1];lock=true;
+ if(cards[a].s===cards[b].s){
+  setTimeout(function(){cards[a].g=cards[b].g=turn;[a,b].forEach(function(k){el(k).classList.add('got');if(turn===2)el(k).classList.add('p2');delete mem[k]});
+   got++;score[turn]++;up=[];lock=false;upd();
+   if(got===N)return end();
+   if(mode==='cpu'){$('msg').textContent=turn===1?'そろった！もう1回':'コンピュータがそろえた。もう1回';if(turn===2)setTimeout(cpu,700)}
+  },350);
+ }else{
+  setTimeout(function(){el(a).classList.remove('up');el(b).classList.remove('up');up=[];lock=false;
+   if(mode==='cpu'){turn=3-turn;$('msg').textContent=turn===1?'あなたの番です':'コンピュータの番…';upd();if(turn===2)setTimeout(cpu,600)}
+   upd();
+  },mode==='cpu'&&turn===2?1100:900);
+ }
+ upd();
+}
+function cpu(){
+ if(over||turn!==2)return;
+ var known={},pair=null,rest=[];
+ cards.forEach(function(c,i){if(c.g)return;if(mem[i]!==undefined){if(known[mem[i]]!==undefined&&!pair)pair=[known[mem[i]],i];else known[mem[i]]=i}else rest.push(i)});
+ if(pair){flip(pair[0]);setTimeout(function(){flip(pair[1])},600);return}
+ var pool=rest.length?rest:cards.map(function(c,i){return c.g?-1:i}).filter(function(i){return i>=0});
+ var f=pool[Math.floor(Math.random()*pool.length)];flip(f);
+ setTimeout(function(){
+  var s=cards[f].s,m=null;for(var k in mem){if(+k!==f&&mem[k]===s&&!cards[k].g){m=+k;break}}
+  if(m===null){var p2=pool.filter(function(i){return i!==f});if(!p2.length)p2=cards.map(function(c,i){return c.g||i===f?-1:i}).filter(function(i){return i>=0});m=p2[Math.floor(Math.random()*p2.length)]}
+  flip(m);
+ },600);
+}
+function upd(){
+ $('mv').textContent=moves;$('pr').textContent=got;$('tt').textContent=N;
+ $('s1').textContent=score[1];$('s2').textContent=score[2];$('rm').textContent=N-got;
+ $('ty').classList.toggle('turn',mode==='cpu'&&turn===1&&!over);$('tc').classList.toggle('turn',mode==='cpu'&&turn===2&&!over);
+}
+function end(){
+ over=true;clearInterval(tim);tim=null;upd();
+ if(mode==='solo'){
+  var sec=(Date.now()-t0)/1000,k='shinkei_best_'+N,b=ST.get(k),nb=false;
+  if(!b||moves<b.m||(moves===b.m&&sec<b.t)){ST.set(k,{m:moves,t:sec});nb=true}
+  $('msg').textContent='クリア！ '+moves+'回・'+sec.toFixed(1)+'秒（最少は'+N+'回）'+(nb?'　自己ベスト更新！':'');
+  try{gtag('event','shinkei_clear',{pairs:N,moves:moves})}catch(e){}
+ }else{
+  var r=score[1]>score[2]?'w':score[1]<score[2]?'l':'d',k2='shinkei_rec_'+LV,R=ST.get(k2)||{w:0,l:0,d:0};R[r]++;ST.set(k2,R);
+  $('msg').textContent=(r==='w'?'あなたの勝ち！ ':r==='l'?'コンピュータの勝ち ':'引き分け ')+score[1]+'組 対 '+score[2]+'組';
+  try{gtag('event','shinkei_end',{pairs:N,lv:LV,result:r})}catch(e){}
+ }
+ showBest();
+}
+function showBest(){var b=ST.get('shinkei_best_'+N);$('best').textContent=b?N+'組で '+b.m+'回・'+b.t.toFixed(1)+'秒':'まだありません';
+ var R=ST.get('shinkei_rec_'+LV);$('rec').textContent=R?R.w+'勝 '+R.l+'敗 '+R.d+'分':'まだありません'}
+function tabs(id,attr,fn){var t=$(id);t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(t.children,function(x){x.classList.toggle('on',x===b)});fn(b.dataset[attr]);deal()})}
+tabs('md','m',function(v){mode=v});tabs('sz','n',function(v){N=+v});tabs('lv','l',function(v){LV=+v});
+$('nw').onclick=deal;
+window.__shinkei={cards:function(){return cards},state:function(){return{moves:moves,got:got,turn:turn,score:score,over:over}}};
+deal();
+})();
+</script>
+</body>
+</html>

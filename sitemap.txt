@@ -531,3 +531,4 @@ https://mirai-type-lab.github.io/jikou/
 https://mirai-type-lab.github.io/yonmoku/
 https://mirai-type-lab.github.io/hitblow/
 https://mirai-type-lab.github.io/lightsout/
+https://mirai-type-lab.github.io/shinkeisuijaku/
