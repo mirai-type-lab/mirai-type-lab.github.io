@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お絵かきロジック 無料｜ブラウザで遊べるノノグラム・5×5〜20×20</title>
+<meta name="description" content="ブラウザですぐ遊べるお絵かきロジック（ノノグラム・イラストロジック・ピクロス風パズル）。行と列の数字に合わせてマスを塗る。5×5・10×10・15×15・20×20、答えがひとつで理屈だけで解ける問題を毎回作ります。×印・なぞって塗る・1手もどす・ヒント・まちがい確認。自己ベストはブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/oekaki/">
+<meta property="og:title" content="お絵かきロジック（ノノグラム）">
+<meta property="og:description" content="登録なし。数字に合わせてマスを塗るパズル。答えはひとつ、理屈だけで解ける問題を毎回作ります。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/oekaki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "お絵かきロジック", "url": "https://mirai-type-lab.github.io/oekaki/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "お絵かきロジックのルールは？", "acceptedAnswer": {"@type": "Answer", "text": "行と列の数字は、その列で続けて塗るマスの数を順番に表します。数字が2つ以上あるときは、間に1マス以上の白をはさみます。全部の数字に合うように塗るとクリアです。"}}, {"@type": "Question", "name": "答えはひとつですか？", "acceptedAnswer": {"@type": "Answer", "text": "このページの問題は、行と列の数字から1マスずつ理屈で決めていくだけで全部決まるものだけを出しているので、答えはひとつで、当てずっぽうは要りません。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。自己ベストはこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+#sz{grid-template-columns:repeat(4,1fr)}
+#tool{grid-template-columns:repeat(2,1fr)}
+.stat{display:flex;justify-content:center;gap:16px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+.gw{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+table.ng{border-collapse:collapse;margin:0 auto;width:max-content;touch-action:none;user-select:none;-webkit-user-select:none;font-size:11px}
+table.ng td,table.ng th{padding:0;border:1px solid #cdd5e3;text-align:center;white-space:normal}
+table.ng th{background:#f3f6fb;color:#222;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+table.ng th.ch{vertical-align:bottom;padding:2px 0}
+table.ng th.rh{text-align:right;padding:0 4px;white-space:nowrap}
+table.ng th.ok{color:#aab3c2}
+table.ng th.cx{background:#fff}
+table.ng td.c{background:#fff;cursor:pointer}
+table.ng td.c.b{background:#26324a}
+table.ng td.c.x{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2L8 8M8 2L2 8' stroke='%23b0b8c8' stroke-width='1.2'/%3E%3C/svg%3E") center/70% no-repeat}
+table.ng td.c.bad{outline:2px solid #d1281d;outline-offset:-2px}
+table.ng td.c.hl{box-shadow:inset 0 0 0 2px #2a5bd7}
+table.ng .v5{border-right:2px solid #6b7690}
+table.ng .h5{border-bottom:2px solid #6b7690}
+.btns button:disabled{opacity:.4;cursor:default}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>お絵かきロジック</h1>
+<p class="sub">登録なし・スマホでタップ。行と列の数字に合わせてマスを塗ると、絵（もよう）が出てくる</p>
+<div class="tabs" id="sz"><button data-n="5">5×5</button><button data-n="10" class="on">10×10</button><button data-n="15">15×15</button><button data-n="20">20×20</button></div>
+<div class="card">
+<div class="tabs" id="tool"><button data-t="1" class="on">■ 塗る</button><button data-t="0">× 印</button></div>
+<div class="stat"><span>タイム <b id="tm">0:00</b></span><span>塗ったマス <b id="ct">0</b>／<b id="tt">0</b></span></div>
+<div class="gw"><table class="ng" id="bd"></table></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="ud" class="s">1手もどす</button><button id="ck" class="s">まちがい確認</button><button id="hn" class="s">ヒント</button><button id="rs" class="s">最初から</button><button id="nw">新しい問題</button></div>
+<p class="note">マスをなぞると続けて塗れます（最初に触ったマスと同じ向きで、塗る・消すがそろいます）。塗ったマスをもう一度押すと消えます。数字に合った行・列は数字がうすくなります。自己ベスト（大きさごと・ヒントなし）：<b id="best">—</b>。記録はこのブラウザの中にだけ保存します。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 左の数字はその<b>行</b>、上の数字はその<b>列</b>で、続けて塗るマスの数を<b>左から（上から）順番に</b>表します。</p>
+<p>② 数字が2つ以上あるときは、かたまりとかたまりの間に<b>1マス以上の白</b>をはさみます。「0」はその列に塗るマスが無いという意味です。</p>
+<p>③ 全部の行と列の数字に合うように塗ったらクリア。白とわかったマスには×印を付けておくと考えやすくなります。</p>
+</div>
+<h2>解くコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>大きい数字から</b>：10マスの列に「7」なら、左に寄せても右に寄せても重なる真ん中の4マス（4〜7マス目）は必ず塗れます。重なりの数は「マス数−数字」の分だけ少なくなります。</p>
+<p>・<b>数字の合計を見る</b>：「3 1 4」は 3+1+4 に間の白2つで10マス。10マスの列ならぴったり決まります。</p>
+<p>・<b>×を広げる</b>：かたまりの長さが数字に届いたら、両はしは白（×）。数字が全部そろった行の残りも全部×です。</p>
+<p>・<b>行と列を行き来する</b>：1マス決まるたびに、そのマスの縦と横の列をもう一度見直すと、次のマスが決まっていきます。</p>
+</div>
+<h2>問題について</h2>
+<div class="card" style="font-size:14px">
+<p>問題は毎回その場で作っています。作った問題を、行と列の数字だけから「1列ずつ、置ける並べ方を全部くらべて、どの並べ方でも同じになるマスを決める」計算で最後まで解けるか確かめ、解けたものだけを出しています。なので答えはひとつで、当てずっぽうで塗る必要はありません。絵はランダムなもようなので、動物や物の絵にはなりません。</p>
+<p>「ヒント」は、まだ合っていないマスを1つ正しく塗る（または×にする）機能です。ヒントを使った回は自己ベストに入りません。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ノノグラム・イラストロジック・ピクロスと同じですか？</dt><dd>同じしくみのパズルです。呼び名がちがうだけで、ルールは同じです。</dd>
+<dt>答えはひとつですか？</dt><dd>はい。理屈だけで全部決まる問題だけを出しています。</dd>
+<dt>スマホで20×20は小さくないですか？</dt><dd>画面が小さいときは盤を横にずらして遊べます。15×15まではスマホ向き、20×20はパソコン・タブレット向きです。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。自己ベストはこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=oekaki&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/mine/?utm_source=oekaki&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/lightsout/?utm_source=oekaki&amp;utm_medium=site&amp;utm_campaign=lightsout">ライツアウト</a><a href="https://mirai-type-lab.github.io/slide/?utm_source=oekaki&amp;utm_medium=site&amp;utm_campaign=slide">15パズル</a><a href="https://mirai-type-lab.github.io/hitblow/?utm_source=oekaki&amp;utm_medium=site&amp;utm_campaign=hitblow">ヒットアンドブロー</a><a href="https://mirai-type-lab.github.io/solitaire/?utm_source=oekaki&amp;utm_medium=site&amp;utm_campaign=solitaire">ソリティア</a><a href="https://mirai-type-lab.github.io/2048/?utm_source=oekaki&amp;utm_medium=site&amp;utm_campaign=2048">2048</a><a href="https://mirai-type-lab.github.io/?utm_source=oekaki&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
