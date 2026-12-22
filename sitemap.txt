@@ -534,3 +534,4 @@ https://mirai-type-lab.github.io/lightsout/
 https://mirai-type-lab.github.io/shinkeisuijaku/
 https://mirai-type-lab.github.io/snake/
 https://mirai-type-lab.github.io/block/
+https://mirai-type-lab.github.io/solitaire/
