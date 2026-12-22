@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>リバーシ（オセロ風）無料でコンピュータ対戦｜登録なし・スマホOK・強さ3段階</title>
+<meta name="description" content="ブラウザですぐ遊べるリバーシ（オセロと同じ遊び方）。コンピュータと対戦、強さはよわい・ふつう・つよいの3段階、黒（先手）・白（後手）をえらべる、置ける所の表示、1手もどす、成績はブラウザ内だけ。送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/reversi/">
+<meta property="og:title" content="リバーシ（コンピュータ対戦）">
+<meta property="og:description" content="登録なし・スマホでタップ。強さ3段階、先手後手えらべる、1手もどせる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/reversi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "リバーシ（コンピュータ対戦）", "url": "https://mirai-type-lab.github.io/reversi/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "オセロと同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "遊び方は同じです。「オセロ」は商品名のため、このページでは一般の呼び名「リバーシ」を使っています。"}}, {"@type": "Question", "name": "パスはどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "置ける場所が無い側は自動でパスし、相手がもう一度打ちます。両方置けなければその場で終わりです。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。成績はこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs{grid-template-columns:repeat(3,1fr)}
+.tabs.c2{grid-template-columns:repeat(2,1fr)}
+.sc{display:flex;gap:6px;margin-bottom:10px}.sc div{flex:1;background:#1f2a44;color:#fff;border-radius:8px;text-align:center;padding:4px;font-size:11px}.sc b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.sc div.turn{outline:3px solid #f5c542}
+#b{position:relative;margin:0 auto;background:#1e7a46;border-radius:8px;touch-action:manipulation;user-select:none;-webkit-user-select:none;width:100%;max-width:440px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:4px;border:4px solid #145232}
+#b .c{background:#2a9a5a;border-radius:2px;position:relative;cursor:pointer}
+#b .c .d{position:absolute;inset:9%;border-radius:50%;transition:background .2s}
+#b .c .d.k{background:#111;box-shadow:inset 0 -3px 0 #000}
+#b .c .d.w{background:#fafafa;box-shadow:inset 0 -3px 0 #bbb}
+#b .c.h::after{content:"";position:absolute;inset:38%;border-radius:50%;background:rgba(0,0,0,.28)}
+#b .c.last{box-shadow:inset 0 0 0 2px #f5c542}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+#ov{position:absolute;inset:0;background:rgba(247,249,253,.88);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700;text-align:center}
+#ov button{font-size:15px;padding:8px 14px;border-radius:8px;border:none;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>リバーシ（コンピュータ対戦）</h1>
+<p class="sub">登録なし・スマホはタップ。強さ3段階・先手後手えらべる・1手もどせる</p>
+<div class="tabs" id="lv"><button data-l="1">よわい</button><button data-l="2" class="on">ふつう</button><button data-l="3">つよい</button></div>
+<div class="tabs c2" id="sd"><button data-s="1" class="on">黒（先手）で打つ</button><button data-s="-1">白（後手）で打つ</button></div>
+<div class="card">
+<div class="sc"><div id="sk">● 黒<b id="nk">2</b></div><div id="sw">○ 白<b id="nw2">2</b></div><div>成績<b id="rc" style="font-size:13px;line-height:30px">—</b></div></div>
+<div id="b"></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="nw">新しく始める</button><button id="ud" class="s">1手もどす</button><button id="ht" class="s">置ける所：表示</button></div>
+<p class="note">小さな点が置ける場所、黄色のわくが直前に打たれた石です。置ける所が無いときは自動でパスになります。成績（強さごとの勝ち・負け・引き分け）はこのブラウザの中にだけ保存します。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 8×8のマスの真ん中に黒白2個ずつ置いて始め、黒が先に打ちます。</p>
+<p>② 相手の石を自分の石ではさめる場所にだけ置けます。はさんだ石（縦・横・ななめ、いくつでも）はすべて自分の色に変わります。</p>
+<p>③ 置ける場所が無いときはパス。両方とも置けなくなったら終わりで、石の多い方の勝ちです。</p>
+</div>
+<h2>勝つためのコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>四すみを取る</b>：すみの石は二度とひっくり返されません。すみのななめ内側（Xマス）や、すみのとなり（Cマス）に早く打つと、相手にすみを取られやすくなります。</p>
+<p>・<b>序盤はたくさん返さない</b>：返す石が少ない手のほうが、相手の置ける場所が減って有利になりやすいです。</p>
+<p>・<b>辺は慎重に</b>：辺に1個だけ打つと、はさまれて取られることがあります。</p>
+<p>・<b>最後の数手は数える</b>：終盤は、何個返せるかより、最後に石がいくつ残るかで考えます。</p>
+</div>
+<h2>コンピュータの強さ</h2>
+<div class="card" style="font-size:14px">
+<p>よわい：置ける所からほぼでたらめに選びます。はじめての人・こども向け。</p>
+<p>ふつう：すみを好み、Xマスをさけ、1手先だけを見て選びます。</p>
+<p>つよい：数手先まで読み（終盤の残り10マスほどは最後まで読みきり）、すみ・置ける場所の数・石の位置で判断します。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>オセロと同じですか？</dt><dd>遊び方は同じです。「オセロ」は商品名のため、このページでは一般の呼び名「リバーシ」を使っています。</dd>
+<dt>パスはどうなりますか？</dt><dd>置ける場所が無い側は自動でパスし、相手がもう一度打ちます。両方置けなければその場で終わりです。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。成績はこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/mine/?utm_source=reversi&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/2048/?utm_source=reversi&amp;utm_medium=site&amp;utm_campaign=2048">2048</a><a href="https://mirai-type-lab.github.io/slide/?utm_source=reversi&amp;utm_medium=site&amp;utm_campaign=slide">15パズル</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=reversi&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/kioku/?utm_source=reversi&amp;utm_medium=site&amp;utm_campaign=kioku">記憶力テスト</a><a href="https://mirai-type-lab.github.io/?utm_source=reversi&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
+var DR=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+var W=[100,-20,10,5,5,10,-20,100,-20,-50,-2,-2,-2,-2,-50,-20,10,-2,1,1,1,1,-2,10,5,-2,1,0,0,1,-2,5,5,-2,1,0,0,1,-2,5,10,-2,1,1,1,1,-2,10,-20,-50,-2,-2,-2,-2,-50,-20,100,-20,10,5,5,10,-20,100];
+var bd,turn,me=1,lv=2,hist=[],over=false,busy=false,last=-1,hint=true,cells=[];
+function flips(b,p,c){if(b[p])return [];var r=p>>3,cc=p&7,out=[];
+ for(var k=0;k<8;k++){var dr=DR[k][0],dc=DR[k][1],rr=r+dr,c2=cc+dc,tmp=[];
+  while(rr>=0&&rr<8&&c2>=0&&c2<8&&b[rr*8+c2]===-c){tmp.push(rr*8+c2);rr+=dr;c2+=dc}
+  if(tmp.length&&rr>=0&&rr<8&&c2>=0&&c2<8&&b[rr*8+c2]===c)out=out.concat(tmp)}return out}
+function moves(b,c){var m=[];for(var i=0;i<64;i++)if(!b[i]&&flips(b,i,c).length)m.push(i);return m}
+function play(b,p,c){var f=flips(b,p,c),n=b.slice();n[p]=c;for(var i=0;i<f.length;i++)n[f[i]]=c;return n}
+function count(b){var k=0,w=0;for(var i=0;i<64;i++){if(b[i]===1)k++;else if(b[i]===-1)w++}return [k,w]}
+function evalB(b,c){var s=0,e=0;for(var i=0;i<64;i++){if(b[i])s+=W[i]*b[i];else e++}
+ [[0,1,8,9],[7,6,15,14],[56,57,48,49],[63,62,55,54]].forEach(function(q){if(b[q[0]]){s-=(W[q[1]]*(b[q[1]]||0)+W[q[2]]*(b[q[2]]||0)+W[q[3]]*(b[q[3]]||0))}});
+ var mo=moves(b,1).length-moves(b,-1).length;s+=mo*(e>20?8:4);return s*c}
+function search(b,c,d,a,bt,pass){var ms=moves(b,c);
+ if(d===0||(!ms.length&&pass)){if(!ms.length&&pass||!b.includes(0)){var n=count(b);return (n[0]-n[1])*c*1000}return evalB(b,c)}
+ if(!ms.length)return -search(b,-c,d,-bt,-a,true);
+ ms.sort(function(x,y){return W[y]-W[x]});
+ for(var i=0;i<ms.length;i++){var v=-search(play(b,ms[i],c),-c,d-1,-bt,-a,false);if(v>a)a=v;if(a>=bt)break}return a}
+function aiMove(b,c){var ms=moves(b,c);if(!ms.length)return -1;
+ if(lv===1){if(Math.random()<0.25){ms.sort(function(x,y){return W[y]-W[x]});return ms[0]}return ms[Math.floor(Math.random()*ms.length)]}
+ if(lv===2){var best=-1e9,bm=ms[0];ms.forEach(function(m){var v=W[m]*1.0-moves(play(b,m,c),-c).length*2+Math.random()*6;if(v>best){best=v;bm=m}});return bm}
+ var empty=b.filter(function(x){return !x}).length,d=empty<=10?empty:4,best2=-1e9,bm2=ms[0];
+ ms.sort(function(x,y){return W[y]-W[x]});
+ for(var i=0;i<ms.length;i++){var v=-search(play(b,ms[i],c),-c,d-1,-1e9,-best2,false);if(v>best2){best2=v;bm2=ms[i]}}return bm2}
+function rec(){var s=ls('reversi_rec_'+lv);try{return s?JSON.parse(s):{w:0,l:0,d:0}}catch(e){return {w:0,l:0,d:0}}}
+function showRec(){var r=rec();$('rc').textContent=r.w+'勝'+r.l+'敗'+(r.d?r.d+'分':'')}
+function build(){$('b').innerHTML='';cells=[];for(var i=0;i<64;i++){var c=document.createElement('div');c.className='c';c.dataset.i=i;var d=document.createElement('div');d.className='d';c.appendChild(d);c.onclick=onTap;$('b').appendChild(c);cells.push(c)}}
+function render(){var ms=(turn===me&&!over&&!busy)?moves(bd,me):[];
+ for(var i=0;i<64;i++){var d=cells[i].firstChild;d.className='d'+(bd[i]===1?' k':bd[i]===-1?' w':'');cells[i].classList.toggle('h',hint&&ms.indexOf(i)>=0);cells[i].classList.toggle('last',i===last)}
+ var n=count(bd);$('nk').textContent=n[0];$('nw2').textContent=n[1];$('sk').classList.toggle('turn',!over&&turn===1);$('sw').classList.toggle('turn',!over&&turn===-1);showRec()}
+function say(t){$('msg').textContent=t}
+function newGame(){bd=[];for(var i=0;i<64;i++)bd.push(0);bd[27]=bd[36]=-1;bd[28]=bd[35]=1;turn=1;hist=[];over=false;busy=false;last=-1;
+ var o=$('ov');if(o)o.remove();render();next()}
+function finish(){over=true;var n=count(bd),mine=me===1?n[0]:n[1],th=me===1?n[1]:n[0],r=rec(),t;
+ if(mine>th){r.w++;t='🎉 あなたの勝ち！'}else if(mine<th){r.l++;t='コンピュータの勝ち'}else{r.d++;t='引き分け'}
+ ls('reversi_rec_'+lv,JSON.stringify(r));render();say('');
+ var o=document.createElement('div');o.id='ov';o.innerHTML='<div>'+t+'<br><span style="font-size:15px">あなた '+mine+' − '+th+' コンピュータ</span></div>';
+ var bt=document.createElement('button');bt.textContent='もう一度';bt.onclick=newGame;o.appendChild(bt);$('b').appendChild(o);ev('reversi_end',{level:lv,side:me,mine:mine,cpu:th})}
+function next(){var ms=moves(bd,turn);
+ if(!ms.length){if(!moves(bd,-turn).length){finish();return}
+  var who=turn===me?'あなた':'コンピュータ';turn=-turn;say(who+'は置ける所が無いのでパス');render();if(turn!==me)setTimeout(cpu,700);return}
+ if(turn===me){say('あなたの番です（'+(me===1?'●黒':'○白')+'）');render()}else{say('コンピュータが考えています…');busy=true;render();setTimeout(cpu,350)}}
+function cpu(){if(over)return;var m=aiMove(bd,turn);busy=false;if(m<0){next();return}bd=play(bd,m,turn);last=m;turn=-turn;render();next()}
+function onTap(e){if(over||busy||turn!==me)return;var i=+e.currentTarget.dataset.i;if(!flips(bd,i,me).length)return;
+ hist.push({b:bd.slice(),l:last});bd=play(bd,i,me);last=i;turn=-turn;render();next()}
+$('nw').onclick=newGame;
+$('ud').onclick=function(){if(busy||!hist.length)return;var h=hist.pop();bd=h.b;last=h.l;turn=me;over=false;var o=$('ov');if(o)o.remove();render();next()};
+$('ht').onclick=function(){hint=!hint;$('ht').textContent='置ける所：'+(hint?'表示':'かくす');render()};
+function tabs(id,f){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f(b);newGame()}})}
+tabs('lv',function(b){lv=+b.dataset.l;ev('reversi_level',{level:lv})});
+tabs('sd',function(b){me=+b.dataset.s});
+window.__t={moves:moves,play:play,flips:flips,count:count,ai:function(b,c,l){var o=lv;lv=l;var m=aiMove(b,c);lv=o;return m},get:function(){return bd.slice()},state:function(){return {turn:turn,over:over,busy:busy,me:me}}};
+build();newGame();
+})();
+</script>
+</body>
+</html>
