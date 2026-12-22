@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>マインスイーパー｜無料・登録なし・スマホ対応（初級・中級・上級・旗モード・自己ベスト）</title>
+<meta name="description" content="ブラウザですぐ遊べるマインスイーパー。初級9×9（地雷10）・中級16×16（40）・上級は30×16（99、スマホは16×30）。最初の1マスは必ず安全、スマホは旗モード切りかえと長押しで旗、数字を押すとまわりを一度に開く。タイムと自己ベストはブラウザ内だけ。送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/mine/">
+<meta property="og:title" content="マインスイーパー（初級・中級・上級）">
+<meta property="og:description" content="登録なし・スマホでも遊べるマインスイーパー。最初の1マスは必ず安全。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/mine/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "マインスイーパー", "url": "https://mirai-type-lab.github.io/mine/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "遊び方は？", "acceptedAnswer": {"@type": "Answer", "text": "マスを開くと、まわり8マスにある地雷の数が出ます。数字をヒントに地雷の場所を見つけ、地雷以外のマスを全部開けばクリアです。地雷だと思うマスには旗を立てます。"}}, {"@type": "Question", "name": "スマホで旗を立てるには？", "acceptedAnswer": {"@type": "Answer", "text": "下の「旗モード」ボタンを押すと、タップで旗を立てる・外すに切りかわります。マスを長押ししても旗を立てられます。"}}, {"@type": "Question", "name": "数字を押すとどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "開いた数字のまわりに、その数と同じだけ旗が立っていれば、残りのまわりのマスを一度に開きます（パソコンでは両クリックや中クリックでも同じ）。旗をまちがえていると地雷を開くことがあります。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。自己ベストはお使いのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+
+<style>
+.bd{display:flex;justify-content:space-between;align-items:center;background:#1f2a44;color:#fff;border-radius:10px 10px 0 0;padding:6px 10px;font-variant-numeric:tabular-nums;font-weight:700;font-size:16px}
+.bd button{font-size:20px;background:#fff;border:none;border-radius:6px;padding:2px 10px;cursor:pointer}
+.bx{overflow:auto;background:#cfd6e4;border-radius:0 0 10px 10px;padding:6px;-webkit-overflow-scrolling:touch}
+#g{display:grid;gap:2px;margin:0 auto;width:max-content;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#g div{width:var(--c);height:var(--c);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--c)*.6);border-radius:3px;background:#8fa3c7;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);cursor:pointer;line-height:1}
+#g div.o{background:#f3f6fb;box-shadow:none;cursor:default}
+#g div.x{background:#e74c3c}
+#g div.w{background:#f7d9d5}
+.n1{color:#1f5fd1}.n2{color:#1e8a3c}.n3{color:#d1301f}.n4{color:#1d2f7a}.n5{color:#7a1d1d}.n6{color:#0f8080}.n7{color:#222}.n8{color:#777}
+.mode{display:flex;gap:6px;margin-top:8px}.mode button{flex:1;font-size:15px;padding:10px;border-radius:8px;border:1px solid #cdd5e3;background:#fff;cursor:pointer;font-family:inherit}
+.mode button.on{background:#e67e22;color:#fff;border-color:#e67e22;font-weight:700}
+.tabs{grid-template-columns:repeat(4,1fr)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>マインスイーパー</h1>
+<p class="sub">登録なし・スマホでも遊べる。最初の1マスは必ず安全です</p>
+<div class="tabs"><button data-l="0" class="on">初級</button><button data-l="1">中級</button><button data-l="2">上級</button><button data-l="3">自由</button></div>
+<div class="card">
+<div id="cus" class="row hide"><span class="k">大きさ</span>よこ<input id="cw" class="n" type="number" min="5" max="40" value="12" style="width:4.5em">たて<input id="ch" class="n" type="number" min="5" max="40" value="12" style="width:4.5em">地雷<input id="cm" class="n" type="number" min="1" value="20" style="width:4.5em"><span class="btns"><button id="cgo">作る</button></span></div>
+<div class="bd"><span id="left" title="残りの地雷（地雷の数−旗の数）">💣 10</span><button id="face" aria-label="新しいゲーム">🙂</button><span id="time" title="タイム">⏱ 0</span></div>
+<div class="bx"><div id="g"></div></div>
+<div class="mode"><button id="mdig" class="on">⛏ 開く</button><button id="mflag">🚩 旗モード</button></div>
+<p class="note">スマホ：長押しでも旗。パソコン：右クリックで旗、開いた数字をクリック（または両クリック・中クリック）でまわりを一度に開く。キーボードは F で旗モード切りかえ、N で新しいゲーム。</p>
+<div class="res" id="res"></div>
+</div>
+
+<h2>遊び方</h2>
+<div class="card" style="font-size:14px">
+<p>① どこか1マスを開きます（最初の1マスとそのまわりに地雷は置きません）。</p>
+<p>② 開いたマスの数字は、まわり8マス（たて・よこ・ななめ）にある地雷の数です。0のマスはまわりを自動で開きます。</p>
+<p>③ 地雷だと分かったマスには旗を立てます。地雷以外のマスを全部開けばクリア。地雷を開くと終わりです。</p>
+<p>④ 数字のまわりに、その数だけ旗を立てたら、数字を押すと残りのまわりのマスを一度に開けます。</p>
+</div>
+
+<h2>むずかしさ</h2>
+<div class="tw"><table>
+<tr><th>むずかしさ</th><th>大きさ</th><th>地雷</th><th>地雷の割合</th></tr>
+<tr><td>初級</td><td>9×9</td><td>10</td><td>12.3%</td></tr>
+<tr><td>中級</td><td>16×16</td><td>40</td><td>15.6%</td></tr>
+<tr><td>上級</td><td>30×16（スマホは16×30）</td><td>99</td><td>20.6%</td></tr>
+<tr><td>自由</td><td>5〜40マス</td><td>マスの数−9まで</td><td>—</td></tr>
+</table></div>
+<p class="note">自己ベストは初級・中級・上級ごとに、このブラウザの中にだけ保存します（自由は記録しません）。</p>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>運で負けることはある？</dt><dd>あります。数字だけでは地雷の場所が決まらず、どちらかを選ぶしかない場面がまれに出ます（ふつうのマインスイーパーと同じです）。</dd>
+<dt>上級がスマホで見づらい</dt><dd>画面の幅が小さい時は、上級をたて長（16×30）にして、マスも小さくします。表のわくの中で上下に動かせます。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。タイムと自己ベストはこのページとブラウザの中だけで扱います。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=mine&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/kioku/?utm_source=mine&amp;utm_medium=site&amp;utm_campaign=kioku">記憶力テスト</a><a href="https://mirai-type-lab.github.io/hannou/?utm_source=mine&amp;utm_medium=site&amp;utm_campaign=hannou">反応速度テスト</a><a href="https://mirai-type-lab.github.io/typing/?utm_source=mine&amp;utm_medium=site&amp;utm_campaign=typing">タイピング練習</a><a href="https://mirai-type-lab.github.io/?utm_source=mine&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function lsGet(k){try{var v=parseInt(localStorage.getItem(k),10);return isNaN(v)?null:v}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
+var LV=[[9,9,10],[16,16,40],[30,16,99]],NAME=['初級','中級','上級','自由'];
+var lv=0,W,H,M,mine,open,flag,cnt,started,over,opened,flags,t0,tick,flagMode=false,cells=[];
+function narrow(){return document.querySelector('.wrap').clientWidth<560}
+function setup(){
+ if(lv<3){W=LV[lv][0];H=LV[lv][1];M=LV[lv][2];if(lv===2&&narrow()){W=16;H=30}}
+ else{W=Math.max(5,Math.min(40,+$('cw').value||12));H=Math.max(5,Math.min(40,+$('ch').value||12));M=Math.max(1,Math.min(W*H-9,+$('cm').value||1));$('cw').value=W;$('ch').value=H;$('cm').value=M}
+ var N=W*H;mine=new Uint8Array(N);open=new Uint8Array(N);flag=new Uint8Array(N);cnt=new Uint8Array(N);
+ started=false;over=false;opened=0;flags=0;clearInterval(tick);$('time').textContent='⏱ 0';$('face').textContent='🙂';
+ var avail=document.querySelector('.wrap').clientWidth-40,c=Math.floor((avail-2*(W-1))/W);c=Math.max(lv===3||W>20?22:26,Math.min(34,c));
+ var g=$('g');g.style.setProperty('--c',c+'px');g.style.gridTemplateColumns='repeat('+W+','+c+'px)';g.innerHTML='';cells=[];
+ for(var i=0;i<N;i++){var d=document.createElement('div');d.dataset.i=i;g.appendChild(d);cells.push(d)}
+ upLeft();best()}
+function nb(i,f){var x=i%W,y=(i-x)/W;for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;var nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<W&&ny<H)f(ny*W+nx)}}
+function place(s){var ban={};ban[s]=1;nb(s,function(j){ban[j]=1});var pool=[];for(var i=0;i<W*H;i++)if(!ban[i])pool.push(i);
+ for(var k=0;k<M;k++){var r=k+Math.floor(Math.random()*(pool.length-k)),t=pool[k];pool[k]=pool[r];pool[r]=t;mine[pool[k]]=1}
+ for(i=0;i<W*H;i++){var n=0;nb(i,function(j){n+=mine[j]});cnt[i]=n}}
+function upLeft(){$('left').textContent='💣 '+(M-flags)}
+function draw(i){var d=cells[i];if(open[i]){d.className='o'+(cnt[i]?' n'+cnt[i]:'');d.textContent=cnt[i]||''}else{d.className='';d.textContent=flag[i]?'🚩':''}}
+function reveal(s){var st=[s];while(st.length){var i=st.pop();if(open[i]||flag[i])continue;open[i]=1;opened++;draw(i);if(cnt[i]===0)nb(i,function(j){if(!open[j]&&!flag[j])st.push(j)})}}
+function start(i){place(i);started=true;t0=Date.now();tick=setInterval(function(){$('time').textContent='⏱ '+Math.floor((Date.now()-t0)/1000)},250);ev('mine_start',{level:NAME[lv]})}
+function dig(i){if(over||flag[i])return;if(!started)start(i);if(open[i]){chord(i);return}
+ if(mine[i]){lose(i);return}reveal(i);check()}
+function chord(i){if(!cnt[i])return;var f=0;nb(i,function(j){f+=flag[j]});if(f!==cnt[i])return;var boom=-1;
+ nb(i,function(j){if(!open[j]&&!flag[j]){if(mine[j]){if(boom<0)boom=j}else reveal(j)}});if(boom>=0){lose(boom);return}check()}
+function toggle(i){if(over||open[i])return;flag[i]^=1;flags+=flag[i]?1:-1;draw(i);upLeft()}
+function lose(i){over=true;clearInterval(tick);$('face').textContent='😵';
+ for(var j=0;j<W*H;j++){if(mine[j]&&!flag[j]){cells[j].textContent='💣';cells[j].className='o'}if(!mine[j]&&flag[j]){cells[j].className='w';cells[j].textContent='❌'}}
+ cells[i].className='x';cells[i].textContent='💥';
+ $('res').innerHTML='<p>地雷を開いてしまいました。残りの安全なマス：'+(W*H-M-opened)+'。🙂 を押すか N でもう一度。</p>';ev('mine_lose',{level:NAME[lv]})}
+function check(){if(opened!==W*H-M)return;over=true;clearInterval(tick);var sec=(Date.now()-t0)/1000;$('face').textContent='😎';
+ for(var j=0;j<W*H;j++)if(mine[j]&&!flag[j]){flag[j]=1;draw(j)}flags=M;upLeft();$('time').textContent='⏱ '+Math.floor(sec);
+ var msg='<div class="big">クリア！ '+sec.toFixed(1)+'秒</div>';
+ if(lv<3){var k='mine_best_'+lv,b=lsGet(k),ms=Math.round(sec*10);if(b===null||ms<b){lsSet(k,ms);msg+='<p>自己ベスト更新！</p>'}}
+ $('res').innerHTML=msg;best(true);ev('mine_clear',{level:NAME[lv],sec:Math.round(sec)})}
+function best(keep){var s='';for(var l=0;l<3;l++){var b=lsGet('mine_best_'+l);s+=NAME[l]+'：'+(b!==null?(b/10).toFixed(1)+'秒':'まだなし')+(l<2?'　':'')}
+ var p='<p class="st">自己ベスト（'+NAME[lv]+(lv===3?'は記録なし':'')+'）　'+s+'</p>';
+ if(keep){$('res').innerHTML=$('res').innerHTML.replace(/<p class="st">[\s\S]*$/,'')+p}else $('res').innerHTML=p}
+/* 入力 */
+var g=$('g'),pt=null,lp=false,lpt=null;
+g.addEventListener('contextmenu',function(e){e.preventDefault()});
+g.addEventListener('pointerdown',function(e){var d=e.target.closest('#g div');if(!d)return;var i=+d.dataset.i;
+ if(e.pointerType==='mouse'){if(e.button===2){if(open[i])dig(i);else toggle(i)}else if(e.button===1){e.preventDefault();if(open[i])chord(i)}else if(e.button===0&&(e.buttons&2)){if(open[i])chord(i)}else pt=i;return}
+ pt=i;lp=false;clearTimeout(lpt);lpt=setTimeout(function(){if(pt===i){lp=true;if(!open[i]){toggle(i);if(navigator.vibrate)navigator.vibrate(30)}else dig(i)}},420)});
+g.addEventListener('pointerup',function(e){clearTimeout(lpt);var d=e.target.closest('#g div');if(!d||pt===null){pt=null;return}var i=+d.dataset.i;
+ if(i===pt&&!lp&&(e.pointerType!=='mouse'||e.button===0)){if(flagMode&&!open[i])toggle(i);else dig(i)}pt=null});
+g.addEventListener('pointercancel',function(){clearTimeout(lpt);pt=null});
+g.addEventListener('pointermove',function(e){if(pt!==null&&e.pointerType!=='mouse'){var d=document.elementFromPoint(e.clientX,e.clientY);if(!d||!d.dataset||+d.dataset.i!==pt){clearTimeout(lpt);pt=null}}});
+function setMode(f){flagMode=f;$('mflag').className=f?'on':'';$('mdig').className=f?'':'on'}
+$('mdig').onclick=function(){setMode(false)};$('mflag').onclick=function(){setMode(true)};
+$('face').onclick=setup;$('cgo').onclick=setup;
+document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key==='f'||e.key==='F')setMode(!flagMode);if(e.key==='n'||e.key==='N')setup()});
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');lv=+b.dataset.l;$('cus').className=lv===3?'row':'row hide';setup()}});
+setup();
+})();
+</script>
+</body>
+</html>
