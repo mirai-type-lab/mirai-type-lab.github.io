@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ブロック崩し 無料｜ブラウザで遊べる・スマホは指でスライド</title>
+<meta name="description" content="ブラウザですぐ遊べるブロック崩し。パドルでボールを打ち返してブロックを全部こわそう。ステージ10面（終わると最初から速くなって続く）、速さ3段階、ボールは3個。スマホは指でスライド、PCはマウス・矢印キー。自己ベストはブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/block/">
+<meta property="og:title" content="ブロック崩し">
+<meta property="og:description" content="登録なし。パドルでボールを打ち返してブロックを全部こわそう。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/block/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ブロック崩し", "url": "https://mirai-type-lab.github.io/block/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ブロック崩しのルールは？", "acceptedAnswer": {"@type": "Answer", "text": "下のパドルを左右に動かしてボールを打ち返し、上のブロックに当ててこわします。全部こわすと次のステージ。ボールを下に落とすと1個へり、3個なくなると終わりです。"}}, {"@type": "Question", "name": "スマホでも遊べますか？", "acceptedAnswer": {"@type": "Answer", "text": "遊べます。盤の上で指を左右にすべらせるとパドルが動きます。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。自己ベストはこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+#cv{display:block;width:100%;max-width:440px;margin:10px auto;border-radius:10px;background:#1f2430;touch-action:none;cursor:none}
+.stat{display:flex;justify-content:center;gap:14px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:4px 0 0;min-height:1.8em}
+.t3{grid-template-columns:repeat(3,1fr)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ブロック崩し</h1>
+<p class="sub">登録なし・スマホは指でスライド、PCはマウスか矢印キー。ブロックを全部こわそう</p>
+<div class="card">
+<div class="row"><span class="k">速さ</span></div>
+<div class="tabs t3" id="sp"><button data-v="0">ゆっくり</button><button data-v="1" class="on">ふつう</button><button data-v="2">はやい</button></div>
+<div class="stat"><span>点数 <b id="sc">0</b></span><span>ステージ <b id="lv">1</b></span><span>ボール <b id="lf">3</b></span><span>自己ベスト <b id="bs">0</b></span></div>
+<canvas id="cv" width="440" height="560"></canvas>
+<p id="msg">盤をタップするか、スペースキーでボールを打ち出します</p>
+<div class="btns" style="justify-content:center"><button id="go">打ち出す</button><button id="ps" class="s">一時停止</button><button id="rs" class="s">最初から</button></div>
+<p class="note">自己ベストは速さごとに、このブラウザの中だけに保存します。キー：←→・A/Dでパドル、スペースで打ち出し／一時停止。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 下のパドルを左右に動かして、ボールを打ち返します。</p>
+<p>② ブロックに当てるとこわれて点が入ります。上の段ほど点が高く、2回・3回当てないとこわれない硬いブロック（濃い色）もあります。</p>
+<p>③ 全部こわすと次のステージ。10面を終えると1面にもどり、ボールが少し速くなって続きます。</p>
+<p>④ ボールを下に落とすと1個へります。3個なくなったら終わり。ステージをクリアするとボールが1個ふえます（最大5個）。</p>
+</div>
+<h2>うまくなるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>当てる場所で角度が変わる</b>：パドルの真ん中で打つとまっすぐ上、はしで打つと大きくななめに飛びます。</p>
+<p>・<b>すき間をねらう</b>：ブロックの列にすき間を作ってボールを上に送りこむと、上の段で何度もはね返って一気にこわれます。</p>
+<p>・<b>ボールの影を見る</b>：落ちてくる位置を早めに読んで、パドルを先に置いておくと落としにくくなります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>スマホでも遊べますか？</dt><dd>遊べます。盤の上で指を左右にすべらせてください。指の真下にパドルが来ます。</dd>
+<dt>ボールは速くなりますか？</dt><dd>ブロックを10個こわすごとに少し速くなり（上限あり）、ステージが変わると元の速さにもどります。10面を一周すると基本の速さが上がります。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。自己ベストはこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/snake/?utm_source=block&amp;utm_medium=site&amp;utm_campaign=snake">スネークゲーム</a><a href="https://mirai-type-lab.github.io/2048/?utm_source=block&amp;utm_medium=site&amp;utm_campaign=2048">2048</a><a href="https://mirai-type-lab.github.io/hannou/?utm_source=block&amp;utm_medium=site&amp;utm_campaign=hannou">反応速度テスト</a><a href="https://mirai-type-lab.github.io/mine/?utm_source=block&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/shinkeisuijaku/?utm_source=block&amp;utm_medium=site&amp;utm_campaign=shinkeisuijaku">神経衰弱</a><a href="https://mirai-type-lab.github.io/?utm_source=block&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$('cv'),cx=cv.getContext('2d'),W=cv.width,H=cv.height;
+var COLS=10,ROWS=8,BW=40,BH=16,TOP=60,LEFT=20,PW=72,PH=10,PY=H-36,R=6;
+var SPV=[3.6,4.6,5.8],SP=1;
+// 10ステージの形（.=なし 1=ふつう 2=2回 3=3回）
+var MAPS=[
+["1111111111","1111111111","1111111111","1111111111","1111111111","","",""],
+["2222222222","1111111111","1111111111","1111111111","1111111111","1111111111","",""],
+["....11....","...1111...","..111111..",".11111111.","1111111111",".11111111.","..111111..","...1111..."],
+["1.1.1.1.1.",".1.1.1.1.1","2.2.2.2.2.",".2.2.2.2.2","1.1.1.1.1.",".1.1.1.1.1","",""],
+["3333333333","1........1","1.222222.1","1.2....2.1","1.2.11.2.1","1.2....2.1","1.222222.1","1........1"],
+["11.11.11.1","11.11.11.1","22.22.22.2","22.22.22.2","11.11.11.1","11.11.11.1","",""],
+["1........1","21......12","221....122","2221..1222","22221122222".slice(0,10),"3333333333","",""],
+["..111111..",".12222221.","1231111321","1231..1321","1231111321",".12222221.","..111111..",""],
+["2121212121","1212121212","2121212121","1212121212","3.3.3.3.3.",".3.3.3.3.3","1111111111",""],
+["3333333333","3222222223","3211111123","3211111123","3222222223","3333333333","1111111111","1111111111"]];
+var COL=['#e74c3c','#e67e22','#f1c40f','#2ecc71','#1abc9c','#3498db','#9b59b6','#e84393'];
+var bricks,px,ball,lives,score,stage,loop,base,hits,state='idle',raf=null,last=0,started=false;
+function key(){return 'block_best_'+SP}
+function best(){try{return +localStorage.getItem(key())||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem(key(),v)}catch(e){}}
+function build(){bricks=[];var m=MAPS[stage];for(var r=0;r<ROWS;r++){var s=m[r]||'';for(var c=0;c<COLS;c++){var ch=s[c];if(ch&&ch!=='.'){var hp=+ch;bricks.push({x:LEFT+c*BW,y:TOP+r*BH,hp:hp,max:hp,row:r})}}}}
+function speed(){return (SPV[SP]+loop*0.6)*(1+Math.min(0.35,Math.floor(hits/10)*0.05))}
+function hold(){ball={x:px,y:PY-R-1,vx:0,vy:0,held:true}}
+function newGame(){stopRaf();lives=3;score=0;stage=0;loop=0;hits=0;px=W/2;build();hold();state='idle';started=false;$('msg').textContent='盤をタップするか、スペースキーでボールを打ち出します';ui();draw()}
+function ui(){$('sc').textContent=score;$('lv').textContent=(stage+1)+(loop?'（'+(loop+1)+'周目）':'');$('lf').textContent=lives;$('bs').textContent=best()}
+function launch(){if(state==='over'){newGame()}if(state==='pause'){resume();return}if(!ball.held)return;var a=(-90+(Math.random()*40-20))*Math.PI/180,s=speed();ball.vx=Math.cos(a)*s;ball.vy=Math.sin(a)*s;ball.held=false;state='run';$('msg').textContent='';
+ if(!started){started=true;try{gtag('event','block_start',{sp:SP})}catch(e){}}if(!raf){last=0;raf=requestAnimationFrame(tick)}}
+function stopRaf(){if(raf){cancelAnimationFrame(raf);raf=null}}
+function pause(){if(state==='run'){state='pause';stopRaf();$('msg').textContent='一時停止中（スペースで再開）';$('ps').textContent='再開'}else if(state==='pause')resume()}
+function resume(){state='run';$('msg').textContent='';$('ps').textContent='一時停止';last=0;raf=requestAnimationFrame(tick)}
+function setSpeed(){var s=speed(),k=Math.hypot(ball.vx,ball.vy);if(k>0){ball.vx*=s/k;ball.vy*=s/k}}
+function sub(f){ // 1小ステップ
+ var b=ball;b.x+=b.vx*f;b.y+=b.vy*f;
+ if(b.x<R){b.x=R;b.vx=Math.abs(b.vx)}if(b.x>W-R){b.x=W-R;b.vx=-Math.abs(b.vx)}if(b.y<R){b.y=R;b.vy=Math.abs(b.vy)}
+ if(b.vy>0&&b.y+R>=PY&&b.y+R<=PY+PH+Math.abs(b.vy*f)+1&&b.x>=px-PW/2-R&&b.x<=px+PW/2+R){var t=(b.x-px)/(PW/2);t=Math.max(-1,Math.min(1,t));var a=(-90+t*60)*Math.PI/180,s=speed();b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s;b.y=PY-R}
+ for(var i=0;i<bricks.length;i++){var k=bricks[i];if(b.x+R>k.x&&b.x-R<k.x+BW&&b.y+R>k.y&&b.y-R<k.y+BH){
+  var ox=Math.min(b.x+R-k.x,k.x+BW-(b.x-R)),oy=Math.min(b.y+R-k.y,k.y+BH-(b.y-R));
+  if(ox<oy){b.vx=b.x<k.x+BW/2?-Math.abs(b.vx):Math.abs(b.vx)}else{b.vy=b.y<k.y+BH/2?-Math.abs(b.vy):Math.abs(b.vy)}
+  k.hp--;if(k.hp<=0){score+=(ROWS-k.row)*10*(k.max)+loop*10;bricks.splice(i,1);hits++;if(hits%10===0)setSpeed()}else score+=5;ui();break}}
+ if(b.y-R>H)return 'lost';if(!bricks.length)return 'clear'}
+function tick(ts){raf=null;if(state!=='run')return;var dt=last?Math.min(3,(ts-last)/16.67):1;last=ts;
+ var n=Math.ceil(dt*Math.hypot(ball.vx,ball.vy)/3),f=dt/n,res;
+ for(var i=0;i<n;i++){res=sub(f);if(res)break}
+ if(res==='lost'){lives--;ui();if(lives<=0){return over()}hits=0;hold();state='idle';$('msg').textContent='のこり'+lives+'個。タップかスペースで打ち出し';draw();return}
+ if(res==='clear'){stage++;if(stage>=MAPS.length){stage=0;loop++}hits=0;if(lives<5)lives++;build();hold();state='idle';ui();$('msg').textContent='ステージクリア！ 次はステージ'+(stage+1)+'（タップかスペース）';try{gtag('event','block_clear',{sp:SP,stage:stage})}catch(e){}draw();return}
+ draw();raf=requestAnimationFrame(tick)}
+function over(){state='over';var b=best(),nb=score>b;if(nb)setBest(score);ui();$('msg').textContent='ゲームオーバー　'+score+'点'+(nb?'（自己ベスト更新！）':'')+'　もう一度はタップ';draw();try{gtag('event','block_end',{sp:SP,score:score,stage:stage+1+loop*10})}catch(e){}}
+function shade(h,k){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*k);g=Math.round(g*k);b=Math.round(b*k);return 'rgb('+r+','+g+','+b+')'}
+function draw(){cx.fillStyle='#1f2430';cx.fillRect(0,0,W,H);
+ bricks.forEach(function(k){cx.fillStyle=k.hp===1?COL[k.row]:shade(COL[k.row],k.hp===2?0.68:0.45);cx.fillRect(k.x+1,k.y+1,BW-2,BH-2);if(k.max>1){cx.fillStyle='rgba(255,255,255,.75)';cx.font='bold 10px sans-serif';cx.textAlign='center';cx.fillText(k.hp,k.x+BW/2,k.y+BH-4)}});
+ cx.fillStyle='#e8ecf4';cx.fillRect(px-PW/2,PY,PW,PH);
+ if(ball.held){ball.x=px}cx.fillStyle='#fff';cx.beginPath();cx.arc(ball.x,ball.y,R,0,7);cx.fill();
+ if(state==='over'){cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(0,0,W,H);cx.fillStyle='#fff';cx.font='bold 28px sans-serif';cx.textAlign='center';cx.fillText('GAME OVER',W/2,H/2)}}
+function moveTo(x){px=Math.max(PW/2,Math.min(W-PW/2,x));if(state!=='run')draw()}
+function cvX(e){var r=cv.getBoundingClientRect();return (e.clientX-r.left)*W/r.width}
+cv.addEventListener('mousemove',function(e){if(state!=='pause')moveTo(cvX(e))});
+cv.addEventListener('click',function(){launch()});
+cv.addEventListener('touchstart',function(e){e.preventDefault();if(state!=='pause')moveTo(cvX(e.touches[0]));if(state!=='run')launch()},{passive:false});
+cv.addEventListener('touchmove',function(e){e.preventDefault();if(state!=='pause')moveTo(cvX(e.touches[0]))},{passive:false});
+var held={};document.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();if(state==='run'||state==='pause')pause();else launch();return}
+ var m={ArrowLeft:-1,ArrowRight:1,a:-1,d:1,A:-1,D:1};if(e.key in m){e.preventDefault();held[m[e.key]]=1;kloop()}});
+document.addEventListener('keyup',function(e){var m={ArrowLeft:-1,ArrowRight:1,a:-1,d:1,A:-1,D:1};if(e.key in m)delete held[m[e.key]]});
+var kr=null;function kloop(){if(kr)return;(function f(){var d=(held[1]?1:0)-(held[-1]?1:0);if(!d){kr=null;return}if(state!=='pause')moveTo(px+d*8);kr=requestAnimationFrame(f)})()}
+$('sp').querySelectorAll('button').forEach(function(x,_,all){x.onclick=function(){if(state==='run')return;all.forEach(function(y){y.classList.remove('on')});x.classList.add('on');SP=+x.dataset.v;newGame()}});
+$('go').onclick=launch;$('ps').onclick=pause;$('rs').onclick=function(){$('ps').textContent='一時停止';newGame()};
+window.__block={_b:function(){return bricks},get:function(){return{bricks:bricks.length,score:score,lives:lives,stage:stage,state:state,ball:ball,px:px}},moveTo:moveTo,launch:launch,maps:MAPS};
+newGame();
+})();
+</script>
+</body>
+</html>
