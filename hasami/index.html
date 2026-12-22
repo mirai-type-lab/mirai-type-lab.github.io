@@ -114,7 +114,7 @@ input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
 <dt>コンピュータの強さのちがいは？</dt><dd>よわいは取れる時に取るほかは、ほぼでたらめに動かします。ふつうは自分の手と相手の返しの2手先まで、つよいは時間の許すかぎり3〜4手先まで読んで、取られにくく取りやすい手を選びます。</dd>
 <dt>記録は送られますか？</dt><dd>送られません。勝ち・負け・引き分けは、このブラウザの中にだけ保存します。</dd>
 </dl>
-<p class="links"><a href="https://mirai-type-lab.github.io/reversi/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/gomoku/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=gomoku">五目ならべ</a><a href="https://mirai-type-lab.github.io/checkers/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=checkers">チェッカー</a><a href="https://mirai-type-lab.github.io/mancala/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=mancala">マンカラ</a><a href="https://mirai-type-lab.github.io/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<p class="links"><a href="https://mirai-type-lab.github.io/mill/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=mill">ナインメンズモリス</a><a href="https://mirai-type-lab.github.io/reversi/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/gomoku/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=gomoku">五目ならべ</a><a href="https://mirai-type-lab.github.io/checkers/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=checkers">チェッカー</a><a href="https://mirai-type-lab.github.io/mancala/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=mancala">マンカラ</a><a href="https://mirai-type-lab.github.io/?utm_source=hasami&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
 <footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
 </div>
 <script>
@@ -167,7 +167,7 @@ function think(b,p,lv,need){var ms=moves(b,p);if(!ms.length)return null;
   nodes=0;stop=false;deadline=Date.now()+(lv===2?900:1800);
   var maxD=lv===2?2:4,best=ms[0],cand=ms.map(function(m){return{m:m,r:play(b,m,p),s:0}});
   for(var d=lv===2?2:2;d<=maxD;d++){var al=-1e9,bm=null,bs=-1e9,list=[];
-    for(var i=0;i<cand.length;i++){var s=search(cand[i].r.b,3-p,p,d-1,al,1e9,need)+Math.random()*2;if(stop&&d>2)break;cand[i].s=s;if(s>bs){bs=s;bm=cand[i].m}if(s>al)al=s}
+    for(var i=0;i<cand.length;i++){var raw=search(cand[i].r.b,3-p,p,d-1,al,1e9,need);if(stop&&d>2)break;var s=raw>al?raw+Math.random()*0.9:raw-1;cand[i].s=s;if(s>bs){bs=s;bm=cand[i].m}if(raw>al)al=raw}
     if(stop&&d>2)break;best=bm||best;cand.sort(function(x,y){return y.s-x.s});if(bs>50000)break}
   return best}
 if(typeof module!=='undefined'){module.exports={init:init,moves:moves,caps:caps,play:play,judge:judge,think:think,count:count};return}

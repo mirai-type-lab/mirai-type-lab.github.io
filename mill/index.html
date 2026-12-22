@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ナインメンズモリス（ミル）無料でコンピュータ対戦｜登録なし・スマホOK・強さ3段階</title>
+<meta name="description" content="ブラウザですぐ遊べるナインメンズモリス（ミル・ミューレ）。9枚ずつ置いて動かし、3つならべたら相手のこまを1枚取る。コンピュータ対戦（よわい・ふつう・つよい）と1台でふたり対戦、3枚で飛べる/飛べないを選べる、置ける所・取れるこまの表示、1手もどす。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/mill/">
+<meta property="og:title" content="ナインメンズモリス（ミル）コンピュータ対戦">
+<meta property="og:description" content="登録なし・スマホでタップ。強さ3段階、ふたり対戦、1手もどせる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/mill/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ナインメンズモリス（ミル）","url":"https://mirai-type-lab.github.io/mill/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ナインメンズモリスとミルはちがうゲームですか？","acceptedAnswer":{"@type":"Answer","text":"同じゲームです。英語で Nine Men's Morris、ほかに「ミル」「ミューレ」などとも呼ばれます。"}},{"@type":"Question","name":"ミルになっているこまは取れませんか？","acceptedAnswer":{"@type":"Answer","text":"取れません。ただし、相手のこまが全部ミルになっている時は、どれでも取れます。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。勝ち・負け・引き分けは、このブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+#bd{display:block;width:100%;max-width:440px;margin:10px auto 0;aspect-ratio:1/1;background:#e9c27a;border:3px solid #7a4c1e;border-radius:8px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#bd line{stroke:#5a3712;stroke-width:.06}
+#bd .pt{fill:#5a3712}
+#bd .hit{fill:transparent;cursor:default}
+#bd .hit.ok{cursor:pointer}
+#bd .dst{fill:rgba(42,91,215,.55)}
+#bd .rm{fill:none;stroke:#d0302a;stroke-width:.09;stroke-dasharray:.12 .08}
+#bd .pa{fill:#f6f6f6;stroke:#333;stroke-width:.05}
+#bd .pb{fill:#2b2b2b;stroke:#000;stroke-width:.05}
+#bd .sel{stroke:#ffcc00;stroke-width:.12}
+#bd .mvd{stroke:#2a5bd7;stroke-width:.09}
+#bd .ls{fill:none;stroke:#2a5bd7;stroke-width:.05;stroke-dasharray:.08 .06}
+#bd .gone{fill:rgba(208,48,42,.35)}
+.stat{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:8px;font-size:13px;margin-top:6px}
+.stat>span{white-space:nowrap}.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+.turn{outline:2px solid currentColor;border-radius:6px;padding:0 6px}
+.ca{color:#555}.cb2{color:#111}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ナインメンズモリス（ミル）</h1>
+<p class="sub">登録なし・3つならべて相手のこまを取る、昔からある陣取りゲーム。コンピュータ対戦と、1台でふたり対戦</p>
+<div class="card">
+<div class="row"><span class="k">あいて</span><select id="md"><option value="1">コンピュータ（よわい）</option><option value="2" selected>コンピュータ（ふつう）</option><option value="3">コンピュータ（つよい）</option><option value="0">ふたりで（1台を交代で）</option></select></div>
+<div class="row"><span class="k">先手</span><select id="fs"><option value="1" selected>あなた（白）</option><option value="2">あいて（黒）</option></select></div>
+<div class="row"><span class="k">3枚になったら</span><select id="fl"><option value="1" selected>どこへでも飛べる（ふつうのルール）</option><option value="0">飛べない（となりへだけ）</option></select></div>
+<div class="stat"><span id="pa" class="ca"><span id="na">あなた（白）</span> 手持ち <b id="ha">9</b>・盤 <b id="ba">0</b></span><span id="pb" class="cb2"><span id="nb2">あいて（黒）</span> 手持ち <b id="hb">9</b>・盤 <b id="bb">0</b></span></div>
+<svg id="bd" viewBox="-0.6 -0.6 7.2 7.2"></svg>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="ng">新しいゲーム</button><button id="ud" class="s">1手もどす</button></div>
+<p class="st" id="rc"></p>
+<p class="note">白があなたのこまです。はじめは空いている点をタップして置きます。9枚置き終わったら、動かしたいこまをタップし、青い点をタップして動かします。3つならんだら（ミル）、赤い点線のついた相手のこまをタップして1枚取ります。青い点線は直前に動いた所です。取り合いのないまま100手たったら引き分けです。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 盤は大・中・小の3つの四角と、それをつなぐ線でできた24の点です。白と黒が9枚ずつ持ち、交代で1枚ずつ<b>空いている点に置きます</b>。</p>
+<p>② 自分のこまが<b>線の上でたてかよこに3つならぶ（ミル）</b>と、相手のこまを1枚取れます。ただし、相手のミルになっているこまは取れません（相手のこまが全部ミルの時は、どれでも取れます）。</p>
+<p>③ 9枚とも置き終わったら、こまを<b>線にそってとなりの空いた点へ</b>1つ動かします。動かしてミルができた時も1枚取れます。いったんくずして、もう一度ならべ直してもかまいません。</p>
+<p>④ こまが3枚になった人は、空いている点ならどこへでも<b>飛べます</b>（このページでは「飛べない」も選べます）。</p>
+<p>⑤ 相手のこまを2枚にするか、相手が動けなくなったら勝ちです。</p>
+</div>
+<h2>勝つコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>置く時は、となりの点が多い所をとる</b>：中の四角の4つの辺のまん中は、4方向につながっていて動きやすい点です。すみは2方向しかありません。</p>
+<p>・<b>相手の「2つならび」をふさぐ</b>：相手のこまが2つならんで残りの1点が空いていたら、次にミルができます。先にその点に置きましょう。</p>
+<p>・<b>動かすたびにミルができる形をつくる</b>：となり合う2つのミルの間を1枚が行ったり来たりできる形（「ダブルミル」）ができると、毎回1枚ずつ取れます。</p>
+<p>・<b>置き終わった後に動けるかを考える</b>：置く時に囲まれすぎると、動かす番になって動けず負けることがあります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ナインメンズモリスとミルはちがうゲームですか？</dt><dd>同じゲームです。英語で Nine Men's Morris、ほかに「ミル」「ミューレ」などとも呼ばれ、古くからヨーロッパで遊ばれてきました。</dd>
+<dt>一度にミルが2つできたら2枚取れますか？</dt><dd>このページでは、1手で取れるのは1枚です。</dd>
+<dt>ミルになっているこまは取れませんか？</dt><dd>取れません。ただし、相手のこまが全部ミルになっている時は、どれでも取れます。</dd>
+<dt>引き分けはありますか？</dt><dd>遊び方によってちがいます。このページでは、こまを取らないまま100手続いたら引き分けにしています。</dd>
+<dt>コンピュータの強さのちがいは？</dt><dd>よわいはミルができる時は作り、ほかはほぼでたらめに打ちます。ふつうは数手先まで、つよいは時間の許すかぎり深く読んで、ミルを作り、相手のミルをふさぐ手を選びます。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。勝ち・負け・引き分けは、このブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hasami/?utm_source=mill&amp;utm_medium=site&amp;utm_campaign=hasami">はさみ将棋</a><a href="https://mirai-type-lab.github.io/checkers/?utm_source=mill&amp;utm_medium=site&amp;utm_campaign=checkers">チェッカー</a><a href="https://mirai-type-lab.github.io/mancala/?utm_source=mill&amp;utm_medium=site&amp;utm_campaign=mancala">マンカラ</a><a href="https://mirai-type-lab.github.io/reversi/?utm_source=mill&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/gomoku/?utm_source=mill&amp;utm_medium=site&amp;utm_campaign=gomoku">五目ならべ</a><a href="https://mirai-type-lab.github.io/dots/?utm_source=mill&amp;utm_medium=site&amp;utm_campaign=dots">ドット＆ボックス</a><a href="https://mirai-type-lab.github.io/?utm_source=mill&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var XY=[[0,0],[3,0],[6,0],[6,3],[6,6],[3,6],[0,6],[0,3],[1,1],[3,1],[5,1],[5,3],[5,5],[3,5],[1,5],[1,3],[2,2],[3,2],[4,2],[4,3],[4,4],[3,4],[2,4],[2,3]];
+var ADJ=[],MILLS=[],PM=[],r,i,k,DRAW=100;
+for(i=0;i<24;i++){ADJ.push([]);PM.push([])}
+for(r=0;r<3;r++)for(i=0;i<8;i++){var a=r*8+i,b2=r*8+(i+1)%8;ADJ[a].push(b2);ADJ[b2].push(a)}
+for(k=1;k<8;k+=2){ADJ[k].push(k+8);ADJ[k+8].push(k);ADJ[k+8].push(k+16);ADJ[k+16].push(k+8);MILLS.push([k,k+8,k+16])}
+for(r=0;r<3;r++)for(i=0;i<8;i+=2)MILLS.push([r*8+i,r*8+i+1,r*8+(i+2)%8]);
+for(i=0;i<MILLS.length;i++)for(k=0;k<3;k++)PM[MILLS[i][k]].push(MILLS[i]);
+var KEY='mill_rec_v1',rec={};
+try{rec=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}}
+// s: {b:[24] 0/1/2, h:[_,n1,n2], t:turn, nc:plies without capture}
+function init(t){var b=[];for(var i=0;i<24;i++)b.push(0);return{b:b,h:[0,9,9],t:t,nc:0}}
+function cnt(b,p){var n=0;for(var i=0;i<24;i++)if(b[i]===p)n++;return n}
+function inMill(b,i){var p=b[i];if(!p)return false;var ms=PM[i];for(var k=0;k<ms.length;k++){var m=ms[k];if(b[m[0]]===p&&b[m[1]]===p&&b[m[2]]===p)return true}return false}
+function removable(b,p){var o=3-p,all=[],free=[];for(var i=0;i<24;i++)if(b[i]===o){all.push(i);if(!inMill(b,i))free.push(i)}return free.length?free:all}
+// steps without removal choice: [from,to]
+function steps(s,fly){var b=s.b,p=s.t,o=[],i,j;
+  if(s.h[p]>0){for(i=0;i<24;i++)if(!b[i])o.push([-1,i]);return o}
+  var f=fly&&cnt(b,p)===3;
+  for(i=0;i<24;i++){if(b[i]!==p)continue;
+    if(f){for(j=0;j<24;j++)if(!b[j])o.push([i,j])}
+    else for(j=0;j<ADJ[i].length;j++)if(!b[ADJ[i][j]])o.push([i,ADJ[i][j]])}
+  return o}
+function apply(s,m){var b=s.b.slice(),h=s.h.slice(),p=s.t;if(m[0]<0)h[p]--;else b[m[0]]=0;b[m[1]]=p;
+  var x={b:b,h:h,t:p,nc:s.nc+1};return{s:x,mill:inMill(b,m[1])}}
+function moves(s,fly){var st=steps(s,fly),o=[];
+  for(var i=0;i<st.length;i++){var a=apply(s,st[i]);
+    if(a.mill){var rm=removable(a.s.b,s.t);for(var k=0;k<rm.length;k++)o.push([st[i][0],st[i][1],rm[k]]);if(!rm.length)o.push([st[i][0],st[i][1],-1])}
+    else o.push([st[i][0],st[i][1],-1])}
+  return o}
+function play(s,m){var a=apply(s,m),x=a.s;if(m[2]>=0){x.b[m[2]]=0;x.nc=0}x.t=3-s.t;return x}
+// result for side to move: 0 none, winner 1/2, 3 draw
+function judge(s,fly){var p=s.t;
+  if(cnt(s.b,p)+s.h[p]<3)return 3-p;
+  if(!steps(s,fly).length)return 3-p;
+  if(s.nc>=DRAW&&!s.h[1]&&!s.h[2])return 3;return 0}
+// ---- AI ----
+var nodes,deadline,stop;
+function evalS(s,me,fly){var b=s.b,o=3-me,v=(cnt(b,me)+s.h[me]-cnt(b,o)-s.h[o])*120,i,k;
+  for(i=0;i<MILLS.length;i++){var m=MILLS[i],a=0,c=0,e=0;for(k=0;k<3;k++){if(b[m[k]]===me)a++;else if(b[m[k]]===o)c++;else e++}
+    if(a===3)v+=14;else if(c===3)v-=14;else if(a===2&&e===1)v+=9;else if(c===2&&e===1)v-=9}
+  if(!s.h[me]&&!s.h[o]){var t=s.t;s.t=me;var mm=steps(s,fly).length;s.t=o;var mo=steps(s,fly).length;s.t=t;v+=(mm-mo)*2}
+  else for(i=0;i<24;i++)if(b[i]){var sc=ADJ[i].length;v+=(b[i]===me?sc:-sc)}
+  return v}
+function search(s,me,d,al,be,fly){nodes++;if((nodes&1023)===0&&Date.now()>deadline)stop=true;
+  var w=judge(s,fly);if(w===3)return 0;if(w)return w===me?100000+d:-100000-d;
+  if(d<=0)return evalS(s,me,fly);
+  var ms=moves(s,fly);ms.sort(function(x,y){return (y[2]>=0)-(x[2]>=0)});
+  var i,t;if(s.t===me){var v=-1e9;for(i=0;i<ms.length;i++){t=search(play(s,ms[i]),me,d-1,al,be,fly);if(t>v)v=t;if(v>al)al=v;if(al>=be||stop)break}return v}
+  var v2=1e9;for(i=0;i<ms.length;i++){t=search(play(s,ms[i]),me,d-1,al,be,fly);if(t<v2)v2=t;if(v2<be)be=v2;if(al>=be||stop)break}return v2}
+function think(s,lv,fly){var ms=moves(s,fly);if(!ms.length)return null;var p=s.t;
+  if(lv===1){var cp=ms.filter(function(m){return m[2]>=0});if(cp.length&&Math.random()<0.85)return cp[Math.floor(Math.random()*cp.length)];
+    if(Math.random()<0.5){var bl=ms.filter(function(m){var x={b:s.b.slice(),h:s.h,t:3-p,nc:0};x.b[m[1]]=3-p;return inMill(x.b,m[1])});if(bl.length)return bl[Math.floor(Math.random()*bl.length)]}
+    return ms[Math.floor(Math.random()*ms.length)]}
+  nodes=0;stop=false;deadline=Date.now()+(lv===2?700:1800);
+  var maxD=lv===2?3:9,best=ms[0],cand=ms.map(function(m){return{m:m,s:0}});
+  for(var d=2;d<=maxD;d++){var al=-1e9,bm=null,bs=-1e9;
+    for(var i=0;i<cand.length;i++){var raw=search(play(s,cand[i].m),p,d-1,al,1e9,fly);if(stop&&d>2)break;var sc=raw>al?raw+Math.random()*0.9:raw-1;cand[i].s=sc;if(sc>bs){bs=sc;bm=cand[i].m}if(raw>al)al=raw}
+    if(stop&&d>2)break;best=bm||best;cand.sort(function(x,y){return y.s-x.s});if(bs>50000)break}
+  return best}
+if(typeof module!=='undefined'){module.exports={init:init,moves:moves,play:play,judge:judge,think:think,cnt:cnt,removable:removable,MILLS:MILLS,ADJ:ADJ};return}
+// ---- UI ----
+var S,mode,fly,first,hist,busy,done,sel,pend,last,tmr;
+function rk(){return 'm'+mode+'_f'+fly}
+function names(){$('na').textContent=mode?'あなた（白）':'白';$('nb2').textContent=mode?'あいて（黒）':'黒'}
+function msg(t){$('msg').textContent=t}
+function showRec(){if(!mode){$('rc').textContent='';return}var r=rec[rk()]||{w:0,l:0,d:0};$('rc').textContent='この強さ・ルールの記録：'+r.w+'勝 '+r.l+'敗 '+r.d+'分'}
+function human(){return !done&&!busy&&(mode===0||S.t===1)}
+function render(){var h='',i,k,st=human()&&!pend?steps(S,fly):[],from={},dst={},rm={};
+  if(pend){var r2=removable(pend.s.b,S.t);for(i=0;i<r2.length;i++)rm[r2[i]]=1}
+  else for(i=0;i<st.length;i++){if(st[i][0]<0)dst[st[i][1]]=1;else{from[st[i][0]]=1;if(sel===st[i][0])dst[st[i][1]]=1}}
+  var b=pend?pend.s.b:S.b;
+  for(i=0;i<3;i++){var a=i,c=6-i;h+='<line x1="'+a+'" y1="'+a+'" x2="'+c+'" y2="'+a+'"/><line x1="'+c+'" y1="'+a+'" x2="'+c+'" y2="'+c+'"/><line x1="'+c+'" y1="'+c+'" x2="'+a+'" y2="'+c+'"/><line x1="'+a+'" y1="'+c+'" x2="'+a+'" y2="'+a+'"/>'}
+  h+='<line x1="3" y1="0" x2="3" y2="2"/><line x1="3" y1="4" x2="3" y2="6"/><line x1="0" y1="3" x2="2" y2="3"/><line x1="4" y1="3" x2="6" y2="3"/>';
+  for(i=0;i<24;i++){var x=XY[i][0],y=XY[i][1];h+='<circle class="pt" cx="'+x+'" cy="'+y+'" r=".1"/>';
+    if(last&&last.r===i&&!b[i])h+='<circle class="gone" cx="'+x+'" cy="'+y+'" r=".3"/>';
+    if(last&&last.f===i&&!b[i])h+='<circle class="ls" cx="'+x+'" cy="'+y+'" r=".3"/>';
+    if(b[i]){var cl=b[i]===1?'pa':'pb';if(sel===i||(pend&&pend.m[1]===i))cl+=' sel';else if(last&&last.t===i)cl+=' mvd';h+='<circle class="'+cl+'" cx="'+x+'" cy="'+y+'" r=".36"/>'}
+    if(rm[i])h+='<circle class="rm" cx="'+x+'" cy="'+y+'" r=".46"/>';
+    if(dst[i])h+='<circle class="dst" cx="'+x+'" cy="'+y+'" r=".16"/>';
+    h+='<circle class="hit'+(from[i]||dst[i]||rm[i]?' ok':'')+'" data-i="'+i+'" cx="'+x+'" cy="'+y+'" r=".5"/>'}
+  $('bd').innerHTML=h;
+  $('ha').textContent=S.h[1];$('hb').textContent=S.h[2];$('ba').textContent=cnt(S.b,1);$('bb').textContent=cnt(S.b,2);
+  $('pa').className='ca'+(S.t===1&&!done?' turn':'');$('pb').className='cb2'+(S.t===2&&!done?' turn':'')}
+function finish(w,why){done=true;var t;
+  if(mode){var r=rec[rk()]||{w:0,l:0,d:0};if(w===1){r.w++;t='あなたの勝ち！'}else if(w===2){r.l++;t='コンピュータの勝ち'}else{r.d++;t='引き分け'}rec[rk()]=r;save()}
+  else t=w===1?'白の勝ち！':w===2?'黒の勝ち！':'引き分け';
+  msg(t+(why?'（'+why+'）':''));showRec();try{gtag('event','mill_end',{mode:mode,fly:fly,winner:w})}catch(e){}}
+function prompt(){var p=S.t,who=mode?(p===1?'あなたの番（白）':''):(p===1?'白の番':'黒の番');
+  if(S.h[p]>0)return who+'：空いている点に置く（あと'+S.h[p]+'枚）';
+  if(fly&&cnt(S.b,p)===3)return who+'：3枚なので、どこへでも飛べる';return who+'：こまをとなりへ動かす'}
+function after(){var w=judge(S,fly);
+  if(w){var why='';if(w===3)why='取り合いのないまま'+DRAW+'手';else if(cnt(S.b,S.t)+S.h[S.t]<3)why='こまが2枚になった';else why='動けるこまがなくなった';finish(w,why);render();return}
+  render();
+  if(mode&&S.t===2){busy=true;msg('コンピュータが考えています…');render();tmr=setTimeout(function(){var m=think(S,mode,fly);busy=false;if(m)doMove(m)},60)}
+  else msg(prompt())}
+function doMove(m){hist.push({S:S,last:last});S=play(S,m);last={f:m[0],t:m[1],r:m[2]};sel=null;pend=null;after()}
+function newGame(){clearTimeout(tmr);mode=+$('md').value;fly=+$('fl').value;first=+$('fs').value;S=init(first);hist=[];busy=false;done=false;sel=null;pend=null;last=null;names();showRec();after();try{gtag('event','mill_start',{mode:mode,fly:fly})}catch(e){}}
+function undo(){if(busy)return;if(pend){pend=null;sel=null;render();msg(prompt());return}if(!hist.length)return;clearTimeout(tmr);var h=hist.pop();
+  if(mode&&h.S.t===2&&hist.length)h=hist.pop();
+  if(mode&&h.S.t===2){hist.push(h);return}
+  S=h.S;last=h.last;done=false;sel=null;pend=null;after()}
+function tryStep(f,t){var st=steps(S,fly);for(var k=0;k<st.length;k++)if(st[k][0]===f&&st[k][1]===t){var a=apply(S,st[k]);
+  if(a.mill&&removable(a.s.b,S.t).length){pend={m:st[k],s:a.s};sel=null;render();msg('ミル！ 赤い点線の相手のこまを1枚えらんで取る');return true}
+  doMove([f,t,-1]);return true}return false}
+$('bd').addEventListener('click',function(e){var t=e.target.closest('.hit');if(!t||!human())return;var i=+t.getAttribute('data-i');
+  if(pend){if(removable(pend.s.b,S.t).indexOf(i)>=0)doMove([pend.m[0],pend.m[1],i]);return}
+  if(S.h[S.t]>0){if(!S.b[i])tryStep(-1,i);return}
+  if(S.b[i]===S.t){sel=(sel===i)?null:i;render();return}
+  if(sel!==null&&!S.b[i]&&tryStep(sel,i))return;
+  sel=null;render()});
+$('ng').onclick=newGame;$('ud').onclick=undo;
+['md','fs','fl'].forEach(function(id){$(id).onchange=newGame});
+document.addEventListener('keydown',function(e){if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;var k=e.key.toLowerCase();if(k==='n')newGame();else if(k==='z')undo();else if(k==='escape'){sel=null;render()}});
+newGame();
+})();
+</script>
+</body>
+</html>
