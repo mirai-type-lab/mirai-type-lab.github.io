@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ヒットアンドブロー 無料｜数当てゲーム・コンピュータと対戦・3けた/4けた</title>
+<meta name="description" content="ブラウザですぐ遊べるヒットアンドブロー（数当てゲーム）。コンピュータが決めた3けた・4けたの数を、ヒット（数字も位置も正解）とブロー（数字だけ正解）のヒントで当てる。あなたの数をコンピュータが当てるモード、のこり候補の数の表示、自己ベストはブラウザ内だけ。送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/hitblow/">
+<meta property="og:title" content="ヒットアンドブロー（数当てゲーム）">
+<meta property="og:description" content="登録なし。3けた・4けたの数をヒットとブローのヒントで当てよう。コンピュータに当てさせるモードも。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/hitblow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ヒットアンドブロー（数当てゲーム）", "url": "https://mirai-type-lab.github.io/hitblow/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ヒットとブローのちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "ヒットは数字も位置も合っている数、ブローは数字は入っているが位置がちがう数です。"}}, {"@type": "Question", "name": "3けたは何回で当てられる？", "acceptedAnswer": {"@type": "Answer", "text": "このページのコンピュータは、3けたなら最大6回、4けたなら最大7回以内で当てます（すべての数で確かめています）。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。自己ベストはこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs{grid-template-columns:repeat(2,1fr)}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.pad button{font-size:20px;padding:10px 0;border:1px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;font-variant-numeric:tabular-nums}
+.pad button:disabled{opacity:.3;cursor:default}
+.slots{display:flex;justify-content:center;gap:8px;margin:6px 0}
+.slots span{width:46px;height:54px;border:2px solid #2a5bd7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;background:#fff;font-variant-numeric:tabular-nums}
+.hl{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}
+.hl td,.hl th{text-align:center;padding:5px 2px;border-bottom:1px solid #e3e7ef}
+.hl td.g{font-size:20px;letter-spacing:.2em;font-weight:700}
+.h{color:#d1281d;font-weight:700}.bl{color:#2a5bd7;font-weight:700}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+.hb{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
+.hb select{font-size:18px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ヒットアンドブロー（数当てゲーム）</h1>
+<p class="sub">登録なし・スマホでタップ。3けた・4けた、コンピュータの数を当てる／あなたの数を当てさせる</p>
+<div class="tabs" id="md"><button data-m="1" class="on">あなたが当てる</button><button data-m="2">コンピュータが当てる</button></div>
+<div class="tabs" id="dg"><button data-d="3" class="on">3けた</button><button data-d="4">4けた</button></div>
+<div class="card" id="m1">
+<p class="note" style="margin:0 0 4px">コンピュータが、同じ数字を使わない<b id="dn">3</b>けたの数を決めました（0から始まることもあります）。</p>
+<div class="slots" id="sl"></div>
+<div class="pad" id="pd"></div>
+<div class="btns" style="justify-content:center"><button id="bk" class="s">1字けす</button><button id="go">これで聞く</button></div>
+<p id="msg"></p>
+<table class="hl"><thead><tr><th>回</th><th>予想</th><th>ヒット</th><th>ブロー</th><th>のこり候補</th></tr></thead><tbody id="hs"></tbody></table>
+<div class="btns" style="justify-content:center"><button id="nw" class="s">新しく始める</button><button id="gu" class="s">あきらめて答えを見る</button></div>
+<div class="row" style="justify-content:center"><label><input type="checkbox" id="sc"> のこり候補の数を表示する</label></div>
+<p class="note">自己ベスト（けた数ごとの最少回数）：<b id="best">—</b>。記録はこのブラウザの中にだけ保存します。パソコンは数字キー・Backspace・Enter でも入力できます。</p>
+</div>
+<div class="card hide" id="m2">
+<p class="note" style="margin:0 0 4px">同じ数字を使わない<b id="dn2">3</b>けたの数を、紙などに書いて決めてください（ここには入れません）。コンピュータの予想に、ヒットとブローの数を答えてください。</p>
+<p class="big" id="cg" style="text-align:center;letter-spacing:.2em"></p>
+<div class="hb"><label>ヒット <select id="ah"></select></label><label>ブロー <select id="ab"></select></label><button id="an" style="font-size:15px;padding:8px 14px;border-radius:8px;border:none;background:#2a5bd7;color:#fff;font-family:inherit;cursor:pointer">答える</button></div>
+<p id="msg2" style="text-align:center;font-weight:700;min-height:1.8em"></p>
+<table class="hl"><thead><tr><th>回</th><th>予想</th><th>ヒット</th><th>ブロー</th><th>のこり候補</th></tr></thead><tbody id="hs2"></tbody></table>
+<div class="btns" style="justify-content:center"><button id="nw2" class="s">はじめから</button></div>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 出題者は、<b>同じ数字を2回使わない</b>3けた（または4けた）の数を決めます。0〜9のどれを使ってもよく、0から始まってもかまいません（例：<code>047</code>）。</p>
+<p>② 当てる人が数を言うと、出題者は<span class="h">ヒット</span>と<span class="bl">ブロー</span>の数を答えます。</p>
+<p>　・<span class="h">ヒット</span>：数字も位置も合っている数　・<span class="bl">ブロー</span>：数字は入っているが位置がちがう数</p>
+<p>③ 例：答えが <code>375</code> で予想が <code>357</code> なら、3がヒット、5と7がブローで「1ヒット2ブロー」。</p>
+<p>④ 全部ヒット（3けたなら3ヒット）になったら当たり。少ない回数で当てるほど上手です。</p>
+</div>
+<h2>当てるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>最初は数字の重ならない予想を続ける</b>：3けたなら 012 → 345 → 678 のように聞くと、どの数字が入っているかが早くわかります。</p>
+<p>・<b>0ヒット0ブローは大チャンス</b>：その数字は全部使われていないので、候補が一気にへります。</p>
+<p>・<b>いままでのヒントすべてに合う数だけを言う</b>：「のこり候補の数」を表示すると、ヒントが合う数があといくつあるかがわかります。</p>
+</div>
+<h2>コンピュータの考え方</h2>
+<div class="card" style="font-size:14px">
+<p>「コンピュータが当てる」では、いままでの答えに合う数だけを残し、次の予想でどんな答えが返ってきても<b>のこりが一番少なくなる</b>数を選んで聞きます。3けた（720通り）は最大6回、4けた（5,040通り）は最大7回以内で当たることを、すべての数で確かめています。答えに合う数が1つも無くなったときは「どこかで答えをまちがえたかも」と知らせます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ヒットとブローのちがいは？</dt><dd>ヒットは数字も位置も合っている数、ブローは数字は入っているが位置がちがう数です。</dd>
+<dt>同じ数字は使えますか？</dt><dd>このページでは使えません（ふつうのルールと同じく、すべてちがう数字です）。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。自己ベストはこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/mine/?utm_source=hitblow&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=hitblow&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/2048/?utm_source=hitblow&amp;utm_medium=site&amp;utm_campaign=2048">2048</a><a href="https://mirai-type-lab.github.io/kioku/?utm_source=hitblow&amp;utm_medium=site&amp;utm_campaign=kioku">記憶力テスト</a><a href="https://mirai-type-lab.github.io/yonmoku/?utm_source=hitblow&amp;utm_medium=site&amp;utm_campaign=yonmoku">四目並べ</a><a href="https://mirai-type-lab.github.io/reversi/?utm_source=hitblow&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/hanoi/?utm_source=hitblow&amp;utm_medium=site&amp;utm_campaign=hanoi">ハノイの塔</a><a href="https://mirai-type-lab.github.io/?utm_source=hitblow&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

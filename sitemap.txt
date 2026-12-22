@@ -529,3 +529,4 @@ https://mirai-type-lab.github.io/gomoku/
 https://mirai-type-lab.github.io/hannou/
 https://mirai-type-lab.github.io/jikou/
 https://mirai-type-lab.github.io/yonmoku/
+https://mirai-type-lab.github.io/hitblow/
