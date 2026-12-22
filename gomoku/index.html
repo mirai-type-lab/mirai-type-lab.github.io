@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五目並べ 無料でコンピュータ対戦｜登録なし・スマホOK・強さ3段階</title>
+<meta name="description" content="ブラウザですぐ遊べる五目並べ。15×15の盤でコンピュータと対戦、強さはよわい・ふつう・つよいの3段階、先手（黒）・後手（白）をえらべる、1手もどす、成績はブラウザ内だけ。禁じ手なしの自由ルール。送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/gomoku/">
+<meta property="og:title" content="五目並べ（コンピュータ対戦）">
+<meta property="og:description" content="登録なし・スマホでタップ。強さ3段階、先手後手えらべる、1手もどせる。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/gomoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "五目並べ（コンピュータ対戦）", "url": "https://mirai-type-lab.github.io/gomoku/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "禁じ手はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。黒も白も、5つ以上並べれば勝ちの自由ルールです（連珠の禁じ手は使いません）。"}}, {"@type": "Question", "name": "6つ以上並んだら？", "acceptedAnswer": {"@type": "Answer", "text": "このページでは6つ以上（長連）も勝ちとして数えます。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。成績はこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs{grid-template-columns:repeat(3,1fr)}
+.tabs.c2{grid-template-columns:repeat(2,1fr)}
+.sc{display:flex;gap:6px;margin-bottom:10px}.sc div{flex:1;background:#1f2a44;color:#fff;border-radius:8px;text-align:center;padding:4px;font-size:11px}.sc b{display:block;font-size:14px;line-height:28px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc div.turn{outline:3px solid #f5c542}
+#bw{position:relative;margin:0 auto;width:100%;max-width:480px}
+#b{background:#e2b86b;border-radius:6px;touch-action:manipulation;user-select:none;-webkit-user-select:none;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(15,1fr);padding:2px;border:3px solid #a9793a}
+#b .c{position:relative;cursor:pointer}
+#b .c::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #6b4a1f}
+#b .c::after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #6b4a1f}
+#b .c.l::before{left:50%}#b .c.r::before{right:50%}#b .c.t::after{top:50%}#b .c.bt::after{bottom:50%}
+#b .c .d{position:absolute;inset:6%;border-radius:50%;z-index:1}
+#b .c .d.k{background:radial-gradient(circle at 35% 30%,#555,#000)}
+#b .c .d.w{background:radial-gradient(circle at 35% 30%,#fff,#ccc)}
+#b .c .d.last{box-shadow:0 0 0 2px #e0322c}
+#b .c .d.win{box-shadow:0 0 0 3px #2a5bd7}
+#b .c .s{position:absolute;inset:40%;border-radius:50%;background:#6b4a1f}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+#ov{position:absolute;inset:0;background:rgba(247,249,253,.85);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:22px;font-weight:700;text-align:center;z-index:3}
+#ov.hide{display:none}
+#ov button{font-size:15px;padding:8px 14px;border-radius:8px;border:none;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>五目並べ（コンピュータ対戦）</h1>
+<p class="sub">登録なし・スマホはタップ。強さ3段階・先手後手えらべる・1手もどせる</p>
+<div class="tabs" id="lv"><button data-l="1">よわい</button><button data-l="2" class="on">ふつう</button><button data-l="3">つよい</button></div>
+<div class="tabs c2" id="sd"><button data-s="1" class="on">黒（先手）で打つ</button><button data-s="2">白（後手）で打つ</button></div>
+<div class="card">
+<div class="sc"><div id="sk">● 黒<b id="pk">あなた</b></div><div id="sw">○ 白<b id="pw">コンピュータ</b></div><div>成績<b id="rc" style="font-size:13px;line-height:28px">—</b></div></div>
+<div id="bw"><div id="b"></div><div id="ov" class="hide"><span id="ovt"></span><button id="ovb">もう一度</button></div></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="nw">新しく始める</button><button id="ud" class="s">1手もどす</button></div>
+<p class="note">赤いわくが直前に打たれた石です。盤は15×15（交点に打ちます）。成績（強さごとの勝ち・負け・引き分け）はこのブラウザの中にだけ保存します。</p>
+</div>
+<h2>ルール（このページは自由ルール）</h2>
+<div class="card" style="font-size:14px">
+<p>① 黒が先に、盤のどこかの交点に石を1つずつ交互に打ちます（このページでは最初の黒は真ん中に打つのがおすすめ）。</p>
+<p>② 縦・横・ななめのどれかに、自分の石を<b>5つ以上</b>まっすぐ並べた方の勝ちです。</p>
+<p>③ 禁じ手（三三・四四・長連の禁止）はありません。盤がすべて埋まったら引き分けです。</p>
+</div>
+<h2>勝つためのコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>「四」は必ず止める</b>：相手が4つ並べて片方でも空いていたら、すぐにそこへ打ちます。</p>
+<p>・<b>両側が空いた「三」（活三）も止める</b>：放っておくと両側が空いた四（活四）になり、もう止められません。</p>
+<p>・<b>二つの狙いを同時に作る</b>：四と三、三と三を一手で同時に作ると、相手は片方しか止められません（四三・三三）。</p>
+<p>・<b>先手は有利</b>：自由ルールでは黒（先手）がかなり有利です。慣れたら白で挑戦してみてください。</p>
+</div>
+<h2>コンピュータの強さ</h2>
+<div class="card" style="font-size:14px">
+<p>よわい：自分の五・相手の四だけは見て、あとはでたらめ寄りに打ちます。はじめての人・こども向け。</p>
+<p>ふつう：自分と相手の並びに点をつけて、一番よい所に打ちます（1手だけ見る）。</p>
+<p>つよい：よい候補を数手先まで読み、四三などの勝ち筋と、その防ぎを考えて打ちます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>禁じ手はありますか？</dt><dd>ありません。黒も白も、5つ以上並べれば勝ちの自由ルールです（連珠の禁じ手は使いません）。</dd>
+<dt>6つ以上並んだら？</dt><dd>このページでは6つ以上（長連）も勝ちとして数えます。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。成績はこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/reversi/?utm_source=gomoku&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/mine/?utm_source=gomoku&amp;utm_medium=site&amp;utm_campaign=mine">マインスイーパー</a><a href="https://mirai-type-lab.github.io/2048/?utm_source=gomoku&amp;utm_medium=site&amp;utm_campaign=2048">2048</a><a href="https://mirai-type-lab.github.io/slide/?utm_source=gomoku&amp;utm_medium=site&amp;utm_campaign=slide">15パズル</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=gomoku&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/?utm_source=gomoku&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script src="engine.js"></script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ev(n,p){try{gtag('event',n,p||{})}catch(e){}}
+var G=window.GMK,N=15,bd,turn,me=1,lv=2,hist=[],over=false,busy=false,cells=[];
+var STAR=[48,56,112,168,176];
+function build(){var b=$('b');b.innerHTML='';cells=[];for(var i=0;i<N*N;i++){var r=Math.floor(i/N),c=i%N,d=document.createElement('div');d.className='c'+(c===0?' l':'')+(c===N-1?' r':'')+(r===0?' t':'')+(r===N-1?' bt':'');if(STAR.indexOf(i)>=0){var s=document.createElement('span');s.className='s';d.appendChild(s)}var st=document.createElement('span');st.className='d hide';d.appendChild(st);(function(p){d.addEventListener('click',function(){tap(p)})})(i);b.appendChild(d);cells.push(st)}}
+function rec(){var r={};try{r=JSON.parse(ls('gmk_rec')||'{}')||{}}catch(e){r={}}return r}
+function showRec(){var r=rec()[lv]||[0,0,0];$('rc').textContent=r[0]+'勝'+r[1]+'敗'+(r[2]?r[2]+'分':'')}
+function addRec(k){var r=rec();var a=r[lv]||[0,0,0];a[k]++;r[lv]=a;ls('gmk_rec',JSON.stringify(r));showRec()}
+function draw(win,last){for(var i=0;i<N*N;i++){var s=cells[i];if(bd[i]){s.className='d '+(bd[i]===1?'k':'w')+(i===last?' last':'')+(win&&win.indexOf(i)>=0?' win':'')}else s.className='d hide'}
+ $('sk').className=turn===1&&!over?'turn':'';$('sw').className=turn===2&&!over?'turn':'';
+ $('pk').textContent=me===1?'あなた':'コンピュータ';$('pw').textContent=me===2?'あなた':'コンピュータ'}
+function start(){bd=new Array(N*N).fill(0);turn=1;hist=[];over=false;busy=false;$('ov').className='hide';draw();showRec();
+ if(me!==1){aiTurn()}else $('msg').textContent='あなた（黒）の番です。'}
+function end(w,win,last){over=true;draw(win,last);var t;if(w===0){t='引き分け';addRec(2)}else if(w===me){t='あなたの勝ち！';addRec(0)}else{t='コンピュータの勝ち';addRec(1)}
+ $('msg').textContent=t;ev('gomoku_end',{level:lv,result:w===me?'win':w===0?'draw':'lose'});setTimeout(function(){$('ovt').textContent=t;$('ov').className=''},700)}
+function put(p){bd[p]=turn;hist.push(p);var w=G.winLine(bd,p);if(w){end(turn,w,p);return true}if(hist.length===N*N){end(0,null,p);return true}turn=3-turn;draw(null,p);return false}
+function tap(p){if(over||busy||turn!==me||bd[p])return;if(hist.length===0)ev('gomoku_start',{level:lv,side:me});if(put(p))return;aiTurn()}
+function aiTurn(){busy=true;$('msg').textContent='コンピュータが考えています…';setTimeout(function(){var p=G.ai(bd,turn,lv);busy=false;if(put(p))return;$('msg').textContent='あなた（'+(me===1?'黒':'白')+'）の番です。'},250)}
+$('nw').onclick=start;$('ovb').onclick=start;
+$('ud').onclick=function(){if(busy||!hist.length)return;function tf(){return hist.length%2===0?1:2}
+ bd[hist.pop()]=0;while(hist.length&&tf()!==me)bd[hist.pop()]=0;turn=tf();if(turn!==me){start();return}
+ over=false;$('ov').className='hide';draw(null,hist[hist.length-1]);$('msg').textContent='1手もどしました。あなたの番です。'};
+[].forEach.call($('lv').children,function(x){x.onclick=function(){[].forEach.call($('lv').children,function(y){y.className=''});x.className='on';lv=+x.dataset.l;ls('gmk_lv',lv);start()}});
+[].forEach.call($('sd').children,function(x){x.onclick=function(){[].forEach.call($('sd').children,function(y){y.className=''});x.className='on';me=+x.dataset.s;start()}});
+var sl=+ls('gmk_lv');if(sl>=1&&sl<=3){lv=sl;[].forEach.call($('lv').children,function(y){y.className=+y.dataset.l===lv?'on':''})}
+build();start();
+})();
+</script>
+</body>
+</html>
