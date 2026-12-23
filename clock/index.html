@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>時計（トランプ一人遊び・時計占い）無料｜クロックソリティア・自動でも遊べる</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のトランプ一人遊び「時計」（時計占い・クロックソリティア）。52枚を時計の形に13の山に分け、めくったカードを同じ数の位置へ置いていきます。全部めくれたら成功。自分で置く・自動の2つの遊び方、ゲーム番号つき。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/clock/">
+<meta property="og:title" content="時計（トランプ一人遊び・時計占い）">
+<meta property="og:description" content="登録なし。めくったカードを時計の同じ数の位置へ。4枚目のKが出る前に全部めくれたら成功。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/clock/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"時計（トランプ一人遊び）","url":"https://mirai-type-lab.github.io/clock/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"成功する確率はどのくらいですか？","acceptedAnswer":{"@type":"Answer","text":"どこに置くかは決まっていて、えらぶ場面がないため、配った時点で結果は決まっています。成功する確率は13分の1（約7.7％）です。"}},{"@type":"Question","name":"Kはどこに置きますか？","acceptedAnswer":{"@type":"Answer","text":"Kは時計のまん中の山に置きます。4枚目のKが表になった時点で終わりです。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"遊んだ回数・成功した回数・いちばん多くめくれた枚数は、このブラウザの中にだけ保存し、送信しません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:6.5em}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.btns button:disabled{opacity:.4;cursor:default}
+.btns button.dt{background:#c62828;border-color:#c62828;font-size:17px;font-weight:700;padding:10px 20px}
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:10px 8px;margin-top:8px}
+.pl{background:rgba(255,255,255,.08);border-radius:8px;padding:6px;margin-bottom:8px}
+.pl.turn{box-shadow:0 0 0 2px #ffd54f inset}
+.nm{color:#fff;font-size:13px;display:flex;justify-content:space-between;margin-bottom:4px}
+.nm b{color:#ffd54f}
+.hd{display:flex;flex-wrap:wrap;gap:3px;min-height:46px}
+.c{width:34px;height:46px;border-radius:5px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:13px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-family:inherit;padding:0}
+.c.r{color:#c62828}
+.c.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 5px,#3a6be7 5px 10px);border-color:#fff}
+.c.sm{width:20px;height:30px;margin-right:-10px}
+button.c{cursor:pointer;transition:transform .1s}
+button.c.sel{transform:translateY(-8px);box-shadow:0 0 0 2px #ffd54f}
+.c.ok{outline:2px solid #ffd54f;outline-offset:1px}
+.c.ng{outline:2px solid #ff5252;outline-offset:1px}
+.mid{display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;padding:6px 0 10px;flex-wrap:wrap}
+.num{text-align:center;font-size:12px}.num b{display:block;font-size:30px;color:#ffd54f;line-height:1.1}
+.pile{display:flex;align-items:center;min-height:46px;padding-right:10px}
+.rev{display:flex;gap:3px;align-items:center;font-size:12px}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+#hint{text-align:center;font-size:13px;color:#2a5bd7;min-height:1.4em}
+#lg{font-size:12px;color:#555;max-height:7.5em;overflow-y:auto;background:#f3f6fb;border-radius:6px;padding:4px 8px;margin-top:6px}
+</style>
+
+<style>
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;margin-top:8px;position:relative;width:100%;aspect-ratio:1/1;max-width:520px;margin-left:auto;margin-right:auto}
+.pile{position:absolute;display:block;min-height:0;padding:0;width:11.5%;transform:translate(-50%,-50%);text-align:center}
+.pile .lb{color:#cfe8d9;font-size:11px;line-height:1.3;white-space:nowrap}
+.pile.cur .lb{color:#ffd54f;font-weight:700}
+.cd{width:100%;aspect-ratio:5/7;border-radius:6px;background:#fff;border:1px solid #9aa;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-size:clamp(12px,4vw,20px);line-height:1.05;position:relative;font-family:inherit;padding:0;cursor:pointer}
+.cd.r{color:#c62828}
+.cd.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 6px,#3a6be7 6px 12px);border-color:#fff}
+.cd.empty{background:transparent;border:1px dashed rgba(255,255,255,.4);cursor:default}
+.cd .n{position:absolute;right:2px;bottom:0;font-size:10px;color:#fff;background:rgba(0,0,0,.45);border-radius:3px;padding:0 3px;line-height:1.4}
+.cd .u{position:absolute;left:2px;top:0;font-size:10px;color:#2e7d32;line-height:1.4}
+.pile.tg .cd{box-shadow:0 0 0 3px #ffd54f}
+.pile.bad .cd{animation:sh .3s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#hand{position:absolute;left:50%;top:59%;width:13%;transform:translate(-50%,-50%);text-align:center}
+#hand .lb{color:#ffd54f;font-size:11px;white-space:nowrap}
+#hand .cd{box-shadow:0 0 0 3px #ffd54f}
+.prog{height:8px;background:#e3e7ef;border-radius:4px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:#2a5bd7;width:0}
+table.rk{border-collapse:collapse;width:100%;font-size:13px}table.rk td{border-bottom:1px solid #eee;padding:3px 4px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>時計（トランプ一人遊び）</h1>
+<p class="sub">登録なし。めくったカードを時計の同じ数の位置へ置いて、全部めくれたら成功（時計占い・クロックソリティア）</p>
+<div class="card">
+<div class="row"><span class="k">遊び方</span><select id="md"><option value="0" selected>自分で置く（山をタップ）</option><option value="1">自動で進む</option></select><select id="sp"><option value="700">ゆっくり</option><option value="350" selected>ふつう</option><option value="120">はやい</option></select></div>
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="99999" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で配る</button></span></div>
+<div class="stat"><span>成功 <b id="sw">0</b>回</span><span>あそんだ <b id="sg">0</b>回</span><span>最高 <b id="sb">0</b>枚</span></div>
+<div class="prog"><i id="pg"></i></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<p id="hint"></p>
+<div class="btns"><button id="ok" class="s">置く場所を自動で</button><button id="nw">次のゲーム</button></div>
+<p class="note">まん中の下にある黄色いわくのカードを、同じ数の位置の山（A＝1時、J＝11時、Q＝12時、K＝まん中）にタップして置きます。山の右下の数字は、まだ裏のカードの枚数です。記録はこのブラウザの中だけに保存します。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① トランプ52枚（ジョーカーなし）を裏のまま4枚ずつ13の山に分け、1時〜12時の位置とまん中に置きます。</p>
+<p>② まん中の山のいちばん上をめくります。</p>
+<p>③ めくったカードを、その数の位置の山の下に表向きで入れ、その山のいちばん上の裏のカードをめくります。A＝1時、2〜10＝その時刻、J＝11時、Q＝12時、K＝まん中です。</p>
+<p>④ これをくり返し、4枚目のKが表になったら終わり。その時に52枚全部が表になっていれば成功です。</p>
+<p>どこに置くかは毎回決まっているので、腕前ではなく運の遊びです。昔から「願いごとを思いうかべて遊び、全部めくれたらかなう」という遊びの占いとしても親しまれています。</p>
+</div>
+<h2>成功する確率</h2>
+<div class="card" style="font-size:14px">
+<p>配った時点で結果は決まっていて、成功する確率は<b>13分の1（約7.7％）</b>です。13回に1回くらいしか成功しないので、成功したらかなりの幸運です。</p>
+<table class="rk" id="sim"><tr><td>このページで10万回配ってみた結果</td><td id="simr">（計算中）</td></tr></table>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>成功する確率はどのくらいですか？</dt><dd>13分の1（約7.7％）です。どこに置くかは決まっていて、えらぶ場面がないため、配った時点で結果は決まっています。</dd>
+<dt>Kはどこに置きますか？</dt><dd>Kは時計のまん中の山に置きます。4枚目のKが表になった時点で終わりです。</dd>
+<dt>まちがった山をタップしたら？</dt><dd>置けません。山がゆれて、正しい位置を知らせます。「置く場所を自動で」を押すと1枚ずつ自動で置きます。</dd>
+<dt>ゲーム番号とは？</dt><dd>番号ごとに配り方が決まっていて、同じ番号ならだれでも同じ結果になります。成功した番号を友だちに教えることもできます（?g=番号 で開けます）。</dd>
+<dt>記録は送られますか？</dt><dd>遊んだ回数・成功した回数・いちばん多くめくれた枚数は、このブラウザの中にだけ保存し、送信しません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/solitaire/?utm_source=clock&amp;utm_medium=site&amp;utm_campaign=solitaire">ソリティア</a><a href="https://mirai-type-lab.github.io/pyramid/?utm_source=clock&amp;utm_medium=site&amp;utm_campaign=pyramid">ピラミッド</a><a href="https://mirai-type-lab.github.io/golf/?utm_source=clock&amp;utm_medium=site&amp;utm_campaign=golf">ゴルフ</a><a href="https://mirai-type-lab.github.io/tripeaks/?utm_source=clock&amp;utm_medium=site&amp;utm_campaign=tripeaks">トライピークス</a><a href="https://mirai-type-lab.github.io/spider/?utm_source=clock&amp;utm_medium=site&amp;utm_campaign=spider">スパイダー</a><a href="https://mirai-type-lab.github.io/freecell/?utm_source=clock&amp;utm_medium=site&amp;utm_campaign=freecell">フリーセル</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=clock&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=clock&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SU=['♠','♥','♦','♣'],RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function deal(g){var r=rng(g*7919+13),d=[];for(var i=0;i<52;i++)d.push(i);for(i=51;i>0;i--){var j=Math.floor(r()*(i+1)),t=d[i];d[i]=d[j];d[j]=t}
+ var P=[];for(i=0;i<13;i++)P.push({down:d.slice(i*4,i*4+4),up:[]});return P}
+// pile index: 0..11 = 1時..12時 (rank 0..11), 12 = center (K)
+function sim(P){var cur=P[12].down.pop(),k=0,n=1;while(true){var p=cur%13;P[p].up.push(cur);if(p==12){k++;if(k==4)break}if(!P[p].down.length)break;cur=P[p].down.pop();n++}return n}
+var g,P,cur,turned,kings,over,timer=null,busy=false;
+function pos(i){if(i==12)return[50,35];var a=(i+1)/12*2*Math.PI;return[50+39*Math.sin(a),51-39*Math.cos(a)]}
+function red(c){var s=Math.floor(c/13);return s==1||s==2}
+function face(c){return '<span>'+SU[Math.floor(c/13)]+'</span><span>'+RK[c%13]+'</span>'}
+function start(n){stop();g=n||Math.floor(Math.random()*99999)+1;$('gn').value=g;P=deal(g);turned=1;kings=0;over=false;cur=P[12].down.pop();
+ try{history.replaceState(null,'','?g='+g)}catch(e){}
+ try{gtag('event','clock_start',{md:+$('md').value})}catch(e){}
+ render();if($('md').value=='1')auto()}
+function place(i){if(over||busy)return false;var t=cur%13;if(i!=t){bad(i);return false}
+ P[t].up.push(cur);if(t==12)kings++;
+ if(t==12&&kings==4){finish();return true}
+ if(!P[t].down.length){finish();return true}
+ cur=P[t].down.pop();turned++;render();return true}
+function bad(i){var el=document.querySelector('.pile[data-i="'+i+'"]');if(el){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}
+ $('hint').textContent=RK[cur%13]+' は '+(cur%13==12?'まん中':(cur%13+1)+'時')+' の山に置きます'}
+function finish(){over=true;cur=null;stop();var win=turned==52;
+ var k='clock_';ls(k+'g',+(ls(k+'g')||0)+1);if(win)ls(k+'w',+(ls(k+'w')||0)+1);if(turned>+(ls(k+'b')||0))ls(k+'b',turned);
+ try{gtag('event','clock_end',{win:win?1:0,n:turned})}catch(e){}
+ render()}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+function auto(){stop();timer=setInterval(function(){if(over){stop();return}place(cur%13)},+$('sp').value)}
+function stats(){$('sw').textContent=ls('clock_w')||0;$('sg').textContent=ls('clock_g')||0;$('sb').textContent=ls('clock_b')||0}
+function render(){var b='',t=cur!=null?cur%13:-1;
+ for(var i=0;i<13;i++){var p=pos(i),pl=P[i],top=pl.up.length?pl.up[pl.up.length-1]:null,cls='pile'+'';
+  b+='<div class="'+cls+'" data-i="'+i+'" style="left:'+p[0]+'%;top:'+p[1]+'%"><div class="lb">'+(i==12?'まん中(K)':(i+1)+'時')+'</div>';
+  if(pl.down.length){b+='<div role="button" class="cd back" data-i="'+i+'"><span class="n">'+pl.down.length+'</span>'+(pl.up.length?'<span class="u" style="color:#fff">表'+pl.up.length+'</span>':'')+'</div>'}
+  else if(top!=null){b+='<div role="button" class="cd'+(red(top)?' r':'')+'" data-i="'+i+'">'+face(top)+'<span class="u">'+pl.up.length+'</span></div>'}
+  else b+='<div class="cd empty"></div>';
+  b+='</div>'}
+ if(cur!=null)b+='<div id="hand"><div class="lb">めくった</div><div class="cd'+(red(cur)?' r':'')+'">'+face(cur)+'</div></div>';
+ $('bd').innerHTML=b;
+ [].forEach.call($('bd').querySelectorAll('.cd[data-i]'),function(el){el.onclick=function(){if($('md').value=='1')return;if(place(+el.getAttribute('data-i')))$('hint').textContent=''}});
+ $('pg').style.width=(turned/52*100)+'%';
+ if(over){var win=turned==52;$('msg').textContent=win?'成功！ 52枚全部めくれました（ゲーム番号 '+g+'）':'4枚目のKが出て終わり。めくれたのは '+turned+'枚 / 52枚';$('hint').textContent=win?'13回に1回くらいの幸運です。':'「次のゲーム」でもう一度。'}
+ else $('msg').textContent='めくった枚数 '+turned+' / 52　表のK '+kings+' / 4';
+ $('ok').disabled=over;stats()}
+$('nw').onclick=function(){start()};
+$('go').onclick=function(){var n=+$('gn').value;if(n>=1&&n<=99999)start(n)};
+$('ok').onclick=function(){if(!over)place(cur%13);$('hint').textContent=''};
+$('md').onchange=function(){if($('md').value=='1'&&!over)auto();else stop()};
+$('sp').onchange=function(){if(timer)auto()};
+var q=location.search.match(/[?&]g=(\d+)/);
+start(q?Math.min(99999,Math.max(1,+q[1])):0);
+setTimeout(function(){var w=0,N=100000;for(var s=1;s<=N;s++)if(sim(deal(s))==52)w++;$('simr').textContent='成功 '+w.toLocaleString()+'回（'+(w/N*100).toFixed(2)+'％）';try{window.__ckw=w}catch(e){}},300);
+window.__ck={state:function(){return{turned:turned,kings:kings,over:over,cur:cur}},place:place,deal:deal,sim:sim};
+})();
+</script>
+</body>
+</html>
