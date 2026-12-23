@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>都道府県クイズ 無料｜県庁所在地・地方・読み方を4択で・47都道府県一覧つき</title>
+<meta name="description" content="登録なしで遊べる無料の都道府県クイズ。県庁所在地（都道府県→県庁所在地／県庁所在地→都道府県）、地方（北海道・東北〜九州・沖縄）、読み方を4択で。10問・47問ぜんぶ・まちがえた問題だけもう一度。47都道府県と県庁所在地の一覧つき。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/todofuken/">
+<meta property="og:title" content="都道府県クイズ（県庁所在地・地方・読み方）">
+<meta property="og:description" content="登録なし。47都道府県の県庁所在地・地方・読み方を4択でおぼえよう。まちがえた問題だけもう一度できます。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/todofuken/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"都道府県クイズ","url":"https://mirai-type-lab.github.io/todofuken/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"県名と県庁所在地の名前がちがう都道府県はいくつ？","acceptedAnswer":{"@type":"Answer","text":"東京都（東京）を同じと数えると、都道府県名と県庁所在地の名前がちがうのは18あります（北海道・岩手・宮城・茨城・栃木・群馬・埼玉・神奈川・山梨・石川・愛知・三重・滋賀・兵庫・島根・香川・愛媛・沖縄）。"}},{"@type":"Question","name":"東京都の県庁所在地（都庁所在地）は？","acceptedAnswer":{"@type":"Answer","text":"都庁は新宿区にあります。このクイズでは、地図帳などで多い表し方にあわせて「東京」としています。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:22px;font-weight:700;text-align:center;margin:10px 0 4px}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ch button{font-size:17px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+td.d{color:#c62828;font-weight:700}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>都道府県クイズ</h1>
+<p class="sub">県庁所在地・地方・読み方を4択で｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="cap" class="on">都道府県→県庁所在地</button>
+<button data-m="pref">県庁所在地→都道府県</button>
+<button data-m="reg">どの地方？</button>
+<button data-m="yomi">読み方</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="10">10問</option><option value="20">20問</option><option value="47">47問ぜんぶ</option></select>
+<select id="area"><option value="">全国</option></select>
+<label><input type="checkbox" id="diffonly"> 名前がちがう所だけ</label></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>47都道府県と県庁所在地の一覧</h2>
+<div class="card">
+<div class="row"><label><input type="checkbox" id="onlyd"> 名前がちがう所だけ表示</label></div>
+<table id="tbl"><thead><tr><th>都道府県</th><th>読み</th><th>県庁所在地</th><th>地方</th></tr></thead><tbody></tbody></table>
+<p class="note">赤字は、都道府県名と県庁所在地の名前がちがう所です。地方の分け方は、学校の地図帳などでよく使われる8地方区分（北海道・東北・関東・中部・近畿・中国・四国・九州）です。このページでは沖縄県を九州地方に入れています。</p>
+</div>
+<h2>おぼえ方のコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・県名と県庁所在地が同じ所（青森市・秋田市など）は29あります。まず「ちがう所」の18だけをおぼえるのが近道です。「名前がちがう所だけ」にチェックを入れて練習できます。</p>
+<p>・地方ごとにまとめると、となりどうしで思い出しやすくなります。「全国」を「関東」などにかえると、その地方だけ出ます。</p>
+<p>・まちがえた問題は「まちがえた問題だけもう一度」で、正解するまでくり返せます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>県名と県庁所在地の名前がちがう都道府県はいくつ？</dt><dd>18あります（北海道＝札幌、岩手＝盛岡、宮城＝仙台、茨城＝水戸、栃木＝宇都宮、群馬＝前橋、埼玉＝さいたま、神奈川＝横浜、山梨＝甲府、石川＝金沢、愛知＝名古屋、三重＝津、滋賀＝大津、兵庫＝神戸、島根＝松江、香川＝高松、愛媛＝松山、沖縄＝那覇）。東京都は「東京」として同じに数えています。</dd>
+<dt>東京都の県庁所在地は？</dt><dd>都庁は新宿区にあります。このクイズでは地図帳などで多い表し方にあわせて「東京」としています。</dd>
+<dt>埼玉県の県庁所在地はなぜひらがな？</dt><dd>2001年に浦和市・大宮市・与野市が合併してできた市の名前が「さいたま市」だからです。</dd>
+<dt>記録は送られますか？</dt><dd>いちばんよい点数と、まちがえやすい問題は、このブラウザの中にだけ保存し、送信しません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/anki/?utm_source=todofuken&amp;utm_medium=site&amp;utm_campaign=anki">暗記カード</a><a href="https://mirai-type-lab.github.io/typing/?utm_source=todofuken&amp;utm_medium=site&amp;utm_campaign=typing">タイピング練習</a><a href="https://mirai-type-lab.github.io/romaji/?utm_source=todofuken&amp;utm_medium=site&amp;utm_campaign=romaji">ローマ字変換</a><a href="https://mirai-type-lab.github.io/make10/?utm_source=todofuken&amp;utm_medium=site&amp;utm_campaign=make10">10を作るパズル</a><a href="https://mirai-type-lab.github.io/?utm_source=todofuken&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var R=['北海道','東北','関東','中部','近畿','中国','四国','九州'];
+// 名前,読み,県庁所在地,地方番号
+var P=[['北海道','ほっかいどう','札幌',0],['青森県','あおもりけん','青森',1],['岩手県','いわてけん','盛岡',1],['宮城県','みやぎけん','仙台',1],['秋田県','あきたけん','秋田',1],['山形県','やまがたけん','山形',1],['福島県','ふくしまけん','福島',1],
+['茨城県','いばらきけん','水戸',2],['栃木県','とちぎけん','宇都宮',2],['群馬県','ぐんまけん','前橋',2],['埼玉県','さいたまけん','さいたま',2],['千葉県','ちばけん','千葉',2],['東京都','とうきょうと','東京',2],['神奈川県','かながわけん','横浜',2],
+['新潟県','にいがたけん','新潟',3],['富山県','とやまけん','富山',3],['石川県','いしかわけん','金沢',3],['福井県','ふくいけん','福井',3],['山梨県','やまなしけん','甲府',3],['長野県','ながのけん','長野',3],['岐阜県','ぎふけん','岐阜',3],['静岡県','しずおかけん','静岡',3],['愛知県','あいちけん','名古屋',3],
+['三重県','みえけん','津',4],['滋賀県','しがけん','大津',4],['京都府','きょうとふ','京都',4],['大阪府','おおさかふ','大阪',4],['兵庫県','ひょうごけん','神戸',4],['奈良県','ならけん','奈良',4],['和歌山県','わかやまけん','和歌山',4],
+['鳥取県','とっとりけん','鳥取',5],['島根県','しまねけん','松江',5],['岡山県','おかやまけん','岡山',5],['広島県','ひろしまけん','広島',5],['山口県','やまぐちけん','山口',5],
+['徳島県','とくしまけん','徳島',6],['香川県','かがわけん','高松',6],['愛媛県','えひめけん','松山',6],['高知県','こうちけん','高知',6],
+['福岡県','ふくおかけん','福岡',7],['佐賀県','さがけん','佐賀',7],['長崎県','ながさきけん','長崎',7],['熊本県','くまもとけん','熊本',7],['大分県','おおいたけん','大分',7],['宮崎県','みやざきけん','宮崎',7],['鹿児島県','かごしまけん','鹿児島',7],['沖縄県','おきなわけん','那覇',7]];
+function base(p){return p[0]=='北海道'?'北海道':p[0].slice(0,-1)}
+function isD(p){return base(p)!=p[2]}
+var mode='cap',Q=[],qi=0,ok=0,miss=[],lastMiss=[],done=false,t0=0;
+var S={};try{S=JSON.parse(localStorage.getItem('todofuken')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('todofuken',JSON.stringify(S))}catch(e){}}
+var area=$('area');R.forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent=r+'地方';area.appendChild(o)});
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pool(){return P.map(function(p,i){return i}).filter(function(i){var p=P[i];if(area.value!==''&&p[3]!=+area.value)return false;if($('diffonly').checked&&mode!='reg'&&mode!='yomi'&&!isD(p))return false;return true})}
+function showRec(){var b=S['best_'+mode];$('rec').textContent=b?('この形式のいちばんよい正解率：'+b+'％（このブラウザの中だけ）'):'記録はこのブラウザの中にだけ保存します。'}
+document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;$('play').classList.add('hide');$('res').classList.add('hide');$('retry').classList.add('hide');showRec()}});
+function begin(list){Q=list;qi=0;ok=0;miss=[];t0=Date.now();$('res').classList.add('hide');$('retry').classList.add('hide');$('play').classList.remove('hide');ask();try{gtag('event','todofuken_start',{mode:mode,n:Q.length})}catch(e){}}
+$('start').onclick=function(){var p=shuf(pool());if(!p.length){$('rec').textContent='この条件にあう問題がありません。';return}begin(p.slice(0,Math.min(+$('cnt').value,p.length)))};
+$('retry').onclick=function(){begin(shuf(lastMiss))};
+function opts(i){var p=P[i],ans,cand,qt,qs='';
+ if(mode=='cap'){qt=p[0];qs='の県庁所在地は？';ans=p[2];cand=P.map(function(x){return x[2]})}
+ else if(mode=='pref'){qt=p[2]+(p[0]=='東京都'?'':'市');qs='が県庁所在地の都道府県は？';ans=p[0];cand=P.map(function(x){return x[0]})}
+ else if(mode=='reg'){qt=p[0];qs='は何地方？';ans=R[p[3]]+'地方';cand=R.map(function(r){return r+'地方'})}
+ else{qt=p[0];qs='の読み方は？';ans=p[1];cand=P.map(function(x){return x[1]})}
+ // 似た所（同じ地方）からまぎらわしい選択肢をえらぶ
+ var near=[];if(mode!='reg'){P.forEach(function(x,j){if(j!=i&&x[3]==p[3]){var v=mode=='cap'?x[2]:mode=='pref'?x[0]:x[1];near.push(v)}})}
+ var c=[ans],src=shuf(near).concat(shuf(cand));for(var k=0;k<src.length&&c.length<4;k++)if(c.indexOf(src[k])<0)c.push(src[k]);
+ return{qt:qt,qs:qs,ans:ans,c:shuf(c)}}
+function ask(){done=false;var o=opts(Q[qi]);$('q').textContent=o.qt;$('qs').textContent=o.qs;$('msg').textContent='';$('next').classList.add('hide');
+ $('pos').textContent=(qi+1)+' / '+Q.length+' 問';$('score').textContent='正解 '+ok;$('pbar').style.width=(qi/Q.length*100)+'%';
+ var ch=$('ch');ch.innerHTML='';o.c.forEach(function(v){var b=document.createElement('button');b.textContent=v;b.onclick=function(){pick(b,v,o)};ch.appendChild(b)})}
+function pick(b,v,o){if(done)return;done=true;var p=P[Q[qi]],key=mode+':'+Q[qi];
+ if(v==o.ans){ok++;b.classList.add('ok');$('msg').textContent='正解！';$('msg').style.color='#2e7d32'}
+ else{b.classList.add('ng');miss.push(Q[qi]);S.m=S.m||{};S.m[key]=(S.m[key]||0)+1;
+  document.querySelectorAll('#ch button').forEach(function(x){if(x.textContent==o.ans)x.classList.add('ok')});
+  $('msg').textContent='ざんねん。正解は「'+o.ans+'」';$('msg').style.color='#c62828'}
+ $('score').textContent='正解 '+ok;
+ if(qi<Q.length-1){$('next').classList.remove('hide')}else{setTimeout(finish,700)}}
+$('next').onclick=function(){qi++;ask()};
+function finish(){var pct=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-t0)/1000);$('play').classList.add('hide');
+ if(Q.length>=10&&(!S['best_'+mode]||pct>S['best_'+mode]))S['best_'+mode]=pct;save();
+ var h='<p class="q">'+Q.length+'問中 '+ok+'問正解（'+pct+'％）</p><p class="qs">かかった時間 '+sec+'秒</p>';
+ if(miss.length){h+='<h2>まちがえた問題</h2><table><tr><th>都道府県</th><th>読み</th><th>県庁所在地</th><th>地方</th></tr>';miss.forEach(function(i){var p=P[i];h+='<tr><td>'+p[0]+'</td><td>'+p[1]+'</td><td>'+p[2]+'</td><td>'+R[p[3]]+'</td></tr>'});h+='</table>';lastMiss=miss.slice();$('retry').classList.remove('hide')}
+ else h+='<p class="qs" style="color:#2e7d32;font-weight:700">全問正解！</p>';
+ $('res').innerHTML=h;$('res').classList.remove('hide');showRec();
+ try{gtag('event','todofuken_end',{mode:mode,n:Q.length,pct:pct})}catch(e){}}
+function table(){var tb=document.querySelector('#tbl tbody'),h='';P.forEach(function(p){if($('onlyd').checked&&!isD(p))return;h+='<tr><td>'+p[0]+'</td><td>'+p[1]+'</td><td'+(isD(p)?' class="d"':'')+'>'+p[2]+'</td><td>'+R[p[3]]+'</td></tr>'});tb.innerHTML=h}
+$('onlyd').onchange=table;table();showRec();
+window.__T={P:P,isD:isD,opts:opts,setMode:function(m){mode=m}};
+})();
+</script>
+</body>
+</html>
