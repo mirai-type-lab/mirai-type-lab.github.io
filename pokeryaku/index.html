@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ポーカーの役 一覧と強さ・判定｜5枚・7枚から役を調べる・確率・役あてクイズ</title>
+<meta name="description" content="ポーカーの役10種類を強い順に一覧で。カードをタップして5枚〜7枚えらぶと、いちばん強い役を判定します（テキサスホールデムの7枚から5枚も）。それぞれの役ができる確率、同じ役どうしの勝ち負けの決め方、役あてクイズつき。登録なし・お金なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/pokeryaku/">
+<meta property="og:title" content="ポーカーの役 一覧・強さ・判定">
+<meta property="og:description" content="カードをえらぶと役を判定。10種類の役の強さと確率、役あてクイズ。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/pokeryaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ポーカーの役 判定","url":"https://mirai-type-lab.github.io/pokeryaku/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ポーカーの役でいちばん強いのは？","acceptedAnswer":{"@type":"Answer","text":"ロイヤルストレートフラッシュ（同じマークの10・J・Q・K・A）がいちばん強い役です。次がストレートフラッシュ、フォーカード、フルハウス、フラッシュ、ストレート、スリーカード、ツーペア、ワンペア、役なし（ハイカード）の順です。"}},{"@type":"Question","name":"フラッシュとストレートはどちらが強い？","acceptedAnswer":{"@type":"Answer","text":"フラッシュのほうが強い役です。5枚から作る時、フラッシュ（5,108通り）はストレート（10,200通り）より出にくいためです。"}},{"@type":"Question","name":"A・2・3・4・5はストレートになりますか？","acceptedAnswer":{"@type":"Answer","text":"なります。Aは1としても使えるので、A-2-3-4-5はいちばん弱いストレートです。Q-K-A-2-3のように、Kから2へまたぐ形はストレートになりません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:14px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.grid{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.g{border:1px solid #c5ccd8;border-radius:4px;background:#fff;font-size:12px;font-weight:700;line-height:1.1;padding:4px 0;cursor:pointer;font-family:inherit;color:#1b1f2a;display:flex;flex-direction:column;align-items:center}
+.g.r{color:#c62828}
+.g.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7}
+.g:disabled{opacity:.35;cursor:default}
+.hand{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:74px;margin:12px 0 4px;background:#1f6b45;border-radius:10px;padding:10px 6px}
+.pc{width:44px;height:62px;border-radius:6px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:16px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a}
+.pc.r{color:#c62828}.pc.use{box-shadow:0 0 0 3px #ffd54f}.pc.dim{opacity:.55}
+.pc.empty{background:transparent;border:1px dashed rgba(255,255,255,.5)}
+#res{text-align:center;font-size:20px;font-weight:700;margin:8px 0 0;min-height:1.6em;color:#2a5bd7}
+#res2{text-align:center;font-size:13px;color:#555;min-height:1.4em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #e3e7ef;padding:6px 4px;text-align:left;vertical-align:top}
+th{background:#f3f6fb;font-size:12px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hit td{background:#fff6d6}
+.mini{white-space:nowrap;font-weight:700}.mini .r{color:#c62828}
+.qa{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+.qa button{font-size:14px;padding:9px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.qa button.ok{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.qa button.ng{background:#c62828;color:#fff;border-color:#c62828}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+.hide{display:none}
+@media(max-width:420px){.pc{width:36px;height:52px;font-size:14px}.hand{gap:4px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ポーカーの役 一覧・判定</h1>
+<p class="sub">登録なし・お金なし。カードをえらぶと、いちばん強い役がわかります</p>
+<div class="card">
+<div class="tabs"><button id="t1" class="on">役を判定</button><button id="t2">役あてクイズ</button></div>
+<div id="p1">
+<p style="font-size:13px;text-align:center">カードを<b>5〜7枚</b>タップしてください（7枚なら、テキサスホールデムのように一番強い5枚を選びます）</p>
+<div class="hand" id="hd"></div>
+<p id="res"></p>
+<p id="res2"></p>
+<div class="grid" id="gr"></div>
+<div class="btns"><button id="rnd" class="s">ランダムに5枚</button><button id="rnd7" class="s">ランダムに7枚</button><button id="clr" class="s">全部はずす</button></div>
+</div>
+<div id="p2" class="hide">
+<p style="font-size:13px;text-align:center">この5枚の役はどれ？</p>
+<div class="hand" id="qh"></div>
+<p id="qr" style="text-align:center;font-weight:700;min-height:1.6em"></p>
+<div class="qa" id="qa"></div>
+<div class="btns"><button id="qn">次の問題</button></div>
+<div class="stat"><span>いまの連続正解 <b id="qs">0</b></span><span>最高 <b id="qb">0</b></span><span>正解 <b id="qc">0</b>／<b id="qt">0</b></span></div>
+<p class="note">クイズは、役なし・ワンペアばかりにならないよう、いろいろな役が出るようにしています。記録はこのブラウザの中だけに保存します。</p>
+</div>
+</div>
+<h2>ポーカーの役 一覧（強い順）</h2>
+<div class="card" style="padding:8px">
+<table id="tb">
+<thead><tr><th>役</th><th>形</th><th>例</th><th class="n">5枚で<br>できる確率</th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="note">確率は、52枚（ジョーカーなし）から5枚を配った時の組み合わせ2,598,960通りのうち、その役になる数の割合です。7枚から5枚えらぶ時は、どの役も出やすくなります。</p>
+</div>
+<h2>同じ役どうしの勝ち負け</h2>
+<div class="card" style="font-size:14px">
+<p>・数の強さは <b>A＞K＞Q＞J＞10＞9＞…＞2</b>。マーク（♠♥♦♣）の強さで勝ち負けは決めません（同じなら引き分け＝山分け）。</p>
+<p>・<b>ワンペア・ツーペア・スリーカード・フォーカード</b>：そろえた数が大きいほうが勝ち。同じなら、残りのカード（キッカー）を大きい順にくらべます。</p>
+<p>・<b>フルハウス</b>：3枚のほうの数でくらべ、同じなら2枚のほう。</p>
+<p>・<b>ストレート・ストレートフラッシュ</b>：いちばん上の数でくらべます。A-2-3-4-5は「5が上」なので、いちばん弱いストレートです。</p>
+<p>・<b>フラッシュ・役なし</b>：大きいカードから順にくらべます。</p>
+<p class="note">ジョーカーを入れる遊び方や、マークにも強さをつける家庭ルールもあります。このページはジョーカーなし・マークの強さなしの一般的な形です。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ポーカーの役でいちばん強いのは？</dt><dd>ロイヤルストレートフラッシュ（同じマークの10・J・Q・K・A）です。5枚を配った時にできるのは2,598,960通りのうち4通りだけです。</dd>
+<dt>フラッシュとストレートはどちらが強い？</dt><dd>フラッシュのほうが強い役です。フラッシュは5,108通り、ストレートは10,200通りで、フラッシュのほうが出にくいからです。</dd>
+<dt>フルハウスとフラッシュはどちらが強い？</dt><dd>フルハウスのほうが強い役です（フルハウス3,744通り、フラッシュ5,108通り）。</dd>
+<dt>A・2・3・4・5はストレート？ Q・K・A・2・3は？</dt><dd>A-2-3-4-5はストレートです（いちばん弱いストレート）。Q-K-A-2-3のようにKからAをまたいで2へつながる形はストレートになりません。</dd>
+<dt>7枚の時はどう判定しますか？</dt><dd>テキサスホールデムのように、7枚の中から一番強くなる5枚を自動でえらび、使った5枚を黄色いわくで示します。</dd>
+<dt>お金を賭けるゲームですか？</dt><dd>いいえ。このページは役のおぼえ方と判定だけで、お金もチップも使いません。選んだカードやクイズの記録は送信しません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/blackjack/?utm_source=pokeryaku&amp;utm_medium=site&amp;utm_campaign=blackjack">ブラックジャック</a><a href="https://mirai-type-lab.github.io/daifugo/?utm_source=pokeryaku&amp;utm_medium=site&amp;utm_campaign=daifugo">大富豪</a><a href="https://mirai-type-lab.github.io/highlow/?utm_source=pokeryaku&amp;utm_medium=site&amp;utm_campaign=highlow">ハイ＆ロー</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=pokeryaku&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=pokeryaku&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／えらんだカードや記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SU=['♠','♥','♦','♣'],RK=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+// card id: suit*13 + (rank-2), rank 2..14
+function su(c){return Math.floor(c/13)}function rv(c){return c%13+2}function red(c){var s=su(c);return s==1||s==2}
+var NAMES=['役なし（ハイカード）','ワンペア','ツーペア','スリーカード','ストレート','フラッシュ','フルハウス','フォーカード','ストレートフラッシュ','ロイヤルストレートフラッシュ'];
+var SHAPE=['どの役にもならない','同じ数が2枚','同じ数2枚の組が2つ','同じ数が3枚','数が5つ続く（マークは自由）','同じマークが5枚','同じ数3枚＋同じ数2枚','同じ数が4枚','同じマークで数が5つ続く','同じマークの10・J・Q・K・A'];
+var COUNT=[1302540,1098240,123552,54912,10200,5108,3744,624,36,4];
+var EX=[[51,2,16,30,46],[12,51,3,17,32],[10,49,3,42,20],[11,24,50,2,19],[4,18,32,46,8],[27,29,32,35,38],[9,22,35,3,16],[5,18,31,44,11],[44,45,46,47,48],[8,9,10,11,12]];
+function rname(r){return RK[r-2]}
+function eval5(cs){var r=cs.map(rv).sort(function(a,b){return b-a});var fl=cs.every(function(c){return su(c)==su(cs[0])});
+ var cnt={};r.forEach(function(x){cnt[x]=(cnt[x]||0)+1});
+ var g=Object.keys(cnt).map(Number).sort(function(a,b){return cnt[b]-cnt[a]||b-a});
+ var uniq=g.length==5,st=0;
+ if(uniq){if(r[0]-r[4]==4)st=r[0];else if(r[0]==14&&r[1]==5&&r[4]==2)st=5}
+ var cat,tb;
+ if(st&&fl){cat=st==14?9:8;tb=[st]}
+ else if(cnt[g[0]]==4){cat=7;tb=g}
+ else if(cnt[g[0]]==3&&cnt[g[1]]==2){cat=6;tb=g}
+ else if(fl){cat=5;tb=r}
+ else if(st){cat=4;tb=[st]}
+ else if(cnt[g[0]]==3){cat=3;tb=g}
+ else if(cnt[g[0]]==2&&cnt[g[1]]==2){cat=2;tb=g}
+ else if(cnt[g[0]]==2){cat=1;tb=g}
+ else{cat=0;tb=r}
+ return {cat:cat,tb:tb,cs:cs,st:st}}
+function cmp(a,b){if(a.cat!=b.cat)return a.cat-b.cat;for(var i=0;i<Math.max(a.tb.length,b.tb.length);i++){var d=(a.tb[i]||0)-(b.tb[i]||0);if(d)return d}return 0}
+function best(cs){var n=cs.length,bst=null;if(n<5)return null;
+ for(var a=0;a<n;a++)for(var b=a+1;b<n;b++)for(var c=b+1;c<n;c++)for(var d=c+1;d<n;d++)for(var e=d+1;e<n;e++){var h=eval5([cs[a],cs[b],cs[c],cs[d],cs[e]]);if(!bst||cmp(h,bst)>0)bst=h}
+ return bst}
+function detail(h){var t=h.tb,c=h.cat;
+ if(c==9)return SU[su(h.cs[0])]+'の10・J・Q・K・A';
+ if(c==8||c==4)return (h.st==5?'A-2-3-4-5（5が上）':rname(h.st-4)+'〜'+rname(h.st))+'の'+(c==8?SU[su(h.cs[0])]+'でそろった':'')+'5連続';
+ if(c==7)return rname(t[0])+'が4枚、キッカー'+rname(t[1]);
+ if(c==6)return rname(t[0])+'が3枚＋'+rname(t[1])+'が2枚';
+ if(c==5)return SU[su(h.cs[0])]+'が5枚（上から '+t.map(rname).join('・')+'）';
+ if(c==3)return rname(t[0])+'が3枚、キッカー '+t.slice(1).map(rname).join('・');
+ if(c==2)return rname(t[0])+'と'+rname(t[1])+'のペア、キッカー'+rname(t[2]);
+ if(c==1)return rname(t[0])+'のペア、キッカー '+t.slice(1).map(rname).join('・');
+ return 'いちばん上は'+rname(t[0])+'（'+t.map(rname).join('・')+'）'}
+function pc(c,cls){return '<div class="pc'+(red(c)?' r':'')+(cls?' '+cls:'')+'"><span>'+SU[su(c)]+'</span><span>'+RK[c%13]+'</span></div>'}
+function mini(cs){return '<span class="mini">'+cs.map(function(c){return '<span'+(red(c)?' class="r"':'')+'>'+SU[su(c)]+RK[c%13]+'</span>'}).join(' ')+'</span>'}
+// table
+var tb=$('tb').tBodies[0],rows=[];
+for(var i=9;i>=0;i--){var tr=document.createElement('tr');var p=COUNT[i]/2598960*100;
+ tr.innerHTML='<td><b>'+NAMES[i]+'</b></td><td>'+SHAPE[i]+'</td><td>'+mini(EX[i])+'</td><td class="n">'+(p<0.01?p.toFixed(5):p<1?p.toFixed(3):p.toFixed(1))+'%<br><span style="color:#888;font-size:11px">'+COUNT[i].toLocaleString()+'通り</span></td>';
+ tb.appendChild(tr);rows[i]=tr}
+// picker
+var sel=[];
+var gr=$('gr');
+for(var s=0;s<4;s++)for(var r=12;r>=0;r--){(function(c){var b=document.createElement('button');b.className='g'+(red(c)?' r':'');b.innerHTML='<span>'+SU[su(c)]+'</span><span>'+RK[c%13]+'</span>';b.id='c'+c;b.onclick=function(){var k=sel.indexOf(c);if(k>=0)sel.splice(k,1);else if(sel.length<7)sel.push(c);draw()};gr.appendChild(b)})(s*13+r)}
+var used=0;
+function draw(){var h=sel.length>=5?best(sel):null;
+ $('hd').innerHTML=sel.map(function(c){return pc(c,h?(h.cs.indexOf(c)>=0?'use':'dim'):'')}).join('')+(sel.length<5?Array(6-sel.length).join('<div class="pc empty"></div>'):'');
+ for(var c=0;c<52;c++){var b=$('c'+c);b.classList.toggle('on',sel.indexOf(c)>=0);b.disabled=sel.length>=7&&sel.indexOf(c)<0}
+ rows.forEach(function(r){r.classList.remove('hit')});
+ if(h){$('res').textContent=NAMES[h.cat];$('res2').textContent=detail(h)+(sel.length>5?'（'+sel.length+'枚から5枚）':'');rows[h.cat].classList.add('hit');
+  if(!used){used=1;try{gtag('event','pokeryaku_judge',{n:sel.length})}catch(e){}}}
+ else{$('res').textContent=sel.length?'あと'+(5-sel.length)+'枚えらんでください':'';$('res2').textContent=''}}
+function rand(n){var d=[];for(var i=0;i<52;i++)d.push(i);for(var i=51;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=d[i];d[i]=d[j];d[j]=t}return d.slice(0,n)}
+$('rnd').onclick=function(){sel=rand(5);draw()};$('rnd7').onclick=function(){sel=rand(7);draw()};$('clr').onclick=function(){sel=[];draw()};
+draw();
+// quiz
+function make(cat){var tries=0;while(tries++<20000){var cs;
+ if(cat>=4){cs=rand(5)}
+ var h;
+ if(cat==9||cat==8){var s=Math.floor(Math.random()*4),top=cat==9?14:5+Math.floor(Math.random()*9);cs=[];for(var k=0;k<5;k++){var v=top-k;if(v==1)v=14;cs.push(s*13+v-2)}}
+ else if(cat==5){var s=Math.floor(Math.random()*4),rs=[];while(rs.length<5){var v=Math.floor(Math.random()*13);if(rs.indexOf(v)<0)rs.push(v)}cs=rs.map(function(v){return s*13+v})}
+ else if(cat==4){var top=5+Math.floor(Math.random()*10);cs=[];for(var k=0;k<5;k++){var v=top-k;if(v==1)v=14;cs.push(Math.floor(Math.random()*4)*13+v-2)}}
+ else if(cat==7||cat==6){var a=Math.floor(Math.random()*13),b2;do{b2=Math.floor(Math.random()*13)}while(b2==a);var ss=shuf([0,1,2,3]);cs=cat==7?[0,1,2,3].map(function(x){return x*13+a}).concat([Math.floor(Math.random()*4)*13+b2]):ss.slice(0,3).map(function(x){return x*13+a}).concat(shuf([0,1,2,3]).slice(0,2).map(function(x){return x*13+b2}))}
+ else{cs=rand(5)}
+ h=eval5(cs);if(h.cat==cat)return shuf(cs)}
+ return rand(5)}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var Q=null,qs=0,done=false;
+function qstats(){$('qs').textContent=qs;$('qb').textContent=+(ls('pky_b')||0);$('qc').textContent=+(ls('pky_c')||0);$('qt').textContent=+(ls('pky_t')||0)}
+var W=[3,10,12,12,10,10,10,8,6,3];
+function pick(){var t=0;W.forEach(function(w){t+=w});var x=Math.random()*t;for(var i=0;i<10;i++){x-=W[i];if(x<0)return i}return 0}
+function newQ(){var cat=pick();var cs=make(cat);Q=eval5(cs);done=false;
+ $('qh').innerHTML=cs.map(function(c){return pc(c)}).join('');$('qr').textContent='';
+ var qa=$('qa');qa.innerHTML='';
+ for(var i=9;i>=0;i--){(function(i){var b=document.createElement('button');b.textContent=NAMES[i].replace('（ハイカード）','');b.onclick=function(){if(done)return;done=true;
+  var ok=i==Q.cat;b.classList.add(ok?'ok':'ng');if(!ok)qa.children[9-Q.cat].classList.add('ok');
+  $('qr').textContent=(ok?'正解！ ':'ざんねん。正しくは「'+NAMES[Q.cat]+'」 ')+'— '+detail(Q);
+  ls('pky_t',+(ls('pky_t')||0)+1);if(ok){ls('pky_c',+(ls('pky_c')||0)+1);qs++;if(qs>+(ls('pky_b')||0))ls('pky_b',qs)}else qs=0;qstats();
+  try{gtag('event','pokeryaku_quiz',{ok:ok?1:0})}catch(e){}};qa.appendChild(b)})(i)}}
+$('qn').onclick=newQ;
+function tab(n){$('t1').classList.toggle('on',n==1);$('t2').classList.toggle('on',n==2);$('p1').classList.toggle('hide',n!=1);$('p2').classList.toggle('hide',n!=2);if(n==2&&!Q)newQ()}
+$('t1').onclick=function(){tab(1)};$('t2').onclick=function(){tab(2)};
+qstats();
+window.__pk={eval5:eval5,best:best,make:make};
+})();
+</script>
+</body>
+</html>
