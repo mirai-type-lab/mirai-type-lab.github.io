@@ -86,6 +86,7 @@ https://mirai-type-lab.github.io/news/c/seiji/
 https://mirai-type-lab.github.io/news/c/odekake/
 https://mirai-type-lab.github.io/news/c/kagaku/
 https://mirai-type-lab.github.io/news/c/kenkyu/
+https://mirai-type-lab.github.io/news/jiko-1222/
 https://mirai-type-lab.github.io/news/jiko-1218/
 https://mirai-type-lab.github.io/news/shokuhin-cesium-1222/
 https://mirai-type-lab.github.io/news/universal-service-gl-1222/
@@ -222,6 +223,7 @@ https://mirai-type-lab.github.io/anki/
 https://mirai-type-lab.github.io/aoiro/
 https://mirai-type-lab.github.io/aokippu/
 https://mirai-type-lab.github.io/arukoru/
+https://mirai-type-lab.github.io/babanuki/
 https://mirai-type-lab.github.io/baisu/
 https://mirai-type-lab.github.io/bane/
 https://mirai-type-lab.github.io/battery/
