@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ドローポーカー 無料｜コンピュータと対戦・カード交換・役のヒントつき（お金なし）</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のトランプ「ドローポーカー」。5枚配られたカードから交換するカードをえらんで、コンピュータ1〜3人と役の強さで勝負します。交換のヒントつき。チップ・お金は使いません。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/drawpoker/">
+<meta property="og:title" content="ドローポーカー（コンピュータと対戦・お金なし）">
+<meta property="og:description" content="登録なし。5枚から交換して役をつくり、コンピュータと勝負。交換のヒントつき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/drawpoker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ドローポーカー（トランプ）","url":"https://mirai-type-lab.github.io/drawpoker/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"何枚まで交換できますか？","acceptedAnswer":{"@type":"Answer","text":"0枚（交換しない）から5枚まで、好きな枚数を交換できます。交換の回数は1回か2回をえらべます。"}},{"@type":"Question","name":"同じ役の時はどちらが勝ちますか？","acceptedAnswer":{"@type":"Answer","text":"役をつくっている数の大きいほうが勝ち、それも同じならのこりのカード（キッカー）の大きいほうが勝ちです。マークでは差をつけず、全部同じなら引き分けです。"}},{"@type":"Question","name":"お金や記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"チップ・お金は使いません。勝った回数と遊んだ回数は、このブラウザの中にだけ保存し、送信しません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:6.5em}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.btns button:disabled{opacity:.4;cursor:default}
+.btns button.dt{background:#c62828;border-color:#c62828;font-size:17px;font-weight:700;padding:10px 20px}
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:10px 8px;margin-top:8px}
+.pl{background:rgba(255,255,255,.08);border-radius:8px;padding:6px;margin-bottom:8px}
+.pl.turn{box-shadow:0 0 0 2px #ffd54f inset}
+.nm{color:#fff;font-size:13px;display:flex;justify-content:space-between;margin-bottom:4px}
+.nm b{color:#ffd54f}
+.hd{display:flex;flex-wrap:wrap;gap:3px;min-height:46px}
+.c{width:34px;height:46px;border-radius:5px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:13px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-family:inherit;padding:0}
+.c.r{color:#c62828}
+.c.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 5px,#3a6be7 5px 10px);border-color:#fff}
+.c.sm{width:20px;height:30px;margin-right:-10px}
+button.c{cursor:pointer;transition:transform .1s}
+button.c.sel{transform:translateY(-8px);box-shadow:0 0 0 2px #ffd54f}
+.c.ok{outline:2px solid #ffd54f;outline-offset:1px}
+.c.ng{outline:2px solid #ff5252;outline-offset:1px}
+.mid{display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;padding:6px 0 10px;flex-wrap:wrap}
+.num{text-align:center;font-size:12px}.num b{display:block;font-size:30px;color:#ffd54f;line-height:1.1}
+.pile{display:flex;align-items:center;min-height:46px;padding-right:10px}
+.rev{display:flex;gap:3px;align-items:center;font-size:12px}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+#hint{text-align:center;font-size:13px;color:#2a5bd7;min-height:1.4em}
+#lg{font-size:12px;color:#555;max-height:7.5em;overflow-y:auto;background:#f3f6fb;border-radius:6px;padding:4px 8px;margin-top:6px}
+</style><style>
+.big{display:flex;justify-content:center;gap:6px;padding:8px 0 2px;flex-wrap:nowrap}
+.bc{width:58px;height:82px;border-radius:8px;background:#fff;border:1px solid #9aa;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-size:22px;line-height:1.1;font-family:inherit;padding:0;cursor:pointer;transition:transform .1s;position:relative}
+.bc.r{color:#c62828}.bc.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 8px,#3a6be7 8px 16px);border-color:#fff;cursor:default}
+.bc.sel{transform:translateY(10px);opacity:.55}
+.bc.sel:after{content:"交換";position:absolute;bottom:-2px;font-size:10px;color:#c62828}
+.bc.use{box-shadow:0 0 0 3px #ffd54f}
+.bc.hn{box-shadow:0 0 0 2px #81d4fa}
+.btns button.hl{font-size:18px;font-weight:700;padding:12px 22px}
+.yk{color:#ffd54f;font-size:13px;text-align:center;min-height:1.4em}
+.res td{padding:2px 6px;font-size:13px}.res .w{font-weight:700;color:#c62828}
+table.rk{border-collapse:collapse;width:100%;font-size:13px}table.rk td{border-bottom:1px solid #eee;padding:3px 4px}
+@media(max-width:380px){.bc{width:52px;height:74px;font-size:20px}.c{width:30px;height:42px;font-size:12px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ドローポーカー</h1>
+<p class="sub">登録なし・チップもお金もなし。5枚から交換して役をつくり、コンピュータと勝負</p>
+<div class="card">
+<div class="row"><span class="k">相手</span><select id="np"><option value="1">1人</option><option value="2">2人</option><option value="3" selected>3人</option></select><select id="lv"><option value="0">よわい</option><option value="1" selected>ふつう</option><option value="2">つよい</option></select></div>
+<div class="row"><span class="k">交換</span><select id="nx"><option value="1" selected>1回</option><option value="2">2回</option></select><label style="font-size:13px;margin-left:8px"><input type="checkbox" id="hn" checked> 交換のヒント</label></div>
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="99999" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で配る</button></span></div>
+<div class="stat"><span>勝ち <b id="sw">0</b>回</span><span>あそんだ <b id="sp">0</b>回</span><span>勝率 <b id="sr">-</b></span></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<p id="hint"></p>
+<div class="btns" id="act"></div>
+<div class="btns"><button id="nw" class="s">次のゲーム</button></div>
+<p class="note">交換したいカードをタップして下げてから「交換する」を押します。交換しない時は何もえらばずに押してください。勝った回数と遊んだ回数は、相手の人数・強さ・交換回数の組み合わせごとにこのブラウザの中だけに保存します。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① トランプ52枚（ジョーカーなし）から、全員に5枚ずつ配ります。</p>
+<p>② いらないカードを0〜5枚えらんで捨て、同じ枚数を山から引きます（交換）。交換は1回か2回をえらべます。</p>
+<p>③ 交換が終わったら全員の手札を見せ合い（ショーダウン）、いちばん強い役の人が勝ちです。</p>
+<p>④ 同じ役なら、役をつくっている数の大きいほう、次にのこりのカード（キッカー）の大きいほうが勝ち。マークでは差をつけず、全部同じなら引き分けです。Aはいちばん強い数ですが、A-2-3-4-5のストレートではいちばん下として使えます。</p>
+<p>このページはチップを賭けない遊び方です。お金を賭けることはできません。</p>
+</div>
+<h2>役の強さ（強い順）</h2>
+<div class="card"><table class="rk">
+<tr><td>ロイヤルストレートフラッシュ</td><td>同じマークの10・J・Q・K・A</td></tr>
+<tr><td>ストレートフラッシュ</td><td>同じマークで数が5つ続く</td></tr>
+<tr><td>フォーカード</td><td>同じ数が4枚</td></tr>
+<tr><td>フルハウス</td><td>同じ数3枚＋同じ数2枚</td></tr>
+<tr><td>フラッシュ</td><td>同じマークが5枚</td></tr>
+<tr><td>ストレート</td><td>数が5つ続く（マークは自由）</td></tr>
+<tr><td>スリーカード</td><td>同じ数が3枚</td></tr>
+<tr><td>ツーペア</td><td>同じ数2枚の組が2つ</td></tr>
+<tr><td>ワンペア</td><td>同じ数が2枚</td></tr>
+<tr><td>役なし</td><td>いちばん大きい数でくらべる</td></tr>
+</table><p class="note">それぞれの役ができる確率や、5〜7枚からの役の判定は「ポーカーの役」のページで見られます。</p></div>
+<h2>交換のコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>できている役は残す</b>：ペア・スリーカードなどは、その数だけ残してほかを交換すると、ツーペアやフルハウスに育つことがあります。</p>
+<p>・<b>あと1枚でフラッシュ・ストレート</b>：同じマークが4枚、または両はしが空いた4連続（例 5・6・7・8）なら、1枚だけ交換するのがふつうです。</p>
+<p>・<b>何もない時</b>：大きいカード（A・Kなど）を1〜2枚残すか、5枚全部を交換します。</p>
+<p>・ヒントをつけると、この考え方でおすすめの残し方を青いわくで表示します。必ず勝てるわけではありません。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>何枚まで交換できますか？</dt><dd>0枚（交換しない）から5枚まで、好きな枚数を交換できます。交換の回数は1回か2回をえらべます。山がなくなった時は、捨てたカードを切り直して山にします。</dd>
+<dt>同じ役の時はどちらが勝ちますか？</dt><dd>役をつくっている数の大きいほうが勝ち、それも同じならのこりのカード（キッカー）の大きいほうが勝ちです。マークでは差をつけず、全部同じなら引き分けです。</dd>
+<dt>コンピュータの強さのちがいは？</dt><dd>「よわい」は残すカードを気まぐれにえらびます。「ふつう」はペアなどできている役だけを残します。「つよい」はヒントと同じ考え方で、あと1枚のフラッシュ・ストレートもねらいます。相手の手札は見ていません。</dd>
+<dt>ゲーム番号とは？</dt><dd>番号ごとに配られるカードの順番が決まっていて、同じ番号・同じ人数ならだれでも同じ配り方で遊べます。</dd>
+<dt>お金や記録は送られますか？</dt><dd>チップ・お金は使いません。勝った回数と遊んだ回数は、このブラウザの中にだけ保存し、送信しません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/pokeryaku/?utm_source=drawpoker&amp;utm_medium=site&amp;utm_campaign=pokeryaku">ポーカーの役</a><a href="https://mirai-type-lab.github.io/blackjack/?utm_source=drawpoker&amp;utm_medium=site&amp;utm_campaign=blackjack">ブラックジャック</a><a href="https://mirai-type-lab.github.io/highlow/?utm_source=drawpoker&amp;utm_medium=site&amp;utm_campaign=highlow">ハイ＆ロー</a><a href="https://mirai-type-lab.github.io/daifugo/?utm_source=drawpoker&amp;utm_medium=site&amp;utm_campaign=daifugo">大富豪</a><a href="https://mirai-type-lab.github.io/babanuki/?utm_source=drawpoker&amp;utm_medium=site&amp;utm_campaign=babanuki">ババ抜き</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=drawpoker&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=drawpoker&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SU=['♠','♥','♦','♣'],RK=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+var NAMES=['役なし','ワンペア','ツーペア','スリーカード','ストレート','フラッシュ','フルハウス','フォーカード','ストレートフラッシュ','ロイヤルストレートフラッシュ'];
+var PN=['あなた','コンピュータA','コンピュータB','コンピュータC'];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rnd(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function su(c){return Math.floor(c/13)}function rv(c){return c%13+2}function red(c){var s=su(c);return s==1||s==2}
+function rname(r){return RK[r-2]}
+function eval5(cs){var r=cs.map(rv).sort(function(a,b){return b-a});var fl=cs.every(function(c){return su(c)==su(cs[0])});
+ var cnt={};r.forEach(function(x){cnt[x]=(cnt[x]||0)+1});
+ var g=Object.keys(cnt).map(Number).sort(function(a,b){return cnt[b]-cnt[a]||b-a});
+ var uniq=g.length==5,st=0;
+ if(uniq){if(r[0]-r[4]==4)st=r[0];else if(r[0]==14&&r[1]==5&&r[4]==2)st=5}
+ var cat,tb;
+ if(st&&fl){cat=st==14?9:8;tb=[st]}
+ else if(cnt[g[0]]==4){cat=7;tb=g}
+ else if(cnt[g[0]]==3&&cnt[g[1]]==2){cat=6;tb=g}
+ else if(fl){cat=5;tb=r}
+ else if(st){cat=4;tb=[st]}
+ else if(cnt[g[0]]==3){cat=3;tb=g}
+ else if(cnt[g[0]]==2&&cnt[g[1]]==2){cat=2;tb=g}
+ else if(cnt[g[0]]==2){cat=1;tb=g}
+ else{cat=0;tb=r}
+ return {cat:cat,tb:tb,cnt:cnt}}
+function cmp(a,b){if(a.cat!=b.cat)return a.cat-b.cat;for(var i=0;i<Math.max(a.tb.length,b.tb.length);i++){var d=(a.tb[i]||0)-(b.tb[i]||0);if(d)return d}return 0}
+function hname(h){var t=h.tb,c=h.cat;
+ if(c==9)return NAMES[9];
+ if(c==8||c==4)return NAMES[c]+'（'+(t[0]==5?'A〜5':rname(t[0]-4)+'〜'+rname(t[0]))+'）';
+ if(c==7||c==3||c==1)return NAMES[c]+'（'+rname(t[0])+'）';
+ if(c==6)return NAMES[6]+'（'+rname(t[0])+'と'+rname(t[1])+'）';
+ if(c==2)return NAMES[2]+'（'+rname(t[0])+'と'+rname(t[1])+'）';
+ if(c==5)return NAMES[5]+'（'+rname(t[0])+'が上）';
+ return NAMES[0]+'（'+rname(t[0])+'が上）'}
+// cards that make the hand (for highlight)
+function usedIdx(cs,h){if(h.cat>=4&&h.cat!=7&&h.cat!=6||h.cat==6)return [0,1,2,3,4];if(h.cat==0)return [];
+ var out=[];cs.forEach(function(c,i){if(h.cnt[rv(c)]>=2)out.push(i)});return out}
+// strategy: indices to KEEP
+function keepGood(cs){var h=eval5(cs);
+ if(h.cat>=4&&h.cat!=7)return [0,1,2,3,4];
+ if(h.cat>=1){var k=[];cs.forEach(function(c,i){if(h.cnt[rv(c)]>=2)k.push(i)});return k}
+ // 4-flush
+ for(var s=0;s<4;s++){var k=[];cs.forEach(function(c,i){if(su(c)==s)k.push(i)});if(k.length==4)return k}
+ // 4 straight open-ended (or with A-low)
+ var best=null;
+ for(var lo=1;lo<=10;lo++){var k=[],seen={};cs.forEach(function(c,i){var v=rv(c);var vv=(v==14&&lo==1)?1:v;if(vv>=lo&&vv<=lo+4&&!seen[vv]){seen[vv]=1;k.push(i)}});
+  if(k.length==4){var vals=k.map(function(i){var v=rv(cs[i]);return (v==14&&lo==1)?1:v}).sort(function(a,b){return a-b});var open=vals[3]-vals[0]==3&&vals[0]>1&&vals[3]<14;if(!best||open&&!best.open)best={k:k,open:open}}}
+ if(best&&best.open)return best.k;
+ // high cards: keep up to 2 of J+
+ var hi=[];cs.forEach(function(c,i){if(rv(c)>=11)hi.push(i)});hi.sort(function(a,b){return rv(cs[b])-rv(cs[a])});
+ if(best&&hi.length<2)return best.k; // inside straight draw if nothing better
+ return hi.slice(0,2)}
+function keepMid(cs){var h=eval5(cs);if(h.cat>=4&&h.cat!=7)return [0,1,2,3,4];
+ if(h.cat>=1){var k=[];cs.forEach(function(c,i){if(h.cnt[rv(c)]>=2)k.push(i)});return k}
+ var o=[0,1,2,3,4].sort(function(a,b){return rv(cs[b])-rv(cs[a])});return o.slice(0,2)}
+function keepBad(cs,R){var h=eval5(cs);if(h.cat>=1&&R()<.6)return keepMid(cs);var k=[];for(var i=0;i<5;i++)if(R()<.4)k.push(i);return k}
+var st={},R,deck,disc,hands,phase,sel,xLeft,nump,lv,nx,gno,xlog;
+function key(){return 'dpk_'+nump+'_'+lv+'_'+nx}
+function stats(){var w=+(ls(key()+'_w')||0),p=+(ls(key()+'_p')||0);$('sw').textContent=w;$('sp').textContent=p;$('sr').textContent=p?Math.round(w/p*100)+'%':'-'}
+function draw1(){if(!deck.length){for(var i=disc.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=disc[i];disc[i]=disc[j];disc[j]=t}deck=disc;disc=[]}return deck.pop()}
+function start(g){nump=+$('np').value;lv=+$('lv').value;nx=+$('nx').value;
+ gno=g||Math.floor(Math.random()*99999)+1;$('gn').value=gno;
+ R=rnd(gno*7+nump);deck=[];for(var i=0;i<52;i++)deck.push(i);
+ for(var i=51;i>0;i--){var j=Math.floor(R()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t}
+ disc=[];hands=[];for(var p=0;p<=nump;p++)hands.push([]);
+ for(var k=0;k<5;k++)for(var p=0;p<=nump;p++)hands[p].push(deck.pop());
+ for(var p=0;p<=nump;p++)sortH(hands[p]);
+ phase='x';xLeft=nx;sel=[];xlog=[];for(var p=0;p<=nump;p++)xlog.push([]);
+ try{history.replaceState(null,'','?g='+gno+'&n='+nump)}catch(e){}
+ try{gtag('event','drawpoker_start',{n:nump,lv:lv})}catch(e){}
+ render()}
+function sortH(h){h.sort(function(a,b){return rv(a)-rv(b)||su(a)-su(b)})}
+function cpuKeep(cs){var Rk=R;return lv==2?keepGood(cs):lv==1?keepMid(cs):keepBad(cs,Rk)}
+function doX(){
+ // player
+ var me=hands[0],keepMe=[];me.forEach(function(c,i){if(sel.indexOf(i)<0)keepMe.push(c)});
+ var n0=5-keepMe.length;me.forEach(function(c,i){if(sel.indexOf(i)>=0)disc.push(c)});
+ for(var i=0;i<n0;i++)keepMe.push(draw1());sortH(keepMe);hands[0]=keepMe;xlog[0].push(n0);
+ for(var p=1;p<=nump;p++){var cs=hands[p],k=cpuKeep(cs),nh=[];cs.forEach(function(c,i){if(k.indexOf(i)>=0)nh.push(c);else disc.push(c)});
+  var n=5-nh.length;for(var i=0;i<n;i++)nh.push(draw1());sortH(nh);hands[p]=nh;xlog[p].push(n)}
+ sel=[];xLeft--;if(xLeft<=0)show();else render()}
+function show(){phase='s';var hs=hands.map(eval5),bst=hs[0];hs.forEach(function(h){if(cmp(h,bst)>0)bst=h});
+ var win=[];hs.forEach(function(h,i){if(cmp(h,bst)==0)win.push(i)});
+ var p=+(ls(key()+'_p')||0)+1;ls(key()+'_p',p);
+ var iw=win.indexOf(0)>=0&&win.length==1;if(iw)ls(key()+'_w',+(ls(key()+'_w')||0)+1);
+ st.win=win;st.hs=hs;
+ try{gtag('event','drawpoker_end',{n:nump,lv:lv,win:iw?1:0})}catch(e){}
+ render()}
+function card(c,cls,i){return '<button class="bc'+(red(c)?' r':'')+(cls?' '+cls:'')+'"'+(i!=null?' data-i="'+i+'"':'')+'><span>'+SU[su(c)]+'</span><span>'+RK[c%13]+'</span></button>'}
+function small(c,cls){return '<div class="c'+(red(c)?' r':'')+(cls?' '+cls:'')+'"><span>'+SU[su(c)]+'</span><span>'+RK[c%13]+'</span></div>'}
+function render(){var b='';
+ for(var p=1;p<=nump;p++){var w=phase=='s'&&st.win.indexOf(p)>=0;
+  b+='<div class="pl'+(w?' turn':'')+'"><div class="nm"><span>'+PN[p]+(xlog[p].length?'　交換 '+xlog[p].join('枚・')+'枚':'')+'</span>'+(phase=='s'?'<b>'+hname(st.hs[p])+(w?'　勝ち':'')+'</b>':'')+'</div><div class="hd">';
+  hands[p].forEach(function(c,i){if(phase=='s'){var u=usedIdx(hands[p],st.hs[p]);b+=small(c,u.indexOf(i)>=0?'ok':'')}else b+='<div class="c back"></div>'});
+  b+='</div></div>'}
+ var me=hands[0],h=eval5(me),u=usedIdx(me,h),hk=$('hn').checked&&phase=='x'?keepGood(me):null;
+ b+='<div class="nm" style="justify-content:center;margin-top:4px"><span>あなた'+(xlog[0].length?'　交換 '+xlog[0].join('枚・')+'枚':'')+'</span></div><div class="big">';
+ me.forEach(function(c,i){var cls=[];if(phase=='x'&&sel.indexOf(i)>=0)cls.push('sel');else if(u.indexOf(i)>=0)cls.push('use');if(hk&&hk.indexOf(i)>=0&&sel.indexOf(i)<0&&u.indexOf(i)<0)cls.push('hn');b+=card(c,cls.join(' '),i)});
+ b+='</div><p class="yk">'+hname(h)+'</p>';
+ $('bd').innerHTML=b;
+ [].forEach.call($('bd').querySelectorAll('.big .bc'),function(el){el.onclick=function(){if(phase!='x')return;var i=+el.getAttribute('data-i'),k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else sel.push(i);render()}});
+ var a='';
+ if(phase=='x'){a='<button id="xb" class="hl">'+(sel.length?sel.length+'枚 交換する':'交換しない')+'</button>';
+  $('msg').textContent=(nx==2?(xLeft==2?'1回目':'2回目')+'の交換：':'')+'交換するカードをタップしてえらんでください';
+  if(hk){var dn=5-hk.length;$('hint').textContent='ヒント：'+(dn==0?'このまま交換しない':hk.length?'青いわくの'+hk.length+'枚を残して'+dn+'枚交換':'5枚全部交換');}else $('hint').textContent=''}
+ else{var iw=st.win.indexOf(0)>=0;$('msg').textContent=iw?(st.win.length==1?'あなたの勝ち！':'引き分け（'+st.win.map(function(i){return PN[i]}).join('・')+'）'):PN[st.win[0]]+'の勝ち（'+hname(st.hs[st.win[0]])+'）';$('hint').textContent=''}
+ $('act').innerHTML=a;if($('xb'))$('xb').onclick=doX;
+ stats()}
+$('nw').onclick=function(){start()};
+$('go').onclick=function(){var g=+$('gn').value;if(g>=1&&g<=99999)start(g)};
+['np','lv','nx'].forEach(function(id){$(id).onchange=function(){start()}});
+$('hn').onchange=render;
+var q=location.search.match(/[?&]g=(\d+)/),qn=location.search.match(/[?&]n=([123])/);
+if(qn)$('np').value=qn[1];
+start(q?Math.min(99999,Math.max(1,+q[1])):0);
+window.__dp={state:function(){return {phase:phase,hands:hands,deck:deck.length,disc:disc.length}},x:function(s){sel=s;doX()},keepGood:keepGood,eval5:eval5};
+})();
+</script>
+</body>
+</html>
