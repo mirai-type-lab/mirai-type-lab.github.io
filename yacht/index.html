@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ヨット（サイコロゲーム）無料｜ひとりで・コンピュータと対戦・ふたりで</title>
+<meta name="description" content="ブラウザですぐ遊べるサイコロゲーム「ヨット」。5つのサイコロを3回までふって、役（フルハウス・ストレート・ヨットなど）で点を取る。ひとりでハイスコア、コンピュータ（3段階）と対戦、1台でふたり対戦。登録なし・送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/yacht/">
+<meta property="og:title" content="ヨット（サイコロゲーム）">
+<meta property="og:description" content="登録なし。5つのサイコロを3回までふって役をそろえる。ひとりで・コンピュータと・ふたりで。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/yacht/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ヨット（サイコロゲーム）","url":"https://mirai-type-lab.github.io/yacht/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ボーナスはいつもらえる？","acceptedAnswer":{"@type":"Answer","text":"1〜6の目の6つの役の合計が63点以上になると、35点のボーナスが入ります。"}},{"@type":"Question","name":"最高点は何点？","acceptedAnswer":{"@type":"Answer","text":"このページのルールでは、すべての役を最高点で取ると305点です。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。ハイスコアと対戦成績はこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+.dice{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.dice button{width:min(16vw,60px);aspect-ratio:1;border:2px solid #333;border-radius:10px;background:#fff;font-size:min(9vw,34px);font-weight:700;cursor:pointer;font-family:inherit;line-height:1;position:relative}
+.dice button.h{background:#ffe9a8;border-color:#d4a017}
+.dice button.h::after{content:"キープ";position:absolute;bottom:-18px;left:0;right:0;font-size:10px;color:#a37800;font-weight:700}
+.dice button:disabled{cursor:default}
+#msg{text-align:center;font-weight:700;min-height:1.8em;margin-top:14px}
+#sc td,#sc th{text-align:center}#sc td:first-child,#sc th:first-child{text-align:left;white-space:normal}
+#sc td.c{cursor:pointer;color:#2a5bd7;background:#eef3ff;font-weight:700}#sc td.c:hover{background:#dbe6ff}
+#sc td.u{color:#222}#sc tr.t td{font-weight:700;background:#f7f7f7}#sc td.lastp{box-shadow:inset 0 0 0 2px #f0a500}
+#sc small{color:#888;font-size:11px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ヨット（サイコロゲーム）</h1>
+<p class="sub">登録なし・5つのサイコロを3回までふって、役で点を取る。ひとりでハイスコア、コンピュータ対戦、1台でふたり対戦</p>
+<div class="card">
+<div class="row"><span class="k">あそびかた</span><select id="md"><option value="0">ひとりで（ハイスコア）</option><option value="1">コンピュータ（よわい）</option><option value="2" selected>コンピュータ（ふつう）</option><option value="3">コンピュータ（つよい）</option><option value="9">ふたりで（1台を交代で）</option></select></div>
+<p id="msg"></p>
+<div class="dice" id="dc"></div>
+<div class="btns" style="justify-content:center;margin-top:22px"><button id="rl">サイコロをふる</button><button id="ng" class="s">新しいゲーム</button></div>
+<p class="note" style="text-align:center">ふったあと、のこしたいサイコロをタップすると「キープ」になります。ふれるのは1回の番で3回まで。点を入れる役は表の青いマスをタップ。</p>
+<div class="tw"><table id="sc"></table></div>
+<p class="st" id="rc"></p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 1回の番で、5つのサイコロを<b>3回までふれます</b>。2回目・3回目は、のこしたいサイコロをキープして、ほかだけをふり直します。</p>
+<p>② ふり終わったら（3回ふらなくてもよい）、まだ使っていない役を1つ選んで点を書きます。役にあてはまらない時は<b>0点</b>になります。</p>
+<p>③ 12の役が全部うまったら終わり。合計点の多い人の勝ちです。</p>
+<div class="tw"><table>
+<tr><th>役</th><th style="text-align:left">条件と点</th></tr>
+<tr><td>1〜6（エース〜シックス）</td><td style="text-align:left;white-space:normal">その目の合計（例：4が3つで12点）</td></tr>
+<tr><td>ボーナス</td><td style="text-align:left;white-space:normal">1〜6の合計が63点以上で＋35点</td></tr>
+<tr><td>チョイス</td><td style="text-align:left;white-space:normal">条件なし。5つの目の合計</td></tr>
+<tr><td>フォーダイス</td><td style="text-align:left;white-space:normal">同じ目が4つ以上。5つの目の合計</td></tr>
+<tr><td>フルハウス</td><td style="text-align:left;white-space:normal">同じ目3つ＋同じ目2つ（5つ同じも可）。5つの目の合計</td></tr>
+<tr><td>S・ストレート</td><td style="text-align:left;white-space:normal">4つ続いた目（1234・2345・3456）。15点</td></tr>
+<tr><td>B・ストレート</td><td style="text-align:left;white-space:normal">5つ続いた目（12345・23456）。30点</td></tr>
+<tr><td>ヨット</td><td style="text-align:left;white-space:normal">5つとも同じ目。50点</td></tr>
+</table></div>
+<p class="note">ヨットのルールは遊ぶ人や地域によって少しずつちがいます。このページは上の表のルールです。</p>
+</div>
+<h2>点を取るコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>ボーナスの目安は「各目3つずつ」</b>：1〜6をそれぞれ3つずつそろえると63点ちょうど。5や6で4つそろえば、1や2で足りない分をおぎなえます。</p>
+<p>・<b>チョイスは「すて役」にとっておく</b>：何もそろわなかった時の受け皿になります。</p>
+<p>・<b>0点にするなら1の目かヨット</b>：どうしても入れる所がない時は、点の小さい役をすてます。</p>
+<p>・<b>ストレートは2つ目からねらう</b>：3〜4が入っていると、S・ストレートができやすくなります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>最高点は何点？</dt><dd>このページのルールでは、すべての役を最高点（1〜6が5つずつ、6が5つのチョイス・フォーダイス・フルハウス、ストレート2つ、ヨット）で取ると325点です。ふつうは150〜250点くらいになります。</dd>
+<dt>コンピュータの強さのちがいは？</dt><dd>よわいはいちばん多い目をのこしてふり、その場でいちばん点の高い役に入れます。ふつうは次の1回のふり直しを見こして、キープと役を選びます。つよいはのこり2回のふり直しまで考え、ボーナスも計算に入れます。</dd>
+<dt>ヤッツィーとはちがいますか？</dt><dd>似たサイコロゲームで、役や点のつけ方が少しちがいます。このページは「ヨット」の形です。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。ハイスコアと対戦成績は、このブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/saikoro/?utm_source=yacht&amp;utm_medium=site&amp;utm_campaign=saikoro">サイコロ</a><a href="https://mirai-type-lab.github.io/marubatsu/?utm_source=yacht&amp;utm_medium=site&amp;utm_campaign=marubatsu">まるばつゲーム</a><a href="https://mirai-type-lab.github.io/mancala/?utm_source=yacht&amp;utm_medium=site&amp;utm_campaign=mancala">マンカラ</a><a href="https://mirai-type-lab.github.io/hitblow/?utm_source=yacht&amp;utm_medium=site&amp;utm_campaign=hitblow">ヒットアンドブロー</a><a href="https://mirai-type-lab.github.io/shinkeisuijaku/?utm_source=yacht&amp;utm_medium=site&amp;utm_campaign=shinkeisuijaku">神経衰弱</a><a href="https://mirai-type-lab.github.io/?utm_source=yacht&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var CN=['1（エース）','2（デュース）','3（トレイ）','4（フォー）','5（ファイブ）','6（シックス）','チョイス','フォーダイス','フルハウス','S・ストレート','B・ストレート','ヨット'];
+var PAR=[2.1,5.3,8.6,12.2,15.7,19.2,22,13,16,12,20,17];
+var FACE='⚀⚁⚂⚃⚄⚅';
+function cnt(d){var c=[0,0,0,0,0,0,0];for(var i=0;i<d.length;i++)c[d[i]]++;return c}
+function sum(d){var s=0;for(var i=0;i<d.length;i++)s+=d[i];return s}
+function score(k,d){var c=cnt(d),s=sum(d),i;
+ if(k<6)return c[k+1]*(k+1);
+ if(k===6)return s;
+ if(k===7){for(i=1;i<7;i++)if(c[i]>=4)return s;return 0}
+ if(k===8){var t=false,w=false;for(i=1;i<7;i++){if(c[i]===3)t=true;if(c[i]===2)w=true;if(c[i]===5)return s}return t&&w?s:0}
+ if(k===9){var r=0,m=0;for(i=1;i<7;i++){r=c[i]?r+1:0;if(r>m)m=r}return m>=4?15:0}
+ if(k===10){var r2=0,m2=0;for(i=1;i<7;i++){r2=c[i]?r2+1:0;if(r2>m2)m2=r2}return m2>=5?30:0}
+ if(k===11){for(i=1;i<7;i++)if(c[i]===5)return 50;return 0}}
+function upper(p){var s=0;for(var k=0;k<6;k++)if(p.s[k]!=null)s+=p.s[k];return s}
+function total(p){var u=upper(p),s=u+(u>=63?35:0);for(var k=6;k<12;k++)if(p.s[k]!=null)s+=p.s[k];return s}
+function r6(){return 1+Math.floor(Math.random()*6)}
+// CPU value of placing dice d in best open category for player p
+function catVal(p,k,d){var v=score(k,d)-PAR[k];if(k<6){var u=upper(p);if(u<63){v+=(score(k,d)-3*(k+1))*0.55}}return v}
+function bestCat(p,d,noise){var b=-1e9,bk=-1;for(var k=0;k<12;k++)if(p.s[k]==null){var v=catVal(p,k,d)+(noise?(Math.random()-.5)*noise:0);if(v>b){b=v;bk=k}}return {k:bk,v:b}}
+function masks(d){var seen={},out=[];for(var m=0;m<32;m++){var keep=[];for(var i=0;i<5;i++)if(m&(1<<i))keep.push(d[i]);var key=keep.slice().sort().join('');if(seen[key])continue;seen[key]=1;out.push({m:m,keep:keep})}return out}
+function expect(p,keep,left,n,inner){var tot=0;for(var t=0;t<n;t++){var d=keep.slice();while(d.length<5)d.push(r6());tot+=(left>1?bestHold(p,d,left-1,inner,0).v:bestCat(p,d).v)}return tot/n}
+function bestHold(p,d,left,n,inner){var ms=masks(d),b={m:31,v:bestCat(p,d).v};for(var i=0;i<ms.length;i++){if(ms[i].m===31)continue;var v=expect(p,ms[i].keep,left,n,inner);if(v>b.v){b={m:ms[i].m,v:v}}}return b}
+function cpuHold(lv,p,d,rollsLeft){
+ if(lv===1){var c=cnt(d),bf=6,bc=0;for(var f=6;f>=1;f--)if(c[f]>bc){bc=c[f];bf=f}if(bc===5)return 31;var m=0;for(var i=0;i<5;i++)if(d[i]===bf)m|=1<<i;return m}
+ if(lv===2)return bestHold(p,d,1,40,0).m;
+ return rollsLeft>=2?bestHold(p,d,2,14,10).m:bestHold(p,d,1,90,0).m}
+function cpuCat(lv,p,d){if(lv===1){var b=-1,bk=-1;for(var k=0;k<12;k++)if(p.s[k]==null){var s=score(k,d);if(s>b){b=s;bk=k}}if(b===0){for(k=0;k<12;k++)if(p.s[k]==null)return k}return bk}return bestCat(p,d,lv===2?4:0).k}
+window.__yacht={score:score,cpuHold:cpuHold,cpuCat:cpuCat,total:total,cnt:cnt};
+if(!$('dc'))return;
+var mode,P,cur,dice,hold,rolls,busy,done,lastp,tmr;
+function ld(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function names(){if(mode===0)return['あなた'];if(mode===9)return['プレイヤー1','プレイヤー2'];return['あなた','コンピュータ']}
+function newGame(){clearTimeout(tmr);mode=+$('md').value;var nm=names();P=nm.map(function(n){return{n:n,s:new Array(12).fill(null)}});cur=0;dice=[1,2,3,4,5];hold=[0,0,0,0,0];rolls=0;busy=false;done=false;lastp=null;draw();try{gtag('event','yacht_start',{mode:mode})}catch(e){}}
+function isCpu(){return mode>=1&&mode<=3&&cur===1}
+function draw(){
+ var dc=$('dc');dc.innerHTML='';for(var i=0;i<5;i++){var b=document.createElement('button');b.textContent=rolls?FACE[dice[i]-1]:'？';b.setAttribute('aria-label',rolls?('サイコロ'+dice[i]):'まだふっていない');b.setAttribute('data-i',i);if(hold[i])b.className='h';b.disabled=!rolls||rolls>=3||busy||done||isCpu();dc.appendChild(b)}
+ $('rl').disabled=rolls>=3||busy||done||isCpu();$('rl').textContent=rolls?('ふり直す（あと'+(3-rolls)+'回）'):'サイコロをふる';
+ var h='<tr><th>役</th>';P.forEach(function(p,j){h+='<th>'+p.n+(j===cur&&!done?' ▶':'')+'</th>'});h+='</tr>';
+ for(var k=0;k<12;k++){h+='<tr><td>'+CN[k]+'</td>';P.forEach(function(p,j){var v=p.s[k],cls='',txt='';if(v!=null){cls='u';txt=v}else if(j===cur&&rolls&&!busy&&!done&&!isCpu()){cls='c';txt='<small>'+score(k,dice)+'</small>'}if(lastp&&lastp[0]===j&&lastp[1]===k)cls+=' lastp';h+='<td class="'+cls+'" data-k="'+k+'" data-j="'+j+'">'+txt+'</td>'});h+='</tr>';
+  if(k===5){h+='<tr class="t"><td>小計（63でボーナス）</td>';P.forEach(function(p){h+='<td>'+upper(p)+'</td>'});h+='</tr><tr class="t"><td>ボーナス</td>';P.forEach(function(p){var u=upper(p);h+='<td>'+(u>=63?35:'あと'+(63-u))+'</td>'});h+='</tr>'}}
+ h+='<tr class="t"><td>合計</td>';P.forEach(function(p){h+='<td>'+total(p)+'</td>'});h+='</tr>';$('sc').innerHTML=h;
+ var m;if(done){m=result()}else if(isCpu())m='コンピュータの番…';else m=(P.length>1?P[cur].n+'の番　':'')+(rolls?'キープを選んでふり直すか、役を選んでください':'サイコロをふってください');$('msg').textContent=m;showRec()}
+function result(){if(P.length===1)return '終わり！ 合計 '+total(P[0])+'点';var a=total(P[0]),b=total(P[1]);return a===b?'引き分け（'+a+'点）':(a>b?P[0].n:P[1].n)+'の勝ち！（'+a+'対'+b+'）'}
+function showRec(){var t='';if(mode===0){var hs=ld('yacht_hs',null);t=hs?'ハイスコア：'+hs+'点（このブラウザだけ）':''}else if(mode<=3){var r=ld('yacht_rec_'+mode,[0,0,0]);t='このレベルの成績：'+r[0]+'勝'+r[1]+'敗'+r[2]+'分（このブラウザだけ）'}$('rc').textContent=t}
+function roll(){for(var i=0;i<5;i++)if(!hold[i]||!rolls)dice[i]=r6();if(!rolls)hold=[0,0,0,0,0];rolls++}
+function place(k){var p=P[cur];p.s[k]=score(k,dice);lastp=[cur,k];
+ var full=P.every(function(q){return q.s.every(function(v){return v!=null})});
+ if(full){done=true;fin();draw();return}
+ cur=(cur+1)%P.length;rolls=0;hold=[0,0,0,0,0];draw();if(isCpu())cpuTurn()}
+function fin(){var a=total(P[0]);if(mode===0){var hs=ld('yacht_hs',0);if(a>hs)sv('yacht_hs',a)}else if(mode<=3){var b=total(P[1]),r=ld('yacht_rec_'+mode,[0,0,0]);r[a>b?0:a<b?1:2]++;sv('yacht_rec_'+mode,r)}try{gtag('event','yacht_end',{mode:mode,score:a})}catch(e){}}
+function cpuTurn(){busy=true;draw();var lv=mode,p=P[1];
+ function step(){roll();draw();tmr=setTimeout(function(){if(rolls<3){var m=cpuHold(lv,p,dice,3-rolls);if(m===31){fin2();return}for(var i=0;i<5;i++)hold[i]=(m>>i)&1;draw();tmr=setTimeout(step,600)}else fin2()},650)}
+ function fin2(){var k=cpuCat(lv,p,dice);busy=false;place(k)}
+ tmr=setTimeout(step,400)}
+$('rl').onclick=function(){if(busy||done||isCpu()||rolls>=3)return;roll();draw()};
+$('dc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var i=+b.getAttribute('data-i');hold[i]=hold[i]?0:1;draw()});
+$('sc').addEventListener('click',function(e){var td=e.target.closest('td.c');if(!td)return;place(+td.getAttribute('data-k'))});
+$('ng').onclick=newGame;$('md').onchange=newGame;newGame();
+})();
+</script>
+</body>
+</html>
