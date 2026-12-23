@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ページワン トランプ 無料｜コンピュータ対戦・親と同じマークを出して先にあがろう</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のトランプ「ページワン」。親が出したカードと同じマークを順番に出し、手札を先になくした人の勝ち。残り1枚で「ページワン！」の宣言を忘れると2枚引きます。コンピュータ1〜3人・強さ3段階。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/pageone/">
+<meta property="og:title" content="ページワン（トランプ・コンピュータ対戦）">
+<meta property="og:description" content="登録なし。同じマークを出して手札をへらそう。残り1枚で「ページワン！」を忘れずに。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/pageone/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ページワン（トランプ）","url":"https://mirai-type-lab.github.io/pageone/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ページワンのルールは？","acceptedAnswer":{"@type":"Answer","text":"手札を7枚ずつ配り、親が出したカードと同じマークのカードを順番に1枚ずつ出します。出せない時は出せるまで山から引きます。全員出したら、いちばん強いカードを出した人が次の親になり、手札を先になくした人の勝ちです。"}},{"@type":"Question","name":"「ページワン」と言わなかったらどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"手札が残り1枚になる時に「ページワン！」を宣言しないと、ばつとして山から2枚引きます。このページでは、2枚の時に出す前にボタンを押して宣言します。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"勝った回数と遊んだ回数は、人数ごとにこのブラウザの中にだけ保存し、送信しません。お金も使いません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:6.5em}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.btns button:disabled{opacity:.4;cursor:default}
+.btns button.dt{background:#c62828;border-color:#c62828;font-size:17px;font-weight:700;padding:10px 20px}
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:10px 8px;margin-top:8px}
+.pl{background:rgba(255,255,255,.08);border-radius:8px;padding:6px;margin-bottom:8px}
+.pl.turn{box-shadow:0 0 0 2px #ffd54f inset}
+.nm{color:#fff;font-size:13px;display:flex;justify-content:space-between;margin-bottom:4px}
+.nm b{color:#ffd54f}
+.hd{display:flex;flex-wrap:wrap;gap:3px;min-height:46px}
+.c{width:34px;height:46px;border-radius:5px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:13px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-family:inherit;padding:0}
+.c.r{color:#c62828}
+.c.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 5px,#3a6be7 5px 10px);border-color:#fff}
+.c.sm{width:20px;height:30px;margin-right:-10px}
+button.c{cursor:pointer;transition:transform .1s}
+button.c.sel{transform:translateY(-8px);box-shadow:0 0 0 2px #ffd54f}
+.c.ok{outline:2px solid #ffd54f;outline-offset:1px}
+.c.ng{outline:2px solid #ff5252;outline-offset:1px}
+.mid{display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;padding:6px 0 10px;flex-wrap:wrap}
+.num{text-align:center;font-size:12px}.num b{display:block;font-size:30px;color:#ffd54f;line-height:1.1}
+.pile{display:flex;align-items:center;min-height:46px;padding-right:10px}
+.rev{display:flex;gap:3px;align-items:center;font-size:12px}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+#hint{text-align:center;font-size:13px;color:#2a5bd7;min-height:1.4em}
+#lg{font-size:12px;color:#555;max-height:7.5em;overflow-y:auto;background:#f3f6fb;border-radius:6px;padding:4px 8px;margin-top:6px}
+</style>
+<style>
+.btns button.po{background:#f9a825;border-color:#f9a825;color:#222;font-weight:700;font-size:16px}
+.btns button.po.on{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.tb{display:flex;justify-content:center;gap:20px;align-items:center;padding:8px 0;color:#fff;font-size:12px;text-align:center}
+.bc{width:64px;height:88px;border-radius:8px;background:#fff;border:1px solid #9aa;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-size:22px;line-height:1.1;margin-top:4px}
+.bc.r{color:#c62828}.bc.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 7px,#3a6be7 7px 14px);border-color:#fff;color:#fff;font-size:16px}
+.me .hd{gap:4px}.me .c{width:40px;height:56px;font-size:15px}
+button.c:disabled{opacity:.45;cursor:default}
+.po-b{display:inline-block;background:#f9a825;color:#222;border-radius:4px;padding:0 5px;font-size:11px;margin-left:4px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ページワン</h1>
+<p class="sub">登録なし・お金なし。親と同じマークを出して、手札を先になくそう</p>
+<div class="card">
+<div class="row"><span class="k">相手</span><select id="np"><option value="1">コンピュータ1人</option><option value="2">コンピュータ2人</option><option value="3" selected>コンピュータ3人</option></select><select id="lv"><option value="0">よわい</option><option value="1" selected>ふつう</option><option value="2">つよい</option></select></div>
+<div class="row"><span class="k">出せない時</span><select id="rk"><option value="0" selected>出せるまで山から引く</option><option value="1">1枚だけ引いてパス</option></select></div>
+<div class="row"><span class="k">速さ</span><select id="sp"><option value="0">ゆっくり</option><option value="1" selected>ふつう</option><option value="2">はやい</option></select><label style="font-size:13px;margin-left:8px"><input type="checkbox" id="hn" checked> ヒント</label></div>
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="99999" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で配る</button></span></div>
+<div class="stat"><span>勝ち <b id="wn">0</b>回</span><span>あそんだ <b id="pl">0</b>回</span></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<p id="hint"></p>
+<div class="btns" id="act"></div>
+<div class="btns"><button id="nw" class="s">新しいゲーム</button></div>
+<div id="lg"></div>
+<p class="note">あなたの番では、出せるカードが黄色いわくで光ります。タップすると出せます。親の時はどのカードでも出せます。出せるカードがない時は「山から引く」を押します。手札が2枚の時に1枚出すと残り1枚になるので、先に「ページワン！」を押して宣言してください。勝った回数と遊んだ回数は、人数ごとにこのブラウザの中だけに保存します。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① トランプ52枚（ジョーカーなし）をよく切り、1人7枚ずつ配ります。残りは山にします。</p>
+<p>② 最初の親が、好きなカードを1枚出します。親が出したマーク（♠♥♦♣）が、この回のマークです。</p>
+<p>③ 順番に、<b>親と同じマーク</b>のカードを1枚ずつ出します。出せない時は、山から出せるカードが出るまで引きます（「1枚だけ引いてパス」もえらべます）。山がなくなったら、流れたカードを切りなおして山にします。</p>
+<p>④ 全員が出し終わったら、この回のマークでいちばん強いカードを出した人が次の親です。強さは <b>A＞K＞Q＞J＞10＞…＞2</b> です。出たカードは流します。</p>
+<p>⑤ 手札が残り1枚になる時は「<b>ページワン！</b>」と宣言します。忘れたら、ばつとして山から2枚引きます。</p>
+<p>⑥ 手札を先になくした人の勝ちです。</p>
+<p class="note">ページワンは地方や家によってルールがちがいます。このページでは、親が出したマークに合わせて出していく、よく遊ばれている形にしています。</p>
+</div>
+<h2>うまくなるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>親になったら、相手が持っていないマークを出す</b>：山から引いた人は、そのマークを持っていないしるしです。そのマークで始めると、相手は手札がふえます。</p>
+<p>・<b>強いカードは親を取るために使う</b>：最後に出す番で勝てる時は、勝てるいちばん小さいカードで親を取ります。勝てない時は小さいカードを出して、強いカードを取っておきます。</p>
+<p>・<b>1枚しかないマークは親の時に出す</b>：そのマークがなくなると、ほかの人の親の回で手札をへらしにくくなるので、出し方の順番を考えます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ページワンのルールは？</dt><dd>手札を7枚ずつ配り、親が出したカードと同じマークのカードを順番に1枚ずつ出します。出せない時は出せるまで山から引きます。全員出したら、いちばん強いカードを出した人が次の親になり、手札を先になくした人の勝ちです。</dd>
+<dt>「ページワン」と言わなかったらどうなりますか？</dt><dd>手札が残り1枚になる時に「ページワン！」を宣言しないと、ばつとして山から2枚引きます。このページでは、2枚の時に出す前にボタンを押して宣言します。コンピュータも、よわいとときどき言い忘れます。</dd>
+<dt>ゲーム番号とは？</dt><dd>番号ごとに配り方が決まっていて、同じ番号・同じ人数ならだれでも同じ手札で遊べます。</dd>
+<dt>記録は送られますか？</dt><dd>勝った回数と遊んだ回数は、人数ごとにこのブラウザの中にだけ保存し、送信しません。お金も使いません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/babanuki/?utm_source=pageone&amp;utm_medium=site&amp;utm_campaign=babanuki">ババ抜き</a><a href="https://mirai-type-lab.github.io/shichinarabe/?utm_source=pageone&amp;utm_medium=site&amp;utm_campaign=shichinarabe">七並べ</a><a href="https://mirai-type-lab.github.io/daifugo/?utm_source=pageone&amp;utm_medium=site&amp;utm_campaign=daifugo">大富豪</a><a href="https://mirai-type-lab.github.io/dauto/?utm_source=pageone&amp;utm_medium=site&amp;utm_campaign=dauto">ダウト</a><a href="https://mirai-type-lab.github.io/butanoshippo/?utm_source=pageone&amp;utm_medium=site&amp;utm_campaign=butanoshippo">ぶたのしっぽ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SU=['♠','♥','♦','♣'],RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function su(c){return Math.floor(c/13)}function rk(c){return c%13}function red(c){var s=su(c);return s==1||s==2}
+function face(c){return '<span>'+SU[su(c)]+'</span><span>'+RK[rk(c)]+'</span>'}
+function rng(s){s=s>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,R){for(var i=a.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var NM=['あなた','コンピュータA','コンピュータB','コンピュータC'],np=3,lv=1,rkOK=0,spd=1,SP=[1300,750,320],G=null,timer=null;
+function msg(t){$('msg').textContent=t}
+function log(t){var d=document.createElement('div');d.textContent=t;$('lg').prepend(d)}
+function key(){return 'po_'+np}
+function stats(){$('wn').textContent=+(ls(key()+'_w')||0);$('pl').textContent=+(ls(key()+'_p')||0)}
+function val(c){return rk(c)==0?13:rk(c)}
+function leader(){return G.trick.length==0}
+function legal(p){if(leader())return G.h[p].slice();var s=G.led;return G.h[p].filter(function(c){return su(c)==s})}
+function sortH(h){h.sort(function(a,b){return su(a)-su(b)||val(a)-val(b)})}
+function deal(g){clearTimeout(timer);var R=rng(g*7919+np*31);var d=[];for(var i=0;i<52;i++)d.push(i);shuffle(d,R);
+  var n=np+1,h=[];for(var i=0;i<n;i++){h.push(d.splice(0,7));sortH(h[i])}
+  var lack=[];for(var i=0;i<n;i++)lack.push([0,0,0,0]);
+  G={g:g,n:n,h:h,deck:d,pile:[],trick:[],led:-1,acted:0,turn:Math.floor(R()*n),over:false,R:R,drew:-1,decl:false,lack:lack};
+  $('gn').value=g;try{history.replaceState(null,'','?g='+g)}catch(e){}
+  $('lg').innerHTML='';log('ゲーム番号 '+g+'：'+NM[G.turn]+'が最初の親です');
+  try{gtag('event','pageone_start',{np:np,lv:lv,dr:rkOK})}catch(e){}
+  next()}
+function refill(){if(G.deck.length)return true;if(!G.pile.length)return false;G.deck=shuffle(G.pile,G.R);G.pile=[];log('山がなくなったので、流れたカードを切りなおして山にしました');return true}
+function draw(p,k){var got=[];for(var i=0;i<k;i++){if(!refill())break;var c=G.deck.shift();G.h[p].push(c);got.push(c)}sortH(G.h[p]);return got}
+function drawUntil(p){var got=[];while(true){var g=draw(p,1);if(!g.length)break;got.push(g[0]);if(su(g[0])==G.led||rkOK)break}return got}
+function play(p,c,decl){var h=G.h[p];h.splice(h.indexOf(c),1);if(leader())G.led=su(c);G.trick.push([p,c]);
+  var s=NM[p]+'が '+SU[su(c)]+RK[rk(c)]+' を出しました'+(G.trick.length==1?'（親）':'');
+  if(h.length==1){if(decl)s+='「ページワン！」';else{var got=draw(p,2);s+='（ページワンを言い忘れ！ばつで'+got.length+'枚引く）'}}
+  log(s);if(h.length==0){end(p);return true}return false}
+function end(w){G.over=true;clearTimeout(timer);var p=+(ls(key()+'_p')||0)+1;ls(key()+'_p',p);if(w==0)ls(key()+'_w',+(ls(key()+'_w')||0)+1);
+  msg(w==0?'あなたの勝ち！ おめでとう！':NM[w]+'の勝ち。また挑戦しよう');
+  try{gtag('event','pageone_end',{np:np,lv:lv,dr:rkOK,win:w==0?1:0})}catch(e){}render()}
+function best(){var b=null;for(var i=0;i<G.trick.length;i++){var t=G.trick[i];if(su(t[1])==G.led&&(!b||val(t[1])>val(b[1])))b=t}return b}
+function adv(){G.drew=-1;G.decl=false;G.acted++;
+  if(G.acted>=G.n){var w=best();log('→ '+NM[w[0]]+'が '+SU[su(w[1])]+RK[rk(w[1])]+' でいちばん強いので、次の親');
+    for(var i=0;i<G.trick.length;i++)G.pile.push(G.trick[i][1]);G.lastTrick=G.trick;G.trick=[];G.led=-1;G.acted=0;G.turn=w[0];
+    render();timer=setTimeout(next,SP[spd]);return}
+  G.turn=(G.turn+1)%G.n;next()}
+function next(){if(G.over)return;render();
+  if(G.turn==0){var L=legal(0);msg(leader()?'あなたが親：好きなカードを1枚出してください':L.length?'あなたの番：'+SU[G.led]+'のカードを出してください':'あなたの番：'+SU[G.led]+'がありません。山から引いてください');return}
+  msg(NM[G.turn]+'の番…');timer=setTimeout(cpu,SP[spd])}
+function others(p){var o=[];for(var i=1;i<G.n;i++)o.push((p+i)%G.n);return o}
+function choose(p,L,L2){var h=G.h[p];if(lv==0)return L[Math.floor(G.R()*L.length)];
+  if(leader()){var b=L[0],bs=-1e9;for(var i=0;i<L.length;i++){var c=L[i],s=0,cnt=0;for(var j=0;j<h.length;j++)if(su(h[j])==su(c))cnt++;
+      if(lv==1)s=cnt*2-val(c)*0.1;else{var o=others(p);for(var k=0;k<o.length;k++)if(G.lack[o[k]][su(c)])s+=G.h[o[k]].length<=2?6:3;s+=val(c)>=12?2:0;s+=(cnt==1?1.5:0)-val(c)*0.05}
+      if(s>bs){bs=s;b=c}}return b}
+  var asc=L.slice().sort(function(a,b){return val(a)-val(b)});if(lv==1)return asc[0];
+  var bb=best(),last=G.acted==G.n-1;
+  if(last){for(var i=0;i<asc.length;i++)if(val(asc[i])>val(bb[1]))return asc[i];return asc[0]}
+  return asc[0]}
+function cpu(){if(G.over)return;var p=G.turn,L=legal(p);
+  if(!L.length){G.lack[p][G.led]=1;var got=rkOK?draw(p,1):drawUntil(p);var c=got.length?got[got.length-1]:-1;
+    if(c>=0&&su(c)==G.led){log(NM[p]+'は山から'+got.length+'枚引いて、'+SU[su(c)]+RK[rk(c)]+' を出します');G.h[p].splice(G.h[p].indexOf(c),1);G.h[p].push(c);if(play(p,c,G.h[p].length==2&&!(lv==0&&G.R()<0.25)))return}
+    else log(NM[p]+'は山から'+got.length+'枚引いて、パス');adv();return}
+  var c=choose(p,L);var decl=G.h[p].length==2&&!(lv==0&&G.R()<0.25);if(play(p,c,decl))return;adv()}
+function hint(){if(!G||G.over||G.turn!=0||!$('hn').checked){$('hint').textContent='';return}
+  var L=legal(0);if(!L.length){$('hint').textContent='';return}var sv=lv;lv=2;var b=choose(0,L);lv=sv;
+  var why=leader()?'相手が持っていないマークや、強いカードで親を取りやすいマークを考えて':(G.acted==G.n-1&&val(b)>val(best()[1])?'最後なので、勝てるいちばん小さいカードで親を取る':'小さいカードを出して、強いカードを取っておく');
+  $('hint').textContent='ヒント：'+SU[su(b)]+RK[rk(b)]+'（'+why+'）'+(G.h[0].length==2&&!G.decl?'。出す前に「ページワン！」を押そう':'')}
+function myPlay(c){if(G.over||G.turn!=0)return;if(legal(0).indexOf(c)<0)return;if(G.drew>=0&&c!=G.drew)return;if(play(0,c,G.decl))return;adv()}
+function render(){var b='',n=G.n;
+  for(var p=1;p<n;p++){b+='<div class="pl'+(G.turn==p&&!G.over?' turn':'')+'"><div class="nm"><span>'+NM[p]+(G.h[p].length==1?'<span class="po-b">ページワン</span>':'')+'</span><b>'+G.h[p].length+'枚</b></div><div class="hd" style="padding-left:10px">';
+    if(G.over){for(var i=0;i<G.h[p].length;i++){var c=G.h[p][i];b+='<div class="c'+(red(c)?' r':'')+'" style="width:26px;height:36px;font-size:11px">'+face(c)+'</div>'}}
+    else for(var i=0;i<G.h[p].length;i++)b+='<div class="c back sm"></div>';
+    b+='</div></div>'}
+  var tr=G.trick.length?G.trick:(G.lastTrick||[]);b+='<div class="tb" style="flex-wrap:wrap;gap:10px">';
+  for(var i=0;i<tr.length;i++){var c=tr[i][1];b+='<div>'+NM[tr[i][0]].replace('コンピュータ','')+(i==0?'（親）':'')+'<div class="bc'+(red(c)?' r':'')+'"'+(G.trick.length?'':' style="opacity:.5"')+'>'+face(c)+'</div></div>'}
+  if(!tr.length)b+='<div>場<div class="bc" style="background:transparent;border:1px dashed #fff"></div></div>';
+  b+='<div>山<div class="bc back">'+G.deck.length+'</div></div></div>';
+  var L=G.turn==0&&!G.over?legal(0):[];
+  b+='<div class="pl me'+(G.turn==0&&!G.over?' turn':'')+'"><div class="nm"><span>あなた'+(G.decl?'<span class="po-b">ページワン！</span>':'')+'</span><b>'+G.h[0].length+'枚</b></div><div class="hd">';
+  for(var i=0;i<G.h[0].length;i++){var c=G.h[0][i],can=L.indexOf(c)>=0&&(G.drew<0||c==G.drew);b+='<button class="c'+(red(c)?' r':'')+(can?' ok':'')+'" data-c="'+c+'"'+(can?'':' disabled')+'>'+face(c)+'</button>'}
+  b+='</div></div>';$('bd').innerHTML=b;
+  var bs=$('bd').querySelectorAll('button.c');for(var i=0;i<bs.length;i++)bs[i].onclick=function(){myPlay(+this.getAttribute('data-c'))};
+  var a='';if(G.over)a='<button id="ag">もう一度（新しい配り）</button>';
+  else if(G.turn==0){if(G.h[0].length==2&&L.length)a+='<button id="po" class="po'+(G.decl?' on':'')+'">'+(G.decl?'ページワン！宣言ずみ':'ページワン！')+'</button>';
+    if(!L.length&&G.drew<0)a+='<button id="dr">山から引く</button>'}
+  $('act').innerHTML=a;
+  if($('ag'))$('ag').onclick=newGame;if($('po'))$('po').onclick=function(){G.decl=true;render()};
+  if($('dr'))$('dr').onclick=function(){G.lack[0][G.led]=1;var got=rkOK?draw(0,1):drawUntil(0);var c=got.length?got[got.length-1]:-1;
+    if(c>=0&&su(c)==G.led){G.drew=c;log('あなたは山から'+got.length+'枚引きました（最後に '+SU[su(c)]+RK[rk(c)]+'）');msg('引いた '+SU[su(c)]+RK[rk(c)]+' を出してください');render()}else{log('あなたは山から'+got.length+'枚引いて、パス');adv()}};
+  stats();hint()}
+function newGame(){deal(Math.floor(Math.random()*99999)+1)}
+$('nw').onclick=newGame;
+$('go').onclick=function(){var n=parseInt($('gn').value,10);if(n>=1&&n<=99999)deal(n);else msg('ゲーム番号は1〜99999で入れてください')};
+$('np').onchange=function(){np=+this.value;ls('po_np',np);deal(G.g)};
+$('lv').onchange=function(){lv=+this.value;ls('po_lv',lv);deal(G.g)};
+$('rk').onchange=function(){rkOK=+this.value;ls('po_rk',rkOK);deal(G.g)};
+$('sp').onchange=function(){spd=+this.value;ls('po_sp',spd)};
+$('hn').onchange=function(){ls('po_hn',this.checked?1:0);hint()};
+var v=ls('po_np');if(v>='1'&&v<='3'){np=+v;$('np').value=v}
+v=ls('po_lv');if(v>='0'&&v<='2'){lv=+v;$('lv').value=v}
+v=ls('po_rk');if(v=='0'||v=='1'){rkOK=+v;$('rk').value=v}
+v=ls('po_sp');if(v>='0'&&v<='2'){spd=+v;$('sp').value=v}
+if(ls('po_hn')=='0')$('hn').checked=false;
+var g=parseInt(new URLSearchParams(location.search).get('g'),10);
+deal(g>=1&&g<=99999?g:Math.floor(Math.random()*99999)+1);
+})();
+</script>
+</body>
+</html>
