@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>七並べ 無料｜コンピュータ3人と対戦・パス3回・トンネルあり/なし・スマホでタップ</title>
+<meta name="description" content="ブラウザですぐ遊べる無料の七並べ。コンピュータ3人（よわい・ふつう・つよい）と対戦。7のとなりにつながるカードをタップして出し、手札を先になくした人の勝ち。パスの回数（3回・5回）、トンネル（AとKがつながる）あり/なしを選べます。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shichinarabe/">
+<meta property="og:title" content="七並べ（コンピュータと対戦）">
+<meta property="og:description" content="登録なし。タップで遊べる七並べ。パスをうまく使って、ほかの人のカードを止めよう。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shichinarabe/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"七並べ","url":"https://mirai-type-lab.github.io/shichinarabe/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"どのカードが出せますか？","acceptedAnswer":{"@type":"Answer","text":"場に出ているカードと同じマークで、数がとなり（1つ大きいか1つ小さい）のカードが出せます。"}},{"@type":"Question","name":"トンネルとは何ですか？","acceptedAnswer":{"@type":"Answer","text":"AとKがつながるルールです。Aが出ればそのとなりにKが、Kが出ればAが出せます。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。勝ち数はこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs.t3{grid-template-columns:repeat(3,1fr)}
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:8px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(13,1fr);gap:2px}
+.cell{aspect-ratio:5/7;border-radius:3px;border:1px dashed rgba(255,255,255,.3);font-size:clamp(9px,2.6vw,14px);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;color:rgba(255,255,255,.35)}
+.cell.on{background:#fff;border:1px solid #9aa;color:#1b1f2a}
+.cell.on.r{color:#c62828}
+.cell.nx{border:1px dashed #ffd54f}
+.cell.new{animation:nw .6s}
+@keyframes nw{0%{transform:scale(1.35);box-shadow:0 0 0 3px #ffd54f}100%{transform:scale(1)}}
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.op{background:rgba(255,255,255,.12);border-radius:6px;color:#fff;font-size:12px;text-align:center;padding:4px 2px;line-height:1.5}
+.op.turn{background:#ffd54f;color:#222;font-weight:700}
+.op.out{opacity:.5;text-decoration:line-through}
+.op.fin{background:#81c784;color:#123}
+.me{color:#fff;font-size:12px;text-align:center;margin:8px 0 4px}
+.me.turn{color:#ffd54f;font-weight:700}
+.hand{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.hc{width:calc((100% - 30px)/11);min-width:26px;max-width:46px;aspect-ratio:5/7;border-radius:4px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:clamp(10px,2.8vw,15px);line-height:1.05;cursor:pointer;font-family:inherit;color:#1b1f2a;padding:0;filter:brightness(.78)}
+.hc.r{color:#c62828}
+.hc.ok{filter:none;outline:2px solid #ffd54f;outline-offset:-1px}
+.hc.hint{outline:3px solid #4fc3f7}
+.hc.ng{animation:ng .25s}
+@keyframes ng{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+#gn{width:6.5em}
+#res{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>七並べ</h1>
+<p class="sub">登録なし・コンピュータ3人と対戦。7のとなりにつながるカードをタップして出します</p>
+<div class="card">
+<div class="tabs t3" id="lv"><button data-l="0">コンピュータ<br>よわい</button><button data-l="1">コンピュータ<br>ふつう</button><button data-l="2">コンピュータ<br>つよい</button></div>
+<div class="row"><span class="k">パス</span><select id="pa"><option value="3">3回まで（ふつう）</option><option value="5">5回まで</option><option value="1">1回まで</option></select></div>
+<div class="row"><span class="k">トンネル</span><select id="tn"><option value="0">なし（ふつう）</option><option value="1">あり（AとKがつながる）</option></select></div>
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="99999" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で配る</button></span></div>
+<div class="stat"><span>手札 <b id="hl">12</b></span><span>パス残り <b id="pr">3</b></span><span>1位 <b id="wn">0</b>／<b id="pl">0</b>回</span></div>
+<div id="bd">
+<div class="ops" id="ops"></div>
+<div class="grid" id="grid"></div>
+<div class="me" id="mel">あなたの手札</div>
+<div class="hand" id="hand"></div>
+</div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="ps">パス</button><button id="hn" class="s">ヒント</button><button id="sp" class="s">速さ：ふつう</button><button id="nw" class="s">新しいゲーム</button></div>
+<div class="res" id="res"></div>
+<p class="note">黄色いわくの手札が今出せるカードです。出せるカードがあってもパスできますが、決まった回数をこえてパスすると負け（失格）になり、残りの手札は場に置かれます。順位は、手札を先になくした順、失格した人はそのあと（あとまで残った人が上）です。1位の回数はコンピュータの強さごとにこのブラウザの中だけに保存します。キー：P＝パス、H＝ヒント、N＝新しいゲーム。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① トランプ52枚を4人で使います。はじめに4枚の7を場に並べ、残りの48枚を1人12枚ずつ配ります。</p>
+<p>② ♦7を持っていた人から、左回り（あなた→西→北→東）に1枚ずつ出します。</p>
+<p>③ 出せるのは、場に出ているカードと<b>同じマークで、数がとなり</b>のカードです（例：♠7だけなら♠6か♠8）。</p>
+<p>④ 出せない時・出したくない時はパスします。パスは決まった回数（ふつうは3回）まで。こえると失格です。</p>
+<p>⑤ 手札を先に全部出した人から順に上がりです。</p>
+<p>⑥ 「トンネルあり」では、AとKがとなりになります。Aが出ればKが、Kが出ればAが出せます。</p>
+</div>
+<h2>うまくなるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>自分が続きを持っている方から出す</b>：♥6を出すと♥5が出せるようになります。♥5を自分が持っていれば得、ほかの人が持っていれば相手を助けることになります。</p>
+<p>・<b>止めるカードを持っておく</b>：自分が続きを1枚も持っていない列のカード（たとえば6）を出さずにいると、その先を持っている人は出せずにパスがへります。</p>
+<p>・<b>パスは大事に</b>：止めるためのパスは、出せるカードがほかに無くなった時のために残しておきましょう。</p>
+<p>・<b>AやKなど端のカード</b>は最後まで出せないことが多いので、そこまでの道を自分でつくります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>どのカードが出せますか？</dt><dd>場にあるカードと同じマークで、数が1つ大きいか1つ小さいカード（黄色いわく）です。</dd>
+<dt>出せるのにパスしてもいいですか？</dt><dd>はい。相手を止める作戦としてパスできます。ただし回数をこえると失格です。</dd>
+<dt>失格するとどうなりますか？</dt><dd>その人の残りの手札は場の決まった場所に置かれ、ほかの人はそのとなりから出せるようになります。順位は上がった人のあとになります。</dd>
+<dt>トンネルとは？</dt><dd>AとKがつながるルールです。地域や家庭で「あり」「なし」が分かれるので、選べるようにしています。</dd>
+<dt>ゲーム番号とは？</dt><dd>番号ごとに配りが決まっていて、同じ番号・同じ強さならだれでも同じ配りで遊べます。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。1位の回数はこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/shinkeisuijaku/?utm_source=shichinarabe&amp;utm_medium=site&amp;utm_campaign=shinkeisuijaku">神経衰弱</a><a href="https://mirai-type-lab.github.io/solitaire/?utm_source=shichinarabe&amp;utm_medium=site&amp;utm_campaign=solitaire">ソリティア</a><a href="https://mirai-type-lab.github.io/tripeaks/?utm_source=shichinarabe&amp;utm_medium=site&amp;utm_campaign=tripeaks">トライピークス</a><a href="https://mirai-type-lab.github.io/golf/?utm_source=shichinarabe&amp;utm_medium=site&amp;utm_campaign=golf">ゴルフソリティア</a><a href="https://mirai-type-lab.github.io/?utm_source=shichinarabe&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SU=['♠','♥','♦','♣'],RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],NM=['あなた','西','北','東'];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var G,lvl=1,game=1,spd=450,timer=null,hintC=-1,lastPut=-1;
+function id(s,r){return s*13+r-1}
+function nb(r,d,tn){var x=r+d;if(x<1)return tn?13:0;if(x>13)return tn?1:0;return x}
+function legal(c){var s=Math.floor(c/13),r=c%13+1;if(G.b[c])return false;var a=nb(r,-1,G.tn),b=nb(r,1,G.tn);return (a&&G.b[id(s,a)])||(b&&G.b[id(s,b)])}
+function legals(p){return G.h[p].filter(legal)}
+function deal(n){
+  clearTimeout(timer);game=n;$('gn').value=n;var R=rng(n*7+lvl*100003),d=[],i,j,t;
+  for(i=0;i<52;i++)d.push(i);for(i=51;i>0;i--){j=Math.floor(R()*(i+1));t=d[i];d[i]=d[j];d[j]=t}
+  G={b:[],h:[[],[],[],[]],pass:[0,0,0,0],st:[0,0,0,0],rank:[],dq:[],tn:+$('tn').value,pmax:+$('pa').value,R:R,over:false,turn:0};
+  for(i=0;i<52;i++)G.b.push(0);var k=0,st=0;
+  for(i=0;i<52;i++){var c=d[i];if(c%13==6){G.b[c]=1;if(c==id(2,7))st=k%4;}else{G.h[k%4].push(c);k++}}
+  // ♦7 holder: the seat whose turn would have received it
+  for(i=0;i<4;i++)G.h[i].sort(function(a,b){return a-b});
+  G.turn=st;lastPut=-1;hintC=-1;$('res').style.display='none';$('res').innerHTML='';
+  msg(st==0?'♦7を持っていたあなたからです':NM[st]+'が♦7を持っていたので'+NM[st]+'からです');
+  history.replaceState(null,'','?l='+lvl+'&g='+n);
+  draw();step();
+}
+function alive(p){return G.st[p]==0}
+function nextTurn(){var p=G.turn;for(var i=0;i<4;i++){p=(p+1)%4;if(alive(p)){G.turn=p;return}}G.turn=-1}
+function play(p,c){G.h[p].splice(G.h[p].indexOf(c),1);G.b[c]=1;lastPut=c;if(!G.h[p].length){G.st[p]=1;G.rank.push(p)}}
+function pass(p){G.pass[p]++;if(G.pass[p]>G.pmax){G.st[p]=2;G.dq.push(p);G.h[p].forEach(function(c){G.b[c]=1});G.h[p]=[];lastPut=-1;return true}return false}
+function left(){var n=0;for(var i=0;i<4;i++)if(alive(i))n++;return n}
+function checkEnd(){var n=left();if(n<=1){for(var i=0;i<4;i++)if(alive(i)){G.st[i]=1;G.rank.push(i)}finish();return true}return false}
+function score(p,c){ // value of playing c for player p
+  var s=Math.floor(c/13),r=c%13+1,mine=0,oth=0,first=null,d,x,k;
+  var dirs=[];var a=nb(r,-1,G.tn),b=nb(r,1,G.tn);
+  if(a&&G.b[id(s,a)])dirs.push(1);if(b&&G.b[id(s,b)])dirs.push(-1);
+  var best=-99;
+  for(k=0;k<dirs.length;k++){d=dirs[k];mine=0;oth=0;first=null;x=r;
+    for(var g=0;g<12;g++){x=nb(x,d,G.tn);if(!x||G.b[id(s,x)])break;var own=G.h[p].indexOf(id(s,x))>=0;if(first===null)first=own;if(own)mine++;else oth++}
+    var v=(first===true?6:0)+mine*2-oth*(lvl==2?1.5:1)+(first===null?3:0);if(v>best)best=v}
+  return best}
+function comMove(p){
+  var L=legals(p);
+  if(lvl==0){if(!L.length)return -1;return L[Math.floor(G.R()*L.length)]}
+  if(!L.length)return -1;
+  var bc=-1,bv=-1e9;L.forEach(function(c){var v=score(p,c)+G.R()*0.5;if(v>bv){bv=v;bc=c}});
+  var room=G.pmax-G.pass[p];
+  if(lvl==2&&bv<-1.5&&room>=2&&G.h[p].length>2)return -1;
+  if(lvl==1&&bv<-5&&room>=2&&G.h[p].length>2)return -1;
+  return bc}
+function step(){
+  draw();if(G.over)return;
+  if(checkEnd()){draw();return}
+  var p=G.turn;
+  if(p==0){var L=legals(0);if(!L.length&&G.pass[0]>=G.pmax){msg('出せるカードもパスも無いので失格です');pass(0);afterMove();return}
+    msg(L.length?'あなたの番です。黄色いわくのカードをタップ':'出せるカードがありません。パスしてください');return}
+  timer=setTimeout(function(){var c=comMove(p);
+    if(c<0){var out=pass(p);msg(NM[p]+(out?'はパスの回数をこえて失格':'はパス（'+G.pass[p]+'回目）'))}
+    else{play(p,c);msg(NM[p]+'が'+SU[Math.floor(c/13)]+RK[c%13+1]+'を出しました'+(G.st[p]==1?'（上がり！）':''))}
+    afterMove()},spd);
+}
+function afterMove(){if(checkEnd()){draw();return}nextTurn();if(G.turn<0){finish();return}step()}
+function finish(){if(G.over)return;G.over=true;var order=G.rank.concat(G.dq.slice().reverse());
+  var me=order.indexOf(0)+1,k='sn_'+lvl,r=JSON.parse(ls(k)||'{"w":0,"p":0}');r.p++;if(me==1)r.w++;ls(k,JSON.stringify(r));
+  var h='<p style="font-weight:700">結果：あなたは'+me+'位'+(me==1?' 🎉':'')+'</p><p>';
+  order.forEach(function(p,i){h+=(i+1)+'位 '+NM[p]+(G.st[p]==2?'（失格）':'')+'　'});
+  h+='</p><p class="note">同じ配りでもう一度：<a href="?l='+lvl+'&g='+game+'">?l='+lvl+'&amp;g='+game+'</a></p>';
+  $('res').innerHTML=h;$('res').style.display='block';msg(me==1?'1位で上がりました！':'ゲーム終了：'+me+'位');
+  try{gtag('event','shichinarabe_end',{rank:me,level:lvl})}catch(e){}
+  draw()}
+function tap(c,b){if(G.over||G.turn!=0)return;if(!legal(c)){b.classList.remove('ng');void b.offsetWidth;b.classList.add('ng');msg('そのカードはまだ出せません');return}
+  hintC=-1;play(0,c);msg(G.st[0]==1?'上がり！':'');afterMove()}
+function hint(){if(G.over||G.turn!=0)return;var L=legals(0);if(!L.length){msg('出せるカードがありません。パスしてください');return}
+  var bc=-1,bv=-1e9;L.forEach(function(c){var v=score(0,c);if(v>bv){bv=v;bc=c}});hintC=bc;
+  msg('ヒント：'+SU[Math.floor(bc/13)]+RK[bc%13+1]+(bv<0?'（どれも相手を助けがち。パスも考えどころ）':''));draw()}
+function msg(t){$('msg').textContent=t}
+function draw(){
+  var g=$('grid');g.innerHTML='';var s,r,c;
+  for(s=0;s<4;s++)for(r=1;r<=13;r++){c=id(s,r);var e=document.createElement('div');e.className='cell';
+    if(G.b[c]){e.className+=' on'+(s==1||s==2?' r':'')+(c==lastPut?' new':'');e.innerHTML=SU[s]+'<br>'+RK[r]}
+    else{if(legal(c))e.className+=' nx';e.innerHTML=SU[s]+'<br>'+RK[r]}
+    g.appendChild(e)}
+  var o=$('ops');o.innerHTML='';[1,2,3].forEach(function(p){var e=document.createElement('div');
+    e.className='op'+(G.turn==p&&!G.over?' turn':'')+(G.st[p]==2?' out':'')+(G.st[p]==1?' fin':'');
+    e.innerHTML=NM[p]+'<br>'+(G.st[p]==1?(G.rank.indexOf(p)+1)+'位で上がり':G.st[p]==2?'失格':'手札'+G.h[p].length+'枚・パス'+G.pass[p]+'/'+G.pmax);o.appendChild(e)});
+  var h=$('hand');h.innerHTML='';var L=(G.turn==0&&!G.over)?legals(0):[];
+  G.h[0].forEach(function(c){var b=document.createElement('button');var s=Math.floor(c/13);b.className='hc'+(s==1||s==2?' r':'')+(L.indexOf(c)>=0?' ok':'')+(c==hintC?' hint':'');
+    b.innerHTML=SU[s]+'<br>'+RK[c%13+1];b.setAttribute('aria-label',SU[s]+RK[c%13+1]);b.onclick=function(){tap(c,b)};h.appendChild(b)});
+  $('mel').className='me'+(G.turn==0&&!G.over?' turn':'');$('mel').textContent=G.st[0]==2?'あなたは失格しました':G.st[0]==1?'あなたは上がりました':(G.turn==0&&!G.over?'▼ あなたの番（手札）':'あなたの手札');
+  $('hl').textContent=G.h[0].length;$('pr').textContent=Math.max(0,G.pmax-G.pass[0]);
+  var rr=JSON.parse(ls('sn_'+lvl)||'{"w":0,"p":0}');$('wn').textContent=rr.w;$('pl').textContent=rr.p;
+  var bs=document.querySelectorAll('#lv button');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',+bs[i].dataset.l==lvl);
+  $('ps').disabled=!(G.turn==0&&!G.over);
+}
+$('ps').onclick=function(){if(G.over||G.turn!=0)return;var out=pass(0);hintC=-1;msg(out?'パスの回数をこえたので失格です':'パスしました（あと'+(G.pmax-G.pass[0])+'回）');afterMove()};
+$('hn').onclick=hint;
+$('nw').onclick=function(){deal(Math.floor(Math.random()*99999)+1)};
+$('go').onclick=function(){var n=parseInt($('gn').value,10);if(n>=1&&n<=99999)deal(n);else msg('ゲーム番号は1〜99999で入れてください')};
+$('sp').onclick=function(){spd=spd==450?150:spd==150?900:450;this.textContent='速さ：'+(spd==450?'ふつう':spd==150?'はやい':'ゆっくり')};
+$('pa').onchange=$('tn').onchange=function(){ls('sn_pa',$('pa').value);ls('sn_tn',$('tn').value);deal(game)};
+var bs=document.querySelectorAll('#lv button');for(var i=0;i<bs.length;i++)bs[i].onclick=function(){lvl=+this.dataset.l;ls('sn_l',lvl);deal(Math.floor(Math.random()*99999)+1)};
+document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;var k=e.key.toLowerCase();if(k=='p')$('ps').onclick();else if(k=='h')hint();else if(k=='n')$('nw').onclick()});
+var q=new URLSearchParams(location.search),g=parseInt(q.get('l')!==null?q.get('g'):q.get('g'),10),lq=q.get('l'),sv=ls('sn_l');
+lvl=(lq==='0'||lq==='1'||lq==='2')?+lq:((sv==='0'||sv==='1'||sv==='2')?+sv:1);
+var pa=ls('sn_pa'),tn=ls('sn_tn');if(pa==='1'||pa==='3'||pa==='5')$('pa').value=pa;if(tn==='0'||tn==='1')$('tn').value=tn;
+deal(g>=1&&g<=99999?g:Math.floor(Math.random()*99999)+1);
+})();
+</script>
+</body>
+</html>
