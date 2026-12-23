@@ -560,3 +560,4 @@ https://mirai-type-lab.github.io/clock/
 https://mirai-type-lab.github.io/accordion/
 https://mirai-type-lab.github.io/make10/
 https://mirai-type-lab.github.io/todofuken/
+https://mirai-type-lab.github.io/kotowaza/
