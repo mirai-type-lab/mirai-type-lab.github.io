@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アコーディオン（トランプ一人遊び）無料｜ヒント・1手もどすつき</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のトランプ一人遊び「アコーディオン」。横に並べたカードを、1つ左か3つ左の同じマーク・同じ数の上に重ねて、最後に1つの山にできたら成功。ヒント・1手もどす・ゲーム番号つき。登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/accordion/">
+<meta property="og:title" content="アコーディオン（トランプ一人遊び）">
+<meta property="og:description" content="登録なし。1つ左か3つ左の、同じマークか同じ数の上に重ねて、52枚を1つの山にまとめよう。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/accordion/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"アコーディオン（トランプ一人遊び）","url":"https://mirai-type-lab.github.io/accordion/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2つ左や4つ左には重ねられますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。重ねられるのは、すぐ左（1つ左）と3つ左だけです。"}},{"@type":"Question","name":"山札を全部出してから考えてもいいですか？","acceptedAnswer":{"@type":"Answer","text":"はい。「残りを全部出す」で一度に並べられます。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"遊んだ回数・成功した回数・いちばん少なかった山の数は、このブラウザの中にだけ保存し、送信しません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:6.5em}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.btns button:disabled{opacity:.4;cursor:default}
+.btns button.dt{background:#c62828;border-color:#c62828;font-size:17px;font-weight:700;padding:10px 20px}
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:10px 8px;margin-top:8px}
+.pl{background:rgba(255,255,255,.08);border-radius:8px;padding:6px;margin-bottom:8px}
+.pl.turn{box-shadow:0 0 0 2px #ffd54f inset}
+.nm{color:#fff;font-size:13px;display:flex;justify-content:space-between;margin-bottom:4px}
+.nm b{color:#ffd54f}
+.hd{display:flex;flex-wrap:wrap;gap:3px;min-height:46px}
+.c{width:34px;height:46px;border-radius:5px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:13px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-family:inherit;padding:0}
+.c.r{color:#c62828}
+.c.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 5px,#3a6be7 5px 10px);border-color:#fff}
+.c.sm{width:20px;height:30px;margin-right:-10px}
+button.c{cursor:pointer;transition:transform .1s}
+button.c.sel{transform:translateY(-8px);box-shadow:0 0 0 2px #ffd54f}
+.c.ok{outline:2px solid #ffd54f;outline-offset:1px}
+.c.ng{outline:2px solid #ff5252;outline-offset:1px}
+.mid{display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;padding:6px 0 10px;flex-wrap:wrap}
+.num{text-align:center;font-size:12px}.num b{display:block;font-size:30px;color:#ffd54f;line-height:1.1}
+.pile{display:flex;align-items:center;min-height:46px;padding-right:10px}
+.rev{display:flex;gap:3px;align-items:center;font-size:12px}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+#hint{text-align:center;font-size:13px;color:#2a5bd7;min-height:1.4em}
+#lg{font-size:12px;color:#555;max-height:7.5em;overflow-y:auto;background:#f3f6fb;border-radius:6px;padding:4px 8px;margin-top:6px}
+</style>
+<style>
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:10px 8px;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;min-height:80px}
+.cd{width:42px;height:58px;border-radius:6px;background:#fff;border:1px solid #9aa;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-size:15px;line-height:1.05;position:relative;font-family:inherit;padding:0;cursor:pointer}
+.cd.r{color:#c62828}
+.cd.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 6px,#3a6be7 6px 12px);border-color:#fff;color:#fff}
+.cd .n{position:absolute;right:2px;bottom:0;font-size:9px;color:#fff;background:rgba(0,0,0,.45);border-radius:3px;padding:0 3px;line-height:1.4}
+.cd.sel{transform:translateY(-6px);box-shadow:0 0 0 3px #ffd54f}
+.cd.tg{box-shadow:0 0 0 3px #4fc3f7}
+.cd.hn{box-shadow:0 0 0 3px #ffd54f}
+.cd.bad{animation:sh .3s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.stk{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:8px;font-size:13px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>アコーディオン（トランプ一人遊び）</h1>
+<p class="sub">登録なし。1つ左か3つ左の、同じマークか同じ数の上に重ねて、52枚を1つの山にまとめたら成功</p>
+<div class="card">
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="99999" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で配る</button></span></div>
+<div class="stat"><span>成功 <b id="sw">0</b>回</span><span>あそんだ <b id="sg">0</b>回</span><span>最少 <b id="sb">-</b>山</span></div>
+<div class="stk"><div id="stock" role="button" class="cd back" title="山札から1枚出す"></div><span id="stn"></span></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<p id="hint"></p>
+<div class="btns"><button id="un" class="s">1手もどす</button><button id="ht" class="s">ヒント</button><button id="dl" class="s">残りを全部出す</button><button id="nw">次のゲーム</button></div>
+<p class="note">動かしたい山（いちばん上のカード）をタップすると、重ねられる場所が水色のわくで光ります。そこをタップすると重なります。上の山札をタップすると1枚ずつ右はしに出ます。記録はこのブラウザの中だけに保存します。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① トランプ52枚（ジョーカーなし）をよく切り、山札にします。</p>
+<p>② 山札から1枚ずつ、左から右へ横一列に表向きで並べていきます。</p>
+<p>③ 並んだ山は、<b>すぐ左の山</b>か<b>3つ左の山</b>の上に重ねられます。重ねられるのは、いちばん上どうしが<b>同じマーク</b>か<b>同じ数</b>のときだけ。重ねると山ごと動き、すき間はつめます。</p>
+<p>④ 山札がなくなり、もう重ねられなくなったら終わり。最後に1つの山にまとまれば成功です。残った山が少ないほど良い成績です。</p>
+<p>楽器のアコーディオンのように、列がのびたりちぢんだりすることからこの名前がついたといわれます。ほとんどのゲームは1つにまとめきれない、とても難しい一人遊びです。</p>
+</div>
+<h2>コツ</h2>
+<div class="card" style="font-size:14px">
+<p>・すぐに重ねず、山札からもう1枚出してから考えると、あとでつながる手が見えることがあります。</p>
+<p>・1つ左と3つ左の両方に重ねられるときは、重ねたあとの列で次に動ける手が多いほうを選びましょう。</p>
+<p>・「1手もどす」で何度でもやり直せます。ヒントは「今できる手」を1つ黄色く光らせます（いちばん良い手とは限りません）。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>2つ左や4つ左には重ねられますか？</dt><dd>いいえ。重ねられるのは、すぐ左（1つ左）と3つ左だけです。</dd>
+<dt>山札を全部出してから考えてもいいですか？</dt><dd>はい。「残りを全部出す」で一度に並べられます。全部並べてから重ねていく遊び方もよく知られています。</dd>
+<dt>成功する確率は？</dt><dd>配り方と手の選び方しだいで、腕前が出る遊びですが、1つにまとめきれるゲームは多くありません。残った山の数を少なくすることを目標にすると楽しめます。</dd>
+<dt>ゲーム番号とは？</dt><dd>番号ごとに配り方が決まっていて、同じ番号ならだれでも同じ並びで遊べます（?g=番号 で開けます）。</dd>
+<dt>記録は送られますか？</dt><dd>遊んだ回数・成功した回数・いちばん少なかった山の数は、このブラウザの中にだけ保存し、送信しません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/clock/?utm_source=accordion&amp;utm_medium=site&amp;utm_campaign=clock">時計（一人遊び）</a><a href="https://mirai-type-lab.github.io/solitaire/?utm_source=accordion&amp;utm_medium=site&amp;utm_campaign=solitaire">ソリティア</a><a href="https://mirai-type-lab.github.io/golf/?utm_source=accordion&amp;utm_medium=site&amp;utm_campaign=golf">ゴルフ</a><a href="https://mirai-type-lab.github.io/pyramid/?utm_source=accordion&amp;utm_medium=site&amp;utm_campaign=pyramid">ピラミッド</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SU=['♠','♥','♦','♣'],RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function deal(g){var r=rng(g*7919+29),d=[];for(var i=0;i<52;i++)d.push(i);for(i=51;i>0;i--){var j=Math.floor(r()*(i+1)),t=d[i];d[i]=d[j];d[j]=t}return d}
+function mt(a,b){return a%13==b%13||Math.floor(a/13)==Math.floor(b/13)}
+function red(c){var s=Math.floor(c/13);return s==1||s==2}
+function face(c){return '<span>'+SU[Math.floor(c/13)]+'</span><span>'+RK[c%13]+'</span>'}
+var g,stock,row,hist,sel=-1,over,done;
+function tops(i){return row[i][row[i].length-1]}
+function targets(i){var t=[];if(i>=1&&mt(tops(i),tops(i-1)))t.push(i-1);if(i>=3&&mt(tops(i),tops(i-3)))t.push(i-3);return t}
+function anyMove(){for(var i=1;i<row.length;i++)if(targets(i).length)return i;return -1}
+function snap(){hist.push(JSON.stringify([stock,row]))}
+function start(n){g=n||Math.floor(Math.random()*99999)+1;$('gn').value=g;stock=deal(g);row=[];hist=[];sel=-1;over=false;done=false;
+ try{history.replaceState(null,'','?g='+g)}catch(e){}
+ try{gtag('event','accordion_start',{})}catch(e){}
+ draw(1);draw(1);render()}
+function draw(q){if(!stock.length)return;if(!q)snap();row.push([stock.shift()]);sel=-1}
+function move(i,j){snap();row[j]=row[j].concat(row[i]);row.splice(i,1);sel=-1}
+function check(){if(stock.length||anyMove()>=0)return;over=true;if(done)return;done=true;
+ var k='acc_';ls(k+'g',+(ls(k+'g')||0)+1);if(row.length==1)ls(k+'w',+(ls(k+'w')||0)+1);var b=ls(k+'b');if(!b||row.length<+b)ls(k+'b',row.length);
+ try{gtag('event','accordion_end',{win:row.length==1?1:0,n:row.length})}catch(e){}}
+function tap(i){if(over)return;if(sel<0){if(!targets(i).length){bad(i);$('hint').textContent=i==0?'いちばん左の山は動かせません':'この山を重ねられる場所がありません（1つ左か3つ左の、同じマーク・同じ数）';return}
+  var t=targets(i);if(t.length==1){move(i,t[0]);$('hint').textContent='';render();return}sel=i;render();return}
+ if(i==sel){sel=-1;render();return}
+ if(targets(sel).indexOf(i)>=0){move(sel,i);$('hint').textContent='';render();return}
+ if(targets(i).length){sel=i;render();return}bad(i)}
+function bad(i){var el=document.querySelector('#bd .cd[data-i="'+i+'"]');if(el){el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')}}
+function stats(){$('sw').textContent=ls('acc_w')||0;$('sg').textContent=ls('acc_g')||0;$('sb').textContent=ls('acc_b')||'-'}
+function render(hn){check();var b='',tg=sel>=0?targets(sel):[];
+ for(var i=0;i<row.length;i++){var c=tops(i),cl='cd'+(red(c)?' r':'')+(i==sel?' sel':'')+(tg.indexOf(i)>=0?' tg':'')+(i===hn?' hn':'');
+  b+='<button class="'+cl+'" data-i="'+i+'">'+face(c)+(row[i].length>1?'<span class="n">'+row[i].length+'</span>':'')+'</button>'}
+ $('bd').innerHTML=b;
+ [].forEach.call($('bd').querySelectorAll('.cd[data-i]'),function(el){el.onclick=function(){tap(+el.getAttribute('data-i'))}});
+ $('stock').style.visibility=stock.length?'visible':'hidden';$('stn').textContent=stock.length?'山札 '+stock.length+'枚（タップで1枚出す）':'山札なし';
+ if(over){$('msg').textContent=row.length==1?'成功！ 52枚が1つの山にまとまりました（ゲーム番号 '+g+'）':'もう重ねられません。残りの山 '+row.length+'つ';if(!$('hint').textContent)$('hint').textContent='「1手もどす」でやり直すか、「次のゲーム」へ。'}
+ else $('msg').textContent='並んでいる山 '+row.length+'つ　山札 '+stock.length+'枚';
+ $('un').disabled=!hist.length;$('dl').disabled=!stock.length;stats()}
+$('stock').onclick=function(){if(stock.length){draw();$('hint').textContent='';render()}};
+$('un').onclick=function(){if(!hist.length)return;var s=JSON.parse(hist.pop());stock=s[0];row=s[1];sel=-1;over=false;$('hint').textContent='';render()};
+$('ht').onclick=function(){var i=anyMove();if(i>=0){$('hint').textContent=RK[tops(i)%13]+SU[Math.floor(tops(i)/13)]+' を重ねられます';render(i)}else{$('hint').textContent=stock.length?'今は重ねられる山がありません。山札から1枚出しましょう':'もう重ねられる山はありません';render()}};
+$('dl').onclick=function(){if(!stock.length)return;snap();while(stock.length)row.push([stock.shift()]);sel=-1;$('hint').textContent='';render()};
+$('nw').onclick=function(){$('hint').textContent='';start()};
+$('go').onclick=function(){var n=+$('gn').value;if(n>=1&&n<=99999){$('hint').textContent='';start(n)}};
+var q=location.search.match(/[?&]g=(\d+)/);
+start(q?Math.min(99999,Math.max(1,+q[1])):0);
+window.__ac={st:function(){return{stock:stock.length,row:row.length,cards:row.reduce(function(s,p){return s+p.length},0)+stock.length,over:over}},anyMove:anyMove,targets:targets,move:function(i,j){move(i,j);render()},draw:function(){draw();render()}};
+})();
+</script>
+</body>
+</html>

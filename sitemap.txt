@@ -557,3 +557,4 @@ https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/pokeryaku/
 https://mirai-type-lab.github.io/drawpoker/
 https://mirai-type-lab.github.io/clock/
+https://mirai-type-lab.github.io/accordion/
