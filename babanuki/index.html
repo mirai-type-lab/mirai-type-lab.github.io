@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ババ抜き トランプ 無料｜コンピュータ1〜3人と対戦・ジジ抜きも・スマホでタップ</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のトランプ「ババ抜き」。コンピュータ1〜3人と対戦。となりの人の手札から1枚ずつ引いて、同じ数の2枚を捨てていき、最後にジョーカーを持っていた人の負け。ジジ抜きもできます。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/babanuki/">
+<meta property="og:title" content="ババ抜き（トランプ・コンピュータと対戦）">
+<meta property="og:description" content="登録なし。タップで遊べるババ抜き・ジジ抜き。ジョーカーを最後まで持っていたら負け！">
+<meta property="og:url" content="https://mirai-type-lab.github.io/babanuki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ババ抜き（トランプ）","url":"https://mirai-type-lab.github.io/babanuki/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ジョーカーを引いたらどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"ジョーカーはどのカードとも組になりません。最後までジョーカーを持っていた人の負けです。手札を引かれる時に、相手に引いてもらうしかありません。"}},{"@type":"Question","name":"ジジ抜きとは？","acceptedAnswer":{"@type":"Answer","text":"配る前にジョーカーを入れず、52枚から1枚をだれにも見せずに抜いておく遊び方です。抜いたカードと同じ数の残り1枚が「ジジ」になり、最後まで持っていた人の負けです。ゲームが終わると抜いたカードが表になります。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。1位の回数と負けの回数は、このブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs.t3{grid-template-columns:repeat(3,1fr)}
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:10px 8px;margin-top:8px}
+.pl{background:rgba(255,255,255,.08);border-radius:8px;padding:6px;margin-bottom:8px}
+.pl.turn{box-shadow:0 0 0 2px #ffd54f inset}
+.pl.tgt{box-shadow:0 0 0 2px #4fc3f7 inset}
+.nm{color:#fff;font-size:13px;display:flex;justify-content:space-between;margin-bottom:4px}
+.nm b{color:#ffd54f}
+.hd{display:flex;flex-wrap:wrap;gap:3px;min-height:46px}
+.c{width:34px;height:46px;border-radius:5px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:13px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-family:inherit;padding:0}
+.c.r{color:#c62828}
+.c.jk{background:#fff3c4;color:#6a1b9a;font-size:11px}
+.c.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 5px,#3a6be7 5px 10px);border-color:#fff}
+button.c{cursor:pointer}
+button.c.back.ok{outline:2px solid #4fc3f7;outline-offset:1px}
+button.c.back.ok:hover{transform:translateY(-4px)}
+.c.new{animation:nw .5s}
+@keyframes nw{0%{transform:scale(1.35);box-shadow:0 0 0 4px #ffd54f}100%{transform:scale(1)}}
+.done{color:#ffd54f;font-size:13px;padding:12px 4px}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+#gn{width:6.5em}
+#lg{font-size:12px;color:#555;max-height:7.5em;overflow-y:auto;background:#f3f6fb;border-radius:6px;padding:4px 8px;margin-top:6px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ババ抜き</h1>
+<p class="sub">登録なし・コンピュータと対戦。となりの人から1枚ずつ引いて、同じ数の2枚を捨てていきます</p>
+<div class="card">
+<div class="tabs t3" id="np"><button data-n="1">相手<br>1人</button><button data-n="2">相手<br>2人</button><button data-n="3">相手<br>3人</button></div>
+<div class="row"><span class="k">遊び方</span><select id="md"><option value="0">ババ抜き（ジョーカー1枚）</option><option value="1">ジジ抜き（1枚を見えないように抜く）</option></select></div>
+<div class="row"><span class="k">コンピュータの速さ</span><select id="sp"><option value="0">ゆっくり</option><option value="1" selected>ふつう</option><option value="2">はやい</option></select></div>
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="99999" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で配る</button></span></div>
+<div class="stat"><span>1位 <b id="w1">0</b>回</span><span>負け <b id="ls">0</b>回</span><span>あそんだ <b id="pl">0</b>回</span></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="nw">新しいゲーム</button><button id="sh" class="s">自分の手札をまぜる</button></div>
+<div id="lg"></div>
+<p class="note">あなたの番になると、引く相手の手札が水色のわくで光ります。好きな1枚をタップして引いてください。同じ数の2枚は自動で捨てます。最後に1人だけ残った人（ジョーカー、またはジジを持っている人）の負けです。1位と負けの回数は相手の人数ごとにこのブラウザの中だけに保存します。キー：N＝新しいゲーム。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① トランプ52枚にジョーカー1枚を加えた53枚を、全員に配ります（人数によって1枚多い人がいます）。</p>
+<p>② 配られた手札のうち、同じ数の2枚（マークは関係なし）を組にして捨てます。</p>
+<p>③ 順番に、となりの人の手札から見ないで1枚引きます。引いたカードと同じ数のカードを持っていれば、2枚を捨てます。</p>
+<p>④ 手札がなくなった人から順に上がりです。</p>
+<p>⑤ 最後までジョーカーを持っていた人の負けです。</p>
+<p>⑥ 「ジジ抜き」では、ジョーカーを入れず、52枚から1枚をだれにも見せずに抜いてから配ります。抜いたカードと同じ数の1枚が組にならずに残り、それを最後まで持っていた人の負けです。</p>
+</div>
+<h2>うまくなるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>ジョーカーは早めに手放したい</b>：持っている時は、引かれる回数が多いほどチャンスです。人数が多いほど、ジョーカーが回ってくる前に上がれることもあります。</p>
+<p>・<b>手札の枚数を見る</b>：相手の手札が少ないほど、その中にジョーカーがある見こみは大きくなります。</p>
+<p>・<b>ジジ抜きは最後まで分からない</b>：どのカードがジジかはだれにも分かりません。最後の数枚になって初めて見えてくる、運と読みの遊びです。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>ジョーカーを引いたらどうなりますか？</dt><dd>ジョーカーはどのカードとも組になりません。最後までジョーカーを持っていた人の負けです。手札を引かれる時に、相手に引いてもらうしかありません。</dd><dt>ジジ抜きとは？</dt><dd>配る前にジョーカーを入れず、52枚から1枚をだれにも見せずに抜いておく遊び方です。抜いたカードと同じ数の残り1枚が「ジジ」になり、最後まで持っていた人の負けです。ゲームが終わると抜いたカードが表になります。</dd>
+<dt>ゲーム番号とは？</dt><dd>番号ごとに配りが決まっていて、同じ番号・同じ人数・同じ遊び方なら、だれでも同じ配りで始められます。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。1位の回数と負けの回数は、このブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/shichinarabe/?utm_source=babanuki&amp;utm_medium=site&amp;utm_campaign=shichinarabe">七並べ</a><a href="https://mirai-type-lab.github.io/speed/?utm_source=babanuki&amp;utm_medium=site&amp;utm_campaign=speed">スピード</a><a href="https://mirai-type-lab.github.io/shinkeisuijaku/?utm_source=babanuki&amp;utm_medium=site&amp;utm_campaign=shinkeisuijaku">神経衰弱</a><a href="https://mirai-type-lab.github.io/tripeaks/?utm_source=babanuki&amp;utm_medium=site&amp;utm_campaign=tripeaks">トライピークス</a><a href="https://mirai-type-lab.github.io/?utm_source=babanuki&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SU=['♠','♥','♦','♣'],RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+var NM=['あなた','コンピュータA','コンピュータB','コンピュータC'];
+var SPD=[1300,750,350];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rnd(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function rk(c){return c==52?0:c%13+1}
+function face(c){if(c==52)return '<span>JK</span>';return '<span>'+SU[Math.floor(c/13)]+'</span><span>'+RK[rk(c)]+'</span>'}
+function red(c){var s=Math.floor(c/13);return c!=52&&(s==1||s==2)}
+var np=3,mode=0,spd=1,game=1,G=null,timer=null,R=Math.random;
+function sortH(h){h.sort(function(a,b){var x=rk(a),y=rk(b);if(x==0)x=99;if(y==0)y=99;return x-y||a-b})}
+function pairs(h){var by={},out=[];h.forEach(function(c){var k=rk(c);if(k==0)return;(by[k]=by[k]||[]).push(c)});
+  for(var k in by){var a=by[k];for(var i=0;i+1<a.length;i+=2)out.push(a[i],a[i+1])}
+  out.forEach(function(c){h.splice(h.indexOf(c),1)});return out.length/2}
+function deal(n){stop();game=n;$('gn').value=n;var r=rnd(n*11+np*3+mode);
+  var d=[];for(var c=0;c<52;c++)d.push(c);if(!mode)d.push(52);shuffle(d,r);
+  var jj=-1;if(mode)jj=d.pop();
+  var P=np+1;G={h:[],out:[],fin:[],P:P,jj:jj,turn:0,over:false,newc:-1,log:[]};
+  for(var i=0;i<P;i++){G.h.push([]);G.fin.push(false)}
+  d.forEach(function(c,i){G.h[i%P].push(c)});
+  var tot=0;for(var i=0;i<P;i++){tot+=pairs(G.h[i]);if(i)shuffle(G.h[i],R)}
+  sortH(G.h[0]);
+  addLog('配って、同じ数の組を'+tot+'組捨てました');
+  for(var i=0;i<P;i++)finCheck(i);
+  G.turn=G.fin[0]?nextA(0):0;
+  render();step()}
+function nextA(i){for(var k=1;k<=G.P;k++){var j=(i+k)%G.P;if(!G.fin[j])return j}return i}
+function active(){var a=[];for(var i=0;i<G.P;i++)if(!G.fin[i])a.push(i);return a}
+function finCheck(i){if(!G.fin[i]&&G.h[i].length==0){G.fin[i]=true;G.out.push(i);addLog(NM[i]+'が'+G.out.length+'位で上がり！')}}
+function addLog(t){G.log.unshift(t);if(G.log.length>30)G.log.pop();$('lg').innerHTML=G.log.map(function(x){return '<div>'+x+'</div>'}).join('')}
+function msg(t){$('msg').textContent=t}
+function stop(){clearTimeout(timer)}
+function step(){stop();if(G.over)return;
+  var a=active();if(a.length<=1){end(a[0]);return}
+  var cur=G.turn,tgt=nextA(cur);
+  if(cur==0){msg(NM[tgt]+'の手札から1枚えらんで引いてください');render();return}
+  msg(NM[cur]+'が'+NM[tgt]+'から引いています…');render();
+  timer=setTimeout(function(){draw(cur,tgt,Math.floor(R()*G.h[tgt].length))},SPD[spd]*(0.8+R()*0.4))}
+function draw(cur,tgt,idx){if(G.over)return;var c=G.h[tgt].splice(idx,1)[0];var h=G.h[cur];
+  var m=-1;if(c!=52)for(var i=0;i<h.length;i++)if(h[i]!=52&&rk(h[i])==rk(c)){m=i;break}
+  var who=NM[cur],what=(cur==0||tgt==0)?'「'+(c==52?'ジョーカー':SU[Math.floor(c/13)]+RK[rk(c)])+'」':'1枚';
+  if(m>=0){h.splice(m,1);addLog(who+'が'+NM[tgt]+'から'+what+'を引いて、組になって捨てました');G.newc=-1}
+  else{h.push(c);if(cur==0){sortH(h);G.newc=c}else{shuffle(h,R);G.newc=-1}addLog(who+'が'+NM[tgt]+'から'+what+'を引きました'+(cur==0&&c==52?'…ジョーカー！':''))}
+  if(tgt==0&&c==52)addLog('あなたのジョーカーが引かれました！');
+  if(tgt!=0)shuffle(G.h[tgt],R);
+  finCheck(tgt);finCheck(cur);
+  G.turn=nextA(cur);step()}
+function end(last){G.over=true;stop();var P=G.P,key='bb_'+np+'_';
+  var lose=last;G.out.push(last);
+  var t=+ (ls(key+'p')||0)+1;ls(key+'p',t);
+  var w1=G.out[0]==0,lz=lose==0;
+  if(w1)ls(key+'w',(+(ls(key+'w')||0))+1);if(lz)ls(key+'l',(+(ls(key+'l')||0))+1);
+  var place=G.out.indexOf(0)+1;
+  var s=lz?'負け…最後に残ったのはあなたでした':(place==1?'1位で上がり！おめでとう！':place+'位で上がり！');
+  if(G.jj>=0)s+='（抜いたカードは'+SU[Math.floor(G.jj/13)]+RK[rk(G.jj)]+'）';
+  msg(s);addLog('ゲーム終了：'+NM[lose]+'の負け');
+  try{gtag('event','babanuki_end',{place:place,players:P,mode:mode})}catch(e){}
+  render()}
+function stats(){var key='bb_'+np+'_';$('w1').textContent=ls(key+'w')||0;$('ls').textContent=ls(key+'l')||0;$('pl').textContent=ls(key+'p')||0}
+function render(){var b='',cur=G.turn,tgt=G.over?-1:nextA(cur);
+  var order=[];for(var i=1;i<G.P;i++)order.push(i);order.push(0);
+  order.forEach(function(i){var h=G.h[i],cls='pl'+(!G.over&&i==cur?' turn':'')+(!G.over&&cur==0&&i==tgt?' tgt':'');
+    var st=G.fin[i]?'<b>'+(G.out.indexOf(i)+1)+'位</b>':(G.over?'<b>負け</b>':h.length+'枚');
+    b+='<div class="'+cls+'"><div class="nm"><span>'+NM[i]+(!G.over&&i==cur?' ◀ 引く番':'')+'</span><span>'+st+'</span></div><div class="hd">';
+    if(G.fin[i]&&!h.length)b+='<span class="done">上がり</span>';
+    h.forEach(function(c,k){
+      if(i==0||G.over){b+='<div class="c'+(c==52?' jk':'')+(red(c)?' r':'')+(i==0&&c==G.newc?' new':'')+'">'+face(c)+'</div>'}
+      else if(cur==0&&i==tgt)b+='<button class="c back ok" data-k="'+k+'" aria-label="'+(k+1)+'枚目を引く"></button>';
+      else b+='<div class="c back"></div>'});
+    b+='</div></div>'});
+  if(G.over&&G.jj>=0)b+='<div class="nm" style="justify-content:center;gap:8px;align-items:center"><span>抜いておいたカード</span><div class="c'+(red(G.jj)?' r':'')+'">'+face(G.jj)+'</div></div>';
+  $('bd').innerHTML=b;stats();
+  var bs=$('bd').querySelectorAll('button.c');for(var i=0;i<bs.length;i++)bs[i].onclick=function(){if(G.over||G.turn!=0)return;draw(0,nextA(0),+this.dataset.k)};
+  var tb=document.querySelectorAll('#np button');for(var i=0;i<tb.length;i++)tb[i].classList.toggle('on',+tb[i].dataset.n==np)}
+function newGame(){deal(Math.floor(Math.random()*99999)+1)}
+$('nw').onclick=newGame;
+$('go').onclick=function(){var n=parseInt($('gn').value,10);if(n>=1&&n<=99999)deal(n);else msg('ゲーム番号は1〜99999で入れてください')};
+$('sh').onclick=function(){if(!G||G.over)return;shuffle(G.h[0],R);G.newc=-1;render()};
+$('md').onchange=function(){mode=+this.value;ls('bb_md',mode);newGame()};
+$('sp').onchange=function(){spd=+this.value;ls('bb_sp',spd)};
+var tb=document.querySelectorAll('#np button');for(var i=0;i<tb.length;i++)tb[i].onclick=function(){np=+this.dataset.n;ls('bb_np',np);newGame()};
+document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;if(e.key.toLowerCase()=='n')newGame()});
+var q=new URLSearchParams(location.search),g=parseInt(q.get('g'),10),nq=q.get('n'),mq=q.get('m');
+var sv=ls('bb_np');np=(nq=='1'||nq=='2'||nq=='3')?+nq:((sv=='1'||sv=='2'||sv=='3')?+sv:3);
+var mv=ls('bb_md');mode=(mq=='0'||mq=='1')?+mq:(mv=='1'?1:0);$('md').value=mode;
+var pv=ls('bb_sp');if(pv=='0'||pv=='1'||pv=='2'){spd=+pv;$('sp').value=pv}
+deal(g>=1&&g<=99999?g:Math.floor(Math.random()*99999)+1);
+})();
+
+</script>
+</body>
+</html>
