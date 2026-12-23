@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大富豪（大貧民）トランプ 無料｜コンピュータ3人と対戦・革命・8切り</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のトランプ「大富豪（大貧民）」。コンピュータ3人（よわい・ふつう・つよい）と対戦。革命・8切り・ジョーカー・2回目からのカード交換つき。ヒントボタンあり、記録はブラウザ内だけで送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/daifugo/">
+<meta property="og:title" content="大富豪（大貧民）トランプ・コンピュータと対戦">
+<meta property="og:description" content="登録なし。革命・8切り・カード交換つき。ひとりでも大富豪が遊べます。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/daifugo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "大富豪（大貧民）トランプ", "url": "https://mirai-type-lab.github.io/daifugo/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "大富豪と大貧民はちがうゲームですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じゲームです。地域によって「大富豪」とも「大貧民」とも呼ばれます。"}}, {"@type": "Question", "name": "革命の時、ジョーカーはどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "このページでは、ジョーカーを1枚だけで出した時は、革命中でもいちばん強いままです。組の中に入れた時は、ほかのカードと同じ数として数えます。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。大富豪などになった回数は、コンピュータの強さごとにこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs.t3{grid-template-columns:repeat(3,1fr)}
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:10px 8px;margin-top:8px}
+.ps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.pl{background:rgba(255,255,255,.08);border-radius:8px;padding:6px;color:#fff;font-size:12px;text-align:center;line-height:1.5}
+.pl.turn{box-shadow:0 0 0 2px #ffd54f inset}
+.pl.out{opacity:.6}
+.pl b{color:#ffd54f;font-size:15px}
+.pl .t{display:block;font-size:11px;color:#b9f6ca;min-height:1.5em}
+.pl .a{display:block;font-size:11px;color:#ffe082;min-height:1.5em}
+.fd{min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:12px;gap:4px;margin:4px 0}
+.fr{display:flex;gap:4px;justify-content:center}
+.rev{display:inline-block;background:#d84315;color:#fff;border-radius:5px;padding:0 8px;font-weight:700}
+.c{width:34px;height:48px;border-radius:5px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:13px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-family:inherit;padding:0;transition:transform .1s}
+.c.big{width:44px;height:62px;font-size:16px}
+.c.r{color:#c62828}
+.c.jk{color:#6a1b9a;font-size:11px}
+button.c{cursor:pointer}
+button.c.sel{transform:translateY(-10px);box-shadow:0 0 0 3px #ffd54f}
+.hd{display:flex;flex-wrap:wrap;gap:3px;min-height:58px;margin-top:12px;justify-content:center}
+.lab{color:#fff;font-size:12px;margin-top:8px;text-align:center}
+.stat{display:flex;justify-content:center;gap:10px;font-size:13px;flex-wrap:wrap}
+.stat b{font-size:16px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+#gn{width:6.5em}
+#lg{font-size:12px;color:#555;max-height:7.5em;overflow-y:auto;background:#f3f6fb;border-radius:6px;padding:4px 8px;margin-top:6px}
+.btns button:disabled{opacity:.4;cursor:default}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>大富豪（大貧民）</h1>
+<p class="sub">登録なし・コンピュータ3人と対戦。革命・8切り・カードの交換つき。手札を先になくした人が大富豪です</p>
+<div class="card">
+<div class="tabs t3" id="lv"><button data-v="0">よわい</button><button data-v="1">ふつう</button><button data-v="2">つよい</button></div>
+<div class="row"><span class="k">8切り</span><select id="o8"><option value="1">あり</option><option value="0">なし</option></select><span class="k" style="min-width:auto;margin-left:8px">ジョーカー</span><select id="oj"><option value="1">1枚あり</option><option value="0">なし</option></select></div>
+<div class="row"><span class="k">コンピュータの速さ</span><select id="sp"><option value="0">ゆっくり</option><option value="1" selected>ふつう</option><option value="2">はやい</option></select></div>
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="99999" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で始める</button></span></div>
+<div class="stat"><span>大富豪 <b id="s0">0</b></span><span>富豪 <b id="s1">0</b></span><span>貧民 <b id="s2">0</b></span><span>大貧民 <b id="s3">0</b></span><span>（<b id="sp_">0</b>回）</span></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="pb">出す</button><button id="ps" class="s">パス</button><button id="ht" class="s">ヒント</button><button id="nx" class="hide">次の回へ</button></div>
+<div class="btns" style="justify-content:center"><button id="nw" class="s">新しいゲーム（1回目から）</button></div>
+<div id="lg"></div>
+<p class="note">あなたの番になったら、出したいカードをタップして選び（もう一度タップで外す）、「出す」を押します。出せない時・出したくない時は「パス」。強さは 3＜4＜…＜K＜A＜2＜ジョーカー。同じ数を2枚・3枚・4枚まとめて出せます（ジョーカーは好きな数の代わりになります）。4枚出すと「革命」で強さが逆になります。回の成績はコンピュータの強さごとにこのブラウザの中だけに保存します。キー：Enter＝出す、P＝パス、H＝ヒント。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 4人に全部のカードを配ります（ジョーカーありは53枚）。1回目は♦3を持っている人から始めます。</p>
+<p>② 最初の人は好きなカードを出します。1枚でも、同じ数の2枚・3枚・4枚でもかまいません。</p>
+<p>③ 次の人は、場と<b>同じ枚数で、もっと強い</b>カードを出すか、パスします。パスしても、また順番が来たら出せます。</p>
+<p>④ ほかの全員がパスしたら場を流し、最後に出した人が好きなカードから始めます。</p>
+<p>⑤ <b>8切り</b>：8を含むカードを出すと、その場ですぐ流れて、出した人がもう一度始めます。</p>
+<p>⑥ <b>革命</b>：同じ数を4枚（ジョーカーを入れてもよい）出すと、強さが逆になります（3がいちばん強く、2がいちばん弱い）。もう一度4枚出すと元にもどります。ジョーカー1枚はいつでもいちばん強いままです。</p>
+<p>⑦ 手札がなくなった順に 大富豪・富豪・貧民・大貧民。2回目からは、大貧民がいちばん強い2枚を大富豪へ、貧民がいちばん強い1枚を富豪へわたし、大富豪・富豪はいらないカード（いちばん弱いもの）を同じ枚数返します。2回目からは大貧民から始めます。</p>
+<p class="note">このページでは、階段（続き数字）・しばり・スペ3返し・都落ち・反則上がりはありません。地域で決まりがちがうので、いちばんよく使われる形にしています。</p>
+</div>
+<h2>勝つコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>弱いカードから先に出す</b>：場が流れて自分から始められる時は、3や4など弱いカードを出して手札を軽くします。</p>
+<p>・<b>ペアをくずさない</b>：2枚組・3枚組は、他の人が出しにくいので強い武器です。1枚出しの時にばらさないようにしましょう。</p>
+<p>・<b>2とジョーカーは「流す」ために取っておく</b>：強いカードで場を取ると、次に自分から始められます。最後の何枚かになった時に使うと上がりやすくなります。</p>
+<p>・<b>弱いカードばかりなら革命をねらう</b>：弱い数の4枚組があると、革命で一気に強い手札に変わります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>大富豪と大貧民はちがうゲームですか？</dt><dd>同じゲームです。地域によって「大富豪」とも「大貧民」とも呼ばれます。</dd>
+<dt>革命の時、ジョーカーはどうなりますか？</dt><dd>このページでは、ジョーカーを1枚だけで出した時は、革命中でもいちばん強いままです。組の中に入れた時は、ほかのカードと同じ数として数えます。</dd>
+<dt>パスした後にまた出せますか？</dt><dd>出せます。ほかの全員が続けてパスした時に場が流れます。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。大富豪などになった回数は、コンピュータの強さごとにこのブラウザの中にだけ保存します。</dd>
+<dt>ゲーム番号とは？</dt><dd>番号ごとに配られるカードが決まっていて、同じ番号・同じ設定なら、だれでも同じ手札で始められます。コンピュータの手はその時ごとに変わります。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/babanuki/?utm_source=daifugo&amp;utm_medium=site&amp;utm_campaign=babanuki">ババ抜き</a><a href="https://mirai-type-lab.github.io/shichinarabe/?utm_source=daifugo&amp;utm_medium=site&amp;utm_campaign=shichinarabe">七並べ</a><a href="https://mirai-type-lab.github.io/speed/?utm_source=daifugo&amp;utm_medium=site&amp;utm_campaign=speed">スピード</a><a href="https://mirai-type-lab.github.io/butanoshippo/?utm_source=daifugo&amp;utm_medium=site&amp;utm_campaign=butanoshippo">ぶたのしっぽ</a><a href="https://mirai-type-lab.github.io/blackjack/?utm_source=daifugo&amp;utm_medium=site&amp;utm_campaign=blackjack">ブラックジャック</a><a href="https://mirai-type-lab.github.io/shinkeisuijaku/?utm_source=daifugo&amp;utm_medium=site&amp;utm_campaign=shinkeisuijaku">神経衰弱</a><a href="https://mirai-type-lab.github.io/?utm_source=daifugo&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var RK=['3','4','5','6','7','8','9','10','J','Q','K','A','2'],SU=['♠','♥','♦','♣'],NM=['あなた','A','B','C'],TT=['大富豪','富豪','貧民','大貧民'];
+var lv=1,o8=1,oj=1,spd=1,G=null,sel=[],timer=null,seed0=1;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function st(c){return c==52?13:c%13}
+function srt(h){h.sort(function(a,b){return st(a)-st(b)||a-b})}
+function face(c){return c==52?'JOKER':SU[Math.floor(c/13)]+'<br>'+RK[c%13]}
+function cls(c){return c==52?' jk':((Math.floor(c/13)==1||Math.floor(c/13)==2)?' r':'')}
+function ev(cs){if(!cs.length)return null;var nj=cs.filter(function(c){return c!=52});
+  if(!nj.length)return cs.length==1?{n:1,r:13,c:cs.slice()}:null;
+  for(var i=1;i<nj.length;i++)if(st(nj[i])!=st(nj[0]))return null;
+  if(cs.length>4)return null;return{n:cs.length,r:st(nj[0]),c:cs.slice()}}
+function val(p){return p.r==13?99:(G.rev?12-p.r:p.r)}
+function ok(p){if(!p)return false;if(!G.f)return true;return p.n==G.f.n&&val(p)>val(G.f)}
+function opts(h){var by={},J=h.indexOf(52)>=0,o=[];h.forEach(function(c){if(c!=52)(by[st(c)]=by[st(c)]||[]).push(c)});
+  for(var r in by){var cs=by[r];for(var n=1;n<=4;n++){if(cs.length>=n)o.push({n:n,r:+r,c:cs.slice(0,n),g:cs.length,j:0});else if(J&&cs.length+1>=n)o.push({n:n,r:+r,c:cs.concat([52]),g:cs.length,j:1})}}
+  if(J)o.push({n:1,r:13,c:[52],g:1,j:1});return o.filter(ok)}
+function groups(h){var s={};h.forEach(function(c){s[c==52?'j':st(c)]=1});return Object.keys(s).length}
+function ai(p,L){var h=G.h[p],o=opts(h);if(!o.length)return null;
+  if(L==0){if(G.f&&Math.random()<.3)return null;return o[Math.floor(Math.random()*o.length)]}
+  var hl=h.length;
+  for(var i=0;i<o.length;i++)if(o[i].n==hl)return o[i];
+  var best=null,bs=1e9;
+  o.forEach(function(x){var s=val(x)*2;if(x.j)s+=(L==2?30:16);if(x.g>x.n)s+=6*(x.g-x.n);
+    if(!G.f)s-=x.n*3;
+    if(L==2){var strong=G.rev?x.r<=1:x.r>=11;if(strong&&x.r!=13&&hl>5&&G.f&&val(G.f)<7)s+=25;
+      if(o8&&x.r==5&&!G.f)s+=8;
+      if(x.n==4&&!G.f){var lowish=h.filter(function(c){return c!=52&&(G.rev?st(c)>=7:st(c)<=5)}).length;if(lowish>hl/2)s-=40;else s+=20}
+      var rest=h.filter(function(c){return x.c.indexOf(c)<0});if(groups(rest)<=1)s-=50;}
+    if(s<bs){bs=s;best=x}});
+  if(G.f&&L>=1){if(best.j&&hl>4)return null;if(L==2&&best.r==13&&hl>3)return null}
+  return best}
+function log(t){var d=document.createElement('div');d.textContent=t;$('lg').prepend(d)}
+function msg(t){$('msg').textContent=t}
+function act(){var n=0;for(var i=0;i<4;i++)if(G.h[i].length)n++;return n}
+function nxt(p){for(var k=1;k<=4;k++){var q=(p+k)%4;if(G.h[q].length)return q}return -1}
+function names(cs){return cs.map(function(c){return c==52?'JOKER':SU[Math.floor(c/13)]+RK[c%13]}).join(' ')}
+function deal(seed,round,prev){clearTimeout(timer);seed0=seed;$('gn').value=seed;
+  var R=rng(seed*7919+round),d=[];for(var i=0;i<52;i++)d.push(i);if(oj)d.push(52);
+  for(var i=d.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=d[i];d[i]=d[j];d[j]=t}
+  G={h:[[],[],[],[]],f:null,last:-1,pc:0,turn:0,rev:false,done:[],round:round,prev:prev||null,over:false,la:['','','',''],seed:seed};
+  d.forEach(function(c,i){G.h[i%4].push(c)});G.h.forEach(srt);sel=[];
+  if(prev){var dr=G.h[prev[3]],df=G.h[prev[0]],hr=G.h[prev[2]],fu=G.h[prev[1]];
+    function give(a,b,n,strong){var A=G.h[a];srt(A);var g=strong?A.slice(A.length-n):A.slice(0,n);g.forEach(function(c){A.splice(A.indexOf(c),1);G.h[b].push(c)});srt(G.h[b]);return g}
+    var g1=give(prev[3],prev[0],2,1),g2=give(prev[0],prev[3],2,0),g3=give(prev[2],prev[1],1,1),g4=give(prev[1],prev[2],1,0);
+    var me=prev.indexOf(0);
+    if(me==0)log('交換：大貧民（'+NM[prev[3]]+'）から '+names(g1)+' をもらい、'+names(g2)+' をわたした');
+    if(me==3)log('交換：大富豪（'+NM[prev[0]]+'）へ '+names(g1)+' をわたし、'+names(g2)+' をもらった');
+    if(me==1)log('交換：貧民（'+NM[prev[2]]+'）から '+names(g3)+' をもらい、'+names(g4)+' をわたした');
+    if(me==2)log('交換：富豪（'+NM[prev[1]]+'）へ '+names(g3)+' をわたし、'+names(g4)+' をもらった');
+    G.turn=prev[3]}
+  else{for(var p=0;p<4;p++)if(G.h[p].indexOf(26)>=0)G.turn=p}
+  log('―― '+round+'回目（ゲーム番号 '+seed+'）'+NM[G.turn]+(G.turn==0?'':'さん')+'から ――');
+  $('nx').classList.add('hide');go()}
+function clr(lead){G.f=null;G.pc=0;G.la=['','','',''];G.turn=lead}
+function play(p,x){x.c.forEach(function(c){G.h[p].splice(G.h[p].indexOf(c),1)});
+  G.f={n:x.n,r:x.r,c:x.c.slice()};G.last=p;G.pc=0;G.la[p]=names(x.c);var t=NM[p]+'：'+names(x.c);
+  if(x.n==4){G.rev=!G.rev;t+=G.rev?'　革命！':'　革命返し！'}
+  var fin=false;if(!G.h[p].length){G.done.push(p);fin=true;t+='　上がり（'+TT[G.done.length-1]+'）'}
+  log(t);
+  if(act()<=1){var r=nxt(p);if(r>=0){G.done.push(r)}end();return}
+  if(o8&&x.r==5){log('8切りで流れた');clr(fin?nxt(p):p)}else G.turn=nxt(p);
+  go()}
+function pass(p){G.pc++;G.la[p]='パス';
+  var need=act()-(G.h[G.last]&&G.h[G.last].length?1:0);
+  if(G.f&&G.pc>=need){var ld=G.h[G.last].length?G.last:nxt(G.last);log('全員パスで流れた（'+NM[ld]+'から）');clr(ld)}else G.turn=nxt(p);
+  go()}
+function end(){G.over=true;var me=G.done.indexOf(0);
+  var k='df_st_'+lv,s=JSON.parse(ls(k)||'{"p":0,"t":[0,0,0,0]}');s.p++;s.t[me]++;ls(k,JSON.stringify(s));
+  log('結果：'+G.done.map(function(p,i){return TT[i]+' '+NM[p]}).join('・'));
+  msg('あなたは '+TT[me]+(me==0?'！':me==3?'…次の回は交換から':'')); $('nx').classList.remove('hide');
+  try{gtag('event','daifugo_end',{lv:lv,rank:me+1,round:G.round})}catch(e){}
+  render()}
+function go(){render();if(G.over)return;var p=G.turn;
+  if(p==0){var o=opts(G.h[0]);msg(G.f?(o.length?'あなたの番：'+G.f.n+'枚で、もっと強いカードを出すかパス':'出せるカードがありません。パスしてください'):'あなたの番：好きなカードを出せます');return}
+  msg(NM[p]+'さんが考え中…');
+  timer=setTimeout(function(){var x=ai(p,lv);if(x)play(p,x);else{log(NM[p]+'：パス');pass(p)}},[1100,600,250][spd])}
+function stats(){var s=JSON.parse(ls('df_st_'+lv)||'{"p":0,"t":[0,0,0,0]}');for(var i=0;i<4;i++)$('s'+i).textContent=s.t[i];$('sp_').textContent=s.p}
+function render(){var b='<div class="ps">';
+  for(var i=1;i<4;i++){var ti=G.done.indexOf(i);
+    b+='<div class="pl'+(!G.over&&G.turn==i?' turn':'')+(ti>=0?' out':'')+'"><span>'+NM[i]+'さん</span><br><b>'+G.h[i].length+'</b>枚<span class="t">'+(ti>=0?TT[ti]:(G.prev?'前回 '+TT[G.prev.indexOf(i)]:''))+'</span><span class="a">'+(ti>=0?'':G.la[i])+'</span></div>'}
+  b+='</div><div class="fd">'+(G.rev?'<span class="rev">革命中</span>':'')+'<div>場</div><div class="fr">';
+  if(G.f)G.f.c.forEach(function(c){b+='<div class="c big'+cls(c)+'">'+face(c)+'</div>'});else b+='<div style="opacity:.7">（流れて空）</div>';
+  b+='</div></div>';
+  var my=!G.over&&G.turn==0,mt=G.done.indexOf(0);
+  b+='<div class="lab'+(my?'" style="color:#ffd54f':'')+'">あなたの手札 '+G.h[0].length+'枚'+(mt>=0?'（'+TT[mt]+'）':(G.prev?'（前回 '+TT[G.prev.indexOf(0)]+'）':''))+(G.la[0]?'　直前：'+G.la[0]:'')+'</div><div class="hd">';
+  G.h[0].forEach(function(c){b+='<button class="c'+cls(c)+(sel.indexOf(c)>=0?' sel':'')+'" data-c="'+c+'">'+face(c)+'</button>'});
+  b+='</div>';$('bd').innerHTML=b;stats();
+  $('pb').disabled=!my||!ok(ev(sel));$('ps').disabled=!my||!G.f;$('ht').disabled=!my;
+  var bs=$('bd').querySelectorAll('button.c');for(var i=0;i<bs.length;i++)bs[i].onclick=function(){if(G.over)return;var c=+this.dataset.c,k=sel.indexOf(c);if(k>=0)sel.splice(k,1);else sel.push(c);render()};
+  var tb=document.querySelectorAll('#lv button');for(var i=0;i<tb.length;i++)tb[i].classList.toggle('on',+tb[i].dataset.v==lv)}
+function doPlay(){if(G.over||G.turn!=0)return;var x=ev(sel);if(!ok(x)){msg(G.f?'場と同じ'+G.f.n+'枚で、もっと強いカードを選んでください':'同じ数のカードを選んでください');return}sel=[];play(0,x)}
+function doPass(){if(G.over||G.turn!=0||!G.f)return;sel=[];log('あなた：パス');pass(0)}
+function hint(){if(G.over||G.turn!=0)return;var x=ai(0,1)||(!G.f?opts(G.h[0])[0]:null);if(!x){x=opts(G.h[0])[0]}
+  if(!x){msg('出せるカードがありません。パスしましょう');return}sel=x.c.slice();render();msg('ヒント：'+names(x.c)+(G.f&&ai(0,1)==null?'（出せますが、パスも手です）':''))}
+$('pb').onclick=doPlay;$('ps').onclick=doPass;$('ht').onclick=hint;
+$('nx').onclick=function(){deal(seed0,G.round+1,G.done.slice())};
+function newGame(n){$('lg').innerHTML='';deal(n||Math.floor(Math.random()*99999)+1,1,null)}
+$('nw').onclick=function(){newGame()};
+$('go').onclick=function(){var n=parseInt($('gn').value,10);if(n>=1&&n<=99999)newGame(n);else msg('ゲーム番号は1〜99999で入れてください')};
+$('o8').onchange=function(){o8=+this.value;ls('df_o8',o8);newGame()};
+$('oj').onchange=function(){oj=+this.value;ls('df_oj',oj);newGame()};
+$('sp').onchange=function(){spd=+this.value;ls('df_sp',spd)};
+var tb=document.querySelectorAll('#lv button');for(var i=0;i<tb.length;i++)tb[i].onclick=function(){lv=+this.dataset.v;ls('df_lv',lv);newGame()};
+document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;var k=e.key.toLowerCase();if(k=='enter')doPlay();else if(k=='p')doPass();else if(k=='h')hint()});
+var v=ls('df_lv');if(v=='0'||v=='1'||v=='2')lv=+v;
+v=ls('df_o8');if(v=='0')o8=0;$('o8').value=o8;v=ls('df_oj');if(v=='0')oj=0;$('oj').value=oj;
+v=ls('df_sp');if(v=='0'||v=='1'||v=='2'){spd=+v;$('sp').value=v}
+var q=new URLSearchParams(location.search),g=parseInt(q.get('g'),10);
+newGame(g>=1&&g<=99999?g:0);
+})();
+</script>
+</body>
+</html>
