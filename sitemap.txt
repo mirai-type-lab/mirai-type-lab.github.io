@@ -544,3 +544,4 @@ https://mirai-type-lab.github.io/mancala/
 https://mirai-type-lab.github.io/spider/
 https://mirai-type-lab.github.io/hasami/
 https://mirai-type-lab.github.io/mill/
+https://mirai-type-lab.github.io/marubatsu/

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>まるばつゲーム（三目ならべ）無料でコンピュータ対戦｜消える三目ならべも・登録なし</title>
+<meta name="description" content="ブラウザですぐ遊べるまるばつゲーム（○×ゲーム・三目ならべ）。コンピュータ対戦（よわい・ふつう・つよい）と1台でふたり対戦。3こまでしか置けず古いこまから消える「消える三目ならべ」も遊べます。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/marubatsu/">
+<meta property="og:title" content="まるばつゲーム（三目ならべ・消える三目ならべ）">
+<meta property="og:description" content="登録なし・スマホでタップ。強さ3段階、ふたり対戦、消えるルールも。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/marubatsu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"まるばつゲーム（三目ならべ）","url":"https://mirai-type-lab.github.io/marubatsu/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"つよいコンピュータには勝てますか？","acceptedAnswer":{"@type":"Answer","text":"ふつうのルールでは、つよいコンピュータは負けない打ち方をするので、正しく打っても引き分けが最高です。"}},{"@type":"Question","name":"消える三目ならべとは？","acceptedAnswer":{"@type":"Answer","text":"それぞれ盤に置けるのは3こまでで、4こ目を置くと自分のいちばん古いこまが消えるルールです。引き分けになりにくく、最後まで勝負が続きます。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。勝ち・負け・引き分けは、このブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+.stat{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}
+#bd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(100%,330px);margin:10px auto;background:#222;padding:6px;border-radius:10px}
+#bd button{aspect-ratio:1;border:0;border-radius:6px;background:#fff;font-size:min(16vw,64px);font-weight:700;cursor:pointer;font-family:inherit;line-height:1;color:#222}
+#bd button.o{color:#d23c3c}#bd button.x{color:#2a5bd7}
+#bd button.old{opacity:.35}#bd button.win{background:#fff3b0}#bd button.last{box-shadow:inset 0 0 0 3px #9ab3ee}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>まるばつゲーム（三目ならべ）</h1>
+<p class="sub">登録なし・たて・よこ・ななめに3つならべたら勝ち。コンピュータ対戦と、1台でふたり対戦。消える三目ならべも</p>
+<div class="card">
+<div class="row"><span class="k">あいて</span><select id="md"><option value="1">コンピュータ（よわい）</option><option value="2" selected>コンピュータ（ふつう）</option><option value="3">コンピュータ（つよい）</option><option value="0">ふたりで（1台を交代で）</option></select></div>
+<div class="row"><span class="k">ルール</span><select id="rl"><option value="0" selected>ふつう</option><option value="1">消える三目ならべ（3こまで）</option></select></div>
+<div class="row"><span class="k">先手</span><select id="fs"><option value="1" selected>あなた（○）</option><option value="2">あいて（×）</option><option value="3">交代で</option></select></div>
+<div class="stat"><span id="na">あなた（○）</span><span id="nb">あいて（×）</span></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="ng">新しいゲーム</button><button id="ud" class="s">1手もどす</button></div>
+<p class="st" id="rc"></p>
+<p class="note">空いているマスをタップして置きます。消える三目ならべでは、うすく表示されたこまが、次に自分が置いた時に消えるこまです。消える三目ならべで60手たっても決まらない時は引き分けです。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 3×3のマスに、○と×が交代で1つずつ書きこみます（置きます）。</p>
+<p>② 自分の記号が<b>たて・よこ・ななめのどれかに3つならんだら勝ち</b>です。全部うまって3つならばなければ引き分けです。</p>
+<p>③ <b>消える三目ならべ</b>：盤に置けるのは1人3こまで。4こ目を置くと、自分のいちばん古いこまが消えます。引き分けになりにくく、先を読む力が勝負を決めます。</p>
+</div>
+<h2>勝つコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>先手はすみかまん中から</b>：すみに置くと、相手がまん中以外に置いた時に勝ちやすくなります。</p>
+<p>・<b>「ふたまた」をつくる</b>：1手で2か所の「あと1つでならぶ」を同時に作ると、相手は片方しかふさげません。</p>
+<p>・<b>後手はまず負けない</b>：相手がすみに置いたら、まん中に置くのが基本です。</p>
+<p>・<b>消える三目ならべでは消えるこまを見る</b>：ふさいでいるこまが次に消えないか、うすいこまに気をつけましょう。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>つよいコンピュータには勝てますか？</dt><dd>ふつうのルールでは、つよいコンピュータは最後まで読み切って負けない打ち方をするので、両方が正しく打つと引き分けになります。消える三目ならべでは、つよいも数手先までしか読まないので、勝つこともできます。</dd>
+<dt>まるばつゲームと三目ならべはちがうゲームですか？</dt><dd>同じゲームです。○×ゲーム、英語では Tic-tac-toe（ティックタックトー）とも呼ばれます。</dd>
+<dt>コンピュータの強さのちがいは？</dt><dd>よわいは勝てる時だけ勝ち、ほかはでたらめに置きます。ふつうは自分の勝ちと相手のならびをふさぐ手を見て、ときどきまちがえます。つよいは先まで読んで最善の手を選びます。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。勝ち・負け・引き分けは、このブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/yonmoku/?utm_source=marubatsu&amp;utm_medium=site&amp;utm_campaign=yonmoku">四目ならべ</a><a href="https://mirai-type-lab.github.io/gomoku/?utm_source=marubatsu&amp;utm_medium=site&amp;utm_campaign=gomoku">五目ならべ</a><a href="https://mirai-type-lab.github.io/reversi/?utm_source=marubatsu&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/hasami/?utm_source=marubatsu&amp;utm_medium=site&amp;utm_campaign=hasami">はさみ将棋</a><a href="https://mirai-type-lab.github.io/mill/?utm_source=marubatsu&amp;utm_medium=site&amp;utm_campaign=mill">ナインメンズモリス</a><a href="https://mirai-type-lab.github.io/dots/?utm_source=marubatsu&amp;utm_medium=site&amp;utm_campaign=dots">ドット＆ボックス</a><a href="https://mirai-type-lab.github.io/?utm_source=marubatsu&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var LN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+var S,hist,mode,rule,first,flip=0,busy=false,done=false,tmr,last=-1;
+function init(f){return {b:[0,0,0,0,0,0,0,0,0],q:{1:[],2:[]},t:f,n:0}}
+function clone(s){return {b:s.b.slice(),q:{1:s.q[1].slice(),2:s.q[2].slice()},t:s.t,n:s.n}}
+function winner(b){for(var i=0;i<8;i++){var l=LN[i];if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return [b[l[0]],l]}return null}
+function moves(s){var m=[];for(var i=0;i<9;i++)if(!s.b[i])m.push(i);return m}
+function play(s,i){var n=clone(s),p=s.t;if(rule&&n.q[p].length>=3){n.b[n.q[p].shift()]=0}n.b[i]=p;n.q[p].push(i);n.t=3-p;n.n++;return n}
+function over(s){var w=winner(s.b);if(w)return w[0];if(!rule&&!moves(s).length)return 3;if(rule&&s.n>=60)return 3;return 0}
+function search(s,d,me){var o=over(s);if(o===me)return 100+d;if(o===3)return 0;if(o)return -100-d;if(d===0)return 0;
+  var ms=moves(s),best=-1e9,mx=s.t===me;if(!mx)best=1e9;
+  for(var k=0;k<ms.length;k++){var v=search(play(s,ms[k]),d-1,me);if(mx){if(v>best)best=v}else{if(v<best)best=v}}return best}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function cpu(s,lv){var me=s.t,ms=shuffle(moves(s));
+  for(var k=0;k<ms.length;k++)if(over(play(s,ms[k]))===me)return ms[k];
+  if(lv===1)return ms[0];
+  if(lv===2){var op=clone(s);op.t=3-me;op.q={1:s.q[1].slice(),2:s.q[2].slice()};
+    if(Math.random()<0.8)for(k=0;k<ms.length;k++)if(over(play(op,ms[k]))===3-me)return ms[k];
+    if(Math.random()<0.5&&!s.b[4])return 4;return ms[0]}
+  var d=rule?7:9,best=-1e9,bm=ms[0];
+  for(k=0;k<ms.length;k++){var v=search(play(s,ms[k]),d-1,me);if(v>best){best=v;bm=ms[k]}}return bm}
+function human(){return !done&&!busy&&(mode===0||S.t===1)}
+function nm(p){if(mode===0)return p===1?'○の人':'×の人';return p===1?'あなた':'コンピュータ'}
+function rec(){try{return JSON.parse(localStorage.getItem('marubatsu_rec')||'{}')}catch(e){return {}}}
+function showRec(){if(!mode){$('rc').textContent='';return}var r=rec(),k=rule+'_'+mode,v=r[k]||[0,0,0];$('rc').textContent='このルール・強さでのあなたの記録：'+v[0]+'勝 '+v[1]+'敗 '+v[2]+'分（このブラウザだけに保存）'}
+function addRec(i){if(!mode)return;try{var r=rec(),k=rule+'_'+mode;r[k]=r[k]||[0,0,0];r[k][i]++;localStorage.setItem('marubatsu_rec',JSON.stringify(r))}catch(e){}}
+function render(){var bd=$('bd'),w=winner(S.b),wl=w?w[1]:[];bd.innerHTML='';
+  for(var i=0;i<9;i++){var c=document.createElement('button'),v=S.b[i];c.setAttribute('data-i',i);c.setAttribute('aria-label',(i+1)+'番のマス'+(v?(v===1?' ○':' ×'):' 空き'));
+    c.textContent=v===1?'○':v===2?'×':'';if(v)c.className=v===1?'o':'x';
+    if(rule&&!done&&v&&v===S.t&&S.q[v].length>=3&&S.q[v][0]===i)c.className+=' old';
+    if(wl.indexOf(i)>=0)c.className+=' win';if(i===last&&!w)c.className+=' last';bd.appendChild(c)}}
+function after(){render();var o=over(S);
+  if(o){done=true;var t;if(o===3){t='引き分け';addRec(2)}else{t=nm(o)+'の勝ち！';if(mode)addRec(o===1?0:1)}$('msg').textContent=t;showRec();try{gtag('event','marubatsu_end',{mode:mode,rule:rule,winner:o})}catch(e){}return}
+  if(mode&&S.t===2){busy=true;$('msg').textContent='コンピュータが考え中…';tmr=setTimeout(function(){var m=cpu(S,mode);busy=false;hist.push({S:S,last:last});S=play(S,m);last=m;after()},350);return}
+  $('msg').textContent=(mode?(S.t===1?'あなたの番（○）':''):(S.t===1?'○の番':'×の番'))}
+function names(){$('na').textContent=mode?'あなた（○）':'○の人';$('nb').textContent=mode?('コンピュータ（×・'+['','よわい','ふつう','つよい'][mode]+'）'):'×の人'}
+function newGame(){clearTimeout(tmr);mode=+$('md').value;rule=+$('rl').value;var f=+$('fs').value;if(f===3){flip=3-(flip||2);f=flip}first=f;S=init(f);hist=[];busy=false;done=false;last=-1;names();showRec();after();try{gtag('event','marubatsu_start',{mode:mode,rule:rule})}catch(e){}}
+function undo(){if(busy||!hist.length)return;clearTimeout(tmr);var h=hist.pop();if(mode&&h.S.t===2&&hist.length)h=hist.pop();if(mode&&h.S.t===2){hist.push(h);return}S=h.S;last=h.last;done=false;after()}
+$('bd').addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!human())return;var i=+t.getAttribute('data-i');if(S.b[i])return;hist.push({S:S,last:last});S=play(S,i);last=i;after()});
+$('ng').onclick=newGame;$('ud').onclick=undo;['md','rl','fs'].forEach(function(id){$(id).onchange=newGame});
+window.__mb={init:init,play:play,over:over,cpu:cpu,setRule:function(r){rule=r}};
+newGame();
+})();
+</script>
+</body>
+</html>
