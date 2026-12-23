@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ぶたのしっぽ トランプ 無料｜コンピュータ1〜3人と対戦・スマホでタップ</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のトランプ「ぶたのしっぽ」。ふせたカードを1枚ずつめくり、山の上と同じマークが出たら山を全部もらう。最後に手札がいちばん少ない人の勝ち。コンピュータ1〜3人と対戦、手札から出せる遊び方も。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/butanoshippo/">
+<meta property="og:title" content="ぶたのしっぽ（トランプ・コンピュータと対戦）">
+<meta property="og:description" content="登録なし。タップでめくるだけ。同じマークが出たら山を全部もらっちゃう！">
+<meta property="og:url" content="https://mirai-type-lab.github.io/butanoshippo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ぶたのしっぽ（トランプ）", "url": "https://mirai-type-lab.github.io/butanoshippo/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "同じマークが出たらどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "めくったカードのマークが、真ん中の山のいちばん上のカードと同じなら、めくった人が山のカードを全部もらって手札にします。山は空になり、次の人から続けます。"}}, {"@type": "Question", "name": "「手札から出せる」とは？", "acceptedAnswer": {"@type": "Answer", "text": "自分の番に、山からめくる代わりに手札から1枚を出してもよい遊び方です。出したカードのマークが山の上と同じなら、やはり山を全部もらいます。手札を減らすチャンスになります。"}}, {"@type": "Question", "name": "記録は送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。1位の回数と最下位の回数は、このブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs.t3{grid-template-columns:repeat(3,1fr)}
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:10px 8px;margin-top:8px}
+.ps{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:8px}
+.pl{background:rgba(255,255,255,.08);border-radius:8px;padding:6px;color:#fff;font-size:13px;display:flex;justify-content:space-between}
+.pl.turn{box-shadow:0 0 0 2px #ffd54f inset}
+.pl b{color:#ffd54f}
+.mid{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:13px;margin:6px 0 10px}
+.c{width:34px;height:46px;border-radius:5px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:13px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-family:inherit;padding:0}
+.c.big{width:52px;height:70px;font-size:18px}
+.c.r{color:#c62828}
+.c.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 5px,#3a6be7 5px 10px);border-color:#fff}
+.c.empty{background:transparent;border:2px dashed rgba(255,255,255,.5)}
+button.c{cursor:pointer}
+button.c.ok{outline:2px solid #4fc3f7;outline-offset:1px}
+button.c.ok:hover{transform:translateY(-3px)}
+.ring{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.hd{display:flex;flex-wrap:wrap;gap:3px;min-height:46px;margin-top:4px}
+.lab{color:#fff;font-size:12px;margin-top:8px}
+.c.new{animation:nw .5s}
+@keyframes nw{0%{transform:scale(1.35);box-shadow:0 0 0 4px #ffd54f}100%{transform:scale(1)}}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+#gn{width:6.5em}
+#lg{font-size:12px;color:#555;max-height:7.5em;overflow-y:auto;background:#f3f6fb;border-radius:6px;padding:4px 8px;margin-top:6px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ぶたのしっぽ</h1>
+<p class="sub">登録なし・コンピュータと対戦。ふせたカードをめくって、山の上と同じマークが出たら山を全部もらいます</p>
+<div class="card">
+<div class="tabs t3" id="np"><button data-n="1">相手<br>1人</button><button data-n="2">相手<br>2人</button><button data-n="3">相手<br>3人</button></div>
+<div class="row"><span class="k">遊び方</span><select id="md"><option value="0">めくるだけ（基本）</option><option value="1">手札から出してもよい</option></select></div>
+<div class="row"><span class="k">コンピュータの速さ</span><select id="sp"><option value="0">ゆっくり</option><option value="1" selected>ふつう</option><option value="2">はやい</option></select></div>
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="99999" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で始める</button></span></div>
+<div class="stat"><span>1位 <b id="w1">0</b>回</span><span>最下位 <b id="ls">0</b>回</span><span>あそんだ <b id="pl">0</b>回</span></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="nw">新しいゲーム</button></div>
+<div id="lg"></div>
+<p class="note">あなたの番になると、ふせたカードが水色のわくで光ります。好きな1枚をタップしてめくってください。山の上と同じマーク（♠♥♦♣）が出たら、山のカードを全部もらいます。ふせたカードがなくなったら終わりで、手札がいちばん少ない人の勝ちです。1位と最下位の回数は相手の人数ごとにこのブラウザの中だけに保存します。キー：N＝新しいゲーム。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① トランプ52枚（ジョーカーなし）を、ふせて真ん中に広げます（本当は輪のように並べるので「ぶたのしっぽ」と呼ばれます）。</p>
+<p>② 順番に1枚ずつめくり、真ん中の山の上に表向きで重ねます。</p>
+<p>③ めくったカードのマークが、すぐ下のカード（山の上）と同じだったら、めくった人が山のカードを全部もらって手札にします。</p>
+<p>④ ふせたカードがなくなったら終わりです。手札がいちばん少ない人の勝ち、いちばん多い人の負けです。</p>
+<p>⑤ 「手札から出してもよい」では、自分の番に、めくる代わりに手札から1枚を出せます。同じマークを出してしまったら、やはり山をもらいます。</p>
+</div>
+<h2>うまくなるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>基本のルールは運だけ</b>：どのカードをめくっても同じマークの見こみは同じです。小さい子とも同じ条件で遊べます。</p>
+<p>・<b>手札から出せる時は、山の上とちがうマークを出す</b>：めくると同じマークが出る見こみがありますが、ちがうマークを手札から出せば必ず安全で、手札も1枚へります。</p>
+<p>・<b>山が大きい時ほど注意</b>：もらう枚数が大きくなるので、手札から安全に出せるカードはとっておくのも手です。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>同じマークが出たらどうなりますか？</dt><dd>めくったカードのマークが、真ん中の山のいちばん上のカードと同じなら、めくった人が山のカードを全部もらって手札にします。山は空になり、次の人から続けます。</dd><dt>「手札から出せる」とは？</dt><dd>自分の番に、山からめくる代わりに手札から1枚を出してもよい遊び方です。出したカードのマークが山の上と同じなら、やはり山を全部もらいます。手札を減らすチャンスになります。</dd><dt>記録は送られますか？</dt><dd>送られません。1位の回数と最下位の回数は、このブラウザの中にだけ保存します。</dd><dt>ゲーム番号とは？</dt><dd>番号ごとにカードの並びが決まっていて、同じ番号・同じ人数なら、だれでも同じ並びで始められます。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/babanuki/?utm_source=butanoshippo&amp;utm_medium=site&amp;utm_campaign=babanuki">ババ抜き</a><a href="https://mirai-type-lab.github.io/shichinarabe/?utm_source=butanoshippo&amp;utm_medium=site&amp;utm_campaign=shichinarabe">七並べ</a><a href="https://mirai-type-lab.github.io/speed/?utm_source=butanoshippo&amp;utm_medium=site&amp;utm_campaign=speed">スピード</a><a href="https://mirai-type-lab.github.io/shinkeisuijaku/?utm_source=butanoshippo&amp;utm_medium=site&amp;utm_campaign=shinkeisuijaku">神経衰弱</a><a href="https://mirai-type-lab.github.io/blackjack/?utm_source=butanoshippo&amp;utm_medium=site&amp;utm_campaign=blackjack">ブラックジャック</a><a href="https://mirai-type-lab.github.io/?utm_source=butanoshippo&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var SU=['♠','♥','♦','♣'],RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function su(c){return Math.floor(c/13)}function red(c){var s=su(c);return s==1||s==2}
+function face(c){return '<span>'+SU[su(c)]+'</span><span>'+RK[c%13]+'</span>'}
+function rng(s){return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648}}
+function shuffle(a,R){for(var i=a.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var NM=['あなた','コンピュータA','コンピュータB','コンピュータC'],np=3,mode=0,spd=1,G=null,timer=null,SP=[1300,750,350];
+function msg(t){$('msg').textContent=t}
+function log(t){var d=document.createElement('div');d.textContent=t;$('lg').prepend(d)}
+function deal(g){clearTimeout(timer);var R=rng(g);var d=[];for(var i=0;i<52;i++)d.push(i);shuffle(d,R);
+  var n=np+1,h=[];for(var i=0;i<n;i++)h.push([]);
+  G={g:g,n:n,ring:d,pile:[],h:h,turn:Math.floor(R()*n),over:false,newc:-1,R:R};
+  $('gn').value=g;$('lg').innerHTML='';log('ゲーム番号 '+g+'：'+NM[G.turn]+'から始めます');next()}
+function top(){return G.pile.length?G.pile[G.pile.length-1]:-1}
+function place(p,c,fromHand){var t=top();G.pile.push(c);G.newc=c;
+  var how=fromHand?'手札から':'山から';
+  if(t>=0&&su(t)==su(c)){var k=G.pile.length;G.h[p]=G.h[p].concat(G.pile);G.pile=[];
+    G.h[p].sort(function(a,b){return a-b});
+    log(NM[p]+'：'+how+SU[su(c)]+RK[c%13]+' → 同じマーク！ '+k+'枚もらう');msg(NM[p]+'が'+k+'枚もらいました');}
+  else log(NM[p]+'：'+how+SU[su(c)]+RK[c%13]);
+  if(!G.ring.length){end();return}
+  G.turn=(p+1)%G.n;next()}
+function flip(p,k){var c=G.ring.splice(k,1)[0];place(p,c,false)}
+function play(p,k){var c=G.h[p].splice(k,1)[0];place(p,c,true)}
+function cpu(p){var t=top(),h=G.h[p];
+  if(mode==1&&h.length&&t>=0){var cand=[];for(var i=0;i<h.length;i++)if(su(h[i])!=su(t))cand.push(i);
+    if(cand.length){play(p,cand[Math.floor(G.R()*cand.length)]);return}}
+  flip(p,Math.floor(Math.random()*G.ring.length))}
+function next(){render();if(G.over)return;
+  if(G.turn==0){msg(mode==1&&G.h[0].length?'あなたの番：山から1枚めくるか、手札から1枚出してください':'あなたの番：山から1枚めくってください');return}
+  msg(NM[G.turn]+'の番…');timer=setTimeout(function(){cpu(G.turn)},SP[spd])}
+function end(){G.over=true;var cnt=G.h.map(function(x){return x.length});var mn=Math.min.apply(null,cnt),mx=Math.max.apply(null,cnt);
+  var key='bs_'+np;var s=JSON.parse(ls(key)||'{"w":0,"l":0,"p":0}');s.p++;if(cnt[0]==mn)s.w++;if(cnt[0]==mx)s.l++;ls(key,JSON.stringify(s));
+  var t=cnt[0]==mn?(cnt.filter(function(x){return x==mn}).length>1?'1位（同点）！':'1位！'):(cnt[0]==mx?'いちばん多くて最下位…':'おしい！');
+  msg('おしまい：あなたは'+cnt[0]+'枚で'+t);log('おしまい：'+G.h.map(function(x,i){return NM[i]+' '+x.length+'枚'}).join('・'));
+  try{gtag('event','butanoshippo_end',{players:np,mode:mode,mine:cnt[0],win:cnt[0]==mn?1:0})}catch(e){}
+  render()}
+function stats(){var s=JSON.parse(ls('bs_'+np)||'{"w":0,"l":0,"p":0}');$('w1').textContent=s.w;$('ls').textContent=s.l;$('pl').textContent=s.p}
+function render(){var b='<div class="ps">';
+  for(var i=1;i<G.n;i++)b+='<div class="pl'+(!G.over&&G.turn==i?' turn':'')+'"><span>'+NM[i]+'</span><span><b>'+G.h[i].length+'</b>枚</span></div>';
+  b+='</div><div class="mid"><div>山の上</div>';var t=top();
+  b+=t<0?'<div class="c big empty"></div>':'<div class="c big'+(red(t)?' r':'')+(t==G.newc?' new':'')+'">'+face(t)+'</div>';
+  b+='<div>たまっている<br><b style="color:#ffd54f;font-size:18px">'+G.pile.length+'</b>枚</div></div>';
+  var my=!G.over&&G.turn==0;
+  b+='<div class="lab">ふせたカード（のこり'+G.ring.length+'枚）'+(my?'：好きな1枚をタップ':'')+'</div><div class="ring">';
+  for(var k=0;k<G.ring.length;k++)b+=my?'<button class="c back ok" data-f="'+k+'" aria-label="'+(k+1)+'枚目をめくる"></button>':'<div class="c back"></div>';
+  b+='</div><div class="lab'+(my?'" style="color:#ffd54f':'')+'">あなたの手札 '+G.h[0].length+'枚'+(my&&mode==1&&G.h[0].length?'（タップで出す・山の上と同じマークは出すともらってしまう）':'')+'</div><div class="hd">';
+  G.h[0].forEach(function(c,k){var cl='c'+(red(c)?' r':'');
+    b+=(my&&mode==1)?'<button class="'+cl+' ok" data-h="'+k+'">'+face(c)+'</button>':'<div class="'+cl+'">'+face(c)+'</div>'});
+  b+='</div>';$('bd').innerHTML=b;stats();
+  var bs=$('bd').querySelectorAll('button.c');for(var i=0;i<bs.length;i++)bs[i].onclick=function(){if(G.over||G.turn!=0)return;
+    if(this.dataset.f!==undefined)flip(0,+this.dataset.f);else play(0,+this.dataset.h)};
+  var tb=document.querySelectorAll('#np button');for(var i=0;i<tb.length;i++)tb[i].classList.toggle('on',+tb[i].dataset.n==np)}
+function newGame(){deal(Math.floor(Math.random()*99999)+1)}
+$('nw').onclick=newGame;
+$('go').onclick=function(){var n=parseInt($('gn').value,10);if(n>=1&&n<=99999)deal(n);else msg('ゲーム番号は1〜99999で入れてください')};
+$('md').onchange=function(){mode=+this.value;ls('bs_md',mode);newGame()};
+$('sp').onchange=function(){spd=+this.value;ls('bs_sp',spd)};
+var tb=document.querySelectorAll('#np button');for(var i=0;i<tb.length;i++)tb[i].onclick=function(){np=+this.dataset.n;ls('bs_np',np);newGame()};
+document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;if(e.key.toLowerCase()=='n')newGame()});
+var q=new URLSearchParams(location.search),g=parseInt(q.get('g'),10),nq=q.get('n'),mq=q.get('m');
+var sv=ls('bs_np');np=(nq=='1'||nq=='2'||nq=='3')?+nq:((sv=='1'||sv=='2'||sv=='3')?+sv:3);
+var mv=ls('bs_md');mode=(mq=='0'||mq=='1')?+mq:(mv=='1'?1:0);$('md').value=mode;
+var pv=ls('bs_sp');if(pv=='0'||pv=='1'||pv=='2'){spd=+pv;$('sp').value=pv}
+deal(g>=1&&g<=99999?g:Math.floor(Math.random()*99999)+1);
+})();
+</script>
+</body>
+</html>
