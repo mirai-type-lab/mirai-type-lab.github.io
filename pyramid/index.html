@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ピラミッドソリティア 無料｜足して13で消すトランプ・スマホでタップ・1手もどす</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のピラミッドソリティア。足して13になる2枚をタップして消し、28枚のピラミッドを全部くずせばクリア。山札のめくり直しは0・2回・何回でもから選べ、1手もどす・ヒント・ゲーム番号つき。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/pyramid/">
+<meta property="og:title" content="ピラミッドソリティア（足して13）">
+<meta property="og:description" content="登録なし。タップで遊べるピラミッドソリティア。足して13の2枚を消してピラミッドをくずそう。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/pyramid/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ピラミッドソリティア","url":"https://mirai-type-lab.github.io/pyramid/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"どのカードが取れますか？","acceptedAnswer":{"@type":"Answer","text":"下の段の2枚が両方なくなって、上に何も重なっていないカードだけが取れます。山札からめくったいちばん上のカードもいつでも使えます。"}},{"@type":"Question","name":"Kはどうやって消しますか？","acceptedAnswer":{"@type":"Answer","text":"Kは13なので、取れる状態ならタップするだけで1枚で消えます。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。勝ち数・最高点はこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:8px;margin-top:8px}
+#py{position:relative;width:100%}
+.c{position:absolute;width:13.4%;aspect-ratio:5/7;border-radius:5px;background:#fff;border:1px solid #9aa;box-shadow:0 1px 2px rgba(0,0,0,.3);font-weight:700;font-size:clamp(11px,3.4vw,18px);line-height:1.05;padding:2px 3px;cursor:pointer;overflow:hidden;letter-spacing:-.04em;font-family:inherit;text-align:left;color:#1b1f2a}
+.c .s2{position:absolute;right:3px;bottom:2px;font-size:clamp(14px,5vw,26px)}
+.c.r{color:#c62828}
+.c.lk{filter:brightness(.78);cursor:default}
+.c.sel{outline:3px solid #ffd54f;outline-offset:-1px}
+.c.hint{outline:3px solid #4fc3f7;outline-offset:-1px}
+.c.ng{animation:ng .25s}
+@keyframes ng{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.low{display:flex;justify-content:center;gap:56px;margin-top:10px;align-items:flex-start}
+.slot{position:relative;width:17%;aspect-ratio:5/7}
+.slot .c{width:100%;left:0;top:0}
+.slot .lab{position:absolute;left:-26px;right:-26px;bottom:-20px;white-space:nowrap;pointer-events:none;text-align:center;color:#fff;font-size:11px}
+.slot .emp{position:absolute;inset:0;border-radius:5px;border:1px dashed rgba(255,255,255,.45)}
+#stk{position:absolute;inset:0;border-radius:5px;background:repeating-linear-gradient(45deg,#2a5bd7 0 4px,#4a78e6 4px 8px);border:2px solid #fff;color:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+#stk.no{background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.45)}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+.tabs{grid-template-columns:repeat(3,1fr)}.tabs button{font-size:12px;line-height:1.4}
+#gn{width:6.5em}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ピラミッドソリティア</h1>
+<p class="sub">登録なし・足して13になる2枚をタップして消します。Kは1枚で消えます</p>
+<div class="card">
+<div class="tabs" id="lv"><button data-r="0">めくり直し<br>なし</button><button data-r="2">めくり直し<br>2回</button><button data-r="99">めくり直し<br>何回でも</button></div>
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="99999" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で配る</button></span></div>
+<div class="stat"><span>点 <b id="sc">0</b></span><span>残り <b id="lf">28</b></span><span>タイム <b id="tm">0:00</b></span><span>勝ち <b id="wn">0</b>／<b id="pl">0</b></span><span>最高点 <b id="bs">-</b></span></div>
+<div id="bd"><div id="py"></div><div class="low"><div class="slot"><button id="stk">山札</button><span class="lab" id="sl">24</span></div><div class="slot" id="ws"><span class="emp"></span><span class="lab">めくった札</span></div></div><div style="height:24px"></div></div>
+<p id="msg">足して13になる2枚をタップ。Kはタップだけで消えます</p>
+<div class="btns" style="justify-content:center"><button id="nw">新しいゲーム</button><button id="ud" class="s">1手もどす</button><button id="hn" class="s">ヒント</button><button id="rs" class="s">最初から</button></div>
+<p class="note">明るいカードだけが取れます（暗いカードは下の段のカードが残っています）。山札をタップすると1枚めくります。勝ち数・最高点はめくり直しの回数ごとに、このブラウザの中だけに保存します。キー：Z＝1手もどす、H＝ヒント、D＝山札をめくる、N＝新しいゲーム。<span id="share"></span></p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① トランプ52枚のうち28枚を、上から1・2・3…7枚のピラミッドに並べます。残りの24枚が山札です。</p>
+<p>② 数はA＝1、J＝11、Q＝12、K＝13。<b>足して13</b>になる2枚を選ぶと、その2枚が消えます（A＋Q、2＋J、3＋10、4＋9、5＋8、6＋7）。Kは1枚だけで消えます。</p>
+<p>③ 取れるのは、下の段の2枚が両方なくなったカードだけです（いちばん下の段は最初から取れます）。</p>
+<p>④ 山札をタップすると1枚めくって横に置きます。めくった札のいちばん上は、ピラミッドのカードと組み合わせて使えます。山札がなくなったら、選んだ回数までめくり直せます。</p>
+<p>⑤ ピラミッドの28枚を全部消せばクリアです。点は1組10点・Kは5点、クリアで残った山札1枚につき＋5点、めくり直しの残り1回につき＋20点（何回でもの時はなし）。</p>
+</div>
+<h2>うまくなるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>ピラミッドどうしの組を先に</b>：山札のカードはあとでも出てきますが、ピラミッドのカードはふさがると取れません。</p>
+<p>・<b>同じ数が2枚取れる時は、上をふさいでいる方を</b>：消したあとに新しいカードが明るくなる方を選びます。</p>
+<p>・<b>めくる前に場を確かめる</b>：めくると前の札は下にかくれ、次のめくり直しまで使えません。ヒントで見のがしを確かめましょう。</p>
+<p>・めくり直しなしは運も強いむずかしい遊び方です。慣れるまでは「何回でも」で。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>どのカードが取れますか？</dt><dd>下の段の2枚が両方なくなって、上に何も重なっていないカード（明るく表示）だけです。めくった札のいちばん上もいつでも使えます。</dd>
+<dt>Kはどうやって消しますか？</dt><dd>Kは13なので、取れる状態ならタップするだけで消えます。</dd>
+<dt>ゲーム番号とは？</dt><dd>番号ごとに配りが決まっていて、同じ番号ならだれでも同じ配りになります。アドレスの最後の ?r=めくり直し回数&amp;g=番号 を送れば、友だちと同じ問題で勝負できます。</dd>
+<dt>必ず解けますか？</dt><dd>解けない配りもあります。特にめくり直しなしでは解けない配りが多めです。行きづまったら「1手もどす」で別の組み合わせをためしてください。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。勝ち数・最高点はこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/solitaire/?utm_source=pyramid&amp;utm_medium=site&amp;utm_campaign=solitaire">ソリティア</a><a href="https://mirai-type-lab.github.io/spider/?utm_source=pyramid&amp;utm_medium=site&amp;utm_campaign=spider">スパイダーソリティア</a><a href="https://mirai-type-lab.github.io/freecell/?utm_source=pyramid&amp;utm_medium=site&amp;utm_campaign=freecell">フリーセル</a><a href="https://mirai-type-lab.github.io/shinkeisuijaku/?utm_source=pyramid&amp;utm_medium=site&amp;utm_campaign=shinkeisuijaku">神経衰弱</a><a href="https://mirai-type-lab.github.io/yacht/?utm_source=pyramid&amp;utm_medium=site&amp;utm_campaign=yacht">ヨット（サイコロ）</a><a href="https://mirai-type-lab.github.io/?utm_source=pyramid&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var SU=['♠','♥','♦','♣'],RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+var $=function(i){return document.getElementById(i)};
+var S,hist,game=1,redeal=2,t0=0,tick=null,done=false,counted=false,sel=null;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rec(){var r;try{r=JSON.parse(ls('py_rec'+redeal)||'null')}catch(e){}return r||{w:0,p:0,b:0}}
+function saveRec(r){ls('py_rec'+redeal,JSON.stringify(r))}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function idx(r,i){return r*(r+1)/2+i}
+function deal(n,rd){
+  game=n;redeal=rd;var R=rng(n*13+77),d=[],i;
+  for(i=0;i<52;i++)d.push({r:i%13+1,s:Math.floor(i/13)});
+  for(i=51;i>0;i--){var j=Math.floor(R()*(i+1));var t=d[i];d[i]=d[j];d[j]=t}
+  S={py:d.slice(0,28),gone:[],stock:d.slice(28).reverse(),waste:[],left:rd,sc:0};
+  for(i=0;i<28;i++)S.gone.push(false);
+  hist=[];done=false;counted=false;sel=null;t0=0;if(tick){clearInterval(tick);tick=null}
+  $('gn').value=n;
+  var bs=document.querySelectorAll('#lv button');for(i=0;i<bs.length;i++)bs[i].classList.toggle('on',+bs[i].dataset.r==rd);
+  try{history.replaceState(null,'','?r='+rd+'&g='+n)}catch(e){}
+  $('share').textContent=' この配り：?r='+rd+'&g='+n;
+  msg('足して13になる2枚をタップ。Kはタップだけで消えます');
+  try{gtag('event','pyramid_start',{game:n,redeal:rd})}catch(e){}
+  draw();
+}
+function free(k){
+  if(S.gone[k])return false;
+  var r=0;while(idx(r+1,0)<=k)r++;var i=k-idx(r,0);
+  if(r==6)return true;
+  return S.gone[idx(r+1,i)]&&S.gone[idx(r+1,i+1)];
+}
+function card(x){return x.t=='p'?S.py[x.k]:S.waste[S.waste.length-1]}
+function avail(){var a=[],k;for(k=0;k<28;k++)if(free(k))a.push({t:'p',k:k});if(S.waste.length)a.push({t:'w'});return a}
+function snap(){hist.push(JSON.stringify(S))}
+function start(){if(!t0){t0=Date.now();tick=setInterval(time,1000)}if(!counted){counted=true;var r=rec();r.p++;saveRec(r)}}
+function time(){if(!t0)return;var s=Math.floor((Date.now()-t0)/1000);$('tm').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function msg(t){$('msg').textContent=t}
+function rm(x){if(x.t=='p')S.gone[x.k]=true;else S.waste.pop()}
+function same(a,b){return a&&b&&a.t==b.t&&(a.t=='w'||a.k==b.k)}
+function tap(x,el){
+  if(done)return;
+  if(x.t=='p'&&!free(x.k)){shake(el);msg('このカードはまだ取れません（下の段のカードが残っています）');return}
+  var c=card(x);
+  if(c.r==13){snap();start();rm(x);S.sc+=5;sel=null;msg('Kを消しました');after();return}
+  if(!sel){sel=x;draw();msg(RK[c.r]+'を選びました。足して13になるカード（'+RK[13-c.r]+'）をタップ');return}
+  if(same(sel,x)){sel=null;draw();msg('選ぶのをやめました');return}
+  var c0=card(sel);
+  if(c0.r+c.r==13){snap();start();var a=sel;sel=null;
+    if(a.t=='w'){rm(a);rm(x)}else{rm(x);rm(a)}
+    S.sc+=10;msg(RK[c0.r]+'＋'+RK[c.r]+'＝13　消しました');after();return}
+  sel=x;draw();msg(RK[c.r]+'を選び直しました。'+RK[13-c.r]+'をさがしてください');
+}
+function shake(el){if(!el)return;el.classList.remove('ng');void el.offsetWidth;el.classList.add('ng')}
+function flip(){
+  if(done)return;sel=null;
+  if(S.stock.length){snap();start();S.waste.push(S.stock.pop());after();return}
+  if(S.left>0&&S.waste.length){snap();start();S.stock=S.waste.reverse();S.waste=[];if(S.left<99)S.left--;msg('山札をめくり直しました');after();return}
+  msg('山札はもうありません');draw();
+}
+function moves(){
+  var a=avail(),i,j,m=[];
+  for(i=0;i<a.length;i++){var ci=card(a[i]);if(ci.r==13)m.push([a[i]]);
+    for(j=i+1;j<a.length;j++)if(ci.r+card(a[j]).r==13)m.push([a[i],a[j]])}
+  return m;
+}
+function after(){
+  var left=0,k;for(k=0;k<28;k++)if(!S.gone[k])left++;
+  if(!left){done=true;if(tick){clearInterval(tick);tick=null}
+    S.sc+=S.stock.length*5+(redeal<99?S.left*20:0);
+    var r=rec();r.w++;if(S.sc>r.b)r.b=S.sc;saveRec(r);
+    msg('クリア！ '+S.sc+'点　おめでとうございます');
+    try{gtag('event','pyramid_clear',{game:game,redeal:redeal,score:S.sc})}catch(e){}
+  }else if(!moves().length&&!S.stock.length&&!(S.left>0&&S.waste.length)){
+    msg('もう消せる組がありません。「1手もどす」か「新しいゲーム」で');
+  }
+  draw();
+}
+function hint(){
+  if(done)return;var m=moves();sel=null;draw();
+  if(m.length){var els=m[0].map(function(x){return x.t=='p'?document.querySelector('[data-k="'+x.k+'"]'):document.querySelector('#ws .c')});
+    els.forEach(function(e){if(e)e.classList.add('hint')});msg(m[0].length==1?'Kが消せます':'光っている2枚で13になります');return}
+  if(S.stock.length)msg('今は組がありません。山札をめくりましょう');
+  else if(S.left>0&&S.waste.length)msg('組がありません。山札をめくり直しましょう');
+  else msg('もう消せる組がありません');
+}
+function cel(c){var b=document.createElement('button');b.className='c'+(c.s==1||c.s==2?' r':'');b.innerHTML=RK[c.r]+'<br>'+SU[c.s]+'<span class="s2">'+SU[c.s]+'</span>';b.setAttribute('aria-label',SU[c.s]+RK[c.r]);return b}
+function draw(){
+  var py=$('py');py.innerHTML='';var w=py.clientWidth||320,cw=w*0.134,ch=cw*1.4,step=w*0.141,vy=ch*0.46,k,r,i;
+  py.style.height=(vy*6+ch)+'px';
+  for(r=0;r<7;r++)for(i=0;i<=r;i++){k=idx(r,i);if(S.gone[k])continue;
+    var c=S.py[k],b=cel(c),f=free(k);
+    b.style.left=((w-step*(r+1)+(step-cw))/2+step*i)+'px';b.style.top=(vy*r)+'px';b.dataset.k=k;
+    if(!f)b.classList.add('lk');if(sel&&sel.t=='p'&&sel.k==k)b.classList.add('sel');
+    (function(k,b){b.onclick=function(){tap({t:'p',k:k},b)}})(k,b);py.appendChild(b)}
+  var ws=$('ws'),old=ws.querySelector('.c');if(old)ws.removeChild(old);
+  if(S.waste.length){var wc=cel(S.waste[S.waste.length-1]);if(sel&&sel.t=='w')wc.classList.add('sel');wc.onclick=function(){tap({t:'w'},wc)};ws.insertBefore(wc,ws.firstChild)}
+  var st=$('stk');st.classList.toggle('no',!S.stock.length);
+  st.textContent=S.stock.length?'山札':(S.left>0&&S.waste.length?'めくり直す':'なし');
+  $('sl').textContent='残り'+S.stock.length+'枚'+(redeal==99?'':'・直し'+S.left+'回');
+  var left=0;for(k=0;k<28;k++)if(!S.gone[k])left++;
+  $('sc').textContent=S.sc;$('lf').textContent=left;
+  var rr=rec();$('wn').textContent=rr.w;$('pl').textContent=rr.p;$('bs').textContent=rr.b?rr.b:'-';
+}
+$('stk').onclick=flip;
+$('ud').onclick=function(){if(!hist.length||done)return;S=JSON.parse(hist.pop());sel=null;msg('1手もどしました');draw()};
+$('hn').onclick=hint;
+$('rs').onclick=function(){deal(game,redeal)};
+$('nw').onclick=function(){deal(Math.floor(Math.random()*99999)+1,redeal)};
+$('go').onclick=function(){var n=parseInt($('gn').value,10);if(n>=1&&n<=99999)deal(n,redeal);else msg('ゲーム番号は1〜99999で入れてください')};
+var bs=document.querySelectorAll('#lv button');for(var i=0;i<bs.length;i++)bs[i].onclick=function(){ls('py_rd',this.dataset.r);deal(Math.floor(Math.random()*99999)+1,+this.dataset.r)};
+document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT')return;var k=e.key.toLowerCase();if(k=='z')$('ud').onclick();else if(k=='h')hint();else if(k=='d')flip();else if(k=='n')$('nw').onclick()});
+window.addEventListener('resize',function(){if(S)draw()});
+var q=new URLSearchParams(location.search),g=parseInt(q.get('g'),10),rq=parseInt(q.get('r'),10),sv=parseInt(ls('py_rd'),10);
+var rd=[0,2,99].indexOf(rq)>=0?rq:([0,2,99].indexOf(sv)>=0?sv:2);
+deal(g>=1&&g<=99999?g:Math.floor(Math.random()*99999)+1,rd);
+})();
+</script>
+</body>
+</html>
