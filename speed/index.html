@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スピード トランプ 無料｜コンピュータと早出し対戦・3段階・KとAつながる/つながらない・スマホでタップ</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のトランプ「スピード」。コンピュータ（よわい・ふつう・つよい）と早出しで対戦。真ん中の台と数がとなりのカードをどんどんタップして出し、先に全部出した方の勝ち。KとAがつながる/つながらないを選べます。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/speed/">
+<meta property="og:title" content="スピード（トランプ・コンピュータと対戦）">
+<meta property="og:description" content="登録なし。タップで遊べるトランプのスピード。はやく出した方が勝ち！">
+<meta property="og:url" content="https://mirai-type-lab.github.io/speed/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"スピード（トランプ）","url":"https://mirai-type-lab.github.io/speed/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"どのカードが出せますか？","acceptedAnswer":{"@type":"Answer","text":"真ん中の台のどちらかと、数が1つ大きいか1つ小さいカードです。マークは関係ありません。"}},{"@type":"Question","name":"どちらも出せない時は？","acceptedAnswer":{"@type":"Answer","text":"少し待つと自動で「せーの」になり、山札から1枚ずつ台にめくります。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送られません。勝ち数はこのブラウザの中にだけ保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs.t3{grid-template-columns:repeat(3,1fr)}
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:10px 8px;margin-top:8px}
+.lane{display:grid;grid-template-columns:1.1fr repeat(4,1fr);gap:6px;align-items:center}
+.mid{display:grid;grid-template-columns:1fr 1fr;gap:16%;margin:14px 18%}
+.c{aspect-ratio:5/7;border-radius:6px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:clamp(14px,4.6vw,24px);line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-family:inherit;padding:0}
+.c.r{color:#c62828}
+.c.e{background:transparent;border:1px dashed rgba(255,255,255,.35);color:rgba(255,255,255,.5);font-size:11px}
+.c.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 6px,#3a6be7 6px 12px);color:#fff;font-size:12px;border-color:#fff}
+button.c{cursor:pointer}
+button.c.ok{outline:3px solid #ffd54f;outline-offset:-2px}
+button.c.sel{transform:translateY(-6px);outline:3px solid #4fc3f7}
+.pile.ok{outline:3px solid #4fc3f7;outline-offset:2px;cursor:pointer}
+.c.new{animation:nw .35s}
+@keyframes nw{0%{transform:scale(1.3);box-shadow:0 0 0 4px #ffd54f}100%{transform:scale(1)}}
+.c.ng{animation:ng .25s}
+@keyframes ng{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.lb{color:#fff;font-size:12px;text-align:center;margin:4px 0}
+.lb.cpu{margin:0 0 6px}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+#gn{width:6.5em}
+#cnt{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:#ffd54f;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+#bdw{position:relative}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>スピード</h1>
+<p class="sub">登録なし・コンピュータと早出し対戦。台のカードと数がとなりのカードを、どんどんタップして出します</p>
+<div class="card">
+<div class="tabs t3" id="lv"><button data-l="0">コンピュータ<br>よわい</button><button data-l="1">コンピュータ<br>ふつう</button><button data-l="2">コンピュータ<br>つよい</button></div>
+<div class="row"><span class="k">KとA</span><select id="wr"><option value="1">つながる（ふつう）</option><option value="0">つながらない</option></select></div>
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="99999" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で配る</button></span></div>
+<div class="stat"><span>あなた残り <b id="ml">26</b></span><span>相手残り <b id="cl">26</b></span><span>勝ち <b id="wn">0</b>／<b id="pl">0</b>回</span></div>
+<div id="bdw"><div id="bd">
+<div class="lb cpu" id="cpl">コンピュータ（♠♣）</div>
+<div class="lane" id="cl4"></div>
+<div class="mid"><div class="c pile" id="p0"></div><div class="c pile" id="p1"></div></div>
+<div class="lane" id="ml4"></div>
+<div class="lb">あなた（♥♦）▲ 台と数がとなりのカードをタップ</div>
+</div><div id="cnt"></div></div>
+<p id="msg"></p>
+<div class="btns" style="justify-content:center"><button id="st">スタート</button><button id="nw" class="s">新しいゲーム</button></div>
+<p class="note">黄色いわくのカードが今出せるカードです。台が2つとも出せる時は、カードを選んでから水色の台をタップします。どちらも出せなくなったら、自動で「せーの」で山札から1枚ずつ台にめくります（山札が無い人は手前のカードを1枚出します）。勝ち数はコンピュータの強さごとにこのブラウザの中だけに保存します。キー：1〜4＝手前のカードを出す、N＝新しいゲーム。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① トランプ52枚を赤（♥♦）と黒（♠♣）に分け、あなたは赤26枚、コンピュータは黒26枚を山札にします。</p>
+<p>② それぞれ山札から4枚を手前に表向きで並べます。「せーの」で山札から1枚ずつ、真ん中の2つの台にめくります。</p>
+<p>③ 手前のカードのうち、どちらかの台のカードと<b>数が1つちがう</b>カード（例：台が7なら6か8）を、順番なしで早いもの勝ちで出します。出したら山札から補充します。</p>
+<p>④ 2人とも出せなくなったら、もう一度「せーの」で山札から台にめくります。</p>
+<p>⑤ 山札と手前のカードを先に全部なくした人の勝ちです。</p>
+<p>⑥ 「KとAがつながる」では、Kの上にA、Aの上にKも出せます。</p>
+</div>
+<h2>うまくなるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>続けて出せる順番を見つける</b>：台が5で、手前に6と7があれば、6→7と続けて出せます。</p>
+<p>・<b>相手の台もねらう</b>：台はどちらに出してもかまいません。相手が出そうな台を先に変えてしまうのも作戦です。</p>
+<p>・<b>同じ数ばかり残さない</b>：手前に同じ数が並ぶと出せる場面がへります。出せる時にどんどん出して、新しいカードを引きましょう。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>どのカードが出せますか？</dt><dd>真ん中の台のどちらかと、数が1つ大きいか1つ小さいカードです。マークは関係ありません。</dd>
+<dt>どちらも出せない時は？</dt><dd>少し待つと自動で「せーの」になり、山札から1枚ずつ台にめくります。</dd>
+<dt>ゲーム番号とは？</dt><dd>番号ごとに配りが決まっていて、同じ番号ならだれでも同じ配りで遊べます。</dd>
+<dt>記録は送られますか？</dt><dd>送られません。勝ち数はこのブラウザの中にだけ保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/shichinarabe/?utm_source=speed&amp;utm_medium=site&amp;utm_campaign=shichinarabe">七並べ</a><a href="https://mirai-type-lab.github.io/shinkeisuijaku/?utm_source=speed&amp;utm_medium=site&amp;utm_campaign=shinkeisuijaku">神経衰弱</a><a href="https://mirai-type-lab.github.io/golf/?utm_source=speed&amp;utm_medium=site&amp;utm_campaign=golf">ゴルフソリティア</a><a href="https://mirai-type-lab.github.io/tripeaks/?utm_source=speed&amp;utm_medium=site&amp;utm_campaign=tripeaks">トライピークス</a><a href="https://mirai-type-lab.github.io/?utm_source=speed&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SU=['♠','♥','♦','♣'],RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var LV=[{t:2300,r:900},{t:1400,r:550},{t:800,r:300}];
+var lvl=1,wrap=1,game=1,G=null,sel=-1,timer=null,stuckT=null,newP=-1,newF=-1;
+function rnd(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function rk(c){return c%13+1}
+function fits(c,p){if(p<0)return false;var a=rk(c),b=rk(p),d=Math.abs(a-b);return d==1||(wrap&&d==12)}
+function deal(n){stop();game=n;$('gn').value=n;var r=rnd(n*7+3);
+  var red=[],blk=[];for(var c=0;c<52;c++){var s=Math.floor(c/13);(s==1||s==2?red:blk).push(c)}
+  shuffle(red,r);shuffle(blk,r);
+  G={d:[red,blk],f:[[],[]],p:[-1,-1],on:false,over:false};
+  for(var i=0;i<4;i++){G.f[0].push(G.d[0].pop());G.f[1].push(G.d[1].pop())}
+  sel=-1;msg('「スタート」をおすと、せーので台にめくって始まります');$('st').disabled=false;render()}
+function left(w){return G.d[w].length+G.f[w].filter(function(c){return c>=0}).length}
+function moves(w){var m=[];for(var i=0;i<4;i++){var c=G.f[w][i];if(c<0)continue;for(var p=0;p<2;p++)if(fits(c,G.p[p]))m.push([i,p])}return m}
+function play(w,i,p){var c=G.f[w][i];G.p[p]=c;G.f[w][i]=G.d[w].length?G.d[w].pop():-1;newP=p;newF=w*4+i;
+  if(w==0)sel=-1;
+  if(left(w)==0){end(w);return}
+  render();check()}
+function flip(){ // せーの
+  for(var w=0;w<2;w++){var c;if(G.d[w].length)c=G.d[w].pop();else{var i=-1;for(var k=0;k<4;k++)if(G.f[w][k]>=0){i=k;break}if(i<0)continue;c=G.f[w][i];G.f[w][i]=-1}
+    G.p[w]=c}
+  newP=2;sel=-1;
+  for(var w2=0;w2<2;w2++)if(left(w2)==0&&G.on){render();end(w2);return}
+  render();check()}
+function check(){clearTimeout(stuckT);if(!G.on)return;
+  if(!moves(0).length&&!moves(1).length){msg('どちらも出せない…せーの！');stuckT=setTimeout(function(){if(G.on){flip();msg('')}},1300)}
+  schedCpu()}
+function schedCpu(){clearTimeout(timer);if(!G.on)return;var L=LV[lvl];
+  timer=setTimeout(cpu,L.t*(0.7+Math.random()*0.6))}
+function cpu(){if(!G.on)return;var m=moves(1);if(!m.length){schedCpu();return}
+  var pick=m[0];
+  if(lvl==2){ // つよい：出したあと続けて出せる手を優先
+    var best=-1;m.forEach(function(x){var c=G.f[1][x[0]],sc=0;for(var k=0;k<4;k++){if(k!=x[0]&&G.f[1][k]>=0&&fits(G.f[1][k],c))sc+=2}
+      for(var k2=0;k2<4;k2++)if(G.f[0][k2]>=0&&fits(G.f[0][k2],c))sc-=1;
+      if(sc>best){best=sc;pick=x}})}
+  else pick=m[Math.floor(Math.random()*m.length)];
+  play(1,pick[0],pick[1])}
+function tapF(i,el){if(!G.on){if(!G.over)msg('「スタート」をおしてください');return}
+  var c=G.f[0][i];if(c<0)return;var ok=[fits(c,G.p[0]),fits(c,G.p[1])];
+  if(!ok[0]&&!ok[1]){el.classList.remove('ng');void el.offsetWidth;el.classList.add('ng');return}
+  if(ok[0]&&ok[1]){if(sel==i){play(0,i,0);return}sel=i;render();return}
+  play(0,i,ok[0]?0:1)}
+function tapP(p){if(!G.on||sel<0)return;var c=G.f[0][sel];if(c>=0&&fits(c,G.p[p]))play(0,sel,p)}
+function start(){if(G.on)return;if(G.over){deal(Math.floor(Math.random()*99999)+1)}$('st').disabled=true;var n=3,cn=$('cnt');cn.style.display='flex';cn.textContent='せーの';
+  var iv=setInterval(function(){n--;if(n>0){cn.textContent=n==2?'せーの':'スピード！'}else{clearInterval(iv);cn.style.display='none';G.on=true;msg('');flip()}},600)}
+function end(w){G.on=false;G.over=true;stop();$('st').disabled=false;var k='sp_'+lvl,rr=JSON.parse(ls(k)||'{"w":0,"p":0}');rr.p++;if(w==0)rr.w++;ls(k,JSON.stringify(rr));
+  msg(w==0?'🎉 あなたの勝ち！（相手の残り'+left(1)+'枚）':'コンピュータの勝ち…（あなたの残り'+left(0)+'枚）');
+  try{gtag('event','speed_end',{win:w==0?1:0,level:lvl})}catch(e){}
+  render()}
+function stop(){clearTimeout(timer);clearTimeout(stuckT);if(G)G.on=false}
+function msg(t){$('msg').textContent=t}
+function face(e,c){var s=Math.floor(c/13);e.className+=(s==1||s==2?' r':'');e.innerHTML=SU[s]+'<br>'+RK[rk(c)]}
+function render(){
+  ['cl4','ml4'].forEach(function(id,ix){var w=ix==0?1:0,b=$(id);b.innerHTML='';
+    var dk=document.createElement('div');dk.className='c '+(G.d[w].length?'back':'e');dk.innerHTML='山<br>'+G.d[w].length;b.appendChild(dk);
+    for(var i=0;i<4;i++){var c=G.f[w][i],e=document.createElement(w==0?'button':'div');e.className='c';
+      if(c<0){e.className+=' e';e.textContent=''}else{face(e,c);if(w==0&&G.on&&(fits(c,G.p[0])||fits(c,G.p[1])))e.className+=' ok';if(w==0&&sel==i)e.className+=' sel'}
+      if(newF==w*4+i)e.className+=' new';
+      if(w==0){(function(i,e){e.onclick=function(){tapF(i,e)};e.setAttribute('aria-label',c<0?'空き':SU[Math.floor(c/13)]+RK[rk(c)])})(i,e)}
+      b.appendChild(e)}});
+  for(var p=0;p<2;p++){var e=$('p'+p);e.className='c pile';if(G.p[p]<0){e.className+=' e';e.textContent='台'}else face(e,G.p[p]);
+    if(sel>=0&&G.f[0][sel]>=0&&fits(G.f[0][sel],G.p[p]))e.className+=' ok';if(newP==p||newP==2)e.className+=' new'}
+  newP=-1;newF=-1;
+  $('ml').textContent=left(0);$('cl').textContent=left(1);
+  var rr=JSON.parse(ls('sp_'+lvl)||'{"w":0,"p":0}');$('wn').textContent=rr.w;$('pl').textContent=rr.p;
+  var bs=document.querySelectorAll('#lv button');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',+bs[i].dataset.l==lvl);
+}
+$('p0').onclick=function(){tapP(0)};$('p1').onclick=function(){tapP(1)};
+$('st').onclick=start;
+$('nw').onclick=function(){deal(Math.floor(Math.random()*99999)+1)};
+$('go').onclick=function(){var n=parseInt($('gn').value,10);if(n>=1&&n<=99999)deal(n);else msg('ゲーム番号は1〜99999で入れてください')};
+$('wr').onchange=function(){wrap=+this.value;ls('sp_wr',this.value);deal(game)};
+var bs=document.querySelectorAll('#lv button');for(var i=0;i<bs.length;i++)bs[i].onclick=function(){lvl=+this.dataset.l;ls('sp_l',lvl);deal(Math.floor(Math.random()*99999)+1)};
+document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;var k=e.key.toLowerCase();
+  if(k>='1'&&k<='4'){var i=+k-1,bt=$('ml4').children[i+1];if(bt)tapF(i,bt)}else if(k=='n')$('nw').onclick();else if(k==' '||k=='enter'){if(!G.on&&!G.over){e.preventDefault();start()}}});
+var q=new URLSearchParams(location.search),g=parseInt(q.get('g'),10),lq=q.get('l'),sv=ls('sp_l');
+lvl=(lq==='0'||lq==='1'||lq==='2')?+lq:((sv==='0'||sv==='1'||sv==='2')?+sv:1);
+var wv=ls('sp_wr');if(wv==='0'||wv==='1'){wrap=+wv;$('wr').value=wv}
+deal(g>=1&&g<=99999?g:Math.floor(Math.random()*99999)+1);
+})();
+</script>
+</body>
+</html>
