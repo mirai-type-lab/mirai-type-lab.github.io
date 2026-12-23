@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ブラックジャック 無料｜トランプ21・基本戦略のヒントつき・お金を使わない練習用</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のトランプ「ブラックジャック（21）」。ディーラーと1対1、ヒット・スタンド・ダブル・スプリット。基本戦略のヒントつきで、ルールと考え方を練習できます。お金・チップは使いません。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/blackjack/">
+<meta property="og:title" content="ブラックジャック（トランプ21・基本戦略ヒントつき）">
+<meta property="og:description" content="登録なし・お金を使わない。21に近づけてディーラーに勝とう。基本戦略のヒントで練習できます。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/blackjack/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ブラックジャック（トランプ21）","url":"https://mirai-type-lab.github.io/blackjack/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Aは1と11のどちらですか？","acceptedAnswer":{"@type":"Answer","text":"21をこえない時は11、こえる時は1として数えます。Aを11と数えている手を「ソフト」と呼びます。"}},{"@type":"Question","name":"ディーラーはいつまで引きますか？","acceptedAnswer":{"@type":"Answer","text":"合計が17以上になるまで引きます。「ソフト17でも引く」を選ぶと、Aを11と数えた17の時はもう1枚引きます。"}},{"@type":"Question","name":"お金はかかりますか？","acceptedAnswer":{"@type":"Answer","text":"かかりません。チップや賭けは無く、勝ち・負け・引き分けの回数だけをこのブラウザの中に保存します。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:7em}
+.res{background:#f3f6fb;border-radius:8px;padding:10px 12px;margin-top:10px}
+.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;word-break:break-all}
+.res p{font-size:14px}
+.f{font-size:13px;color:#444;background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.err{color:#c0392b;font-size:13px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.hide{display:none}
+.st{font-size:13px;color:#333;margin-top:4px;word-break:break-all}
+
+textarea{width:100%;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:90px;resize:vertical}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.kv td{text-align:left;white-space:normal}.kv td.v{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}.kv td button{font-size:12px;padding:2px 8px;border:1px solid #cdd5e3;border-radius:5px;background:#fff;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f3f6fb;border-radius:4px;padding:0 3px}
+input.w{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+<style>
+.tabs.t3{grid-template-columns:repeat(3,1fr)}
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:10px 8px;margin-top:8px}
+.pl{background:rgba(255,255,255,.08);border-radius:8px;padding:6px;margin-bottom:8px}
+.pl.turn{box-shadow:0 0 0 2px #ffd54f inset}
+.nm{color:#fff;font-size:13px;display:flex;justify-content:space-between;margin-bottom:4px}
+.nm b{color:#ffd54f}
+.hd{display:flex;flex-wrap:wrap;gap:4px;min-height:62px}
+.c{width:44px;height:62px;border-radius:6px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:15px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a}
+.c.r{color:#c62828}
+.c.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 5px,#3a6be7 5px 10px);border-color:#fff}
+.c.new{animation:nw .4s}
+@keyframes nw{0%{transform:translateY(-10px);opacity:.2}100%{transform:none;opacity:1}}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+#hint{text-align:center;font-size:13px;color:#2a5bd7;min-height:1.6em}
+.btns button:disabled{opacity:.35;cursor:default}
+.st td,.st th{text-align:center;padding:3px 2px;font-size:12px}
+.st td.H{background:#fff}.st td.S{background:#ffe0e0}.st td.D{background:#d9f2d9}.st td.P{background:#dde6ff}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ブラックジャック</h1>
+<p class="sub">登録なし・お金を使わない練習用。合計を21に近づけて、ディーラーより大きければ勝ち</p>
+<div class="card">
+<div class="row"><span class="k">山札</span><select id="dk"><option value="1">1組（52枚）</option><option value="6" selected>6組（312枚）</option></select></div>
+<div class="row"><span class="k">ディーラー</span><select id="h17"><option value="0" selected>17以上で止まる</option><option value="1">ソフト17でも引く</option></select></div>
+<div class="row"><span class="k">ヒント</span><select id="hm"><option value="1" selected>基本戦略のヒントを出す</option><option value="0">出さない</option></select></div>
+<div class="stat"><span>勝ち <b id="sw">0</b></span><span>負け <b id="sl">0</b></span><span>引き分け <b id="sp">0</b></span><span>ヒントどおり <b id="sh">0</b>%</span></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<p id="hint"></p>
+<div class="btns" style="justify-content:center"><button id="bh">ヒット</button><button id="bs">スタンド</button><button id="bdb" class="s">ダブル</button><button id="bsp" class="s">スプリット</button></div>
+<div class="btns" style="justify-content:center"><button id="nw">次を配る</button><button id="rs" class="s">記録を消す</button></div>
+<p class="note">キー：H ヒット／S スタンド／D ダブル／P スプリット／N 次を配る。山札の残りが4分の1を切ると、配る前にまぜ直します。記録はこのブラウザの中だけに保存し、送信しません。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 2〜10はその数、J・Q・Kは10、Aは1か11（21をこえない方）として数えます。</p>
+<p>② あなたとディーラーに2枚ずつ配ります。ディーラーは1枚だけ表です。</p>
+<p>③ あなたは「ヒット（もう1枚引く）」か「スタンド（止める）」を選びます。21をこえたら「バスト」で負けです。</p>
+<p>④ 最初の2枚の時だけ「ダブル（1枚だけ引いて止める。勝ち負けが2倍）」ができます。同じ数の2枚なら「スプリット（2つの手に分ける）」もできます（分けるのは1回まで、Aを分けたら1枚ずつ）。</p>
+<p>⑤ あなたが止めたら、ディーラーは合計が17以上になるまで引きます。21をこえなかった方のうち、大きい方が勝ちです。同じなら引き分けです。</p>
+<p>⑥ 最初の2枚でAと10点のカードがそろうと「ブラックジャック」で、ほかの21より強くなります。ディーラーの表がAか10点の時は、先にディーラーがブラックジャックかどうかを確かめます。</p>
+</div>
+<h2>基本戦略の早見表（ヒントと同じ表）</h2>
+<div class="card"><div class="tw" id="tbl"></div><p class="note">H＝ヒット、S＝スタンド、D＝ダブル（できなければヒット）、Ds＝ダブル（できなければスタンド）、P＝スプリット。左は自分の合計、上はディーラーの表のカード。6組・ディーラー17で止まる・スプリット後のダブルありの一般的な表で、長く遊んだ時に負けを一番小さくする考え方です。必ず勝てる方法ではありません。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>Aは1と11のどちらですか？</dt><dd>21をこえない時は11、こえる時は1として数えます。Aを11と数えている手を「ソフト」と呼びます（例：A＋6はソフト17）。</dd>
+<dt>ディーラーはいつまで引きますか？</dt><dd>合計が17以上になるまで引きます。「ソフト17でも引く」を選ぶと、Aを11と数えた17の時はもう1枚引きます。</dd>
+<dt>保険（インシュランス）や降参（サレンダー）は？</dt><dd>このページでは使いません。</dd>
+<dt>お金はかかりますか？</dt><dd>かかりません。チップや賭けは無く、勝ち・負け・引き分けの回数だけをこのブラウザの中に保存します。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/babanuki/?utm_source=blackjack&amp;utm_medium=site&amp;utm_campaign=babanuki">ババ抜き</a><a href="https://mirai-type-lab.github.io/speed/?utm_source=blackjack&amp;utm_medium=site&amp;utm_campaign=speed">スピード</a><a href="https://mirai-type-lab.github.io/shichinarabe/?utm_source=blackjack&amp;utm_medium=site&amp;utm_campaign=shichinarabe">七並べ</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=blackjack&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=blackjack&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SU=['♠','♥','♦','♣'],RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rk(c){return c%13+1}
+function val(c){var r=rk(c);return r>10?10:r}
+function face(c){return '<span>'+SU[Math.floor(c/13)%4]+'</span><span>'+RK[rk(c)]+'</span>'}
+function red(c){var s=Math.floor(c/13)%4;return s==1||s==2}
+function tot(h){var t=0,a=0;h.forEach(function(c){var v=val(c);t+=v;if(v==1)a++});var soft=false;if(a&&t+10<=21){t+=10;soft=true}return{t:t,soft:soft}}
+function isBJ(h){return h.length==2&&tot(h).t==21}
+var decks=6,h17=0,hm=1,shoe=[],G=null,busy=false,newc=-1;
+function build(){shoe=[];for(var d=0;d<decks;d++)for(var i=0;i<52;i++)shoe.push(i+d*52);for(var i=shoe.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=shoe[i];shoe[i]=shoe[j];shoe[j]=t}}
+function draw(){if(!shoe.length)build();return shoe.pop()}
+/* basic strategy (multi-deck, S17, DAS) : returns H S D Ds P */
+function up(c){var v=val(c);return v==1?11:v}
+function strat(h,d,canSplit){var u=up(d),r=tot(h);
+  if(canSplit&&h.length==2&&val(h[0])==val(h[1])){var p=val(h[0]);
+    if(p==1||p==8)return 'P';
+    if(p==9&&(u<=6||u==8||u==9))return 'P';
+    if(p==7&&u<=7)return 'P';
+    if(p==6&&u<=6)return 'P';
+    if(p==4&&(u==5||u==6))return 'P';
+    if((p==2||p==3)&&u<=7)return 'P'}
+  var t=r.t;
+  if(r.soft){
+    if(t>=19)return 'S';
+    if(t==18)return (u>=3&&u<=6)?'Ds':(u<=8?'S':'H');
+    if(t==17)return (u>=3&&u<=6)?'D':'H';
+    if(t==15||t==16)return (u>=4&&u<=6)?'D':'H';
+    return (u==5||u==6)?'D':'H'}
+  if(t>=17)return 'S';
+  if(t>=13)return u<=6?'S':'H';
+  if(t==12)return (u>=4&&u<=6)?'S':'H';
+  if(t==11)return u<=10?'D':'H';
+  if(t==10)return u<=9?'D':'H';
+  if(t==9)return (u>=3&&u<=6)?'D':'H';
+  return 'H'}
+var NAMES={H:'ヒット',S:'スタンド',D:'ダブル',P:'スプリット'};
+function advise(){if(!G||G.done)return '';var h=G.hands[G.cur];var a=strat(h.c,G.d[1],canSplit());var two=h.c.length==2&&!h.splitAce;
+  if(a=='Ds')a=two?'D':'S';if(a=='D'&&!two)a='H';return a}
+function canSplit(){return G.hands.length==1&&G.hands[0].c.length==2&&val(G.hands[0].c[0])==val(G.hands[0].c[1])}
+function stat(k){return +(ls('bj_'+k)||0)}
+function inc(k,n){ls('bj_'+k,stat(k)+(n||1))}
+function showStat(){$('sw').textContent=stat('w');$('sl').textContent=stat('l');$('sp').textContent=stat('p');var m=stat('m'),n=stat('n');$('sh').textContent=n?Math.round(m*100/n):'-'}
+function deal(){if(busy)return;if(shoe.length<decks*52/4)build();
+  G={d:[draw(),draw()],hands:[{c:[draw(),draw()],dbl:false,res:''}],cur:0,done:false,hole:true};
+  /* interleave not needed visually */
+  newc=-1;msg('');
+  var u=val(G.d[0]);
+  if(isBJ(G.hands[0].c)||((u==1||u==10)&&isBJ(G.d))){G.hole=false;finish();return}
+  render()}
+function act(a){if(!G||G.done||busy)return;var h=G.hands[G.cur],adv=advise();
+  if(a=='D'&&!(h.c.length==2&&!h.splitAce))return;
+  if(a=='P'&&!canSplit())return;
+  inc('n');if(a==adv)inc('m');
+  try{gtag('event','blackjack_act',{act:a,ok:a==adv?1:0})}catch(e){}
+  if(a=='H'){var c=draw();h.c.push(c);newc=c;if(tot(h.c).t>=21)next();}
+  else if(a=='S'){next()}
+  else if(a=='D'){var c=draw();h.c.push(c);newc=c;h.dbl=true;next()}
+  else if(a=='P'){var a1=h.c[0],a2=h.c[1],ace=val(a1)==1;
+    G.hands=[{c:[a1,draw()],dbl:false,res:'',splitAce:ace},{c:[a2,draw()],dbl:false,res:'',splitAce:ace}];
+    if(ace){G.cur=1;next();return}
+    if(tot(G.hands[0].c).t==21)next()}
+  render()}
+function next(){if(G.cur<G.hands.length-1){G.cur++;var h=G.hands[G.cur];if(h.splitAce||tot(h.c).t==21){next();return}render();return}
+  G.hole=false;var allBust=G.hands.every(function(h){return tot(h.c).t>21});
+  if(allBust){finish();return}
+  busy=true;render();
+  (function step(){var r=tot(G.d);if(r.t<17||(h17&&r.t==17&&r.soft)){var c=draw();G.d.push(c);newc=c;render();setTimeout(step,550)}else{busy=false;finish()}})()}
+function finish(){G.done=true;G.hole=false;var dr=tot(G.d),dbj=isBJ(G.d),out=[],net=0;
+  G.hands.forEach(function(h){var r=tot(h.c),pbj=isBJ(h.c)&&G.hands.length==1,m=h.dbl?2:1,res;
+    if(r.t>21)res='l';
+    else if(pbj&&dbj)res='p';
+    else if(pbj)res='bj';
+    else if(dbj)res='l';
+    else if(dr.t>21||r.t>dr.t)res='w';
+    else if(r.t<dr.t)res='l';else res='p';
+    h.res=res;
+    if(res=='w'||res=='bj')inc('w',m);else if(res=='l')inc('l',m);else inc('p');
+    out.push(res=='bj'?'ブラックジャック！勝ち':res=='w'?(h.dbl?'勝ち（ダブルで2倍）':'勝ち'):res=='l'?(r.t>21?'バストで負け':(h.dbl?'負け（ダブルで2倍）':'負け')):'引き分け')});
+  try{gtag('event','blackjack_end',{res:G.hands.map(function(h){return h.res}).join('-'),decks:decks})}catch(e){}
+  msg((G.hands.length>1?out.map(function(s,i){return '手'+(i+1)+'：'+s}).join('／'):out[0])+(dr.t>21?'（ディーラーはバスト）':''));
+  render()}
+function msg(s){$('msg').textContent=s}
+function render(){var b='',dr=tot(G.d);
+  b+='<div class="pl"><div class="nm"><span>ディーラー</span><span>'+(G.hole?'表 '+(val(G.d[0])==1?'A':val(G.d[0])):(isBJ(G.d)?'<b>ブラックジャック</b>':dr.t>21?'<b>'+dr.t+' バスト</b>':'<b>'+dr.t+'</b>'))+'</span></div><div class="hd">';
+  G.d.forEach(function(c,i){if(i==1&&G.hole)b+='<div class="c back"></div>';else b+='<div class="c'+(red(c)?' r':'')+(c==newc?' new':'')+'">'+face(c)+'</div>'});
+  b+='</div></div>';
+  G.hands.forEach(function(h,k){var r=tot(h.c),on=!G.done&&G.hole&&k==G.cur;
+    var lab=isBJ(h.c)&&G.hands.length==1?'ブラックジャック':(r.t>21?r.t+' バスト':(r.soft?'ソフト'+r.t:r.t));
+    b+='<div class="pl'+(on?' turn':'')+'"><div class="nm"><span>あなた'+(G.hands.length>1?'（手'+(k+1)+'）':'')+(h.dbl?' ダブル':'')+(on&&G.hands.length>1?' ◀':'')+'</span><span><b>'+lab+'</b></span></div><div class="hd">';
+    h.c.forEach(function(c){b+='<div class="c'+(red(c)?' r':'')+(c==newc?' new':'')+'">'+face(c)+'</div>'});
+    b+='</div></div>'});
+  $('bd').innerHTML=b;
+  var play=!G.done&&G.hole&&!busy,h=G.hands[G.cur];
+  $('bh').disabled=!play;$('bs').disabled=!play;$('bdb').disabled=!(play&&h.c.length==2&&!h.splitAce);$('bsp').disabled=!(play&&canSplit());
+  $('nw').disabled=!G.done;
+  $('hint').textContent=(play&&hm)?'基本戦略のヒント：'+NAMES[advise()]:'';
+  showStat()}
+function table(){var ups=[2,3,4,5,6,7,8,9,10,1],H='<table class="st"><tr><th></th>'+ups.map(function(u){return '<th>'+(u==1?'A':u)+'</th>'}).join('')+'</tr>';
+  function row(lab,h,sp){H+='<tr><th>'+lab+'</th>'+ups.map(function(u){var a=strat(h,u-1,sp);return '<td class="'+a.charAt(0)+'">'+a+'</td>'}).join('')+'</tr>'}
+  /* card index u-1 has rank u (A=0 ->1) */
+  [[8,[4,2]],[9,[4,3]],[10,[5,3]],[11,[5,4]],[12,[9,1]],[13,[9,2]],[14,[9,3]],[15,[9,4]],[16,[9,5]],[17,[9,6]]].forEach(function(x){row(x[0]==8?'8以下':x[0]==17?'17以上':x[0],x[1],false)});
+  [2,3,4,5,6,7,8,9].forEach(function(s){row('A+'+s,[0,s-1],false)});
+  [1,2,3,4,6,7,8,9,10].forEach(function(p){row((p==1?'A':p)+'・'+(p==1?'A':p),[p-1,13+p-1],true)});
+  $('tbl').innerHTML=H+'</table>'}
+$('bh').onclick=function(){act('H')};$('bs').onclick=function(){act('S')};$('bdb').onclick=function(){act('D')};$('bsp').onclick=function(){act('P')};
+$('nw').onclick=deal;
+$('rs').onclick=function(){if(!confirm('勝ち・負けの記録を消しますか？'))return;['w','l','p','m','n'].forEach(function(k){ls('bj_'+k,0)});showStat()};
+$('dk').onchange=function(){decks=+this.value;ls('bj_dk',decks);build();if(!G||G.done)deal()};
+$('h17').onchange=function(){h17=+this.value;ls('bj_h17',h17)};
+$('hm').onchange=function(){hm=+this.value;ls('bj_hm',hm);if(G)render()};
+document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;var k=e.key.toLowerCase();
+  if(k=='h')act('H');else if(k=='s')act('S');else if(k=='d')act('D');else if(k=='p')act('P');else if(k=='n'&&G&&G.done)deal()});
+var v=ls('bj_dk');if(v=='1'||v=='6'){decks=+v;$('dk').value=v}
+v=ls('bj_h17');if(v=='1'){h17=1;$('h17').value='1'}
+v=ls('bj_hm');if(v=='0'){hm=0;$('hm').value='0'}
+table();build();deal();
+})();
+</script>
+</body>
+</html>
