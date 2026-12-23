@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ハイ＆ロー トランプ 無料｜次のカードは上か下か・連続正解に挑戦・確率ヒントつき</title>
+<meta name="description" content="ブラウザですぐ遊べる無料のトランプ「ハイ＆ロー」。めくったカードより次のカードが大きいか小さいかを当てて、連続正解をのばします。残りのカードから出す確率のヒントつき。お金は使いません。記録はブラウザ内だけ、送信なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/highlow/">
+<meta property="og:title" content="ハイ＆ロー（トランプ・連続正解に挑戦）">
+<meta property="og:description" content="登録なし。次のカードは上？下？ 残りのカードから確率を考えて、52枚完走をめざそう。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/highlow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ハイ＆ロー（トランプ）","url":"https://mirai-type-lab.github.io/highlow/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"同じ数が出たらどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"「同じ数は引き分け」の時は、正解にも不正解にもならず、そのまま続けます。「同じ数は負け」をえらぶと、同じ数が出た時点で終わりです。"}},{"@type":"Question","name":"確率のヒントはどう計算していますか？","acceptedAnswer":{"@type":"Answer","text":"まだ出ていない残りのカードを数えて、今のカードより大きい枚数・小さい枚数・同じ数の枚数をそれぞれ残り枚数で割っています。"}},{"@type":"Question","name":"お金や記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"お金は使いません。最高の連続正解と遊んだ回数は、このブラウザの中にだけ保存し、送信しません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+.row .k{min-width:6.5em;font-weight:700}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+input.n{width:6.5em}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.btns button:disabled{opacity:.4;cursor:default}
+.btns button.dt{background:#c62828;border-color:#c62828;font-size:17px;font-weight:700;padding:10px 20px}
+#bd{user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1f6b45;border-radius:10px;padding:10px 8px;margin-top:8px}
+.pl{background:rgba(255,255,255,.08);border-radius:8px;padding:6px;margin-bottom:8px}
+.pl.turn{box-shadow:0 0 0 2px #ffd54f inset}
+.nm{color:#fff;font-size:13px;display:flex;justify-content:space-between;margin-bottom:4px}
+.nm b{color:#ffd54f}
+.hd{display:flex;flex-wrap:wrap;gap:3px;min-height:46px}
+.c{width:34px;height:46px;border-radius:5px;background:#fff;border:1px solid #9aa;font-weight:700;font-size:13px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-family:inherit;padding:0}
+.c.r{color:#c62828}
+.c.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 5px,#3a6be7 5px 10px);border-color:#fff}
+.c.sm{width:20px;height:30px;margin-right:-10px}
+button.c{cursor:pointer;transition:transform .1s}
+button.c.sel{transform:translateY(-8px);box-shadow:0 0 0 2px #ffd54f}
+.c.ok{outline:2px solid #ffd54f;outline-offset:1px}
+.c.ng{outline:2px solid #ff5252;outline-offset:1px}
+.mid{display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;padding:6px 0 10px;flex-wrap:wrap}
+.num{text-align:center;font-size:12px}.num b{display:block;font-size:30px;color:#ffd54f;line-height:1.1}
+.pile{display:flex;align-items:center;min-height:46px;padding-right:10px}
+.rev{display:flex;gap:3px;align-items:center;font-size:12px}
+.stat{display:flex;justify-content:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:6px 0 0;min-height:1.8em}
+#hint{text-align:center;font-size:13px;color:#2a5bd7;min-height:1.4em}
+#lg{font-size:12px;color:#555;max-height:7.5em;overflow-y:auto;background:#f3f6fb;border-radius:6px;padding:4px 8px;margin-top:6px}
+</style><style>
+.big{display:flex;justify-content:center;gap:18px;align-items:center;padding:10px 0}
+.bc{width:86px;height:120px;border-radius:10px;background:#fff;border:1px solid #9aa;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b1f2a;font-size:30px;line-height:1.1}
+.bc.r{color:#c62828}.bc.back{background:repeating-linear-gradient(45deg,#2a5bd7 0 8px,#3a6be7 8px 16px);border-color:#fff}
+.bc small{font-size:13px;color:#888;font-weight:400}
+.used{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;padding:4px 0}
+.mc{width:22px;height:30px;border-radius:4px;background:#fff;font-size:10px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;color:#1b1f2a}
+.mc.r{color:#c62828}
+.pr{display:flex;justify-content:center;gap:12px;color:#fff;font-size:13px}
+.btns button.hl{font-size:18px;font-weight:700;padding:12px 22px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>ハイ＆ロー</h1>
+<p class="sub">登録なし・お金なし。次のカードは今より上（ハイ）か下（ロー）か。連続正解をのばそう</p>
+<div class="card">
+<div class="row"><span class="k">Aの強さ</span><select id="ace"><option value="0" selected>いちばん弱い（A=1）</option><option value="1">いちばん強い（A=14）</option></select></div>
+<div class="row"><span class="k">同じ数</span><select id="tie"><option value="0" selected>引き分け（続ける）</option><option value="1">負け</option></select><label style="font-size:13px;margin-left:8px"><input type="checkbox" id="hn" checked> 確率ヒント</label></div>
+<div class="row" style="justify-content:center"><span>ゲーム番号</span><input id="gn" class="n" type="number" min="1" max="99999" inputmode="numeric"><span class="btns" style="margin:0"><button id="go" class="s">この番号で配る</button></span></div>
+<div class="stat"><span>今 <b id="st">0</b>連続</span><span>最高 <b id="bs">0</b>連続</span><span>あそんだ <b id="pl">0</b>回</span></div>
+<div id="bd"></div>
+<p id="msg"></p>
+<p id="hint"></p>
+<div class="btns" id="act"></div>
+<div class="btns"><button id="nw" class="s">新しいゲーム</button></div>
+<p class="note">「ハイ」か「ロー」を押すと、山の次のカードがめくれます。当たれば連続正解が1つふえ、外れたら終わりです。52枚を全部めくり終えたら完走です。最高の連続正解と遊んだ回数は、ルールの組み合わせごとにこのブラウザの中だけに保存します。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① トランプ52枚（ジョーカーなし）をよく切って山にし、1枚めくります。</p>
+<p>② 次のカードが今のカードより<b>大きい</b>と思えば「ハイ」、<b>小さい</b>と思えば「ロー」をえらびます。マーク（♠♥♦♣）は関係なく、数だけでくらべます。</p>
+<p>③ 当たれば、めくったカードが新しい「今のカード」になって続きます。外れたら終わりです。</p>
+<p>④ 同じ数が出た時は、えらんだルールにしたがって「引き分けで続ける」か「負け」になります。</p>
+<p>⑤ 山がなくなるまで当て続ければ完走です。</p>
+</div>
+<h2>うまくなるコツ</h2>
+<div class="card" style="font-size:14px">
+<p>・<b>まん中の数がいちばん難しい</b>：A=1なら7、A=14なら8あたりは、上と下がほぼ半分ずつです。</p>
+<p>・<b>出たカードを覚える</b>：同じ数は4枚しかありません。大きい数がたくさん出たあとは、残りは小さい数が多くなります。下の「出たカード」を見て数えてみましょう。</p>
+<p>・<b>確率ヒントで答え合わせ</b>：ヒントを消して自分で考え、あとでヒントをつけて確かめると、数える力がつきます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>同じ数が出たらどうなりますか？</dt><dd>「同じ数は引き分け」の時は、正解にも不正解にもならず、そのまま続けます。「同じ数は負け」をえらぶと、同じ数が出た時点で終わりです。</dd>
+<dt>確率のヒントはどう計算していますか？</dt><dd>まだ出ていない残りのカードを数えて、今のカードより大きい枚数・小さい枚数・同じ数の枚数をそれぞれ残り枚数で割っています。</dd>
+<dt>ゲーム番号とは？</dt><dd>番号ごとにカードの順番が決まっていて、同じ番号ならだれでも同じ山で遊べます。友だちと同じ番号で何連続できるかくらべられます。</dd>
+<dt>お金や記録は送られますか？</dt><dd>お金は使いません。最高の連続正解と遊んだ回数は、このブラウザの中にだけ保存し、送信しません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/blackjack/?utm_source=highlow&amp;utm_medium=site&amp;utm_campaign=blackjack">ブラックジャック</a><a href="https://mirai-type-lab.github.io/dauto/?utm_source=highlow&amp;utm_medium=site&amp;utm_campaign=dauto">ダウト</a><a href="https://mirai-type-lab.github.io/babanuki/?utm_source=highlow&amp;utm_medium=site&amp;utm_campaign=babanuki">ババ抜き</a><a href="https://mirai-type-lab.github.io/shinkeisuijaku/?utm_source=highlow&amp;utm_medium=site&amp;utm_campaign=shinkeisuijaku">神経衰弱</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=highlow&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=highlow&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SU=['♠','♥','♦','♣'],RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function rnd(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var ace=0,tie=0,G=null;
+function val(c){var r=c%13+1;return(ace&&r==1)?14:r}
+function red(c){var s=Math.floor(c/13);return s==1||s==2}
+function face(c){return '<span>'+SU[Math.floor(c/13)]+'</span><span>'+RK[c%13+1]+'</span>'}
+function key(){return 'hl_'+ace+tie}
+function rec(){var b=+(ls(key()+'_b')||0),p=+(ls(key()+'_p')||0);return{b:b,p:p}}
+function stats(){var r=rec();$('st').textContent=G?G.streak:0;$('bs').textContent=r.b;$('pl').textContent=r.p}
+function msg(t){$('msg').textContent=t}
+function deal(n){var d=[];for(var i=0;i<52;i++)d.push(i);shuffle(d,rnd(n*7919+13));G={n:n,deck:d,pos:0,streak:0,over:false,res:null,last:null};$('gn').value=n;
+  try{history.replaceState(null,'','?g='+n)}catch(e){}msg('次のカードは、今のカードより上？下？');render()}
+function cur(){return G.deck[G.pos]}
+function prob(){var v=val(cur()),hi=0,lo=0,eq=0,rest=52-G.pos-1;for(var i=G.pos+1;i<52;i++){var w=val(G.deck[i]);if(w>v)hi++;else if(w<v)lo++;else eq++}return{hi:hi,lo:lo,eq:eq,rest:rest}}
+function pct(a,b){return b?Math.round(a*1000/b)/10:0}
+function hint(){if(!G||G.over||!$('hn').checked){$('hint').textContent='';return}var p=prob();$('hint').textContent='残り'+p.rest+'枚：上 '+p.hi+'枚（'+pct(p.hi,p.rest)+'%）・下 '+p.lo+'枚（'+pct(p.lo,p.rest)+'%）・同じ '+p.eq+'枚（'+pct(p.eq,p.rest)+'%）'}
+function finish(clear){G.over=true;var r=rec();r.p++;if(G.streak>r.b)r.b=G.streak;ls(key()+'_p',r.p);ls(key()+'_b',r.b);
+  try{gtag('event','highlow_end',{streak:G.streak,clear:clear?1:0,ace:ace,tie:tie})}catch(e){}}
+function guess(up){if(G.over)return;var a=val(cur()),nx=G.deck[G.pos+1],b=val(nx);G.last=cur();G.pos++;
+  if(b==a){if(tie){G.res='ng';msg('同じ数… 残念！ '+G.streak+'連続で終わり');finish(false)}else{G.res='eq';msg('同じ数で引き分け。そのまま続けます')}}
+  else if((b>a)==up){G.streak++;G.res='ok';msg('当たり！ '+G.streak+'連続')}
+  else{G.res='ng';msg('はずれ… '+G.streak+'連続で終わり');finish(false)}
+  if(!G.over&&G.pos>=51){msg('完走！ 52枚をめくり切りました（'+G.streak+'連続）');finish(true)}
+  render()}
+function render(){var c=cur(),b='<div class="big">';
+  if(G.last!==null)b+='<div style="text-align:center;color:#fff;font-size:12px">前のカード<div class="bc'+(red(G.last)?' r':'')+'" style="width:56px;height:78px;font-size:20px;margin-top:4px">'+face(G.last)+'</div></div>';
+  b+='<div style="text-align:center;color:#fff;font-size:12px">今のカード<div class="bc'+(red(c)?' r':'')+'" style="margin-top:4px'+(G.res=='ok'?';box-shadow:0 0 0 3px #ffd54f':G.res=='ng'?';box-shadow:0 0 0 3px #ff5252':'')+'">'+face(c)+'</div></div>';
+  b+='<div style="text-align:center;color:#fff;font-size:12px">山 '+(51-G.pos)+'枚<div class="bc back" style="margin-top:4px"></div></div></div>';
+  b+='<div style="color:#fff;font-size:12px;text-align:center">出たカード</div><div class="used">';
+  for(var i=0;i<=G.pos;i++){var d=G.deck[i];b+='<div class="mc'+(red(d)?' r':'')+'">'+face(d)+'</div>'}
+  b+='</div>';$('bd').innerHTML=b;
+  $('act').innerHTML=G.over?'<button id="ag">もう一度（新しい山）</button>':'<button id="hi" class="hl">ハイ ▲</button><button id="lo" class="hl">ロー ▼</button>';
+  if($('hi')){$('hi').onclick=function(){guess(true)};$('lo').onclick=function(){guess(false)}}
+  if($('ag'))$('ag').onclick=newGame;
+  stats();hint()}
+function newGame(){deal(Math.floor(Math.random()*99999)+1)}
+$('nw').onclick=newGame;
+$('go').onclick=function(){var n=parseInt($('gn').value,10);if(n>=1&&n<=99999)deal(n);else msg('ゲーム番号は1〜99999で入れてください')};
+$('ace').onchange=function(){ace=+this.value;ls('hl_ace',ace);deal(G.n)};
+$('tie').onchange=function(){tie=+this.value;ls('hl_tie',tie);deal(G.n)};
+$('hn').onchange=function(){ls('hl_hn',this.checked?1:0);hint()};
+var av=ls('hl_ace');if(av=='0'||av=='1'){ace=+av;$('ace').value=av}
+var tv=ls('hl_tie');if(tv=='0'||tv=='1'){tie=+tv;$('tie').value=tv}
+if(ls('hl_hn')=='0')$('hn').checked=false;
+var g=parseInt(new URLSearchParams(location.search).get('g'),10);
+deal(g>=1&&g<=99999?g:Math.floor(Math.random()*99999)+1);
+document.addEventListener('keydown',function(e){if(!G||G.over)return;if(e.key=='ArrowUp')guess(true);if(e.key=='ArrowDown')guess(false)});
+})();
+</script>
+</body>
+</html>
