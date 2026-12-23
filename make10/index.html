@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10を作るパズル（メイク10・テンパズル）無料｜答えを全部出す計算機つき</title>
+<meta name="description" content="4つの数字と＋−×÷で10を作る「メイク10（テンパズル・切符の10）」を無料で。かんたん・ふつう・むずかしいの問題、ヒント、今日の1問、24を作るモード、4つの数字から答えを全部出す計算機つき。登録なし。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/make10/">
+<meta property="og:title" content="10を作るパズル（メイク10）">
+<meta property="og:description" content="登録なし。4つの数字と＋−×÷で10を作ろう。答えを全部出す計算機・24モードつき。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/make10/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"10を作るパズル（メイク10）","url":"https://mirai-type-lab.github.io/make10/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"数字をつなげて12のように2けたにしてもいいですか？","acceptedAnswer":{"@type":"Answer","text":"このページのルールでは、数字は1けたのまま使います。つなげて2けたにはできません。"}},{"@type":"Question","name":"1・1・5・8で10は作れますか？","acceptedAnswer":{"@type":"Answer","text":"作れます。8÷(1−1÷5)＝10。とちゅうで分数（4/5）を使うのがポイントで、むずかしい問題として知られています。"}},{"@type":"Question","name":"記録は送られますか？","acceptedAnswer":{"@type":"Answer","text":"正解の数・連続正解・いちばん速い時間は、このブラウザの中にだけ保存し、送信しません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:14px;margin:8px 0}
+input,select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.btns button{font-size:14px;padding:8px 14px;border-radius:8px;border:none;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit;font-weight:700}
+.btns button.s{background:#e8eefb;color:#2a5bd7}
+.stat{display:flex;justify-content:center;gap:14px;font-size:13px;color:#555;flex-wrap:wrap}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+.goal{text-align:center;font-size:14px;color:#555}
+.goal b{font-size:26px;color:#2a5bd7}
+.tiles{display:flex;justify-content:center;gap:10px;margin:10px 0}
+.tl{width:58px;height:64px;border-radius:10px;border:2px solid #2a5bd7;background:#fff;font-size:30px;font-weight:700;color:#1b1f2a;cursor:pointer;font-family:inherit}
+.tl.used{opacity:.25;cursor:default}
+.ex{min-height:52px;background:#f3f6fb;border-radius:8px;font-size:24px;text-align:center;padding:6px;font-variant-numeric:tabular-nums;word-break:break-all;letter-spacing:.04em}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ops button{font-size:22px;padding:8px 0;border-radius:8px;border:1px solid #cdd5e3;background:#fff;cursor:pointer;font-family:inherit}
+.ops button.w{font-size:14px;background:#f3f6fb}
+#msg{text-align:center;font-size:15px;font-weight:700;margin:8px 0 0;min-height:1.8em}
+#msg.ok{color:#1b7f3b}#msg.ng{color:#c62828}
+#hint{text-align:center;font-size:13px;color:#2a5bd7;min-height:1.4em}
+.sol{font-size:15px;columns:2;column-gap:16px;background:#f3f6fb;border-radius:8px;padding:8px 12px;margin-top:8px;max-height:22em;overflow-y:auto;font-variant-numeric:tabular-nums}
+.sol div{break-inside:avoid}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;font-size:13px}
+.links a{color:#2a5bd7;background:#fff;border:1px solid #dbe3f3;border-radius:999px;padding:4px 10px;text-decoration:none}
+footer{margin-top:24px;font-size:11px;color:#888;text-align:center}
+footer a{color:#888}
+.hide{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>10を作るパズル（メイク10）</h1>
+<p class="sub">登録なし。4つの数字を1回ずつ使い、＋−×÷とかっこで10を作ろう（24を作るモードもあります）</p>
+<div class="tabs"><button id="t1" class="on">問題をとく</button><button id="t2">今日の1問</button><button id="t3">答えを全部出す</button></div>
+<div class="card" id="play">
+<div class="row"><select id="lv"><option value="1">かんたん</option><option value="2" selected>ふつう</option><option value="3">むずかしい</option></select><select id="tg"><option value="10">10を作る</option><option value="24">24を作る</option></select><select id="od"><option value="0">数字の順番は自由</option><option value="1">順番そのまま（切符ルール）</option></select></div>
+<div class="stat"><span>正解 <b id="sw">0</b>問</span><span>連続 <b id="ss">0</b></span><span>最速 <b id="sb">-</b></span><span>時間 <b id="tm">0</b>秒</span></div>
+<p class="goal" id="goal"></p>
+<div class="tiles" id="tiles"></div>
+<div class="ex" id="ex"></div>
+<div class="ops"><button data-o="+">＋</button><button data-o="-">−</button><button data-o="*">×</button><button data-o="/">÷</button><button data-o="(">(</button><button data-o=")">)</button><button class="w" id="bs">1字けす</button><button class="w" id="cl">クリア</button></div>
+<p id="msg"></p>
+<p id="hint"></p>
+<div class="btns"><button id="ck">これで判定</button><button id="ht" class="s">ヒント</button><button id="ans" class="s">答えを見る</button><button id="nx">次の問題</button></div>
+<div id="ansbox" class="hide"></div>
+<p class="note">数字のボタンと記号のボタンを押して式を作り、「これで判定」。×と÷は＋と−より先に計算します。とちゅうで分数になってもかまいません。記録はこのブラウザの中だけに保存します。</p>
+</div>
+<div class="card hide" id="solve">
+<div class="row"><span>4つの数字</span><input id="sv" type="text" inputmode="numeric" maxlength="8" placeholder="例 1158" style="width:8em"><select id="stg"><option value="10">10</option><option value="24">24</option></select><span>を作る</span></div>
+<div class="row"><label><input type="checkbox" id="sod"> 順番そのまま（切符ルール）</label></div>
+<div class="btns"><button id="go">答えを全部出す</button></div>
+<p id="smsg" style="text-align:center;font-weight:700"></p>
+<div id="sres"></div>
+<p class="note">0〜9の数字を4つ入れてください（切符や車のナンバーの4けたなど）。たし算・かけ算の順番を入れかえただけの式はまとめています。</p>
+</div>
+<h2>ルール</h2>
+<div class="card" style="font-size:14px">
+<p>① 4つの数字（0〜9）を、<b>どれも1回ずつ</b>使います。</p>
+<p>② 使えるのは <b>＋ − × ÷</b> と<b>かっこ</b>だけ。数字をつなげて2けた（12など）にはできません。</p>
+<p>③ 計算の答えがちょうど <b>10</b>（24モードでは24）になれば正解。とちゅうで分数やマイナスになってもかまいません。</p>
+<p>「順番そのまま」を選ぶと、数字の並びをかえずに記号だけを入れる、切符の4けたでよく遊ばれるルールになります。</p>
+</div>
+<h2>コツ</h2>
+<div class="card" style="font-size:14px">
+<p>・まず「2つで○を作って、残り2つで□を作る」と考えます。10なら 5×2、2＋8、9＋1 など、組み合わせの形を先に探すと見つけやすくなります。</p>
+<p>・どうしてもできないときは、わり算で分数を作るのが近道のことがあります。例：1・1・5・8 は 8÷(1−1÷5)＝10。</p>
+<p>・ヒントは、答えの1つで「最初に計算する2つの数」を教えます。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>数字をつなげて12のように2けたにしてもいいですか？</dt><dd>このページのルールでは、数字は1けたのまま使います。つなげて2けたにはできません。</dd>
+<dt>1・1・5・8で10は作れますか？</dt><dd>作れます。8÷(1−1÷5)＝10。とちゅうで分数（4/5）を使うのがポイントで、むずかしい問題として知られています。</dd>
+<dt>どんな4つの数字でも10は作れますか？</dt><dd>いいえ。作れない組み合わせもあります（例：1・1・1・1）。このページの問題は、作れるものだけを出しています。「答えを全部出す」で、作れるかどうかを確かめられます。</dd>
+<dt>今日の1問とは？</dt><dd>日付ごとに決まる問題で、同じ日ならだれでも同じ問題になります。毎日0時に次の問題に変わります。</dd>
+<dt>かんたん・むずかしいの違いは？</dt><dd>答えの式の数で分けています。答えが多い問題がかんたん、1〜2通りしかない問題がむずかしいです。</dd>
+<dt>記録は送られますか？</dt><dd>正解の数・連続正解・いちばん速い時間は、このブラウザの中にだけ保存し、送信しません。</dd>
+</dl>
+<p class="links"><a href="https://mirai-type-lab.github.io/hyakumasu/?utm_source=make10&amp;utm_medium=site&amp;utm_campaign=hyakumasu">百ます計算</a><a href="https://mirai-type-lab.github.io/sudoku/?utm_source=make10&amp;utm_medium=site&amp;utm_campaign=sudoku">数独</a><a href="https://mirai-type-lab.github.io/hitblow/?utm_source=make10&amp;utm_medium=site&amp;utm_campaign=hitblow">ヒット＆ブロー</a><a href="https://mirai-type-lab.github.io/tsurukame/?utm_source=make10&amp;utm_medium=site&amp;utm_campaign=tsurukame">つるかめ算</a><a href="https://mirai-type-lab.github.io/bunsu/?utm_source=make10&amp;utm_medium=site&amp;utm_campaign=bunsu">分数の計算</a><a href="https://mirai-type-lab.github.io/?utm_source=make10&amp;utm_medium=site&amp;utm_campaign=top">ほかのツール</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+function F(n,d){if(d<0){n=-n;d=-d}var g=gcd(n,d);return[n/g,d/g]}
+function ad(a,b){return F(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}
+function sb(a,b){return F(a[0]*b[1]-b[0]*a[1],a[1]*b[1])}
+function ml(a,b){return F(a[0]*b[0],a[1]*b[1])}
+function dv(a,b){return b[0]==0?null:F(a[0]*b[1],a[1]*b[0])}
+var SYM={'+':'＋','-':'−','*':'×','/':'÷'};
+function wrap(e,need){return e.p<need?'('+e.s+')':e.s}
+function comb(a,b,o){
+ var v,s,p;
+ if(o=='+'){v=ad(a.v,b.v);p=1;s=[a.s,b.s];}
+ else if(o=='-'){v=sb(a.v,b.v);p=1;s=a.s+'−'+wrap(b,2)}
+ else if(o=='*'){v=ml(a.v,b.v);p=2;s=[wrap(a,2),wrap(b,2)]}
+ else{v=dv(a.v,b.v);if(!v)return null;p=2;s=wrap(a,2)+'÷'+wrap(b,3)}
+ return{v:v,p:p,s:s,f:a.f||{a:a,b:b,o:o}};
+}
+// solve: returns map string->first-step {x,y,o}
+function solve(ds,T,ordered){
+ var out={},t=[T,1];
+ function fin(list){var e=list[0];if(e.v[0]==t[0]&&e.v[1]==t[1]&&!out[e.s])out[e.s]=e.first}
+ function mk(a,b,o,canon){
+  var r=comb(a,b,o);if(!r)return null;
+  if(Array.isArray(r.s)){var x=r.s;if(canon&&x[1]<x[0])x=[x[1],x[0]];r.s=x.join(o=='+'?'＋':'×')}
+  r.first=(a.first||b.first)?(a.first||b.first):{x:a.s,y:b.s,o:o};
+  if(a.first&&b.first)r.first=a.first;
+  return r;
+ }
+ function rec(list){
+  if(list.length==1){fin(list);return}
+  var i,j,k,o,ops=['+','-','*','/'];
+  if(ordered){
+   for(i=0;i<list.length-1;i++)for(k=0;k<4;k++){var r=mk(list[i],list[i+1],ops[k],false);if(r)rec(list.slice(0,i).concat([r],list.slice(i+2)))}
+  }else{
+   for(i=0;i<list.length;i++)for(j=0;j<list.length;j++){if(i==j)continue;
+    var rest=list.filter(function(_,x){return x!=i&&x!=j});
+    for(k=0;k<4;k++){o=ops[k];if((o=='+'||o=='*')&&j<i)continue;var r=mk(list[i],list[j],o,true);if(r)rec(rest.concat([r]))}}
+  }
+ }
+ rec(ds.map(function(d){return{v:[d,1],p:3,s:String(d)}}));
+ return out;
+}
+// mulberry
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var LS={};try{LS=JSON.parse(localStorage.getItem('make10')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('make10',JSON.stringify(LS))}catch(e){}}
+var cur=null,toks=[],t0=0,timer=null,solved=false,daily=false;
+function opts(){return{lv:+$('lv').value,T:+$('tg').value,od:$('od').value=='1'}}
+function pick(r,lv,T,od){
+ for(var tries=0;tries<4000;tries++){
+  var ds=[0,0,0,0].map(function(){return Math.floor(r()*10)});
+  if(lv<3&&ds.indexOf(0)>=0&&r()<.7)continue;
+  var n=Object.keys(solve(ds,T,od)).length;if(!n)continue;
+  if(lv==1&&n>=8||lv==2&&n>=3&&n<=7||lv==3&&n<=2)return ds;
+ }
+ for(;;){var ds=[0,0,0,0].map(function(){return 1+Math.floor(r()*9)});if(Object.keys(solve(ds,T,od)).length)return ds}
+}
+function start(ds){
+ var o=opts();
+ if(!ds){ds=pick(Math.random,o.lv,o.T,o.od)}
+ cur={ds:ds,T:o.T,od:o.od,sol:solve(ds,o.T,o.od)};
+ toks=[];solved=false;$('msg').textContent='';$('msg').className='';$('hint').textContent='';$('ansbox').className='hide';$('ansbox').innerHTML='';
+ $('goal').innerHTML='この4つで <b>'+o.T+'</b> を作ろう'+(daily?'（今日の1問）':'')+(o.od?'<br><span style="font-size:12px">順番そのまま：左から順に使ってください</span>':'');
+ t0=Date.now();clearInterval(timer);timer=setInterval(function(){if(!solved)$('tm').textContent=Math.floor((Date.now()-t0)/1000)},500);$('tm').textContent='0';
+ render();stats();
+ try{gtag('event','make10_start',{lv:o.lv,t:o.T,od:o.od?1:0,daily:daily?1:0})}catch(e){}
+}
+function usedIdx(){return toks.filter(function(t){return t.i!=null}).map(function(t){return t.i})}
+function render(){
+ var u=usedIdx(),h='';
+ cur.ds.forEach(function(d,i){h+='<button class="tl'+(u.indexOf(i)>=0?' used':'')+'" data-i="'+i+'">'+d+'</button>'});
+ $('tiles').innerHTML=h;
+ $('ex').textContent=toks.map(function(t){return t.i!=null?cur.ds[t.i]:(SYM[t.o]||t.o)}).join(' ')||' ';
+}
+function stats(){var k=cur.T+(cur.od?'o':'');$('sw').textContent=LS['w'+k]||0;$('ss').textContent=LS['s'+k]||0;$('sb').textContent=LS['b'+k]?LS['b'+k]+'秒':'-'}
+$('tiles').onclick=function(e){var b=e.target.closest('.tl');if(!b||solved)return;var i=+b.dataset.i;if(usedIdx().indexOf(i)>=0)return;
+ if(cur.od&&usedIdx().length!=i){$('hint').textContent='順番そのまま：次は左から'+(usedIdx().length+1)+'番目の '+cur.ds[usedIdx().length]+' です';return}
+ var last=toks[toks.length-1];if(last&&(last.i!=null||last.o==')')){$('hint').textContent='数字のあとには記号を入れてください（つなげて2けたにはできません）';return}
+ toks.push({i:i});$('hint').textContent='';render()};
+document.querySelectorAll('.ops button[data-o]').forEach(function(b){b.onclick=function(){if(solved)return;toks.push({o:b.dataset.o});render()}});
+$('bs').onclick=function(){if(solved)return;toks.pop();render()};
+$('cl').onclick=function(){if(solved)return;toks=[];$('msg').textContent='';render()};
+// parser
+function evalToks(){
+ var p=0;
+ function peek(){return toks[p]}
+ function prim(){var t=toks[p];if(!t)throw'式がとちゅうで終わっています';
+  if(t.i!=null){p++;return[cur.ds[t.i],1]}
+  if(t.o=='('){p++;var v=expr();if(!toks[p]||toks[p].o!=')')throw'かっこが閉じていません';p++;return v}
+  if(t.o=='-'){p++;var v=prim();return[-v[0],v[1]]}
+  throw'記号の並びがおかしいところがあります'}
+ function term(){var v=prim();while(peek()&&(peek().o=='*'||peek().o=='/')){var o=toks[p++].o,w=prim();v=o=='*'?ml(v,w):dv(v,w);if(!v)throw'0でわることはできません'}return v}
+ function expr(){var v=term();while(peek()&&(peek().o=='+'||peek().o=='-')){var o=toks[p++].o,w=term();v=o=='+'?ad(v,w):sb(v,w)}return v}
+ var v=expr();if(p<toks.length)throw'記号の並びがおかしいところがあります';return v;
+}
+function fstr(v){return v[1]==1?String(v[0]):v[0]+'/'+v[1]}
+$('ck').onclick=function(){
+ if(solved)return;var m=$('msg');
+ if(usedIdx().length<4){m.className='ng';m.textContent='4つの数字をぜんぶ使ってください';return}
+ var v;try{v=evalToks()}catch(er){m.className='ng';m.textContent=er;return}
+ var k=cur.T+(cur.od?'o':'');
+ if(v[0]==cur.T&&v[1]==1){
+  solved=true;var sec=Math.max(1,Math.round((Date.now()-t0)/1000));
+  LS['w'+k]=(LS['w'+k]||0)+1;LS['s'+k]=(LS['s'+k]||0)+1;if(!LS['b'+k]||sec<LS['b'+k])LS['b'+k]=sec;save();
+  m.className='ok';m.textContent='正解！ '+sec+'秒（答えは全部で'+Object.keys(cur.sol).length+'通り）';$('tm').textContent=sec;stats();
+  try{gtag('event','make10_end',{ok:1,sec:sec,t:cur.T})}catch(e){}
+ }else{m.className='ng';m.textContent='答えは '+fstr(v)+' でした。'+cur.T+' になるようにもう一度';}
+};
+$('ht').onclick=function(){var ks=Object.keys(cur.sol);var f=cur.sol[ks[0]];$('hint').textContent='ヒント：最初に「'+f.x+' '+SYM[f.o]+' '+f.y+'」を計算すると近づきます'};
+$('ans').onclick=function(){var ks=Object.keys(cur.sol);$('ansbox').className='sol';$('ansbox').innerHTML=ks.map(function(s){return'<div>'+s+'＝'+cur.T+'</div>'}).join('');
+ if(!solved){var k=cur.T+(cur.od?'o':'');LS['s'+k]=0;save();stats();solved=true;$('msg').className='';$('msg').textContent='答えを見たので、連続正解は0にもどりました';try{gtag('event','make10_end',{ok:0,t:cur.T})}catch(e){}}};
+$('nx').onclick=function(){if(!solved&&toks.length){var k=cur.T+(cur.od?'o':'');LS['s'+k]=0;save()}daily=false;start()};
+['lv','tg','od'].forEach(function(id){$(id).onchange=function(){daily=false;start()}});
+function today(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+function tab(n){['t1','t2','t3'].forEach(function(t,i){$(t).className=i==n?'on':''});$('play').className=n==2?'card hide':'card';$('solve').className=n==2?'card':'card hide';
+ if(n==1){daily=true;$('lv').value='2';$('tg').value='10';$('od').value='0';start(pick(rng(today()),2,10,false))}
+ if(n==0&&daily){daily=false;start()}}
+$('t1').onclick=function(){tab(0)};$('t2').onclick=function(){tab(1)};$('t3').onclick=function(){tab(2)};
+$('go').onclick=function(){
+ var ds=($('sv').value.match(/[0-9]/g)||[]).map(Number);
+ if(ds.length!=4){$('smsg').textContent='0〜9の数字を4つ入れてください';$('sres').innerHTML='';return}
+ var T=+$('stg').value,od=$('sod').checked,s=Object.keys(solve(ds,T,od));
+ $('smsg').textContent=ds.join('・')+' で '+T+' は'+(s.length?' '+s.length+'通り作れます':' 作れません');
+ $('sres').className=s.length?'sol':'';$('sres').innerHTML=s.map(function(x){return'<div>'+x+'＝'+T+'</div>'}).join('');
+ try{gtag('event','make10_solve',{n:s.length,t:T})}catch(e){}
+};
+$('sv').onkeydown=function(e){if(e.key=='Enter')$('go').click()};
+var q=location.search.match(/[?&]q=(\d{4})/);
+if(q){var ds=q[1].split('').map(Number);start(ds);if(!Object.keys(cur.sol).length){$('msg').textContent='この4つでは作れません。次の問題へどうぞ'}}else start();
+window.__m10={solve:solve,cur:function(){return cur},setToks:function(t){toks=t;render()},check:function(){$('ck').click();return $('msg').textContent}};
+})();
+</script>
+</body>
+</html>

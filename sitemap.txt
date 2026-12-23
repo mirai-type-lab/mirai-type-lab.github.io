@@ -558,3 +558,4 @@ https://mirai-type-lab.github.io/pokeryaku/
 https://mirai-type-lab.github.io/drawpoker/
 https://mirai-type-lab.github.io/clock/
 https://mirai-type-lab.github.io/accordion/
+https://mirai-type-lab.github.io/make10/
