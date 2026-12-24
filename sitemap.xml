@@ -79,8 +79,8 @@
   <url><loc>https://mirai-type-lab.github.io/about/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/contact/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/privacy/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/news/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/news/c/bousai/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/news/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/news/c/bousai/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/news/c/chui/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/news/c/kurashi/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/news/c/keizai/</loc><lastmod>2026-12-18</lastmod></url>
@@ -88,6 +88,7 @@
   <url><loc>https://mirai-type-lab.github.io/news/c/odekake/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/news/c/kagaku/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/news/c/kenkyu/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/news/ooyuki-1224/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/news/tsuhan-shobun-1223/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/news/jiko-1222/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/news/jiko-1218/</loc><lastmod>2026-12-23</lastmod></url>
@@ -244,6 +245,7 @@
   <url><loc>https://mirai-type-lab.github.io/bunpu/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/bunseki/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/bunshishiki/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/bushu/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/butanoshippo/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/checkers/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/chien/</loc><lastmod>2026-12-20</lastmod></url>
@@ -265,6 +267,7 @@
   <url><loc>https://mirai-type-lab.github.io/dokusho/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/dosu/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/dots/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/douon/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/drawpoker/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/energy/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/enshukaku/</loc><lastmod>2026-12-14</lastmod></url>
@@ -273,6 +276,7 @@
   <url><loc>https://mirai-type-lab.github.io/font/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/freecell/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/fukanenkin/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/fukisoku/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/fukugyo/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/fukusosu/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/furiko/</loc><lastmod>2026-12-12</lastmod></url>
@@ -282,10 +286,12 @@
   <url><loc>https://mirai-type-lab.github.io/futoushiki/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/fuusoku/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/fuyou/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/gairaigo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/gamen/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/gear/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/genjo/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/genshi/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/genso/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/girisha/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/golf/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/gomoku/</loc><lastmod>2026-12-23</lastmod></url>
@@ -316,6 +322,7 @@
   <url><loc>https://mirai-type-lab.github.io/ichiji/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/ideco/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/iden/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/iikae/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/ijihi/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/ikukyu/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/inbunkai/</loc><lastmod>2026-12-08</lastmod></url>
@@ -339,7 +346,9 @@
   <url><loc>https://mirai-type-lab.github.io/jitan/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/jogenkinri/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/joken/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/josushi/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/joto/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/jukujikun/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/jukyokakuho/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/jumin/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/jun-kakutei/</loc><lastmod>2026-12-19</lastmod></url>
@@ -375,6 +384,7 @@
   <url><loc>https://mirai-type-lab.github.io/ketsueki/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kifukin/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kigen/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/kigo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kihaku/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kinenbi/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kinri/</loc><lastmod>2026-12-20</lastmod></url>
@@ -384,7 +394,9 @@
   <url><loc>https://mirai-type-lab.github.io/kitte/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kobai/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kojinjigyozei/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/kojiseigo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kokuho/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/kokumei/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kokunen/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kome/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/konsento/</loc><lastmod>2026-12-07</lastmod></url>
@@ -399,6 +411,7 @@
   <url><loc>https://mirai-type-lab.github.io/koureikeizoku/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/koushin/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/koyohoken/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/koyomi/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kozeni/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kukan/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kumo/</loc><lastmod>2026-12-13</lastmod></url>
@@ -409,6 +422,7 @@
   <url><loc>https://mirai-type-lab.github.io/kyori/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kyosai/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/kyukei/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/kyukoku/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/lightsout/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/mahjong/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/make10/</loc><lastmod>2026-12-23</lastmod></url>
@@ -420,9 +434,10 @@
   <url><loc>https://mirai-type-lab.github.io/mine/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/mishikyu/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/mitsudo/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/mol/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/mol/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/moment/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/nami/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/nandoku/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/nenkin-bi/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/nenkin/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/nenkinshotoku/</loc><lastmod>2026-12-20</lastmod></url>
@@ -461,8 +476,7 @@
   <url><loc>https://mirai-type-lab.github.io/roman/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/rousai/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/ruigigo/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/douon/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/kojiseigo/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/ryakugo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/saburoku/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/sabusuku/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/saishushoku/</loc><lastmod>2026-12-18</lastmod></url>
@@ -476,7 +490,9 @@
   <url><loc>https://mirai-type-lab.github.io/seishiki/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/seisu/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/seiza/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/sekki/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/sekaiisan/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/sekki/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/setto/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/shaken/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/shiboichiji/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/shichinarabe/</loc><lastmod>2026-12-23</lastmod></url>
@@ -501,6 +517,7 @@
   <url><loc>https://mirai-type-lab.github.io/shugo/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/shukushaku/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/shussan/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/shuto/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/shutokuzei/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/shuzei/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/slide/</loc><lastmod>2026-12-22</lastmod></url>
@@ -537,7 +554,7 @@
   <url><loc>https://mirai-type-lab.github.io/teinen/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/tenji/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/tentai/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/todofuken/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://mirai-type-lab.github.io/todofuken/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/toho/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/tokeizan/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/tokuji/</loc><lastmod>2026-12-17</lastmod></url>
@@ -577,20 +594,4 @@
   <url><loc>https://mirai-type-lab.github.io/zenka/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/zettaichi/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://mirai-type-lab.github.io/zouyo/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/jukujikun/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/shuto/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/genso/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/fukisoku/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/kyukoku/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/bushu/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/nandoku/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/sekaiisan/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/kigo/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/josushi/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/kokumei/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/iikae/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/koyomi/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/setto/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/ryakugo/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://mirai-type-lab.github.io/gairaigo/</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>
