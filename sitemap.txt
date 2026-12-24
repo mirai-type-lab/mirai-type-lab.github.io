@@ -579,3 +579,4 @@ https://mirai-type-lab.github.io/nandoku/
 https://mirai-type-lab.github.io/sekaiisan/
 https://mirai-type-lab.github.io/kigo/
 https://mirai-type-lab.github.io/josushi/
+https://mirai-type-lab.github.io/kokumei/
