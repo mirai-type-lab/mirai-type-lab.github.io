@@ -577,3 +577,4 @@ https://mirai-type-lab.github.io/douon/
 https://mirai-type-lab.github.io/kojiseigo/
 https://mirai-type-lab.github.io/nandoku/
 https://mirai-type-lab.github.io/sekaiisan/
+https://mirai-type-lab.github.io/kigo/
