@@ -564,3 +564,4 @@ https://mirai-type-lab.github.io/kotowaza/
 https://mirai-type-lab.github.io/yojijukugo/
 https://mirai-type-lab.github.io/kanyouku/
 https://mirai-type-lab.github.io/keigo/
+https://mirai-type-lab.github.io/taigigo/
