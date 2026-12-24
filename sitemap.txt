@@ -581,3 +581,4 @@ https://mirai-type-lab.github.io/kigo/
 https://mirai-type-lab.github.io/josushi/
 https://mirai-type-lab.github.io/kokumei/
 https://mirai-type-lab.github.io/iikae/
+https://mirai-type-lab.github.io/ryakugo/
