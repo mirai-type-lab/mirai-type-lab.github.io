@@ -261,12 +261,14 @@ https://mirai-type-lab.github.io/dauto/
 https://mirai-type-lab.github.io/db/
 https://mirai-type-lab.github.io/denji/
 https://mirai-type-lab.github.io/denkai/
+https://mirai-type-lab.github.io/denwa/
 https://mirai-type-lab.github.io/dna/
 https://mirai-type-lab.github.io/dokusho/
 https://mirai-type-lab.github.io/dosu/
 https://mirai-type-lab.github.io/dots/
 https://mirai-type-lab.github.io/douon/
 https://mirai-type-lab.github.io/drawpoker/
+https://mirai-type-lab.github.io/eigo/
 https://mirai-type-lab.github.io/energy/
 https://mirai-type-lab.github.io/enshukaku/
 https://mirai-type-lab.github.io/entaizei/
@@ -564,6 +566,7 @@ https://mirai-type-lab.github.io/toyu/
 https://mirai-type-lab.github.io/tripeaks/
 https://mirai-type-lab.github.io/tsuchi/
 https://mirai-type-lab.github.io/tsuinou/
+https://mirai-type-lab.github.io/tsuka/
 https://mirai-type-lab.github.io/tsuki/
 https://mirai-type-lab.github.io/tsurukame/
 https://mirai-type-lab.github.io/tsushin/
