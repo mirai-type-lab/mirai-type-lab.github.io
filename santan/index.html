@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三単現のsクイズ 無料｜goes・watches・studies・has</title>
+<meta name="description" content="登録なしで遊べる無料の三単現（3人称単数現在）のsクイズ。-s・-es・y→ies・不規則（have→has）の69語を、原形→三単現／三単現→原形の2形式で。一覧と検索つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/santan/">
+<meta property="og:title" content="三単現のsクイズ（go に s を付けると？）">
+<meta property="og:description" content="登録なし。三単現69語を2形式で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/santan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "三単現のsクイズ", "url": "https://mirai-type-lab.github.io/santan/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "三単現の s とは？", "acceptedAnswer": {"@type": "Answer", "text": "主語が he・she・it や Ken・my mother のような「自分と相手以外の1人・1つ」で、文が現在のとき、動詞に s や es を付けます。I・you・we・they が主語のときは付けません。"}}, {"@type": "Question", "name": "-s と -es はどう使い分ける？", "acceptedAnswer": {"@type": "Answer", "text": "s・x・ch・sh・o で終わる動詞（pass・fix・watch・wash・go）は -es、それ以外の多くは -s を付けます。do も does になります。"}}, {"@type": "Question", "name": "study が studies になるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "「子音＋y」で終わる動詞は y を i にかえて -es を付けます。play・enjoy・buy のように「母音＋y」で終わる動詞はそのまま -s です。"}}, {"@type": "Question", "name": "have と be は？", "acceptedAnswer": {"@type": "Answer", "text": "have は has、be は is（主語が he・she・it のとき）になります。疑問文や否定文では does・doesn't を使い、動詞は原形にもどります（Does he play? / He doesn't play.）。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:24px;font-weight:700;text-align:center;margin:10px 0 4px}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.ch.l{grid-template-columns:1fr}.ch.l button{font-size:15px;text-align:left;padding:10px 12px}
+.ch button{font-size:18px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.ch.s5{grid-template-columns:repeat(5,1fr)}.ch.s5 button{font-size:16px;padding:12px 2px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>三単現のsクイズ</h1>
+<p class="sub">goes・watches・studies・has｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="c" class="on">原形→三単現</button>
+<button data-m="s">三単現→原形</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="10">10問</option><option value="20">20問</option><option value="0">ぜんぶ</option></select><span>しゅるい</span><select id="reg"></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>一覧（69語）</h2>
+<div class="card"><input id="kw" type="search" placeholder="英語・日本語でさがす" style="width:100%;font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;margin-bottom:8px">
+<table id="tl"><thead><tr><th>原形</th><th>三単現</th><th>意味</th><th>しゅるい</th></tr></thead><tbody></tbody></table>
+<p class="note">say → says は「セズ」、does は「ダズ」と読みます（つづりはふつうでも、読み方が変わります）。-ing 形も答えのあとに出します。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>三単現の s とは？</dt><dd>主語が he・she・it や Ken・my mother のような「自分と相手以外の1人・1つ」で、文が現在のとき、動詞に s や es を付けます。I・you・we・they が主語のときは付けません。</dd><dt>-s と -es はどう使い分ける？</dt><dd>s・x・ch・sh・o で終わる動詞（pass・fix・watch・wash・go）は -es、それ以外の多くは -s を付けます。do も does になります。</dd><dt>study が studies になるのはなぜ？</dt><dd>「子音＋y」で終わる動詞は y を i にかえて -es を付けます。play・enjoy・buy のように「母音＋y」で終わる動詞はそのまま -s です。</dd><dt>have と be は？</dt><dd>have は has、be は is（主語が he・she・it のとき）になります。疑問文や否定文では does・doesn't を使い、動詞は原形にもどります（Does he play? / He doesn't play.）。</dd></dl>
+<h2>ほかのクイズ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/fukisoku/?utm_source=santan&amp;utm_medium=site&amp;utm_campaign=fukisoku">不規則動詞クイズ</a><a href="https://mirai-type-lab.github.io/fukusu/?utm_source=santan&amp;utm_medium=site&amp;utm_campaign=fukusu">英語の複数形クイズ</a><a href="https://mirai-type-lab.github.io/hikaku/?utm_source=santan&amp;utm_medium=site&amp;utm_campaign=hikaku">英語の比較級・最上級クイズ</a><a href="https://mirai-type-lab.github.io/eidousa/?utm_source=santan&amp;utm_medium=site&amp;utm_campaign=eidousa">英単語クイズ4（動作・国）</a><a href="https://mirai-type-lab.github.io/news/?utm_source=santan&amp;utm_medium=site&amp;utm_campaign=news">今日のニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var D=[["like", "好き", "likes", "s", "liking"], ["eat", "食べる", "eats", "s", "eating"], ["make", "作る", "makes", "s", "making"], ["come", "来る", "comes", "s", "coming"], ["run", "走る", "runs", "s", "running"], ["swim", "泳ぐ", "swims", "s", "swimming"], ["read", "読む", "reads", "s", "reading"], ["write", "書く", "writes", "s", "writing"], ["speak", "話す", "speaks", "s", "speaking"], ["live", "住む", "lives", "s", "living"], ["walk", "歩く", "walks", "s", "walking"], ["help", "手伝う", "helps", "s", "helping"], ["open", "開ける", "opens", "s", "opening"], ["close", "閉める", "closes", "s", "closing"], ["use", "使う", "uses", "s", "using"], ["want", "ほしい", "wants", "s", "wanting"], ["know", "知っている", "knows", "s", "knowing"], ["get", "手に入れる", "gets", "s", "getting"], ["sing", "歌う", "sings", "s", "singing"], ["cook", "料理する", "cooks", "s", "cooking"], ["sleep", "ねむる", "sleeps", "s", "sleeping"], ["work", "働く", "works", "s", "working"], ["drink", "飲む", "drinks", "s", "drinking"], ["take", "取る・持っていく", "takes", "s", "taking"], ["give", "あたえる", "gives", "s", "giving"], ["love", "大好き", "loves", "s", "loving"], ["clean", "そうじする", "cleans", "s", "cleaning"], ["rain", "雨がふる", "rains", "s", "raining"], ["snow", "雪がふる", "snows", "s", "snowing"], ["listen", "聞く", "listens", "s", "listening"], ["play", "遊ぶ・する", "plays", "v", "playing"], ["enjoy", "楽しむ", "enjoys", "v", "enjoying"], ["stay", "とどまる・泊まる", "stays", "v", "staying"], ["buy", "買う", "buys", "v", "buying"], ["say", "言う", "says", "v", "saying"], ["pay", "はらう", "pays", "v", "paying"], ["pray", "いのる", "prays", "v", "praying"], ["obey", "したがう", "obeys", "v", "obeying"], ["go", "行く", "goes", "es", "going"], ["do", "する", "does", "es", "doing"], ["watch", "見る", "watches", "es", "watching"], ["wash", "洗う", "washes", "es", "washing"], ["teach", "教える", "teaches", "es", "teaching"], ["catch", "つかまえる", "catches", "es", "catching"], ["touch", "さわる", "touches", "es", "touching"], ["fix", "直す", "fixes", "es", "fixing"], ["mix", "まぜる", "mixes", "es", "mixing"], ["relax", "くつろぐ", "relaxes", "es", "relaxing"], ["miss", "のがす・さびしく思う", "misses", "es", "missing"], ["pass", "通る・わたす", "passes", "es", "passing"], ["kiss", "キスする", "kisses", "es", "kissing"], ["push", "おす", "pushes", "es", "pushing"], ["finish", "終える", "finishes", "es", "finishing"], ["brush", "みがく", "brushes", "es", "brushing"], ["guess", "推測する", "guesses", "es", "guessing"], ["study", "勉強する", "studies", "y", "studying"], ["try", "やってみる", "tries", "y", "trying"], ["cry", "泣く", "cries", "y", "crying"], ["carry", "運ぶ", "carries", "y", "carrying"], ["fly", "飛ぶ", "flies", "y", "flying"], ["worry", "心配する", "worries", "y", "worrying"], ["hurry", "急ぐ", "hurries", "y", "hurrying"], ["copy", "写す", "copies", "y", "copying"], ["marry", "結婚する", "marries", "y", "marrying"], ["dry", "かわかす", "dries", "y", "drying"], ["reply", "返事する", "replies", "y", "replying"], ["apply", "申しこむ", "applies", "y", "applying"], ["have", "持っている", "has", "i", "having"], ["be", "〜である", "is", "i", "being"]];
+var CAT={"s": "-s を付ける", "v": "母音＋y は -s", "es": "-es を付ける", "y": "子音＋y→ies", "i": "不規則に変わる"};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var mode='c',REG='',Q=[],qi=0,ok=0,miss=[],lastMiss=[],done=false,t0=0;
+var S={};try{S=JSON.parse(localStorage.getItem('santan')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('santan',JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fillReg(){var v=$('reg').value;$('reg').innerHTML='<option value="">ぜんぶ（'+D.length+'）</option>'+Object.keys(CAT).map(function(k){return '<option value="'+k+'">'+CAT[k]+'（'+D.filter(function(d){return d[3]==k}).length+'）</option>'}).join('');$('reg').value=v||'';REG=$('reg').value}
+function showRec(){var b=S['best_'+mode+(REG||'')];$('rec').textContent=b?('この形式のいちばんよい正解率：'+b+'％（このブラウザの中だけ）'):'記録はこのブラウザの中にだけ保存します。'}
+function pool(){return D.map(function(d,i){return i}).filter(function(i){return !REG||D[i][3]==REG})}
+function ans(i){return mode=='c'?D[i][2]:D[i][0]}
+function wrongs(d){var a=d[0],p=d[2],c=d[3],g=d[4],r=[];
+ if(mode=='c'){r.push(a+'s',a+'es',a,g);if(a.slice(-1)=='y')r.push(a.slice(0,-1)+'ies',a+'es');if(c=='i')r.push(a+'s',a+'es');
+  return r.filter(function(v){return v!=p})}
+ r.push(p,g,p.slice(0,-1),a.slice(-1)=='e'?a.slice(0,-1):a+'e');if(c=='es')r.push(p.slice(0,-1));if(c=='y')r.push(a.slice(0,-1)+'ie',a.slice(0,-1)+'i');if(c=='i')r.push(p.slice(0,-1),a+'s',p.slice(0,-1)+'ve');
+ return r.filter(function(v){return v!=a})}
+function opts(i){var a=ans(i),o=[a],seen={};seen[a]=1;
+ shuf(wrongs(D[i])).forEach(function(v){if(o.length>=4||seen[v]||!v)return;seen[v]=1;o.push(v)});
+ return shuf(o)}
+function expl(i){var d=D[i];return d[0]+' → '+d[2]+'（'+d[1]+'）［'+CAT[d[3]]+'］／-ing 形 '+d[4]}
+document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;$('play').classList.add('hide');$('res').classList.add('hide');$('retry').classList.add('hide');showRec()}});
+function begin(list){Q=list;qi=0;ok=0;miss=[];t0=Date.now();$('res').classList.add('hide');$('retry').classList.add('hide');$('play').classList.remove('hide');ask();try{gtag('event','santan_start',{mode:mode,n:Q.length,reg:REG||'all'})}catch(e){}}
+$('reg').onchange=function(){REG=$('reg').value;showRec()};
+$('start').onclick=function(){REG=$('reg').value;var n=+$('cnt').value,l=shuf(pool());begin(n?l.slice(0,n):l)};
+$('retry').onclick=function(){begin(shuf(lastMiss))};
+function ask(){var i=Q[qi];done=false;
+ $('pos').textContent=(qi+1)+' / '+Q.length;$('score').textContent='正解 '+ok;$('pbar').style.width=(qi/Q.length*100)+'%';
+ $('q').textContent=mode=='c'?D[i][0]:D[i][2];
+ $('qs').textContent=(mode=='c'?'he・she・it が主語のときは？':'原形（もとの形）は？')+'（'+D[i][1]+'）';
+ $('msg').textContent='';$('exp').textContent='';$('next').classList.add('hide');
+ var ch=$('ch');ch.innerHTML='';ch.className='ch';
+ opts(i).forEach(function(v){var b=document.createElement('button');b.textContent=v;b.onclick=function(){pick(b,v)};ch.appendChild(b)})}
+function pick(b,v){if(done)return;done=true;var i=Q[qi],a=ans(i);
+ document.querySelectorAll('#ch button').forEach(function(x){if(x.textContent==a)x.classList.add('ok')});
+ if(v==a){ok++;$('msg').textContent='正解！';$('msg').style.color='#2e7d32'}else{b.classList.add('ng');miss.push(i);$('msg').textContent='ざんねん';$('msg').style.color='#c62828'}
+ $('exp').textContent=expl(i);$('score').textContent='正解 '+ok;$('next').classList.remove('hide');$('next').textContent=qi<Q.length-1?'つぎへ':'結果を見る'}
+$('next').onclick=function(){if(qi<Q.length-1){qi++;ask()}else finish()};
+function finish(){var pct=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-t0)/1000);$('play').classList.add('hide');
+ var k='best_'+mode+(REG||'');if(Q.length>=4&&(!S[k]||pct>S[k]))S[k]=pct;save();
+ var h='<p class="q">'+Q.length+'問中 '+ok+'問正解（'+pct+'％）</p><p class="qs">かかった時間 '+sec+'秒</p>';
+ if(miss.length){h+='<h2>まちがえた問題</h2><table>';miss.forEach(function(i){h+='<tr><td>'+esc(expl(i))+'</td></tr>'});h+='</table>';lastMiss=miss.slice();$('retry').classList.remove('hide')}
+ else h+='<p class="qs" style="color:#2e7d32;font-weight:700">全問正解！</p>';
+ $('res').innerHTML=h;$('res').classList.remove('hide');showRec();
+ try{gtag('event','santan_end',{mode:mode,n:Q.length,pct:pct})}catch(e){}}
+function table(){var k=$('kw').value.trim().toLowerCase();document.querySelector('#tl tbody').innerHTML=D.filter(function(d){return !k||(d.join(' ')+' '+CAT[d[3]]).toLowerCase().indexOf(k)>=0}).map(function(d){return '<tr><td style="font-weight:700">'+esc(d[0])+'</td><td>'+esc(d[2])+'</td><td style="font-size:12px;color:#555">'+esc(d[1])+'</td><td style="font-size:12px;color:#555">'+esc(CAT[d[3]])+'</td></tr>'}).join('')}
+$('kw').oninput=table;table();fillReg();showRec();
+window.__T={D:D,opts:opts,ans:ans,pool:pool,setMode:function(m){mode=m},setReg:function(r){REG=r}};
+})();
+</script>
+</body>
+</html>
