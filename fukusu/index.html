@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英語の複数形クイズ 無料｜boxes・cities・leaves・children</title>
+<meta name="description" content="登録なしで遊べる無料の英語の複数形クイズ。-s・-es・y→ies・f→ves・不規則（child→children）・単数と同じ形（sheep）の88語を、単数→複数／複数→単数の2形式で。一覧と検索つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/fukusu/">
+<meta property="og:title" content="英語の複数形クイズ（box の複数形は？）">
+<meta property="og:description" content="登録なし。複数形88語を2形式で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/fukusu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "英語の複数形クイズ", "url": "https://mirai-type-lab.github.io/fukusu/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "-s と -es はどう使い分ける？", "acceptedAnswer": {"@type": "Answer", "text": "s・x・ch・sh で終わる語（bus・box・watch・dish）は -es、それ以外の多くは -s を付けます。o で終わる語は potato・tomato・hero などが -es、piano・photo・zoo などは -s です。"}}, {"@type": "Question", "name": "city が cities になるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "「子音＋y」で終わる語は y を i にかえて -es を付けます。boy・day・key のように「母音＋y」で終わる語はそのまま -s です。"}}, {"@type": "Question", "name": "sheep や fish の複数形は？", "acceptedAnswer": {"@type": "Answer", "text": "sheep・deer・fish などは単数と複数が同じ形です。fish は種類のちがう魚をいうとき fishes と言うこともありますが、このクイズでは fish を答えにしています。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:24px;font-weight:700;text-align:center;margin:10px 0 4px}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.ch.l{grid-template-columns:1fr}.ch.l button{font-size:15px;text-align:left;padding:10px 12px}
+.ch button{font-size:18px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.ch.s5{grid-template-columns:repeat(5,1fr)}.ch.s5 button{font-size:16px;padding:12px 2px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>英語の複数形クイズ</h1>
+<p class="sub">boxes・cities・leaves・children｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="c" class="on">単数→複数</button>
+<button data-m="s">複数→単数</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="10">10問</option><option value="20">20問</option><option value="0">ぜんぶ</option></select><span>しゅるい</span><select id="reg"></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>一覧（88語）</h2>
+<div class="card"><input id="kw" type="search" placeholder="英語・日本語でさがす" style="width:100%;font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;margin-bottom:8px">
+<table id="tl"><thead><tr><th>単数</th><th>複数</th><th>意味</th><th>しゅるい</th></tr></thead><tbody></tbody></table>
+<p class="note">roof・chief・cliff は f で終わっても -s です。fish（種類のちがう魚＝fishes）や person（persons＝かたい言い方）のように、別の形が使われる場面がある語もあります。zero・mosquito など -s と -es の両方が使われる語は入れていません。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>-s と -es はどう使い分ける？</dt><dd>s・x・ch・sh で終わる語（bus・box・watch・dish）は -es、それ以外の多くは -s を付けます。o で終わる語は potato・tomato・hero などが -es、piano・photo・zoo などは -s です。</dd><dt>city が cities になるのはなぜ？</dt><dd>「子音＋y」で終わる語は y を i にかえて -es を付けます。boy・day・key のように「母音＋y」で終わる語はそのまま -s です。</dd><dt>sheep や fish の複数形は？</dt><dd>sheep・deer・fish などは単数と複数が同じ形です。fish は種類のちがう魚をいうとき fishes と言うこともありますが、このクイズでは fish を答えにしています。</dd></dl>
+<h2>ほかのクイズ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/hikaku/?utm_source=fukusu&amp;utm_medium=site&amp;utm_campaign=hikaku">英語の比較級・最上級クイズ</a><a href="https://mirai-type-lab.github.io/fukisoku/?utm_source=fukusu&amp;utm_medium=site&amp;utm_campaign=fukisoku">不規則動詞クイズ</a><a href="https://mirai-type-lab.github.io/eihantai/?utm_source=fukusu&amp;utm_medium=site&amp;utm_campaign=eihantai">英語の反対語クイズ</a><a href="https://mirai-type-lab.github.io/eitango/?utm_source=fukusu&amp;utm_medium=site&amp;utm_campaign=eitango">英単語クイズ</a><a href="https://mirai-type-lab.github.io/news/?utm_source=fukusu&amp;utm_medium=site&amp;utm_campaign=news">今日のニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var D=[["book", "本", "books", "s"], ["cat", "ねこ", "cats", "s"], ["dog", "犬", "dogs", "s"], ["pen", "ペン", "pens", "s"], ["apple", "りんご", "apples", "s"], ["egg", "たまご", "eggs", "s"], ["car", "車", "cars", "s"], ["house", "家", "houses", "s"], ["friend", "友だち", "friends", "s"], ["bird", "鳥", "birds", "s"], ["tree", "木", "trees", "s"], ["desk", "机", "desks", "s"], ["song", "歌", "songs", "s"], ["flower", "花", "flowers", "s"], ["student", "生徒", "students", "s"], ["roof", "屋根", "roofs", "s"], ["chief", "長・チーフ", "chiefs", "s"], ["cliff", "がけ", "cliffs", "s"], ["boy", "男の子", "boys", "v"], ["day", "日", "days", "v"], ["key", "かぎ", "keys", "v"], ["toy", "おもちゃ", "toys", "v"], ["monkey", "サル", "monkeys", "v"], ["holiday", "休日", "holidays", "v"], ["way", "道・方法", "ways", "v"], ["valley", "谷", "valleys", "v"], ["piano", "ピアノ", "pianos", "o"], ["photo", "写真", "photos", "o"], ["radio", "ラジオ", "radios", "o"], ["zoo", "動物園", "zoos", "o"], ["kangaroo", "カンガルー", "kangaroos", "o"], ["video", "動画", "videos", "o"], ["bus", "バス", "buses", "es"], ["box", "箱", "boxes", "es"], ["fox", "キツネ", "foxes", "es"], ["glass", "コップ", "glasses", "es"], ["class", "クラス・授業", "classes", "es"], ["dress", "ドレス", "dresses", "es"], ["dish", "皿・料理", "dishes", "es"], ["brush", "ブラシ", "brushes", "es"], ["watch", "うで時計", "watches", "es"], ["church", "教会", "churches", "es"], ["bench", "ベンチ", "benches", "es"], ["beach", "浜辺", "beaches", "es"], ["peach", "もも", "peaches", "es"], ["match", "試合・マッチ", "matches", "es"], ["potato", "じゃがいも", "potatoes", "es"], ["tomato", "トマト", "tomatoes", "es"], ["hero", "英雄", "heroes", "es"], ["echo", "こだま", "echoes", "es"], ["city", "都市", "cities", "y"], ["baby", "赤ちゃん", "babies", "y"], ["country", "国", "countries", "y"], ["family", "家族", "families", "y"], ["story", "物語", "stories", "y"], ["lady", "女の人", "ladies", "y"], ["party", "パーティー", "parties", "y"], ["cherry", "さくらんぼ", "cherries", "y"], ["library", "図書館", "libraries", "y"], ["dictionary", "辞書", "dictionaries", "y"], ["strawberry", "いちご", "strawberries", "y"], ["body", "体", "bodies", "y"], ["hobby", "しゅみ", "hobbies", "y"], ["butterfly", "ちょう", "butterflies", "y"], ["leaf", "葉", "leaves", "f"], ["knife", "ナイフ", "knives", "f"], ["wife", "妻", "wives", "f"], ["life", "命・生活", "lives", "f"], ["wolf", "オオカミ", "wolves", "f"], ["half", "半分", "halves", "f"], ["shelf", "たな", "shelves", "f"], ["thief", "どろぼう", "thieves", "f"], ["loaf", "（パンの）ひとかたまり", "loaves", "f"], ["man", "男の人", "men", "i"], ["woman", "女の人", "women", "i"], ["child", "子ども", "children", "i"], ["foot", "足", "feet", "i"], ["tooth", "歯", "teeth", "i"], ["mouse", "ネズミ", "mice", "i"], ["goose", "ガチョウ", "geese", "i"], ["ox", "雄牛", "oxen", "i"], ["person", "人", "people", "i"], ["sheep", "ひつじ", "sheep", "n"], ["deer", "シカ", "deer", "n"], ["fish", "魚", "fish", "n"], ["Japanese", "日本人", "Japanese", "n"], ["salmon", "サケ", "salmon", "n"], ["yen", "円（お金）", "yen", "n"]];
+var CAT={"s": "-s を付ける", "v": "母音＋y は -s", "o": "o で終わるが -s", "es": "-es を付ける", "y": "y→ies", "f": "f・fe→ves", "i": "不規則に変わる", "n": "単数と同じ形"};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var mode='c',REG='',Q=[],qi=0,ok=0,miss=[],lastMiss=[],done=false,t0=0;
+var S={};try{S=JSON.parse(localStorage.getItem('fukusu')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('fukusu',JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fillReg(){var v=$('reg').value;$('reg').innerHTML='<option value="">ぜんぶ（'+D.length+'）</option>'+Object.keys(CAT).map(function(k){return '<option value="'+k+'">'+CAT[k]+'（'+D.filter(function(d){return d[3]==k}).length+'）</option>'}).join('');$('reg').value=v||'';REG=$('reg').value}
+function showRec(){var b=S['best_'+mode+(REG||'')];$('rec').textContent=b?('この形式のいちばんよい正解率：'+b+'％（このブラウザの中だけ）'):'記録はこのブラウザの中にだけ保存します。'}
+function pool(){return D.map(function(d,i){return i}).filter(function(i){return !REG||D[i][3]==REG})}
+function ans(i){return mode=='c'?D[i][2]:D[i][0]}
+function wrongs(d){var a=d[0],p=d[2],c=d[3],L=a.slice(-1),r=[];
+ if(mode=='c'){r.push(a+'s',a+'es',a,a+'en');
+  if(L=='y')r.push(a.slice(0,-1)+'ies',a.slice(0,-1)+'ys');
+  if(L=='f')r.push(a.slice(0,-1)+'ves',a+'es');if(/fe$/.test(a))r.push(a.slice(0,-2)+'ves',a+'s');
+  if(c=='i')r.push(p+'s',a+'ren');
+  return r.filter(function(v){return v!=p})}
+ r.push(p,p+'s',a+'s');if(L!='e')r.push(a+'e');else r.push(a+'es');
+ if(c=='y')r.push(a.slice(0,-1)+'ie');
+ if(c=='f')r.push(p.slice(0,-1),p.slice(0,-3)+'fe',p.slice(0,-3)+'f');
+ if(c=='n')r.push(a+'es',a+'en');
+ return r.filter(function(v){return v!=a})}
+function opts(i){var a=ans(i),o=[a],seen={};seen[a]=1;
+ shuf(wrongs(D[i])).forEach(function(v){if(o.length>=4||seen[v]||!v)return;seen[v]=1;o.push(v)});
+ return shuf(o)}
+function expl(i){var d=D[i];return d[0]+' → '+d[2]+'（'+d[1]+'）［'+CAT[d[3]]+'］'}
+document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;$('play').classList.add('hide');$('res').classList.add('hide');$('retry').classList.add('hide');showRec()}});
+function begin(list){Q=list;qi=0;ok=0;miss=[];t0=Date.now();$('res').classList.add('hide');$('retry').classList.add('hide');$('play').classList.remove('hide');ask();try{gtag('event','fukusu_start',{mode:mode,n:Q.length,reg:REG||'all'})}catch(e){}}
+$('reg').onchange=function(){REG=$('reg').value;showRec()};
+$('start').onclick=function(){REG=$('reg').value;var n=+$('cnt').value,l=shuf(pool());begin(n?l.slice(0,n):l)};
+$('retry').onclick=function(){begin(shuf(lastMiss))};
+function ask(){var i=Q[qi];done=false;
+ $('pos').textContent=(qi+1)+' / '+Q.length;$('score').textContent='正解 '+ok;$('pbar').style.width=(qi/Q.length*100)+'%';
+ $('q').textContent=mode=='c'?D[i][0]:D[i][2];
+ $('qs').textContent=(mode=='c'?'複数形は？':'単数形（1つのとき）は？')+'（'+D[i][1]+'）';
+ $('msg').textContent='';$('exp').textContent='';$('next').classList.add('hide');
+ var ch=$('ch');ch.innerHTML='';ch.className='ch';
+ opts(i).forEach(function(v){var b=document.createElement('button');b.textContent=v;b.onclick=function(){pick(b,v)};ch.appendChild(b)})}
+function pick(b,v){if(done)return;done=true;var i=Q[qi],a=ans(i);
+ document.querySelectorAll('#ch button').forEach(function(x){if(x.textContent==a)x.classList.add('ok')});
+ if(v==a){ok++;$('msg').textContent='正解！';$('msg').style.color='#2e7d32'}else{b.classList.add('ng');miss.push(i);$('msg').textContent='ざんねん';$('msg').style.color='#c62828'}
+ $('exp').textContent=expl(i);$('score').textContent='正解 '+ok;$('next').classList.remove('hide');$('next').textContent=qi<Q.length-1?'つぎへ':'結果を見る'}
+$('next').onclick=function(){if(qi<Q.length-1){qi++;ask()}else finish()};
+function finish(){var pct=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-t0)/1000);$('play').classList.add('hide');
+ var k='best_'+mode+(REG||'');if(Q.length>=4&&(!S[k]||pct>S[k]))S[k]=pct;save();
+ var h='<p class="q">'+Q.length+'問中 '+ok+'問正解（'+pct+'％）</p><p class="qs">かかった時間 '+sec+'秒</p>';
+ if(miss.length){h+='<h2>まちがえた問題</h2><table>';miss.forEach(function(i){h+='<tr><td>'+esc(expl(i))+'</td></tr>'});h+='</table>';lastMiss=miss.slice();$('retry').classList.remove('hide')}
+ else h+='<p class="qs" style="color:#2e7d32;font-weight:700">全問正解！</p>';
+ $('res').innerHTML=h;$('res').classList.remove('hide');showRec();
+ try{gtag('event','fukusu_end',{mode:mode,n:Q.length,pct:pct})}catch(e){}}
+function table(){var k=$('kw').value.trim().toLowerCase();document.querySelector('#tl tbody').innerHTML=D.filter(function(d){return !k||(d.join(' ')+' '+CAT[d[3]]).toLowerCase().indexOf(k)>=0}).map(function(d){return '<tr><td style="font-weight:700">'+esc(d[0])+'</td><td>'+esc(d[2])+'</td><td style="font-size:12px;color:#555">'+esc(d[1])+'</td><td style="font-size:12px;color:#555">'+esc(CAT[d[3]])+'</td></tr>'}).join('')}
+$('kw').oninput=table;table();fillReg();showRec();
+window.__T={D:D,opts:opts,ans:ans,pool:pool,setMode:function(m){mode=m},setReg:function(r){REG=r}};
+})();
+</script>
+</body>
+</html>

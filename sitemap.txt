@@ -597,3 +597,4 @@ https://mirai-type-lab.github.io/zettaichi/
 https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/eihantai/
 https://mirai-type-lab.github.io/hikaku/
+https://mirai-type-lab.github.io/fukusu/
