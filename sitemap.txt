@@ -598,3 +598,4 @@ https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/eihantai/
 https://mirai-type-lab.github.io/hikaku/
 https://mirai-type-lab.github.io/fukusu/
+https://mirai-type-lab.github.io/eimachi/
