@@ -86,6 +86,7 @@ https://mirai-type-lab.github.io/news/c/seiji/
 https://mirai-type-lab.github.io/news/c/odekake/
 https://mirai-type-lab.github.io/news/c/kagaku/
 https://mirai-type-lab.github.io/news/c/kenkyu/
+https://mirai-type-lab.github.io/news/kubu-bukka-1225/
 https://mirai-type-lab.github.io/news/jutaku-loan-1225/
 https://mirai-type-lab.github.io/news/ooyuki-1224/
 https://mirai-type-lab.github.io/news/tsuhan-shobun-1223/
@@ -221,6 +222,7 @@ https://mirai-type-lab.github.io/news/shurijo/
 https://mirai-type-lab.github.io/2048/
 https://mirai-type-lab.github.io/accordion/
 https://mirai-type-lab.github.io/akari/
+https://mirai-type-lab.github.io/akusento/
 https://mirai-type-lab.github.io/ami/
 https://mirai-type-lab.github.io/anbun/
 https://mirai-type-lab.github.io/anki/
@@ -241,9 +243,12 @@ https://mirai-type-lab.github.io/bonus/
 https://mirai-type-lab.github.io/bowling/
 https://mirai-type-lab.github.io/bpm/
 https://mirai-type-lab.github.io/bubun/
+https://mirai-type-lab.github.io/bunkei/
 https://mirai-type-lab.github.io/bunkiten/
 https://mirai-type-lab.github.io/bunpu/
 https://mirai-type-lab.github.io/bunseki/
+https://mirai-type-lab.github.io/bunshi/
+https://mirai-type-lab.github.io/bunshikoubun/
 https://mirai-type-lab.github.io/bunshishiki/
 https://mirai-type-lab.github.io/bushu/
 https://mirai-type-lab.github.io/butanoshippo/
@@ -277,6 +282,7 @@ https://mirai-type-lab.github.io/eigo/
 https://mirai-type-lab.github.io/eihantai/
 https://mirai-type-lab.github.io/eimachi/
 https://mirai-type-lab.github.io/eimono/
+https://mirai-type-lab.github.io/eisuu/
 https://mirai-type-lab.github.io/eitango/
 https://mirai-type-lab.github.io/energy/
 https://mirai-type-lab.github.io/enshukaku/
@@ -284,15 +290,18 @@ https://mirai-type-lab.github.io/entaizei/
 https://mirai-type-lab.github.io/enundou/
 https://mirai-type-lab.github.io/font/
 https://mirai-type-lab.github.io/freecell/
+https://mirai-type-lab.github.io/fukagimon/
 https://mirai-type-lab.github.io/fukanenkin/
 https://mirai-type-lab.github.io/fukisoku/
 https://mirai-type-lab.github.io/fukugyo/
+https://mirai-type-lab.github.io/fukushi/
 https://mirai-type-lab.github.io/fukusosu/
 https://mirai-type-lab.github.io/fukusu/
 https://mirai-type-lab.github.io/furiko/
 https://mirai-type-lab.github.io/furusato/
 https://mirai-type-lab.github.io/furyoku/
 https://mirai-type-lab.github.io/futan/
+https://mirai-type-lab.github.io/futeidai/
 https://mirai-type-lab.github.io/futeishi/
 https://mirai-type-lab.github.io/futoushiki/
 https://mirai-type-lab.github.io/fuusoku/
@@ -327,6 +336,7 @@ https://mirai-type-lab.github.io/hikaku/
 https://mirai-type-lab.github.io/hikari/
 https://mirai-type-lab.github.io/hinode/
 https://mirai-type-lab.github.io/hitblow/
+https://mirai-type-lab.github.io/hitei/
 https://mirai-type-lab.github.io/hokenryo/
 https://mirai-type-lab.github.io/hosu/
 https://mirai-type-lab.github.io/houyou/
@@ -342,8 +352,10 @@ https://mirai-type-lab.github.io/ikukyu/
 https://mirai-type-lab.github.io/inbunkai/
 https://mirai-type-lab.github.io/infure/
 https://mirai-type-lab.github.io/ing/
+https://mirai-type-lab.github.io/ippan/
 https://mirai-type-lab.github.io/iryohi/
 https://mirai-type-lab.github.io/iryubun/
+https://mirai-type-lab.github.io/itkoubun/
 https://mirai-type-lab.github.io/izoku/
 https://mirai-type-lab.github.io/izokukosei/
 https://mirai-type-lab.github.io/jari/
@@ -365,6 +377,7 @@ https://mirai-type-lab.github.io/joken/
 https://mirai-type-lab.github.io/josushi/
 https://mirai-type-lab.github.io/joto/
 https://mirai-type-lab.github.io/judoutai/
+https://mirai-type-lab.github.io/jukugo/
 https://mirai-type-lab.github.io/jukujikun/
 https://mirai-type-lab.github.io/jukyokakuho/
 https://mirai-type-lab.github.io/jumin/
@@ -382,16 +395,21 @@ https://mirai-type-lab.github.io/kaigokyu/
 https://mirai-type-lab.github.io/kaikeisu/
 https://mirai-type-lab.github.io/kairo/
 https://mirai-type-lab.github.io/kaitentai/
+https://mirai-type-lab.github.io/kaiwa/
 https://mirai-type-lab.github.io/kakomu/
 https://mirai-type-lab.github.io/kakyu/
 https://mirai-type-lab.github.io/kami/
 https://mirai-type-lab.github.io/kanikazei/
 https://mirai-type-lab.github.io/kankei/
+https://mirai-type-lab.github.io/kankeifuku/
+https://mirai-type-lab.github.io/kanshi/
 https://mirai-type-lab.github.io/kansu/
 https://mirai-type-lab.github.io/kanyouku/
 https://mirai-type-lab.github.io/kariire/
 https://mirai-type-lab.github.io/karikae/
+https://mirai-type-lab.github.io/kasan/
 https://mirai-type-lab.github.io/kassha/
+https://mirai-type-lab.github.io/kateiho/
 https://mirai-type-lab.github.io/kawase/
 https://mirai-type-lab.github.io/keigo/
 https://mirai-type-lab.github.io/keisan/
@@ -422,6 +440,7 @@ https://mirai-type-lab.github.io/koryu/
 https://mirai-type-lab.github.io/kotaisu/
 https://mirai-type-lab.github.io/koteishisan/
 https://mirai-type-lab.github.io/kotowaza/
+https://mirai-type-lab.github.io/koubun/
 https://mirai-type-lab.github.io/kougaku/
 https://mirai-type-lab.github.io/kougousei/
 https://mirai-type-lab.github.io/koukihokenryo/
@@ -512,6 +531,7 @@ https://mirai-type-lab.github.io/seisu/
 https://mirai-type-lab.github.io/seiza/
 https://mirai-type-lab.github.io/sekaiisan/
 https://mirai-type-lab.github.io/sekki/
+https://mirai-type-lab.github.io/setsuji/
 https://mirai-type-lab.github.io/setsuzoku/
 https://mirai-type-lab.github.io/setto/
 https://mirai-type-lab.github.io/shaken/
@@ -569,6 +589,7 @@ https://mirai-type-lab.github.io/takakkei/
 https://mirai-type-lab.github.io/takuhai/
 https://mirai-type-lab.github.io/tanka/
 https://mirai-type-lab.github.io/tanshindo/
+https://mirai-type-lab.github.io/tanshuku/
 https://mirai-type-lab.github.io/tape/
 https://mirai-type-lab.github.io/teate/
 https://mirai-type-lab.github.io/tedori/
@@ -576,6 +597,7 @@ https://mirai-type-lab.github.io/teiki/
 https://mirai-type-lab.github.io/teinen/
 https://mirai-type-lab.github.io/tenji/
 https://mirai-type-lab.github.io/tentai/
+https://mirai-type-lab.github.io/thereis/
 https://mirai-type-lab.github.io/todofuken/
 https://mirai-type-lab.github.io/toho/
 https://mirai-type-lab.github.io/tokeizan/
@@ -583,6 +605,7 @@ https://mirai-type-lab.github.io/tokuji/
 https://mirai-type-lab.github.io/tokuten/
 https://mirai-type-lab.github.io/torikuzushi/
 https://mirai-type-lab.github.io/toroku/
+https://mirai-type-lab.github.io/touchi/
 https://mirai-type-lab.github.io/touka/
 https://mirai-type-lab.github.io/toyu/
 https://mirai-type-lab.github.io/tripeaks/
@@ -596,6 +619,8 @@ https://mirai-type-lab.github.io/tsuwa/
 https://mirai-type-lab.github.io/typing/
 https://mirai-type-lab.github.io/undouryo/
 https://mirai-type-lab.github.io/uryou/
+https://mirai-type-lab.github.io/wahou/
+https://mirai-type-lab.github.io/wasei/
 https://mirai-type-lab.github.io/yachin/
 https://mirai-type-lab.github.io/yacht/
 https://mirai-type-lab.github.io/yakudoshi/
