@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漢文の返り点クイズ 無料｜書き下し文26問＋きまり24問（レ点・一二点・置き字・再読文字）</title>
+<meta name="description" content="登録なしで遊べる無料の漢文クイズ。レ点・一二点・一レ点のついた漢文の書き下し文を選ぶ26問と、読む順番・置き字・再読文字（未・将・当・宜・須・盍）のきまり24問。解説・一覧表つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kaeriten/">
+<meta property="og:title" content="漢文の返り点クイズ（レ点・一二点・再読文字）">
+<meta property="og:description" content="登録なし。「不可知」の書き下し文は？ 2形式で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kaeriten/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "漢文の返り点クイズ", "url": "https://mirai-type-lab.github.io/kaeriten/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "返り点とは？", "acceptedAnswer": {"@type": "Answer", "text": "漢文を日本語の語順で読むために、漢字の左下につける記号です。レ点・一二点・上下点などがあります。"}}, {"@type": "Question", "name": "レ点と一二点のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "レ点はすぐ上の一字に返る時、一二点は二字以上へだてて上に返る時に使います。"}}, {"@type": "Question", "name": "置き字とは？", "acceptedAnswer": {"@type": "Answer", "text": "「而」「於」「矣」など、訓読では読まない字です。意味は前後の送り仮名で表します。"}}, {"@type": "Question", "name": "再読文字とは？", "acceptedAnswer": {"@type": "Answer", "text": "「未（いまだ〜ず）」「将（まさに〜んとす）」のように、一字を二度読む字です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:24px;font-weight:700;text-align:center;margin:10px 0 4px}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.ch.l{grid-template-columns:1fr}.ch.l button{font-size:15px;text-align:left;padding:10px 12px}
+.ch button{font-size:18px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.ch.s5{grid-template-columns:repeat(5,1fr)}.ch.s5 button{font-size:16px;padding:12px 2px}
+.k{font-size:.5em;color:#c62828;vertical-align:sub;font-weight:700;margin:0 1px}
+</style>
+<style>.q.sen{font-size:18px;word-break:keep-all;overflow-wrap:anywhere}.ch.s3{grid-template-columns:repeat(3,1fr)}.ch.s3 button{font-size:16px;padding:12px 2px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>漢文の返り点クイズ</h1>
+<p class="sub">レ点・一二点・置き字・再読文字｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="a" class="on">書き下し文を選ぶ</button>
+<button data-m="b">返り点・再読文字のきまり</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="10">10問</option><option value="20">20問</option><option value="0">ぜんぶ</option></select><span>しゅるい</span><select id="reg"></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q sen" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>返り点のきまり</h2>
+<div class="card" style="overflow-x:auto">
+<table><thead><tr><th>記号</th><th>はたらき</th><th>例</th></tr></thead><tbody>
+<tr><td style="font-weight:700">レ点</td><td>すぐ上の一字に返る</td><td>読<span class="k">レ</span>書 → 書を読む</td></tr>
+<tr><td style="font-weight:700">一・二点</td><td>二字以上へだてて上に返る</td><td>読<span class="k">二</span>論語<span class="k">一</span> → 論語を読む</td></tr>
+<tr><td style="font-weight:700">上・下点</td><td>一二点をはさんでさらに上に返る</td><td>（一二点の部分を読んだあと、下→上の順に返る）</td></tr>
+<tr><td style="font-weight:700">一レ点</td><td>レ点で返ってから、二点の字へ返る</td><td>使<span class="k">二</span>人読<span class="k">一レ</span>書 → 人をして書を読ましむ</td></tr>
+</tbody></table>
+<h2>再読文字</h2>
+<table><thead><tr><th>字</th><th>読み方</th><th>意味</th></tr></thead><tbody>
+<tr><td style="font-weight:700">未</td><td>いまだ〜ず</td><td>まだ〜ない</td></tr>
+<tr><td style="font-weight:700">将・且</td><td>まさに〜んとす</td><td>今にも〜しようとする</td></tr>
+<tr><td style="font-weight:700">当</td><td>まさに〜べし</td><td>当然〜すべきだ</td></tr>
+<tr><td style="font-weight:700">応</td><td>まさに〜べし</td><td>きっと〜だろう</td></tr>
+<tr><td style="font-weight:700">宜</td><td>よろしく〜べし</td><td>〜するのがよい</td></tr>
+<tr><td style="font-weight:700">須</td><td>すべからく〜べし</td><td>ぜひ〜する必要がある</td></tr>
+<tr><td style="font-weight:700">猶・由</td><td>なほ〜のごとし</td><td>ちょうど〜のようだ</td></tr>
+<tr><td style="font-weight:700">盍</td><td>なんぞ〜ざる</td><td>どうして〜しないのか</td></tr>
+</tbody></table>
+<p class="note">置き字：而・於・于・乎・矣・焉 など（訓読では読まない。文によって読む場合もある）。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>返り点とは？</dt><dd>漢文を日本語の語順で読むために、漢字の左下につける記号です。レ点・一二点・上下点などがあります。</dd><dt>レ点と一二点のちがいは？</dt><dd>レ点はすぐ上の一字に返る時、一二点は二字以上へだてて上に返る時に使います。</dd><dt>置き字とは？</dt><dd>「而」「於」「矣」など、訓読では読まない字です。意味は前後の送り仮名で表します。</dd><dt>再読文字とは？</dt><dd>「未（いまだ〜ず）」「将（まさに〜んとす）」のように、一字を二度読む字です。</dd></dl>
+<h2>ほかのクイズ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/kaeriten/?utm_source=kaeriten&amp;utm_medium=site&amp;utm_campaign=kaeriten">古文単語クイズ</a><a href="https://mirai-type-lab.github.io/kakarimusubi/?utm_source=kaeriten&amp;utm_medium=site&amp;utm_campaign=kakarimusubi">係り結びクイズ</a><a href="https://mirai-type-lab.github.io/kanazukai/?utm_source=kaeriten&amp;utm_medium=site&amp;utm_campaign=kanazukai">歴史的仮名遣いクイズ</a><a href="https://mirai-type-lab.github.io/kokugo-jodoushi/?utm_source=kaeriten&amp;utm_medium=site&amp;utm_campaign=kokugo-jodoushi">助動詞クイズ（国語）</a><a href="https://mirai-type-lab.github.io/yojijukugo/?utm_source=kaeriten&amp;utm_medium=site&amp;utm_campaign=yojijukugo">四字熟語クイズ</a><a href="https://mirai-type-lab.github.io/kotowaza/?utm_source=kaeriten&amp;utm_medium=site&amp;utm_campaign=kotowaza">ことわざクイズ</a><a href="https://mirai-type-lab.github.io/onkun/?utm_source=kaeriten&amp;utm_medium=site&amp;utm_campaign=onkun">音読み・訓読みクイズ</a><a href="https://mirai-type-lab.github.io/jukugo-kousei/?utm_source=kaeriten&amp;utm_medium=site&amp;utm_campaign=jukugo-kousei">熟語の構成クイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var A=[["登[レ]山", "山に登る", "re", "書き下し文は？", ["登りて山", "登る山に", "山登らず", "山を登りて"], "登[レ]山 → 山に登る　— レ点：下の一字（山）を先に読み、すぐ上の一字（登）に返る"], ["読[レ]書", "書を読む", "re", "書き下し文は？", ["読む書を", "読みて書く", "書読まず", "読書す"], "読[レ]書 → 書を読む　— 読む順は 書→読"], ["不[レ]知", "知らず", "re", "書き下し文は？", ["知る不", "知らざる", "不ずして知る", "知るべし"], "不[レ]知 → 知らず　— 「不」は打ち消しの助動詞「ず」なので書き下し文ではひらがなで書く"], ["有[レ]朋", "朋有り", "re", "書き下し文は？", ["有る朋", "朋に有る", "有りて朋", "朋有らず"], "有[レ]朋 → 朋有り　— 読む順は 朋→有"], ["無[レ]人", "人無し", "re", "書き下し文は？", ["無き人", "人を無くす", "無くして人", "人無からず"], "無[レ]人 → 人無し"], ["入[レ]門", "門に入る", "re", "書き下し文は？", ["入る門", "入りて門", "門入らず", "門より入らず"], "入[レ]門 → 門に入る"], ["天下無[レ]敵", "天下に敵無し", "re", "書き下し文は？", ["天下無き敵", "敵無く天下", "天下を無くす敵", "天下に無き敵"], "天下無[レ]敵 → 天下に敵無し　— 天下→敵→無の順"], ["不[レ]可[レ]知", "知るべからず", "re", "書き下し文は？（レ点が続く）", ["知らずべし", "べからず知る", "知るべし", "可を知らず"], "不[レ]可[レ]知 → 知るべからず　— レ点が続く時は、下から順に一字ずつ返る：知→可→不"], ["不[レ]能[レ]言", "言ふ能はず", "re", "書き下し文は？（レ点が続く）", ["能く言はず", "言はずして能ふ", "能はず言ふ", "言ふ能ふ"], "不[レ]能[レ]言 → 言ふ能はず　— 言→能→不の順"], ["春眠不[レ]覚[レ]暁", "春眠暁を覚えず", "re", "書き下し文は？（孟浩然「春暁」）", ["春眠覚えず暁", "暁に春眠覚えず", "春眠を覚えて暁ならず", "春眠は暁覚えず"], "春眠不[レ]覚[レ]暁 → 春眠暁を覚えず　— 春眠→暁→覚→不"], ["少年易[レ]老学難[レ]成", "少年老い易く学成り難し", "re", "書き下し文は？", ["少年易く老い学難く成る", "老い易き少年学成り難し", "少年老い難く学成り易し", "少年易老学難成"], "少年易[レ]老学難[レ]成 → 少年老い易く学成り難し　— 老→易、成→難と返る"], ["温[レ]故而知[レ]新", "故きを温めて新しきを知る", "re", "書き下し文は？（論語）", ["温めて故き新しきを知る", "故きを温め而して新しきを知る", "新しきを知りて故きを温む", "温故知新す"], "温[レ]故而知[レ]新 → 故きを温めて新しきを知る　— 「而」は置き字で読まず、前の送り仮名「て」で表す"], ["学而時習[レ]之", "学びて時に之を習ふ", "re", "書き下し文は？（論語）", ["学びて時に習ふ之", "学びて之を時に習ふ", "学び而して時に之を習ふ", "時に学びて之を習ふ"], "学而時習[レ]之 → 学びて時に之を習ふ　— 而は置き字。之→習と返る"], ["読[二]論語[一]", "論語を読む", "ichini", "書き下し文は？", ["読む論語", "論を読む語", "論語読まず", "読みて論語"], "読[二]論語[一] → 論語を読む　— 一二点：二字以上へだてて上に返る。論語（一）を読んでから読（二）へ"], ["登[二]富士山[一]", "富士山に登る", "ichini", "書き下し文は？", ["登る富士山", "富士に登る山", "山に登る富士", "富士山登らず"], "登[二]富士山[一] → 富士山に登る"], ["聞[二]鶏鳴[一]", "鶏鳴を聞く", "ichini", "書き下し文は？", ["聞く鶏鳴", "鶏を聞きて鳴く", "鳴く鶏を聞く", "鶏鳴聞かず"], "聞[二]鶏鳴[一] → 鶏鳴を聞く"], ["百聞不[レ]如[二]一見[一]", "百聞は一見に如かず", "ichini", "書き下し文は？（レ点と一二点）", ["百聞は如かず一見", "一見は百聞に如かず", "百聞は一見に如く", "百聞如かずして一見す"], "百聞不[レ]如[二]一見[一] → 百聞は一見に如かず　— 百聞→一見→如→不"], ["己所[レ]不[レ]欲、勿[レ]施[二]於人[一]", "己の欲せざる所は、人に施すこと勿かれ", "ichini", "書き下し文は？（論語）", ["己の所欲せず、施す勿かれ人に", "己の欲する所は、人に施すこと勿かれ", "人の欲せざる所は、己に施すこと勿かれ", "己の欲せざる所は、人に施せ"], "己所[レ]不[レ]欲、勿[レ]施[二]於人[一] → 己の欲せざる所は、人に施すこと勿かれ　— 「於」は置き字。人→施→勿"], ["欲[レ]窮[二]千里目[一]", "千里の目を窮めんと欲す", "ichini", "書き下し文は？（王之渙「登鸛鵲楼」）", ["窮めんと欲す千里の目", "千里を窮めて目を欲す", "千里の目を欲して窮む", "欲して千里の目を窮む"], "欲[レ]窮[二]千里目[一] → 千里の目を窮めんと欲す　— 千里目→窮→欲"], ["使[二]人読[一レ]書", "人をして書を読ましむ", "ichini", "書き下し文は？（一レ点）", ["人に使はれて書を読む", "書を読む人を使ふ", "人書を読みて使ふ", "人を使ひて書を読む"], "使[二]人読[一レ]書 → 人をして書を読ましむ　— 一レ点：まずレ点で書→読、次に一二点で使へ。人→書→読→使"], ["未[レ]知", "未だ知らず", "sai", "書き下し文は？（再読文字）", ["未だ知る", "知らず未だ", "未知なり", "知りて未だし"], "未[レ]知 → 未だ知らず　— 「未」は再読文字：はじめ「いまだ」、返って「ず」と二度読む"], ["将[レ]行", "将に行かんとす", "sai", "書き下し文は？（再読文字）", ["将に行くべし", "将て行く", "行きて将す", "将に行かず"], "将[レ]行 → 将に行かんとす　— 「将」は「まさに〜んとす」"], ["当[レ]学", "当に学ぶべし", "sai", "書き下し文は？（再読文字）", ["当に学ばんとす", "学びて当る", "当に学ばず", "学ぶに当たる"], "当[レ]学 → 当に学ぶべし　— 「当」は「まさに〜べし」"], ["宜[レ]慎", "宜しく慎むべし", "sai", "書き下し文は？（再読文字）", ["宜しく慎まんとす", "慎むこと宜し", "宜しく慎まず", "慎みて宜し"], "宜[レ]慎 → 宜しく慎むべし　— 「宜」は「よろしく〜べし」"], ["須[レ]努", "須らく努むべし", "sai", "書き下し文は？（再読文字）", ["須らく努めんとす", "努むるを須ゐる", "須らく努めず", "努めて須ふ"], "須[レ]努 → 須らく努むべし　— 「須」は「すべからく〜べし」"], ["盍[レ]帰", "盍ぞ帰らざる", "sai", "書き下し文は？（再読文字）", ["盍ぞ帰る", "帰りて盍ふ", "盍に帰るべし", "盍ぞ帰らんとす"], "盍[レ]帰 → 盍ぞ帰らざる　— 「盍」は「なんぞ〜ざる（どうして〜しないのか）」"]];
+var B=[["レ点のはたらきは？", "下の一字から、すぐ上の一字に返って読む", "ten", "", ["二字以上へだてて上に返る", "一二点をはさんでさらに上へ返る", "その字を読まない"], "レ点 ＝ 下の一字を先に読み、すぐ上の一字に返る（例：読[レ]書→書を読む）"], ["一二点のはたらきは？", "二字以上へだてて上に返る", "ten", "", ["下の一字から、すぐ上の一字に返る", "一二点をはさんでさらに上へ返る", "二度読む字につける"], "一・二点 ＝ 二字以上はなれた上の字に返る（例：読[二]論語[一]→論語を読む）"], ["上下点を使うのはどんな時？", "一二点をはさんで、さらに上に返る時", "ten", "", ["一字だけ返る時", "返らずに上から読む時", "置き字がある時"], "上・（中・）下点 ＝ 一二点をふくむ部分を読んでから、さらに上へ返る時に使う"], ["「一レ点」の読み方は？", "まずレ点で一字返り、次に一二点で返る", "ten", "", ["一二点を先に使い、レ点は使わない", "レ点と一点の字を読まない", "上から順に読む"], "一レ点 ＝ レ点の働きを先に使ってすぐ上の字（一点の字）へ返り、そのあと二点の字へ返る"], ["読[レ]書　読む順番は？", "書 → 読", "order", "", ["読 → 書", "どちらも読まない", "読 → 書 → 読"], "読[レ]書：レ点なので 書→読（書を読む）"], ["不[レ]可[レ]知　読む順番は？", "知 → 可 → 不", "order", "", ["不 → 可 → 知", "可 → 知 → 不", "知 → 不 → 可"], "レ点が続く時は下から順に：知→可→不（知るべからず）"], ["読[二]論語[一]　読む順番は？", "論 → 語 → 読", "order", "", ["読 → 論 → 語", "語 → 論 → 読", "論 → 読 → 語"], "一二点：論語（一）→読（二）"], ["百聞不[レ]如[二]一見[一]　読む順番は？", "百 聞 → 一 見 → 如 → 不", "order", "", ["百 聞 → 不 → 如 → 一 見", "一 見 → 百 聞 → 如 → 不", "百 聞 → 如 → 一 見 → 不"], "百聞→一見（一）→如（二）→不（レ）"], ["使[二]人読[一レ]書　読む順番は？", "人 → 書 → 読 → 使", "order", "", ["使 → 人 → 読 → 書", "人 → 読 → 書 → 使", "書 → 読 → 人 → 使"], "人→書→読（一レ：レで返る）→使（二）"], ["置き字はどれ？", "而", "oki", "", ["不", "有", "読"], "而・於・于・乎・矣・焉 などは訓読で読まない置き字（文によって読む字もある）。不・有は読む"], ["「学而時習之」の「而」は書き下し文でどうなる？", "書かない（送り仮名「て」で表す）", "oki", "", ["「しかうして」と必ず書く", "「而」とそのまま書く", "「なんぢ」と読む"], "而は置き字。前の送り仮名（学び「て」）で意味を表し、書き下し文には書かない"], ["「施於人」の「於」は？", "読まない置き字（場所・相手を表す）", "oki", "", ["「おいて」と必ず読む", "打ち消しの字", "再読文字"], "於は置き字。下の語に送り仮名「に・より・を」をつけて表す（人に施す）"], ["再読文字とは？", "一字を二度読む字", "sai", "", ["読まない字", "二字で一語として読む字", "返り点のない字"], "再読文字 ＝ 一度目は返り点を無視して副詞として読み、返ってもう一度助動詞などとして読む字（未・将・当・応・宜・須・猶・盍 など）"], ["再読文字「未」の読み方は？", "いまだ〜ず", "sai", "", ["まさに〜んとす", "まさに〜べし", "なほ〜のごとし"], "未 ＝ いまだ〜ず（まだ〜ない）"], ["再読文字「将」「且」の読み方は？", "まさに〜んとす", "sai", "", ["いまだ〜ず", "よろしく〜べし", "すべからく〜べし"], "将・且 ＝ まさに〜んとす（今にも〜しようとする）"], ["再読文字「当」「応」の読み方は？", "まさに〜べし", "sai", "", ["まさに〜んとす", "なんぞ〜ざる", "いまだ〜ず"], "当 ＝ まさに〜べし（当然〜すべきだ）、応 ＝ まさに〜べし（きっと〜だろう）"], ["再読文字「宜」の読み方は？", "よろしく〜べし", "sai", "", ["すべからく〜べし", "なほ〜のごとし", "まさに〜んとす"], "宜 ＝ よろしく〜べし（〜するのがよい）"], ["再読文字「須」の読み方は？", "すべからく〜べし", "sai", "", ["よろしく〜べし", "いまだ〜ず", "なんぞ〜ざる"], "須 ＝ すべからく〜べし（ぜひ〜する必要がある）"], ["再読文字「猶」「由」の読み方は？", "なほ〜のごとし", "sai", "", ["いまだ〜ず", "まさに〜べし", "よろしく〜べし"], "猶・由 ＝ なほ〜のごとし（ちょうど〜のようだ）"], ["再読文字「盍」の読み方は？", "なんぞ〜ざる", "sai", "", ["まさに〜んとす", "いまだ〜ず", "すべからく〜べし"], "盍 ＝ なんぞ〜ざる（どうして〜しないのか）"], ["白文とは？", "返り点も送り仮名もない、漢字だけの文", "yogo", "", ["返り点と送り仮名をつけた文", "日本語の語順に直した文", "ひらがなだけの文"], "白文 ＝ 漢字だけの原文。訓読文 ＝ 白文に返り点・送り仮名をつけた文。書き下し文 ＝ 日本語の語順で漢字かな交じりに直した文"], ["書き下し文とは？", "訓読のとおり、漢字かな交じりの日本語の文に直したもの", "yogo", "", ["漢字だけの原文", "返り点だけをつけた文", "現代語に訳した文"], "書き下し文は歴史的仮名遣いで書き、送り仮名や助詞・助動詞にあたる字はひらがなにする"], ["書き下し文で、ひらがなに直す字は？", "不（ず）・也（なり）など助詞・助動詞にあたる字", "yogo", "", ["名詞の字", "動詞の字", "返り点のついた字ぜんぶ"], "助詞・助動詞にあたる漢字（不・也・可・之〈の〉・与〈と〉など）はひらがなで書く"], ["訓読で送り仮名はどこにどう書く？", "漢字の右下に、歴史的仮名遣いのカタカナで", "yogo", "", ["漢字の左下に、ひらがなで", "漢字の上に、現代仮名遣いで", "文の終わりにまとめて"], "送り仮名は右下にカタカナ（歴史的仮名遣い）。返り点は左下につける"]];
+var REGS={"a": [["", "ぜんぶ"], ["re", "レ点"], ["ichini", "一二点・一レ点"], ["sai", "再読文字"]], "b": [["", "ぜんぶ"], ["ten", "返り点のきまり"], ["order", "読む順番"], ["oki", "置き字"], ["sai", "再読文字"], ["yogo", "白文・書き下し文"]]};
+function K(s){return esc(s).replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>')}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var mode='a',REG='',Q=[],qi=0,ok=0,miss=[],lastMiss=[],done=false,t0=0;
+var S={};try{S=JSON.parse(localStorage.getItem('kaeriten_rec')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('kaeriten_rec',JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function items(){return mode=='a'?A:B}
+function fillReg(){$('reg').innerHTML=REGS[mode].map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');REG=''}
+function showRec(){var b=S['best_'+mode+(REG||'')];$('rec').textContent=b?('この形式のいちばんよい正解率：'+b+'％（このブラウザの中だけ）'):'記録はこのブラウザの中にだけ保存します。'}
+function pool(){return items().map(function(d,i){return i}).filter(function(i){return !REG||items()[i][2]==REG})}
+function ans(i){return items()[i][1]}
+function opts(i){var d=items()[i];return shuf([d[1]].concat(shuf(d[4]).slice(0,3)))}
+function expl(i){return items()[i][5]}
+document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;fillReg();$('play').classList.add('hide');$('res').classList.add('hide');$('retry').classList.add('hide');showRec()}});
+function begin(list){Q=list;qi=0;ok=0;miss=[];t0=Date.now();$('res').classList.add('hide');$('retry').classList.add('hide');$('play').classList.remove('hide');ask();try{gtag('event','kaeriten_start',{mode:mode,n:Q.length,reg:REG||'all'})}catch(e){}}
+$('reg').onchange=function(){REG=$('reg').value;showRec()};
+$('start').onclick=function(){REG=$('reg').value;var n=+$('cnt').value,l=shuf(pool());begin(n?l.slice(0,n):l)};
+$('retry').onclick=function(){begin(shuf(lastMiss))};
+function ask(){var i=Q[qi],d=items()[i];done=false;
+ $('pos').textContent=(qi+1)+' / '+Q.length;$('score').textContent='正解 '+ok;$('pbar').style.width=(qi/Q.length*100)+'%';
+ $('q').innerHTML=K(d[0]);var L=d[0].replace(/\[[^\]]*\]/g,'').length;$('q').style.fontSize=L>12?'20px':L>6?'24px':'30px';$('qs').textContent=d[3]||'あてはまる物を選ぶ';
+ $('msg').textContent='';$('exp').textContent='';$('next').classList.add('hide');
+ var ch=$('ch');ch.innerHTML='';ch.className='ch l';
+ opts(i).forEach(function(v){var b=document.createElement('button');b.textContent=v;b.onclick=function(){pick(b,v)};ch.appendChild(b)})}
+function pick(b,v){if(done)return;done=true;var i=Q[qi],a=ans(i);
+ document.querySelectorAll('#ch button').forEach(function(x){if(x.textContent==a)x.classList.add('ok')});
+ if(v==a){ok++;$('msg').textContent='正解！';$('msg').style.color='#2e7d32'}else{b.classList.add('ng');miss.push(i);$('msg').textContent='ざんねん';$('msg').style.color='#c62828'}
+ $('exp').innerHTML=K(expl(i));$('score').textContent='正解 '+ok;$('next').classList.remove('hide');$('next').textContent=qi<Q.length-1?'つぎへ':'結果を見る'}
+$('next').onclick=function(){if(qi<Q.length-1){qi++;ask()}else finish()};
+function finish(){var pct=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-t0)/1000);$('play').classList.add('hide');
+ var k='best_'+mode+(REG||'');if(Q.length>=4&&(!S[k]||pct>S[k]))S[k]=pct;save();
+ var h='<p class="q">'+Q.length+'問中 '+ok+'問正解（'+pct+'％）</p><p class="qs">かかった時間 '+sec+'秒</p>';
+ if(miss.length){h+='<h2>まちがえた問題</h2><table>';miss.forEach(function(i){h+='<tr><td>'+K(expl(i))+'</td></tr>'});h+='</table>';lastMiss=miss.slice();$('retry').classList.remove('hide')}
+ else h+='<p class="qs" style="color:#2e7d32;font-weight:700">全問正解！</p>';
+ $('res').innerHTML=h;$('res').classList.remove('hide');showRec();
+ try{gtag('event','kaeriten_end',{mode:mode,n:Q.length,pct:pct})}catch(e){}}
+fillReg();showRec();
+window.__T={A:A,B:B,opts:opts,ans:ans,pool:pool};
+})();
+</script>
+</body>
+</html>
