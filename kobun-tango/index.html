@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古文単語クイズ 無料｜重要古語38問＋古今異義語21問（あはれ・をかし・ありがたし・やがて）</title>
+<meta name="description" content="登録なしで遊べる無料の古文単語クイズ。「あはれなり」「いみじ」「ゆかし」「つとめて」など重要古語の意味を選ぶ38問と、「ありがたし」「やがて」「なかなか」など今と意味がちがう古今異義語21問。解説・一覧表つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kobun-tango/">
+<meta property="og:title" content="古文単語クイズ（重要古語・古今異義語）">
+<meta property="og:description" content="登録なし。「ありがたし」の古文での意味は？ 2形式で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kobun-tango/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "古文単語クイズ", "url": "https://mirai-type-lab.github.io/kobun-tango/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "古文単語はいくつ覚えればいい？", "acceptedAnswer": {"@type": "Answer", "text": "定期テストや入試の基本では、よく出る重要古語から覚えるのが近道です。このページでは、形容詞・動詞・副詞の重要語と、今と意味がちがう「古今異義語」を練習できます。"}}, {"@type": "Question", "name": "古今異義語とは？", "acceptedAnswer": {"@type": "Answer", "text": "「ありがたし（めったにない）」「やがて（そのまま・すぐに）」のように、今も同じ形のことばがあるのに、古文では意味がちがうことばです。今の意味で読むとまちがえやすいので、テストによく出ます。"}}, {"@type": "Question", "name": "「をかし」と「あはれなり」のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "どちらも趣があることを表しますが、「をかし」は明るく知的な面白さ（枕草子）、「あはれなり」はしみじみと心に深く感じる気持ち（源氏物語）と説明されることが多いです。"}}, {"@type": "Question", "name": "「え〜ず」はどう訳す？", "acceptedAnswer": {"@type": "Answer", "text": "副詞「え」のあとに打ち消し（ず・じ・で など）が来ると「〜できない」と訳します。「え言はず」＝言うことができない。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:24px;font-weight:700;text-align:center;margin:10px 0 4px}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.ch.l{grid-template-columns:1fr}.ch.l button{font-size:15px;text-align:left;padding:10px 12px}
+.ch button{font-size:18px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.ch.s5{grid-template-columns:repeat(5,1fr)}.ch.s5 button{font-size:16px;padding:12px 2px}
+</style>
+<style>.q.sen{font-size:18px;word-break:keep-all;overflow-wrap:anywhere}.ch.s3{grid-template-columns:repeat(3,1fr)}.ch.s3 button{font-size:16px;padding:12px 2px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>古文単語クイズ</h1>
+<p class="sub">重要古語の意味・古今異義語（今と意味がちがう古語）｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="a" class="on">重要古語の意味</button>
+<button data-m="b">古今異義語</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="10">10問</option><option value="20">20問</option><option value="0">ぜんぶ</option></select><span>しゅるい</span><select id="reg"></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q sen" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>今と意味がちがう古語（古今異義語）</h2>
+<div class="card" style="overflow-x:auto">
+<table><thead><tr><th>古語</th><th>古文での意味</th><th>まちがえやすい今の意味</th></tr></thead><tbody>
+<tr><td style="font-weight:700">ありがたし</td><td>めったにない</td><td>感謝したい</td></tr>
+<tr><td style="font-weight:700">あたらし</td><td>惜しい・もったいない</td><td>新しい</td></tr>
+<tr><td style="font-weight:700">心にくし</td><td>奥ゆかしい・心ひかれる</td><td>憎らしい</td></tr>
+<tr><td style="font-weight:700">いたづらなり</td><td>むだだ・むなしい</td><td>ふざけて悪さをする</td></tr>
+<tr><td style="font-weight:700">うしろめたし</td><td>気がかりだ・不安だ</td><td>やましい・後ろ暗い</td></tr>
+<tr><td style="font-weight:700">やさし</td><td>恥ずかしい・優美だ</td><td>親切で思いやりがある</td></tr>
+<tr><td style="font-weight:700">おとなし</td><td>大人びている・思慮深い</td><td>静かで言うことをよく聞く</td></tr>
+<tr><td style="font-weight:700">さうざうし</td><td>物足りない・さびしい</td><td>騒がしい</td></tr>
+<tr><td style="font-weight:700">あさまし</td><td>驚きあきれる</td><td>卑しい・さもしい</td></tr>
+<tr><td style="font-weight:700">すさまじ</td><td>興ざめだ・殺風景だ</td><td>勢いがものすごい</td></tr>
+<tr><td style="font-weight:700">あながちなり</td><td>強引だ・ひたすらだ</td><td>必ずしも（〜ない）</td></tr>
+<tr><td style="font-weight:700">ののしる</td><td>大声で騒ぐ・評判になる</td><td>悪口を言う</td></tr>
+<tr><td style="font-weight:700">ことわる</td><td>筋道を立てて説明する・判断する</td><td>申し出を断る</td></tr>
+<tr><td style="font-weight:700">ためらふ</td><td>心を静める・体を休める</td><td>迷って決められない</td></tr>
+<tr><td style="font-weight:700">やがて</td><td>そのまま・すぐに</td><td>そのうち・いずれ</td></tr>
+<tr><td style="font-weight:700">なかなか</td><td>かえって・中途半端に</td><td>かなり・相当</td></tr>
+<tr><td style="font-weight:700">けしき</td><td>様子・気配・機嫌</td><td>山や川などのながめ</td></tr>
+<tr><td style="font-weight:700">年ごろ</td><td>長年・数年来</td><td>結婚にちょうどよい年齢</td></tr>
+<tr><td style="font-weight:700">才（ざえ）</td><td>学問（特に漢学）</td><td>生まれつきの才能</td></tr>
+<tr><td style="font-weight:700">消息（せうそこ）</td><td>手紙・便り・訪問の取り次ぎ</td><td>人の行方や安否</td></tr>
+<tr><td style="font-weight:700">おほやけ</td><td>朝廷・天皇</td><td>社会全体・公共</td></tr>
+</tbody></table>
+<h2>よく出る重要古語</h2>
+<table><thead><tr><th>古語</th><th>意味</th></tr></thead><tbody>
+<tr><td style="font-weight:700">あはれなり</td><td>しみじみとした趣がある</td></tr>
+<tr><td style="font-weight:700">をかし</td><td>趣がある・興味をひかれる</td></tr>
+<tr><td style="font-weight:700">いみじ</td><td>程度がはなはだしい・とても</td></tr>
+<tr><td style="font-weight:700">うつくし</td><td>かわいらしい</td></tr>
+<tr><td style="font-weight:700">ゆかし</td><td>見たい・聞きたい・知りたい</td></tr>
+<tr><td style="font-weight:700">あやし</td><td>不思議だ・身分が低い</td></tr>
+<tr><td style="font-weight:700">をさなし</td><td>幼い・子どもっぽい</td></tr>
+<tr><td style="font-weight:700">つれづれなり</td><td>することがなく退屈だ</td></tr>
+<tr><td style="font-weight:700">うし</td><td>つらい・いやだ</td></tr>
+<tr><td style="font-weight:700">こころもとなし</td><td>待ち遠しい・じれったい</td></tr>
+<tr><td style="font-weight:700">わびし</td><td>さびしい・みすぼらしい</td></tr>
+<tr><td style="font-weight:700">あらまほし</td><td>理想的だ・望ましい</td></tr>
+<tr><td style="font-weight:700">はかなし</td><td>頼りない・あっけない</td></tr>
+<tr><td style="font-weight:700">ねんごろなり</td><td>心をこめている・親しい</td></tr>
+<tr><td style="font-weight:700">ながむ</td><td>もの思いにふける</td></tr>
+<tr><td style="font-weight:700">かしづく</td><td>大切に育てる・世話をする</td></tr>
+<tr><td style="font-weight:700">まかる</td><td>退出する（「行く」のへりくだった言い方）</td></tr>
+<tr><td style="font-weight:700">あくがる</td><td>心がさまよい出る・うわの空になる</td></tr>
+<tr><td style="font-weight:700">ときめく</td><td>寵愛を受けて栄える</td></tr>
+<tr><td style="font-weight:700">ぐす</td><td>連れて行く・伴う</td></tr>
+<tr><td style="font-weight:700">いらふ</td><td>答える・返事をする</td></tr>
+<tr><td style="font-weight:700">ちぎる</td><td>約束する</td></tr>
+<tr><td style="font-weight:700">おとなふ</td><td>訪れる・音を立てる</td></tr>
+<tr><td style="font-weight:700">ねぶ</td><td>大人びる・年をとる</td></tr>
+<tr><td style="font-weight:700">いと</td><td>とても・たいへん</td></tr>
+<tr><td style="font-weight:700">げに</td><td>本当に・なるほど</td></tr>
+<tr><td style="font-weight:700">つとめて</td><td>早朝・翌朝</td></tr>
+<tr><td style="font-weight:700">いかで</td><td>どうにかして・どうして</td></tr>
+<tr><td style="font-weight:700">さらなり</td><td>言うまでもない</td></tr>
+<tr><td style="font-weight:700">うつつ</td><td>現実</td></tr>
+<tr><td style="font-weight:700">え〜ず</td><td>〜できない</td></tr>
+<tr><td style="font-weight:700">な〜そ</td><td>〜するな</td></tr>
+<tr><td style="font-weight:700">よも〜じ</td><td>まさか〜ないだろう</td></tr>
+<tr><td style="font-weight:700">ふみ</td><td>手紙・漢詩・学問</td></tr>
+<tr><td style="font-weight:700">いとど</td><td>いっそう・ますます</td></tr>
+<tr><td style="font-weight:700">さながら</td><td>そっくりそのまま・全部</td></tr>
+<tr><td style="font-weight:700">あまた</td><td>たくさん</td></tr>
+<tr><td style="font-weight:700">やうやう</td><td>しだいに・だんだん</td></tr>
+</tbody></table>
+<p class="note">意味は中学・高校の古文でよく使われる訳をのせています。ことばによってはほかの意味もあるので、文の流れで決めましょう。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>古文単語はいくつ覚えればいい？</dt><dd>定期テストや入試の基本では、よく出る重要古語から覚えるのが近道です。このページでは、形容詞・動詞・副詞の重要語と、今と意味がちがう「古今異義語」を練習できます。</dd><dt>古今異義語とは？</dt><dd>「ありがたし（めったにない）」「やがて（そのまま・すぐに）」のように、今も同じ形のことばがあるのに、古文では意味がちがうことばです。今の意味で読むとまちがえやすいので、テストによく出ます。</dd><dt>「をかし」と「あはれなり」のちがいは？</dt><dd>どちらも趣があることを表しますが、「をかし」は明るく知的な面白さ（枕草子）、「あはれなり」はしみじみと心に深く感じる気持ち（源氏物語）と説明されることが多いです。</dd><dt>「え〜ず」はどう訳す？</dt><dd>副詞「え」のあとに打ち消し（ず・じ・で など）が来ると「〜できない」と訳します。「え言はず」＝言うことができない。</dd></dl>
+<h2>ほかのクイズ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/kakarimusubi/?utm_source=kobun-tango&amp;utm_medium=site&amp;utm_campaign=kakarimusubi">係り結びクイズ</a><a href="https://mirai-type-lab.github.io/kanazukai/?utm_source=kobun-tango&amp;utm_medium=site&amp;utm_campaign=kanazukai">歴史的仮名遣いクイズ</a><a href="https://mirai-type-lab.github.io/kokugo-jodoushi/?utm_source=kobun-tango&amp;utm_medium=site&amp;utm_campaign=kokugo-jodoushi">助動詞クイズ（国語）</a><a href="https://mirai-type-lab.github.io/keigo/?utm_source=kobun-tango&amp;utm_medium=site&amp;utm_campaign=keigo">敬語クイズ</a><a href="https://mirai-type-lab.github.io/yojijukugo/?utm_source=kobun-tango&amp;utm_medium=site&amp;utm_campaign=yojijukugo">四字熟語クイズ</a><a href="https://mirai-type-lab.github.io/kotowaza/?utm_source=kobun-tango&amp;utm_medium=site&amp;utm_campaign=kotowaza">ことわざクイズ</a><a href="https://mirai-type-lab.github.io/hyogen/?utm_source=kobun-tango&amp;utm_medium=site&amp;utm_campaign=hyogen">表現技法クイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var A=[["あはれなり", "しみじみとした趣がある", "keiyo", "古文での意味は？", ["程度がはなはだしい・とても", "かわいらしい", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "幼い・子どもっぽい", "することがなく退屈だ", "つらい・いやだ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "理想的だ・望ましい", "頼りない・あっけない", "心をこめている・親しい"], "あはれなり ＝ しみじみとした趣がある　— 心に深く感じる気持ち。「もののあはれ」"], ["をかし", "趣がある・興味をひかれる", "keiyo", "古文での意味は？", ["程度がはなはだしい・とても", "かわいらしい", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "幼い・子どもっぽい", "することがなく退屈だ", "つらい・いやだ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "理想的だ・望ましい", "頼りない・あっけない", "心をこめている・親しい"], "をかし ＝ 趣がある・興味をひかれる　— 明るく知的な趣。枕草子の「いとをかし」"], ["いみじ", "程度がはなはだしい・とても", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "かわいらしい", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "幼い・子どもっぽい", "することがなく退屈だ", "つらい・いやだ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "理想的だ・望ましい", "頼りない・あっけない", "心をこめている・親しい"], "いみじ ＝ 程度がはなはだしい・とても　— よい意味にも悪い意味にも使う（すばらしい／ひどい）"], ["うつくし", "かわいらしい", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "程度がはなはだしい・とても", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "幼い・子どもっぽい", "することがなく退屈だ", "つらい・いやだ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "理想的だ・望ましい", "頼りない・あっけない", "心をこめている・親しい"], "うつくし ＝ かわいらしい　— 竹取物語「いとうつくしうてゐたり」。小さい物をかわいく思う気持ち"], ["ゆかし", "見たい・聞きたい・知りたい", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "程度がはなはだしい・とても", "かわいらしい", "不思議だ・身分が低い", "幼い・子どもっぽい", "することがなく退屈だ", "つらい・いやだ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "理想的だ・望ましい", "頼りない・あっけない", "心をこめている・親しい"], "ゆかし ＝ 見たい・聞きたい・知りたい　— 心がひかれて、そこへ行きたい気持ち"], ["あやし", "不思議だ・身分が低い", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "程度がはなはだしい・とても", "かわいらしい", "見たい・聞きたい・知りたい", "幼い・子どもっぽい", "することがなく退屈だ", "つらい・いやだ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "理想的だ・望ましい", "頼りない・あっけない", "心をこめている・親しい"], "あやし ＝ 不思議だ・身分が低い　— 「怪し」と「賤し」の二つの意味がある"], ["をさなし", "幼い・子どもっぽい", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "程度がはなはだしい・とても", "かわいらしい", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "することがなく退屈だ", "つらい・いやだ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "理想的だ・望ましい", "頼りない・あっけない", "心をこめている・親しい"], "をさなし ＝ 幼い・子どもっぽい"], ["つれづれなり", "することがなく退屈だ", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "程度がはなはだしい・とても", "かわいらしい", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "幼い・子どもっぽい", "つらい・いやだ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "理想的だ・望ましい", "頼りない・あっけない", "心をこめている・親しい"], "つれづれなり ＝ することがなく退屈だ　— 徒然草「つれづれなるままに」"], ["うし", "つらい・いやだ", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "程度がはなはだしい・とても", "かわいらしい", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "幼い・子どもっぽい", "することがなく退屈だ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "理想的だ・望ましい", "頼りない・あっけない", "心をこめている・親しい"], "うし ＝ つらい・いやだ　— 「憂し」"], ["こころもとなし", "待ち遠しい・じれったい", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "程度がはなはだしい・とても", "かわいらしい", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "幼い・子どもっぽい", "することがなく退屈だ", "つらい・いやだ", "さびしい・みすぼらしい", "理想的だ・望ましい", "頼りない・あっけない", "心をこめている・親しい"], "こころもとなし ＝ 待ち遠しい・じれったい　— 気持ちが落ち着かない様子"], ["わびし", "さびしい・みすぼらしい", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "程度がはなはだしい・とても", "かわいらしい", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "幼い・子どもっぽい", "することがなく退屈だ", "つらい・いやだ", "待ち遠しい・じれったい", "理想的だ・望ましい", "頼りない・あっけない", "心をこめている・親しい"], "わびし ＝ さびしい・みすぼらしい　— 思うようにならずつらい気持ちも表す"], ["あらまほし", "理想的だ・望ましい", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "程度がはなはだしい・とても", "かわいらしい", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "幼い・子どもっぽい", "することがなく退屈だ", "つらい・いやだ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "頼りない・あっけない", "心をこめている・親しい"], "あらまほし ＝ 理想的だ・望ましい　— 「あり＋まほし（〜したい）」から"], ["はかなし", "頼りない・あっけない", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "程度がはなはだしい・とても", "かわいらしい", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "幼い・子どもっぽい", "することがなく退屈だ", "つらい・いやだ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "理想的だ・望ましい", "心をこめている・親しい"], "はかなし ＝ 頼りない・あっけない"], ["ねんごろなり", "心をこめている・親しい", "keiyo", "古文での意味は？", ["しみじみとした趣がある", "趣がある・興味をひかれる", "程度がはなはだしい・とても", "かわいらしい", "見たい・聞きたい・知りたい", "不思議だ・身分が低い", "幼い・子どもっぽい", "することがなく退屈だ", "つらい・いやだ", "待ち遠しい・じれったい", "さびしい・みすぼらしい", "理想的だ・望ましい", "頼りない・あっけない"], "ねんごろなり ＝ 心をこめている・親しい"], ["ながむ", "もの思いにふける", "doushi", "古文での意味は？", ["大切に育てる・世話をする", "退出する（「行く」のへりくだった言い方）", "心がさまよい出る・うわの空になる", "寵愛を受けて栄える", "連れて行く・伴う", "答える・返事をする", "約束する", "訪れる・音を立てる", "大人びる・年をとる"], "ながむ ＝ もの思いにふける　— 「眺む」。ぼんやりと見ながら考えこむこと"], ["かしづく", "大切に育てる・世話をする", "doushi", "古文での意味は？", ["もの思いにふける", "退出する（「行く」のへりくだった言い方）", "心がさまよい出る・うわの空になる", "寵愛を受けて栄える", "連れて行く・伴う", "答える・返事をする", "約束する", "訪れる・音を立てる", "大人びる・年をとる"], "かしづく ＝ 大切に育てる・世話をする"], ["まかる", "退出する（「行く」のへりくだった言い方）", "doushi", "古文での意味は？", ["もの思いにふける", "大切に育てる・世話をする", "心がさまよい出る・うわの空になる", "寵愛を受けて栄える", "連れて行く・伴う", "答える・返事をする", "約束する", "訪れる・音を立てる", "大人びる・年をとる"], "まかる ＝ 退出する（「行く」のへりくだった言い方）　— 「まかづ」とも"], ["あくがる", "心がさまよい出る・うわの空になる", "doushi", "古文での意味は？", ["もの思いにふける", "大切に育てる・世話をする", "退出する（「行く」のへりくだった言い方）", "寵愛を受けて栄える", "連れて行く・伴う", "答える・返事をする", "約束する", "訪れる・音を立てる", "大人びる・年をとる"], "あくがる ＝ 心がさまよい出る・うわの空になる　— 今の「あこがれる」のもと"], ["ときめく", "寵愛を受けて栄える", "doushi", "古文での意味は？", ["もの思いにふける", "大切に育てる・世話をする", "退出する（「行く」のへりくだった言い方）", "心がさまよい出る・うわの空になる", "連れて行く・伴う", "答える・返事をする", "約束する", "訪れる・音を立てる", "大人びる・年をとる"], "ときめく ＝ 寵愛を受けて栄える　— 「時めく」。時流にのって栄える"], ["ぐす", "連れて行く・伴う", "doushi", "古文での意味は？", ["もの思いにふける", "大切に育てる・世話をする", "退出する（「行く」のへりくだった言い方）", "心がさまよい出る・うわの空になる", "寵愛を受けて栄える", "答える・返事をする", "約束する", "訪れる・音を立てる", "大人びる・年をとる"], "ぐす ＝ 連れて行く・伴う　— 「具す」"], ["いらふ", "答える・返事をする", "doushi", "古文での意味は？", ["もの思いにふける", "大切に育てる・世話をする", "退出する（「行く」のへりくだった言い方）", "心がさまよい出る・うわの空になる", "寵愛を受けて栄える", "連れて行く・伴う", "約束する", "訪れる・音を立てる", "大人びる・年をとる"], "いらふ ＝ 答える・返事をする　— 「答ふ」"], ["ちぎる", "約束する", "doushi", "古文での意味は？", ["もの思いにふける", "大切に育てる・世話をする", "退出する（「行く」のへりくだった言い方）", "心がさまよい出る・うわの空になる", "寵愛を受けて栄える", "連れて行く・伴う", "答える・返事をする", "訪れる・音を立てる", "大人びる・年をとる"], "ちぎる ＝ 約束する　— 「契る」。将来をかたく約束すること"], ["おとなふ", "訪れる・音を立てる", "doushi", "古文での意味は？", ["もの思いにふける", "大切に育てる・世話をする", "退出する（「行く」のへりくだった言い方）", "心がさまよい出る・うわの空になる", "寵愛を受けて栄える", "連れて行く・伴う", "答える・返事をする", "約束する", "大人びる・年をとる"], "おとなふ ＝ 訪れる・音を立てる　— 「音なふ」"], ["ねぶ", "大人びる・年をとる", "doushi", "古文での意味は？", ["もの思いにふける", "大切に育てる・世話をする", "退出する（「行く」のへりくだった言い方）", "心がさまよい出る・うわの空になる", "寵愛を受けて栄える", "連れて行く・伴う", "答える・返事をする", "約束する", "訪れる・音を立てる"], "ねぶ ＝ 大人びる・年をとる"], ["いと", "とても・たいへん", "fukushi", "古文での意味は？", ["本当に・なるほど", "早朝・翌朝", "どうにかして・どうして", "言うまでもない", "現実", "〜できない", "〜するな", "まさか〜ないだろう", "手紙・漢詩・学問", "そっくりそのまま・全部", "たくさん", "しだいに・だんだん"], "いと ＝ とても・たいへん　— 下に否定があると「それほど〜ない」"], ["げに", "本当に・なるほど", "fukushi", "古文での意味は？", ["とても・たいへん", "早朝・翌朝", "どうにかして・どうして", "言うまでもない", "現実", "〜できない", "〜するな", "まさか〜ないだろう", "手紙・漢詩・学問", "いっそう・ますます", "そっくりそのまま・全部", "たくさん", "しだいに・だんだん"], "げに ＝ 本当に・なるほど"], ["つとめて", "早朝・翌朝", "fukushi", "古文での意味は？", ["とても・たいへん", "本当に・なるほど", "どうにかして・どうして", "言うまでもない", "現実", "〜できない", "〜するな", "まさか〜ないだろう", "手紙・漢詩・学問", "いっそう・ますます", "そっくりそのまま・全部", "たくさん", "しだいに・だんだん"], "つとめて ＝ 早朝・翌朝　— 枕草子「冬はつとめて」"], ["いかで", "どうにかして・どうして", "fukushi", "古文での意味は？", ["とても・たいへん", "本当に・なるほど", "早朝・翌朝", "言うまでもない", "現実", "〜できない", "〜するな", "まさか〜ないだろう", "手紙・漢詩・学問", "いっそう・ますます", "そっくりそのまま・全部", "たくさん", "しだいに・だんだん"], "いかで ＝ どうにかして・どうして"], ["さらなり", "言うまでもない", "fukushi", "古文での意味は？", ["とても・たいへん", "本当に・なるほど", "早朝・翌朝", "どうにかして・どうして", "現実", "〜できない", "〜するな", "まさか〜ないだろう", "手紙・漢詩・学問", "いっそう・ますます", "そっくりそのまま・全部", "たくさん", "しだいに・だんだん"], "さらなり ＝ 言うまでもない　— 「言へばさらなり」"], ["うつつ", "現実", "fukushi", "古文での意味は？", ["とても・たいへん", "本当に・なるほど", "早朝・翌朝", "どうにかして・どうして", "言うまでもない", "〜できない", "〜するな", "まさか〜ないだろう", "手紙・漢詩・学問", "いっそう・ますます", "そっくりそのまま・全部", "たくさん", "しだいに・だんだん"], "うつつ ＝ 現実　— 「夢かうつつか」"], ["え〜ず", "〜できない", "fukushi", "古文での意味は？", ["とても・たいへん", "本当に・なるほど", "早朝・翌朝", "どうにかして・どうして", "言うまでもない", "現実", "〜するな", "まさか〜ないだろう", "手紙・漢詩・学問", "いっそう・ますます", "そっくりそのまま・全部", "たくさん", "しだいに・だんだん"], "え〜ず ＝ 〜できない　— 「え」＋打ち消しで不可能を表す"], ["な〜そ", "〜するな", "fukushi", "古文での意味は？", ["とても・たいへん", "本当に・なるほど", "早朝・翌朝", "どうにかして・どうして", "言うまでもない", "現実", "〜できない", "まさか〜ないだろう", "手紙・漢詩・学問", "いっそう・ますます", "そっくりそのまま・全部", "たくさん", "しだいに・だんだん"], "な〜そ ＝ 〜するな　— やわらかい禁止"], ["よも〜じ", "まさか〜ないだろう", "fukushi", "古文での意味は？", ["とても・たいへん", "本当に・なるほど", "早朝・翌朝", "どうにかして・どうして", "言うまでもない", "現実", "〜できない", "〜するな", "手紙・漢詩・学問", "いっそう・ますます", "そっくりそのまま・全部", "たくさん", "しだいに・だんだん"], "よも〜じ ＝ まさか〜ないだろう"], ["ふみ", "手紙・漢詩・学問", "fukushi", "古文での意味は？", ["とても・たいへん", "本当に・なるほど", "早朝・翌朝", "どうにかして・どうして", "言うまでもない", "現実", "〜できない", "〜するな", "まさか〜ないだろう", "いっそう・ますます", "そっくりそのまま・全部", "たくさん", "しだいに・だんだん"], "ふみ ＝ 手紙・漢詩・学問　— 「文」"], ["いとど", "いっそう・ますます", "fukushi", "古文での意味は？", ["本当に・なるほど", "早朝・翌朝", "どうにかして・どうして", "言うまでもない", "現実", "〜できない", "〜するな", "まさか〜ないだろう", "手紙・漢詩・学問", "そっくりそのまま・全部", "たくさん"], "いとど ＝ いっそう・ますます"], ["さながら", "そっくりそのまま・全部", "fukushi", "古文での意味は？", ["とても・たいへん", "本当に・なるほど", "早朝・翌朝", "どうにかして・どうして", "言うまでもない", "現実", "〜できない", "〜するな", "まさか〜ないだろう", "手紙・漢詩・学問", "いっそう・ますます", "たくさん", "しだいに・だんだん"], "さながら ＝ そっくりそのまま・全部"], ["あまた", "たくさん", "fukushi", "古文での意味は？", ["とても・たいへん", "本当に・なるほど", "早朝・翌朝", "どうにかして・どうして", "言うまでもない", "現実", "〜できない", "〜するな", "まさか〜ないだろう", "手紙・漢詩・学問", "いっそう・ますます", "そっくりそのまま・全部", "しだいに・だんだん"], "あまた ＝ たくさん　— 「数多」"], ["やうやう", "しだいに・だんだん", "fukushi", "古文での意味は？", ["とても・たいへん", "本当に・なるほど", "早朝・翌朝", "どうにかして・どうして", "言うまでもない", "現実", "〜できない", "〜するな", "まさか〜ないだろう", "手紙・漢詩・学問", "そっくりそのまま・全部", "たくさん"], "やうやう ＝ しだいに・だんだん　— 枕草子「やうやう白くなりゆく山ぎは」"]];
+var B=[["ありがたし", "めったにない", "keiyo", "古文での意味は？（今の意味とちがう）", ["感謝したい", "手に入れやすい"], "ありがたし（古文）＝ めったにない　— 「有り難し」＝あることが難しい。今の「感謝」の意味は後の時代から"], ["あたらし", "惜しい・もったいない", "keiyo", "古文での意味は？（今の意味とちがう）", ["新しい", "めずらしい"], "あたらし（古文）＝ 惜しい・もったいない　— 「可惜し」。今の「新しい」は古文では「あらたし」"], ["心にくし", "奥ゆかしい・心ひかれる", "keiyo", "古文での意味は？（今の意味とちがう）", ["憎らしい", "気味が悪い"], "心にくし（古文）＝ 奥ゆかしい・心ひかれる　— 相手が立派で、こちらが気になるほどの様子"], ["いたづらなり", "むだだ・むなしい", "keiyo", "古文での意味は？（今の意味とちがう）", ["ふざけて悪さをする", "とても忙しい"], "いたづらなり（古文）＝ むだだ・むなしい　— 「いたづらになる」＝死ぬ、の意味も"], ["うしろめたし", "気がかりだ・不安だ", "keiyo", "古文での意味は？（今の意味とちがう）", ["やましい・後ろ暗い", "安心だ"], "うしろめたし（古文）＝ 気がかりだ・不安だ　— 先のことが心配な気持ち"], ["やさし", "恥ずかしい・優美だ", "keiyo", "古文での意味は？（今の意味とちがう）", ["親切で思いやりがある", "簡単だ"], "やさし（古文）＝ 恥ずかしい・優美だ　— もとは「身がやせるほどつらい・恥ずかしい」"], ["おとなし", "大人びている・思慮深い", "keiyo", "古文での意味は？（今の意味とちがう）", ["静かで言うことをよく聞く", "幼い"], "おとなし（古文）＝ 大人びている・思慮深い　— 「大人し」"], ["さうざうし", "物足りない・さびしい", "keiyo", "古文での意味は？（今の意味とちがう）", ["騒がしい", "満ち足りている"], "さうざうし（古文）＝ 物足りない・さびしい　— 「騒々しい」とは別のことば"], ["あさまし", "驚きあきれる", "keiyo", "古文での意味は？（今の意味とちがう）", ["卑しい・さもしい", "うらやましい"], "あさまし（古文）＝ 驚きあきれる　— よい事にも悪い事にも、意外さに驚く気持ち"], ["すさまじ", "興ざめだ・殺風景だ", "keiyo", "古文での意味は？（今の意味とちがう）", ["勢いがものすごい", "楽しい"], "すさまじ（古文）＝ 興ざめだ・殺風景だ　— 枕草子「すさまじきもの」"], ["あながちなり", "強引だ・ひたすらだ", "keiyo", "古文での意味は？（今の意味とちがう）", ["必ずしも（〜ない）", "少しだけ"], "あながちなり（古文）＝ 強引だ・ひたすらだ　— 今の「あながち〜ない」の使い方は後の時代から"], ["ののしる", "大声で騒ぐ・評判になる", "other", "古文での意味は？（今の意味とちがう）", ["悪口を言う", "静かにささやく"], "ののしる（古文）＝ 大声で騒ぐ・評判になる　— 「世にののしる」＝世間で評判になる"], ["ことわる", "筋道を立てて説明する・判断する", "other", "古文での意味は？（今の意味とちがう）", ["申し出を断る", "約束をやぶる"], "ことわる（古文）＝ 筋道を立てて説明する・判断する　— 「理（ことわり）」から"], ["ためらふ", "心を静める・体を休める", "other", "古文での意味は？（今の意味とちがう）", ["迷って決められない", "急いで行く"], "ためらふ（古文）＝ 心を静める・体を休める　— 気持ちや病気を落ち着かせること"], ["やがて", "そのまま・すぐに", "other", "古文での意味は？（今の意味とちがう）", ["そのうち・いずれ", "ずっと後になって"], "やがて（古文）＝ そのまま・すぐに　— 今の「まもなく・いずれ」とは違う"], ["なかなか", "かえって・中途半端に", "other", "古文での意味は？（今の意味とちがう）", ["かなり・相当", "いつまでも"], "なかなか（古文）＝ かえって・中途半端に　— 「なかなかなり」＝中途半端だ"], ["けしき", "様子・気配・機嫌", "other", "古文での意味は？（今の意味とちがう）", ["山や川などのながめ", "季節"], "けしき（古文）＝ 様子・気配・機嫌　— 「気色」。今の「景色」とは違う"], ["年ごろ", "長年・数年来", "other", "古文での意味は？（今の意味とちがう）", ["結婚にちょうどよい年齢", "若いころ"], "年ごろ（古文）＝ 長年・数年来　— 「月ごろ」＝数か月来、「日ごろ」＝数日来"], ["才（ざえ）", "学問（特に漢学）", "other", "古文での意味は？（今の意味とちがう）", ["生まれつきの才能", "財産"], "才（ざえ）（古文）＝ 学問（特に漢学）　— 漢詩文の学問を指すことが多い"], ["消息（せうそこ）", "手紙・便り・訪問の取り次ぎ", "other", "古文での意味は？（今の意味とちがう）", ["人の行方や安否", "うわさ話"], "消息（せうそこ）（古文）＝ 手紙・便り・訪問の取り次ぎ　— 「消息す」＝手紙を出す・訪ねる"], ["おほやけ", "朝廷・天皇", "other", "古文での意味は？（今の意味とちがう）", ["社会全体・公共", "自分の家"], "おほやけ（古文）＝ 朝廷・天皇　— ⇔「わたくし（私的なこと）」"]];
+var REGS={"a": [["", "ぜんぶ"], ["keiyo", "形容詞・形容動詞"], ["doushi", "動詞"], ["fukushi", "副詞・名詞・呼応"]], "b": [["", "ぜんぶ"], ["keiyo", "形容詞・形容動詞"], ["other", "動詞・副詞・名詞"]]};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var mode='a',REG='',Q=[],qi=0,ok=0,miss=[],lastMiss=[],done=false,t0=0;
+var S={};try{S=JSON.parse(localStorage.getItem('kobun-tango_rec')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('kobun-tango_rec',JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function items(){return mode=='a'?A:B}
+function fillReg(){$('reg').innerHTML=REGS[mode].map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');REG=''}
+function showRec(){var b=S['best_'+mode+(REG||'')];$('rec').textContent=b?('この形式のいちばんよい正解率：'+b+'％（このブラウザの中だけ）'):'記録はこのブラウザの中にだけ保存します。'}
+function pool(){return items().map(function(d,i){return i}).filter(function(i){return !REG||items()[i][2]==REG})}
+function ans(i){return items()[i][1]}
+function opts(i){var d=items()[i];return shuf([d[1]].concat(shuf(d[4]).slice(0,3)))}
+function expl(i){return items()[i][5]}
+document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;fillReg();$('play').classList.add('hide');$('res').classList.add('hide');$('retry').classList.add('hide');showRec()}});
+function begin(list){Q=list;qi=0;ok=0;miss=[];t0=Date.now();$('res').classList.add('hide');$('retry').classList.add('hide');$('play').classList.remove('hide');ask();try{gtag('event','kobun-tango_start',{mode:mode,n:Q.length,reg:REG||'all'})}catch(e){}}
+$('reg').onchange=function(){REG=$('reg').value;showRec()};
+$('start').onclick=function(){REG=$('reg').value;var n=+$('cnt').value,l=shuf(pool());begin(n?l.slice(0,n):l)};
+$('retry').onclick=function(){begin(shuf(lastMiss))};
+function ask(){var i=Q[qi],d=items()[i];done=false;
+ $('pos').textContent=(qi+1)+' / '+Q.length;$('score').textContent='正解 '+ok;$('pbar').style.width=(qi/Q.length*100)+'%';
+ $('q').textContent=d[0];$('q').style.fontSize=d[0].length>8?'22px':'28px';$('qs').textContent=d[3]||'あてはまる物を選ぶ';
+ $('msg').textContent='';$('exp').textContent='';$('next').classList.add('hide');
+ var ch=$('ch');ch.innerHTML='';ch.className='ch l';
+ opts(i).forEach(function(v){var b=document.createElement('button');b.textContent=v;b.onclick=function(){pick(b,v)};ch.appendChild(b)})}
+function pick(b,v){if(done)return;done=true;var i=Q[qi],a=ans(i);
+ document.querySelectorAll('#ch button').forEach(function(x){if(x.textContent==a)x.classList.add('ok')});
+ if(v==a){ok++;$('msg').textContent='正解！';$('msg').style.color='#2e7d32'}else{b.classList.add('ng');miss.push(i);$('msg').textContent='ざんねん';$('msg').style.color='#c62828'}
+ $('exp').textContent=expl(i);$('score').textContent='正解 '+ok;$('next').classList.remove('hide');$('next').textContent=qi<Q.length-1?'つぎへ':'結果を見る'}
+$('next').onclick=function(){if(qi<Q.length-1){qi++;ask()}else finish()};
+function finish(){var pct=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-t0)/1000);$('play').classList.add('hide');
+ var k='best_'+mode+(REG||'');if(Q.length>=4&&(!S[k]||pct>S[k]))S[k]=pct;save();
+ var h='<p class="q">'+Q.length+'問中 '+ok+'問正解（'+pct+'％）</p><p class="qs">かかった時間 '+sec+'秒</p>';
+ if(miss.length){h+='<h2>まちがえた問題</h2><table>';miss.forEach(function(i){h+='<tr><td>'+esc(expl(i))+'</td></tr>'});h+='</table>';lastMiss=miss.slice();$('retry').classList.remove('hide')}
+ else h+='<p class="qs" style="color:#2e7d32;font-weight:700">全問正解！</p>';
+ $('res').innerHTML=h;$('res').classList.remove('hide');showRec();
+ try{gtag('event','kobun-tango_end',{mode:mode,n:Q.length,pct:pct})}catch(e){}}
+fillReg();showRec();
+window.__T={A:A,B:B,opts:opts,ans:ans,pool:pool};
+})();
+</script>
+</body>
+</html>
