@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漢文の句法クイズ 無料｜書き下し・意味22問＋句形のきまり26問（否定・反語・使役・受身・比較・抑揚）</title>
+<meta name="description" content="登録なしで遊べる無料の漢文句法クイズ。否定・二重否定・部分否定、疑問・反語、使役・受身、比較・選択・抑揚・詠嘆の書き下し文と意味を選ぶ22問と、句形の読み方・はたらき26問。一覧表・解説つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kanbun-kuhou/">
+<meta property="og:title" content="漢文の句法クイズ（否定・反語・使役・受身・抑揚）">
+<meta property="og:description" content="登録なし。「豈〜哉」は疑問？反語？ 2形式で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kanbun-kuhou/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "漢文の句法クイズ", "url": "https://mirai-type-lab.github.io/kanbun-kuhou/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "句法（句形）とは？", "acceptedAnswer": {"@type": "Answer", "text": "漢文で、否定・疑問・反語・使役・受身などを表すときの決まった形です。目じるしになる字と読み方をセットで覚えます。"}}, {"@type": "Question", "name": "部分否定と全部否定の見分け方は？", "acceptedAnswer": {"@type": "Answer", "text": "否定の字（不など）が副詞（常・必・復など）より上なら部分否定（いつも〜とは限らない）、下なら全部否定（いつも〜ない）です。"}}, {"@type": "Question", "name": "疑問と反語の見分け方は？", "acceptedAnswer": {"@type": "Answer", "text": "文末を「〜ん（や）」と推量で読むのが反語の目じるしです。反語は「どうして〜だろうか、いや〜ない」と、問いの形で打ち消しを強めます。"}}, {"@type": "Question", "name": "抑揚形とは？", "acceptedAnswer": {"@type": "Answer", "text": "「AすらB且つ、況んやCをや」のように、軽いものをまず挙げて（抑）、重いものはなおさらだと強める（揚）形です。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:24px;font-weight:700;text-align:center;margin:10px 0 4px}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.ch.l{grid-template-columns:1fr}.ch.l button{font-size:15px;text-align:left;padding:10px 12px}
+.ch button{font-size:18px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.ch.s5{grid-template-columns:repeat(5,1fr)}.ch.s5 button{font-size:16px;padding:12px 2px}
+.k{font-size:.5em;color:#c62828;vertical-align:sub;font-weight:700;margin:0 1px}
+</style>
+<style>.q.sen{font-size:18px;word-break:keep-all;overflow-wrap:anywhere}.ch.s3{grid-template-columns:repeat(3,1fr)}.ch.s3 button{font-size:16px;padding:12px 2px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>漢文の句法クイズ</h1>
+<p class="sub">否定・反語・使役・受身・比較・抑揚｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="a" class="on">書き下し文・意味を選ぶ</button>
+<button data-m="b">句形の読み方・はたらき</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="10">10問</option><option value="20">20問</option><option value="0">ぜんぶ</option></select><span>しゅるい</span><select id="reg"></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q sen" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>おもな句法の一覧</h2>
+<div class="card" style="overflow-x:auto">
+<table><thead><tr><th>句法</th><th>目じるしの字</th><th>読み方</th></tr></thead><tbody>
+<tr><td style="font-weight:700">否定</td><td>不・弗／無・莫／非</td><td>ず／なし／〜にあらず</td></tr>
+<tr><td style="font-weight:700">禁止</td><td>勿・毋・無・莫</td><td>〜なかれ（〜するな）</td></tr>
+<tr><td style="font-weight:700">二重否定</td><td>無<span class="k">レ</span>不<span class="k">レ</span>〜・非<span class="k">レ</span>不<span class="k">レ</span>〜</td><td>〜ざる無し・〜ざるに非ず</td></tr>
+<tr><td style="font-weight:700">部分否定</td><td>不<span class="k">二</span>常〜<span class="k">一</span>・不<span class="k">二</span>必〜<span class="k">一</span></td><td>常には〜ず・必ずしも〜ず（〜とは限らない）</td></tr>
+<tr><td style="font-weight:700">全部否定</td><td>常不<span class="k">レ</span>〜・必不<span class="k">レ</span>〜</td><td>常に〜ず・必ず〜ず</td></tr>
+<tr><td style="font-weight:700">疑問</td><td>何・誰・安〜乎（哉・也）</td><td>なんぞ・たれか・いづくんぞ〜や（か）</td></tr>
+<tr><td style="font-weight:700">反語</td><td>豈・安・寧〜哉</td><td>あに・いづくんぞ〜ん（や）</td></tr>
+<tr><td style="font-weight:700">使役</td><td>使・令・教・遣</td><td>AをしてBしむ</td></tr>
+<tr><td style="font-weight:700">受身</td><td>見・被／為<span class="k">二</span>A所<span class="k">一レ</span>B</td><td>〜る・らる／AのBする所と為る</td></tr>
+<tr><td style="font-weight:700">比較</td><td>A不<span class="k">レ</span>如<span class="k">レ</span>B／〜於B</td><td>AはBに如かず／Bよりも〜</td></tr>
+<tr><td style="font-weight:700">選択</td><td>寧A、無B</td><td>寧ろAすとも、Bする無かれ</td></tr>
+<tr><td style="font-weight:700">限定</td><td>唯・惟・但・只〜耳</td><td>ただ〜のみ</td></tr>
+<tr><td style="font-weight:700">累加</td><td>不<span class="k">二</span>唯〜<span class="k">一</span></td><td>唯だに〜のみならず</td></tr>
+<tr><td style="font-weight:700">仮定</td><td>如・若／苟／縦／雖</td><td>もし〜ば／いやしくも〜ば／たとひ〜とも／〜といへども</td></tr>
+<tr><td style="font-weight:700">抑揚</td><td>A且B、況C乎</td><td>Aすら且つB、況んやCをや</td></tr>
+<tr><td style="font-weight:700">願望</td><td>願〜</td><td>願はくは〜ん・〜せよ</td></tr>
+<tr><td style="font-weight:700">詠嘆</td><td>嗚呼／〜哉／不<span class="k">二</span>亦〜<span class="k">一</span>乎</td><td>ああ／〜かな／亦た〜ずや</td></tr>
+</tbody></table>
+<p class="note">読み方は歴史的仮名遣い。教科書によって送り仮名が少しちがうことがあります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>句法（句形）とは？</dt><dd>漢文で、否定・疑問・反語・使役・受身などを表すときの決まった形です。目じるしになる字と読み方をセットで覚えます。</dd><dt>部分否定と全部否定の見分け方は？</dt><dd>否定の字（不など）が副詞（常・必・復など）より上なら部分否定（いつも〜とは限らない）、下なら全部否定（いつも〜ない）です。</dd><dt>疑問と反語の見分け方は？</dt><dd>文末を「〜ん（や）」と推量で読むのが反語の目じるしです。反語は「どうして〜だろうか、いや〜ない」と、問いの形で打ち消しを強めます。</dd><dt>抑揚形とは？</dt><dd>「AすらB且つ、況んやCをや」のように、軽いものをまず挙げて（抑）、重いものはなおさらだと強める（揚）形です。</dd></dl>
+<h2>ほかのクイズ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/kaeriten/?utm_source=kanbun-kuhou&amp;utm_medium=site&amp;utm_campaign=kaeriten">漢文の返り点クイズ</a><a href="https://mirai-type-lab.github.io/kobun-tango/?utm_source=kanbun-kuhou&amp;utm_medium=site&amp;utm_campaign=kobun-tango">古文単語クイズ</a><a href="https://mirai-type-lab.github.io/kakarimusubi/?utm_source=kanbun-kuhou&amp;utm_medium=site&amp;utm_campaign=kakarimusubi">係り結びクイズ</a><a href="https://mirai-type-lab.github.io/kanazukai/?utm_source=kanbun-kuhou&amp;utm_medium=site&amp;utm_campaign=kanazukai">歴史的仮名遣いクイズ</a><a href="https://mirai-type-lab.github.io/kokugo-jodoushi/?utm_source=kanbun-kuhou&amp;utm_medium=site&amp;utm_campaign=kokugo-jodoushi">助動詞クイズ（国語）</a><a href="https://mirai-type-lab.github.io/kojiseigo/?utm_source=kanbun-kuhou&amp;utm_medium=site&amp;utm_campaign=kojiseigo">故事成語クイズ</a><a href="https://mirai-type-lab.github.io/yojijukugo/?utm_source=kanbun-kuhou&amp;utm_medium=site&amp;utm_campaign=yojijukugo">四字熟語クイズ</a><a href="https://mirai-type-lab.github.io/kotowaza/?utm_source=kanbun-kuhou&amp;utm_medium=site&amp;utm_campaign=kotowaza">ことわざクイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var A=[["無[レ]人", "人無し", "hitei", "書き下し文は？", ["無き人", "人に無からず", "人を無くす"], "無[レ]人 → 人無し（人がいない）— 無・莫は「なし」"], ["非[レ]人", "人に非ず", "hitei", "書き下し文は？", ["人非ず", "非なる人", "人を非とす"], "非[レ]人 → 人に非ず（人ではない）— 非は「〜に非ず」と、上に「に」がつく"], ["勿[レ]言", "言ふ勿かれ", "hitei", "書き下し文は？", ["言はず", "言ふ無し", "勿きを言ふ"], "勿[レ]言 → 言ふ勿かれ（言うな）— 禁止「〜なかれ」"], ["無[レ]不[レ]知", "知らざる無し", "hitei", "書き下し文は？", ["知る無からず", "知らず無し", "知らざるに非ず"], "無[レ]不[レ]知 → 知らざる無し（知らないものはない＝みな知っている）— 二重否定"], ["非[レ]不[レ]能", "能はざるに非ず", "hitei", "書き下し文は？", ["能ふに非ず", "能はず非ず", "能はざる無し"], "非[レ]不[レ]能 → 能はざるに非ず（できないのではない）— 二重否定"], ["伯楽不[二]常有[一]", "伯楽はいつもいるとは限らない", "hitei", "意味は？", ["伯楽はいつもいない", "伯楽はいつもいる", "伯楽はいるはずがない"], "不[二]常有[一] → 常には有らず — 部分否定「常には〜ず」＝いつも〜とは限らない"], ["常不[レ]得", "いつも得られない", "hitei", "意味は？", ["いつも得られるとは限らない", "いつも得られる", "一度だけ得られる"], "常不[レ]得 → 常に得ず — 全部否定「常に〜ず」＝いつも〜ない"], ["勇者不[二]必有[一レ]仁", "勇気のある人に仁があるとは限らない", "hitei", "意味は？", ["勇気のある人には必ず仁がない", "勇気のある人には必ず仁がある", "仁のある人には必ず勇気がある"], "勇者は必ずしも仁有らず（論語）— 部分否定「必ずしも〜ず」＝必ず〜とは限らない"], ["兎不[レ]可[二]復得[一]", "兎復た得べからず", "hitei", "書き下し文は？", ["兎復た得ず可し", "兎を復た得べし", "兎得べからず復た"], "兎復た得べからず（守株）— 不[レ]可[二]復〜[一]：二度と〜できない"], ["燕雀安知[二]鴻鵠之志[一]哉", "燕雀安くんぞ鴻鵠の志を知らんや", "gimon", "書き下し文は？", ["燕雀安らかに鴻鵠の志を知る哉", "燕雀は鴻鵠の志を知らず哉", "燕雀安くんぞ知る鴻鵠の志哉"], "燕雀安くんぞ鴻鵠の志を知らんや（史記）— 反語：小さな鳥にどうして大きな鳥の志がわかろうか、いやわからない"], ["燕雀安くんぞ鴻鵠の志を知らんや", "小人物には大人物の志はわからない", "gimon", "意味は？", ["小人物にも大人物の志はよくわかる", "大人物は小人物の志を知るべきだ", "小人物は大人物の志を知りたがる"], "安くんぞ〜ん（や）＝どうして〜だろうか、いや〜ない（反語）"], ["王侯将相寧有[レ]種乎", "王侯将相寧くんぞ種有らんや", "gimon", "書き下し文は？", ["王侯将相寧ろ種有り乎", "王侯将相は種有らず乎", "王侯将相寧くんぞ種有るか"], "王侯将相寧くんぞ種有らんや（史記・陳勝）— 反語：王や将軍になるのに家柄などあるだろうか、いやない"], ["不[二]亦説[一]乎", "亦た説ばしからずや", "gimon", "書き下し文は？", ["亦た説ばしからず", "説ばしからず亦た乎", "亦た説ばしきか"], "学びて時に之を習ふ、亦た説ばしからずや（論語）— 詠嘆「なんと〜ではないか」"], ["使[二]子路問[一レ]津", "子路をして津を問はしむ", "shieki", "書き下し文は？", ["子路に津を問ふ", "子路をして津を問ふ", "津をして子路に問はしむ"], "子路をして津を問はしむ（論語）— 使役「AをしてBしむ」＝AにBさせる"], ["天帝使[三]我長[二]百獣[一]", "天帝我をして百獣に長たらしむ", "shieki", "書き下し文は？", ["天帝我に百獣を長ず", "天帝百獣をして我に長たらしむ", "天帝我を使ひて百獣に長たり"], "天帝我をして百獣に長たらしむ（戦国策・虎の威を借る狐）— 一二点の上を三点で返る"], ["信而見[レ]疑", "信にして疑はる", "shieki", "書き下し文は？", ["信にして疑ひを見る", "信じて疑ふ", "疑ひを信ず"], "見[レ]疑 → 疑はる — 受身「見・被」＝〜る・らる"], ["為[二]人所[一レ]制", "人の制する所と為る", "shieki", "書き下し文は？", ["人を制する所と為す", "人の為に制す", "人と為りて制せらる"], "為[二]A所[一レ]B → AのBする所と為る（AにBされる）— 受身"], ["霜葉紅[二]於二月花[一]", "霜葉は二月の花よりも紅なり", "sonota", "書き下し文は？", ["霜葉は二月の花に紅なり", "二月の花は霜葉よりも紅なり", "霜葉を二月の花に紅にす"], "霜葉は二月の花よりも紅なり（杜牧）— 比較：形容詞・形容動詞＋於（于）＝〜よりも…"], ["百聞不[レ]如[二]一見[一]", "百回聞くのは一回見ることに及ばない", "sonota", "意味は？", ["百回聞けば一回見たのと同じだ", "一回見るより百回聞くほうがよい", "百回聞いても一回も見えない"], "百聞は一見に如かず — 比較「AはBに如かず」＝AはBに及ばない"], ["寧為[二]鶏口[一]、無[レ]為[二]牛後[一]", "寧ろ鶏口と為るとも、牛後と為る無かれ", "sonota", "書き下し文は？", ["寧ろ鶏口と為り、牛後と為る無し", "鶏口と為らず、牛後と為る", "寧くんぞ鶏口と為らんや、牛後と為れ"], "寧ろ鶏口と為るとも、牛後と為る無かれ（史記）— 選択：大きな集団の後ろより小さな集団の先頭のほうがよい"], ["死馬且買[レ]之、況生者乎", "死馬すら且つ之を買ふ、況んや生ける者をや", "sonota", "書き下し文は？", ["死馬且に之を買はんとす、況んや生ける者か", "死馬は之を買はず、生ける者を買ふ", "死馬すら之を買はず、況んや生ける者をや"], "死馬すら且つ之を買ふ、況んや生ける者をや（戦国策）— 抑揚「AすらB、況んやCをや」"], ["嗚呼哀哉", "嗚呼哀しいかな", "sonota", "書き下し文は？", ["嗚呼哀しきや", "哀しきは嗚呼か", "嗚呼哀しまんや"], "嗚呼＝ああ、哉＝かな — 詠嘆"]];
+var B=[["「勿」「毋」の読み方は？", "〜なかれ（〜するな）", "hitei", "", ["〜ず（〜ない）", "〜にあらず（〜ではない）", "いまだ〜ず（まだ〜ない）"], "勿・毋＝なかれ（禁止）。無・莫も禁止の時は「なかれ」と読む"], ["「非」の読み方は？", "〜にあらず", "hitei", "", ["〜なし", "〜なかれ", "〜ざる"], "非＝あらず。上の語に「に」をつけて「〜に非ず」"], ["二重否定とは？", "否定を二つ重ねて、強い肯定を表す形", "hitei", "", ["否定を二つ重ねて、強い否定を表す形", "一字を二度読む形", "問いかけて答えを打ち消す形"], "無[レ]不[レ]〜（〜ざる無し）・非[レ]不[レ]〜（〜ざるに非ず）など"], ["「不[二]常〜[一]」（常には〜ず）はどちら？", "部分否定（いつも〜とは限らない）", "hitei", "", ["全部否定（いつも〜ない）", "二重否定", "反語"], "否定の字が上 → 部分否定。「常不[レ]〜」（常に〜ず）のように否定の字が下 → 全部否定"], ["「常不[レ]〜」（常に〜ず）はどちら？", "全部否定（いつも〜ない）", "hitei", "", ["部分否定（いつも〜とは限らない）", "二重否定", "詠嘆"], "副詞が否定の字より上にあると全部否定"], ["「豈〜哉」の形は？", "反語（どうして〜だろうか、いや〜ない）", "gimon", "", ["疑問（〜か）", "詠嘆（なんと〜だなあ）", "願望（どうか〜させてください）"], "豈に〜んや：文末を「〜ん（や）」と読むのが反語の目じるし"], ["反語の文末はふつうどう読む？", "〜ん（や）", "gimon", "", ["〜（連体形）か", "〜べし", "〜しむ"], "疑問は「〜や・〜か」（連体形などにつく）、反語は推量の「ん」をつけて「〜んや」"], ["「安」「焉」「悪」の読み方（疑問・反語）は？", "いづくんぞ", "gimon", "", ["なんすれぞ", "いかんせん", "いやしくも"], "いづくんぞ〜（どうして〜か）。「いづくにか」と読んで場所をたずねることもある"], ["「何為」の読み方は？", "なんすれぞ（どうして）", "gimon", "", ["いかん（どうであるか）", "いづくにか（どこに）", "たれか（だれが）"], "何為＝なんすれぞ。理由をたずねる"], ["「何如」の読み方と意味は？", "いかん（どうであるか）", "gimon", "", ["いかんせん（どうしようか）", "いくばく（どれほど）", "なんぞ（なぜ）"], "何如・何若＝いかん：状態や是非をたずねる"], ["「如何」の読み方と意味は？", "いかんせん（どうしようか）", "gimon", "", ["いかん（どうであるか）", "いづくんぞ（どうして）", "なほ〜のごとし（ちょうど〜のようだ）"], "如何・奈何・若何＝いかんせん：方法・手段をたずねる"], ["「不[二]亦〜[一]乎」の形は？", "詠嘆（なんと〜ではないか）", "gimon", "", ["否定（〜ではない）", "使役（〜させる）", "仮定（もし〜ならば）"], "亦た〜ずや：論語「亦た説ばしからずや」"], ["使役の字はどれ？", "使・令・教・遣", "shieki", "", ["見・被・為・所", "豈・安・何・誰", "唯・惟・但・只"], "使役「AをしてBしむ」＝AにBさせる"], ["受身を表す字はどれ？", "見・被", "shieki", "", ["使・令", "勿・毋", "如・若"], "見[レ]〜・被[レ]〜 → 〜る・らる"], ["「為[二]A所[一レ]B」の読み方は？", "AのBする所と為る", "shieki", "", ["AをしてBしむ", "AはBに如かず", "AすらBす"], "受身：AにBされる"], ["「A不[レ]如[レ]B」の意味は？", "AはBに及ばない", "sonota", "", ["AはBのようだ", "AはBよりすぐれている", "AはBと同じだ"], "AはBに如かず（比較）"], ["「莫[レ]若[レ]〜」の意味は？", "〜がいちばんよい", "sonota", "", ["〜してはいけない", "〜とは限らない", "〜のようだ"], "〜に若くは莫し：〜に及ぶものはない（最上）"], ["「寧A、無B」の形は？", "選択（いっそAしても、Bするな）", "sonota", "", ["比較（AはBに及ばない）", "仮定（もしAならB）", "抑揚（AでさえB）"], "寧ろAすとも、Bする無かれ"], ["「唯・惟・但・只〜耳」の形は？", "限定（ただ〜だけ）", "sonota", "", ["累加（〜だけでなく）", "反語（どうして〜か）", "願望（どうか〜）"], "唯だ〜のみ。文末の耳・已・爾も「のみ」と読む"], ["「不[二]唯〜[一]」の形は？", "累加（ただ〜だけでなく）", "sonota", "", ["限定（ただ〜だけ）", "部分否定（いつも〜とは限らない）", "禁止（〜するな）"], "唯だに〜のみならず"], ["「苟」の読み方は？", "いやしくも（〜ば）", "sonota", "", ["たとひ（〜とも）", "まさに（〜べし）", "むしろ"], "仮定：かりにも〜ならば"], ["「縦」の読み方（仮定）は？", "たとひ（〜とも）", "sonota", "", ["いやしくも（〜ば）", "もし（〜ば）", "いへども"], "たとひ〜とも：たとえ〜しても"], ["「雖」の読み方は？", "〜といへども", "sonota", "", ["〜といふ", "〜ごとし", "〜なかれ"], "雖も：〜であっても・〜けれども"], ["「A且B、況C乎」の形は？", "抑揚（AでさえBだ、ましてCはなおさらだ）", "sonota", "", ["選択（いっそAしても、Bするな）", "比較（AはBよりも…）", "二重否定"], "Aすら且つB、況んやCをや"], ["「願〜」の形は？", "願望（どうか〜させてください・どうか〜してください）", "sonota", "", ["禁止（〜するな）", "反語（どうして〜か）", "限定（ただ〜だけ）"], "願はくは〜ん（自分の願い）／願はくは〜せよ（相手への願い）"], ["「嗚呼」の読み方は？", "ああ", "sonota", "", ["いかん", "なんぞ", "ここに"], "嗚呼・嗟乎・噫＝ああ（詠嘆）"]];
+var REGS={"a": [["", "ぜんぶ"], ["hitei", "否定・禁止"], ["gimon", "疑問・反語・詠嘆"], ["shieki", "使役・受身"], ["sonota", "比較・選択・抑揚など"]], "b": [["", "ぜんぶ"], ["hitei", "否定・禁止"], ["gimon", "疑問・反語・詠嘆"], ["shieki", "使役・受身"], ["sonota", "比較・限定・仮定など"]]};
+function K(s){return esc(s).replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>')}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var mode='a',REG='',Q=[],qi=0,ok=0,miss=[],lastMiss=[],done=false,t0=0;
+var S={};try{S=JSON.parse(localStorage.getItem('kuhou_rec')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('kuhou_rec',JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function items(){return mode=='a'?A:B}
+function fillReg(){$('reg').innerHTML=REGS[mode].map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');REG=''}
+function showRec(){var b=S['best_'+mode+(REG||'')];$('rec').textContent=b?('この形式のいちばんよい正解率：'+b+'％（このブラウザの中だけ）'):'記録はこのブラウザの中にだけ保存します。'}
+function pool(){return items().map(function(d,i){return i}).filter(function(i){return !REG||items()[i][2]==REG})}
+function ans(i){return items()[i][1]}
+function opts(i){var d=items()[i];return shuf([d[1]].concat(shuf(d[4]).slice(0,3)))}
+function expl(i){return items()[i][5]}
+document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;fillReg();$('play').classList.add('hide');$('res').classList.add('hide');$('retry').classList.add('hide');showRec()}});
+function begin(list){Q=list;qi=0;ok=0;miss=[];t0=Date.now();$('res').classList.add('hide');$('retry').classList.add('hide');$('play').classList.remove('hide');ask();try{gtag('event','kuhou_start',{mode:mode,n:Q.length,reg:REG||'all'})}catch(e){}}
+$('reg').onchange=function(){REG=$('reg').value;showRec()};
+$('start').onclick=function(){REG=$('reg').value;var n=+$('cnt').value,l=shuf(pool());begin(n?l.slice(0,n):l)};
+$('retry').onclick=function(){begin(shuf(lastMiss))};
+function ask(){var i=Q[qi],d=items()[i];done=false;
+ $('pos').textContent=(qi+1)+' / '+Q.length;$('score').textContent='正解 '+ok;$('pbar').style.width=(qi/Q.length*100)+'%';
+ $('q').innerHTML=K(d[0]);var L=d[0].replace(/\[[^\]]*\]/g,'').length;$('q').style.fontSize=L>12?'20px':L>6?'24px':'30px';$('qs').textContent=d[3]||'あてはまる物を選ぶ';
+ $('msg').textContent='';$('exp').textContent='';$('next').classList.add('hide');
+ var ch=$('ch');ch.innerHTML='';ch.className='ch l';
+ opts(i).forEach(function(v){var b=document.createElement('button');b.textContent=v;b.onclick=function(){pick(b,v)};ch.appendChild(b)})}
+function pick(b,v){if(done)return;done=true;var i=Q[qi],a=ans(i);
+ document.querySelectorAll('#ch button').forEach(function(x){if(x.textContent==a)x.classList.add('ok')});
+ if(v==a){ok++;$('msg').textContent='正解！';$('msg').style.color='#2e7d32'}else{b.classList.add('ng');miss.push(i);$('msg').textContent='ざんねん';$('msg').style.color='#c62828'}
+ $('exp').innerHTML=K(expl(i));$('score').textContent='正解 '+ok;$('next').classList.remove('hide');$('next').textContent=qi<Q.length-1?'つぎへ':'結果を見る'}
+$('next').onclick=function(){if(qi<Q.length-1){qi++;ask()}else finish()};
+function finish(){var pct=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-t0)/1000);$('play').classList.add('hide');
+ var k='best_'+mode+(REG||'');if(Q.length>=4&&(!S[k]||pct>S[k]))S[k]=pct;save();
+ var h='<p class="q">'+Q.length+'問中 '+ok+'問正解（'+pct+'％）</p><p class="qs">かかった時間 '+sec+'秒</p>';
+ if(miss.length){h+='<h2>まちがえた問題</h2><table>';miss.forEach(function(i){h+='<tr><td>'+K(expl(i))+'</td></tr>'});h+='</table>';lastMiss=miss.slice();$('retry').classList.remove('hide')}
+ else h+='<p class="qs" style="color:#2e7d32;font-weight:700">全問正解！</p>';
+ $('res').innerHTML=h;$('res').classList.remove('hide');showRec();
+ try{gtag('event','kuhou_end',{mode:mode,n:Q.length,pct:pct})}catch(e){}}
+fillReg();showRec();
+window.__T={A:A,B:B,opts:opts,ans:ans,pool:pool};
+})();
+</script>
+</body>
+</html>
