@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>助詞クイズ 無料｜が・を・に・で・へ・と、のに・ので・さえ・しか</title>
+<meta name="description" content="登録なしで遊べる無料の助詞クイズ。文に合う格助詞（が・は・を・に・へ・で・と・から・より・まで）を選ぶ24問／副助詞（も・しか・だけ・さえ・こそ・ばかり）と接続助詞（ので・のに・ても・ば・ながら・けれど）を選ぶ20問の2形式。解説つき・まちがえた問題だけもう一度。小学生・中学生の国語、日本語の練習に。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/joshi/">
+<meta property="og:title" content="助詞クイズ">
+<meta property="og:description" content="登録なし。文に合う「が・を・に・で」や「ので・のに・さえ・しか」を選ぶ。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/joshi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "助詞クイズ", "url": "https://mirai-type-lab.github.io/joshi/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "助詞とは？", "acceptedAnswer": {"@type": "Answer", "text": "名詞などのあとについて、言葉と言葉の関係を示したり、意味をそえたりする、形の変わらない言葉です。「が・を・に・で」などがあります。"}}, {"@type": "Question", "name": "「に」と「で」の使い分けは？", "acceptedAnswer": {"@type": "Answer", "text": "物や人が「ある・いる」場所や行き着く所は「に」、動作をする場所や道具・手段・原因は「で」です。例：「部屋にいる」「部屋で遊ぶ」。"}}, {"@type": "Question", "name": "「は」と「が」の違いは？", "acceptedAnswer": {"@type": "Answer", "text": "「は」は文の話題を示し、「が」は主語そのものを示します。「だれが？」と聞かれた時の答えは「ぼくが行きます」のように「が」を使います。"}}, {"@type": "Question", "name": "「ので」と「のに」の違いは？", "acceptedAnswer": {"@type": "Answer", "text": "「ので」は理由（前から自然に続く結果）、「のに」は予想と反対の結果につなぎます。"}}, {"@type": "Question", "name": "記録はどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "このブラウザの中だけです。送信はしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:24px;font-weight:700;text-align:center;margin:10px 0 4px}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.ch.l{grid-template-columns:1fr}.ch.l button{font-size:15px;text-align:left;padding:10px 12px}
+.ch button{font-size:18px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.ch.s5{grid-template-columns:repeat(5,1fr)}.ch.s5 button{font-size:16px;padding:12px 2px}
+</style>
+<style>.q.sen{font-size:18px;word-break:keep-all;overflow-wrap:anywhere}.ch.s3{grid-template-columns:repeat(3,1fr)}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>助詞クイズ</h1>
+<p class="sub">が・を・に・で・へ、ので・のに・さえ｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="a" class="on">格助詞（が・を・に・で）</button>
+<button data-m="b">副助詞・接続助詞</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="10">10問</option><option value="20">20問</option><option value="0">ぜんぶ</option></select><span>しゅるい</span><select id="reg"></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q sen" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>格助詞のおもな使い方</h2>
+<div class="card" style="overflow-x:auto">
+<table><thead><tr><th>助詞</th><th>おもな働き</th><th>例</th></tr></thead><tbody>
+<tr><td style="font-weight:700">が</td><td>主語</td><td>鳥が飛ぶ</td></tr>
+<tr><td style="font-weight:700">を</td><td>動作の相手・通る所・はなれる所</td><td>本を読む／橋をわたる</td></tr>
+<tr><td style="font-weight:700">に</td><td>ある場所・行き着く所・相手・結果</td><td>机にある／氷になる</td></tr>
+<tr><td style="font-weight:700">へ</td><td>向かう方向</td><td>家へ帰る</td></tr>
+<tr><td style="font-weight:700">で</td><td>動作の場所・道具・材料・原因</td><td>公園で遊ぶ／はさみで切る</td></tr>
+<tr><td style="font-weight:700">と</td><td>いっしょの相手・並べる</td><td>妹と行く</td></tr>
+<tr><td style="font-weight:700">から</td><td>始まり（起点）・理由</td><td>9時から</td></tr>
+<tr><td style="font-weight:700">より</td><td>くらべる相手</td><td>あの川より長い</td></tr>
+<tr><td style="font-weight:700">まで</td><td>終わり・限度</td><td>駅まで走る</td></tr>
+</tbody></table>
+<p class="note">副助詞（は・も・しか・だけ・さえ・こそ・ばかり・まで など）は意味をそえ、接続助詞（ので・から・のに・けれど・ても・ば・と・ながら・たり など）は文と文をつなぎます。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>助詞とは？</dt><dd>名詞などのあとについて、言葉と言葉の関係を示したり、意味をそえたりする、形の変わらない言葉です。「が・を・に・で」などがあります。</dd><dt>「に」と「で」の使い分けは？</dt><dd>物や人が「ある・いる」場所や行き着く所は「に」、動作をする場所や道具・手段・原因は「で」です。例：「部屋にいる」「部屋で遊ぶ」。</dd><dt>「は」と「が」の違いは？</dt><dd>「は」は文の話題を示し、「が」は主語そのものを示します。「だれが？」と聞かれた時の答えは「ぼくが行きます」のように「が」を使います。</dd><dt>「ので」と「のに」の違いは？</dt><dd>「ので」は理由（前から自然に続く結果）、「のに」は予想と反対の結果につなぎます。</dd><dt>記録はどこに保存されますか？</dt><dd>このブラウザの中だけです。送信はしません。</dd></dl>
+<h2>ほかのクイズ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/hinshi/?utm_source=joshi&amp;utm_medium=site&amp;utm_campaign=hinshi">品詞クイズ</a><a href="https://mirai-type-lab.github.io/jodoushi/?utm_source=joshi&amp;utm_medium=site&amp;utm_campaign=jodoushi">助動詞クイズ</a><a href="https://mirai-type-lab.github.io/shijigo/?utm_source=joshi&amp;utm_medium=site&amp;utm_campaign=shijigo">こそあど言葉クイズ</a><a href="https://mirai-type-lab.github.io/shugo/?utm_source=joshi&amp;utm_medium=site&amp;utm_campaign=shugo">主語・述語・修飾語クイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var A=[["公園（　）サッカーをする。", "で", "de", "動作をする場所", ["に", "を", "が"], "動作をする場所は「で」"], ["毎朝、牛乳（　）飲む。", "を", "wo", "動作を受ける物", ["で", "へ", "から"], "「飲む」相手の物は「を」"], ["来週、おばあちゃんの家（　）行く。", "へ", "ni", "向かう方向", ["で", "を", "より"], "向かう方向は「へ」（「に」も使える）"], ["駅（　）友だちを待つ。", "で", "de", "動作をする場所", ["に", "を", "へ"], "「待つ」動作をする場所なので「で」"], ["机の上（　）本がある。", "に", "ni", "物がある場所", ["で", "を", "から"], "「ある・いる」場所は「に」"], ["はさみ（　）紙を切る。", "で", "de", "使う道具", ["に", "を", "へ"], "道具・手段は「で」"], ["木（　）家を作る。", "で", "de", "材料", ["に", "へ", "まで"], "材料は「で」"], ["かぜ（　）学校を休んだ。", "で", "de", "原因・理由", ["を", "へ", "に"], "原因・理由を表す「で」"], ["妹（　）いっしょに買い物に行った。", "と", "hoka", "いっしょにする相手", ["で", "を", "へ"], "いっしょにする相手は「と」"], ["9時（　）5時まで働く。", "から", "hoka", "始まり（起点）", ["で", "へ", "を"], "「〜から〜まで」：始まりは「から」"], ["駅（　）歩いて10分です。", "から", "hoka", "始まりの場所", ["が", "を", "と"], "起点を表す「から」（「まで」も使える）"], ["この川は、あの川（　）長い。", "より", "hoka", "くらべる相手", ["から", "で", "を"], "くらべる相手は「より」"], ["宿題が終わる（　）、テレビは見ない。", "まで", "hoka", "終わり（限度）", ["より", "を", "へ"], "その時までずっと、を表す「まで」"], ["鳥（　）空を飛ぶ。", "が", "ga", "主語", ["を", "で", "へ"], "動作をする物（主語）を表す「が」。「空を」は通る所の「を」"], ["わたし（　）先生に名前を呼ばれた。", "は", "ga", "話題・主語", ["を", "で", "へ"], "文の話題を示す「は」（「が」も使える）"], ["橋（　）わたる。", "を", "wo", "通る所", ["で", "に", "へ"], "通りすぎる場所は「を」"], ["朝7時に家（　）出る。", "を", "wo", "はなれる所", ["で", "へ", "に"], "はなれる場所（出発点）は「を」"], ["バス（　）乗る。", "に", "ni", "乗る物・行き着く所", ["を", "で", "と"], "「乗る」相手は「に」"], ["友だち（　）手紙を書く。", "に", "ni", "動作の相手", ["で", "を", "より"], "動作が向かう相手は「に」（「へ」も使える）"], ["兄はサッカー（　）得意だ。", "が", "ga", "得意・好きの対象", ["を", "で", "へ"], "「得意だ・好きだ・できる」の対象は「が」"], ["自転車（　）学校へ行く。", "で", "de", "手段", ["に", "を", "と"], "乗り物などの手段は「で」"], ["雨（　）降ってきた。", "が", "ga", "主語", ["を", "で", "に"], "降ってきた物（主語）は「が」"], ["先生（　）相談する。", "に", "ni", "動作の相手", ["を", "で", "から"], "相談する相手は「に」（「と」も使える）"], ["水が冷えて氷（　）なる。", "に", "ni", "変わった結果", ["を", "で", "が"], "「〜になる」：変わった結果は「に」"]];
+var B=[["兄も弟も、そしてわたし（　）カレーが好きだ。", "も", "fuku", "同じものをつけ加える", ["しか", "ので", "のに"], "同じ物事を並べる・つけ加える「も」"], ["財布には百円（　）ない。", "しか", "fuku", "それ以外はない", ["から", "ので", "ても"], "「〜しか〜ない」で、それだけと限る"], ["弟はゲーム（　）していて、宿題をしない。", "ばかり", "fuku", "そのことだけをくり返す", ["こそ", "しか", "ので"], "そればかりする、という「ばかり」"], ["漢字が苦手な兄（　）、全部書けた。", "さえ", "fuku", "ふつうはむずかしいものを例に出す", ["しか", "ばかり", "ので"], "「〜さえ」で、苦手な兄でも、と強める"], ["今年（　）優勝するぞ。", "こそ", "fuku", "ほかでもなくこれ、と強める", ["しか", "ばかり", "ので"], "強く言いたい物事につける「こそ」"], ["駅（　）走った。", "まで", "fuku", "行き着く所・限度", ["しか", "ので", "ても"], "「〜まで」で行き着く所を表す"], ["好きな物（　）食べていると、体によくない。", "ばかり", "fuku", "かたよっていること", ["しか", "さえ", "こそ"], "そればかり、というかたよりを表す"], ["水（　）あれば、何日か生きられる。", "さえ", "fuku", "それがあれば十分", ["しか", "ばかり", "こそ"], "「〜さえ〜ば」で、最低限の条件を表す"], ["クッキーを一つ（　）ちょうだい。", "だけ", "fuku", "数・量を限る", ["しか", "こそ", "ので"], "限る意味の「だけ」（「しか」は後ろに「ない」が要る）"], ["雨が降った（　）、遠足は中止になった。", "ので", "setsu", "理由（順接）", ["のに", "ても", "ながら"], "理由を表す「ので」（「から」も使える）"], ["たくさん練習した（　）、試合に負けた。", "のに", "setsu", "予想と反対（逆接）", ["ので", "から", "ば"], "予想と反対の結果につなぐ「のに」（「けれど」も使える）"], ["音楽を聞き（　）、勉強する。", "ながら", "setsu", "二つのことを同時に", ["ても", "のに", "ので"], "同時にすることを表す「ながら」"], ["明日、雨が降っ（　）、試合は行います。", "ても", "setsu", "たとえそうなっても（逆接）", ["ながら", "のに", "ので"], "「〜ても」で、仮にそうなっても変わらないことを表す"], ["春になれ（　）、桜が咲く。", "ば", "setsu", "条件", ["ので", "のに", "ながら"], "条件を表す「ば」"], ["このケーキは小さい（　）、とても高い。", "けれど", "setsu", "反対の内容につなぐ（逆接）", ["ので", "ば", "ながら"], "前と反対の内容につなぐ「けれど」（「のに」も使える）"], ["おなかがすいた（　）、パンを食べた。", "ので", "setsu", "理由（順接）", ["のに", "ても", "けれど"], "理由を表す「ので」"], ["窓を開ける（　）、涼しい風が入ってきた。", "と", "setsu", "きっかけ", ["のに", "ても", "ながら"], "「〜と」で、あることのすぐあとに起きたことを表す"], ["答えを知っている（　）、教えてくれない。", "のに", "setsu", "予想と反対（不満）", ["ので", "ば", "たり"], "予想と反対・不満の気持ちを表す「のに」"], ["休みの日は、歌っ（　）踊ったりする。", "たり", "setsu", "いくつかを例に並べる", ["ても", "ので", "のに"], "「〜たり〜たり」で、いくつかの動作を例に並べる"], ["暗くなった（　）、家に帰ろう。", "から", "setsu", "理由（順接）", ["のに", "ても", "ながら"], "理由を表す「から」。後ろが「〜しよう」の時は「から」がよく使われる"]];
+var REGS={"a": [["", "ぜんぶ"], ["ga", "が・は（主語・話題）"], ["wo", "を"], ["ni", "に・へ"], ["de", "で"], ["hoka", "と・から・より・まで"]], "b": [["", "ぜんぶ"], ["fuku", "副助詞（も・しか・だけ・さえ・こそ など）"], ["setsu", "接続助詞（ので・のに・ても・ば など）"]]};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var mode='a',REG='',Q=[],qi=0,ok=0,miss=[],lastMiss=[],done=false,t0=0;
+var S={};try{S=JSON.parse(localStorage.getItem('joshi_kei')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('joshi_kei',JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function items(){return mode=='a'?A:B}
+function fillReg(){$('reg').innerHTML=REGS[mode].map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');REG=''}
+function showRec(){var b=S['best_'+mode+(REG||'')];$('rec').textContent=b?('この形式のいちばんよい正解率：'+b+'％（このブラウザの中だけ）'):'記録はこのブラウザの中にだけ保存します。'}
+function pool(){return items().map(function(d,i){return i}).filter(function(i){return !REG||items()[i][2]==REG})}
+function ans(i){return items()[i][1]}
+function opts(i){var d=items()[i];return shuf([d[1]].concat(d[4]))}
+function expl(i){var d=items()[i];return d[0]+' → '+d[1]+'　— '+d[5]}
+document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;fillReg();$('play').classList.add('hide');$('res').classList.add('hide');$('retry').classList.add('hide');showRec()}});
+function begin(list){Q=list;qi=0;ok=0;miss=[];t0=Date.now();$('res').classList.add('hide');$('retry').classList.add('hide');$('play').classList.remove('hide');ask();try{gtag('event','joshi_start',{mode:mode,n:Q.length,reg:REG||'all'})}catch(e){}}
+$('reg').onchange=function(){REG=$('reg').value;showRec()};
+$('start').onclick=function(){REG=$('reg').value;var n=+$('cnt').value,l=shuf(pool());begin(n?l.slice(0,n):l)};
+$('retry').onclick=function(){begin(shuf(lastMiss))};
+function ask(){var i=Q[qi],d=items()[i];done=false;
+ $('pos').textContent=(qi+1)+' / '+Q.length;$('score').textContent='正解 '+ok;$('pbar').style.width=(qi/Q.length*100)+'%';
+ $('q').textContent=d[0];$('qs').textContent=d[3]||'あてはまる物を選ぶ';
+ $('msg').textContent='';$('exp').textContent='';$('next').classList.add('hide');
+ var ch=$('ch');ch.innerHTML='';ch.className='ch';
+ opts(i).forEach(function(v){var b=document.createElement('button');b.textContent=v;b.onclick=function(){pick(b,v)};ch.appendChild(b)})}
+function pick(b,v){if(done)return;done=true;var i=Q[qi],a=ans(i);
+ document.querySelectorAll('#ch button').forEach(function(x){if(x.textContent==a)x.classList.add('ok')});
+ if(v==a){ok++;$('msg').textContent='正解！';$('msg').style.color='#2e7d32'}else{b.classList.add('ng');miss.push(i);$('msg').textContent='ざんねん';$('msg').style.color='#c62828'}
+ $('exp').textContent=expl(i);$('score').textContent='正解 '+ok;$('next').classList.remove('hide');$('next').textContent=qi<Q.length-1?'つぎへ':'結果を見る'}
+$('next').onclick=function(){if(qi<Q.length-1){qi++;ask()}else finish()};
+function finish(){var pct=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-t0)/1000);$('play').classList.add('hide');
+ var k='best_'+mode+(REG||'');if(Q.length>=4&&(!S[k]||pct>S[k]))S[k]=pct;save();
+ var h='<p class="q">'+Q.length+'問中 '+ok+'問正解（'+pct+'％）</p><p class="qs">かかった時間 '+sec+'秒</p>';
+ if(miss.length){h+='<h2>まちがえた問題</h2><table>';miss.forEach(function(i){h+='<tr><td>'+esc(expl(i))+'</td></tr>'});h+='</table>';lastMiss=miss.slice();$('retry').classList.remove('hide')}
+ else h+='<p class="qs" style="color:#2e7d32;font-weight:700">全問正解！</p>';
+ $('res').innerHTML=h;$('res').classList.remove('hide');showRec();
+ try{gtag('event','joshi_end',{mode:mode,n:Q.length,pct:pct})}catch(e){}}
+fillReg();showRec();
+window.__T={A:A,B:B,opts:opts,ans:ans,pool:pool};
+})();
+</script>
+</body>
+</html>
