@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文節クイズ 無料｜文節の区切り方と文節どうしの関係（主述・修飾・並立・補助・独立）</title>
+<meta name="description" content="登録なしで遊べる無料の文節クイズ。文を正しく文節に区切る24問／2つの文節の関係（主・述、修飾・被修飾、並立、補助、独立）を選ぶ27問の2形式。「読んで／いる」「寒く／ない」など、まちがえやすい区切りの解説つき。中学生の国語文法に。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/bunsetsu/">
+<meta property="og:title" content="文節クイズ">
+<meta property="og:description" content="登録なし。文節の区切り方と、文節どうしの関係（主述・修飾・並立・補助・独立）を選ぶ。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/bunsetsu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "文節クイズ", "url": "https://mirai-type-lab.github.io/bunsetsu/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "文節とは？", "acceptedAnswer": {"@type": "Answer", "text": "文として不自然にならない程度に、できるだけ短く区切ったひとまとまりです。「ネ」や「サ」を入れて区切れるところが文節の切れ目です（例：私はネ毎朝ネ走る）。"}}, {"@type": "Question", "name": "「読んでいる」は1つの文節？", "acceptedAnswer": {"@type": "Answer", "text": "2つです。「いる」は補助動詞なので「読んで／いる」と分けます。「〜ておく」「〜てみる」「〜てしまう」「〜てくる」も同じです。"}}, {"@type": "Question", "name": "「降らない」と「寒くない」のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "「降らない」の「ない」は助動詞（「降らぬ」と言える）なので1つの文節。「寒くない」の「ない」は補助形容詞（「寒くはない」と言える）なので「寒く／ない」の2つです。"}}, {"@type": "Question", "name": "文節どうしの関係は何がある？", "acceptedAnswer": {"@type": "Answer", "text": "主・述の関係、修飾・被修飾の関係、並立の関係、補助の関係、独立の関係の5つです。"}}, {"@type": "Question", "name": "記録はどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "このブラウザの中だけです。送信はしません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:24px;font-weight:700;text-align:center;margin:10px 0 4px}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.ch.l{grid-template-columns:1fr}.ch.l button{font-size:15px;text-align:left;padding:10px 12px}
+.ch button{font-size:18px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.ch.s5{grid-template-columns:repeat(5,1fr)}.ch.s5 button{font-size:16px;padding:12px 2px}
+</style>
+<style>.q.sen{font-size:18px;word-break:keep-all;overflow-wrap:anywhere}.ch.s3{grid-template-columns:repeat(3,1fr)}.ch.s3 button{font-size:16px;padding:12px 2px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>文節クイズ</h1>
+<p class="sub">文節の区切り方／文節どうしの関係｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="a" class="on">文節の区切り方</button>
+<button data-m="b">文節どうしの関係</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="10">10問</option><option value="20">20問</option><option value="0">ぜんぶ</option></select><span>しゅるい</span><select id="reg"></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q sen" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>文節どうしの5つの関係</h2>
+<div class="card" style="overflow-x:auto">
+<table><thead><tr><th>関係</th><th>例</th><th>見分け方</th></tr></thead><tbody>
+<tr><td style="font-weight:700">主・述の関係</td><td>花が→咲く・空が→青い</td><td>「何が」と「どうする・どんなだ・何だ」</td></tr>
+<tr><td style="font-weight:700">修飾・被修飾の関係</td><td>白い→雲が・ゆっくり→歩く</td><td>くわしくする文節と、くわしくされる文節</td></tr>
+<tr><td style="font-weight:700">並立の関係</td><td>赤くて・丸い／父と・母が</td><td>対等に並ぶ。入れかえても意味が変わらない</td></tr>
+<tr><td style="font-weight:700">補助の関係</td><td>読んで・いる／寒く・ない</td><td>あとの文節が前の文節に意味をそえる</td></tr>
+<tr><td style="font-weight:700">独立の関係</td><td>はい、／ああ、／太郎、</td><td>ほかの文節と直接かかわらない（返事・感動・呼びかけ・あいさつ・提示）</td></tr>
+</tbody></table>
+<p class="note">文節の切れ目は「ネ」を入れて確かめます。助詞・助動詞は前の言葉にくっつき、補助動詞（いる・おく・みる・しまう・くる・あげる）、補助形容詞「ない」、形式名詞「こと・もの」は別の文節になります。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>文節とは？</dt><dd>文として不自然にならない程度に、できるだけ短く区切ったひとまとまりです。「ネ」や「サ」を入れて区切れるところが文節の切れ目です（例：私はネ毎朝ネ走る）。</dd><dt>「読んでいる」は1つの文節？</dt><dd>2つです。「いる」は補助動詞なので「読んで／いる」と分けます。「〜ておく」「〜てみる」「〜てしまう」「〜てくる」も同じです。</dd><dt>「降らない」と「寒くない」のちがいは？</dt><dd>「降らない」の「ない」は助動詞（「降らぬ」と言える）なので1つの文節。「寒くない」の「ない」は補助形容詞（「寒くはない」と言える）なので「寒く／ない」の2つです。</dd><dt>文節どうしの関係は何がある？</dt><dd>主・述の関係、修飾・被修飾の関係、並立の関係、補助の関係、独立の関係の5つです。</dd><dt>記録はどこに保存されますか？</dt><dd>このブラウザの中だけです。送信はしません。</dd></dl>
+<h2>ほかのクイズ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/hinshi/?utm_source=bunsetsu&amp;utm_medium=site&amp;utm_campaign=hinshi">品詞クイズ</a><a href="https://mirai-type-lab.github.io/shugo/?utm_source=bunsetsu&amp;utm_medium=site&amp;utm_campaign=shugo">主語・述語・修飾語クイズ</a><a href="https://mirai-type-lab.github.io/joshi/?utm_source=bunsetsu&amp;utm_medium=site&amp;utm_campaign=joshi">助詞クイズ</a><a href="https://mirai-type-lab.github.io/jodoushi/?utm_source=bunsetsu&amp;utm_medium=site&amp;utm_campaign=jodoushi">助動詞クイズ</a><a href="https://mirai-type-lab.github.io/katsuyo/?utm_source=bunsetsu&amp;utm_medium=site&amp;utm_campaign=katsuyo">動詞の活用クイズ</a><a href="https://mirai-type-lab.github.io/keiyoshi/?utm_source=bunsetsu&amp;utm_medium=site&amp;utm_campaign=keiyoshi">形容詞・形容動詞クイズ</a><a href="https://mirai-type-lab.github.io/shijigo/?utm_source=bunsetsu&amp;utm_medium=site&amp;utm_campaign=shijigo">こそあど言葉クイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var A=[["私は毎朝公園を走る。", "私は／毎朝／公園を／走る", "kihon", "正しい文節の区切り方を選ぶ", ["私／は／毎朝／公園／を／走る", "私は／毎朝公園を／走る"], "「ネ」を入れて「私はネ毎朝ネ公園をネ走る」と区切れる。助詞「は」「を」は前の言葉にくっつく"], ["机の上に花がある。", "机の／上に／花が／ある", "kihon", "正しい文節の区切り方を選ぶ", ["机の上に／花が／ある", "机／の／上に／花が／ある"], "「机のネ上にネ花がネある」。「の」は前にくっつき、「上に」は別の文節"], ["明日は雨が降るらしい。", "明日は／雨が／降るらしい", "kihon", "正しい文節の区切り方を選ぶ", ["明日は／雨が／降る／らしい", "明日／は／雨が／降るらしい"], "「らしい」は助動詞なので「降る」にくっついて1つの文節"], ["小さな鳥が鳴いた。", "小さな／鳥が／鳴いた", "kihon", "正しい文節の区切り方を選ぶ", ["小さな鳥が／鳴いた", "小さな／鳥が／鳴い／た"], "「小さな」は連体詞で1つの文節。「た」は助動詞なので「鳴い」にくっつく"], ["兄と姉が駅まで歩いた。", "兄と／姉が／駅まで／歩いた", "kihon", "正しい文節の区切り方を選ぶ", ["兄と姉が／駅まで／歩いた", "兄／と／姉が／駅まで／歩いた"], "「兄とネ姉がネ駅までネ歩いた」。「と」「まで」は助詞なので前にくっつく"], ["この本はとてもおもしろい。", "この／本は／とても／おもしろい", "kihon", "正しい文節の区切り方を選ぶ", ["この本は／とても／おもしろい", "この／本は／とてもおもしろい"], "「この」（連体詞）も「とても」（副詞）も、それだけで1つの文節"], ["先生にほめられた。", "先生に／ほめられた", "kihon", "正しい文節の区切り方を選ぶ", ["先生に／ほめ／られた", "先生／に／ほめられた"], "「られ」「た」は助動詞なので「ほめ」にくっついて1つの文節"], ["夏休みに海へ行きたい。", "夏休みに／海へ／行きたい", "kihon", "正しい文節の区切り方を選ぶ", ["夏／休みに／海へ／行きたい", "夏休みに／海へ／行き／たい"], "「夏休み」は1つの言葉（複合語）。「たい」は助動詞なので「行き」にくっつく"], ["宿題を早く終わらせよう。", "宿題を／早く／終わらせよう", "kihon", "正しい文節の区切り方を選ぶ", ["宿題を／早く／終わら／せよう", "宿題を早く／終わらせよう"], "「せ」「よう」は助動詞なので「終わら」にくっついて1つの文節"], ["赤くて丸いりんごを買った。", "赤くて／丸い／りんごを／買った", "kihon", "正しい文節の区切り方を選ぶ", ["赤くて丸い／りんごを／買った", "赤く／て／丸い／りんごを／買った"], "「て」は助詞なので「赤く」にくっつく。「赤くてネ丸いネりんごをネ買った」"], ["雪が降らない。", "雪が／降らない", "kihon", "正しい文節の区切り方を選ぶ", ["雪が／降ら／ない", "雪／が／降らない"], "この「ない」は助動詞（「ぬ」に言いかえられる）なので「降ら」にくっつく"], ["大切なものを見つけた。", "大切な／ものを／見つけた", "kihon", "正しい文節の区切り方を選ぶ", ["大切なものを／見つけた", "大切／な／ものを／見つけた"], "「大切な」は形容動詞で1つの文節。「ものを」は別の文節"], ["電車がゆっくり走り出した。", "電車が／ゆっくり／走り出した", "kihon", "正しい文節の区切り方を選ぶ", ["電車が／ゆっくり／走り／出した", "電車が／ゆっくり走り出した"], "「走り出す」は1つの言葉（複合動詞）なので区切らない"], ["ああ、きれいな空だなあ。", "ああ／きれいな／空だなあ", "kihon", "正しい文節の区切り方を選ぶ", ["ああ／きれいな／空だ／なあ", "ああ／きれいな空だなあ"], "「だ」（助動詞）も「なあ」（助詞）も前にくっつく。「ああ」は1つの文節"], ["白い犬が庭で遊んでいる。", "白い／犬が／庭で／遊んで／いる", "hojo", "正しい文節の区切り方を選ぶ", ["白い／犬が／庭で／遊んでいる", "白い犬が／庭で／遊んで／いる"], "「遊んでネいる」と「ネ」が入る。「いる」は補助動詞で別の文節"], ["弟は本を読んでしまった。", "弟は／本を／読んで／しまった", "hojo", "正しい文節の区切り方を選ぶ", ["弟は／本を／読んでしまった", "弟／は／本を／読んで／しまった"], "「しまった」は補助動詞なので「読んで」とは別の文節"], ["妹は絵をかくことが好きだ。", "妹は／絵を／かく／ことが／好きだ", "hojo", "正しい文節の区切り方を選ぶ", ["妹は／絵を／かくことが／好きだ", "妹は／絵を／かく／ことが／好き／だ"], "「こと」は形式名詞なので「かく」とは別の文節。「好きだ」は形容動詞で1つ"], ["窓を開けておく。", "窓を／開けて／おく", "hojo", "正しい文節の区切り方を選ぶ", ["窓を／開けておく", "窓／を／開けて／おく"], "「おく」は補助動詞（前もってする意味）で別の文節"], ["父は新聞を読んでいる。", "父は／新聞を／読んで／いる", "hojo", "正しい文節の区切り方を選ぶ", ["父は／新聞を／読んでいる", "父は新聞を／読んで／いる"], "「いる」は補助動詞なので別の文節。「父はネ新聞をネ読んでネいる」"], ["ケーキを食べてみる。", "ケーキを／食べて／みる", "hojo", "正しい文節の区切り方を選ぶ", ["ケーキを／食べてみる", "ケーキ／を／食べて／みる"], "「みる」は補助動詞（ためしにする意味）で別の文節"], ["雨が降ってきた。", "雨が／降って／きた", "hojo", "正しい文節の区切り方を選ぶ", ["雨が／降ってきた", "雨が／降っ／て／きた"], "「きた」は補助動詞で別の文節。「て」は助詞なので「降っ」にくっつく"], ["寒くない。", "寒く／ない", "hojo", "正しい文節の区切り方を選ぶ", ["寒くない", "寒／く／ない"], "この「ない」は補助形容詞（「寒くはない」と間に「は」が入る）なので別の文節"], ["手紙を書いてあげる。", "手紙を／書いて／あげる", "hojo", "正しい文節の区切り方を選ぶ", ["手紙を／書いてあげる", "手紙／を／書いて／あげる"], "「あげる」は補助動詞で別の文節"], ["ぼくの夢は医者になることだ。", "ぼくの／夢は／医者に／なる／ことだ", "hojo", "正しい文節の区切り方を選ぶ", ["ぼくの／夢は／医者に／なることだ", "ぼくの夢は／医者に／なる／ことだ"], "「こと」は形式名詞なので「なる」とは別の文節。「だ」は前にくっつく"]];
+var B=[["花が咲く。", "主・述の関係", "s", "「花が」と「咲く」の関係を選ぶ", ["修飾・被修飾の関係", "並立の関係"], "「何が」→「どうする」。「花が」が主語、「咲く」が述語"], ["空が青い。", "主・述の関係", "s", "「空が」と「青い」の関係を選ぶ", ["修飾・被修飾の関係", "並立の関係"], "「何が」→「どんなだ」。主語と述語"], ["弟は中学生だ。", "主・述の関係", "s", "「弟は」と「中学生だ」の関係を選ぶ", ["修飾・被修飾の関係", "補助の関係"], "「だれは」→「何だ」。主語と述語"], ["犬も走る。", "主・述の関係", "s", "「犬も」と「走る」の関係を選ぶ", ["修飾・被修飾の関係", "並立の関係"], "「も」がついても主語になる。「犬も」→「走る」"], ["母こそ料理の名人だ。", "主・述の関係", "s", "「母こそ」と「名人だ」の関係を選ぶ", ["修飾・被修飾の関係", "独立の関係"], "「こそ」がついても主語。「母こそ」→「名人だ」"], ["白い雲が浮かぶ。", "修飾・被修飾の関係", "m", "「白い」と「雲が」の関係を選ぶ", ["主・述の関係", "並立の関係"], "「白い」が「雲が」をくわしくしている（連体修飾）"], ["ゆっくり歩く。", "修飾・被修飾の関係", "m", "「ゆっくり」と「歩く」の関係を選ぶ", ["主・述の関係", "補助の関係"], "「ゆっくり」が「歩く」の様子をくわしくしている（連用修飾）"], ["公園で遊ぶ。", "修飾・被修飾の関係", "m", "「公園で」と「遊ぶ」の関係を選ぶ", ["主・述の関係", "並立の関係"], "「どこで」を表して「遊ぶ」をくわしくしている"], ["今日はとても寒い。", "修飾・被修飾の関係", "m", "「とても」と「寒い」の関係を選ぶ", ["主・述の関係", "補助の関係"], "「とても」が「寒い」の程度をくわしくしている"], ["友達の家に行く。", "修飾・被修飾の関係", "m", "「友達の」と「家に」の関係を選ぶ", ["主・述の関係", "並立の関係"], "「だれの」を表して「家に」をくわしくしている"], ["本を読む。", "修飾・被修飾の関係", "m", "「本を」と「読む」の関係を選ぶ", ["主・述の関係", "独立の関係"], "「何を」を表して「読む」をくわしくしている。「を」がつく文節は主語ではない"], ["赤くて丸いりんご。", "並立の関係", "h", "「赤くて」と「丸い」の関係を選ぶ", ["修飾・被修飾の関係", "補助の関係"], "「赤くて」と「丸い」は対等に並んで、2つで「りんご」をくわしくしている"], ["父と母が来た。", "並立の関係", "h", "「父と」と「母が」の関係を選ぶ", ["主・述の関係", "修飾・被修飾の関係"], "「父と」と「母が」は入れかえても意味が変わらない対等な関係"], ["雨や風が強い。", "並立の関係", "h", "「雨や」と「風が」の関係を選ぶ", ["主・述の関係", "修飾・被修飾の関係"], "「雨や」と「風が」が対等に並んでいる"], ["静かできれいな町。", "並立の関係", "h", "「静かで」と「きれいな」の関係を選ぶ", ["修飾・被修飾の関係", "補助の関係"], "「静かで」と「きれいな」が対等に並んで「町」をくわしくしている"], ["歌ったり踊ったりする。", "並立の関係", "h", "「歌ったり」と「踊ったり」の関係を選ぶ", ["修飾・被修飾の関係", "補助の関係"], "「〜たり〜たり」は並立の関係の代表"], ["弟が本を読んでいる。", "補助の関係", "j", "「読んで」と「いる」の関係を選ぶ", ["並立の関係", "修飾・被修飾の関係"], "「いる」は補助動詞で、「読んで」に意味をそえている"], ["窓を開けておく。", "補助の関係", "j", "「開けて」と「おく」の関係を選ぶ", ["並立の関係", "修飾・被修飾の関係"], "「おく」は補助動詞（前もってする意味）"], ["今日は寒くない。", "補助の関係", "j", "「寒く」と「ない」の関係を選ぶ", ["並立の関係", "主・述の関係"], "「ない」は補助形容詞（「寒くはない」と言える）"], ["ケーキを食べてみる。", "補助の関係", "j", "「食べて」と「みる」の関係を選ぶ", ["並立の関係", "修飾・被修飾の関係"], "「みる」は補助動詞（ためしにする意味）"], ["宿題を忘れてしまう。", "補助の関係", "j", "「忘れて」と「しまう」の関係を選ぶ", ["並立の関係", "修飾・被修飾の関係"], "「しまう」は補助動詞（終わってしまう意味）"], ["雨が降ってくる。", "補助の関係", "j", "「降って」と「くる」の関係を選ぶ", ["並立の関係", "主・述の関係"], "「くる」は補助動詞（だんだん〜する意味）"], ["はい、わかりました。", "独立の関係", "d", "「はい」と「わかりました」の関係を選ぶ", ["主・述の関係", "修飾・被修飾の関係"], "「はい」は返事の独立語で、ほかの文節と直接かかわらない"], ["ああ、美しい。", "独立の関係", "d", "「ああ」と「美しい」の関係を選ぶ", ["主・述の関係", "修飾・被修飾の関係"], "「ああ」は感動の独立語"], ["太郎、こっちへ来て。", "独立の関係", "d", "「太郎」と「来て」の関係を選ぶ", ["主・述の関係", "修飾・被修飾の関係"], "「太郎」は呼びかけの独立語。主語ではない"], ["東京、それは日本の首都だ。", "独立の関係", "d", "「東京」と「それは」の関係を選ぶ", ["主・述の関係", "並立の関係"], "「東京」は話題を示す（提示の）独立語。あとの「それは」が主語"], ["おはよう、今日も寒いね。", "独立の関係", "d", "「おはよう」と「寒いね」の関係を選ぶ", ["主・述の関係", "修飾・被修飾の関係"], "「おはよう」はあいさつの独立語"]];
+var REGS={"a": [["", "ぜんぶ"], ["kihon", "基本（助詞・助動詞）"], ["hojo", "補助動詞・形式名詞など"]], "b": [["", "ぜんぶ"], ["s", "主・述の関係"], ["m", "修飾・被修飾"], ["h", "並立の関係"], ["j", "補助の関係"], ["d", "独立の関係"]]};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var mode='a',REG='',Q=[],qi=0,ok=0,miss=[],lastMiss=[],done=false,t0=0;
+var S={};try{S=JSON.parse(localStorage.getItem('bunsetsu_rec')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('bunsetsu_rec',JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function items(){return mode=='a'?A:B}
+function fillReg(){$('reg').innerHTML=REGS[mode].map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');REG=''}
+function showRec(){var b=S['best_'+mode+(REG||'')];$('rec').textContent=b?('この形式のいちばんよい正解率：'+b+'％（このブラウザの中だけ）'):'記録はこのブラウザの中にだけ保存します。'}
+function pool(){return items().map(function(d,i){return i}).filter(function(i){return !REG||items()[i][2]==REG})}
+function ans(i){return items()[i][1]}
+function opts(i){var d=items()[i];return shuf([d[1]].concat(d[4]))}
+function expl(i){var d=items()[i];return d[0]+' → '+d[1]+'　— '+d[5]}
+document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;fillReg();$('play').classList.add('hide');$('res').classList.add('hide');$('retry').classList.add('hide');showRec()}});
+function begin(list){Q=list;qi=0;ok=0;miss=[];t0=Date.now();$('res').classList.add('hide');$('retry').classList.add('hide');$('play').classList.remove('hide');ask();try{gtag('event','bunsetsu_start',{mode:mode,n:Q.length,reg:REG||'all'})}catch(e){}}
+$('reg').onchange=function(){REG=$('reg').value;showRec()};
+$('start').onclick=function(){REG=$('reg').value;var n=+$('cnt').value,l=shuf(pool());begin(n?l.slice(0,n):l)};
+$('retry').onclick=function(){begin(shuf(lastMiss))};
+function ask(){var i=Q[qi],d=items()[i];done=false;
+ $('pos').textContent=(qi+1)+' / '+Q.length;$('score').textContent='正解 '+ok;$('pbar').style.width=(qi/Q.length*100)+'%';
+ $('q').textContent=d[0];$('qs').textContent=d[3]||'あてはまる物を選ぶ';
+ $('msg').textContent='';$('exp').textContent='';$('next').classList.add('hide');
+ var ch=$('ch');ch.innerHTML='';ch.className='ch l';
+ opts(i).forEach(function(v){var b=document.createElement('button');b.textContent=v;b.onclick=function(){pick(b,v)};ch.appendChild(b)})}
+function pick(b,v){if(done)return;done=true;var i=Q[qi],a=ans(i);
+ document.querySelectorAll('#ch button').forEach(function(x){if(x.textContent==a)x.classList.add('ok')});
+ if(v==a){ok++;$('msg').textContent='正解！';$('msg').style.color='#2e7d32'}else{b.classList.add('ng');miss.push(i);$('msg').textContent='ざんねん';$('msg').style.color='#c62828'}
+ $('exp').textContent=expl(i);$('score').textContent='正解 '+ok;$('next').classList.remove('hide');$('next').textContent=qi<Q.length-1?'つぎへ':'結果を見る'}
+$('next').onclick=function(){if(qi<Q.length-1){qi++;ask()}else finish()};
+function finish(){var pct=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-t0)/1000);$('play').classList.add('hide');
+ var k='best_'+mode+(REG||'');if(Q.length>=4&&(!S[k]||pct>S[k]))S[k]=pct;save();
+ var h='<p class="q">'+Q.length+'問中 '+ok+'問正解（'+pct+'％）</p><p class="qs">かかった時間 '+sec+'秒</p>';
+ if(miss.length){h+='<h2>まちがえた問題</h2><table>';miss.forEach(function(i){h+='<tr><td>'+esc(expl(i))+'</td></tr>'});h+='</table>';lastMiss=miss.slice();$('retry').classList.remove('hide')}
+ else h+='<p class="qs" style="color:#2e7d32;font-weight:700">全問正解！</p>';
+ $('res').innerHTML=h;$('res').classList.remove('hide');showRec();
+ try{gtag('event','bunsetsu_end',{mode:mode,n:Q.length,pct:pct})}catch(e){}}
+fillReg();showRec();
+window.__T={A:A,B:B,opts:opts,ans:ans,pool:pool};
+})();
+</script>
+</body>
+</html>
