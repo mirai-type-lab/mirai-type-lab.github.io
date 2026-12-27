@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漢詩のきまりクイズ 無料｜形式・作者46問＋押韻・対句・起承転結33問（絶句・律詩）</title>
+<meta name="description" content="登録なしで遊べる無料の漢詩クイズ。春暁・春望・静夜思などの形式（五言絶句・七言律詩…）と作者を選ぶ46問と、句数・字数・押韻・対句・聯・起承転結・近体詩と古体詩・詩人の33問。一覧表・解説つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kanshi-kimari/">
+<meta property="og:title" content="漢詩のきまりクイズ（絶句・律詩・押韻・対句）">
+<meta property="og:description" content="登録なし。「春望」は五言律詩？七言絶句？ 2形式で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kanshi-kimari/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "漢詩のきまりクイズ", "url": "https://mirai-type-lab.github.io/kanshi-kimari/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "五言絶句・七言律詩の見分け方は？", "acceptedAnswer": {"@type": "Answer", "text": "1句の字数が5字なら五言、7字なら七言。4句なら絶句、8句なら律詩です。句数にきまりのないものは古体詩（古詩）です。"}}, {"@type": "Question", "name": "押韻の決まりは？", "acceptedAnswer": {"@type": "Answer", "text": "五言詩は偶数句の終わり、七言詩は第1句と偶数句の終わりに、ひびきの同じ字を置くのが原則です（例外もあります）。"}}, {"@type": "Question", "name": "律詩の対句はどこ？", "acceptedAnswer": {"@type": "Answer", "text": "3・4句目（頷聯）と5・6句目（頸聯）を対句にするのが決まりです。"}}, {"@type": "Question", "name": "起承転結とは？", "acceptedAnswer": {"@type": "Answer", "text": "絶句の4句の組み立てで、起句でうたい起こし、承句で受け、転句で場面を変え、結句でまとめます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:24px;font-weight:700;text-align:center;margin:10px 0 4px}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.ch.l{grid-template-columns:1fr}.ch.l button{font-size:15px;text-align:left;padding:10px 12px}
+.ch button{font-size:18px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.ch.s5{grid-template-columns:repeat(5,1fr)}.ch.s5 button{font-size:16px;padding:12px 2px}
+.k{font-size:.5em;color:#c62828;vertical-align:sub;font-weight:700;margin:0 1px}
+</style>
+<style>.q.sen{font-size:18px;word-break:keep-all;overflow-wrap:anywhere}.ch.s3{grid-template-columns:repeat(3,1fr)}.ch.s3 button{font-size:16px;padding:12px 2px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>漢詩のきまりクイズ</h1>
+<p class="sub">絶句・律詩・押韻・対句・起承転結｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="a" class="on">有名な漢詩の形式・作者</button>
+<button data-m="b">押韻・対句などのきまり</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="10">10問</option><option value="20">20問</option><option value="0">ぜんぶ</option></select><span>しゅるい</span><select id="reg"></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q sen" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>漢詩の形式の一覧</h2>
+<div class="card" style="overflow-x:auto">
+<table><thead><tr><th>形式</th><th>1句の字数×句数</th><th>押韻（原則）</th><th>例</th></tr></thead><tbody>
+<tr><td style="font-weight:700">五言絶句</td><td>5字×4句＝20字</td><td>2・4句末</td><td>春暁・静夜思・江雪</td></tr>
+<tr><td style="font-weight:700">七言絶句</td><td>7字×4句＝28字</td><td>1・2・4句末</td><td>早発白帝城・山行・楓橋夜泊</td></tr>
+<tr><td style="font-weight:700">五言律詩</td><td>5字×8句＝40字</td><td>2・4・6・8句末</td><td>春望・登岳陽楼・送友人</td></tr>
+<tr><td style="font-weight:700">七言律詩</td><td>7字×8句＝56字</td><td>1・2・4・6・8句末</td><td>登高・黄鶴楼</td></tr>
+<tr><td style="font-weight:700">古体詩</td><td>句数のきまりなし</td><td>ゆるやか（途中で韻を変えることも）</td><td>長恨歌・石壕吏・子夜呉歌</td></tr>
+</tbody></table>
+<p class="note">律詩は3・4句（頷聯）と5・6句（頸聯）を対句にします。押韻の第1句末は、ふまない詩・ふむ詩があります。</p>
+</div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>五言絶句・七言律詩の見分け方は？</dt><dd>1句の字数が5字なら五言、7字なら七言。4句なら絶句、8句なら律詩です。句数にきまりのないものは古体詩（古詩）です。</dd><dt>押韻の決まりは？</dt><dd>五言詩は偶数句の終わり、七言詩は第1句と偶数句の終わりに、ひびきの同じ字を置くのが原則です（例外もあります）。</dd><dt>律詩の対句はどこ？</dt><dd>3・4句目（頷聯）と5・6句目（頸聯）を対句にするのが決まりです。</dd><dt>起承転結とは？</dt><dd>絶句の4句の組み立てで、起句でうたい起こし、承句で受け、転句で場面を変え、結句でまとめます。</dd></dl>
+<h2>ほかのクイズ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/kanbun-kuhou/?utm_source=kanshi-kimari&amp;utm_medium=site&amp;utm_campaign=kanbun-kuhou">漢文の句法クイズ</a><a href="https://mirai-type-lab.github.io/kaeriten/?utm_source=kanshi-kimari&amp;utm_medium=site&amp;utm_campaign=kaeriten">漢文の返り点クイズ</a><a href="https://mirai-type-lab.github.io/kojiseigo/?utm_source=kanshi-kimari&amp;utm_medium=site&amp;utm_campaign=kojiseigo">故事成語クイズ</a><a href="https://mirai-type-lab.github.io/kobun-tango/?utm_source=kanshi-kimari&amp;utm_medium=site&amp;utm_campaign=kobun-tango">古文単語クイズ</a><a href="https://mirai-type-lab.github.io/hyogen/?utm_source=kanshi-kimari&amp;utm_medium=site&amp;utm_campaign=hyogen">表現技法クイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var A=[["春眠不覚暁", "五言絶句", "keishiki", "「春暁」（孟浩然）の形式は？", ["七言絶句", "五言律詩", "七言律詩", "古体詩"], "「春暁」孟浩然 — 五言絶句（5字×4句）"], ["牀前看月光", "五言絶句", "keishiki", "「静夜思」（李白）の形式は？", ["七言絶句", "五言律詩", "七言律詩", "古体詩"], "「静夜思」李白 — 五言絶句（5字×4句）"], ["千山鳥飛絶", "五言絶句", "keishiki", "「江雪」（柳宗元）の形式は？", ["七言絶句", "五言律詩", "七言律詩", "古体詩"], "「江雪」柳宗元 — 五言絶句（5字×4句）"], ["白日依山尽", "五言絶句", "keishiki", "「登鸛鵲楼」（王之渙）の形式は？", ["七言絶句", "五言律詩", "七言律詩", "古体詩"], "「登鸛鵲楼」王之渙 — 五言絶句（5字×4句）"], ["空山不見人", "五言絶句", "keishiki", "「鹿柴」（王維）の形式は？", ["七言絶句", "五言律詩", "七言律詩", "古体詩"], "「鹿柴」王維 — 五言絶句（5字×4句）"], ["江碧鳥逾白", "五言絶句", "keishiki", "「絶句」（杜甫）の形式は？", ["七言絶句", "五言律詩", "七言律詩", "古体詩"], "「絶句」杜甫 — 五言絶句（5字×4句）"], ["勧君金屈巵", "五言絶句", "keishiki", "「勧酒」（于武陵）の形式は？", ["七言絶句", "五言律詩", "七言律詩", "古体詩"], "「勧酒」于武陵 — 五言絶句（5字×4句）"], ["国破山河在", "五言律詩", "keishiki", "「春望」（杜甫）の形式は？", ["五言絶句", "七言絶句", "七言律詩", "古体詩"], "「春望」杜甫 — 五言律詩（5字×8句）"], ["昔聞洞庭水", "五言律詩", "keishiki", "「登岳陽楼」（杜甫）の形式は？", ["五言絶句", "七言絶句", "七言律詩", "古体詩"], "「登岳陽楼」杜甫 — 五言律詩（5字×8句）"], ["青山横北郭", "五言律詩", "keishiki", "「送友人」（李白）の形式は？", ["五言絶句", "七言絶句", "七言律詩", "古体詩"], "「送友人」李白 — 五言律詩（5字×8句）"], ["好雨知時節", "五言律詩", "keishiki", "「春夜喜雨」（杜甫）の形式は？", ["五言絶句", "七言絶句", "七言律詩", "古体詩"], "「春夜喜雨」杜甫 — 五言律詩（5字×8句）"], ["故人具鶏黍", "五言律詩", "keishiki", "「過故人荘」（孟浩然）の形式は？", ["五言絶句", "七言絶句", "七言律詩", "古体詩"], "「過故人荘」孟浩然 — 五言律詩（5字×8句）"], ["今夜鄜州月", "五言律詩", "keishiki", "「月夜」（杜甫）の形式は？", ["五言絶句", "七言絶句", "七言律詩", "古体詩"], "「月夜」杜甫 — 五言律詩（5字×8句）"], ["故人西辞黄鶴楼", "七言絶句", "keishiki", "「黄鶴楼送孟浩然之広陵」（李白）の形式は？", ["五言絶句", "五言律詩", "七言律詩", "古体詩"], "「黄鶴楼送孟浩然之広陵」李白 — 七言絶句（7字×4句）"], ["朝辞白帝彩雲間", "七言絶句", "keishiki", "「早発白帝城」（李白）の形式は？", ["五言絶句", "五言律詩", "七言律詩", "古体詩"], "「早発白帝城」李白 — 七言絶句（7字×4句）"], ["渭城朝雨浥軽塵", "七言絶句", "keishiki", "「送元二使安西」（王維）の形式は？", ["五言絶句", "五言律詩", "七言律詩", "古体詩"], "「送元二使安西」王維 — 七言絶句（7字×4句）"], ["葡萄美酒夜光杯", "七言絶句", "keishiki", "「涼州詞」（王翰）の形式は？", ["五言絶句", "五言律詩", "七言律詩", "古体詩"], "「涼州詞」王翰 — 七言絶句（7字×4句）"], ["月落烏啼霜満天", "七言絶句", "keishiki", "「楓橋夜泊」（張継）の形式は？", ["五言絶句", "五言律詩", "七言律詩", "古体詩"], "「楓橋夜泊」張継 — 七言絶句（7字×4句）"], ["千里鶯啼緑映紅", "七言絶句", "keishiki", "「江南春」（杜牧）の形式は？", ["五言絶句", "五言律詩", "七言律詩", "古体詩"], "「江南春」杜牧 — 七言絶句（7字×4句）"], ["遠上寒山石径斜", "七言絶句", "keishiki", "「山行」（杜牧）の形式は？", ["五言絶句", "五言律詩", "七言律詩", "古体詩"], "「山行」杜牧 — 七言絶句（7字×4句）"], ["寒雨連江夜入呉", "七言絶句", "keishiki", "「芙蓉楼送辛漸」（王昌齢）の形式は？", ["五言絶句", "五言律詩", "七言律詩", "古体詩"], "「芙蓉楼送辛漸」王昌齢 — 七言絶句（7字×4句）"], ["独在異郷為異客", "七言絶句", "keishiki", "「九月九日憶山東兄弟」（王維）の形式は？", ["五言絶句", "五言律詩", "七言律詩", "古体詩"], "「九月九日憶山東兄弟」王維 — 七言絶句（7字×4句）"], ["秦時明月漢時関", "七言絶句", "keishiki", "「出塞」（王昌齢）の形式は？", ["五言絶句", "五言律詩", "七言律詩", "古体詩"], "「出塞」王昌齢 — 七言絶句（7字×4句）"], ["春宵一刻直千金", "七言絶句", "keishiki", "「春夜」（蘇軾）の形式は？", ["五言絶句", "五言律詩", "七言律詩", "古体詩"], "「春夜」蘇軾 — 七言絶句（7字×4句）"], ["風急天高猿嘯哀", "七言律詩", "keishiki", "「登高」（杜甫）の形式は？", ["五言絶句", "七言絶句", "五言律詩", "古体詩"], "「登高」杜甫 — 七言律詩（7字×8句）"], ["昔人已乗白雲去", "七言律詩", "keishiki", "「黄鶴楼」（崔顥）の形式は？", ["五言絶句", "七言絶句", "五言律詩", "古体詩"], "「黄鶴楼」崔顥 — 七言律詩（7字×8句）"], ["日高睡足猶慵起", "七言律詩", "keishiki", "「香炉峰下新卜山居草堂初成偶題東壁」（白居易）の形式は？", ["五言絶句", "七言絶句", "五言律詩", "古体詩"], "「香炉峰下新卜山居草堂初成偶題東壁」白居易 — 七言律詩（7字×8句）"], ["長安一片月", "古体詩", "keishiki", "「子夜呉歌」（李白）の形式は？", ["五言絶句", "七言絶句", "五言律詩", "七言律詩"], "「子夜呉歌」李白 — 古体詩（句数のきまりがない）"], ["漢皇重色思傾国", "古体詩", "keishiki", "「長恨歌」（白居易）の形式は？", ["五言絶句", "七言絶句", "五言律詩", "七言律詩"], "「長恨歌」白居易 — 古体詩（句数のきまりがない）"], ["暮投石壕村", "古体詩", "keishiki", "「石壕吏」（杜甫）の形式は？", ["五言絶句", "七言絶句", "五言律詩", "七言律詩"], "「石壕吏」杜甫 — 古体詩（句数のきまりがない）"], ["春眠不覚暁", "孟浩然", "sakusha", "「春暁」の作者は？", ["李白", "杜甫", "王維", "白居易", "杜牧", "王昌齢", "柳宗元"], "「春暁」— 孟浩然（五言絶句）"], ["牀前看月光", "李白", "sakusha", "「静夜思」の作者は？", ["杜甫", "王維", "孟浩然", "白居易", "杜牧", "王昌齢", "柳宗元"], "「静夜思」— 李白（五言絶句）"], ["千山鳥飛絶", "柳宗元", "sakusha", "「江雪」の作者は？", ["李白", "杜甫", "王維", "孟浩然", "白居易", "杜牧", "王昌齢"], "「江雪」— 柳宗元（五言絶句）"], ["空山不見人", "王維", "sakusha", "「鹿柴」の作者は？", ["李白", "杜甫", "孟浩然", "白居易", "杜牧", "王昌齢", "柳宗元"], "「鹿柴」— 王維（五言絶句）"], ["国破山河在", "杜甫", "sakusha", "「春望」の作者は？", ["李白", "王維", "孟浩然", "白居易", "杜牧", "王昌齢", "柳宗元"], "「春望」— 杜甫（五言律詩）"], ["青山横北郭", "李白", "sakusha", "「送友人」の作者は？", ["杜甫", "王維", "孟浩然", "白居易", "杜牧", "王昌齢", "柳宗元"], "「送友人」— 李白（五言律詩）"], ["好雨知時節", "杜甫", "sakusha", "「春夜喜雨」の作者は？", ["李白", "王維", "孟浩然", "白居易", "杜牧", "王昌齢", "柳宗元"], "「春夜喜雨」— 杜甫（五言律詩）"], ["朝辞白帝彩雲間", "李白", "sakusha", "「早発白帝城」の作者は？", ["杜甫", "王維", "孟浩然", "白居易", "杜牧", "王昌齢", "柳宗元"], "「早発白帝城」— 李白（七言絶句）"], ["渭城朝雨浥軽塵", "王維", "sakusha", "「送元二使安西」の作者は？", ["李白", "杜甫", "孟浩然", "白居易", "杜牧", "王昌齢", "柳宗元"], "「送元二使安西」— 王維（七言絶句）"], ["千里鶯啼緑映紅", "杜牧", "sakusha", "「江南春」の作者は？", ["李白", "杜甫", "王維", "孟浩然", "白居易", "王昌齢", "柳宗元"], "「江南春」— 杜牧（七言絶句）"], ["遠上寒山石径斜", "杜牧", "sakusha", "「山行」の作者は？", ["李白", "杜甫", "王維", "孟浩然", "白居易", "王昌齢", "柳宗元"], "「山行」— 杜牧（七言絶句）"], ["寒雨連江夜入呉", "王昌齢", "sakusha", "「芙蓉楼送辛漸」の作者は？", ["李白", "杜甫", "王維", "孟浩然", "白居易", "杜牧", "柳宗元"], "「芙蓉楼送辛漸」— 王昌齢（七言絶句）"], ["独在異郷為異客", "王維", "sakusha", "「九月九日憶山東兄弟」の作者は？", ["李白", "杜甫", "孟浩然", "白居易", "杜牧", "王昌齢", "柳宗元"], "「九月九日憶山東兄弟」— 王維（七言絶句）"], ["風急天高猿嘯哀", "杜甫", "sakusha", "「登高」の作者は？", ["李白", "王維", "孟浩然", "白居易", "杜牧", "王昌齢", "柳宗元"], "「登高」— 杜甫（七言律詩）"], ["漢皇重色思傾国", "白居易", "sakusha", "「長恨歌」の作者は？", ["李白", "杜甫", "王維", "孟浩然", "杜牧", "王昌齢", "柳宗元"], "「長恨歌」— 白居易（古体詩）"], ["暮投石壕村", "杜甫", "sakusha", "「石壕吏」の作者は？", ["李白", "王維", "孟浩然", "白居易", "杜牧", "王昌齢", "柳宗元"], "「石壕吏」— 杜甫（古体詩）"]];
+var B=[["絶句は何句でできている？", "4句", "kazu", "", ["2句", "6句", "8句"], "絶句＝4句、律詩＝8句"], ["律詩は何句でできている？", "8句", "kazu", "", ["4句", "6句", "12句"], "律詩＝8句（2句ずつ4つの聯）"], ["五言絶句は全部で何字？", "20字", "kazu", "", ["28字", "40字", "56字"], "五言絶句＝5字×4句＝20字"], ["七言絶句は全部で何字？", "28字", "kazu", "", ["20字", "40字", "56字"], "七言絶句＝7字×4句＝28字"], ["五言律詩は全部で何字？", "40字", "kazu", "", ["20字", "28字", "56字"], "五言律詩＝5字×8句＝40字"], ["七言律詩は全部で何字？", "56字", "kazu", "", ["28字", "40字", "64字"], "七言律詩＝7字×8句＝56字"], ["五言の句の意味の切れ目は、ふつう？", "2字＋3字", "kazu", "", ["3字＋2字", "1字＋4字", "切れ目はない"], "五言は2＋3（国破／山河在）、七言は4＋3（2＋2＋3）"], ["七言の句の意味の切れ目は、ふつう？", "4字＋3字", "kazu", "", ["3字＋4字", "2字＋5字", "切れ目はない"], "七言は4＋3（朝辞白帝／彩雲間）"], ["押韻（韻をふむ）とは？", "句の終わりに、ひびきの同じ字を置くこと", "oin", "", ["句の始めに同じ字を置くこと", "同じ句を2回くり返すこと", "字数をそろえること"], "押韻＝句末に同じ韻（ひびき）の字を置く"], ["五言詩で、韻をふむのが原則の句は？", "偶数句の終わり", "oin", "", ["奇数句の終わり", "すべての句の始め", "第1句だけ"], "五言詩は偶数句末で押韻（第1句末にふむこともある）"], ["七言詩で、韻をふむのが原則の句は？", "第1句と偶数句の終わり", "oin", "", ["奇数句の終わりだけ", "最後の句だけ", "すべての句の始め"], "七言詩は第1句末と偶数句末で押韻（第1句末はふまないこともある）"], ["七言律詩で韻をふむのが原則の句は？", "1・2・4・6・8句目の終わり", "oin", "", ["2・4・6・8句目の終わり", "1・3・5・7句目の終わり", "4・8句目の終わりだけ"], "七言律詩は第1句末＋偶数句末"], ["五言律詩で韻をふむのが原則の句は？", "2・4・6・8句目の終わり", "oin", "", ["1・3・5・7句目の終わり", "1・2・4・6・8句目の始め", "8句目の終わりだけ"], "五言律詩は偶数句末（第1句末にふむこともある）"], ["「春望」（国破山河在…）の韻の字は？", "深・心・金・簪", "oin", "", ["在・深・心・金", "破・春・月・頭", "国・城・火・書"], "春望は偶数句末「深・心・金・簪」で押韻"], ["「静夜思」（牀前看月光…）の韻の字は？", "光・霜・郷", "oin", "", ["前・頭・月", "月・山・頭", "光・月・頭"], "静夜思は第1・2・4句末「光・霜・郷」で押韻"], ["「早発白帝城」（朝辞白帝彩雲間…）の韻の字は？", "間・還・山", "oin", "", ["辞・里・声", "帝・陵・猿", "雲・江・舟"], "早発白帝城は第1・2・4句末「間・還・山」で押韻"], ["対句とは？", "字の並びや意味が組になる2つの句を並べること", "tsuiku", "", ["同じ字で始まる句", "韻をふまない句", "題名をくり返す句"], "対句＝語の性質・並びが対応する2句（例：国破山河在／城春草木深）"], ["律詩で対句にするきまりがあるのは？", "3・4句目と5・6句目", "tsuiku", "", ["1・2句目と7・8句目", "すべての句", "4句目と8句目"], "律詩は頷聯（3・4句）と頸聯（5・6句）を対句にする"], ["律詩の2句ずつのまとまりを何という？", "聯（れん）", "tsuiku", "", ["節（せつ）", "連（れん）", "韻（いん）"], "律詩の2句ずつ＝聯。首聯・頷聯・頸聯・尾聯"], ["律詩の3・4句目のまとまりの名前は？", "頷聯（がんれん）", "tsuiku", "", ["首聯（しゅれん）", "頸聯（けいれん）", "尾聯（びれん）"], "首聯1・2／頷聯3・4／頸聯5・6／尾聯7・8"], ["律詩の5・6句目のまとまりの名前は？", "頸聯（けいれん）", "tsuiku", "", ["首聯（しゅれん）", "頷聯（がんれん）", "尾聯（びれん）"], "首聯1・2／頷聯3・4／頸聯5・6／尾聯7・8"], ["絶句の4つの句の組み立てを何という？", "起承転結", "tsuiku", "", ["序破急", "首頷頸尾", "五七五七七"], "起句・承句・転句・結句"], ["絶句で、場面や話題が大きく変わるのは？", "第3句（転句）", "tsuiku", "", ["第1句（起句）", "第2句（承句）", "第4句（結句）"], "転句で変化をつけ、結句でまとめる"], ["近体詩とは？", "唐の時代に形が整った、句数・字数・押韻・平仄のきまりがある詩", "shurui", "", ["きまりのない自由な詩", "日本で作られた漢詩だけ", "明の時代の詩"], "近体詩＝絶句・律詩（・排律）。唐代に完成"], ["古体詩（古詩）の特徴は？", "句数にきまりがなく、きまりがゆるやか", "shurui", "", ["必ず4句", "必ず8句で対句が必要", "必ず七言"], "古体詩は句数自由（長恨歌・石壕吏など）"], ["平仄（ひょうそく）とは？", "字の音の調子（平声と仄声）の並べ方のきまり", "shurui", "", ["字の画数のきまり", "句の長さのきまり", "題のつけ方のきまり"], "平仄＝平声と仄声の配置。近体詩で守る"], ["律詩より長く、対句を続けて10句以上にした近体詩は？", "排律", "shurui", "", ["絶句", "楽府", "古詩"], "排律（長律）＝律詩をのばした形"], ["「詩仙」とよばれる唐の詩人は？", "李白", "shijin", "", ["杜甫", "王維", "白居易"], "詩仙＝李白、詩聖＝杜甫、詩仏＝王維"], ["「詩聖」とよばれる唐の詩人は？", "杜甫", "shijin", "", ["李白", "王維", "杜牧"], "詩聖＝杜甫"], ["「詩仏」とよばれる唐の詩人は？", "王維", "shijin", "", ["李白", "杜甫", "孟浩然"], "詩仏＝王維（仏教への信仰が深く、自然を詠んだ）"], ["李白・杜甫・王維が活やくした時代は？", "盛唐", "shijin", "", ["初唐", "中唐", "晩唐"], "唐詩は初唐・盛唐・中唐・晩唐の4つに分ける"], ["白居易（白楽天）が活やくした時代は？", "中唐", "shijin", "", ["初唐", "盛唐", "晩唐"], "白居易は中唐。字（あざな）が楽天"], ["杜牧（「山行」「江南春」）が活やくした時代は？", "晩唐", "shijin", "", ["初唐", "盛唐", "中唐"], "杜牧は晩唐"]];
+var REGS={"a": [["", "ぜんぶ"], ["keishiki", "形式（何言何詩）"], ["sakusha", "作者"]], "b": [["", "ぜんぶ"], ["kazu", "句数・字数"], ["oin", "押韻"], ["tsuiku", "対句・聯・起承転結"], ["shurui", "近体詩・古体詩"], ["shijin", "詩人と時代"]]};
+function K(s){return esc(s).replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>')}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var mode='a',REG='',Q=[],qi=0,ok=0,miss=[],lastMiss=[],done=false,t0=0;
+var S={};try{S=JSON.parse(localStorage.getItem('kanshi_rec')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('kanshi_rec',JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function items(){return mode=='a'?A:B}
+function fillReg(){$('reg').innerHTML=REGS[mode].map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');REG=''}
+function showRec(){var b=S['best_'+mode+(REG||'')];$('rec').textContent=b?('この形式のいちばんよい正解率：'+b+'％（このブラウザの中だけ）'):'記録はこのブラウザの中にだけ保存します。'}
+function pool(){return items().map(function(d,i){return i}).filter(function(i){return !REG||items()[i][2]==REG})}
+function ans(i){return items()[i][1]}
+function opts(i){var d=items()[i];return shuf([d[1]].concat(shuf(d[4]).slice(0,3)))}
+function expl(i){return items()[i][5]}
+document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;fillReg();$('play').classList.add('hide');$('res').classList.add('hide');$('retry').classList.add('hide');showRec()}});
+function begin(list){Q=list;qi=0;ok=0;miss=[];t0=Date.now();$('res').classList.add('hide');$('retry').classList.add('hide');$('play').classList.remove('hide');ask();try{gtag('event','kanshi_start',{mode:mode,n:Q.length,reg:REG||'all'})}catch(e){}}
+$('reg').onchange=function(){REG=$('reg').value;showRec()};
+$('start').onclick=function(){REG=$('reg').value;var n=+$('cnt').value,l=shuf(pool());begin(n?l.slice(0,n):l)};
+$('retry').onclick=function(){begin(shuf(lastMiss))};
+function ask(){var i=Q[qi],d=items()[i];done=false;
+ $('pos').textContent=(qi+1)+' / '+Q.length;$('score').textContent='正解 '+ok;$('pbar').style.width=(qi/Q.length*100)+'%';
+ $('q').innerHTML=K(d[0]);var L=d[0].replace(/\[[^\]]*\]/g,'').length;$('q').style.fontSize=L>12?'20px':L>6?'24px':'30px';$('qs').textContent=d[3]||'あてはまる物を選ぶ';
+ $('msg').textContent='';$('exp').textContent='';$('next').classList.add('hide');
+ var ch=$('ch');ch.innerHTML='';ch.className='ch l';
+ opts(i).forEach(function(v){var b=document.createElement('button');b.textContent=v;b.onclick=function(){pick(b,v)};ch.appendChild(b)})}
+function pick(b,v){if(done)return;done=true;var i=Q[qi],a=ans(i);
+ document.querySelectorAll('#ch button').forEach(function(x){if(x.textContent==a)x.classList.add('ok')});
+ if(v==a){ok++;$('msg').textContent='正解！';$('msg').style.color='#2e7d32'}else{b.classList.add('ng');miss.push(i);$('msg').textContent='ざんねん';$('msg').style.color='#c62828'}
+ $('exp').innerHTML=K(expl(i));$('score').textContent='正解 '+ok;$('next').classList.remove('hide');$('next').textContent=qi<Q.length-1?'つぎへ':'結果を見る'}
+$('next').onclick=function(){if(qi<Q.length-1){qi++;ask()}else finish()};
+function finish(){var pct=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-t0)/1000);$('play').classList.add('hide');
+ var k='best_'+mode+(REG||'');if(Q.length>=4&&(!S[k]||pct>S[k]))S[k]=pct;save();
+ var h='<p class="q">'+Q.length+'問中 '+ok+'問正解（'+pct+'％）</p><p class="qs">かかった時間 '+sec+'秒</p>';
+ if(miss.length){h+='<h2>まちがえた問題</h2><table>';miss.forEach(function(i){h+='<tr><td>'+K(expl(i))+'</td></tr>'});h+='</table>';lastMiss=miss.slice();$('retry').classList.remove('hide')}
+ else h+='<p class="qs" style="color:#2e7d32;font-weight:700">全問正解！</p>';
+ $('res').innerHTML=h;$('res').classList.remove('hide');showRec();
+ try{gtag('event','kanshi_end',{mode:mode,n:Q.length,pct:pct})}catch(e){}}
+fillReg();showRec();
+window.__T={A:A,B:B,opts:opts,ans:ans,pool:pool};
+})();
+</script>
+</body>
+</html>
