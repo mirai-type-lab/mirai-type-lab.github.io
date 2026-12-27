@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音読み・訓読みクイズ 無料｜一字の読み分け42問＋重箱読み・湯桶読み51問</title>
+<meta name="description" content="登録なしで遊べる無料の漢字クイズ。漢字の読みが音読みか訓読みかを見分ける42問（「絵」「肉」は音読み、「場」「歯」は訓読み など）と、熟語の読み方の組み合わせ（音＋音・訓＋訓・重箱読み・湯桶読み）51問の2形式。解説つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/onkun/">
+<meta property="og:title" content="音読み・訓読みクイズ（重箱読み・湯桶読みも）">
+<meta property="og:description" content="登録なし。「絵」は音読み？「場」は訓読み？ 重箱読み・湯桶読みまで2形式で。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/onkun/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "音読み・訓読みクイズ", "url": "https://mirai-type-lab.github.io/onkun/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "音読みと訓読みのちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "音読みは漢字といっしょに中国から伝わった発音をもとにした読み、訓読みは漢字に同じ意味の日本の言葉を当てた読みです。「山」なら「サン」が音読み、「やま」が訓読みです。"}}, {"@type": "Question", "name": "見分けるコツは？", "acceptedAnswer": {"@type": "Answer", "text": "その読みだけを聞いて意味がわかれば訓読み、わかりにくければ音読み、というのが目安です。ただし「絵（え）」「肉（にく）」「茶（ちゃ）」「駅（えき）」のように、聞いて意味がわかっても音読みの字があるので、まちがえやすい字は覚えておきましょう。"}}, {"@type": "Question", "name": "重箱読みとは？", "acceptedAnswer": {"@type": "Answer", "text": "熟語の上の字を音読み、下の字を訓読みする読み方です。「重箱（ジュウ＋ばこ）」が名前の由来で、「本屋」「台所」「番組」「毎朝」などがあります。"}}, {"@type": "Question", "name": "湯桶読みとは？", "acceptedAnswer": {"@type": "Answer", "text": "重箱読みの反対で、上の字を訓読み、下の字を音読みする読み方です。「湯桶（ゆ＋トウ）」が名前の由来で、「手本」「荷物」「見本」「場所」などがあります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:24px;font-weight:700;text-align:center;margin:10px 0 4px}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.ch.l{grid-template-columns:1fr}.ch.l button{font-size:15px;text-align:left;padding:10px 12px}
+.ch button{font-size:18px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.ch.s5{grid-template-columns:repeat(5,1fr)}.ch.s5 button{font-size:16px;padding:12px 2px}
+</style>
+<style>.q.sen{font-size:18px;word-break:keep-all;overflow-wrap:anywhere}.ch.s3{grid-template-columns:repeat(3,1fr)}.ch.s3 button{font-size:16px;padding:12px 2px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>音読み・訓読みクイズ</h1>
+<p class="sub">一字の音読み・訓読み／熟語の読み方（重箱読み・湯桶読み）｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="a" class="on">音読み？訓読み？</button>
+<button data-m="b">熟語の読み方</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="10">10問</option><option value="20">20問</option><option value="0">ぜんぶ</option></select><span>しゅるい</span><select id="reg"></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q sen" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>熟語の読み方4つ</h2>
+<div class="card" style="overflow-x:auto">
+<table><thead><tr><th>組み合わせ</th><th>読み方</th><th>例</th></tr></thead><tbody>
+<tr><td style="font-weight:700">音＋音</td><td>上も下も音読み（いちばん多い）</td><td>学校・電車・音楽・新聞</td></tr>
+<tr><td style="font-weight:700">訓＋訓</td><td>上も下も訓読み</td><td>山道・花火・手紙・雨雲</td></tr>
+<tr><td style="font-weight:700">重箱読み</td><td>上が音読み、下が訓読み</td><td>重箱・本屋・台所・番組・毎朝</td></tr>
+<tr><td style="font-weight:700">湯桶読み</td><td>上が訓読み、下が音読み</td><td>湯桶・手本・荷物・見本・場所</td></tr>
+</tbody></table>
+<p class="note">音読みの見分けの目安：その読みだけで意味がわかりにくい（サン・スイ・ガク）。ただし「絵・肉・茶・菊・駅・線・胃」は意味がわかっても音読みで、「場・歯・湯・荷・芽・炭・梅」は一字でも訓読みです。読みは常用漢字表にもとづいています。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>音読みと訓読みのちがいは？</dt><dd>音読みは漢字といっしょに中国から伝わった発音をもとにした読み、訓読みは漢字に同じ意味の日本の言葉を当てた読みです。「山」なら「サン」が音読み、「やま」が訓読みです。</dd><dt>見分けるコツは？</dt><dd>その読みだけを聞いて意味がわかれば訓読み、わかりにくければ音読み、というのが目安です。ただし「絵（え）」「肉（にく）」「茶（ちゃ）」「駅（えき）」のように、聞いて意味がわかっても音読みの字があるので、まちがえやすい字は覚えておきましょう。</dd><dt>重箱読みとは？</dt><dd>熟語の上の字を音読み、下の字を訓読みする読み方です。「重箱（ジュウ＋ばこ）」が名前の由来で、「本屋」「台所」「番組」「毎朝」などがあります。</dd><dt>湯桶読みとは？</dt><dd>重箱読みの反対で、上の字を訓読み、下の字を音読みする読み方です。「湯桶（ゆ＋トウ）」が名前の由来で、「手本」「荷物」「見本」「場所」などがあります。</dd></dl>
+<h2>ほかのクイズ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/jukujikun/?utm_source=onkun&amp;utm_medium=site&amp;utm_campaign=jukujikun">熟字訓・当て字クイズ</a><a href="https://mirai-type-lab.github.io/bushu/?utm_source=onkun&amp;utm_medium=site&amp;utm_campaign=bushu">部首クイズ</a><a href="https://mirai-type-lab.github.io/okurigana/?utm_source=onkun&amp;utm_medium=site&amp;utm_campaign=okurigana">送り仮名クイズ</a><a href="https://mirai-type-lab.github.io/yojijukugo/?utm_source=onkun&amp;utm_medium=site&amp;utm_campaign=yojijukugo">四字熟語クイズ</a><a href="https://mirai-type-lab.github.io/douon/?utm_source=onkun&amp;utm_medium=site&amp;utm_campaign=douon">同音異義語クイズ</a><a href="https://mirai-type-lab.github.io/hinshi/?utm_source=onkun&amp;utm_medium=site&amp;utm_campaign=hinshi">品詞クイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var A=[["【山】→「さん」（富士山）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "中国から伝わった読み。訓読みは「やま」"], ["【火】→「か」（火曜日）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「ひ」"], ["【水】→「すい」（水道）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「みず」"], ["【花】→「か」（花びん）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「はな」"], ["【木】→「もく」（木曜日）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「き」"], ["【草】→「そう」（草原）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「くさ」"], ["【人】→「じん」（日本人）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「ひと」"], ["【生】→「せい」（先生）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「い（きる）」など"], ["【雨】→「う」（雨天）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「あめ」"], ["【海】→「かい」（海岸）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「うみ」"], ["【手】→「しゅ」（拍手）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「て」"], ["【足】→「そく」（遠足）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「あし」"], ["【春】→「しゅん」（春分）", "音読み", "on", "「　」の読み方は音読み？訓読み？", ["訓読み"], "訓読みは「はる」"], ["【山】→「やま」（山登り）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "日本の言葉を当てた読み。音読みは「サン」"], ["【火】→「ひ」（花火）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「カ」"], ["【水】→「みず」（水着）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「スイ」"], ["【花】→「はな」（花見）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「カ」"], ["【木】→「き」（木かげ）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「モク・ボク」"], ["【草】→「くさ」（草むら）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「ソウ」"], ["【人】→「ひと」（人々）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「ジン・ニン」"], ["【生】→「い」（生きる）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「セイ・ショウ」"], ["【雨】→「あめ」（雨やどり）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「ウ」"], ["【海】→「うみ」（海べ）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「カイ」"], ["【手】→「て」（手紙）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「シュ」"], ["【足】→「あし」（足あと）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「ソク」"], ["【春】→「はる」（春風）", "訓読み", "kun", "「　」の読み方は音読み？訓読み？", ["音読み"], "音読みは「シュン」"], ["【絵】→「え」（絵本）", "音読み", "mg", "「　」の読み方は音読み？訓読み？", ["訓読み"], "聞いて意味がわかるが音読み（常用漢字の訓読みはない）"], ["【茶】→「ちゃ」（お茶）", "音読み", "mg", "「　」の読み方は音読み？訓読み？", ["訓読み"], "音読み（訓読みはない）"], ["【肉】→「にく」（肉まん）", "音読み", "mg", "「　」の読み方は音読み？訓読み？", ["訓読み"], "音読み（訓読みはない）"], ["【菊】→「きく」（菊の花）", "音読み", "mg", "「　」の読み方は音読み？訓読み？", ["訓読み"], "音読み（訓読みはない）"], ["【駅】→「えき」（駅前）", "音読み", "mg", "「　」の読み方は音読み？訓読み？", ["訓読み"], "音読み（訓読みはない）"], ["【本】→「ほん」（本だな）", "音読み", "mg", "「　」の読み方は音読み？訓読み？", ["訓読み"], "音読み。訓読みは「もと」"], ["【線】→「せん」（線路）", "音読み", "mg", "「　」の読み方は音読み？訓読み？", ["訓読み"], "音読み（訓読みはない）"], ["【胃】→「い」（胃ぐすり）", "音読み", "mg", "「　」の読み方は音読み？訓読み？", ["訓読み"], "音読み（訓読みはない）"], ["【場】→「ば」（広場）", "訓読み", "mg", "「　」の読み方は音読み？訓読み？", ["音読み"], "一字だが訓読み。音読みは「ジョウ」"], ["【歯】→「は」（歯みがき）", "訓読み", "mg", "「　」の読み方は音読み？訓読み？", ["音読み"], "訓読み。音読みは「シ」"], ["【湯】→「ゆ」（お湯）", "訓読み", "mg", "「　」の読み方は音読み？訓読み？", ["音読み"], "訓読み。音読みは「トウ」"], ["【荷】→「に」（荷台）", "訓読み", "mg", "「　」の読み方は音読み？訓読み？", ["音読み"], "訓読み。音読みは「カ」"], ["【芽】→「め」（新芽）", "訓読み", "mg", "「　」の読み方は音読み？訓読み？", ["音読み"], "訓読み。音読みは「ガ」"], ["【炭】→「すみ」（炭火）", "訓読み", "mg", "「　」の読み方は音読み？訓読み？", ["音読み"], "訓読み。音読みは「タン」"], ["【梅】→「うめ」（梅ぼし）", "訓読み", "mg", "「　」の読み方は音読み？訓読み？", ["音読み"], "訓読み。音読みは「バイ」"], ["【毎】→「まい」（毎週）", "音読み", "mg", "「　」の読み方は音読み？訓読み？", ["訓読み"], "音読み（訓読みはない）"]];
+var B=[["学校（がっこう）", "音＋音", "oo", "熟語の読み方の組み合わせを選ぶ", ["訓＋訓", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "学（ガク）・校（コウ）どちらも音読み"], ["電車（でんしゃ）", "音＋音", "oo", "熟語の読み方の組み合わせを選ぶ", ["訓＋訓", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "電（デン）・車（シャ）"], ["音楽（おんがく）", "音＋音", "oo", "熟語の読み方の組み合わせを選ぶ", ["訓＋訓", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "音（オン）・楽（ガク）"], ["番号（ばんごう）", "音＋音", "oo", "熟語の読み方の組み合わせを選ぶ", ["訓＋訓", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "番（バン）・号（ゴウ）"], ["教室（きょうしつ）", "音＋音", "oo", "熟語の読み方の組み合わせを選ぶ", ["訓＋訓", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "教（キョウ）・室（シツ）"], ["自然（しぜん）", "音＋音", "oo", "熟語の読み方の組み合わせを選ぶ", ["訓＋訓", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "自（シ）・然（ゼン）"], ["天気（てんき）", "音＋音", "oo", "熟語の読み方の組み合わせを選ぶ", ["訓＋訓", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "天（テン）・気（キ）"], ["毎日（まいにち）", "音＋音", "oo", "熟語の読み方の組み合わせを選ぶ", ["訓＋訓", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "毎（マイ）・日（ニチ）"], ["新聞（しんぶん）", "音＋音", "oo", "熟語の読み方の組み合わせを選ぶ", ["訓＋訓", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "新（シン）・聞（ブン）"], ["道路（どうろ）", "音＋音", "oo", "熟語の読み方の組み合わせを選ぶ", ["訓＋訓", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "道（ドウ）・路（ロ）"], ["図書（としょ）", "音＋音", "oo", "熟語の読み方の組み合わせを選ぶ", ["訓＋訓", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "図（ト）・書（ショ）"], ["山道（やまみち）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "山（やま）・道（みち）どちらも訓読み"], ["雨雲（あまぐも）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "雨（あま）・雲（くも）"], ["花火（はなび）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "花（はな）・火（ひ）"], ["手紙（てがみ）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "手（て）・紙（かみ）"], ["夕日（ゆうひ）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "夕（ゆう）・日（ひ）"], ["草花（くさばな）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "草（くさ）・花（はな）"], ["親子（おやこ）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "親（おや）・子（こ）"], ["朝日（あさひ）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "朝（あさ）・日（ひ）"], ["大雨（おおあめ）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "大（おお）・雨（あめ）"], ["窓口（まどぐち）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "窓（まど）・口（くち）"], ["歯車（はぐるま）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "歯（は）・車（くるま）"], ["港町（みなとまち）", "訓＋訓", "kk", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "重箱読み（音＋訓）", "湯桶読み（訓＋音）"], "港（みなと）・町（まち）"], ["重箱（じゅうばこ）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "重（ジュウ＝音）＋箱（はこ＝訓）。この言葉が名前の由来"], ["本屋（ほんや）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "本（ホン＝音）＋屋（や＝訓）"], ["台所（だいどころ）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "台（ダイ＝音）＋所（ところ＝訓）"], ["番組（ばんぐみ）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "番（バン＝音）＋組（くみ＝訓）"], ["毎朝（まいあさ）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "毎（マイ＝音）＋朝（あさ＝訓）"], ["両手（りょうて）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "両（リョウ＝音）＋手（て＝訓）"], ["王様（おうさま）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "王（オウ＝音）＋様（さま＝訓）"], ["試合（しあい）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "試（シ＝音）＋合（あい＝訓）"], ["役場（やくば）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "役（ヤク＝音）＋場（ば＝訓）"], ["気軽（きがる）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "気（キ＝音）＋軽（かる＝訓）"], ["献立（こんだて）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "献（コン＝音）＋立（たて＝訓）"], ["縁側（えんがわ）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "縁（エン＝音）＋側（かわ＝訓）"], ["客間（きゃくま）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "客（キャク＝音）＋間（ま＝訓）"], ["駅前（えきまえ）", "重箱読み（音＋訓）", "jb", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "湯桶読み（訓＋音）"], "駅（エキ＝音）＋前（まえ＝訓）"], ["湯桶（ゆとう）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "湯（ゆ＝訓）＋桶（トウ＝音）。この言葉が名前の由来"], ["手本（てほん）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "手（て＝訓）＋本（ホン＝音）"], ["身分（みぶん）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "身（み＝訓）＋分（ブン＝音）"], ["荷物（にもつ）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "荷（に＝訓）＋物（モツ＝音）"], ["夕刊（ゆうかん）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "夕（ゆう＝訓）＋刊（カン＝音）"], ["見本（みほん）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "見（み＝訓）＋本（ホン＝音）"], ["消印（けしいん）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "消（け＝訓）＋印（イン＝音）"], ["雨具（あまぐ）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "雨（あま＝訓）＋具（グ＝音）"], ["合図（あいず）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "合（あい＝訓）＋図（ズ＝音）"], ["場所（ばしょ）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "場（ば＝訓）＋所（ショ＝音）"], ["古本（ふるほん）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "古（ふる＝訓）＋本（ホン＝音）"], ["豚肉（ぶたにく）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "豚（ぶた＝訓）＋肉（ニク＝音）"], ["高台（たかだい）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "高（たか＝訓）＋台（ダイ＝音）"], ["切符（きっぷ）", "湯桶読み（訓＋音）", "yt", "熟語の読み方の組み合わせを選ぶ", ["音＋音", "訓＋訓", "重箱読み（音＋訓）"], "切（き＝訓）＋符（フ＝音）"]];
+var REGS={"a": [["", "ぜんぶ"], ["on", "音読み"], ["kun", "訓読み"], ["mg", "まちがえやすい一字"]], "b": [["", "ぜんぶ"], ["oo", "音＋音"], ["kk", "訓＋訓"], ["jb", "重箱読み"], ["yt", "湯桶読み"]]};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var mode='a',REG='',Q=[],qi=0,ok=0,miss=[],lastMiss=[],done=false,t0=0;
+var S={};try{S=JSON.parse(localStorage.getItem('onkun_rec')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('onkun_rec',JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function items(){return mode=='a'?A:B}
+function fillReg(){$('reg').innerHTML=REGS[mode].map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');REG=''}
+function showRec(){var b=S['best_'+mode+(REG||'')];$('rec').textContent=b?('この形式のいちばんよい正解率：'+b+'％（このブラウザの中だけ）'):'記録はこのブラウザの中にだけ保存します。'}
+function pool(){return items().map(function(d,i){return i}).filter(function(i){return !REG||items()[i][2]==REG})}
+function ans(i){return items()[i][1]}
+function opts(i){var d=items()[i];return shuf([d[1]].concat(d[4]))}
+function expl(i){var d=items()[i];return (mode=='a'?d[0]+' → '+d[1]:d[0]+' → '+d[1])+'　— '+d[5]}
+document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;fillReg();$('play').classList.add('hide');$('res').classList.add('hide');$('retry').classList.add('hide');showRec()}});
+function begin(list){Q=list;qi=0;ok=0;miss=[];t0=Date.now();$('res').classList.add('hide');$('retry').classList.add('hide');$('play').classList.remove('hide');ask();try{gtag('event','onkun_start',{mode:mode,n:Q.length,reg:REG||'all'})}catch(e){}}
+$('reg').onchange=function(){REG=$('reg').value;showRec()};
+$('start').onclick=function(){REG=$('reg').value;var n=+$('cnt').value,l=shuf(pool());begin(n?l.slice(0,n):l)};
+$('retry').onclick=function(){begin(shuf(lastMiss))};
+function ask(){var i=Q[qi],d=items()[i];done=false;
+ $('pos').textContent=(qi+1)+' / '+Q.length;$('score').textContent='正解 '+ok;$('pbar').style.width=(qi/Q.length*100)+'%';
+ $('q').textContent=d[0];$('qs').textContent=d[3]||'あてはまる物を選ぶ';
+ $('msg').textContent='';$('exp').textContent='';$('next').classList.add('hide');
+ var ch=$('ch');ch.innerHTML='';ch.className='ch l';
+ opts(i).forEach(function(v){var b=document.createElement('button');b.textContent=v;b.onclick=function(){pick(b,v)};ch.appendChild(b)})}
+function pick(b,v){if(done)return;done=true;var i=Q[qi],a=ans(i);
+ document.querySelectorAll('#ch button').forEach(function(x){if(x.textContent==a)x.classList.add('ok')});
+ if(v==a){ok++;$('msg').textContent='正解！';$('msg').style.color='#2e7d32'}else{b.classList.add('ng');miss.push(i);$('msg').textContent='ざんねん';$('msg').style.color='#c62828'}
+ $('exp').textContent=expl(i);$('score').textContent='正解 '+ok;$('next').classList.remove('hide');$('next').textContent=qi<Q.length-1?'つぎへ':'結果を見る'}
+$('next').onclick=function(){if(qi<Q.length-1){qi++;ask()}else finish()};
+function finish(){var pct=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-t0)/1000);$('play').classList.add('hide');
+ var k='best_'+mode+(REG||'');if(Q.length>=4&&(!S[k]||pct>S[k]))S[k]=pct;save();
+ var h='<p class="q">'+Q.length+'問中 '+ok+'問正解（'+pct+'％）</p><p class="qs">かかった時間 '+sec+'秒</p>';
+ if(miss.length){h+='<h2>まちがえた問題</h2><table>';miss.forEach(function(i){h+='<tr><td>'+esc(expl(i))+'</td></tr>'});h+='</table>';lastMiss=miss.slice();$('retry').classList.remove('hide')}
+ else h+='<p class="qs" style="color:#2e7d32;font-weight:700">全問正解！</p>';
+ $('res').innerHTML=h;$('res').classList.remove('hide');showRec();
+ try{gtag('event','onkun_end',{mode:mode,n:Q.length,pct:pct})}catch(e){}}
+fillReg();showRec();
+window.__T={A:A,B:B,opts:opts,ans:ans,pool:pool};
+})();
+</script>
+</body>
+</html>
