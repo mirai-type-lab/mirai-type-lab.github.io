@@ -2,204 +2,139 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>集合の要素の個数の計算｜n(A∪B)・n(A∩B)・補集合・3つの集合・1〜Nの倍数の個数（ベン図・途中式つき）</title>
-<meta name="description" content="集合の要素の個数を、ベン図と途中式つきで求めます。n(A∪B)＝n(A)＋n(B)−n(A∩B)、補集合（ド・モルガン）、Aだけ・Bだけ・どちらでもない、3つの集合 n(A∪B∪C)、1からNまでの整数で p の倍数または q の倍数の個数（最小公倍数）に対応。">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主語・述語・修飾語クイズ 無料｜文節から主語・述語・くわしくする言葉を選ぶ</title>
+<meta name="description" content="登録なしで遊べる無料の主語・述語クイズ。文節に区切った文から主語を選ぶ28問／述語と修飾語がくわしくしている文節を選ぶ30問の2形式。「〜は」「〜も」「〜だけ」の主語、倒置の文、「〜が」が2つある文、連体修飾語・連用修飾語、「もし〜たら」「決して〜ない」の呼応も。解説つき・まちがえた問題だけもう一度。小学生・中学生の国語の復習に。">
 <link rel="canonical" href="https://mirai-type-lab.github.io/shugo/">
-<meta property="og:title" content="集合の要素の個数の計算（ベン図・途中式つき）">
-<meta property="og:description" content="n(A)＝30、n(B)＝25、n(A∩B)＝10 なら n(A∪B)＝45。1〜100で2または3の倍数は67個。3つの集合も途中式つきで。">
+<meta property="og:title" content="主語・述語・修飾語クイズ">
+<meta property="og:description" content="登録なし。文節から主語・述語・修飾される言葉を選ぶ。">
 <meta property="og:url" content="https://mirai-type-lab.github.io/shugo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="未来タイプ診断ラボ">
 <meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"集合の要素の個数の計算","url":"https://mirai-type-lab.github.io/shugo/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"inLanguage":"ja"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"n(A∪B) の公式は？","acceptedAnswer":{"@type":"Answer","text":"n(A∪B)＝n(A)＋n(B)−n(A∩B) です。A と B の両方に入る要素を2回数えているので、1回分をひきます。"}},{"@type":"Question","name":"3つの集合の和集合の個数は？","acceptedAnswer":{"@type":"Answer","text":"n(A∪B∪C)＝n(A)＋n(B)＋n(C)−n(A∩B)−n(B∩C)−n(C∩A)＋n(A∩B∩C) です。"}},{"@type":"Question","name":"1から100までで2または3の倍数はいくつ？","acceptedAnswer":{"@type":"Answer","text":"2の倍数50個、3の倍数33個、両方（6の倍数）16個なので、50＋33−16＝67個です。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "主語・述語・修飾語クイズ", "url": "https://mirai-type-lab.github.io/shugo/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "主語とは？", "acceptedAnswer": {"@type": "Answer", "text": "文の中で「だれが（何が）」にあたる文節です。「〜が」「〜は」の形が多いですが、「妹も」「兄だけ」「先生さえ」のように「も・だけ・さえ・まで・こそ」がついても主語になります。"}}, {"@type": "Question", "name": "述語とは？", "acceptedAnswer": {"@type": "Answer", "text": "「どうする・どんなだ・何だ・ある（いる・ない）」にあたる文節で、ふつうは文の終わりにあります。「すてきだね、その服」のような倒置の文では前に来ます。"}}, {"@type": "Question", "name": "修飾語の見つけ方は？", "acceptedAnswer": {"@type": "Answer", "text": "くわしくしている言葉と、くわしくされている言葉をつなげて読み、意味が通るかを確かめます。「とても大きい船」の「とても」は「船」ではなく「大きい」をくわしくしています。"}}, {"@type": "Question", "name": "連体修飾語と連用修飾語のちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "名詞（体言）をくわしくするのが連体修飾語（白い犬・木の枝）、動詞・形容詞・形容動詞（用言）をくわしくするのが連用修飾語（ゆっくり歩く・とても大きい）です。"}}, {"@type": "Question", "name": "記録はどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "このブラウザの中だけです。送信はしません。"}}]}]}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
-.wrap{max-width:680px;margin:0 auto}
+.wrap{max-width:640px;margin:0 auto}
 h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
 .sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
 h2{font-size:16px;margin:24px 0 8px}
 .card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
-.g{display:grid;grid-template-columns:1fr 170px;gap:8px 10px;align-items:center;font-size:14px}
-.g span small{display:block;color:#888;font-size:11px;line-height:1.4}
-select,input{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;width:100%;min-width:0}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tabs button{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#e9edf6;color:#222;font-family:inherit;cursor:pointer}
-.tabs button.on{background:#3b5bdb;color:#fff}
-button.c{font-size:14px;padding:7px 12px;border:0;border-radius:6px;background:#3b5bdb;color:#fff;font-family:inherit;cursor:pointer;margin-top:10px}
-.big{text-align:center;margin:6px 0}
-.big small{display:block;color:#666;font-size:12px}
-.big b{font-size:30px;font-variant-numeric:tabular-nums}
-.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
-.res div{background:#f3f6fb;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#555;min-width:0}
-.res b{display:block;font-size:19px;color:#222;font-variant-numeric:tabular-nums}
-table.h{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
-table.h th,table.h td{border-bottom:1px solid #e3e7ef;padding:5px 4px;text-align:left;vertical-align:top}
-table.h td.r,table.h th.r{text-align:right;white-space:nowrap}
-.warn{font-size:13px;color:#c92a2a;margin-top:6px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
 .faq dt{font-weight:700;font-size:14px;margin-top:10px}
 .faq dd{font-size:13px;color:#444}
 .note{font-size:12px;color:#666;margin-top:8px}
 .links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
 footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
 footer a{color:#999}
-.scroll{overflow-x:auto}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
 .hide{display:none}
-.steps{font-size:13px;color:#444;background:#f3f6fb;border-radius:8px;padding:8px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
-.vn{width:100%;max-width:360px;display:block;margin:8px auto 0;height:auto;background:#fff;border-radius:8px}
+.q{font-size:24px;font-weight:700;text-align:center;margin:10px 0 4px}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.ch.l{grid-template-columns:1fr}.ch.l button{font-size:15px;text-align:left;padding:10px 12px}
+.ch button{font-size:18px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.ch.s5{grid-template-columns:repeat(5,1fr)}.ch.s5 button{font-size:16px;padding:12px 2px}
 </style>
+<style>.q.sen{font-size:18px;word-break:keep-all;overflow-wrap:anywhere}.ch.s3{grid-template-columns:repeat(3,1fr)}</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 </head>
 <body>
 <div class="wrap">
-<h1>集合の要素の個数の計算</h1>
-<p class="sub">n(A∪B)・n(A∩B)・補集合、3つの集合、1〜N の倍数の個数を、ベン図と途中式つきで求めます</p>
-<h2>1. 2つの集合 A・B</h2>
+<h1>主語・述語・修飾語クイズ</h1>
+<p class="sub">文節に区切った文から選ぶ｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="a" class="on">主語を選ぶ</button>
+<button data-m="b">述語・修飾語</button>
+</div>
 <div class="card">
-<div class="g">
-<span>求めたいもの</span><select id="m1"><option value="u" selected>n(A∪B) を求める（n(A∩B) がわかる）</option><option value="i">n(A∩B) を求める（n(A∪B) がわかる）</option></select>
-<span>全体 n(U)<small>空らんでも可（補集合を出すときに）</small></span><input id="u1" value="100" inputmode="numeric">
-<span>n(A)</span><input id="a1" value="30" inputmode="numeric">
-<span>n(B)</span><input id="b1" value="25" inputmode="numeric">
-<span id="kl1">n(A∩B)</span><input id="k1" value="10" inputmode="numeric">
+<div class="row"><span>問題</span><select id="cnt"><option value="10">10問</option><option value="20">20問</option><option value="0">ぜんぶ</option></select><span>しゅるい</span><select id="reg"></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q sen" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
 </div>
-<div class="big"><small id="t1"></small><b id="o1"></b></div>
-<div class="res" id="r1"></div>
-<div id="v1"></div>
-<div class="steps" id="s1"></div>
-<button class="c" id="cb1">この条件のURLをコピー</button>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
 </div>
-<h2>2. 3つの集合 A・B・C</h2>
-<div class="card">
-<div class="g">
-<span>全体 n(U)<small>空らんでも可</small></span><input id="u2" value="" inputmode="numeric">
-<span>n(A)</span><input id="a2" value="40" inputmode="numeric">
-<span>n(B)</span><input id="b2" value="35" inputmode="numeric">
-<span>n(C)</span><input id="c2" value="30" inputmode="numeric">
-<span>n(A∩B)</span><input id="ab2" value="15" inputmode="numeric">
-<span>n(B∩C)</span><input id="bc2" value="12" inputmode="numeric">
-<span>n(C∩A)</span><input id="ca2" value="10" inputmode="numeric">
-<span>n(A∩B∩C)</span><input id="abc2" value="5" inputmode="numeric">
-</div>
-<div class="big"><small id="t2"></small><b id="o2"></b></div>
-<div class="res" id="r2"></div>
-<div id="v2"></div>
-<div class="steps" id="s2"></div>
-<button class="c" id="cb2">この条件のURLをコピー</button>
-</div>
-<h2>3. 1〜N の整数で、倍数の個数</h2>
-<div class="card">
-<div class="g">
-<span>はじめ<small>1 からなら 1</small></span><input id="l3" value="1" inputmode="numeric">
-<span>おわり N</span><input id="n3" value="100" inputmode="numeric">
-<span>p の倍数</span><input id="p3" value="2" inputmode="numeric">
-<span>q の倍数</span><input id="q3" value="3" inputmode="numeric">
-<span>r の倍数<small>空らんなら2つだけ</small></span><input id="r3" value="" inputmode="numeric">
-</div>
-<div class="big"><small id="t3"></small><b id="o3"></b></div>
-<div class="res" id="x3"></div>
-<div class="steps" id="s3"></div>
-<button class="c" id="cb3">この条件のURLをコピー</button>
-</div>
+<h2>文の成分のまとめ</h2>
+<div class="card" style="overflow-x:auto">
+<table><thead><tr><th>成分</th><th>はたらきと例</th></tr></thead><tbody>
+<tr><td style="font-weight:700">主語</td><td>だれが・何が（は・も・だけ・さえ・まで・こそ）　例：<b>弟が</b>走る／<b>姉は</b>練習する／<b>妹も</b>見た</td></tr>
+<tr><td style="font-weight:700">述語</td><td>どうする・どんなだ・何だ・ある　例：花が<b>咲いた</b>／空は<b>青い</b>／夢は<b>医者だ</b>／本が<b>ある</b></td></tr>
+<tr><td style="font-weight:700">連体修飾語</td><td>名詞（体言）をくわしくする　例：<b>白い</b>犬／<b>木の</b>枝／<b>きらきら光る</b>星</td></tr>
+<tr><td style="font-weight:700">連用修飾語</td><td>動詞・形容詞など（用言）をくわしくする　例：<b>ゆっくり</b>歩く／<b>とても</b>大きい／<b>図書館で</b>借りた</td></tr>
+<tr><td style="font-weight:700">呼応の副詞</td><td>決まった言い方と組になる　例：<b>もし</b>〜たら／<b>決して</b>〜ない／<b>まるで</b>〜ようだ／<b>たぶん</b>〜だろう</td></tr>
+</tbody></table>
+<p class="note">文節は「ね」をはさんで区切れるところで分けます（弟がね／公園でね／遊ぶ）。このクイズでは文節を「／」で区切って出しています。</p></div>
 <h2>よくある質問</h2>
-<dl class="faq">
-<dt>n(A∪B) の公式は？</dt><dd>n(A∪B)＝n(A)＋n(B)−n(A∩B)。A と B の両方に入る要素は n(A) と n(B) で2回数えているので、1回分をひきます。A と B に共通部分がなければ（A∩B＝∅）、n(A∪B)＝n(A)＋n(B) です。</dd>
-<dt>補集合の個数は？</dt><dd>n(Ā)＝n(U)−n(A)。ド・モルガンの法則で Ā∩B̄＝(A∪B)の補集合 なので、「A でも B でもない」は n(U)−n(A∪B)、Ā∪B̄＝(A∩B)の補集合 なので「少なくとも一方に入らない」は n(U)−n(A∩B) です。</dd>
-<dt>A だけ・B だけの個数は？</dt><dd>n(A∩B̄)＝n(A)−n(A∩B)、n(Ā∩B)＝n(B)−n(A∩B) です。</dd>
-<dt>3つの集合の公式は？</dt><dd>n(A∪B∪C)＝n(A)＋n(B)＋n(C)−n(A∩B)−n(B∩C)−n(C∩A)＋n(A∩B∩C)。2つずつの共通部分をひくと、3つ全部の部分をひきすぎるので、最後に1回たします。</dd>
-<dt>1〜N で p の倍数はいくつ？</dt><dd>N÷p の商（小数を切り捨て）です。p の倍数かつ q の倍数は、p と q の最小公倍数の倍数なので、その個数も N÷最小公倍数 の商で出ます。範囲が 1 からでないときは「N までの個数 − (はじめ−1) までの個数」です。</dd>
-</dl>
-<p class="links"><a href="https://mirai-type-lab.github.io/joken/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=joken">条件付き確率</a><a href="https://mirai-type-lab.github.io/baai/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=baai">順列・組み合わせ</a><a href="https://mirai-type-lab.github.io/kakuritsu/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=kakuritsu">確率</a><a href="https://mirai-type-lab.github.io/seisu/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=seisu">整数（互除法・約数）</a><a href="https://mirai-type-lab.github.io/zettaichi/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=zettaichi">絶対値の方程式・不等式</a><a href="https://mirai-type-lab.github.io/futoushiki/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=futoushiki">不等式</a></p>
-<footer>運営：未来タイプ診断ラボ／入力はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+<dl class="faq"><dt>主語とは？</dt><dd>文の中で「だれが（何が）」にあたる文節です。「〜が」「〜は」の形が多いですが、「妹も」「兄だけ」「先生さえ」のように「も・だけ・さえ・まで・こそ」がついても主語になります。</dd><dt>述語とは？</dt><dd>「どうする・どんなだ・何だ・ある（いる・ない）」にあたる文節で、ふつうは文の終わりにあります。「すてきだね、その服」のような倒置の文では前に来ます。</dd><dt>修飾語の見つけ方は？</dt><dd>くわしくしている言葉と、くわしくされている言葉をつなげて読み、意味が通るかを確かめます。「とても大きい船」の「とても」は「船」ではなく「大きい」をくわしくしています。</dd><dt>連体修飾語と連用修飾語のちがいは？</dt><dd>名詞（体言）をくわしくするのが連体修飾語（白い犬・木の枝）、動詞・形容詞・形容動詞（用言）をくわしくするのが連用修飾語（ゆっくり歩く・とても大きい）です。</dd><dt>記録はどこに保存されますか？</dt><dd>このブラウザの中だけです。送信はしません。</dd></dl>
+<h2>ほかのクイズ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/hinshi/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=hinshi">品詞クイズ</a><a href="https://mirai-type-lab.github.io/tadoushi/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=tadoushi">自動詞・他動詞クイズ</a><a href="https://mirai-type-lab.github.io/okurigana/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=okurigana">送り仮名クイズ</a><a href="https://mirai-type-lab.github.io/keigo/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=keigo">敬語クイズ</a><a href="https://mirai-type-lab.github.io/jodoushi/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=jodoushi">助動詞クイズ</a><a href="https://mirai-type-lab.github.io/news/?utm_source=shugo&amp;utm_medium=site&amp;utm_campaign=news">今日のニュース</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
 </div>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)};
-var gt=false;function ev(){if(!gt){gt=true;try{gtag('event','shugo_calc')}catch(e){}}}
-function pi(s){s=String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，\s]/g,'');if(s==='')return '';if(!/^\d+$/.test(s))return null;var n=Number(s);return n<=1e12?n:null}
-function f(n){return n.toLocaleString('ja-JP')}
-function R(a){return a.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b></div>'}).join('')}
-function T(x,y,v,c){return '<text x="'+x+'" y="'+y+'" font-size="14" text-anchor="middle" font-weight="700" fill="'+(c||'#222')+'">'+v+'</text>'}
-function L(x,y,v){return '<text x="'+x+'" y="'+y+'" font-size="13" text-anchor="middle" fill="#3b5bdb" font-weight="700">'+v+'</text>'}
-function venn2(a,ab,b,out){var s='<svg class="vn" viewBox="0 0 360 200" role="img" aria-label="ベン図"><rect x="4" y="4" width="352" height="192" rx="8" fill="#fff" stroke="#bbb"/><text x="14" y="22" font-size="12" fill="#888">U</text>';
- s+='<circle cx="140" cy="105" r="72" fill="rgba(59,91,219,.12)" stroke="#3b5bdb"/><circle cx="220" cy="105" r="72" fill="rgba(240,140,0,.12)" stroke="#f08c00"/>';
- s+=L(100,40,'A')+'<text x="260" y="40" font-size="13" text-anchor="middle" fill="#f08c00" font-weight="700">B</text>'+T(108,110,a)+T(180,110,ab)+T(252,110,b);
- if(out!==null)s+=T(326,186,out,'#666');return s+'</svg>'}
-function venn3(r,out){var s='<svg class="vn" viewBox="0 0 360 290" role="img" aria-label="ベン図"><rect x="4" y="4" width="352" height="282" rx="8" fill="#fff" stroke="#bbb"/><text x="14" y="22" font-size="12" fill="#888">U</text>';
- s+='<circle cx="140" cy="115" r="78" fill="rgba(59,91,219,.10)" stroke="#3b5bdb"/><circle cx="220" cy="115" r="78" fill="rgba(240,140,0,.10)" stroke="#f08c00"/><circle cx="180" cy="180" r="78" fill="rgba(47,158,68,.10)" stroke="#2f9e44"/>';
- s+=L(80,40,'A')+'<text x="280" y="40" font-size="13" text-anchor="middle" fill="#f08c00" font-weight="700">B</text><text x="180" y="276" font-size="13" text-anchor="middle" fill="#2f9e44" font-weight="700">C</text>';
- s+=T(105,95,r.a)+T(255,95,r.b)+T(180,225,r.c)+T(180,80,r.ab)+T(232,170,r.bc)+T(128,170,r.ca)+T(180,140,r.abc);
- if(out!==null)s+=T(326,276,out,'#666');return s+'</svg>'}
-function clr(k,m){$('t'+k).innerHTML='';$('o'+k).innerHTML='';$(k===3?'x3':'r'+k).innerHTML='';if(k<3)$('v'+k).innerHTML='';$('s'+k).innerHTML='<span style="color:#c92a2a">'+m+'</span>'}
-function one(){var m=$('m1').value;$('kl1').textContent=m==='u'?'n(A∩B)':'n(A∪B)';
- var U=pi($('u1').value),A=pi($('a1').value),B=pi($('b1').value),K=pi($('k1').value);
- if(U===null||A===null||B===null||K===null||A===''||B===''||K==='')return clr(1,'個数は 0 以上の整数で入れてください');
- var I,Un,st=[];
- if(m==='u'){I=K;if(I>Math.min(A,B))return clr(1,'n(A∩B) は n(A) と n(B) の小さいほう以下です');Un=A+B-I;
-  st.push('n(A∪B)＝n(A)＋n(B)−n(A∩B)＝'+f(A)+'＋'+f(B)+'−'+f(I)+'＝'+f(Un))}
- else{Un=K;I=A+B-Un;if(Un<Math.max(A,B))return clr(1,'n(A∪B) は n(A) と n(B) の大きいほう以上です');if(I<0)return clr(1,'n(A∪B) は n(A)＋n(B) 以下です');
-  st.push('n(A∪B)＝n(A)＋n(B)−n(A∩B) を変形して n(A∩B)＝n(A)＋n(B)−n(A∪B)＝'+f(A)+'＋'+f(B)+'−'+f(Un)+'＝'+f(I))}
- if(U!==''&&U<Un)return clr(1,'全体 n(U) は n(A∪B)＝'+f(Un)+' 以上にしてください');
- var ao=A-I,bo=B-I;
- st.push('A だけ：n(A∩B̄)＝n(A)−n(A∩B)＝'+f(A)+'−'+f(I)+'＝'+f(ao));
- st.push('B だけ：n(Ā∩B)＝n(B)−n(A∩B)＝'+f(B)+'−'+f(I)+'＝'+f(bo));
- st.push('ちょうど一方だけ：'+f(ao)+'＋'+f(bo)+'＝'+f(ao+bo));
- var res=[['n(A∪B)',f(Un)],['n(A∩B)',f(I)],['A だけ',f(ao)],['B だけ',f(bo)]],out=null;
- if(U!==''){out=U-Un;
-  st.push('n(Ā)＝n(U)−n(A)＝'+f(U)+'−'+f(A)+'＝'+f(U-A)+'、n(B̄)＝'+f(U)+'−'+f(B)+'＝'+f(U-B));
-  st.push('A でも B でもない：n(Ā∩B̄)＝n(U)−n(A∪B)＝'+f(U)+'−'+f(Un)+'＝'+f(out)+'（ド・モルガン：Ā∩B̄ は A∪B の補集合）');
-  st.push('少なくとも一方に入らない：n(Ā∪B̄)＝n(U)−n(A∩B)＝'+f(U)+'−'+f(I)+'＝'+f(U-I));
-  res.push(['n(Ā)',f(U-A)],['n(B̄)',f(U-B)],['どちらでもない',f(out)],['n(Ā∪B̄)',f(U-I)])}
- $('t1').textContent=m==='u'?'n(A∪B)（A または B）':'n(A∩B)（A かつ B）';$('o1').textContent=f(m==='u'?Un:I);
- $('r1').innerHTML=R(res);$('v1').innerHTML=venn2(f(ao),f(I),f(bo),out===null?null:f(out));$('s1').innerHTML=st.join('<br>');ev()}
-function two(){var U=pi($('u2').value),v={};var ks=['a2','b2','c2','ab2','bc2','ca2','abc2'];
- for(var i=0;i<ks.length;i++){var x=pi($(ks[i]).value);if(x===null||x==='')return clr(2,'個数は 0 以上の整数で入れてください');v[ks[i]]=x}
- if(U===null)return clr(2,'全体は 0 以上の整数か空らんにしてください');
- var A=v.a2,B=v.b2,C=v.c2,AB=v.ab2,BC=v.bc2,CA=v.ca2,X=v.abc2;
- var r={abc:X,ab:AB-X,bc:BC-X,ca:CA-X};r.a=A-AB-CA+X;r.b=B-AB-BC+X;r.c=C-BC-CA+X;
- var bad=['a','b','c','ab','bc','ca','abc'].filter(function(k){return r[k]<0});
- if(bad.length)return clr(2,'この数の組み合わせでは、ベン図のどこかの部分がマイナスになります（2つずつの共通部分は n(A∩B∩C) 以上、各集合はその中の共通部分の合計以上が必要）');
- var Un=A+B+C-AB-BC-CA+X;
- if(U!==''&&U<Un)return clr(2,'全体 n(U) は n(A∪B∪C)＝'+f(Un)+' 以上にしてください');
- var st=['n(A∪B∪C)＝n(A)＋n(B)＋n(C)−n(A∩B)−n(B∩C)−n(C∩A)＋n(A∩B∩C)','＝'+f(A)+'＋'+f(B)+'＋'+f(C)+'−'+f(AB)+'−'+f(BC)+'−'+f(CA)+'＋'+f(X)+'＝'+f(Un)];
- st.push('A と B だけ（C には入らない）：'+f(AB)+'−'+f(X)+'＝'+f(r.ab)+'、B と C だけ：'+f(r.bc)+'、C と A だけ：'+f(r.ca));
- st.push('A だけ：n(A)−n(A∩B)−n(C∩A)＋n(A∩B∩C)＝'+f(A)+'−'+f(AB)+'−'+f(CA)+'＋'+f(X)+'＝'+f(r.a)+'、B だけ：'+f(r.b)+'、C だけ：'+f(r.c));
- var one_=r.a+r.b+r.c,tw=r.ab+r.bc+r.ca;
- st.push('ちょうど1つ：'+f(r.a)+'＋'+f(r.b)+'＋'+f(r.c)+'＝'+f(one_)+'、ちょうど2つ：'+f(r.ab)+'＋'+f(r.bc)+'＋'+f(r.ca)+'＝'+f(tw)+'、3つ全部：'+f(X)+'（合計 '+f(one_+tw+X)+'＝n(A∪B∪C)）');
- var res=[['n(A∪B∪C)',f(Un)],['ちょうど1つ',f(one_)],['ちょうど2つ',f(tw)],['3つ全部',f(X)]],out=null;
- if(U!==''){out=U-Un;st.push('どれにも入らない：n(U)−n(A∪B∪C)＝'+f(U)+'−'+f(Un)+'＝'+f(out));res.push(['どれでもない',f(out)])}
- $('t2').textContent='n(A∪B∪C)（少なくとも1つに入る）';$('o2').textContent=f(Un);$('r2').innerHTML=R(res);
- var rf={};for(var k in r)rf[k]=f(r[k]);$('v2').innerHTML=venn3(rf,out===null?null:f(out));$('s2').innerHTML=st.join('<br>');ev()}
-function gcd(a,b){while(b){var t=a%b;a=b;b=t}return a}
-function lcm(a,b){return a/gcd(a,b)*b}
-function three(){var l=pi($('l3').value),N=pi($('n3').value),p=pi($('p3').value),q=pi($('q3').value),r=pi($('r3').value);
- if(l===null||N===null||p===null||q===null||r===null||l===''||N===''||p===''||q==='')return clr(3,'はじめ・N・p・q を正の整数で入れてください');
- if(l<1||p<1||q<1||r===0)return clr(3,'はじめ・p・q・r は 1 以上にしてください');if(N<l)return clr(3,'おわり N は はじめ 以上にしてください');
- var tot=N-l+1,st=[],o=l>1;
- function c(m,name){var a=Math.floor(N/m),b=Math.floor((l-1)/m),n=a-b;st.push(name+'（'+f(m)+' の倍数）：'+(o?f(N)+'÷'+f(m)+'＝'+f(a)+' あまり…、'+f(l-1)+'÷'+f(m)+'＝'+f(b)+' あまり… → '+f(a)+'−'+f(b)+'＝'+f(n):f(N)+'÷'+f(m)+'＝'+f(a)+' あまり '+f(N%m)+' → '+f(n))+' 個');return n}
- st.push(f(l)+'〜'+f(N)+' の整数は '+f(tot)+' 個。');
- var P=c(p,'P'),Q=c(q,'Q'),pq=lcm(p,q);st.push('p と q の最小公倍数は '+f(pq)+'（両方の倍数＝'+f(pq)+' の倍数）');var PQ=c(pq,'P∩Q');
- var res;
- if(r===''){var Un=P+Q-PQ;st.push('P∪Q（'+f(p)+' または '+f(q)+' の倍数）＝'+f(P)+'＋'+f(Q)+'−'+f(PQ)+'＝'+f(Un)+' 個');
-  st.push(f(p)+' の倍数だが '+f(q)+' の倍数でない：'+f(P)+'−'+f(PQ)+'＝'+f(P-PQ)+' 個、'+f(q)+' の倍数だが '+f(p)+' の倍数でない：'+f(Q-PQ)+' 個');
-  st.push('どちらの倍数でもない：'+f(tot)+'−'+f(Un)+'＝'+f(tot-Un)+' 個');
-  $('t3').textContent=f(p)+' または '+f(q)+' の倍数';$('o3').textContent=f(Un)+' 個';
-  res=[[f(p)+' の倍数',f(P)],[f(q)+' の倍数',f(Q)],['両方（'+f(pq)+' の倍数）',f(PQ)],['どちらでもない',f(tot-Un)],[f(p)+' だけ',f(P-PQ)],[f(q)+' だけ',f(Q-PQ)]]}
- else{var Rr=c(r,'R'),qr=lcm(q,r),rp=lcm(r,p),pqr=lcm(pq,r);st.push('最小公倍数：q と r は '+f(qr)+'、r と p は '+f(rp)+'、3つは '+f(pqr));
-  var QR=c(qr,'Q∩R'),RP=c(rp,'R∩P'),PQR=c(pqr,'P∩Q∩R'),Un=P+Q+Rr-PQ-QR-RP+PQR;
-  st.push('P∪Q∪R＝'+f(P)+'＋'+f(Q)+'＋'+f(Rr)+'−'+f(PQ)+'−'+f(QR)+'−'+f(RP)+'＋'+f(PQR)+'＝'+f(Un)+' 個');
-  st.push('どれの倍数でもない：'+f(tot)+'−'+f(Un)+'＝'+f(tot-Un)+' 個');
-  $('t3').textContent=f(p)+'・'+f(q)+'・'+f(r)+' の少なくとも1つの倍数';$('o3').textContent=f(Un)+' 個';
-  res=[[f(p)+' の倍数',f(P)],[f(q)+' の倍数',f(Q)],[f(r)+' の倍数',f(Rr)],['3つ全部（'+f(pqr)+' の倍数）',f(PQR)],['どれでもない',f(tot-Un)],['全体',f(tot)]]}
- $('x3').innerHTML=R(res);$('s3').innerHTML=st.join('<br>');ev()}
-var G={1:['m1','u1','a1','b1','k1'],2:['u2','a2','b2','c2','ab2','bc2','ca2','abc2'],3:['l3','n3','p3','q3','r3']},FN={1:one,2:two,3:three};
-var qs=new URLSearchParams(location.search);
-Object.keys(G).forEach(function(k){G[k].forEach(function(i){if(qs.has(i))$(i).value=qs.get(i);$(i).addEventListener('input',FN[k]);$(i).addEventListener('change',FN[k])});
- $('cb'+k).onclick=function(){var u=new URL(location.href.split('?')[0]);G[k].forEach(function(i){u.searchParams.set(i,$(i).value)});try{navigator.clipboard.writeText(u.toString())}catch(e){}history.replaceState(null,'',u.toString());this.textContent='コピーしました'}});
-gt=true;one();two();three();gt=false;
+function $(i){return document.getElementById(i)}
+var A=[["小さな／子どもが／公園で／遊ぶ。", "子どもが", "ga", "「だれが・何が」にあたる文節", ["小さな", "公園で", "遊ぶ"], "述語「遊ぶ」に対して「だれが（何が）」にあたるのは「子どもが」"], ["朝から／冷たい／雨が／降っている。", "雨が", "ga", "「だれが・何が」にあたる文節", ["朝から", "冷たい", "降っている"], "述語「降っている」に対して「だれが（何が）」にあたるのは「雨が」"], ["庭に／きれいな／花が／咲いた。", "花が", "ga", "「だれが・何が」にあたる文節", ["庭に", "きれいな", "咲いた"], "述語「咲いた」に対して「だれが（何が）」にあたるのは「花が」"], ["駅前に／新しい／店が／できた。", "店が", "ga", "「だれが・何が」にあたる文節", ["駅前に", "新しい", "できた"], "述語「できた」に対して「だれが（何が）」にあたるのは「店が」"], ["夜空に／星が／たくさん／光る。", "星が", "ga", "「だれが・何が」にあたる文節", ["夜空に", "たくさん", "光る"], "述語「光る」に対して「だれが（何が）」にあたるのは「星が」"], ["校庭で／弟が／元気に／走っている。", "弟が", "ga", "「だれが・何が」にあたる文節", ["校庭で", "元気に", "走っている"], "述語「走っている」に対して「だれが（何が）」にあたるのは「弟が」"], ["毎朝／父が／朝ごはんを／作る。", "父が", "ga", "「だれが・何が」にあたる文節", ["毎朝", "朝ごはんを", "作る"], "述語「作る」に対して「だれが（何が）」にあたるのは「父が」"], ["机の／上に／赤い／ペンが／ある。", "ペンが", "ga", "「だれが・何が」にあたる文節", ["机の", "上に", "赤い", "ある"], "述語「ある」に対して「だれが（何が）」にあたるのは「ペンが」"], ["姉は／毎日／ピアノを／練習する。", "姉は", "wa", "「だれは・何は」にあたる文節", ["毎日", "ピアノを", "練習する"], "述語「練習する」に対して「だれは（何は）」にあたるのは「姉は」"], ["この／本は／とても／おもしろい。", "本は", "wa", "「だれは・何は」にあたる文節", ["この", "とても", "おもしろい"], "述語「おもしろい」に対して「だれは（何は）」にあたるのは「本は」"], ["ぼくは／来年／中学生に／なる。", "ぼくは", "wa", "「だれは・何は」にあたる文節", ["来年", "中学生に", "なる"], "述語「なる」に対して「だれは（何は）」にあたるのは「ぼくは」"], ["今日の／空は／青く／澄んでいる。", "空は", "wa", "「だれは・何は」にあたる文節", ["今日の", "青く", "澄んでいる"], "述語「澄んでいる」に対して「だれは（何は）」にあたるのは「空は」"], ["先生は／黒板に／大きく／字を／書いた。", "先生は", "wa", "「だれは・何は」にあたる文節", ["黒板に", "大きく", "字を", "書いた"], "述語「書いた」に対して「だれは（何は）」にあたるのは「先生は」"], ["その／ねこは／白くて／小さい。", "ねこは", "wa", "「だれは・何は」にあたる文節", ["その", "白くて", "小さい"], "述語「小さい」に対して「だれは（何は）」にあたるのは「ねこは」"], ["私の／夢は／医者だ。", "夢は", "wa", "「だれは・何は」にあたる文節", ["私の", "医者だ"], "述語「医者だ」に対して「だれは（何は）」にあたるのは「夢は」"], ["妹も／一緒に／映画を／見た。", "妹も", "mo", "「は・が」以外の言葉がついた主語", ["一緒に", "映画を", "見た"], "述語「見た」に対して「だれが（何が）」にあたるのは「妹も」。「も」がついていても主語になる"], ["兄だけ／朝早く／家を／出た。", "兄だけ", "mo", "「は・が」以外の言葉がついた主語", ["朝早く", "家を", "出た"], "述語「出た」に対して「だれが（何が）」にあたるのは「兄だけ」。「だけ」がついていても主語になる"], ["先生さえ／その／問題を／解けなかった。", "先生さえ", "mo", "「は・が」以外の言葉がついた主語", ["その", "問題を", "解けなかった"], "述語「解けなかった」に対して「だれが（何が）」にあたるのは「先生さえ」。「さえ」がついていても主語になる"], ["犬まで／楽しそうに／庭を／走り回る。", "犬まで", "mo", "「は・が」以外の言葉がついた主語", ["楽しそうに", "庭を", "走り回る"], "述語「走り回る」に対して「だれが（何が）」にあたるのは「犬まで」。「まで」がついていても主語になる"], ["父こそ／本当の／ヒーローだ。", "父こそ", "mo", "「は・が」以外の言葉がついた主語", ["本当の", "ヒーローだ"], "述語「ヒーローだ」に対して「だれが（何が）」にあたるのは「父こそ」。「こそ」がついていても主語になる"], ["とても／美しいね、／この／景色は", "景色は", "ura", "述語が先に来ている文（倒置）。述語「美しいね」の主語", ["とても", "美しいね", "この"], "述語「美しいね」に対して「だれが（何が）」にあたるのは「景色は」"], ["本当に／すごいよ、／きみの／アイデアは", "アイデアは", "ura", "述語が先に来ている文（倒置）。述語「すごいよ」の主語", ["本当に", "すごいよ", "きみの"], "述語「すごいよ」に対して「だれが（何が）」にあたるのは「アイデアは」"], ["遠くに／見えるのが／富士山だ。", "見えるのが", "ura", "述語「富士山だ」に対する主語", ["遠くに", "富士山だ"], "述語「富士山だ」に対して「だれが（何が）」にあたるのは「見えるのが」。「見えるのが」は「見えるもの（こと）が」の意味で、文節ごと主語になる"], ["昨日／私が／描いた／絵が／選ばれた。", "絵が", "ura", "述語「選ばれた」に対する主語", ["昨日", "私が", "描いた", "選ばれた"], "述語「選ばれた」に対して「だれが（何が）」にあたるのは「絵が」。もう一つの「〜が」は、その前の述語（描いた）の主語で、文全体の主語ではない"], ["鳥が／鳴く／声が／聞こえる。", "声が", "ura", "述語「聞こえる」に対する主語", ["鳥が", "鳴く", "聞こえる"], "述語「聞こえる」に対して「だれが（何が）」にあたるのは「声が」。もう一つの「〜が」は、その前の述語（鳴く）の主語で、文全体の主語ではない"], ["弟が／好きな／食べ物は／カレーだ。", "食べ物は", "ura", "述語「カレーだ」に対する主語", ["弟が", "好きな", "カレーだ"], "述語「カレーだ」に対して「だれが（何が）」にあたるのは「食べ物は」。もう一つの「〜が」は、その前の述語（好きな）の主語で、文全体の主語ではない"], ["風が／強くて／傘が／飛んだ。", "傘が", "ura", "述語「飛んだ」に対する主語", ["風が", "強くて", "飛んだ"], "述語「飛んだ」に対して「だれが（何が）」にあたるのは「傘が」。もう一つの「〜が」は、その前の述語（強くて）の主語で、文全体の主語ではない"], ["今度こそ／私が／勝つ。", "私が", "ura", "述語「勝つ」に対する主語", ["今度こそ", "勝つ"], "述語「勝つ」に対して「だれが（何が）」にあたるのは「私が」。「今度こそ」は「いつ」を表す修飾語"]];
+var B=[["弟が／公園で／元気に／遊ぶ。", "遊ぶ", "jutsu", "主語「弟が」に対する述語（どうする・どんなだ・何だ・ある）", ["弟が", "公園で", "元気に"], "主語「弟が」→「遊ぶ」とつなげると「弟が遊ぶ」と意味が通る。述語は文の終わりにあることが多い"], ["この／花は／とても／きれいだ。", "きれいだ", "jutsu", "主語「花は」に対する述語（どうする・どんなだ・何だ・ある）", ["この", "花は", "とても"], "主語「花は」→「きれいだ」とつなげると「花はきれいだ」と意味が通る。述語は文の終わりにあることが多い"], ["私の／兄は／高校生です。", "高校生です", "jutsu", "主語「兄は」に対する述語（どうする・どんなだ・何だ・ある）", ["私の", "兄は"], "主語「兄は」→「高校生です」とつなげると「兄は高校生です」と意味が通る。述語は文の終わりにあることが多い"], ["机の／上に／本が／ある。", "ある", "jutsu", "主語「本が」に対する述語（どうする・どんなだ・何だ・ある）", ["机の", "上に", "本が"], "主語「本が」→「ある」とつなげると「本がある」と意味が通る。述語は文の終わりにあることが多い"], ["夏の／夜空は／本当に／美しい。", "美しい", "jutsu", "主語「夜空は」に対する述語（どうする・どんなだ・何だ・ある）", ["夏の", "夜空は", "本当に"], "主語「夜空は」→「美しい」とつなげると「夜空は美しい」と意味が通る。述語は文の終わりにあることが多い"], ["ぼくは／昨日／友だちと／海へ／行った。", "行った", "jutsu", "主語「ぼくは」に対する述語（どうする・どんなだ・何だ・ある）", ["ぼくは", "昨日", "友だちと", "海へ"], "主語「ぼくは」→「行った」とつなげると「ぼくは行った」と意味が通る。述語は文の終わりにあることが多い"], ["赤ちゃんが／すやすやと／眠っている。", "眠っている", "jutsu", "主語「赤ちゃんが」に対する述語（どうする・どんなだ・何だ・ある）", ["赤ちゃんが", "すやすやと"], "主語「赤ちゃんが」→「眠っている」とつなげると「赤ちゃんが眠っている」と意味が通る。述語は文の終わりにあることが多い"], ["すてきだね、／その／服", "すてきだね", "jutsu", "主語「服」に対する述語（どうする・どんなだ・何だ・ある）", ["その", "服"], "主語「服」→「すてきだね」。述語はふつう文の終わりにあるが、倒置の文では前に来る"], ["本当に／うれしかったよ、／きみの／手紙が", "うれしかったよ", "jutsu", "主語「手紙が」に対する述語（どうする・どんなだ・何だ・ある）", ["本当に", "きみの", "手紙が"], "主語「手紙が」→「うれしかったよ」。述語はふつう文の終わりにあるが、倒置の文では前に来る"], ["雪が／降る／町は／静かだ。", "静かだ", "jutsu", "主語「町は」に対する述語（どうする・どんなだ・何だ・ある）", ["雪が", "降る", "町は"], "主語「町は」→「静かだ」とつなげると「町は静かだ」と意味が通る。述語は文の終わりにあることが多い"], ["母の／作る／カレーは／世界一だ。", "世界一だ", "jutsu", "主語「カレーは」に対する述語（どうする・どんなだ・何だ・ある）", ["母の", "作る", "カレーは"], "主語「カレーは」→「世界一だ」とつなげると「カレーは世界一だ」と意味が通る。述語は文の終わりにあることが多い"], ["【白い】／犬が／走る。", "犬が", "tai", "【白い】がくわしくしている文節は？（名詞をくわしくする＝連体修飾語）", ["走る"], "「白い」→「犬が」とつなげると意味が通る（白い犬が）"], ["【小さな】／鳥が／木の／枝に／とまる。", "鳥が", "tai", "【小さな】がくわしくしている文節は？（名詞をくわしくする＝連体修飾語）", ["木の", "枝に", "とまる"], "「小さな」→「鳥が」とつなげると意味が通る（小さな鳥が）"], ["小さな／鳥が／【木の】／枝に／とまる。", "枝に", "tai", "【木の】がくわしくしている文節は？（名詞をくわしくする＝連体修飾語）", ["小さな", "鳥が", "とまる"], "「木の」→「枝に」とつなげると意味が通る（木の枝に）"], ["青い／空に／【白い】／雲が／浮かぶ。", "雲が", "tai", "【白い】がくわしくしている文節は？（名詞をくわしくする＝連体修飾語）", ["青い", "空に", "浮かぶ"], "「白い」→「雲が」とつなげると意味が通る（白い雲が）"], ["【青い】／空に／白い／雲が／浮かぶ。", "空に", "tai", "【青い】がくわしくしている文節は？（名詞をくわしくする＝連体修飾語）", ["白い", "雲が", "浮かぶ"], "「青い」→「空に」とつなげると意味が通る（青い空に）"], ["祖母の／家は／【山の】／ふもとに／ある。", "ふもとに", "tai", "【山の】がくわしくしている文節は？（名詞をくわしくする＝連体修飾語）", ["祖母の", "家は", "ある"], "「山の」→「ふもとに」とつなげると意味が通る（山のふもとに）"], ["【祖母の】／家は／山の／ふもとに／ある。", "家は", "tai", "【祖母の】がくわしくしている文節は？（名詞をくわしくする＝連体修飾語）", ["山の", "ふもとに", "ある"], "「祖母の」→「家は」とつなげると意味が通る（祖母の家は）"], ["きらきら／【光る】／星を／見た。", "星を", "tai", "【光る】がくわしくしている文節は？（名詞をくわしくする＝連体修飾語）", ["きらきら", "見た"], "「光る」→「星を」とつなげると意味が通る（光る星を）。「光る」は動詞だが、ここでは名詞「星」をくわしくしている"], ["弟が／【ゆっくり】／坂道を／歩く。", "歩く", "you", "【ゆっくり】がくわしくしている文節は？（動き・様子をくわしくする＝連用修飾語）", ["弟が", "坂道を"], "「ゆっくり」→「歩く」とつなげると意味が通る（ゆっくり歩く）"], ["姉は／【毎朝】／公園を／走る。", "走る", "you", "【毎朝】がくわしくしている文節は？（動き・様子をくわしくする＝連用修飾語）", ["姉は", "公園を"], "「毎朝」→「走る」とつなげると意味が通る（毎朝走る）"], ["【とても】／大きい／船が／港に／着いた。", "大きい", "you", "【とても】がくわしくしている文節は？（動き・様子をくわしくする＝連用修飾語）", ["船が", "港に", "着いた"], "「とても」→「大きい」とつなげると意味が通る（とても大きい）。「船が」ではなく、すぐ後の「大きい」をくわしくしている"], ["【かなり】／古い／時計が／また／動いた。", "古い", "you", "【かなり】がくわしくしている文節は？（動き・様子をくわしくする＝連用修飾語）", ["時計が", "また", "動いた"], "「かなり」→「古い」とつなげると意味が通る（かなり古い）。「時計が」ではなく、すぐ後の「古い」をくわしくしている"], ["私は／【図書館で】／本を／借りた。", "借りた", "you", "【図書館で】がくわしくしている文節は？（動き・様子をくわしくする＝連用修飾語）", ["私は", "本を"], "「図書館で」→「借りた」とつなげると意味が通る（図書館で借りた）"], ["【突然】／大きな／音が／した。", "した", "you", "【突然】がくわしくしている文節は？（動き・様子をくわしくする＝連用修飾語）", ["大きな", "音が"], "「突然」→「した」とつなげると意味が通る（突然〔大きな音が〕した）。「大きな」は「音が」をくわしくしている"], ["【きらきら】／光る／星を／見た。", "光る", "you", "【きらきら】がくわしくしている文節は？（動き・様子をくわしくする＝連用修飾語）", ["星を", "見た"], "「きらきら」→「光る」とつなげると意味が通る（きらきら光る）"], ["弟は／【楽しそうに】／歌を／歌う。", "歌う", "you", "【楽しそうに】がくわしくしている文節は？（動き・様子をくわしくする＝連用修飾語）", ["弟は", "歌を"], "「楽しそうに」→「歌う」とつなげると意味が通る（楽しそうに歌う）"], ["【もし】／雨が／降ったら、／試合は／中止だ。", "降ったら", "you", "【もし】がくわしくしている文節は？（動き・様子をくわしくする＝連用修飾語）", ["雨が", "試合は", "中止だ"], "「もし」→「降ったら」とつなげると意味が通る（もし降ったら）。「もし〜たら（ば）」と呼応する"], ["私は／【決して】／うそを／つかない。", "つかない", "you", "【決して】がくわしくしている文節は？（動き・様子をくわしくする＝連用修飾語）", ["私は", "うそを"], "「決して」→「つかない」とつなげると意味が通る（決してつかない）。「決して〜ない」と呼応する"], ["【まるで】／夢のような／一日だった。", "夢のような", "you", "【まるで】がくわしくしている文節は？（動き・様子をくわしくする＝連用修飾語）", ["一日だった"], "「まるで」→「夢のような」とつなげると意味が通る（まるで夢のような）。「まるで〜ようだ」と呼応する"]];
+var REGS={"a": [["", "ぜんぶ"], ["ga", "〜が の主語"], ["wa", "〜は の主語"], ["mo", "も・だけ・さえ・まで・こそ の主語"], ["ura", "まぎらわしい主語（倒置・〜が が2つ）"]], "b": [["", "ぜんぶ"], ["jutsu", "述語を選ぶ"], ["tai", "連体修飾語（名詞をくわしく）"], ["you", "連用修飾語（動き・様子をくわしく）"]]};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var mode='a',REG='',Q=[],qi=0,ok=0,miss=[],lastMiss=[],done=false,t0=0;
+var S={};try{S=JSON.parse(localStorage.getItem('shugo_kei')||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem('shugo_kei',JSON.stringify(S))}catch(e){}}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function items(){return mode=='a'?A:B}
+function fillReg(){$('reg').innerHTML=REGS[mode].map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');REG=''}
+function showRec(){var b=S['best_'+mode+(REG||'')];$('rec').textContent=b?('この形式のいちばんよい正解率：'+b+'％（このブラウザの中だけ）'):'記録はこのブラウザの中にだけ保存します。'}
+function pool(){return items().map(function(d,i){return i}).filter(function(i){return !REG||items()[i][2]==REG})}
+function ans(i){return items()[i][1]}
+function opts(i){var d=items()[i];return shuf([d[1]].concat(d[4]))}
+function expl(i){var d=items()[i];return d[0]+' → '+d[1]+'　— '+d[5]}
+document.querySelectorAll('#modes button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#modes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;fillReg();$('play').classList.add('hide');$('res').classList.add('hide');$('retry').classList.add('hide');showRec()}});
+function begin(list){Q=list;qi=0;ok=0;miss=[];t0=Date.now();$('res').classList.add('hide');$('retry').classList.add('hide');$('play').classList.remove('hide');ask();try{gtag('event','shugo_start',{mode:mode,n:Q.length,reg:REG||'all'})}catch(e){}}
+$('reg').onchange=function(){REG=$('reg').value;showRec()};
+$('start').onclick=function(){REG=$('reg').value;var n=+$('cnt').value,l=shuf(pool());begin(n?l.slice(0,n):l)};
+$('retry').onclick=function(){begin(shuf(lastMiss))};
+function ask(){var i=Q[qi],d=items()[i];done=false;
+ $('pos').textContent=(qi+1)+' / '+Q.length;$('score').textContent='正解 '+ok;$('pbar').style.width=(qi/Q.length*100)+'%';
+ $('q').textContent=d[0];$('qs').textContent=d[3]||'あてはまる物を選ぶ';
+ $('msg').textContent='';$('exp').textContent='';$('next').classList.add('hide');
+ var ch=$('ch');ch.innerHTML='';ch.className='ch';
+ opts(i).forEach(function(v){var b=document.createElement('button');b.textContent=v;b.onclick=function(){pick(b,v)};ch.appendChild(b)})}
+function pick(b,v){if(done)return;done=true;var i=Q[qi],a=ans(i);
+ document.querySelectorAll('#ch button').forEach(function(x){if(x.textContent==a)x.classList.add('ok')});
+ if(v==a){ok++;$('msg').textContent='正解！';$('msg').style.color='#2e7d32'}else{b.classList.add('ng');miss.push(i);$('msg').textContent='ざんねん';$('msg').style.color='#c62828'}
+ $('exp').textContent=expl(i);$('score').textContent='正解 '+ok;$('next').classList.remove('hide');$('next').textContent=qi<Q.length-1?'つぎへ':'結果を見る'}
+$('next').onclick=function(){if(qi<Q.length-1){qi++;ask()}else finish()};
+function finish(){var pct=Math.round(ok/Q.length*100),sec=Math.round((Date.now()-t0)/1000);$('play').classList.add('hide');
+ var k='best_'+mode+(REG||'');if(Q.length>=4&&(!S[k]||pct>S[k]))S[k]=pct;save();
+ var h='<p class="q">'+Q.length+'問中 '+ok+'問正解（'+pct+'％）</p><p class="qs">かかった時間 '+sec+'秒</p>';
+ if(miss.length){h+='<h2>まちがえた問題</h2><table>';miss.forEach(function(i){h+='<tr><td>'+esc(expl(i))+'</td></tr>'});h+='</table>';lastMiss=miss.slice();$('retry').classList.remove('hide')}
+ else h+='<p class="qs" style="color:#2e7d32;font-weight:700">全問正解！</p>';
+ $('res').innerHTML=h;$('res').classList.remove('hide');showRec();
+ try{gtag('event','shugo_end',{mode:mode,n:Q.length,pct:pct})}catch(e){}}
+fillReg();showRec();
+window.__T={A:A,B:B,opts:opts,ans:ans,pool:pool};
 })();
 </script>
 </body>
