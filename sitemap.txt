@@ -456,6 +456,7 @@ https://mirai-type-lab.github.io/konsento/
 https://mirai-type-lab.github.io/koryu/
 https://mirai-type-lab.github.io/kotaisu/
 https://mirai-type-lab.github.io/koteishisan/
+https://mirai-type-lab.github.io/koten-bungakushi/
 https://mirai-type-lab.github.io/kotowaza/
 https://mirai-type-lab.github.io/koubun/
 https://mirai-type-lab.github.io/kougaku/
