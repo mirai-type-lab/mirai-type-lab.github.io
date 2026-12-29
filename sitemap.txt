@@ -464,7 +464,6 @@ https://mirai-type-lab.github.io/kougaku/
 https://mirai-type-lab.github.io/kougousei/
 https://mirai-type-lab.github.io/koukihokenryo/
 https://mirai-type-lab.github.io/kounenrei/
-https://mirai-type-lab.github.io/koureikeizoku/
 https://mirai-type-lab.github.io/koushin/
 https://mirai-type-lab.github.io/koyohoken/
 https://mirai-type-lab.github.io/koyomi/
