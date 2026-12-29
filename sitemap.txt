@@ -671,3 +671,4 @@ https://mirai-type-lab.github.io/zettaichi/
 https://mirai-type-lab.github.io/zouyo/
 https://mirai-type-lab.github.io/kobun-joshi/
 https://mirai-type-lab.github.io/kobun-keigo/
+https://mirai-type-lab.github.io/kyodo/
