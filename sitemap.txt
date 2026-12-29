@@ -674,3 +674,4 @@ https://mirai-type-lab.github.io/kobun-keigo/
 https://mirai-type-lab.github.io/kyodo/
 https://mirai-type-lab.github.io/matsuri/
 https://mirai-type-lab.github.io/shinkansen/
+https://mirai-type-lab.github.io/iseki/
