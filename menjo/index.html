@@ -106,7 +106,7 @@ function man(x){return (x/10000).toLocaleString('ja-JP')+'万円'}
 function mn(y){return y<=2024?550000:y===2025?650000:740000}
 function kk(s,m){var k;if(s<=3600000)k=s*0.3+80000;else if(s<=6600000)k=s*0.2+440000;else if(s<=8500000)k=s*0.1+1100000;else k=1950000;k=Math.max(m,k);return Math.min(s,Math.floor(k))}
 var now=new Date(),cur=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);
-/* 令和8年度の月額（日本年金機構）。令和9年度以降は発表を見て足す */
+/* 令和8年度の月額（日本年金機構）。令和9年度の全額18,290円は発表済み（2026-01-23 厚労省、さいたま市・江戸川区の案内で確認）、一部免除の月額は発表を見て足す */
 var PR={2026:{f:17920,q3:4480,hf:8960,q1:13440}};
 function inc(y,v){return $('ty').value==='s'?Math.max(0,v-kk(v,mn(y))):v}
 function calc(){
@@ -134,7 +134,7 @@ function calc(){
  if(bi&&bi[1]!=='full')s+='。毎月の保険料が 17,920円 → '+bi[3]+' になり、1年で '+yen(bi[4]*12)+'軽くなります（令和8年度の額）';
  if(bi&&bi[1]==='full')s+='。全額免除なら1年で '+yen(PR[2026].f*12)+'の保険料が0円になります（令和8年度の額）';
  $('sp').textContent=s+'。';
- if(fy>=2027)w.push('令和9年度（2027年4月）以降の一部免除の月額はまだこのページに入っていません。判定の式は同じです。');
+ if(fy>=2027)w.push('令和9年度（2027年4月〜）の保険料は月額18,290円と発表されています（全額免除なら1年で'+yen(18290*12)+'が0円に）。一部免除の令和9年度の月額は日本年金機構の発表を見て足します。判定の式は同じです。');
  $('w').hidden=!w.length;$('w').textContent=w.join('');
  var tb='<tr><th>扶養親族等の数</th><th>所得の上限</th><th>給与収入の目安</th></tr>';
  for(var n=0;n<=4;n++){var L=(n+1)*350000+320000,m=mn(iy),s2=0;for(var v=0;v<=5000000;v+=1000){if(v-kk(v,m)<=L)s2=v;else break}tb+='<tr><td>'+n+'人</td><td>'+man(L)+'</td><td>'+man(Math.floor(s2/10000)*10000)+'くらいまで</td></tr>'}
