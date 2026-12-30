@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>動物のなかま分けクイズ 無料｜哺乳類・鳥類・は虫類・両生類・魚類 一覧つき</title>
+<meta name="description" content="登録なしで遊べる無料の動物分類クイズ。クジラは何類？ イモリとヤモリは？ 名前からなかまを当てる、特徴からなかまを当てる、背骨のある・なしの3形式。中学1年理科の範囲。一覧とよくある質問つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/doubutsu/">
+<meta property="og:title" content="動物のなかま分けクイズ（脊椎動物・無脊椎動物）">
+<meta property="og:description" content="登録なし。クジラ・ペンギン・カメ・イモリ・ダンゴムシは何のなかま？ 理科の動物分類の腕だめし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/doubutsu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "動物のなかま分けクイズ", "url": "https://mirai-type-lab.github.io/doubutsu/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "クジラやイルカは魚？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、哺乳類です。海にすんでいますが、肺で呼吸し、子を産んで母乳で育てます。"}}, {"@type": "Question", "name": "イモリとヤモリのちがいは？", "acceptedAnswer": {"@type": "Answer", "text": "イモリは両生類で、しめった皮ふをもち水中に卵を産みます。ヤモリはは虫類で、うろこでおおわれ、陸に殻のある卵を産みます。"}}, {"@type": "Question", "name": "脊椎動物の5つのなかまは？", "acceptedAnswer": {"@type": "Answer", "text": "背骨がある動物（脊椎動物）は、哺乳類・鳥類・は虫類・両生類・魚類の5つに分けられます。背骨がない動物は無脊椎動物で、昆虫類や甲殻類などの節足動物、イカ・タコ・貝などの軟体動物がいます。"}}, {"@type": "Question", "name": "クモは昆虫？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。クモはあしが8本で、体が頭胸部と腹部の2つに分かれるので昆虫類ではありません（節足動物のクモのなかま）。このクイズの問題には入れていません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:22px;font-weight:700;text-align:center;margin:10px 0 4px;overflow-wrap:anywhere}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ch button{font-size:17px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>動物のなかま分けクイズ</h1>
+<p class="sub">哺乳類・鳥類・は虫類・両生類・魚類と無脊椎動物｜中学1年理科の範囲｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="a" class="on">名前→なかま</button>
+<button data-m="b">特徴→なかま</button>
+<button data-m="c">背骨ある？ない？</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>動物のなかま 一覧</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>動物</th><th>なかま</th><th>背骨</th><th>見分けるポイント</th></tr></thead><tbody><tr><td style="font-weight:700">クジラ</td><td>哺乳類</td><td>脊椎動物</td><td>海にすむが肺で呼吸し、子を母乳で育てる</td></tr><tr><td style="font-weight:700">イルカ</td><td>哺乳類</td><td>脊椎動物</td><td>肺で呼吸し、子を産んで母乳で育てる</td></tr><tr><td style="font-weight:700">コウモリ</td><td>哺乳類</td><td>脊椎動物</td><td>空を飛ぶが、毛があり子を母乳で育てる</td></tr><tr><td style="font-weight:700">カモノハシ</td><td>哺乳類</td><td>脊椎動物</td><td>卵を産むが、子を母乳で育てるので哺乳類</td></tr><tr><td style="font-weight:700">ウマ</td><td>哺乳類</td><td>脊椎動物</td><td>毛があり、子を母乳で育てる</td></tr><tr><td style="font-weight:700">ペンギン</td><td>鳥類</td><td>脊椎動物</td><td>飛べないが、羽毛があり殻のある卵を産む</td></tr><tr><td style="font-weight:700">ダチョウ</td><td>鳥類</td><td>脊椎動物</td><td>飛べないが、羽毛があり殻のある卵を産む</td></tr><tr><td style="font-weight:700">ニワトリ</td><td>鳥類</td><td>脊椎動物</td><td>羽毛があり、殻のある卵を産む</td></tr><tr><td style="font-weight:700">カメ</td><td>は虫類</td><td>脊椎動物</td><td>こうらとうろこでおおわれ、肺で呼吸し、陸に殻のある卵を産む</td></tr><tr><td style="font-weight:700">ヤモリ</td><td>は虫類</td><td>脊椎動物</td><td>うろこでおおわれ、肺で呼吸する</td></tr><tr><td style="font-weight:700">ワニ</td><td>は虫類</td><td>脊椎動物</td><td>うろこでおおわれ、殻のある卵を陸に産む</td></tr><tr><td style="font-weight:700">ヘビ</td><td>は虫類</td><td>脊椎動物</td><td>うろこでおおわれ、殻のある卵を産む（なかには子を産むなかまもいる）</td></tr><tr><td style="font-weight:700">イモリ</td><td>両生類</td><td>脊椎動物</td><td>ヤモリとまちがえやすいが、しめった皮ふで水中に卵を産む</td></tr><tr><td style="font-weight:700">カエル</td><td>両生類</td><td>脊椎動物</td><td>子（オタマジャクシ）はえら、親は肺と皮ふで呼吸する</td></tr><tr><td style="font-weight:700">サンショウウオ</td><td>両生類</td><td>脊椎動物</td><td>しめった皮ふで、水中に卵を産む</td></tr><tr><td style="font-weight:700">サメ</td><td>魚類</td><td>脊椎動物</td><td>一生えらで呼吸する</td></tr><tr><td style="font-weight:700">フナ</td><td>魚類</td><td>脊椎動物</td><td>うろこでおおわれ、一生えらで呼吸する</td></tr><tr><td style="font-weight:700">メダカ</td><td>魚類</td><td>脊椎動物</td><td>水中に殻のない卵を産み、えらで呼吸する</td></tr><tr><td style="font-weight:700">カブトムシ</td><td>昆虫類</td><td>無脊椎動物</td><td>体が頭・胸・腹に分かれ、あしが6本</td></tr><tr><td style="font-weight:700">トンボ</td><td>昆虫類</td><td>無脊椎動物</td><td>体が頭・胸・腹に分かれ、あしが6本</td></tr><tr><td style="font-weight:700">エビ</td><td>甲殻類</td><td>無脊椎動物</td><td>かたい殻（外骨格）とあしに節があり、えらで呼吸する</td></tr><tr><td style="font-weight:700">カニ</td><td>甲殻類</td><td>無脊椎動物</td><td>かたい殻（外骨格）とあしに節があり、えらで呼吸する</td></tr><tr><td style="font-weight:700">ダンゴムシ</td><td>甲殻類</td><td>無脊椎動物</td><td>「ムシ」とつくが、エビやカニのなかま</td></tr><tr><td style="font-weight:700">イカ</td><td>軟体動物</td><td>無脊椎動物</td><td>外とう膜で内臓をつつむ。背骨も節もない</td></tr><tr><td style="font-weight:700">タコ</td><td>軟体動物</td><td>無脊椎動物</td><td>外とう膜で内臓をつつむ。背骨も節もない</td></tr><tr><td style="font-weight:700">アサリ</td><td>軟体動物</td><td>無脊椎動物</td><td>貝のなかま。外とう膜で内臓をつつむ</td></tr></tbody></table></div>
+<p class="note">脊椎動物（背骨がある）：哺乳類・鳥類・は虫類・両生類・魚類。無脊椎動物（背骨がない）：昆虫類・甲殻類（節足動物）、イカ・タコ・貝（軟体動物）など。中学校1年の理科で学ぶ分け方をもとにしています。</p>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>クジラやイルカは魚？</dt><dd>いいえ、哺乳類です。海にすんでいますが、肺で呼吸し、子を産んで母乳で育てます。</dd><dt>イモリとヤモリのちがいは？</dt><dd>イモリは両生類で、しめった皮ふをもち水中に卵を産みます。ヤモリはは虫類で、うろこでおおわれ、陸に殻のある卵を産みます。</dd><dt>脊椎動物の5つのなかまは？</dt><dd>背骨がある動物（脊椎動物）は、哺乳類・鳥類・は虫類・両生類・魚類の5つに分けられます。背骨がない動物は無脊椎動物で、昆虫類や甲殻類などの節足動物、イカ・タコ・貝などの軟体動物がいます。</dd><dt>クモは昆虫？</dt><dd>いいえ。クモはあしが8本で、体が頭胸部と腹部の2つに分かれるので昆虫類ではありません（節足動物のクモのなかま）。このクイズの問題には入れていません。</dd></dl>
+<h2>ほかのクイズ・道具</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/jintai/?utm_source=doubutsu&amp;utm_medium=site&amp;utm_campaign=jintai">人体のしくみクイズ</a><a href="https://mirai-type-lab.github.io/genso/?utm_source=doubutsu&amp;utm_medium=site&amp;utm_campaign=genso">元素記号クイズ</a><a href="https://mirai-type-lab.github.io/wakusei/?utm_source=doubutsu&amp;utm_medium=site&amp;utm_campaign=wakusei">太陽系の惑星クイズ</a><a href="https://mirai-type-lab.github.io/geopark/?utm_source=doubutsu&amp;utm_medium=site&amp;utm_campaign=geopark">ジオパーククイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var A=[["クジラ", "哺乳類", "海にすむが肺で呼吸し、子を母乳で育てる"], ["イルカ", "哺乳類", "肺で呼吸し、子を産んで母乳で育てる"], ["コウモリ", "哺乳類", "空を飛ぶが、毛があり子を母乳で育てる"], ["カモノハシ", "哺乳類", "卵を産むが、子を母乳で育てるので哺乳類"], ["ウマ", "哺乳類", "毛があり、子を母乳で育てる"], ["ペンギン", "鳥類", "飛べないが、羽毛があり殻のある卵を産む"], ["ダチョウ", "鳥類", "飛べないが、羽毛があり殻のある卵を産む"], ["ニワトリ", "鳥類", "羽毛があり、殻のある卵を産む"], ["カメ", "は虫類", "こうらとうろこでおおわれ、肺で呼吸し、陸に殻のある卵を産む"], ["ヤモリ", "は虫類", "うろこでおおわれ、肺で呼吸する"], ["ワニ", "は虫類", "うろこでおおわれ、殻のある卵を陸に産む"], ["ヘビ", "は虫類", "うろこでおおわれ、殻のある卵を産む（なかには子を産むなかまもいる）"], ["イモリ", "両生類", "ヤモリとまちがえやすいが、しめった皮ふで水中に卵を産む"], ["カエル", "両生類", "子（オタマジャクシ）はえら、親は肺と皮ふで呼吸する"], ["サンショウウオ", "両生類", "しめった皮ふで、水中に卵を産む"], ["サメ", "魚類", "一生えらで呼吸する"], ["フナ", "魚類", "うろこでおおわれ、一生えらで呼吸する"], ["メダカ", "魚類", "水中に殻のない卵を産み、えらで呼吸する"], ["カブトムシ", "昆虫類", "体が頭・胸・腹に分かれ、あしが6本"], ["トンボ", "昆虫類", "体が頭・胸・腹に分かれ、あしが6本"], ["エビ", "甲殻類", "かたい殻（外骨格）とあしに節があり、えらで呼吸する"], ["カニ", "甲殻類", "かたい殻（外骨格）とあしに節があり、えらで呼吸する"], ["ダンゴムシ", "甲殻類", "「ムシ」とつくが、エビやカニのなかま"], ["イカ", "軟体動物", "外とう膜で内臓をつつむ。背骨も節もない"], ["タコ", "軟体動物", "外とう膜で内臓をつつむ。背骨も節もない"], ["アサリ", "軟体動物", "貝のなかま。外とう膜で内臓をつつむ"]];
+var F=[["子を母乳で育てる（多くは親と似た形の子を産む）", "哺乳類"], ["体の表面が毛でおおわれている", "哺乳類"], ["体の表面が羽毛でおおわれている", "鳥類"], ["つばさがあり、殻のある卵を産む", "鳥類"], ["体の表面がうろこ（かたいこうら）でおおわれ、陸に殻のある卵を産む", "は虫類"], ["子はえらと皮ふ、親は肺と皮ふで呼吸する", "両生類"], ["しめった皮ふで、水中に殻のない卵を産む（親は陸でもくらす）", "両生類"], ["一生えらで呼吸し、ひれで泳ぐ", "魚類"], ["体が頭・胸・腹に分かれ、胸にあしが6本ある", "昆虫類"], ["かたい殻（外骨格）であしに節があり、多くはえらで呼吸する", "甲殻類"], ["背骨も節もなく、外とう膜が内臓をつつんでいる", "軟体動物"]];
+var GR=["哺乳類", "鳥類", "は虫類", "両生類", "魚類", "昆虫類", "甲殻類", "軟体動物"];
+var V=["は虫類", "両生類", "哺乳類", "魚類", "鳥類"];
+var mode="a",Q=[],i=0,sc=0,miss=[],lock=false;
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function pool(){return (mode=="b"?F:A).map(function(g){return {t:mode,g:g}})}
+function vt(g){return V.indexOf(g)>=0?"ある（脊椎動物）":"ない（無脊椎動物）"}
+function mk(o){var g=o.g,c;
+ if(o.t=="a"){c=sh(GR.filter(function(x){return x!=g[1]})).slice(0,3);c.push(g[1]);return {q:g[0],s:"は何のなかま？",c:sh(c),a:g[1],e:g[0]+"＝"+g[1]+"："+g[2]}}
+ if(o.t=="b"){c=sh(GR.filter(function(x){return x!=g[1]})).slice(0,3);c.push(g[1]);return {q:g[0],s:"この特徴があるのは何のなかま？",c:sh(c),a:g[1],e:g[1]+"："+g[0]}}
+ return {q:g[0],s:"に背骨はある？",c:["ある（脊椎動物）","ない（無脊椎動物）"],a:vt(g[1]),e:g[0]+"は"+g[1]+"なので、背骨が"+vt(g[1])}}
+function rec(){try{var b=localStorage.getItem("doubutsu_best_"+mode);$("rec").textContent=b?"このブラウザでのいちばんよい正解率："+b+"%":""}catch(e){}}
+function start(src){var pl=src||pool();var n=+$("cnt").value;var q=sh(pl);while(!src&&q.length<n)q=q.concat(sh(pl));Q=q.slice(0,src?q.length:n);i=0;sc=0;miss=[];$("play").classList.remove("hide");$("res").classList.add("hide");$("retry").classList.add("hide");try{gtag("event","doubutsu_start",{mode:mode})}catch(e){}show()}
+function show(){var m=mk(Q[i]);Q[i].m=m;lock=false;$("pos").textContent=(i+1)+" / "+Q.length;$("score").textContent="正解 "+sc;$("pbar").style.width=(i/Q.length*100)+"%";$("q").textContent=m.q;$("qs").textContent=m.s;$("msg").textContent="";$("exp").textContent="";$("next").classList.add("hide");var c=$("ch");c.innerHTML="";c.style.gridTemplateColumns=Q[i].t=="b"?"1fr 1fr":"";m.c.forEach(function(t){var b=document.createElement("button");b.textContent=t;if(Q[i].t=="c")b.style.fontSize="15px";b.onclick=function(){ans(b,t)};c.appendChild(b)})}
+function ans(b,t){if(lock)return;lock=true;var m=Q[i].m;if(t==m.a){sc++;b.className="ok";$("msg").textContent="正解！"}else{b.className="ng";miss.push({t:Q[i].t,g:Q[i].g});$("msg").textContent="ざんねん。正解は "+m.a;[].forEach.call($("ch").children,function(e){if(e.textContent==m.a)e.className="ok"})}$("exp").textContent=m.e;$("score").textContent="正解 "+sc;$("next").classList.remove("hide")}
+$("next").onclick=function(){i++;if(i<Q.length)return show();$("play").classList.add("hide");var p=Math.round(sc/Q.length*100);$("res").classList.remove("hide");$("res").innerHTML='<p class="q">'+Q.length+"問中 "+sc+"問 正解（"+p+'%）</p>';try{gtag("event","doubutsu_end",{mode:mode,score:p})}catch(e){}try{var k="doubutsu_best_"+mode,b=+localStorage.getItem(k)||0;if(p>b)localStorage.setItem(k,p)}catch(e){}rec();if(miss.length)$("retry").classList.remove("hide")};
+$("start").onclick=function(){start()};
+$("retry").onclick=function(){start(miss.slice())};
+[].forEach.call(document.querySelectorAll("#modes button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll("#modes button"),function(e){e.classList.remove("on")});b.classList.add("on");mode=b.dataset.m;$("play").classList.add("hide");$("res").classList.add("hide");$("retry").classList.add("hide");rec()}});
+rec();
+})();
+</script>
+</body>
+</html>
