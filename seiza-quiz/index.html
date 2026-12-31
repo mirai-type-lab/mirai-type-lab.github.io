@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星座と1等星クイズ 無料｜1等星はどの星座？星の色・夏の大三角・冬の大三角（21個の一覧つき）</title>
+<meta name="description" content="登録なしで遊べる無料の星座クイズ。1等星21個がどの星座の星かを当てる形式、星の色を当てる形式、夏の大三角・冬の大三角・春の大曲線・北極星の見つけ方の問題。一覧つき。小4・中3理科の復習に。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/seiza-quiz/">
+<meta property="og:title" content="星座と1等星クイズ（1等星→星座・星の色・星の並び）">
+<meta property="og:description" content="登録なし。ベガは何座？ 冬の大三角の星は？ 1等星21個の腕だめし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/seiza-quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "星座と1等星クイズ", "url": "https://mirai-type-lab.github.io/seiza-quiz/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1等星はいくつある？", "acceptedAnswer": {"@type": "Answer", "text": "全天で21個とされることが多いです。明るさは0等や−1等の星もまとめて「1等星」とよびます。"}}, {"@type": "Question", "name": "星の色と温度の関係は？", "acceptedAnswer": {"@type": "Answer", "text": "表面の温度が高い順に、青白→白→黄→オレンジ→赤に見えます。太陽は黄色の星のなかまです。"}}, {"@type": "Question", "name": "夏の大三角と冬の大三角の星は？", "acceptedAnswer": {"@type": "Answer", "text": "夏はベガ（こと座）・アルタイル（わし座）・デネブ（はくちょう座）、冬はベテルギウス（オリオン座）・シリウス（おおいぬ座）・プロキオン（こいぬ座）です。"}}, {"@type": "Question", "name": "北極星は1等星？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。北極星はこぐま座のα星で約2等です。北斗七星やカシオペヤ座を目じるしにして見つけます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:22px;font-weight:700;text-align:center;margin:10px 0 4px;overflow-wrap:anywhere}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ch button{font-size:17px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>星座と1等星クイズ</h1>
+<p class="sub">1等星21個｜星→星座・星の色・星の並び｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="a" class="on">1等星→星座</button>
+<button data-m="b">1等星→色</button>
+<button data-m="c">星の並び・ちしき</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="5">5問</option><option value="10" selected>10問</option><option value="15">15問</option></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>1等星21個の一覧</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>星</th><th>星座</th><th>明るさ（等）</th><th>色の目安（スペクトル型）</th><th>見ごろの季節（夜）</th></tr></thead><tbody><tr><td style="font-weight:700">シリウス</td><td>おおいぬ座</td><td>-1.5</td><td>白（A1型）</td><td>冬</td></tr><tr><td style="font-weight:700">カノープス</td><td>りゅうこつ座</td><td>-0.7</td><td>うすい黄（F0型）</td><td>冬</td></tr><tr><td style="font-weight:700">アルファ・ケンタウリ</td><td>ケンタウルス座</td><td>-0.3</td><td>黄（G2型）</td><td>春</td></tr><tr><td style="font-weight:700">アークトゥルス</td><td>うしかい座</td><td>0.0</td><td>オレンジ（K1型）</td><td>春</td></tr><tr><td style="font-weight:700">ベガ</td><td>こと座</td><td>0.0</td><td>白（A0型）</td><td>夏</td></tr><tr><td style="font-weight:700">カペラ</td><td>ぎょしゃ座</td><td>0.1</td><td>黄（G5型）</td><td>冬</td></tr><tr><td style="font-weight:700">リゲル</td><td>オリオン座</td><td>0.1</td><td>青白（B8型）</td><td>冬</td></tr><tr><td style="font-weight:700">プロキオン</td><td>こいぬ座</td><td>0.4</td><td>うすい黄（F5型）</td><td>冬</td></tr><tr><td style="font-weight:700">ベテルギウス</td><td>オリオン座</td><td>0.4（変わる）</td><td>赤（M1型）</td><td>冬</td></tr><tr><td style="font-weight:700">アケルナル</td><td>エリダヌス座</td><td>0.5</td><td>青白（B3型）</td><td>秋</td></tr><tr><td style="font-weight:700">ハダル</td><td>ケンタウルス座</td><td>0.6</td><td>青白（B1型）</td><td>春</td></tr><tr><td style="font-weight:700">アルタイル</td><td>わし座</td><td>0.8</td><td>白（A7型）</td><td>夏</td></tr><tr><td style="font-weight:700">アクルックス</td><td>みなみじゅうじ座</td><td>0.8</td><td>青白（B0型）</td><td>春</td></tr><tr><td style="font-weight:700">アルデバラン</td><td>おうし座</td><td>0.8</td><td>オレンジ（K5型）</td><td>冬</td></tr><tr><td style="font-weight:700">スピカ</td><td>おとめ座</td><td>1.0</td><td>青白（B1型）</td><td>春</td></tr><tr><td style="font-weight:700">アンタレス</td><td>さそり座</td><td>1.0（変わる）</td><td>赤（M1.5型）</td><td>夏</td></tr><tr><td style="font-weight:700">ポルックス</td><td>ふたご座</td><td>1.1</td><td>オレンジ（K0型）</td><td>冬</td></tr><tr><td style="font-weight:700">フォーマルハウト</td><td>みなみのうお座</td><td>1.2</td><td>白（A3型）</td><td>秋</td></tr><tr><td style="font-weight:700">デネブ</td><td>はくちょう座</td><td>1.3</td><td>白（A2型）</td><td>夏</td></tr><tr><td style="font-weight:700">ベクルックス</td><td>みなみじゅうじ座</td><td>1.3</td><td>青白（B0型）</td><td>春</td></tr><tr><td style="font-weight:700">レグルス</td><td>しし座</td><td>1.3</td><td>青白（B7型）</td><td>春</td></tr></tbody></table>
+<p class="note">明るさが小さい数ほど明るい星です。色はスペクトル型からの目安（O・B型＝青白、A型＝白、F型＝うすい黄、G型＝黄、K型＝オレンジ、M型＝赤）。ケンタウルス座・みなみじゅうじ座の星やアケルナルは、日本の多くの場所では地平線の下で見えません。季節は「その季節の夜に見やすい」目安で、1年じゅう同じ並びで回ってきます。</p></div>
+<h2>季節の星の並び</h2>
+<div class="card"><p style="font-size:14px">春：北斗七星の柄→アークトゥルス→スピカ（春の大曲線）／夏：ベガ・アルタイル・デネブ（夏の大三角）／秋：ペガスス座の四辺形（秋の四辺形）／冬：ベテルギウス・シリウス・プロキオン（冬の大三角）。北極星（こぐま座、約2等）は、北斗七星のひしゃくの先の2つの星の間を5倍のばしたところ。カシオペヤ座のW字からも見つけられます。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>1等星はいくつある？</dt><dd>全天で21個とされることが多いです。明るさは0等や−1等の星もまとめて「1等星」とよびます。</dd><dt>星の色と温度の関係は？</dt><dd>表面の温度が高い順に、青白→白→黄→オレンジ→赤に見えます。太陽は黄色の星のなかまです。</dd><dt>夏の大三角と冬の大三角の星は？</dt><dd>夏はベガ（こと座）・アルタイル（わし座）・デネブ（はくちょう座）、冬はベテルギウス（オリオン座）・シリウス（おおいぬ座）・プロキオン（こいぬ座）です。</dd><dt>北極星は1等星？</dt><dd>いいえ。北極星はこぐま座のα星で約2等です。北斗七星やカシオペヤ座を目じるしにして見つけます。</dd></dl>
+<p class="note">出どころ：星の名前・星座・明るさ・スペクトル型は<a href="https://www.ncsm.city.nagoya.jp/study/astro/major_stars_data.pdf">名古屋市科学館「一等星データノート」</a>、夏の大三角などの並びは<a href="https://www.nao.ac.jp/contents/astro/chart-list/mono/ja/chart08.pdf">国立天文台「東京の星空」星図</a>で照合。</p>
+<h2>ほかのクイズ・道具</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/seiza/?utm_source=seiza-quiz&amp;utm_medium=site&amp;utm_campaign=seiza">誕生日の星座</a><a href="https://mirai-type-lab.github.io/tentai/?utm_source=seiza-quiz&amp;utm_medium=site&amp;utm_campaign=tentai">南中高度の計算</a><a href="https://mirai-type-lab.github.io/wakusei/?utm_source=seiza-quiz&amp;utm_medium=site&amp;utm_campaign=wakusei">惑星</a><a href="https://mirai-type-lab.github.io/tsuki/?utm_source=seiza-quiz&amp;utm_medium=site&amp;utm_campaign=tsuki">月</a><a href="https://mirai-type-lab.github.io/kokki/?utm_source=seiza-quiz&amp;utm_medium=site&amp;utm_campaign=kokki">国旗クイズ</a><a href="https://mirai-type-lab.github.io/?utm_source=seiza-quiz&amp;utm_medium=site&amp;utm_campaign=top">未来タイプ診断</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var D=[["シリウス", "おおいぬ座", "A1", "白", "冬", "-1.5"], ["カノープス", "りゅうこつ座", "F0", "うすい黄", "冬", "-0.7"], ["アルファ・ケンタウリ", "ケンタウルス座", "G2", "黄", "春", "-0.3"], ["アークトゥルス", "うしかい座", "K1", "オレンジ", "春", "0.0"], ["ベガ", "こと座", "A0", "白", "夏", "0.0"], ["カペラ", "ぎょしゃ座", "G5", "黄", "冬", "0.1"], ["リゲル", "オリオン座", "B8", "青白", "冬", "0.1"], ["プロキオン", "こいぬ座", "F5", "うすい黄", "冬", "0.4"], ["ベテルギウス", "オリオン座", "M1", "赤", "冬", "0.4（変わる）"], ["アケルナル", "エリダヌス座", "B3", "青白", "秋", "0.5"], ["ハダル", "ケンタウルス座", "B1", "青白", "春", "0.6"], ["アルタイル", "わし座", "A7", "白", "夏", "0.8"], ["アクルックス", "みなみじゅうじ座", "B0", "青白", "春", "0.8"], ["アルデバラン", "おうし座", "K5", "オレンジ", "冬", "0.8"], ["スピカ", "おとめ座", "B1", "青白", "春", "1.0"], ["アンタレス", "さそり座", "M1.5", "赤", "夏", "1.0（変わる）"], ["ポルックス", "ふたご座", "K0", "オレンジ", "冬", "1.1"], ["フォーマルハウト", "みなみのうお座", "A3", "白", "秋", "1.2"], ["デネブ", "はくちょう座", "A2", "白", "夏", "1.3"], ["ベクルックス", "みなみじゅうじ座", "B0", "青白", "春", "1.3"], ["レグルス", "しし座", "B7", "青白", "春", "1.3"]];
+var F=[["夏の大三角をつくる3つの星は？", "ベガ・アルタイル・デネブ", ["ベテルギウス・シリウス・プロキオン", "アークトゥルス・スピカ・レグルス", "カペラ・アルデバラン・リゲル"], "夏の大三角は、こと座のベガ・わし座のアルタイル・はくちょう座のデネブ。"], ["冬の大三角をつくる3つの星は？", "ベテルギウス・シリウス・プロキオン", ["ベガ・アルタイル・デネブ", "リゲル・カペラ・ポルックス", "アンタレス・スピカ・レグルス"], "冬の大三角は、オリオン座のベテルギウス・おおいぬ座のシリウス・こいぬ座のプロキオン。"], ["北斗七星の柄のカーブをのばした「春の大曲線」が通る1等星は？", "アークトゥルスとスピカ", ["ベガとデネブ", "シリウスとプロキオン", "アンタレスとフォーマルハウト"], "柄のカーブをのばすと、うしかい座のアークトゥルス、おとめ座のスピカの順に通る。"], ["北極星はどの星座の星？", "こぐま座", ["おおぐま座", "カシオペヤ座", "ケフェウス座"], "北極星はこぐま座のα星（約2等）。1等星ではない。"], ["北極星を見つける目じるしになる星の並びは？", "北斗七星とカシオペヤ座", ["夏の大三角と冬の大三角", "オリオン座とさそり座", "秋の四辺形と春の大曲線"], "北斗七星のひしゃくの先の2つの星の間を5倍のばす。カシオペヤ座のW字からも見つけられる。"], ["表面の温度がいちばん高いのは、何色に見える星？", "青白", ["赤", "オレンジ", "黄"], "温度が高い順に、青白→白→黄→オレンジ→赤。"], ["表面の温度がいちばん低いのは、何色に見える星？", "赤", ["青白", "白", "黄"], "赤い星（ベテルギウス・アンタレスなど）は温度が低い。"], ["太陽をのぞいて、夜空でいちばん明るく見える恒星は？", "シリウス", ["ベガ", "カノープス", "ベテルギウス"], "おおいぬ座のシリウスは約−1.5等。2番目はりゅうこつ座のカノープス。"], ["さそり座の「心臓」にある赤い1等星は？", "アンタレス", ["ベテルギウス", "アルデバラン", "スピカ"], "アンタレスはさそり座のα星で、赤く見える。"], ["オリオン座にある1等星2つは？", "ベテルギウスとリゲル", ["シリウスとプロキオン", "ベガとデネブ", "カペラとポルックス"], "赤いベテルギウス（α星）と青白いリゲル（β星）。"], ["七夕の「おりひめ星（織女）」は？", "ベガ", ["アルタイル", "デネブ", "スピカ"], "おりひめ星はこと座のベガ、ひこ星（牽牛）はわし座のアルタイル。"], ["七夕の「ひこ星（牽牛）」は？", "アルタイル", ["ベガ", "デネブ", "アークトゥルス"], "ひこ星はわし座のアルタイル。"], ["「秋の四辺形」がある星座は？", "ペガスス座", ["カシオペヤ座", "おおぐま座", "はくちょう座"], "秋の四辺形はペガスス座の大きな四角形（1つの角の星はアンドロメダ座）。"], ["ふつう「1等星」とよばれる星は、全天でいくつ？", "21個", ["7個", "12個", "88個"], "全天の1等星は21個とされることが多い。88は星座の数。"], ["星座は全天でいくつ？", "88", ["12", "21", "48"], "国際天文学連合が決めた星座は88。12は誕生日の星座（黄道12星座）の数。"]];
+var M={"青白": "B型など（とても高温）", "白": "A型", "うすい黄": "F型", "黄": "G型（太陽と同じなかま）", "オレンジ": "K型", "赤": "M型（低温）"};
+var mode="a",Q=[],i=0,sc=0,miss=[],lock=false;
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function pick(src,ans){var c=[];sh(src).forEach(function(x){if(c.length<3&&x!=ans&&c.indexOf(x)<0)c.push(x)});c.push(ans);return sh(c)}
+function pool(){return mode=="c"?F:D}
+function mk(g){
+ if(mode=="a")return {q:g[0],s:"はどの星座の星？",c:pick(D.map(function(d){return d[1]}),g[1]),a:g[1],e:g[0]+"："+g[1]+"・"+g[5]+"等・"+g[3]};
+ if(mode=="b")return {q:g[0],s:"（"+g[1]+"）は何色に見える？",c:pick(Object.keys(M),g[3]),a:g[3],e:g[0]+"は"+g[2]+"型で「"+g[3]+"」の目安。"+M[g[3]]};
+ return {q:g[0],s:"",c:sh(g[2].concat([g[1]])),a:g[1],e:g[3]}}
+function rec(){try{var b=localStorage.getItem("seizaq_best_"+mode);$("rec").textContent=b?"このブラウザでのいちばんよい正解率："+b+"%":""}catch(e){}}
+function start(src){var pl=src||pool();var n=+$("cnt").value;var q=sh(pl);while(!src&&q.length<n)q=q.concat(sh(pl));Q=q.slice(0,src?q.length:n);i=0;sc=0;miss=[];$("play").classList.remove("hide");$("res").classList.add("hide");$("retry").classList.add("hide");try{gtag("event","seizaq_start",{mode:mode})}catch(e){}show()}
+function show(){var m=mk(Q[i]);Q[i+"m"]=m;lock=false;$("pos").textContent=(i+1)+" / "+Q.length;$("score").textContent="正解 "+sc;$("pbar").style.width=(i/Q.length*100)+"%";$("q").textContent=m.q;$("q").style.fontSize=m.q.length>14?"17px":"22px";$("qs").textContent=m.s;$("msg").textContent="";$("exp").textContent="";$("next").classList.add("hide");var c=$("ch");c.innerHTML="";m.c.forEach(function(t){var b=document.createElement("button");b.textContent=t;if(t.length>10)b.style.fontSize="13px";b.onclick=function(){ans(b,t)};c.appendChild(b)})}
+function ans(b,t){if(lock)return;lock=true;var m=Q[i+"m"];if(t==m.a){sc++;b.className="ok";$("msg").textContent="正解！"}else{b.className="ng";miss.push(Q[i]);$("msg").textContent="ざんねん。正解は "+m.a;[].forEach.call($("ch").children,function(e){if(e.textContent==m.a)e.className="ok"})}$("exp").textContent=m.e;$("score").textContent="正解 "+sc;$("next").classList.remove("hide")}
+$("next").onclick=function(){i++;if(i<Q.length)return show();$("play").classList.add("hide");var p=Math.round(sc/Q.length*100);$("res").classList.remove("hide");$("res").innerHTML='<p class="q">'+Q.length+"問中 "+sc+"問 正解（"+p+'%）</p>';try{gtag("event","seizaq_end",{mode:mode,score:p})}catch(e){}try{var k="seizaq_best_"+mode,b=+localStorage.getItem(k)||0;if(p>b)localStorage.setItem(k,p)}catch(e){}rec();if(miss.length)$("retry").classList.remove("hide")};
+$("start").onclick=function(){start()};
+$("retry").onclick=function(){start(miss.slice())};
+[].forEach.call(document.querySelectorAll("#modes button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll("#modes button"),function(e){e.classList.remove("on")});b.classList.add("on");mode=b.dataset.m;$("play").classList.add("hide");$("res").classList.add("hide");$("retry").classList.add("hide");rec()}});
+rec();
+})();
+</script>
+</body>
+</html>
