@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>将棋の駒の動きクイズ 無料｜図を見て駒を当てる・成るとどうなる？・ルール○×（一覧つき）</title>
+<meta name="description" content="登録なしで遊べる無料の将棋の駒の動きクイズ。動ける方向の図から駒を当てる・成るとどうなる（竜王・竜馬・と金など）・二歩や行き所のない駒などのルール○×の3つの形式。駒の動き一覧つき。将棋をはじめたばかりの子どもや初心者に。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/shogi-koma/">
+<meta property="og:title" content="将棋の駒の動きクイズ（図から駒を当てる・成ると何になる・ルール○×）">
+<meta property="og:description" content="登録なし。ななめ後ろに行けないのはどの駒？ 角が成ると何になる？ 駒の動きの腕だめし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/shogi-koma/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "将棋の駒の動きクイズ", "url": "https://mirai-type-lab.github.io/shogi-koma/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "成るとどうなる？", "acceptedAnswer": {"@type": "Answer", "text": "飛車は竜王、角は竜馬になり、もとの動きに1マスの動きが加わります。銀・桂・香・歩は成ると金と同じ動きになります（成銀・成桂・成香・と金）。玉と金は成れません。"}}, {"@type": "Question", "name": "どこで成れる？", "acceptedAnswer": {"@type": "Answer", "text": "相手の陣地（相手側の3段）に入るとき、その中で動くとき、そこから出るときに成れます。成らずにそのままでいる「不成」も選べます。"}}, {"@type": "Question", "name": "二歩とは？", "acceptedAnswer": {"@type": "Answer", "text": "自分の歩（成っていない歩）がある同じたての筋に、もう1枚歩を打つことで、反則です。"}}, {"@type": "Question", "name": "動きの覚え方は？", "acceptedAnswer": {"@type": "Answer", "text": "まず「前に強い金・銀」「たて横の飛車、ななめの角」「前だけの香と歩」「とぶ桂馬」の4組で覚え、このページの図で見て当てる練習をすると早く覚えられます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:22px;font-weight:700;text-align:center;margin:10px 0 4px;overflow-wrap:anywhere}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ch button{font-size:17px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.grid{display:grid;grid-template-columns:repeat(5,40px);gap:2px;justify-content:center;margin:10px auto}
+.grid span{width:40px;height:40px;border:1px solid #d8c9a3;background:#fbf3dd;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#b23a2a}
+.grid span.c{background:#222;color:#fff;font-size:16px}
+.mini{display:grid;grid-template-columns:repeat(5,18px);gap:1px}.mini span{width:18px;height:18px;border:1px solid #e2d6b8;background:#fbf3dd;font-size:11px;display:flex;align-items:center;justify-content:center;color:#b23a2a;font-weight:700}.mini span.c{background:#222;color:#fff}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>将棋の駒の動きクイズ</h1>
+<p class="sub">図から駒を当てる・成るとどうなる・ルール○×｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes">
+<button data-m="a" class="on">図→駒</button>
+<button data-m="b">成ると何になる</button>
+<button data-m="c">ルール○×</button>
+</div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="5">5問</option><option value="10" selected>10問</option><option value="15">15問</option></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<div id="fig"></div>
+<p class="q" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+<p class="note">図の見方：上が前（相手のほう）。○＝1マス動ける、矢印と線＝その向きにどこまでも進める。</p>
+</div>
+<h2>駒の動き 一覧</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>駒</th><th>動ける所</th><th>動き方</th></tr></thead><tbody><tr><td style="font-weight:700">玉将（王将）</td><td><div class="mini"><span></span><span></span><span></span><span></span><span></span><span></span><span>○</span><span>○</span><span>○</span><span></span><span></span><span>○</span><span class="c">駒</span><span>○</span><span></span><span></span><span>○</span><span>○</span><span>○</span><span></span><span></span><span></span><span></span><span></span><span></span></div></td><td>まわりの8方向に1マスずつ動ける。成れない</td></tr><tr><td style="font-weight:700">飛車</td><td><div class="mini"><span></span><span></span><span>↑</span><span></span><span></span><span></span><span></span><span>｜</span><span></span><span></span><span>←</span><span>─</span><span class="c">駒</span><span>─</span><span>→</span><span></span><span></span><span>｜</span><span></span><span></span><span></span><span></span><span>↓</span><span></span><span></span></div></td><td>たて・横にどこまでも進める（ほかの駒は飛びこせない）</td></tr><tr><td style="font-weight:700">角行</td><td><div class="mini"><span>↖</span><span></span><span></span><span></span><span>↗</span><span></span><span>＼</span><span></span><span>／</span><span></span><span></span><span></span><span class="c">駒</span><span></span><span></span><span></span><span>／</span><span></span><span>＼</span><span></span><span>↙</span><span></span><span></span><span></span><span>↘</span></div></td><td>ななめにどこまでも進める（ほかの駒は飛びこせない）</td></tr><tr><td style="font-weight:700">金将</td><td><div class="mini"><span></span><span></span><span></span><span></span><span></span><span></span><span>○</span><span>○</span><span>○</span><span></span><span></span><span>○</span><span class="c">駒</span><span>○</span><span></span><span></span><span></span><span>○</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></td><td>たて・横と、ななめ前に1マスずつ。ななめ後ろには行けない。成れない<br><span class="note">と金・成銀・成桂・成香も金と同じ動き</span></td></tr><tr><td style="font-weight:700">銀将</td><td><div class="mini"><span></span><span></span><span></span><span></span><span></span><span></span><span>○</span><span>○</span><span>○</span><span></span><span></span><span></span><span class="c">駒</span><span></span><span></span><span></span><span>○</span><span></span><span>○</span><span></span><span></span><span></span><span></span><span></span><span></span></div></td><td>前と、ななめ前後に1マスずつ。横と真後ろには行けない</td></tr><tr><td style="font-weight:700">桂馬</td><td><div class="mini"><span></span><span>○</span><span></span><span>○</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="c">駒</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></td><td>2つ前の左右ななめにとぶ。とちゅうに駒があっても飛びこせる</td></tr><tr><td style="font-weight:700">香車</td><td><div class="mini"><span></span><span></span><span>↑</span><span></span><span></span><span></span><span></span><span>｜</span><span></span><span></span><span></span><span></span><span class="c">駒</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></td><td>前にだけどこまでも進める（ほかの駒は飛びこせない）</td></tr><tr><td style="font-weight:700">歩兵</td><td><div class="mini"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span>○</span><span></span><span></span><span></span><span></span><span class="c">駒</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></td><td>1つ前にだけ進める</td></tr><tr><td style="font-weight:700">竜王（龍王）</td><td><div class="mini"><span></span><span></span><span>↑</span><span></span><span></span><span></span><span>○</span><span>｜</span><span>○</span><span></span><span>←</span><span>─</span><span class="c">駒</span><span>─</span><span>→</span><span></span><span>○</span><span>｜</span><span>○</span><span></span><span></span><span></span><span>↓</span><span></span><span></span></div></td><td>飛車が成った駒。飛車の動きに、ななめ1マスが加わる</td></tr><tr><td style="font-weight:700">竜馬（龍馬）</td><td><div class="mini"><span>↖</span><span></span><span></span><span></span><span>↗</span><span></span><span>＼</span><span>○</span><span>／</span><span></span><span></span><span>○</span><span class="c">駒</span><span>○</span><span></span><span></span><span>／</span><span>○</span><span>＼</span><span></span><span>↙</span><span></span><span></span><span></span><span>↘</span></div></td><td>角が成った駒。角の動きに、たて・横1マスが加わる</td></tr></tbody></table></div>
+<h2>成るとどうなる 一覧</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>もとの駒</th><th>成ると</th><th>動き</th></tr></thead><tbody><tr><td style="font-weight:700">飛車</td><td>竜王（龍王）</td><td>飛車の動き＋ななめ1マス</td></tr><tr><td style="font-weight:700">角行</td><td>竜馬（龍馬）</td><td>角の動き＋たて・横1マス</td></tr><tr><td style="font-weight:700">銀将</td><td>成銀（なりぎん）</td><td>金と同じ動き</td></tr><tr><td style="font-weight:700">桂馬</td><td>成桂（なりけい）</td><td>金と同じ動き</td></tr><tr><td style="font-weight:700">香車</td><td>成香（なりきょう）</td><td>金と同じ動き</td></tr><tr><td style="font-weight:700">歩兵</td><td>と金（ときん）</td><td>金と同じ動き</td></tr><tr><td style="font-weight:700">金将</td><td>成れない</td><td>金は裏が無地で、成ることはできない</td></tr><tr><td style="font-weight:700">玉将（王将）</td><td>成れない</td><td>玉は裏が無地で、成ることはできない</td></tr></tbody></table>
+<p class="note">成れるのは、相手の陣地（相手側の3段）に入るとき・その中で動くとき・出るとき。成らない「不成」も選べます。一度成った駒は元にもどせません。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>成るとどうなる？</dt><dd>飛車は竜王、角は竜馬になり、もとの動きに1マスの動きが加わります。銀・桂・香・歩は成ると金と同じ動きになります（成銀・成桂・成香・と金）。玉と金は成れません。</dd><dt>どこで成れる？</dt><dd>相手の陣地（相手側の3段）に入るとき、その中で動くとき、そこから出るときに成れます。成らずにそのままでいる「不成」も選べます。</dd><dt>二歩とは？</dt><dd>自分の歩（成っていない歩）がある同じたての筋に、もう1枚歩を打つことで、反則です。</dd><dt>動きの覚え方は？</dt><dd>まず「前に強い金・銀」「たて横の飛車、ななめの角」「前だけの香と歩」「とぶ桂馬」の4組で覚え、このページの図で見て当てる練習をすると早く覚えられます。</dd></dl>
+<p class="note">出どころ：駒の動き・成り・持ち駒は<a href="https://www.shogi.or.jp/knowledge/shogi/02.php">日本将棋連盟「駒の動かし方」</a>・<a href="https://www.shogi.or.jp/knowledge/shogi/03.php">「駒の動きと特徴」</a>で照合。反則（二歩・打ち歩詰め・行き所のない駒）は<a href="https://www.shogi.or.jp/match/taikyoku_rules/">日本将棋連盟「対局規則」</a>を参照。</p>
+<h2>ほかのクイズ・ゲーム</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/hasami/?utm_source=shogi-koma&amp;utm_medium=site&amp;utm_campaign=hasami">はさみ将棋</a><a href="https://mirai-type-lab.github.io/mill/?utm_source=shogi-koma&amp;utm_medium=site&amp;utm_campaign=mill">ナインメンズモリス</a><a href="https://mirai-type-lab.github.io/reversi/?utm_source=shogi-koma&amp;utm_medium=site&amp;utm_campaign=reversi">リバーシ</a><a href="https://mirai-type-lab.github.io/gomoku/?utm_source=shogi-koma&amp;utm_medium=site&amp;utm_campaign=gomoku">五目並べ</a><a href="https://mirai-type-lab.github.io/checkers/?utm_source=shogi-koma&amp;utm_medium=site&amp;utm_campaign=checkers">チェッカー</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var P=[["玉将（王将）", "玉", [[1, 1, "○"], [1, 2, "○"], [1, 3, "○"], [2, 1, "○"], [2, 3, "○"], [3, 1, "○"], [3, 2, "○"], [3, 3, "○"]], "まわりの8方向に1マスずつ動ける。成れない", ""], ["飛車", "飛", [[0, 2, "↑"], [1, 2, "｜"], [3, 2, "｜"], [4, 2, "↓"], [2, 0, "←"], [2, 1, "─"], [2, 3, "─"], [2, 4, "→"]], "たて・横にどこまでも進める（ほかの駒は飛びこせない）", ""], ["角行", "角", [[0, 0, "↖"], [1, 1, "＼"], [0, 4, "↗"], [1, 3, "／"], [4, 0, "↙"], [3, 1, "／"], [4, 4, "↘"], [3, 3, "＼"]], "ななめにどこまでも進める（ほかの駒は飛びこせない）", ""], ["金将", "金", [[1, 1, "○"], [1, 2, "○"], [1, 3, "○"], [2, 1, "○"], [2, 3, "○"], [3, 2, "○"]], "たて・横と、ななめ前に1マスずつ。ななめ後ろには行けない。成れない", "と金・成銀・成桂・成香も金と同じ動き"], ["銀将", "銀", [[1, 1, "○"], [1, 2, "○"], [1, 3, "○"], [3, 1, "○"], [3, 3, "○"]], "前と、ななめ前後に1マスずつ。横と真後ろには行けない", ""], ["桂馬", "桂", [[0, 1, "○"], [0, 3, "○"]], "2つ前の左右ななめにとぶ。とちゅうに駒があっても飛びこせる", ""], ["香車", "香", [[0, 2, "↑"], [1, 2, "｜"]], "前にだけどこまでも進める（ほかの駒は飛びこせない）", ""], ["歩兵", "歩", [[1, 2, "○"]], "1つ前にだけ進める", ""], ["竜王（龍王）", "竜", [[0, 2, "↑"], [1, 2, "｜"], [3, 2, "｜"], [4, 2, "↓"], [2, 0, "←"], [2, 1, "─"], [2, 3, "─"], [2, 4, "→"], [1, 1, "○"], [1, 3, "○"], [3, 1, "○"], [3, 3, "○"]], "飛車が成った駒。飛車の動きに、ななめ1マスが加わる", ""], ["竜馬（龍馬）", "馬", [[0, 0, "↖"], [1, 1, "＼"], [0, 4, "↗"], [1, 3, "／"], [4, 0, "↙"], [3, 1, "／"], [4, 4, "↘"], [3, 3, "＼"], [1, 2, "○"], [2, 1, "○"], [2, 3, "○"], [3, 2, "○"]], "角が成った駒。角の動きに、たて・横1マスが加わる", ""]];
+var N=[["飛車", "竜王（龍王）", "飛車の動き＋ななめ1マス"], ["角行", "竜馬（龍馬）", "角の動き＋たて・横1マス"], ["銀将", "成銀（なりぎん）", "金と同じ動き"], ["桂馬", "成桂（なりけい）", "金と同じ動き"], ["香車", "成香（なりきょう）", "金と同じ動き"], ["歩兵", "と金（ときん）", "金と同じ動き"], ["金将", "成れない", "金は裏が無地で、成ることはできない"], ["玉将（王将）", "成れない", "玉は裏が無地で、成ることはできない"]];
+var R=[["自分の歩がある列（たての筋）に、もう1枚歩を打つ「二歩」は反則。", "○", "二歩は反則負け。と金になった歩は数えない"], ["歩や香を、いちばん奥の段に打つことはできない。", "○", "次に動ける所がない「行き所のない駒」になるため。成らずに奥の段へ進むこともできない"], ["桂を、奥から2段目までに打つことはできない。", "○", "桂は2つ前へとぶので、奥から1・2段目では動けなくなるため"], ["持ち駒は、相手の駒がある所に打って取ることができる。", "×", "自分の駒・相手の駒のある所には打てない。あいている所に打つ"], ["成った駒は、あとで元にもどせる。", "×", "一度成った駒は、元にもどせない（取られて相手の持ち駒になると表にもどる）"], ["相手の陣地に入っても、成らずにそのままでいてもよい。", "○", "成らないことを「不成（ならず）」という"], ["相手の陣地から出るときにも成ることができる。", "○", "入るとき・中で動くとき・出るとき、どれでも成れる"], ["打った歩で相手の玉を詰ませる「打ち歩詰め」は反則。", "○", "歩を打って詰ませるのは反則。盤の上の歩を進めて詰ませるのはよい"], ["桂馬は、とちゅうに駒があっても飛びこえて進める。", "○", "飛びこせるのは桂馬だけ"], ["飛車は、とちゅうの駒を飛びこえて進める。", "×", "飛車・角・香は、ほかの駒を飛びこせない"], ["金は、ななめ後ろに動ける。", "×", "金はななめ後ろだけ行けない"], ["銀は、横に動ける。", "×", "銀は横と真後ろに行けない"], ["持ち駒は、成った面（裏）を上にして打てる。", "×", "持ち駒は表のまま打つ。成るのは打ったあと、動かすとき"], ["相手の陣地は、相手側の3段。", "○", "この3段に入る・中で動く・出るときに成れる"], ["玉と金は成ることができない。", "○", "成れるのは飛・角・銀・桂・香・歩の6種類"]];
+var mode="a",Q=[],i=0,sc=0,miss=[],lock=false;
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function pick(src,ans){var c=[];sh(src).forEach(function(x){if(c.length<3&&x!=ans&&c.indexOf(x)<0)c.push(x)});c.push(ans);return sh(c)}
+function grid(cells){var g=[];for(var k=0;k<25;k++)g.push("");cells.forEach(function(x){g[x[0]*5+x[1]]=x[2]});return '<div class="grid">'+g.map(function(v,k){return k==12?'<span class="c">？</span>':"<span>"+v+"</span>"}).join("")+"</div>"}
+function pool(){return mode=="a"?P:mode=="b"?N:R}
+function mk(g){
+ if(mode=="a")return {f:grid(g[2]),q:"",s:"この動きをする駒は？",c:pick(P.map(function(p){return p[0]}),g[0]),a:g[0],e:g[0]+"："+g[3]+(g[4]?"（"+g[4]+"）":"")};
+ if(mode=="b"){var u=[];N.forEach(function(n){if(u.indexOf(n[1])<0)u.push(n[1])});return {f:"",q:g[0],s:"が成ると？",c:pick(u,g[1]),a:g[1],e:g[0]+"→"+g[1]+"："+g[2]}}
+ return {f:"",q:g[0],s:"正しい？",c:["○","×"],a:g[1],e:g[2]}}
+function rec(){try{var b=localStorage.getItem("shogikoma_best_"+mode);$("rec").textContent=b?"このブラウザでのいちばんよい正解率："+b+"%":""}catch(e){}}
+function start(src){var pl=src||pool();var n=+$("cnt").value;var q=sh(pl);while(!src&&q.length<n)q=q.concat(sh(pl));Q=q.slice(0,src?q.length:n);i=0;sc=0;miss=[];$("play").classList.remove("hide");$("res").classList.add("hide");$("retry").classList.add("hide");try{gtag("event","shogikoma_start",{mode:mode})}catch(e){}show()}
+function show(){var m=mk(Q[i]);Q[i+"m"]=m;lock=false;$("pos").textContent=(i+1)+" / "+Q.length;$("score").textContent="正解 "+sc;$("pbar").style.width=(i/Q.length*100)+"%";$("fig").innerHTML=m.f;$("q").textContent=m.q;$("q").style.display=m.q?"":"none";$("q").style.fontSize=m.q.length>14?"16px":"22px";$("qs").textContent=m.s;$("msg").textContent="";$("exp").textContent="";$("next").classList.add("hide");var c=$("ch");c.innerHTML="";m.c.forEach(function(t){var b=document.createElement("button");b.textContent=t;if(t.length>7)b.style.fontSize="14px";b.onclick=function(){ans(b,t)};c.appendChild(b)})}
+function ans(b,t){if(lock)return;lock=true;var m=Q[i+"m"];if(t==m.a){sc++;b.className="ok";$("msg").textContent="正解！"}else{b.className="ng";miss.push(Q[i]);$("msg").textContent="ざんねん。正解は "+m.a;[].forEach.call($("ch").children,function(e){if(e.textContent==m.a)e.className="ok"})}$("exp").textContent=m.e;$("score").textContent="正解 "+sc;$("next").classList.remove("hide")}
+$("next").onclick=function(){i++;if(i<Q.length)return show();$("play").classList.add("hide");var p=Math.round(sc/Q.length*100);$("res").classList.remove("hide");$("res").innerHTML='<p class="q">'+Q.length+"問中 "+sc+"問 正解（"+p+'%）</p>';try{gtag("event","shogikoma_end",{mode:mode,score:p})}catch(e){}try{var k="shogikoma_best_"+mode,b=+localStorage.getItem(k)||0;if(p>b)localStorage.setItem(k,p)}catch(e){}rec();if(miss.length)$("retry").classList.remove("hide")};
+$("start").onclick=function(){start()};
+$("retry").onclick=function(){start(miss.slice())};
+[].forEach.call(document.querySelectorAll("#modes button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll("#modes button"),function(e){e.classList.remove("on")});b.classList.add("on");mode=b.dataset.m;$("play").classList.add("hide");$("res").classList.add("hide");$("retry").classList.add("hide");rec()}});
+rec();
+})();
+</script>
+</body>
+</html>
