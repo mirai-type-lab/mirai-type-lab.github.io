@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国旗クイズ 無料｜特ちょうから国を当てる・国旗の色は？（世界33か国の一覧つき）</title>
+<meta name="description" content="登録なしで遊べる無料の国旗クイズ。「赤い丸」「カエデの葉」「星が50」など国旗の特ちょうから国を当てる形式と、国旗に使われている色を当てる形式。地域でしぼれる・一覧つき。社会の復習やオリンピック観戦のおともに。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kokki/">
+<meta property="og:title" content="国旗クイズ（特ちょうから国を当てる・色の組み合わせ）">
+<meta property="og:description" content="登録なし。カエデの葉はどこの国？ 長方形でない国旗は？ 世界の国旗の腕だめし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kokki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "国旗クイズ", "url": "https://mirai-type-lab.github.io/kokki/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "国旗の縦と横の比は、どの国も同じ？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、国によってちがいます。日本の国旗は法律で縦が横の3分の2（2：3）、日の丸の直径は縦の5分の3、位置は旗のまん中と決められています。スイスの国旗は正方形です。"}}, {"@type": "Question", "name": "長方形でない国旗はある？", "acceptedAnswer": {"@type": "Answer", "text": "ネパールの国旗は三角形を2つ重ねた形で、長方形でも正方形でもない、ただひとつの国旗です。"}}, {"@type": "Question", "name": "色が似ている国旗の見分け方は？", "acceptedAnswer": {"@type": "Answer", "text": "しまの向き（たてか横か）と色の順番を見ます。たとえばフランスは青・白・赤のたて、ロシアは白・青・赤の横、イタリアは緑・白・赤のたてです。"}}, {"@type": "Question", "name": "日の丸に似た国旗はある？", "acceptedAnswer": {"@type": "Answer", "text": "バングラデシュ（緑地に赤い丸）とパラオ（水色の地に黄色い丸）は、丸が少し旗ざお側に寄っています。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:22px;font-weight:700;text-align:center;margin:10px 0 4px;overflow-wrap:anywhere}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ch button{font-size:17px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>国旗クイズ</h1>
+<p class="sub">世界33か国｜国旗の特ちょう→国・国→国旗の色｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes" style="grid-template-columns:1fr 1fr">
+<button data-m="a" class="on">特ちょう→国</button>
+<button data-m="b">国→国旗の色</button>
+</div>
+<div class="card">
+<div class="row"><span>地域</span><select id="area"><option value="all">世界ぜんぶ</option><option value="a">アジア</option><option value="e">ヨーロッパ</option><option value="m">南北アメリカ</option><option value="fo">アフリカ・オセアニア</option></select><span>問題</span><select id="cnt"><option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide">
+<div class="st"><span id="pos"></span><span id="score"></span></div>
+<div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q" id="q"></p><p class="qs" id="qs"></p>
+<div class="ch" id="ch"></div>
+<p id="msg"></p>
+<p class="qs" id="exp"></p>
+<div class="btns"><button id="next" class="hide">つぎへ</button></div>
+</div>
+<div id="res" class="hide"></div>
+<p class="note" id="rec"></p>
+</div>
+<h2>国旗の特ちょう 一覧</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>国</th><th>地域</th><th>特ちょう</th><th>おもな色</th></tr></thead><tbody><tr><td style="font-weight:700">日本</td><td>アジア</td><td>白地のまん中に赤い丸（日章旗）</td><td>白・赤</td></tr><tr><td style="font-weight:700">韓国</td><td>アジア</td><td>白地のまん中に赤と青の円（太極）、四すみに黒い記号（卦）</td><td>白・赤・青・黒</td></tr><tr><td style="font-weight:700">中国</td><td>アジア</td><td>赤地の左上に、黄色い大きな星1つと小さな星4つ</td><td>赤・黄</td></tr><tr><td style="font-weight:700">インド</td><td>アジア</td><td>オレンジ（サフラン）・白・緑の横3本、まん中に青い24本の軸の車輪</td><td>オレンジ・白・緑・青</td></tr><tr><td style="font-weight:700">バングラデシュ</td><td>アジア</td><td>緑地に赤い丸。丸は少し旗ざお側に寄っている</td><td>緑・赤</td></tr><tr><td style="font-weight:700">ネパール</td><td>アジア</td><td>三角形を2つ重ねた形。世界でただひとつ、長方形でも正方形でもない国旗</td><td>赤・青・白</td></tr><tr><td style="font-weight:700">ベトナム</td><td>アジア</td><td>赤地のまん中に黄色い大きな星1つ</td><td>赤・黄</td></tr><tr><td style="font-weight:700">タイ</td><td>アジア</td><td>赤・白・青・白・赤の横5本。まん中の青だけ2倍の太さ</td><td>赤・白・青</td></tr><tr><td style="font-weight:700">カンボジア</td><td>アジア</td><td>青・赤・青の横3本、まん中の赤に白いアンコールワット</td><td>青・赤・白</td></tr><tr><td style="font-weight:700">トルコ</td><td>アジア</td><td>赤地に白い三日月と星</td><td>赤・白</td></tr><tr><td style="font-weight:700">サウジアラビア</td><td>アジア</td><td>緑地に白いアラビア文字（信仰のことば）と剣</td><td>緑・白</td></tr><tr><td style="font-weight:700">レバノン</td><td>アジア</td><td>赤・白・赤の横3本、まん中の白に緑のスギの木</td><td>赤・白・緑</td></tr><tr><td style="font-weight:700">キプロス</td><td>ヨーロッパ</td><td>白地に島の形（銅色）と、緑のオリーブの枝2本</td><td>白・銅色・緑</td></tr><tr><td style="font-weight:700">イギリス</td><td>ヨーロッパ</td><td>青地に赤と白の十字とななめ十字を重ねた「ユニオンジャック」</td><td>青・白・赤</td></tr><tr><td style="font-weight:700">フランス</td><td>ヨーロッパ</td><td>青・白・赤のたて3本（青が旗ざお側）</td><td>青・白・赤</td></tr><tr><td style="font-weight:700">イタリア</td><td>ヨーロッパ</td><td>緑・白・赤のたて3本（緑が旗ざお側）</td><td>緑・白・赤</td></tr><tr><td style="font-weight:700">ドイツ</td><td>ヨーロッパ</td><td>黒・赤・金の横3本（黒が上）</td><td>黒・赤・金</td></tr><tr><td style="font-weight:700">ロシア</td><td>ヨーロッパ</td><td>白・青・赤の横3本（白が上）</td><td>白・青・赤</td></tr><tr><td style="font-weight:700">スイス</td><td>ヨーロッパ</td><td>赤い正方形のまん中に白い十字</td><td>赤・白</td></tr><tr><td style="font-weight:700">デンマーク</td><td>ヨーロッパ</td><td>赤地に白い十字。十字は旗のはしまでのび、たての線が旗ざお側に寄る</td><td>赤・白</td></tr><tr><td style="font-weight:700">スウェーデン</td><td>ヨーロッパ</td><td>青地に黄色い十字（旗のはしまでのびる）</td><td>青・黄</td></tr><tr><td style="font-weight:700">フィンランド</td><td>ヨーロッパ</td><td>白地に青い十字（旗のはしまでのびる）</td><td>白・青</td></tr><tr><td style="font-weight:700">アメリカ</td><td>南北アメリカ</td><td>赤と白のしま13本、左上の青に白い星50</td><td>赤・白・青</td></tr><tr><td style="font-weight:700">カナダ</td><td>南北アメリカ</td><td>赤・白・赤のたて3つ、まん中の白に赤いカエデの葉</td><td>赤・白</td></tr><tr><td style="font-weight:700">メキシコ</td><td>南北アメリカ</td><td>緑・白・赤のたて3本、まん中にサボテンの上でヘビをくわえたワシ</td><td>緑・白・赤</td></tr><tr><td style="font-weight:700">ブラジル</td><td>南北アメリカ</td><td>緑地に黄色いひし形、その中に星のある青い円と「ORDEM E PROGRESSO（秩序と進歩）」の帯</td><td>緑・黄・青・白</td></tr><tr><td style="font-weight:700">アルゼンチン</td><td>南北アメリカ</td><td>水色・白・水色の横3本、まん中に黄色い「5月の太陽」</td><td>水色・白・黄</td></tr><tr><td style="font-weight:700">ジャマイカ</td><td>南北アメリカ</td><td>黄色いななめ十字（X）、上下が緑・左右が黒の三角</td><td>黄・緑・黒</td></tr><tr><td style="font-weight:700">ケニア</td><td>アフリカ</td><td>黒・赤・緑の横3本（赤の上下に白いふち）、まん中にマサイの盾と2本のやり</td><td>黒・赤・緑・白</td></tr><tr><td style="font-weight:700">南アフリカ</td><td>アフリカ</td><td>横向きのY字の形。おもなデザインに6色を使う</td><td>赤・青・緑・黄・黒・白</td></tr><tr><td style="font-weight:700">オーストラリア</td><td>オセアニア</td><td>青地の左上にユニオンジャック、その下に大きな七角の星、右に南十字星</td><td>青・白・赤</td></tr><tr><td style="font-weight:700">ニュージーランド</td><td>オセアニア</td><td>青地の左上にユニオンジャック、右に白ふちの赤い星4つ（南十字星）</td><td>青・白・赤</td></tr><tr><td style="font-weight:700">パラオ</td><td>オセアニア</td><td>水色の地に黄色い丸（月）。丸は少し旗ざお側に寄っている</td><td>水色・黄</td></tr></tbody></table>
+<p class="note">「旗ざお側」は、旗をつけるさおに近いほう（ふつうは左）です。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>国旗の縦と横の比は、どの国も同じ？</dt><dd>いいえ、国によってちがいます。日本の国旗は法律で縦が横の3分の2（2：3）、日の丸の直径は縦の5分の3、位置は旗のまん中と決められています。スイスの国旗は正方形です。</dd><dt>長方形でない国旗はある？</dt><dd>ネパールの国旗は三角形を2つ重ねた形で、長方形でも正方形でもない、ただひとつの国旗です。</dd><dt>色が似ている国旗の見分け方は？</dt><dd>しまの向き（たてか横か）と色の順番を見ます。たとえばフランスは青・白・赤のたて、ロシアは白・青・赤の横、イタリアは緑・白・赤のたてです。</dd><dt>日の丸に似た国旗はある？</dt><dd>バングラデシュ（緑地に赤い丸）とパラオ（水色の地に黄色い丸）は、丸が少し旗ざお側に寄っています。</dd></dl>
+<p class="note">出どころ：各国の国旗のデザインは米国CIA「The World Factbook」の Flag description（<a href="https://start.csail.mit.edu/mirror/cia.gov/library/publications/the-world-factbook/fields/2081.html">写し</a>）で照合。日本の国旗の寸法は<a href="https://www8.cao.go.jp/chosei/kokkikokka/kokkikokka.html">内閣府「国旗・国歌」について</a>（国旗及び国歌に関する法律）。色の名前は見分けやすさを優先した呼び方です。</p>
+<h2>ほかのクイズ・道具</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/shuto/?utm_source=kokki&amp;utm_medium=site&amp;utm_campaign=shuto">首都クイズ</a><a href="https://mirai-type-lab.github.io/kokumei/?utm_source=kokki&amp;utm_medium=site&amp;utm_campaign=kokumei">国名クイズ</a><a href="https://mirai-type-lab.github.io/sekai-chiri/?utm_source=kokki&amp;utm_medium=site&amp;utm_campaign=sekai-chiri">世界の山・川・湖</a><a href="https://mirai-type-lab.github.io/kaikyo/?utm_source=kokki&amp;utm_medium=site&amp;utm_campaign=kaikyo">海峡・海流クイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var D=[["日本", "a", "白地のまん中に赤い丸（日章旗）", "白・赤"], ["韓国", "a", "白地のまん中に赤と青の円（太極）、四すみに黒い記号（卦）", "白・赤・青・黒"], ["中国", "a", "赤地の左上に、黄色い大きな星1つと小さな星4つ", "赤・黄"], ["インド", "a", "オレンジ（サフラン）・白・緑の横3本、まん中に青い24本の軸の車輪", "オレンジ・白・緑・青"], ["バングラデシュ", "a", "緑地に赤い丸。丸は少し旗ざお側に寄っている", "緑・赤"], ["ネパール", "a", "三角形を2つ重ねた形。世界でただひとつ、長方形でも正方形でもない国旗", "赤・青・白"], ["ベトナム", "a", "赤地のまん中に黄色い大きな星1つ", "赤・黄"], ["タイ", "a", "赤・白・青・白・赤の横5本。まん中の青だけ2倍の太さ", "赤・白・青"], ["カンボジア", "a", "青・赤・青の横3本、まん中の赤に白いアンコールワット", "青・赤・白"], ["トルコ", "a", "赤地に白い三日月と星", "赤・白"], ["サウジアラビア", "a", "緑地に白いアラビア文字（信仰のことば）と剣", "緑・白"], ["レバノン", "a", "赤・白・赤の横3本、まん中の白に緑のスギの木", "赤・白・緑"], ["キプロス", "e", "白地に島の形（銅色）と、緑のオリーブの枝2本", "白・銅色・緑"], ["イギリス", "e", "青地に赤と白の十字とななめ十字を重ねた「ユニオンジャック」", "青・白・赤"], ["フランス", "e", "青・白・赤のたて3本（青が旗ざお側）", "青・白・赤"], ["イタリア", "e", "緑・白・赤のたて3本（緑が旗ざお側）", "緑・白・赤"], ["ドイツ", "e", "黒・赤・金の横3本（黒が上）", "黒・赤・金"], ["ロシア", "e", "白・青・赤の横3本（白が上）", "白・青・赤"], ["スイス", "e", "赤い正方形のまん中に白い十字", "赤・白"], ["デンマーク", "e", "赤地に白い十字。十字は旗のはしまでのび、たての線が旗ざお側に寄る", "赤・白"], ["スウェーデン", "e", "青地に黄色い十字（旗のはしまでのびる）", "青・黄"], ["フィンランド", "e", "白地に青い十字（旗のはしまでのびる）", "白・青"], ["アメリカ", "m", "赤と白のしま13本、左上の青に白い星50", "赤・白・青"], ["カナダ", "m", "赤・白・赤のたて3つ、まん中の白に赤いカエデの葉", "赤・白"], ["メキシコ", "m", "緑・白・赤のたて3本、まん中にサボテンの上でヘビをくわえたワシ", "緑・白・赤"], ["ブラジル", "m", "緑地に黄色いひし形、その中に星のある青い円と「ORDEM E PROGRESSO（秩序と進歩）」の帯", "緑・黄・青・白"], ["アルゼンチン", "m", "水色・白・水色の横3本、まん中に黄色い「5月の太陽」", "水色・白・黄"], ["ジャマイカ", "m", "黄色いななめ十字（X）、上下が緑・左右が黒の三角", "黄・緑・黒"], ["ケニア", "f", "黒・赤・緑の横3本（赤の上下に白いふち）、まん中にマサイの盾と2本のやり", "黒・赤・緑・白"], ["南アフリカ", "f", "横向きのY字の形。おもなデザインに6色を使う", "赤・青・緑・黄・黒・白"], ["オーストラリア", "o", "青地の左上にユニオンジャック、その下に大きな七角の星、右に南十字星", "青・白・赤"], ["ニュージーランド", "o", "青地の左上にユニオンジャック、右に白ふちの赤い星4つ（南十字星）", "青・白・赤"], ["パラオ", "o", "水色の地に黄色い丸（月）。丸は少し旗ざお側に寄っている", "水色・黄"]];
+var mode="a",Q=[],i=0,sc=0,miss=[],lock=false;
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function pool(){var a=$("area").value;return D.filter(function(d){return a=="all"||a.indexOf(d[1])>=0})}
+function pick(src,ans){var c=[];sh(src).forEach(function(x){if(c.length<3&&x!=ans&&c.indexOf(x)<0)c.push(x)});c.push(ans);return sh(c)}
+function mk(g){
+ if(mode=="a"){var same=D.filter(function(d){return d[1]==g[1]}).map(function(d){return d[0]});if(same.length<4)same=D.map(function(d){return d[0]});return {q:g[2],s:"この国旗はどこの国？",c:pick(same,g[0]),a:g[0],e:g[0]+"："+g[2]}}
+ var ks=function(t){return t.split("・").sort().join()};var oth=D.filter(function(d){return ks(d[3])!=ks(g[3])}).map(function(d){return d[3]});var u=[];oth.forEach(function(t){if(!u.some(function(x){return ks(x)==ks(t)}))u.push(t)});return {q:g[0],s:"の国旗に使われているおもな色は？",c:pick(u,g[3]),a:g[3],e:g[0]+"："+g[2]+"（"+g[3]+"）"}}
+function rec(){try{var b=localStorage.getItem("kokki_best_"+mode);$("rec").textContent=b?"このブラウザでのいちばんよい正解率："+b+"%":""}catch(e){}}
+function start(src){var pl=src||pool();var n=+$("cnt").value;var q=sh(pl);while(!src&&q.length<n)q=q.concat(sh(pl));Q=q.slice(0,src?q.length:n);i=0;sc=0;miss=[];$("play").classList.remove("hide");$("res").classList.add("hide");$("retry").classList.add("hide");try{gtag("event","kokki_start",{mode:mode})}catch(e){}show()}
+function show(){var m=mk(Q[i]);Q[i+"m"]=m;lock=false;$("pos").textContent=(i+1)+" / "+Q.length;$("score").textContent="正解 "+sc;$("pbar").style.width=(i/Q.length*100)+"%";$("q").textContent=m.q;$("q").style.fontSize=m.q.length>14?"17px":"22px";$("qs").textContent=m.s;$("msg").textContent="";$("exp").textContent="";$("next").classList.add("hide");var c=$("ch");c.innerHTML="";m.c.forEach(function(t){var b=document.createElement("button");b.textContent=t;if(t.length>10)b.style.fontSize="13px";b.onclick=function(){ans(b,t)};c.appendChild(b)})}
+function ans(b,t){if(lock)return;lock=true;var m=Q[i+"m"];if(t==m.a){sc++;b.className="ok";$("msg").textContent="正解！"}else{b.className="ng";miss.push(Q[i]);$("msg").textContent="ざんねん。正解は "+m.a;[].forEach.call($("ch").children,function(e){if(e.textContent==m.a)e.className="ok"})}$("exp").textContent=m.e;$("score").textContent="正解 "+sc;$("next").classList.remove("hide")}
+$("next").onclick=function(){i++;if(i<Q.length)return show();$("play").classList.add("hide");var p=Math.round(sc/Q.length*100);$("res").classList.remove("hide");$("res").innerHTML='<p class="q">'+Q.length+"問中 "+sc+"問 正解（"+p+'%）</p>';try{gtag("event","kokki_end",{mode:mode,score:p})}catch(e){}try{var k="kokki_best_"+mode,b=+localStorage.getItem(k)||0;if(p>b)localStorage.setItem(k,p)}catch(e){}rec();if(miss.length)$("retry").classList.remove("hide")};
+$("start").onclick=function(){start()};
+$("retry").onclick=function(){start(miss.slice())};
+[].forEach.call(document.querySelectorAll("#modes button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll("#modes button"),function(e){e.classList.remove("on")});b.classList.add("on");mode=b.dataset.m;$("play").classList.add("hide");$("res").classList.add("hide");$("retry").classList.add("hide");rec()}});
+rec();
+})();
+</script>
+</body>
+</html>
