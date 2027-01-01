@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界の料理クイズ 無料｜どこの国の料理？を4択で・一覧つき</title>
+<meta name="description" content="登録なしで遊べる無料の世界の料理クイズ。パエリアはスペイン、フォーはベトナム、グヤーシュはハンガリー。料理→どこの国／国→その国の料理の2形式、大陸でしぼりこみ。41品の一覧（どんな料理かのひとこと）つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/sekai-ryori/">
+<meta property="og:title" content="世界の料理クイズ">
+<meta property="og:description" content="登録なし。セビーチェはどこの国？ フェイジョアーダは？ 41品で腕だめし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/sekai-ryori/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "世界の料理クイズ", "url": "https://mirai-type-lab.github.io/sekai-ryori/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "パエリアはどこの国の料理？", "acceptedAnswer": {"@type": "Answer", "text": "スペインの料理です。スペイン政府観光局は、パエリアをバレンシア地方の料理の代表として紹介しています。"}}, {"@type": "Question", "name": "フォーとバイン・ミーはどこの国？", "acceptedAnswer": {"@type": "Answer", "text": "どちらもベトナムの料理です。フォーは米のめんのスープ、バイン・ミーはフランスパンのサンドイッチです。"}}, {"@type": "Question", "name": "グヤーシュはどこの国の料理？", "acceptedAnswer": {"@type": "Answer", "text": "ハンガリーの料理です。パプリカを使った牛肉のスープ煮です。"}}, {"@type": "Question", "name": "発祥がいくつもの国で言われている料理は？", "acceptedAnswer": {"@type": "Answer", "text": "ボルシチ・ケバブ・クスクスのように、いくつもの国や地域で自分たちの料理とされているものがあります。このクイズでは、そうした料理は問題から外しています。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:22px;font-weight:700;text-align:center;margin:10px 0 4px;overflow-wrap:anywhere}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ch button{font-size:17px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.tabs{grid-template-columns:repeat(2,1fr)}.ch button{font-size:15px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>世界の料理クイズ</h1>
+<p class="sub">どこの国の料理？｜社会科・旅行前・料理好きの腕だめしに｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes"><button data-m="a" class="on">料理→どこの国</button><button data-m="b">国→その国の料理</button></div>
+<div class="card">
+<div class="row"><span>地域</span><select id="grp"><option value="all">すべて</option><option value="asia">アジア</option><option value="europe">ヨーロッパ</option><option value="africa">アフリカ</option><option value="america">南北アメリカ</option><option value="oceania">オセアニア</option></select><span>問題</span><select id="cnt"><option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide"><div class="st"><span id="pos"></span><span id="score"></span></div><div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q" id="q"></p><p class="qs" id="qs"></p><div class="ch" id="ch"></div><p id="msg"></p><p class="qs" id="exp"></p><div class="btns"><button id="next" class="hide">つぎへ</button></div></div>
+<div id="res" class="hide"></div><p class="note" id="rec"></p>
+</div>
+<h2>世界の料理 一覧（41品）</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>料理</th><th>国</th><th>どんな料理</th></tr></thead><tbody><tr><th colspan="3">アジア</th></tr><tr><td style="font-weight:700">トム・ヤム・クン</td><td>タイ</td><td>えびの入った酸味と辛みのあるスープ</td></tr><tr><td style="font-weight:700">ゲーン・キヤオ・ワーン（グリーンカレー）</td><td>タイ</td><td>青とうがらしのペーストとココナッツミルクのカレー</td></tr><tr><td style="font-weight:700">パッタイ</td><td>タイ</td><td>米のめんの炒めもの</td></tr><tr><td style="font-weight:700">フォー</td><td>ベトナム</td><td>米のめんのスープ</td></tr><tr><td style="font-weight:700">バイン・ミー</td><td>ベトナム</td><td>フランスパンのサンドイッチ</td></tr><tr><td style="font-weight:700">ゴイ・クオン（生春巻き）</td><td>ベトナム</td><td>ライスペーパーで野菜やえびを巻いたもの</td></tr><tr><td style="font-weight:700">ブン・チャー</td><td>ベトナム</td><td>米のめんと焼いた豚肉をたれで食べる</td></tr><tr><td style="font-weight:700">バインセオ</td><td>ベトナム</td><td>米粉の生地で具を包んだ焼きもの</td></tr><tr><td style="font-weight:700">チャプチェ</td><td>韓国</td><td>春雨と野菜・肉の炒めもの</td></tr><tr><td style="font-weight:700">パジョン（チヂミ）</td><td>韓国</td><td>ねぎなどを入れた粉もの</td></tr><tr><td style="font-weight:700">テンジャンチゲ</td><td>韓国</td><td>みそ（テンジャン）の鍋もの</td></tr><tr><td style="font-weight:700">チェンビングオズ</td><td>中国</td><td>薄い生地で具を巻いた朝ごはん</td></tr><tr><td style="font-weight:700">ガドガド</td><td>インドネシア</td><td>ピーナッツソースをかけた野菜の料理</td></tr><tr><td style="font-weight:700">エマダツィ</td><td>ブータン</td><td>とうがらしとチーズの煮こみ</td></tr><tr><th colspan="3">ヨーロッパ</th></tr><tr><td style="font-weight:700">パエリア</td><td>スペイン</td><td>バレンシア地方の米料理</td></tr><tr><td style="font-weight:700">ガスパチョ</td><td>スペイン</td><td>トマトなどの冷たいスープ</td></tr><tr><td style="font-weight:700">アマトリチャーナ</td><td>イタリア</td><td>トマトソースのパスタ</td></tr><tr><td style="font-weight:700">なすのパルミジャーナ</td><td>イタリア</td><td>なすとチーズを重ねたオーブン焼き</td></tr><tr><td style="font-weight:700">グヤーシュ</td><td>ハンガリー</td><td>パプリカを使った牛肉のスープ煮</td></tr><tr><td style="font-weight:700">エルテンスープ</td><td>オランダ</td><td>えんどう豆のスープ</td></tr><tr><td style="font-weight:700">パネクック</td><td>オランダ</td><td>大きなパンケーキ</td></tr><tr><td style="font-weight:700">シェパーズパイ</td><td>イギリス</td><td>ひき肉にマッシュポテトをのせて焼く</td></tr><tr><td style="font-weight:700">トライフル</td><td>イギリス</td><td>スポンジとクリームを重ねたデザート</td></tr><tr><td style="font-weight:700">カルボナード・フラマンド</td><td>ベルギー</td><td>牛肉のビール煮</td></tr><tr><td style="font-weight:700">ロヒ・ケイット</td><td>フィンランド</td><td>サーモンのスープ</td></tr><tr><td style="font-weight:700">バニツァ</td><td>ブルガリア</td><td>チーズなどを包んで焼いたパイ</td></tr><tr><td style="font-weight:700">タラトル</td><td>ブルガリア</td><td>ヨーグルトときゅうりの冷たいスープ</td></tr><tr><td style="font-weight:700">トマトのファルシー</td><td>フランス</td><td>トマトに肉を詰めて焼いたもの</td></tr><tr><th colspan="3">アフリカ</th></tr><tr><td style="font-weight:700">マタンガラ</td><td>ナミビア</td><td>ホルモンのトマト煮こみ</td></tr><tr><td style="font-weight:700">モロヘイヤのスープ</td><td>エジプト</td><td>刻んだモロヘイヤのスープ</td></tr><tr><th colspan="3">南北アメリカ</th></tr><tr><td style="font-weight:700">フェイジョアーダ</td><td>ブラジル</td><td>黒豆と肉の煮こみ</td></tr><tr><td style="font-weight:700">ポン・デ・ケージョ</td><td>ブラジル</td><td>もちもちのチーズパン</td></tr><tr><td style="font-weight:700">ブリガデイロ</td><td>ブラジル</td><td>チョコレートの丸いお菓子</td></tr><tr><td style="font-weight:700">セビーチェ</td><td>ペルー</td><td>魚介をかんきつでしめたマリネ</td></tr><tr><td style="font-weight:700">ロモ・サルタード</td><td>ペルー</td><td>牛肉と野菜の炒めもの</td></tr><tr><td style="font-weight:700">ワカモレ</td><td>メキシコ</td><td>アボカドのディップ</td></tr><tr><td style="font-weight:700">ポソレ</td><td>メキシコ</td><td>とうもろこしの入ったスープ</td></tr><tr><td style="font-weight:700">ガンボ</td><td>アメリカ</td><td>とろみのある煮こみスープ</td></tr><tr><td style="font-weight:700">プディング・ショームール</td><td>カナダ</td><td>メープルシロップのプディング</td></tr><tr><th colspan="3">オセアニア</th></tr><tr><td style="font-weight:700">ミルキムフィッシュ</td><td>ソロモン諸島</td><td>魚のココナッツミルク煮こみ</td></tr><tr><td style="font-weight:700">オカ</td><td>サモア</td><td>生の魚のココナッツミルクあえ</td></tr></tbody></table>
+<p class="note">料理と国の組み合わせは、スペイン政府観光局・タイ国政府観光庁・ベトナム観光総局の紹介、JICA（国際協力機構）の紹介、明治の食育「比べてみよう！世界の食と文化」で、その国の料理として紹介されているものだけをのせています。ボルシチ・ケバブ・クスクスなど、いくつもの国で自分たちの料理とされているものは問題から外しました。料理の名前の書き方は出どころに合わせています。</p></div>
+<h2>よくある質問</h2>
+<dl class="faq"><dt>パエリアはどこの国の料理？</dt><dd>スペインの料理です。スペイン政府観光局は、パエリアをバレンシア地方の料理の代表として紹介しています。</dd><dt>フォーとバイン・ミーはどこの国？</dt><dd>どちらもベトナムの料理です。フォーは米のめんのスープ、バイン・ミーはフランスパンのサンドイッチです。</dd><dt>グヤーシュはどこの国の料理？</dt><dd>ハンガリーの料理です。パプリカを使った牛肉のスープ煮です。</dd><dt>発祥がいくつもの国で言われている料理は？</dt><dd>ボルシチ・ケバブ・クスクスのように、いくつもの国や地域で自分たちの料理とされているものがあります。このクイズでは、そうした料理は問題から外しています。</dd></dl>
+<p class="note">出どころ：<a href="https://www.spain.info/ja/gurume/barensia-shuu-no-ryouri/">スペイン政府観光局 バレンシア州の料理</a>・<a href="https://www.thailandtravel.or.jp/common/pdf/thaifood2017.pdf">タイ国政府観光庁 タイ料理</a>・<a href="https://www.vietnam.travel/jp/things-to-do/21-must-try-vietnamese-dishes">ベトナム観光総局 絶品ベトナム料理21品</a>・<a href="https://www.jica.go.jp/volunteer/localgohan/index.html">JICA 世界の（ど）ローカルごはん</a>・<a href="https://www.jica.go.jp/domestic/hokkaido-hiroba/exhibition/1578961_24068.html">JICA北海道 世界のごちそう展</a>・<a href="https://www.meiji.co.jp/meiji-shokuiku/worldculture/recipe/">明治 いろいろな国の料理を作ってみよう！</a>・<a href="https://www.meiji.co.jp/meiji-shokuiku/worldculture/cuisine/">明治 世界の家庭料理を比べてみよう！</a></p>
+<h2>ほかのクイズ・道具</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/kyodoryori/?utm_source=sekai-ryori&amp;utm_medium=site&amp;utm_campaign=kyodoryori">郷土料理クイズ</a><a href="https://mirai-type-lab.github.io/shuto/?utm_source=sekai-ryori&amp;utm_medium=site&amp;utm_campaign=shuto">世界の首都クイズ</a><a href="https://mirai-type-lab.github.io/kokki/?utm_source=sekai-ryori&amp;utm_medium=site&amp;utm_campaign=kokki">国旗クイズ</a><a href="https://mirai-type-lab.github.io/aisatsu/?utm_source=sekai-ryori&amp;utm_medium=site&amp;utm_campaign=aisatsu">世界のあいさつ</a><a href="https://mirai-type-lab.github.io/eiyouso/?utm_source=sekai-ryori&amp;utm_medium=site&amp;utm_campaign=eiyouso">6つの基礎食品群クイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var C={"asia": "アジア", "europe": "ヨーロッパ", "africa": "アフリカ", "america": "南北アメリカ", "oceania": "オセアニア"},D=[["トム・ヤム・クン", "タイ", "asia", "えびの入った酸味と辛みのあるスープ"], ["ゲーン・キヤオ・ワーン（グリーンカレー）", "タイ", "asia", "青とうがらしのペーストとココナッツミルクのカレー"], ["パッタイ", "タイ", "asia", "米のめんの炒めもの"], ["フォー", "ベトナム", "asia", "米のめんのスープ"], ["バイン・ミー", "ベトナム", "asia", "フランスパンのサンドイッチ"], ["ゴイ・クオン（生春巻き）", "ベトナム", "asia", "ライスペーパーで野菜やえびを巻いたもの"], ["ブン・チャー", "ベトナム", "asia", "米のめんと焼いた豚肉をたれで食べる"], ["バインセオ", "ベトナム", "asia", "米粉の生地で具を包んだ焼きもの"], ["チャプチェ", "韓国", "asia", "春雨と野菜・肉の炒めもの"], ["パジョン（チヂミ）", "韓国", "asia", "ねぎなどを入れた粉もの"], ["テンジャンチゲ", "韓国", "asia", "みそ（テンジャン）の鍋もの"], ["チェンビングオズ", "中国", "asia", "薄い生地で具を巻いた朝ごはん"], ["ガドガド", "インドネシア", "asia", "ピーナッツソースをかけた野菜の料理"], ["エマダツィ", "ブータン", "asia", "とうがらしとチーズの煮こみ"], ["パエリア", "スペイン", "europe", "バレンシア地方の米料理"], ["ガスパチョ", "スペイン", "europe", "トマトなどの冷たいスープ"], ["アマトリチャーナ", "イタリア", "europe", "トマトソースのパスタ"], ["なすのパルミジャーナ", "イタリア", "europe", "なすとチーズを重ねたオーブン焼き"], ["グヤーシュ", "ハンガリー", "europe", "パプリカを使った牛肉のスープ煮"], ["エルテンスープ", "オランダ", "europe", "えんどう豆のスープ"], ["パネクック", "オランダ", "europe", "大きなパンケーキ"], ["シェパーズパイ", "イギリス", "europe", "ひき肉にマッシュポテトをのせて焼く"], ["トライフル", "イギリス", "europe", "スポンジとクリームを重ねたデザート"], ["カルボナード・フラマンド", "ベルギー", "europe", "牛肉のビール煮"], ["ロヒ・ケイット", "フィンランド", "europe", "サーモンのスープ"], ["バニツァ", "ブルガリア", "europe", "チーズなどを包んで焼いたパイ"], ["タラトル", "ブルガリア", "europe", "ヨーグルトときゅうりの冷たいスープ"], ["トマトのファルシー", "フランス", "europe", "トマトに肉を詰めて焼いたもの"], ["マタンガラ", "ナミビア", "africa", "ホルモンのトマト煮こみ"], ["モロヘイヤのスープ", "エジプト", "africa", "刻んだモロヘイヤのスープ"], ["フェイジョアーダ", "ブラジル", "america", "黒豆と肉の煮こみ"], ["ポン・デ・ケージョ", "ブラジル", "america", "もちもちのチーズパン"], ["ブリガデイロ", "ブラジル", "america", "チョコレートの丸いお菓子"], ["セビーチェ", "ペルー", "america", "魚介をかんきつでしめたマリネ"], ["ロモ・サルタード", "ペルー", "america", "牛肉と野菜の炒めもの"], ["ワカモレ", "メキシコ", "america", "アボカドのディップ"], ["ポソレ", "メキシコ", "america", "とうもろこしの入ったスープ"], ["ガンボ", "アメリカ", "america", "とろみのある煮こみスープ"], ["プディング・ショームール", "カナダ", "america", "メープルシロップのプディング"], ["ミルキムフィッシュ", "ソロモン諸島", "oceania", "魚のココナッツミルク煮こみ"], ["オカ", "サモア", "oceania", "生の魚のココナッツミルクあえ"]];
+var mode="a",Q=[],i=0,sc=0,miss=[],lock=false;
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function uniq(a){var o=[];a.forEach(function(x){if(o.indexOf(x)<0)o.push(x)});return o}
+function pool(){var r=$("grp").value;return D.filter(function(d){return r=="all"||d[2]==r}).map(function(d){return {t:mode,d:d}})}
+function ex(d){return d[0]+"は"+d[1]+"（"+C[d[2]]+"）の料理。"+d[3]}
+function mk(o){var d=o.d,c,a,q,s;
+ if(o.t=="a"){a=d[1];var same=uniq(D.filter(function(x){return x[2]==d[2]&&x[1]!=a}).map(function(x){return x[1]})),oth=uniq(D.filter(function(x){return x[1]!=a}).map(function(x){return x[1]}));c=[a];sh(same).concat(sh(oth)).forEach(function(x){if(c.length<4&&c.indexOf(x)<0)c.push(x)});q=d[0];s="はどこの国の料理？"}
+ else{a=d[0];c=[a];sh(D.filter(function(x){return x[1]!=d[1]})).forEach(function(x){if(c.length<4)c.push(x[0])});q=d[1];s="の料理はどれ？"}
+ return {q:q,s:s,c:sh(c),a:a,e:ex(d)}}
+function rec(){try{var b=localStorage.getItem("sekairyori_best_"+mode);$("rec").textContent=b?"このブラウザでのいちばんよい正解率："+b+"%":""}catch(e){}}
+function start(src){var pl=src||pool();var n=+$("cnt").value;var q=sh(pl);while(!src&&q.length<n)q=q.concat(sh(pl));Q=q.slice(0,src?q.length:n);i=0;sc=0;miss=[];$("play").classList.remove("hide");$("res").classList.add("hide");$("retry").classList.add("hide");try{gtag("event","sekairyori_start",{mode:mode})}catch(e){}show()}
+function show(){var m=mk(Q[i]);Q[i].m=m;lock=false;$("pos").textContent=(i+1)+" / "+Q.length;$("score").textContent="正解 "+sc;$("pbar").style.width=(i/Q.length*100)+"%";$("q").textContent=m.q;$("qs").textContent=m.s;$("msg").textContent="";$("exp").textContent="";$("next").classList.add("hide");var c=$("ch");c.innerHTML="";m.c.forEach(function(t){var b=document.createElement("button");b.textContent=t;b.onclick=function(){ans(b,t)};c.appendChild(b)})}
+function ans(b,t){if(lock)return;lock=true;var m=Q[i].m;if(t==m.a){sc++;b.className="ok";$("msg").textContent="正解！"}else{b.className="ng";miss.push({t:Q[i].t,d:Q[i].d});$("msg").textContent="ざんねん。正解は "+m.a;[].forEach.call($("ch").children,function(e){if(e.textContent==m.a)e.className="ok"})}$("exp").textContent=m.e;$("score").textContent="正解 "+sc;$("next").classList.remove("hide")}
+$("next").onclick=function(){i++;if(i<Q.length)return show();$("play").classList.add("hide");var p=Math.round(sc/Q.length*100);$("res").classList.remove("hide");$("res").innerHTML='<p class="q">'+Q.length+"問中 "+sc+"問 正解（"+p+'%）</p>';try{gtag("event","sekairyori_end",{mode:mode,score:p})}catch(e){}try{var k="sekairyori_best_"+mode,b=+localStorage.getItem(k)||0;if(p>b)localStorage.setItem(k,p)}catch(e){}if(miss.length)$("retry").classList.remove("hide");rec()};
+$("start").onclick=function(){start()};
+$("retry").onclick=function(){start(miss.slice())};
+[].forEach.call(document.querySelectorAll("#modes button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll("#modes button"),function(e){e.classList.remove("on")});b.classList.add("on");mode=b.dataset.m;$("play").classList.add("hide");$("res").classList.add("hide");$("retry").classList.add("hide");rec()}});
+rec();
+})();
+</script>
+</body>
+</html>
