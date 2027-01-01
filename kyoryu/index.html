@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>恐竜クイズ 無料｜草食？肉食？・どの時代？・日本の恐竜（一覧つき）</title>
+<meta name="description" content="登録なしで遊べる無料の恐竜クイズ。ティラノサウルスは白亜紀の肉食、アロサウルスはジュラ紀。草食か肉食か／生きていた時代／日本で見つかった恐竜（フクイラプトル・カムイサウルスなど）の3形式。33種の一覧つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/kyoryu/">
+<meta property="og:title" content="恐竜クイズ">
+<meta property="og:description" content="登録なし。スピノサウルスは草食？肉食？ カムイサウルスはどこで見つかった？ 33種で腕だめし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/kyoryu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "恐竜クイズ", "url": "https://mirai-type-lab.github.io/kyoryu/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "恐竜がいたのはいつ？", "acceptedAnswer": {"@type": "Answer", "text": "中生代です。中生代は古い方から三畳紀・ジュラ紀・白亜紀に分かれます。ティラノサウルスやトリケラトプスは白亜紀の終わりごろ（約6800万〜6600万年前）、アロサウルスやアパトサウルスはジュラ紀（約1億5200万〜1億4500万年前）の恐竜です。"}}, {"@type": "Question", "name": "日本で見つかった恐竜は？", "acceptedAnswer": {"@type": "Answer", "text": "福井県のフクイラプトル（肉食）・フクイサウルス（草食）・フクイティタン（草食）、北海道むかわ町のカムイサウルス、兵庫県淡路島のヤマトサウルスなどがあります。福井県は日本で見つかる恐竜化石の多くが出る地域です。"}}, {"@type": "Question", "name": "ティラノサウルスとトリケラトプスは同じ時代？", "acceptedAnswer": {"@type": "Answer", "text": "どちらも白亜紀の終わりごろ（約6800万〜6600万年前）で、アメリカなど北アメリカで化石が見つかっています。"}}, {"@type": "Question", "name": "翼竜や首長竜は恐竜？", "acceptedAnswer": {"@type": "Answer", "text": "翼竜（空を飛ぶ）や首長竜（海にすむ）は同じ時代にいた爬虫類ですが、恐竜のなかまには入りません。このクイズにも入れていません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:22px;font-weight:700;text-align:center;margin:10px 0 4px;overflow-wrap:anywhere}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ch button{font-size:17px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.tabs{grid-template-columns:repeat(2,1fr)}.ch button{font-size:15px}.tabs{grid-template-columns:repeat(3,1fr)}.ch{grid-template-columns:1fr}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>恐竜クイズ</h1>
+<p class="sub">草食？肉食？・どの時代？・日本の恐竜｜理科・博物館に行く前の腕だめしに｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes"><button data-m="a" class="on">草食？肉食？</button><button data-m="b">どの時代？</button><button data-m="c">日本の恐竜</button></div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide"><div class="st"><span id="pos"></span><span id="score"></span></div><div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q" id="q"></p><p class="qs" id="qs"></p><div class="ch" id="ch"></div><p id="msg"></p><p class="qs" id="exp"></p><div class="btns"><button id="next" class="hide">つぎへ</button></div></div>
+<div id="res" class="hide"></div><p class="note" id="rec"></p>
+</div>
+<h2>恐竜 一覧（33種）</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>名前</th><th>食べ物</th><th>時代</th><th>見つかった所</th><th>ひとこと</th></tr></thead><tbody><tr><td style="font-weight:700">ティラノサウルス</td><td>肉食</td><td>白亜紀</td><td>アメリカ・カナダ</td><td>約6800万〜6600万年前。大きな肉食恐竜</td></tr><tr><td style="font-weight:700">トリケラトプス</td><td>草食</td><td>白亜紀</td><td>アメリカ</td><td>約6800万〜6600万年前。3本のつのとえりかざり</td></tr><tr><td style="font-weight:700">アンキロサウルス</td><td>草食</td><td>白亜紀</td><td>アメリカ・カナダ</td><td>約6800万〜6600万年前。よろいのような体と尾のこぶ</td></tr><tr><td style="font-weight:700">アルゼンチノサウルス</td><td>草食</td><td>白亜紀</td><td>アルゼンチン</td><td>約9000万年前。とても大きな首の長い恐竜</td></tr><tr><td style="font-weight:700">アロサウルス</td><td>肉食</td><td>ジュラ紀</td><td>アメリカ</td><td>約1億5200万〜1億4500万年前の肉食恐竜</td></tr><tr><td style="font-weight:700">アパトサウルス</td><td>草食</td><td>ジュラ紀</td><td>アメリカ</td><td>約1億5200万〜1億4500万年前。首と尾の長い恐竜</td></tr><tr><td style="font-weight:700">フクイラプトル</td><td>肉食</td><td>白亜紀</td><td>日本（福井県）</td><td>前期白亜紀。福井県で見つかった肉食恐竜</td></tr><tr><td style="font-weight:700">フクイサウルス</td><td>草食</td><td>白亜紀</td><td>日本（福井県）</td><td>前期白亜紀。福井県で見つかった草食恐竜</td></tr><tr><td style="font-weight:700">フクイティタン</td><td>草食</td><td>白亜紀</td><td>日本（福井県）</td><td>前期白亜紀。福井県で見つかった首の長い草食恐竜</td></tr><tr><td style="font-weight:700">カムイサウルス</td><td>草食</td><td>白亜紀</td><td>日本（北海道）</td><td>白亜紀の終わりごろ（約7200万年前）。北海道むかわ町で見つかったハドロサウルスのなかま（植物食）</td></tr><tr><td style="font-weight:700">ヤマトサウルス</td><td>草食</td><td>白亜紀</td><td>日本（兵庫県）</td><td>白亜紀の終わりごろ（約7200万年前）。兵庫県の淡路島で見つかったハドロサウルスのなかま（植物食）</td></tr><tr><td style="font-weight:700">ステゴサウルス</td><td>草食</td><td>—</td><td>—</td><td>背中に板が並ぶ</td></tr><tr><td style="font-weight:700">ブラキオサウルス</td><td>草食</td><td>—</td><td>—</td><td>首の長い大きな恐竜</td></tr><tr><td style="font-weight:700">ディプロドクス</td><td>草食</td><td>—</td><td>—</td><td>首と尾がとても長い</td></tr><tr><td style="font-weight:700">プロトケラトプス</td><td>草食</td><td>—</td><td>—</td><td>つののなかまの小さめの恐竜</td></tr><tr><td style="font-weight:700">イグアノドン</td><td>草食</td><td>—</td><td>—</td><td>早くに名前がついた恐竜のひとつ</td></tr><tr><td style="font-weight:700">プラテオサウルス</td><td>草食</td><td>—</td><td>—</td><td>首の長い恐竜の古いなかま</td></tr><tr><td style="font-weight:700">パラサウロロフス</td><td>草食</td><td>—</td><td>—</td><td>頭に長いとさか</td></tr><tr><td style="font-weight:700">マイアサウラ</td><td>草食</td><td>—</td><td>—</td><td>子育てをしたと考えられる恐竜</td></tr><tr><td style="font-weight:700">ケントロサウルス</td><td>草食</td><td>—</td><td>—</td><td>背中と尾にとげ</td></tr><tr><td style="font-weight:700">マメンチサウルス</td><td>草食</td><td>—</td><td>—</td><td>とても長い首</td></tr><tr><td style="font-weight:700">パキケファロサウルス</td><td>草食</td><td>—</td><td>—</td><td>頭のてっぺんが厚くもり上がる</td></tr><tr><td style="font-weight:700">ギラッファティタン</td><td>草食</td><td>—</td><td>—</td><td>首の長い大きな恐竜</td></tr><tr><td style="font-weight:700">ヴェロキラプトル</td><td>肉食</td><td>—</td><td>—</td><td>小さめのすばやい肉食恐竜</td></tr><tr><td style="font-weight:700">タルボサウルス</td><td>肉食</td><td>—</td><td>—</td><td>ティラノサウルスに近いなかま</td></tr><tr><td style="font-weight:700">スピノサウルス</td><td>肉食</td><td>—</td><td>—</td><td>背中に大きな帆</td></tr><tr><td style="font-weight:700">コエロフィシス</td><td>肉食</td><td>—</td><td>—</td><td>細い体の古い肉食恐竜</td></tr><tr><td style="font-weight:700">ヘレラサウルス</td><td>肉食</td><td>—</td><td>—</td><td>古い時代の肉食恐竜</td></tr><tr><td style="font-weight:700">ギガノトサウルス</td><td>肉食</td><td>—</td><td>—</td><td>大きな肉食恐竜</td></tr><tr><td style="font-weight:700">カルノタウルス</td><td>肉食</td><td>—</td><td>—</td><td>目の上に2本のつの</td></tr><tr><td style="font-weight:700">メガロサウルス</td><td>肉食</td><td>—</td><td>—</td><td>早くに名前がついた恐竜のひとつ</td></tr><tr><td style="font-weight:700">ディロフォサウルス</td><td>肉食</td><td>—</td><td>—</td><td>頭に2枚のとさか</td></tr><tr><td style="font-weight:700">シノサウロプテリクス</td><td>肉食</td><td>—</td><td>—</td><td>羽毛のあとが見つかった恐竜</td></tr></tbody></table>
+<p class="note">「—」は、このページでまだ公の資料と照らし合わせていない項目です（クイズの「どの時代？」にも出しません）。食べ物・時代・見つかった所は、ロンドン自然史博物館の恐竜図鑑（Dino Directory）、福井県立恐竜博物館・福井県の資料、北海道大学の発表、文化遺産オンラインで確かめました。学説が分かれるものは入れていません。</p></div>
+<h2>よくある質問</h2>
+<div class="card"><dl class="faq"><dt>恐竜がいたのはいつ？</dt><dd>中生代です。中生代は古い方から三畳紀・ジュラ紀・白亜紀に分かれます。ティラノサウルスやトリケラトプスは白亜紀の終わりごろ（約6800万〜6600万年前）、アロサウルスやアパトサウルスはジュラ紀（約1億5200万〜1億4500万年前）の恐竜です。</dd><dt>日本で見つかった恐竜は？</dt><dd>福井県のフクイラプトル（肉食）・フクイサウルス（草食）・フクイティタン（草食）、北海道むかわ町のカムイサウルス、兵庫県淡路島のヤマトサウルスなどがあります。福井県は日本で見つかる恐竜化石の多くが出る地域です。</dd><dt>ティラノサウルスとトリケラトプスは同じ時代？</dt><dd>どちらも白亜紀の終わりごろ（約6800万〜6600万年前）で、アメリカなど北アメリカで化石が見つかっています。</dd><dt>翼竜や首長竜は恐竜？</dt><dd>翼竜（空を飛ぶ）や首長竜（海にすむ）は同じ時代にいた爬虫類ですが、恐竜のなかまには入りません。このクイズにも入れていません。</dd></dl></div>
+<h2>関連ページ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/ganseki/?utm_source=kyoryu&amp;utm_medium=site&amp;utm_campaign=ganseki">岩石・化石クイズ</a><a href="https://mirai-type-lab.github.io/geopark/?utm_source=kyoryu&amp;utm_medium=site&amp;utm_campaign=geopark">日本のジオパーククイズ</a><a href="https://mirai-type-lab.github.io/doubutsu/?utm_source=kyoryu&amp;utm_medium=site&amp;utm_campaign=doubutsu">動物のなかま分けクイズ</a><a href="https://mirai-type-lab.github.io/ikimono/?utm_source=kyoryu&amp;utm_medium=site&amp;utm_campaign=ikimono">日本の生き物クイズ</a><a href="https://mirai-type-lab.github.io/wakusei/?utm_source=kyoryu&amp;utm_medium=site&amp;utm_campaign=wakusei">太陽系の惑星クイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){function $(i){return document.getElementById(i)}
+var D=[["ティラノサウルス", "肉食", "白亜紀", "アメリカ・カナダ", "約6800万〜6600万年前。大きな肉食恐竜", 0], ["トリケラトプス", "草食", "白亜紀", "アメリカ", "約6800万〜6600万年前。3本のつのとえりかざり", 0], ["アンキロサウルス", "草食", "白亜紀", "アメリカ・カナダ", "約6800万〜6600万年前。よろいのような体と尾のこぶ", 0], ["アルゼンチノサウルス", "草食", "白亜紀", "アルゼンチン", "約9000万年前。とても大きな首の長い恐竜", 0], ["アロサウルス", "肉食", "ジュラ紀", "アメリカ", "約1億5200万〜1億4500万年前の肉食恐竜", 0], ["アパトサウルス", "草食", "ジュラ紀", "アメリカ", "約1億5200万〜1億4500万年前。首と尾の長い恐竜", 0], ["フクイラプトル", "肉食", "白亜紀", "日本（福井県）", "前期白亜紀。福井県で見つかった肉食恐竜", 1], ["フクイサウルス", "草食", "白亜紀", "日本（福井県）", "前期白亜紀。福井県で見つかった草食恐竜", 1], ["フクイティタン", "草食", "白亜紀", "日本（福井県）", "前期白亜紀。福井県で見つかった首の長い草食恐竜", 1], ["カムイサウルス", "草食", "白亜紀", "日本（北海道）", "白亜紀の終わりごろ（約7200万年前）。北海道むかわ町で見つかったハドロサウルスのなかま（植物食）", 1], ["ヤマトサウルス", "草食", "白亜紀", "日本（兵庫県）", "白亜紀の終わりごろ（約7200万年前）。兵庫県の淡路島で見つかったハドロサウルスのなかま（植物食）", 1], ["ステゴサウルス", "草食", null, null, "背中に板が並ぶ", 0], ["ブラキオサウルス", "草食", null, null, "首の長い大きな恐竜", 0], ["ディプロドクス", "草食", null, null, "首と尾がとても長い", 0], ["プロトケラトプス", "草食", null, null, "つののなかまの小さめの恐竜", 0], ["イグアノドン", "草食", null, null, "早くに名前がついた恐竜のひとつ", 0], ["プラテオサウルス", "草食", null, null, "首の長い恐竜の古いなかま", 0], ["パラサウロロフス", "草食", null, null, "頭に長いとさか", 0], ["マイアサウラ", "草食", null, null, "子育てをしたと考えられる恐竜", 0], ["ケントロサウルス", "草食", null, null, "背中と尾にとげ", 0], ["マメンチサウルス", "草食", null, null, "とても長い首", 0], ["パキケファロサウルス", "草食", null, null, "頭のてっぺんが厚くもり上がる", 0], ["ギラッファティタン", "草食", null, null, "首の長い大きな恐竜", 0], ["ヴェロキラプトル", "肉食", null, null, "小さめのすばやい肉食恐竜", 0], ["タルボサウルス", "肉食", null, null, "ティラノサウルスに近いなかま", 0], ["スピノサウルス", "肉食", null, null, "背中に大きな帆", 0], ["コエロフィシス", "肉食", null, null, "細い体の古い肉食恐竜", 0], ["ヘレラサウルス", "肉食", null, null, "古い時代の肉食恐竜", 0], ["ギガノトサウルス", "肉食", null, null, "大きな肉食恐竜", 0], ["カルノタウルス", "肉食", null, null, "目の上に2本のつの", 0], ["メガロサウルス", "肉食", null, null, "早くに名前がついた恐竜のひとつ", 0], ["ディロフォサウルス", "肉食", null, null, "頭に2枚のとさか", 0], ["シノサウロプテリクス", "肉食", null, null, "羽毛のあとが見つかった恐竜", 0]];
+var mode="a",Q=[],i=0,sc=0,miss=[],lock=false;
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function pool(){return D.filter(function(d){if(mode=="b")return !!d[2];if(mode=="c")return d[5]==1;return true})}
+function ex(d){return d[0]+"："+d[1]+(d[2]?"・"+d[2]:"")+(d[3]?"・見つかった所 "+d[3]:"")+"。"+d[4]}
+function mk(d){var c,a,s;
+ if(mode=="a"){a=d[1];c=["草食","肉食"];s="は草食？ 肉食？"}
+ else if(mode=="b"){a=d[2];c=["三畳紀","ジュラ紀","白亜紀"];s="が生きていた時代は？"}
+ else{a=d[3];c=["日本（福井県）","日本（北海道）","日本（兵庫県）"];s="が見つかったのはどこ？"}
+ return {q:d[0],s:s,c:c,a:a,e:ex(d)}}
+function rec(){try{var b=localStorage.getItem("kyoryu_best_"+mode);$("rec").textContent=b?"このブラウザでのいちばんよい正解率："+b+"%":""}catch(e){}}
+function start(src){var pl=src||pool();var n=+$("cnt").value;var q=sh(pl);if(!src)q=q.slice(0,Math.min(n,q.length));Q=q;i=0;sc=0;miss=[];$("play").classList.remove("hide");$("res").classList.add("hide");$("retry").classList.add("hide");try{gtag("event","kyoryu_start",{mode:mode})}catch(e){}show()}
+function show(){var m=mk(Q[i]);Q[i].m=m;lock=false;$("pos").textContent=(i+1)+" / "+Q.length;$("score").textContent="正解 "+sc;$("pbar").style.width=(i/Q.length*100)+"%";$("q").textContent=m.q;$("qs").textContent=m.s;$("msg").textContent="";$("exp").textContent="";$("next").classList.add("hide");var c=$("ch");c.innerHTML="";m.c.forEach(function(t){var b=document.createElement("button");b.textContent=t;b.onclick=function(){ans(b,t)};c.appendChild(b)})}
+function ans(b,t){if(lock)return;lock=true;var m=Q[i].m;if(t==m.a){sc++;b.className="ok";$("msg").textContent="正解！"}else{b.className="ng";miss.push(Q[i]);$("msg").textContent="ざんねん。正解は "+m.a;[].forEach.call($("ch").children,function(e){if(e.textContent==m.a)e.className="ok"})}$("exp").textContent=m.e;$("score").textContent="正解 "+sc;$("next").classList.remove("hide")}
+$("next").onclick=function(){i++;if(i<Q.length)return show();$("play").classList.add("hide");var p=Math.round(sc/Q.length*100);$("res").classList.remove("hide");$("res").innerHTML='<p class="q">'+Q.length+"問中 "+sc+"問 正解（"+p+'%）</p>';try{gtag("event","kyoryu_end",{mode:mode,score:p})}catch(e){}try{var k="kyoryu_best_"+mode,b=+localStorage.getItem(k)||0;if(p>b)localStorage.setItem(k,p)}catch(e){}if(miss.length)$("retry").classList.remove("hide");rec()};
+$("start").onclick=function(){start()};
+$("retry").onclick=function(){start(miss.slice())};
+[].forEach.call(document.querySelectorAll("#modes button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll("#modes button"),function(e){e.classList.remove("on")});b.classList.add("on");mode=b.dataset.m;$("play").classList.add("hide");$("res").classList.add("hide");$("retry").classList.add("hide");rec()}});
+rec();})();
+</script>
+</body>
+</html>
