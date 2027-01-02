@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国別ドメインクイズ 無料｜.de .ch .za はどこの国？ ccTLD 一覧つき</title>
+<meta name="description" content="登録なしで遊べる無料の国別ドメイン（ccTLD）クイズ。.jp・.uk・.de・.ch・.za などのドメインからどこの国か当てる・国からドメインを当てる・国名と頭文字が合わない物の3つの部。52の国・地域の一覧とよくある質問つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/cctld/">
+<meta property="og:title" content="国別ドメインクイズ（ccTLD）">
+<meta property="og:description" content="登録なし。.de .ch .za はどこの国？ 国別ドメインで腕だめし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/cctld/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "国別ドメインクイズ", "url": "https://mirai-type-lab.github.io/cctld/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "国別ドメイン（ccTLD）とは？", "acceptedAnswer": {"@type": "Answer", "text": "国や地域ごとに割り当てられた、アルファベット2文字のドメインです。日本は .jp、ドイツは .de のように、多くは国・地域の2文字コード（ISO 3166-1）と同じ文字です。一覧はIANA（インターネットの番号や名前を管理する機関）のRoot Zone Databaseで見られます。"}}, {"@type": "Question", "name": "イギリスはなぜ .gb ではなく .uk？", "acceptedAnswer": {"@type": "Answer", "text": "イギリスの国の2文字コードは GB ですが、ドメインは .uk が使われています。IANAの一覧には .gb も国別ドメインとして載っていますが、管理者は「Reserved Domain - IANA」で、ふだんのサイトは .uk です。"}}, {"@type": "Question", "name": ".io や .tv はどこの国？", "acceptedAnswer": {"@type": "Answer", "text": ".io はイギリス領インド洋地域、.tv はツバルの国別ドメインです。文字の形が「入出力（I/O）」「テレビ（TV）」に見えるため、国の外のサービスでもよく使われています。"}}, {"@type": "Question", "name": ".de が「ドイツ」なのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "ドイツ語でドイツを Deutschland（ドイチュラント）と言うためです。同じように .es（España＝スペイン）、.ch（ラテン語の Confoederatio Helvetica＝スイス）、.za（オランダ語の Zuid-Afrika＝南アフリカ）、.hr（Hrvatska＝クロアチア）も、その国のことばなどの国名から来ています。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:22px;font-weight:700;text-align:center;margin:10px 0 4px;overflow-wrap:anywhere}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ch button{font-size:17px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.tabs{grid-template-columns:repeat(2,1fr)}.ch button{font-size:15px}.tabs{grid-template-columns:repeat(3,1fr)}.ch{grid-template-columns:1fr}.q.big{font-size:40px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>国別ドメインクイズ（ccTLD）</h1>
+<p class="sub">ドメイン→国・国→ドメイン・英語の国名と頭文字が合わない国｜.jp .uk .de .ch .za…｜登録なし・無料・送信なし</p>
+<div class="tabs" id="modes"><button data-m="a" class="on">ドメイン→国</button><button data-m="b">国→ドメイン</button><button data-m="c">英語名と合わない</button></div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide"><div class="st"><span id="pos"></span><span id="score"></span></div><div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q big" id="q"></p><p class="qs" id="qs"></p><div class="ch" id="ch"></div><p id="msg"></p><p class="qs" id="exp"></p><div class="btns"><button id="next" class="hide">つぎへ</button></div></div>
+<div id="res" class="hide"></div><p class="note" id="rec"></p>
+</div>
+<h2>国別ドメイン 一覧（52）</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>ドメイン</th><th>国・地域</th><th>ひとこと</th></tr></thead><tbody><tr><td style="font-weight:700;font-size:16px">.jp</td><td>日本</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.us</td><td>アメリカ</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.uk</td><td>イギリス</td><td>国の2文字コード（ISO）は GB だが、ドメインは .uk を使う</td></tr><tr><td style="font-weight:700;font-size:16px">.de</td><td>ドイツ</td><td>ドイツ語の国名 Deutschland（ドイチュラント）から</td></tr><tr><td style="font-weight:700;font-size:16px">.fr</td><td>フランス</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.it</td><td>イタリア</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.es</td><td>スペイン</td><td>スペイン語の国名 España（エスパーニャ）から</td></tr><tr><td style="font-weight:700;font-size:16px">.ch</td><td>スイス</td><td>ラテン語の国名 Confoederatio Helvetica（ヘルウェティア連邦）から</td></tr><tr><td style="font-weight:700;font-size:16px">.nl</td><td>オランダ</td><td>英語の Netherlands（ネザーランズ）から</td></tr><tr><td style="font-weight:700;font-size:16px">.se</td><td>スウェーデン</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.no</td><td>ノルウェー</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.fi</td><td>フィンランド</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.dk</td><td>デンマーク</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.at</td><td>オーストリア</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.be</td><td>ベルギー</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.pt</td><td>ポルトガル</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.gr</td><td>ギリシャ</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.pl</td><td>ポーランド</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.ie</td><td>アイルランド</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.is</td><td>アイスランド</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.cz</td><td>チェコ</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.hu</td><td>ハンガリー</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.hr</td><td>クロアチア</td><td>クロアチア語の国名 Hrvatska（フルヴァツカ）から</td></tr><tr><td style="font-weight:700;font-size:16px">.ru</td><td>ロシア</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.tr</td><td>トルコ</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.cn</td><td>中国</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.kr</td><td>韓国</td><td>英語の Korea（コリア）から</td></tr><tr><td style="font-weight:700;font-size:16px">.tw</td><td>台湾</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.hk</td><td>香港</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.sg</td><td>シンガポール</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.th</td><td>タイ</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.vn</td><td>ベトナム</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.ph</td><td>フィリピン</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.id</td><td>インドネシア</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.my</td><td>マレーシア</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.kh</td><td>カンボジア</td><td>クメール語の国名 Kampuchea（カンプチア）から</td></tr><tr><td style="font-weight:700;font-size:16px">.in</td><td>インド</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.au</td><td>オーストラリア</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.nz</td><td>ニュージーランド</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.ca</td><td>カナダ</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.mx</td><td>メキシコ</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.br</td><td>ブラジル</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.ar</td><td>アルゼンチン</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.za</td><td>南アフリカ</td><td>オランダ語の Zuid-Afrika（ザウト・アフリカ）から</td></tr><tr><td style="font-weight:700;font-size:16px">.eg</td><td>エジプト</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.ke</td><td>ケニア</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.ng</td><td>ナイジェリア</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.sa</td><td>サウジアラビア</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.ae</td><td>アラブ首長国連邦</td><td>英語の United Arab Emirates の Arab Emirates から</td></tr><tr><td style="font-weight:700;font-size:16px">.il</td><td>イスラエル</td><td></td></tr><tr><td style="font-weight:700;font-size:16px">.io</td><td>イギリス領インド洋地域</td><td>国の外でもIT関係のサービス名によく使われる</td></tr><tr><td style="font-weight:700;font-size:16px">.tv</td><td>ツバル</td><td>国の外でも動画・テレビ関係のサイトによく使われる</td></tr></tbody></table>
+<p class="note">ドメインと国・地域の組み合わせは、IANA（インターネットの名前や番号を管理する機関）の Root Zone Database で「Country Code」「Active」と確かめた物だけを出しています（2027年1月に確認）。使われなくなった .su などは出していません。</p></div>
+<h2>よくある質問</h2>
+<div class="card"><dl class="faq"><dt>国別ドメイン（ccTLD）とは？</dt><dd>国や地域ごとに割り当てられた、アルファベット2文字のドメインです。日本は .jp、ドイツは .de のように、多くは国・地域の2文字コード（ISO 3166-1）と同じ文字です。一覧はIANA（インターネットの番号や名前を管理する機関）のRoot Zone Databaseで見られます。</dd><dt>イギリスはなぜ .gb ではなく .uk？</dt><dd>イギリスの国の2文字コードは GB ですが、ドメインは .uk が使われています。IANAの一覧には .gb も国別ドメインとして載っていますが、管理者は「Reserved Domain - IANA」で、ふだんのサイトは .uk です。</dd><dt>.io や .tv はどこの国？</dt><dd>.io はイギリス領インド洋地域、.tv はツバルの国別ドメインです。文字の形が「入出力（I/O）」「テレビ（TV）」に見えるため、国の外のサービスでもよく使われています。</dd><dt>.de が「ドイツ」なのはなぜ？</dt><dd>ドイツ語でドイツを Deutschland（ドイチュラント）と言うためです。同じように .es（España＝スペイン）、.ch（ラテン語の Confoederatio Helvetica＝スイス）、.za（オランダ語の Zuid-Afrika＝南アフリカ）、.hr（Hrvatska＝クロアチア）も、その国のことばなどの国名から来ています。</dd></dl></div>
+<h2>関連ページ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/kokki/?utm_source=cctld&amp;utm_medium=site&amp;utm_campaign=kokki">国旗クイズ</a><a href="https://mirai-type-lab.github.io/shuto/?utm_source=cctld&amp;utm_medium=site&amp;utm_campaign=shuto">首都クイズ</a><a href="https://mirai-type-lab.github.io/tsuka/?utm_source=cctld&amp;utm_medium=site&amp;utm_campaign=tsuka">通貨クイズ</a><a href="https://mirai-type-lab.github.io/kokumei/?utm_source=cctld&amp;utm_medium=site&amp;utm_campaign=kokumei">国名クイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){function $(i){return document.getElementById(i)}
+var D=[["jp", "日本", "", 0], ["us", "アメリカ", "", 0], ["uk", "イギリス", "国の2文字コード（ISO）は GB だが、ドメインは .uk を使う", 0], ["de", "ドイツ", "ドイツ語の国名 Deutschland（ドイチュラント）から", 1], ["fr", "フランス", "", 0], ["it", "イタリア", "", 0], ["es", "スペイン", "スペイン語の国名 España（エスパーニャ）から", 1], ["ch", "スイス", "ラテン語の国名 Confoederatio Helvetica（ヘルウェティア連邦）から", 1], ["nl", "オランダ", "英語の Netherlands（ネザーランズ）から", 0], ["se", "スウェーデン", "", 0], ["no", "ノルウェー", "", 0], ["fi", "フィンランド", "", 0], ["dk", "デンマーク", "", 0], ["at", "オーストリア", "", 0], ["be", "ベルギー", "", 0], ["pt", "ポルトガル", "", 0], ["gr", "ギリシャ", "", 0], ["pl", "ポーランド", "", 0], ["ie", "アイルランド", "", 0], ["is", "アイスランド", "", 0], ["cz", "チェコ", "", 0], ["hu", "ハンガリー", "", 0], ["hr", "クロアチア", "クロアチア語の国名 Hrvatska（フルヴァツカ）から", 1], ["ru", "ロシア", "", 0], ["tr", "トルコ", "", 0], ["cn", "中国", "", 0], ["kr", "韓国", "英語の Korea（コリア）から", 0], ["tw", "台湾", "", 0], ["hk", "香港", "", 0], ["sg", "シンガポール", "", 0], ["th", "タイ", "", 0], ["vn", "ベトナム", "", 0], ["ph", "フィリピン", "", 0], ["id", "インドネシア", "", 0], ["my", "マレーシア", "", 0], ["kh", "カンボジア", "クメール語の国名 Kampuchea（カンプチア）から", 1], ["in", "インド", "", 0], ["au", "オーストラリア", "", 0], ["nz", "ニュージーランド", "", 0], ["ca", "カナダ", "", 0], ["mx", "メキシコ", "", 0], ["br", "ブラジル", "", 0], ["ar", "アルゼンチン", "", 0], ["za", "南アフリカ", "オランダ語の Zuid-Afrika（ザウト・アフリカ）から", 1], ["eg", "エジプト", "", 0], ["ke", "ケニア", "", 0], ["ng", "ナイジェリア", "", 0], ["sa", "サウジアラビア", "", 0], ["ae", "アラブ首長国連邦", "英語の United Arab Emirates の Arab Emirates から", 0], ["il", "イスラエル", "", 0], ["io", "イギリス領インド洋地域", "国の外でもIT関係のサービス名によく使われる", 0], ["tv", "ツバル", "国の外でも動画・テレビ関係のサイトによく使われる", 0]];
+var mode="a",Q=[],i=0,sc=0,miss=[],lock=false;
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function pool(){return mode=="c"?D.filter(function(d){return d[3]==1}):D}
+function ex(d){return "."+d[0]+"＝"+d[1]+(d[2]?"。"+d[2]:"")}
+function mk(d){var g=D.filter(function(x){return x!==d});
+ if(mode=="b"){var c=sh(["."+d[0]].concat(sh(g).slice(0,3).map(function(x){return "."+x[0]})));return {q:d[1],s:"の国別ドメインは？",c:c,a:"."+d[0],e:ex(d)}}
+ var c=sh([d[1]].concat(sh(g).slice(0,3).map(function(x){return x[1]})));return {q:"."+d[0],s:"はどこの国・地域？",c:c,a:d[1],e:ex(d)}}
+function rec(){try{var b=localStorage.getItem("cctld_best_"+mode);$("rec").textContent=b?"このブラウザでのいちばんよい正解率："+b+"%":""}catch(e){}}
+function start(src){var pl=src||pool();var n=+$("cnt").value;var q=sh(pl);if(!src)q=q.slice(0,Math.min(n,q.length));Q=q;i=0;sc=0;miss=[];$("play").classList.remove("hide");$("res").classList.add("hide");$("retry").classList.add("hide");try{gtag("event","cctld_start",{mode:mode})}catch(e){}show()}
+function show(){var m=mk(Q[i]);Q[i].m=m;lock=false;$("pos").textContent=(i+1)+" / "+Q.length;$("score").textContent="正解 "+sc;$("pbar").style.width=(i/Q.length*100)+"%";$("q").textContent=m.q;$("q").className=mode=="b"?"q":"q big";$("qs").textContent=m.s;$("msg").textContent="";$("exp").textContent="";$("next").classList.add("hide");var c=$("ch");c.innerHTML="";m.c.forEach(function(t){var b=document.createElement("button");b.textContent=t;b.onclick=function(){ans(b,t)};c.appendChild(b)})}
+function ans(b,t){if(lock)return;lock=true;var m=Q[i].m;if(t==m.a){sc++;b.className="ok";$("msg").textContent="正解！"}else{b.className="ng";miss.push(Q[i]);$("msg").textContent="ざんねん。正解は "+m.a;[].forEach.call($("ch").children,function(e){if(e.textContent==m.a)e.className="ok"})}$("exp").textContent=m.e;$("score").textContent="正解 "+sc;$("next").classList.remove("hide")}
+$("next").onclick=function(){i++;if(i<Q.length)return show();$("play").classList.add("hide");var p=Math.round(sc/Q.length*100);$("res").classList.remove("hide");$("res").innerHTML='<p class="q">'+Q.length+"問中 "+sc+"問 正解（"+p+'%）</p>';try{gtag("event","cctld_end",{mode:mode,score:p})}catch(e){}try{var k="cctld_best_"+mode,b=+localStorage.getItem(k)||0;if(p>b)localStorage.setItem(k,p)}catch(e){}if(miss.length)$("retry").classList.remove("hide");rec()};
+$("start").onclick=function(){start()};
+$("retry").onclick=function(){start(miss.slice())};
+[].forEach.call(document.querySelectorAll("#modes button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll("#modes button"),function(e){e.classList.remove("on")});b.classList.add("on");mode=b.dataset.m;$("play").classList.add("hide");$("res").classList.add("hide");$("retry").classList.add("hide");rec()}});
+rec();})();
+</script>
+</body>
+</html>
