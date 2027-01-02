@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オリンピック開催地クイズ 無料｜歴代の開催都市一覧・次のオリンピックはどこ？</title>
+<meta name="description" content="登録なしで遊べる無料のオリンピック開催地クイズ。1896年アテネから2026年ミラノ・コルティナまで、夏季30大会・冬季25大会の開催都市→年、年→開催都市、夏季？冬季？の3形式。歴代の開催地一覧と、次の大会（2028ロサンゼルス・2030フランスアルプス・2032ブリスベン・2034ソルトレークシティー）つき。">
+<link rel="canonical" href="https://mirai-type-lab.github.io/olympic/">
+<meta property="og:title" content="オリンピック開催地クイズ（歴代の開催都市）">
+<meta property="og:description" content="登録なし。1964年の夏季大会はどこ？ 札幌は何年？ 歴代55大会で腕だめし。">
+<meta property="og:url" content="https://mirai-type-lab.github.io/olympic/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="未来タイプ診断ラボ">
+<meta property="og:image" content="https://mirai-type-lab.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "オリンピック開催地クイズ", "url": "https://mirai-type-lab.github.io/olympic/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "次のオリンピックはどこ？", "acceptedAnswer": {"@type": "Answer", "text": "IOCの発表では、2028年夏季はロサンゼルス（アメリカ）、2030年冬季はフランス・アルプス、2032年夏季はブリスベン（オーストラリア）、2034年冬季はソルトレークシティー（アメリカ）です。このページの上の「次の大会」は、今日の日付から自動で次の大会を出します。"}}, {"@type": "Question", "name": "2020年の東京大会はなぜ2021年に開かれた？", "acceptedAnswer": {"@type": "Answer", "text": "新型コロナウイルスの流行のため1年のばして2021年に開かれました。名前は「東京2020」のままです。"}}, {"@type": "Question", "name": "日本で開かれたオリンピックは？", "acceptedAnswer": {"@type": "Answer", "text": "夏季は1964年と2020年（2021年開催）の東京、冬季は1972年の札幌と1998年の長野の、合わせて4回です。"}}, {"@type": "Question", "name": "夏季と冬季が別の年になったのはいつから？", "acceptedAnswer": {"@type": "Answer", "text": "1992年までは同じ年に開かれていました。冬季を2年ずらし、1994年のリレハンメル大会から夏季と冬季が2年ごとに交互に開かれています。"}}, {"@type": "Question", "name": "数えていない大会はある？", "acceptedAnswer": {"@type": "Answer", "text": "戦争で中止になった1916・1940・1944年の大会と、1906年にアテネで開かれた大会（今のIOCは正式な大会として数えていません）は出題していません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f7f9fd;color:#222;padding:24px 16px;line-height:1.8}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;text-align:center;letter-spacing:.04em;margin-top:8px}
+.sub{text-align:center;color:#777;font-size:12px;margin:6px 0 16px}
+h2{font-size:16px;margin:24px 0 8px}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:12px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.tabs button{font-size:13px;padding:8px 4px;border:1px solid #cdd5e3;border-radius:6px;background:#f3f6fb;cursor:pointer;color:#222;font-family:inherit}
+.tabs button.on{background:#2a5bd7;color:#fff;border-color:#2a5bd7;font-weight:700}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;margin:8px 0}
+select{font-size:16px;padding:6px 8px;border:1px solid #ccc;border-radius:6px;font-family:inherit;background:#fff;max-width:100%}
+.faq dt{font-weight:700;font-size:14px;margin-top:10px}
+.faq dd{font-size:13px;color:#444}
+.note{font-size:12px;color:#666;margin-top:8px}
+.links a{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:6px;background:#222;color:#fff;text-decoration:none;font-size:13px}
+footer{font-size:11px;color:#999;text-align:center;margin:28px 0 8px}
+footer a{color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;justify-content:center}.btns button{font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid #2a5bd7;background:#2a5bd7;color:#fff;cursor:pointer;font-family:inherit}.btns button.s{background:#fff;color:#2a5bd7}
+.hide{display:none}
+.q{font-size:22px;font-weight:700;text-align:center;margin:10px 0 4px;overflow-wrap:anywhere}
+.qs{text-align:center;font-size:13px;color:#666}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ch button{font-size:17px;padding:12px 6px;border:2px solid #cdd5e3;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;color:#222}
+.ch button.ok{background:#e3f6e8;border-color:#2e7d32}
+.ch button.ng{background:#fde8e8;border-color:#c62828}
+.bar{height:6px;background:#e3e7ef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#2a5bd7}
+.st{display:flex;justify-content:space-between;font-size:13px;color:#555;margin:6px 0}
+#msg{text-align:center;font-weight:700;min-height:1.8em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+th{background:#f3f6fb}
+.tabs{grid-template-columns:repeat(2,1fr)}.ch button{font-size:15px}.tabs{grid-template-columns:repeat(3,1fr)}.ch{grid-template-columns:1fr}.q.big{font-size:26px}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHZSB36VV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PSHZSB36VV',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div class="wrap">
+<h1>オリンピック開催地クイズ</h1>
+<p class="sub">開催都市→年・年→開催都市・夏季？冬季？｜1896アテネ〜2026ミラノ・コルティナの55大会｜登録なし・無料・送信なし</p>
+<div class="card" id="next" style="margin-bottom:12px;text-align:center"></div>
+<div class="tabs" id="modes"><button data-m="a" class="on">都市→年</button><button data-m="b">年→都市</button><button data-m="c">夏季？冬季？</button></div>
+<div class="card">
+<div class="row"><span>問題</span><select id="cnt"><option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option></select><span>範囲</span><select id="rng"><option value="all" selected>夏季と冬季</option><option value="s">夏季だけ</option><option value="w">冬季だけ</option></select></div>
+<div class="btns"><button id="start">はじめる</button><button id="retry" class="s hide">まちがえた問題だけもう一度</button></div>
+<div id="play" class="hide"><div class="st"><span id="pos"></span><span id="score"></span></div><div class="bar"><i id="pbar" style="width:0"></i></div>
+<p class="q big" id="q"></p><p class="qs" id="qs"></p><div class="ch" id="ch"></div><p id="msg"></p><p class="qs" id="exp"></p><div class="btns"><button id="nx" class="hide">つぎへ</button></div></div>
+<div id="res" class="hide"></div><p class="note" id="rec"></p>
+</div>
+<h2>これからの大会</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>年</th><th>季</th><th>開催地</th><th>国</th></tr></thead><tbody><tr><td>2028</td><td>夏季</td><td style="font-weight:700">ロサンゼルス</td><td>アメリカ</td></tr><tr><td>2030</td><td>冬季</td><td style="font-weight:700">フランス・アルプス</td><td>フランス</td></tr><tr><td>2032</td><td>夏季</td><td style="font-weight:700">ブリスベン</td><td>オーストラリア</td></tr><tr><td>2034</td><td>冬季</td><td style="font-weight:700">ソルトレークシティー</td><td>アメリカ</td></tr></tbody></table><p class="note">IOCの発表（olympics.com「次のオリンピックはどこ？」）のとおり。2036年からの開催地は、IOCが決めしだい足します。</p></div>
+<h2>夏季オリンピック 開催地一覧（30大会）</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>年</th><th>開催都市</th><th>国</th><th>ひとこと</th></tr></thead><tbody><tr><td>1896</td><td style="font-weight:700">アテネ</td><td>ギリシャ</td><td></td></tr><tr><td>1900</td><td style="font-weight:700">パリ</td><td>フランス</td><td></td></tr><tr><td>1904</td><td style="font-weight:700">セントルイス</td><td>アメリカ</td><td></td></tr><tr><td>1908</td><td style="font-weight:700">ロンドン</td><td>イギリス</td><td></td></tr><tr><td>1912</td><td style="font-weight:700">ストックホルム</td><td>スウェーデン</td><td></td></tr><tr><td>1920</td><td style="font-weight:700">アントワープ</td><td>ベルギー</td><td></td></tr><tr><td>1924</td><td style="font-weight:700">パリ</td><td>フランス</td><td></td></tr><tr><td>1928</td><td style="font-weight:700">アムステルダム</td><td>オランダ</td><td></td></tr><tr><td>1932</td><td style="font-weight:700">ロサンゼルス</td><td>アメリカ</td><td></td></tr><tr><td>1936</td><td style="font-weight:700">ベルリン</td><td>ドイツ</td><td></td></tr><tr><td>1948</td><td style="font-weight:700">ロンドン</td><td>イギリス</td><td>戦争で1940・1944年は中止になり、12年ぶりの大会</td></tr><tr><td>1952</td><td style="font-weight:700">ヘルシンキ</td><td>フィンランド</td><td></td></tr><tr><td>1956</td><td style="font-weight:700">メルボルン</td><td>オーストラリア</td><td>南半球で初めての大会</td></tr><tr><td>1960</td><td style="font-weight:700">ローマ</td><td>イタリア</td><td></td></tr><tr><td>1964</td><td style="font-weight:700">東京</td><td>日本</td><td>アジアで初めての大会</td></tr><tr><td>1968</td><td style="font-weight:700">メキシコシティー</td><td>メキシコ</td><td></td></tr><tr><td>1972</td><td style="font-weight:700">ミュンヘン</td><td>西ドイツ</td><td></td></tr><tr><td>1976</td><td style="font-weight:700">モントリオール</td><td>カナダ</td><td></td></tr><tr><td>1980</td><td style="font-weight:700">モスクワ</td><td>ソ連</td><td></td></tr><tr><td>1984</td><td style="font-weight:700">ロサンゼルス</td><td>アメリカ</td><td></td></tr><tr><td>1988</td><td style="font-weight:700">ソウル</td><td>韓国</td><td></td></tr><tr><td>1992</td><td style="font-weight:700">バルセロナ</td><td>スペイン</td><td>この年までは夏季と冬季が同じ年</td></tr><tr><td>1996</td><td style="font-weight:700">アトランタ</td><td>アメリカ</td><td></td></tr><tr><td>2000</td><td style="font-weight:700">シドニー</td><td>オーストラリア</td><td></td></tr><tr><td>2004</td><td style="font-weight:700">アテネ</td><td>ギリシャ</td><td></td></tr><tr><td>2008</td><td style="font-weight:700">北京</td><td>中国</td><td></td></tr><tr><td>2012</td><td style="font-weight:700">ロンドン</td><td>イギリス</td><td>ロンドンは3回目（1908・1948・2012）</td></tr><tr><td>2016</td><td style="font-weight:700">リオデジャネイロ</td><td>ブラジル</td><td>南アメリカで初めての大会</td></tr><tr><td>2020</td><td style="font-weight:700">東京</td><td>日本</td><td>新型コロナのため1年のばして2021年に開催</td></tr><tr><td>2024</td><td style="font-weight:700">パリ</td><td>フランス</td><td>パリは3回目（1900・1924・2024）</td></tr></tbody></table></div>
+<h2>冬季オリンピック 開催地一覧（25大会）</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>年</th><th>開催都市</th><th>国</th><th>ひとこと</th></tr></thead><tbody><tr><td>1924</td><td style="font-weight:700">シャモニー</td><td>フランス</td><td>冬季の第1回</td></tr><tr><td>1928</td><td style="font-weight:700">サンモリッツ</td><td>スイス</td><td></td></tr><tr><td>1932</td><td style="font-weight:700">レークプラシッド</td><td>アメリカ</td><td></td></tr><tr><td>1936</td><td style="font-weight:700">ガルミッシュ・パルテンキルヘン</td><td>ドイツ</td><td></td></tr><tr><td>1948</td><td style="font-weight:700">サンモリッツ</td><td>スイス</td><td></td></tr><tr><td>1952</td><td style="font-weight:700">オスロ</td><td>ノルウェー</td><td></td></tr><tr><td>1956</td><td style="font-weight:700">コルティナ・ダンペッツォ</td><td>イタリア</td><td></td></tr><tr><td>1960</td><td style="font-weight:700">スコーバレー</td><td>アメリカ</td><td>IOCは今「レークタホ」の名前でのせている</td></tr><tr><td>1964</td><td style="font-weight:700">インスブルック</td><td>オーストリア</td><td></td></tr><tr><td>1968</td><td style="font-weight:700">グルノーブル</td><td>フランス</td><td></td></tr><tr><td>1972</td><td style="font-weight:700">札幌</td><td>日本</td><td>アジアで初めての冬季大会</td></tr><tr><td>1976</td><td style="font-weight:700">インスブルック</td><td>オーストリア</td><td></td></tr><tr><td>1980</td><td style="font-weight:700">レークプラシッド</td><td>アメリカ</td><td></td></tr><tr><td>1984</td><td style="font-weight:700">サラエボ</td><td>ユーゴスラビア</td><td></td></tr><tr><td>1988</td><td style="font-weight:700">カルガリー</td><td>カナダ</td><td></td></tr><tr><td>1992</td><td style="font-weight:700">アルベールビル</td><td>フランス</td><td></td></tr><tr><td>1994</td><td style="font-weight:700">リレハンメル</td><td>ノルウェー</td><td>ここから冬季は夏季と2年ずらした</td></tr><tr><td>1998</td><td style="font-weight:700">長野</td><td>日本</td><td></td></tr><tr><td>2002</td><td style="font-weight:700">ソルトレークシティー</td><td>アメリカ</td><td></td></tr><tr><td>2006</td><td style="font-weight:700">トリノ</td><td>イタリア</td><td></td></tr><tr><td>2010</td><td style="font-weight:700">バンクーバー</td><td>カナダ</td><td></td></tr><tr><td>2014</td><td style="font-weight:700">ソチ</td><td>ロシア</td><td></td></tr><tr><td>2018</td><td style="font-weight:700">平昌（ピョンチャン）</td><td>韓国</td><td></td></tr><tr><td>2022</td><td style="font-weight:700">北京</td><td>中国</td><td>夏季と冬季の両方を開いた初めての都市</td></tr><tr><td>2026</td><td style="font-weight:700">ミラノ・コルティナ</td><td>イタリア</td><td>2つの都市の名前がついた大会</td></tr></tbody></table>
+<p class="note">開催都市はIOC公式サイト olympics.com の大会一覧（Olympic Games Living Legacies など）で確かめました。国名は開かれた当時の名前です（西ドイツ・ソ連・ユーゴスラビア）。</p></div>
+<h2>よくある質問</h2>
+<div class="card"><dl class="faq"><dt>次のオリンピックはどこ？</dt><dd>IOCの発表では、2028年夏季はロサンゼルス（アメリカ）、2030年冬季はフランス・アルプス、2032年夏季はブリスベン（オーストラリア）、2034年冬季はソルトレークシティー（アメリカ）です。このページの上の「次の大会」は、今日の日付から自動で次の大会を出します。</dd><dt>2020年の東京大会はなぜ2021年に開かれた？</dt><dd>新型コロナウイルスの流行のため1年のばして2021年に開かれました。名前は「東京2020」のままです。</dd><dt>日本で開かれたオリンピックは？</dt><dd>夏季は1964年と2020年（2021年開催）の東京、冬季は1972年の札幌と1998年の長野の、合わせて4回です。</dd><dt>夏季と冬季が別の年になったのはいつから？</dt><dd>1992年までは同じ年に開かれていました。冬季を2年ずらし、1994年のリレハンメル大会から夏季と冬季が2年ごとに交互に開かれています。</dd><dt>数えていない大会はある？</dt><dd>戦争で中止になった1916・1940・1944年の大会と、1906年にアテネで開かれた大会（今のIOCは正式な大会として数えていません）は出題していません。</dd></dl></div>
+<h2>関連ページ</h2>
+<p class="links"><a href="https://mirai-type-lab.github.io/shuto/?utm_source=olympic&amp;utm_medium=site&amp;utm_campaign=shuto">世界の首都クイズ</a><a href="https://mirai-type-lab.github.io/kokki/?utm_source=olympic&amp;utm_medium=site&amp;utm_campaign=kokki">国旗クイズ</a><a href="https://mirai-type-lab.github.io/sekai-chiri/?utm_source=olympic&amp;utm_medium=site&amp;utm_campaign=sekai-chiri">世界地理クイズ</a><a href="https://mirai-type-lab.github.io/hatsumei/?utm_source=olympic&amp;utm_medium=site&amp;utm_campaign=hatsumei">発明クイズ</a></p>
+<footer>運営：未来タイプ診断ラボ／オリンピックの公式ページではありません。記録はこのページの中だけで扱い、送信はしません。<br><a href="https://mirai-type-lab.github.io/about/">運営者情報</a>・<a href="https://mirai-type-lab.github.io/contact/">お問い合わせ</a>・<a href="https://mirai-type-lab.github.io/privacy/">プライバシーポリシー</a></footer>
+</div>
+<script>
+(function(){function $(i){return document.getElementById(i)}
+var D=[[1896, "s", "アテネ", "ギリシャ", ""], [1900, "s", "パリ", "フランス", ""], [1904, "s", "セントルイス", "アメリカ", ""], [1908, "s", "ロンドン", "イギリス", ""], [1912, "s", "ストックホルム", "スウェーデン", ""], [1920, "s", "アントワープ", "ベルギー", ""], [1924, "s", "パリ", "フランス", ""], [1928, "s", "アムステルダム", "オランダ", ""], [1932, "s", "ロサンゼルス", "アメリカ", ""], [1936, "s", "ベルリン", "ドイツ", ""], [1948, "s", "ロンドン", "イギリス", "戦争で1940・1944年は中止になり、12年ぶりの大会"], [1952, "s", "ヘルシンキ", "フィンランド", ""], [1956, "s", "メルボルン", "オーストラリア", "南半球で初めての大会"], [1960, "s", "ローマ", "イタリア", ""], [1964, "s", "東京", "日本", "アジアで初めての大会"], [1968, "s", "メキシコシティー", "メキシコ", ""], [1972, "s", "ミュンヘン", "西ドイツ", ""], [1976, "s", "モントリオール", "カナダ", ""], [1980, "s", "モスクワ", "ソ連", ""], [1984, "s", "ロサンゼルス", "アメリカ", ""], [1988, "s", "ソウル", "韓国", ""], [1992, "s", "バルセロナ", "スペイン", "この年までは夏季と冬季が同じ年"], [1996, "s", "アトランタ", "アメリカ", ""], [2000, "s", "シドニー", "オーストラリア", ""], [2004, "s", "アテネ", "ギリシャ", ""], [2008, "s", "北京", "中国", ""], [2012, "s", "ロンドン", "イギリス", "ロンドンは3回目（1908・1948・2012）"], [2016, "s", "リオデジャネイロ", "ブラジル", "南アメリカで初めての大会"], [2020, "s", "東京", "日本", "新型コロナのため1年のばして2021年に開催"], [2024, "s", "パリ", "フランス", "パリは3回目（1900・1924・2024）"], [1924, "w", "シャモニー", "フランス", "冬季の第1回"], [1928, "w", "サンモリッツ", "スイス", ""], [1932, "w", "レークプラシッド", "アメリカ", ""], [1936, "w", "ガルミッシュ・パルテンキルヘン", "ドイツ", ""], [1948, "w", "サンモリッツ", "スイス", ""], [1952, "w", "オスロ", "ノルウェー", ""], [1956, "w", "コルティナ・ダンペッツォ", "イタリア", ""], [1960, "w", "スコーバレー", "アメリカ", "IOCは今「レークタホ」の名前でのせている"], [1964, "w", "インスブルック", "オーストリア", ""], [1968, "w", "グルノーブル", "フランス", ""], [1972, "w", "札幌", "日本", "アジアで初めての冬季大会"], [1976, "w", "インスブルック", "オーストリア", ""], [1980, "w", "レークプラシッド", "アメリカ", ""], [1984, "w", "サラエボ", "ユーゴスラビア", ""], [1988, "w", "カルガリー", "カナダ", ""], [1992, "w", "アルベールビル", "フランス", ""], [1994, "w", "リレハンメル", "ノルウェー", "ここから冬季は夏季と2年ずらした"], [1998, "w", "長野", "日本", ""], [2002, "w", "ソルトレークシティー", "アメリカ", ""], [2006, "w", "トリノ", "イタリア", ""], [2010, "w", "バンクーバー", "カナダ", ""], [2014, "w", "ソチ", "ロシア", ""], [2018, "w", "平昌（ピョンチャン）", "韓国", ""], [2022, "w", "北京", "中国", "夏季と冬季の両方を開いた初めての都市"], [2026, "w", "ミラノ・コルティナ", "イタリア", "2つの都市の名前がついた大会"]];
+var F=[["2028-07-14", "2028-07-30", 2028, "夏季", "ロサンゼルス", "アメリカ"], ["2030-02-01", "2030-02-17", 2030, "冬季", "フランス・アルプス", "フランス"], ["2032-07-23", "2032-08-08", 2032, "夏季", "ブリスベン", "オーストラリア"], ["2034-02-10", "2034-02-26", 2034, "冬季", "ソルトレークシティー", "アメリカ"]];
+var SN={s:"夏季",w:"冬季"};
+(function(){var t=new Date();var td=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);var f=null;for(var k=0;k<F.length;k++)if(F[k][1]>=td){f=F[k];break}
+ var e=$("next");if(!f){e.innerHTML="次の大会：2036年からの開催地はIOCが決めしだいこのページに足します";return}
+ var live=F.length&&f[0]<=td;var days=Math.ceil((new Date(f[0]+"T00:00:00")-t)/864e5);
+ e.innerHTML='<div style="font-size:13px;color:#666">'+(live?"いま開催中の大会":"次のオリンピック")+'</div><div style="font-size:20px;font-weight:700">'+f[2]+"年 "+f[3]+" "+f[4]+"（"+f[5]+"）</div>"+'<div style="font-size:13px">'+f[0].replace(/-/g,"/")+"〜"+f[1].replace(/-0?/g,"/").replace(/^\d+\//,"")+(live?"":"｜開会まであと "+days+" 日")+"</div>"})();
+D.forEach(function(d){var n=0,t=0;D.forEach(function(x){if(x[1]==d[1]&&x[2]==d[2]){t++;if(x[0]<=d[0])n++}});d.n=t>1?n:0});
+var mode="a",Q=[],i=0,sc=0,miss=[],lock=false;
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function pool(){var r=$("rng").value;return D.filter(function(d){return r=="all"||d[1]==r})}
+function ex(d){return d[0]+"年 "+SN[d[1]]+"："+d[2]+"（"+d[3]+"）"+(d[4]?"。"+d[4]:"")}
+function nm(d){return d[2]+" "+SN[d[1]]+(d.n?"（"+d.n+"回目）":"")}
+function uniq(a,f){var s={},o=[];a.forEach(function(x){var k=f(x);if(!s[k]){s[k]=1;o.push(x)}});return o}
+function mk(d){if(mode=="c")return {q:d[2]+" "+d[0]+"年",s:"この大会は夏季？ 冬季？",c:["夏季","冬季"],a:SN[d[1]],e:ex(d)};
+ if(mode=="b"){var g=uniq(sh(D.filter(function(x){return x[1]==d[1]&&x[2]!=d[2]})),function(x){return x[2]}).slice(0,3).map(function(x){return x[2]});return {q:d[0]+"年 "+SN[d[1]]+"大会",s:"の開催都市は？",c:sh([d[2]].concat(g)),a:d[2],e:ex(d)}}
+ var g=sh(D.filter(function(x){return x[0]!=d[0]&&Math.abs(x[0]-d[0])<=40}).map(function(x){return x[0]}));g=uniq(g,function(x){return x}).slice(0,3);
+ return {q:nm(d),s:"は何年？",c:sh([d[0]].concat(g)).map(function(x){return x+"年"}),a:d[0]+"年",e:ex(d)}}
+function rec(){try{var b=localStorage.getItem("olympic_best_"+mode);$("rec").textContent=b?"このブラウザでのいちばんよい正解率："+b+"%":""}catch(e){}}
+function start(src){var pl=src||pool();var n=+$("cnt").value;var q=sh(pl);if(!src)q=q.slice(0,Math.min(n,q.length));Q=q;i=0;sc=0;miss=[];$("play").classList.remove("hide");$("res").classList.add("hide");$("retry").classList.add("hide");try{gtag("event","olympic_start",{mode:mode})}catch(e){}show()}
+function show(){var m=mk(Q[i]);Q[i].m=m;lock=false;$("pos").textContent=(i+1)+" / "+Q.length;$("score").textContent="正解 "+sc;$("pbar").style.width=(i/Q.length*100)+"%";$("q").textContent=m.q;$("qs").textContent=m.s;$("msg").textContent="";$("exp").textContent="";$("nx").classList.add("hide");var c=$("ch");c.innerHTML="";m.c.forEach(function(t){var b=document.createElement("button");b.textContent=t;b.onclick=function(){ans(b,t)};c.appendChild(b)})}
+function ans(b,t){if(lock)return;lock=true;var m=Q[i].m;if(t==m.a){sc++;b.className="ok";$("msg").textContent="正解！"}else{b.className="ng";miss.push(Q[i]);$("msg").textContent="ざんねん。正解は "+m.a;[].forEach.call($("ch").children,function(e){if(e.textContent==m.a)e.className="ok"})}$("exp").textContent=m.e;$("score").textContent="正解 "+sc;$("nx").classList.remove("hide")}
+$("nx").onclick=function(){i++;if(i<Q.length)return show();$("play").classList.add("hide");var p=Math.round(sc/Q.length*100);$("res").classList.remove("hide");$("res").innerHTML='<p class="q">'+Q.length+"問中 "+sc+"問 正解（"+p+'%）</p>';try{gtag("event","olympic_end",{mode:mode,score:p})}catch(e){}try{var k="olympic_best_"+mode,b=+localStorage.getItem(k)||0;if(p>b)localStorage.setItem(k,p)}catch(e){}if(miss.length)$("retry").classList.remove("hide");rec()};
+$("start").onclick=function(){start()};
+$("retry").onclick=function(){start(miss.slice())};
+[].forEach.call(document.querySelectorAll("#modes button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll("#modes button"),function(e){e.classList.remove("on")});b.classList.add("on");mode=b.dataset.m;$("play").classList.add("hide");$("res").classList.add("hide");$("retry").classList.add("hide");rec()}});
+rec();})();
+</script>
+</body>
+</html>
